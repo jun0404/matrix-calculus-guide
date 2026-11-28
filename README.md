@@ -1,3 +1,3 @@
-# From Matrix Calculus to Deep Learning Theory
+# The Mathematics of Machine Learning
 
-A study guide to the mathematics of machine learning. Static site, no build step.
+A study guide from matrix calculus to deep learning theory. Static site, no build step.
