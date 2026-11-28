@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Matrix Calculus to Deep Learning Theory</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A study guide to the mathematics of machine learning: matrix calculus, optimization, mathematical statistics, high-dimensional probability, learning theory and the theory of deep learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;family=Source+Sans+3:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<style>/* Layout idea: a quiet reading column in the guide's serif, a slim app bar above, a contents drawer at the
+   left, a thumb bar at the bottom on phones, and a memo pad that slides over the lower half of the screen. */
+:root {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  --bg: #fafaf8; --surface: #f1f1ea; --surface2: #e9e9e1; --text: #1a1a18;
+  --text-secondary: #3a3a36; --text-muted: #686864;
+  --accent: #2848a8; --accent-soft: rgba(40,72,168,0.10); --accent-ink: #ffffff;
+  --border: #d4d4cc; --rule: #b0b0a8; --code-bg: #e8e8e2; --scrim: rgba(20,20,24,0.42); --ink: #1a1a18;
+  --def-bg: rgba(30,65,180,0.08); --def-border: rgba(30,65,180,0.65); --def-label: #1e44a0;
+  --thm-bg: rgba(100,30,165,0.07); --thm-border: rgba(100,30,165,0.60); --thm-label: #5c1ea0;
+  --prf-bg: rgba(70,70,70,0.05); --prf-border: rgba(70,70,70,0.40); --prf-label: #484846;
+  --ex-bg: rgba(170,100,0,0.07); --ex-border: rgba(170,100,0,0.60); --ex-label: #8a5800;
+  --rmk-bg: rgba(10,125,55,0.07); --rmk-border: rgba(10,125,55,0.55); --rmk-label: #0c6e30;
+  --warn-bg: rgba(190,35,25,0.07); --warn-border: rgba(190,35,25,0.60); --warn-label: #a82418;
+  --note-bg: rgba(10,100,150,0.07); --note-border: rgba(10,100,150,0.55); --note-label: #0c5c80;
+  --exer-bg: rgba(150,100,0,0.06); --exer-border: rgba(150,100,0,0.55); --exer-label: #7a5400;
+  --fig-a: #2848a8; --fig-b: #b0541a; --fig-c: #0c6e30; --fig-grid: #d4d4cc;
+  --stat: #0c6e30; --slt: #8a5800; --dl: #5c1ea0;
+  --bar-h: 48px; --tab-h: 56px; --fs: 17px; --pad-h: 0px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151518; --surface: #1d1d21; --surface2: #27272c; --text: #d2d2cc;
+    --text-secondary: #a4a49e; --text-muted: #8a8a82;
+    --accent: #86a4ea; --accent-soft: rgba(134,164,234,0.14); --accent-ink: #10131c;
+    --border: #2e2e34; --rule: #45454c; --code-bg: #222228; --scrim: rgba(0,0,0,0.6); --ink: #e6e6e0;
+    --def-bg: rgba(90,135,230,0.09); --def-border: rgba(90,135,230,0.45); --def-label: #7aa8ee;
+    --thm-bg: rgba(150,90,220,0.09); --thm-border: rgba(150,90,220,0.45); --thm-label: #b98aee;
+    --prf-bg: rgba(150,150,155,0.06); --prf-border: rgba(150,150,155,0.30); --prf-label: #9a9a96;
+    --ex-bg: rgba(220,160,40,0.08); --ex-border: rgba(220,160,40,0.42); --ex-label: #dcb44a;
+    --rmk-bg: rgba(50,190,100,0.07); --rmk-border: rgba(50,190,100,0.38); --rmk-label: #52cc7a;
+    --warn-bg: rgba(230,70,55,0.08); --warn-border: rgba(230,70,55,0.42); --warn-label: #ee7466;
+    --note-bg: rgba(50,170,210,0.07); --note-border: rgba(50,170,210,0.38); --note-label: #56bede;
+    --exer-bg: rgba(210,160,40,0.07); --exer-border: rgba(210,160,40,0.38); --exer-label: #d6ae3a;
+    --fig-a: #86a4ea; --fig-b: #e8955a; --fig-c: #52cc7a; --fig-grid: #34343a;
+    --stat: #52cc7a; --slt: #dcb44a; --dl: #b98aee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151518; --surface: #1d1d21; --surface2: #27272c; --text: #d2d2cc;
+  --text-secondary: #a4a49e; --text-muted: #8a8a82;
+  --accent: #86a4ea; --accent-soft: rgba(134,164,234,0.14); --accent-ink: #10131c;
+  --border: #2e2e34; --rule: #45454c; --code-bg: #222228; --scrim: rgba(0,0,0,0.6); --ink: #e6e6e0;
+  --def-bg: rgba(90,135,230,0.09); --def-border: rgba(90,135,230,0.45); --def-label: #7aa8ee;
+  --thm-bg: rgba(150,90,220,0.09); --thm-border: rgba(150,90,220,0.45); --thm-label: #b98aee;
+  --prf-bg: rgba(150,150,155,0.06); --prf-border: rgba(150,150,155,0.30); --prf-label: #9a9a96;
+  --ex-bg: rgba(220,160,40,0.08); --ex-border: rgba(220,160,40,0.42); --ex-label: #dcb44a;
+  --rmk-bg: rgba(50,190,100,0.07); --rmk-border: rgba(50,190,100,0.38); --rmk-label: #52cc7a;
+  --warn-bg: rgba(230,70,55,0.08); --warn-border: rgba(230,70,55,0.42); --warn-label: #ee7466;
+  --note-bg: rgba(50,170,210,0.07); --note-border: rgba(50,170,210,0.38); --note-label: #56bede;
+  --exer-bg: rgba(210,160,40,0.07); --exer-border: rgba(210,160,40,0.38); --exer-label: #d6ae3a;
+  --fig-a: #86a4ea; --fig-b: #e8955a; --fig-c: #52cc7a; --fig-grid: #34343a;
+  --stat: #52cc7a; --slt: #dcb44a; --dl: #b98aee;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(var(--fs) + var(--fsd, 0px)); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-serif); line-height: 1.68; overflow-x: hidden; }
+h1, h2, h3, h4, p, ul, ol, figure, pre { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- app bar ---------- */
+.appbar { position: sticky; top: 0; z-index: 30; height: var(--bar-h); display: flex; align-items: center; gap: 0.25rem;
+  padding: 0 0.5rem; background: var(--bg); border-bottom: 1px solid var(--border); font-family: var(--font-sans); }
+.appbar .where { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; line-height: 1.15; padding: 0 0.35rem; text-decoration: none; color: var(--text); }
+.appbar .where .k { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appbar .where .t { font-size: 0.92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ib { width: 42px; height: 42px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-secondary); }
+.ib:hover { background: var(--surface); color: var(--text); }
+.ib svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.appbar .desk { display: none; }
+.readbar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent); transition: width 0.12s linear; }
+
+/* ---------- layout ---------- */
+.layout { display: block; }
+.drawer { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: min(88vw, 340px); background: var(--surface); border-right: 1px solid var(--border);
+  transform: translateX(-102%); transition: transform 0.2s ease; display: flex; flex-direction: column; font-family: var(--font-sans); visibility: hidden; }
+.drawer.open { transform: none; visibility: visible; }
+.scrim { position: fixed; inset: 0; z-index: 45; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border-bottom: 1px solid var(--border); }
+.drawer-head .ttl { flex: 1; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.drawer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0.4rem 0.5rem 2rem; -webkit-overflow-scrolling: touch; }
+.toc-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.35rem 0.15rem 0.6rem; }
+.toc-quick a { display: block; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
+.toc-part { margin: 0.9rem 0 0.15rem; padding: 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); display: flex; gap: 0.4rem; }
+.toc-part .r { color: var(--accent); min-width: 1.6rem; }
+.toc a.ch { display: flex; align-items: baseline; gap: 0.15rem; padding: 0.42rem 0.5rem; border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; line-height: 1.3; }
+.toc a.ch .n { flex: none; min-width: 1.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: 0.82rem; }
+.toc a.ch .s { flex: 1; }
+.toc a.ch .ok { flex: none; width: 0.9rem; color: var(--rmk-label); font-size: 0.8rem; visibility: hidden; }
+.toc a.ch.done .ok { visibility: visible; }
+.toc a.ch:hover { background: var(--surface2); color: var(--text); }
+.toc a.ch.cur { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.toc .secs { margin: 0.1rem 0 0.35rem 2.2rem; padding: 0; list-style: none; border-left: 1px solid var(--border); }
+.toc .secs a { display: block; padding: 0.3rem 0.6rem; font-size: 0.82rem; line-height: 1.3; color: var(--text-muted); text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; }
+.toc .secs a.cur { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc .secs a:hover { color: var(--text); }
+
+#view { min-width: 0; padding: 1.1rem 1rem calc(var(--tab-h) + var(--pad-h) + 3rem); max-width: 780px; margin: 0 auto; }
+
+/* ---------- bottom bar (phones and tablets) ---------- */
+.tabbar { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg); border-top: 1px solid var(--border); font-family: var(--font-sans); }
+.tabbar button, .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; min-width: 0; }
+.tabbar svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar .off { opacity: 0.35; pointer-events: none; }
+.tabbar .on { color: var(--accent); }
+
+@media (min-width: 1100px) {
+  .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); }
+  .drawer { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); transform: none; visibility: visible; width: auto; z-index: 5; }
+  .drawer-head, .scrim, .tabbar, .appbar .menu { display: none; }
+  .appbar .desk { display: inline-flex; }
+  .appbar { padding: 0 0.9rem; }
+  #view { padding: 2rem 2rem 6rem; margin: 0 auto; }
+  body.pad-open .layout { padding-right: min(460px, 40vw); }
+}
+
+/* ---------- home ---------- */
+.hero { padding: 0.6rem 0 1.2rem; border-bottom: 2px solid var(--rule); margin-bottom: 1.2rem; }
+.kicker { font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+h1 { font-size: 1.9rem; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; text-wrap: balance; }
+.hero .sub { font-family: var(--font-sans); font-size: 0.98rem; color: var(--text-muted); margin-top: 0.6rem; max-width: 62ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--text); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.55rem 0.9rem; text-decoration: none; min-height: 42px; line-height: 1.2; }
+.btn:hover { border-color: var(--text-secondary); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.small { min-height: 34px; padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.home h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; text-wrap: balance; }
+.home p { margin-bottom: 0.7rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.9rem 0; font-family: var(--font-sans); }
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(6, 1fr); } }
+.stats div { border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.7rem; background: var(--surface); }
+.stats b { display: block; font-size: 1.2rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.stats span { display: block; font-size: 0.74rem; line-height: 1.3; color: var(--text-muted); }
+.partcard { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface); margin: 0.8rem 0; }
+.partcard > summary { list-style: none; cursor: pointer; padding: 0.75rem 0.9rem; display: flex; gap: 0.6rem; align-items: baseline; font-family: var(--font-sans); }
+.partcard > summary::-webkit-details-marker { display: none; }
+.partcard .pn { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); flex: none; min-width: 3.6rem; }
+.partcard .pt { font-weight: 700; flex: 1; line-height: 1.25; }
+.partcard .pc { font-size: 0.78rem; color: var(--text-muted); flex: none; font-variant-numeric: tabular-nums; }
+.partcard .pbody { padding: 0 0.9rem 0.8rem; }
+.partcard .pbody > p { font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
+.modlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; font-family: var(--font-sans); }
+.modlist a { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); text-decoration: none; line-height: 1.3; font-size: 0.93rem; }
+.modlist a:hover { border-color: var(--accent); }
+.modlist .n { color: var(--accent); font-weight: 700; min-width: 1.7rem; font-variant-numeric: tabular-nums; flex: none; }
+.modlist .s { flex: 1; }
+.modlist .new { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 4px; padding: 0.02rem 0.32rem; flex: none; }
+.modlist .ok { color: var(--rmk-label); flex: none; visibility: hidden; }
+.modlist a.done .ok { visibility: visible; }
+
+/* ---------- chapter ---------- */
+.ch-head { margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--rule); }
+.ch-head h2 { font-size: 1.55rem; font-weight: 700; line-height: 1.22; text-wrap: balance; margin: 0.15rem 0 0.5rem; }
+.ch-src { font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+.ch-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.blk { display: block; }
+.blk.pending { min-height: 40vh; }
+.content h3 { font-size: 1.16rem; font-weight: 600; line-height: 1.3; margin: 2rem 0 0.6rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); text-wrap: balance; }
+.content h4 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; margin: 1.2rem 0 0.4rem; color: var(--text-secondary); }
+.content p { margin-bottom: 0.75rem; }
+.content p.lead { font-size: 1.04rem; color: var(--text-secondary); }
+.content strong, .home strong { font-weight: 600; }
+.content ul, .content ol, .home ul, .home ol { padding-left: 1.3rem; margin: 0.3rem 0 0.8rem; }
+.content li, .home li { margin-bottom: 0.3rem; }
+.content a.ref { text-decoration: none; border-bottom: 1px dotted var(--accent); }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+.content [id], .home [id] { scroll-margin-top: calc(var(--bar-h) + 12px); }
+code { font-family: var(--font-mono); font-size: 0.82em; background: var(--code-bg); padding: 0.08em 0.3em; border-radius: 3px; }
+pre { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; background: var(--code-bg); padding: 0.8rem 0.9rem; border-radius: 6px; overflow-x: auto; margin: 0.6rem 0 0.9rem; -webkit-overflow-scrolling: touch; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.katex { font-size: 1.07em; text-transform: none; letter-spacing: normal; }
+.katex.kwide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; -webkit-overflow-scrolling: touch; }
+.md { display: block; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; margin: 0.45rem 0 0.7rem; -webkit-overflow-scrolling: touch; text-align: center; }
+.md .katex-display { margin: 0; }
+.md > .katex-display > .katex { font-size: 1.08em; }
+.md.ov { text-align: left; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); }
+.md.ov.end { -webkit-mask-image: none; mask-image: none; }
+.box { border-left: 3px solid; border-radius: 3px; padding: 0.7rem 0.95rem 0.75rem; margin: 1rem 0; }
+.box > .label { font-family: var(--font-sans); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.35rem; line-height: 1.5; }
+.box > .label .bname { text-transform: none; letter-spacing: 0.01em; font-weight: 600; font-size: 0.86rem; }
+.box > .label .stars { letter-spacing: 0.05em; margin-left: 0.25rem; }
+.box p { margin-bottom: 0.55rem; }
+.box > p:last-child, .box > ul:last-child, .box > ol:last-child, .box div > p:last-child { margin-bottom: 0; }
+.box.def { background: var(--def-bg); border-color: var(--def-border); } .box.def > .label { color: var(--def-label); }
+.box.thm { background: var(--thm-bg); border-color: var(--thm-border); } .box.thm > .label { color: var(--thm-label); }
+.box.prf { background: var(--prf-bg); border-color: var(--prf-border); } .box.prf > .label { color: var(--prf-label); }
+.box.ex { background: var(--ex-bg); border-color: var(--ex-border); } .box.ex > .label { color: var(--ex-label); }
+.box.rmk { background: var(--rmk-bg); border-color: var(--rmk-border); } .box.rmk > .label { color: var(--rmk-label); }
+.box.warn { background: var(--warn-bg); border-color: var(--warn-border); } .box.warn > .label { color: var(--warn-label); }
+.box.note { background: var(--note-bg); border-color: var(--note-border); } .box.note > .label { color: var(--note-label); }
+.box.exer { background: var(--exer-bg); border-color: var(--exer-border); } .box.exer > .label { color: var(--exer-label); }
+.box.goal { background: var(--note-bg); border-color: var(--note-border); } .box.goal > .label { color: var(--note-label); }
+.box.take { background: var(--rmk-bg); border-color: var(--rmk-border); } .box.take > .label { color: var(--rmk-label); }
+.box .qed { float: right; color: var(--text-muted); margin-left: 0.5rem; }
+.chip { display: inline-block; font-family: var(--font-sans); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.42rem; margin-left: 0.35rem; vertical-align: 1px; line-height: 1.5; white-space: nowrap; }
+.chip.stat { color: var(--stat); } .chip.slt { color: var(--slt); } .chip.dl { color: var(--dl); }
+details.sol, details.hint { margin-top: 0.55rem; border-top: 1px dashed var(--exer-border); padding-top: 0.4rem; }
+details.sol > summary, details.ans > summary, details.hint > summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 700; color: var(--exer-label); list-style: none; user-select: none; -webkit-user-select: none; padding: 0.3rem 0; min-height: 32px; }
+details > summary::-webkit-details-marker { display: none; }
+details.sol > summary::before, details.ans > summary::before, details.hint > summary::before { content: "\25B8"; display: inline-block; width: 1rem; transition: transform 0.15s; }
+details[open].sol > summary::before, details[open].ans > summary::before, details[open].hint > summary::before { transform: rotate(90deg); }
+details.sol > div, details.ans > div, details.hint > div { margin-top: 0.4rem; }
+.qc { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; margin: 1rem 0; }
+.qc > p:first-child { margin-bottom: 0.2rem; }
+.qc details.ans > summary { color: var(--accent); }
+.ptools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; font-family: var(--font-sans); }
+.ptools .btn.done { background: var(--rmk-bg); border-color: var(--rmk-border); color: var(--rmk-label); }
+.condition { display: block; font-size: 0.88em; color: var(--text-secondary); margin-top: 0.15rem; }
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.8rem 0 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-family: var(--font-sans); }
+th, td { padding: 0.42rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 2px solid var(--rule); }
+td .katex { font-size: 1em; }
+figure.fig { margin: 1.1rem 0 1.3rem; }
+figure.fig svg { width: 100%; height: auto; display: block; }
+figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.45; }
+.fig text { font-family: var(--font-sans); fill: var(--text); }
+.fig .muted { fill: var(--text-muted); }
+.fig .ln { stroke: var(--text); fill: none; } .fig .ln-muted { stroke: var(--text-muted); fill: none; }
+.fig .ln-a { stroke: var(--fig-a); fill: none; } .fig .ln-b { stroke: var(--fig-b); fill: none; } .fig .ln-c { stroke: var(--fig-c); fill: none; }
+.fig .fill-a { fill: var(--fig-a); } .fig .fill-b { fill: var(--fig-b); } .fig .fill-c { fill: var(--fig-c); }
+.fig .fill-bg { fill: var(--bg); } .fig .fill-surface { fill: var(--surface); stroke: var(--border); }
+.fig .grid { stroke: var(--fig-grid); }
+.fig a { text-decoration: none; } .fig a:hover rect { stroke: var(--accent); }
+.fig .ta { fill: var(--fig-a); } .fig .tb { fill: var(--fig-b); } .fig .tc { fill: var(--fig-c); }
+.nw { white-space: nowrap; } .small { font-size: 0.88rem; color: var(--text-secondary); } .center { text-align: center; }
+.pill { display: inline-block; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 4px; margin-right: 0.25rem; vertical-align: 1px; }
+.pill.def { background: var(--def-bg); color: var(--def-label); } .pill.thm { background: var(--thm-bg); color: var(--thm-label); }
+.pill.ex { background: var(--ex-bg); color: var(--ex-label); } .pill.rmk { background: var(--rmk-bg); color: var(--rmk-label); }
+.pill.warn { background: var(--warn-bg); color: var(--warn-label); } .pill.exer { background: var(--exer-bg); color: var(--exer-label); }
+.pill.prf { background: var(--prf-bg); color: var(--prf-label); } .pill.note { background: var(--note-bg); color: var(--note-label); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 2.4rem; font-family: var(--font-sans); }
+.pager a { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: var(--text); background: var(--surface); line-height: 1.3; min-width: 0; }
+.pager a:hover { border-color: var(--accent); }
+.pager .d { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem; }
+.pager .nx { text-align: right; grid-column: 2; }
+.donebox { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-family: var(--font-sans); }
+.loading { font-family: var(--font-sans); color: var(--text-muted); padding: 2rem 0; }
+.err { font-family: var(--font-sans); border: 1px solid var(--warn-border); background: var(--warn-bg); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; }
+
+/* ---------- sheets: search, settings, reference preview ---------- */
+.sheet { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; max-height: 86vh; background: var(--bg); border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0;
+  box-shadow: 0 -6px 30px rgba(0,0,0,0.22); display: flex; flex-direction: column; font-family: var(--font-sans); transform: translateY(104%); transition: transform 0.2s ease; visibility: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet.open { transform: none; visibility: visible; }
+.sheet-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.5rem 0.45rem 0.95rem; border-bottom: 1px solid var(--border); }
+.sheet-head .ttl { flex: 1; font-weight: 700; font-size: 0.95rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 0.8rem 0.95rem 1.2rem; -webkit-overflow-scrolling: touch; }
+@media (min-width: 760px) { .sheet { left: 50%; right: auto; width: 720px; margin-left: -360px; bottom: 4vh; border-radius: 14px; border: 1px solid var(--rule); max-height: 84vh; } }
+.search-in { display: flex; gap: 0.5rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+.search-in input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.7rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.5rem 0.8rem 0; }
+.results { list-style: none; padding: 0; margin: 0; }
+.results li a { display: block; padding: 0.55rem 0.3rem; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); line-height: 1.3; }
+.results .rk { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.results .rw { font-size: 0.78rem; color: var(--text-muted); }
+.results mark { background: var(--accent-soft); color: inherit; border-radius: 2px; padding: 0 1px; }
+.hintline { font-size: 0.85rem; color: var(--text-muted); padding: 0.4rem 0; }
+.setrow { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.setrow .lab { font-weight: 600; font-size: 0.93rem; }
+.setrow .lab small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.8rem; line-height: 1.35; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; flex: none; }
+.seg button { padding: 0.45rem 0.7rem; font-size: 0.84rem; font-weight: 600; min-height: 38px; color: var(--text-secondary); }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.peek .box { margin: 0 0 0.6rem; }
+.peek .content { font-family: var(--font-serif); }
+
+/* ---------- memo pad ---------- */
+.pad { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: 52vh; background: var(--bg); border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0;
+  box-shadow: 0 -6px 28px rgba(0,0,0,0.2); display: flex; flex-direction: column; font-family: var(--font-sans); transform: translateY(104%); transition: transform 0.2s ease; visibility: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pad.open { transform: none; visibility: visible; }
+.pad.tall { height: calc(100vh - var(--bar-h) - 6px); height: calc(100dvh - var(--bar-h) - 6px); }
+.pad-grip { height: 16px; flex: none; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: ns-resize; }
+.pad-grip::before { content: ""; width: 44px; height: 4px; border-radius: 4px; background: var(--rule); }
+.pad-head { display: flex; align-items: center; gap: 0.3rem; padding: 0 0.4rem 0.35rem 0.7rem; }
+.pad-title { flex: 1; min-width: 0; font-weight: 700; font-size: 0.86rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0.4rem 0.2rem; border-radius: 6px; }
+.pad-title small { font-weight: 400; color: var(--text-muted); }
+.pad-tools { display: flex; align-items: center; gap: 0.25rem; padding: 0.3rem 0.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pad-tools .sep { width: 1px; align-self: stretch; background: var(--border); margin: 0.15rem 0.2rem; flex: none; }
+.tb { min-width: 38px; height: 38px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; padding: 0 0.45rem; border: 1px solid transparent; }
+.tb svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.tb:disabled { opacity: 0.35; }
+.sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--rule); flex: none; margin: 0 0.2rem; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.pad-body { flex: 1; min-height: 0; position: relative; }
+.pad-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; cursor: crosshair; }
+.pad-text { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.pad-text textarea { flex: 1; min-height: 0; width: 100%; resize: none; border: 0; outline: none; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 16px; line-height: 1.5; padding: 0.7rem 0.9rem; }
+.pad-prev { flex: 1; min-height: 0; overflow: auto; padding: 0.7rem 0.9rem; font-family: var(--font-serif); border-top: 1px solid var(--border); }
+.pad-prev p { margin: 0 0 0.6rem; white-space: pre-wrap; }
+.pad-foot { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0.8rem; font-size: 0.72rem; color: var(--text-muted); }
+.pad-pages { max-height: 46vh; overflow: auto; }
+.pad-pages a, .pad-pages button.row { display: flex; width: 100%; text-align: left; gap: 0.5rem; padding: 0.6rem 0.3rem; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.92rem; line-height: 1.3; }
+.pad-pages .meta { color: var(--text-muted); font-size: 0.78rem; margin-left: auto; flex: none; }
+@media (min-width: 1100px) {
+  .pad { left: auto; right: 0; top: var(--bar-h); bottom: 0; height: auto !important; width: min(460px, 40vw); border-radius: 0; border-top: 0; border-left: 1px solid var(--rule); transform: translateX(104%); }
+  .pad.open { transform: none; }
+  .pad-grip { display: none; }
+  .pad-head { padding-top: 0.5rem; }
+}
+.backpill { position: fixed; z-index: 34; left: 12px; bottom: calc(var(--tab-h) + var(--pad-h) + env(safe-area-inset-bottom, 0px) + 12px); max-width: calc(100vw - 24px); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 0.55rem 0.95rem; box-shadow: 0 3px 12px rgba(0,0,0,0.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1100px) { .backpill { left: 326px; bottom: 16px; } }
+.toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--tab-h) + 18px); transform: translateX(-50%); background: var(--ink); color: var(--bg); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90vw; text-align: center; }
+.toast.on { opacity: 1; }
+
+@media (max-width: 520px) {
+  :root { --fs: 16px; }
+  h1 { font-size: 1.6rem; }
+  .ch-head h2 { font-size: 1.36rem; }
+  .box { padding: 0.6rem 0.75rem 0.65rem; }
+  .content ul, .content ol { padding-left: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/KaTeX_Main-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/KaTeX_Math-Italic.woff2">
+<link rel="stylesheet" href="katex.css" media="print" onload="this.media='all';window.__kcss=1">
+</head>
+<body>
+<header class="appbar">
+  <button class="ib menu" type="button" data-act="menu" aria-label="Open the contents"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="where" id="where" href="#start"><span class="k" id="where-k">Study guide</span><span class="t" id="where-t">From Matrix Calculus to Deep Learning Theory</span></a>
+  <a class="ib desk" id="bar-prev" href="#start" aria-label="Previous module"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="ib desk" id="bar-next" href="#start" aria-label="Next module"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  <button class="ib" type="button" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button class="ib desk" type="button" data-act="pad" aria-label="Open or close the memo pad"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></button>
+  <button class="ib" type="button" data-act="settings" aria-label="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  <div class="readbar" id="readbar"></div>
+</header>
+
+<div class="layout">
+<nav class="drawer" id="drawer" aria-label="Contents">
+  <div class="drawer-head"><span class="ttl">Contents</span><button class="ib" type="button" data-act="close" aria-label="Close the contents"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer-body toc">
+    <div class="toc-quick"><a href="#start">Home</a><a href="#appA">Formula sheet</a></div>
+<a class="ch" data-ch="intro" href="#intro"><span class="n">•</span><span class="s">Start here</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">I</span>Foundations</div>
+<a class="ch" data-ch="m0" href="#m0"><span class="n">0</span><span class="s">Toolkit</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lsp" href="#lsp"><span class="n">1</span><span class="s">Spectral theory</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lnm" href="#lnm"><span class="n">2</span><span class="s">Norms and conditioning</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lpd" href="#lpd"><span class="n">3</span><span class="s">Semidefinite matrices</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">II</span>Derivatives</div>
+<a class="ch" data-ch="m1" href="#m1"><span class="n">4</span><span class="s">Linearization</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m2" href="#m2"><span class="n">5</span><span class="s">Linear operators</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m3" href="#m3"><span class="n">6</span><span class="s">vec and Kronecker</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m4" href="#m4"><span class="n">7</span><span class="s">Finite differences</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m5" href="#m5"><span class="n">8</span><span class="s">General vector spaces</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m6" href="#m6"><span class="n">9</span><span class="s">Newton and adjoints</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m7" href="#m7"><span class="n">10</span><span class="s">det and inverse</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m8" href="#m8"><span class="n">11</span><span class="s">Automatic differentiation</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">III</span>Curvature and spectra</div>
+<a class="ch" data-ch="m12" href="#m12"><span class="n">12</span><span class="s">Second derivatives</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="ad2" href="#ad2"><span class="n">13</span><span class="s">Curvature at scale</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m13" href="#m13"><span class="n">14</span><span class="s">Eigenproblems</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="mf" href="#mf"><span class="n">15</span><span class="s">Matrix functions</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m14" href="#m14"><span class="n">16</span><span class="s">Custom rules</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">IV</span>Through programs</div>
+<a class="ch" data-ch="m9" href="#m9"><span class="n">17</span><span class="s">ODE sensitivities</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m10" href="#m10"><span class="n">18</span><span class="s">Functions as inputs</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="m11" href="#m11"><span class="n">19</span><span class="s">Random functions</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dopt" href="#dopt"><span class="n">20</span><span class="s">Through optimization</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="smo" href="#smo"><span class="n">21</span><span class="s">Smoothing</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">V</span>Optimization</div>
+<a class="ch" data-ch="gd" href="#gd"><span class="n">22</span><span class="s">Gradient descent</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="sgd" href="#sgd"><span class="n">23</span><span class="s">SGD</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="nsm" href="#nsm"><span class="n">24</span><span class="s">Nonsmooth methods</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="acc" href="#acc"><span class="n">25</span><span class="s">Acceleration and Newton</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">VI</span>Mathematical statistics</div>
+<a class="ch" data-ch="st-lik" href="#st-lik"><span class="n">26</span><span class="s">Likelihood and Cramér-Rao</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="st-exp" href="#st-exp"><span class="n">27</span><span class="s">Exponential families, GLMs</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="st-gauss" href="#st-gauss"><span class="n">28</span><span class="s">Gaussian calculus</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="st-asym" href="#st-asym"><span class="n">29</span><span class="s">Large-sample theory</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="st-multi" href="#st-multi"><span class="n">30</span><span class="s">PCA and latent variables</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">VII</span>High-dimensional probability</div>
+<a class="ch" data-ch="conc" href="#conc"><span class="n">31</span><span class="s">Concentration</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="rmat" href="#rmat"><span class="n">32</span><span class="s">Random matrices</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lieb" href="#lieb"><span class="n">33</span><span class="s">Lieb&#x27;s theorem</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="mcon" href="#mcon"><span class="n">34</span><span class="s">Matrix concentration</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">VIII</span>Learning theory</div>
+<a class="ch" data-ch="ls" href="#ls"><span class="n">35</span><span class="s">Least squares</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="gen" href="#gen"><span class="n">36</span><span class="s">Generalization</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lt-margin" href="#lt-margin"><span class="n">37</span><span class="s">Margins and PAC-Bayes</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lt-stab" href="#lt-stab"><span class="n">38</span><span class="s">Stability of SGD</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="lt-rd" href="#lt-rd"><span class="n">39</span><span class="s">Random design, Chernoff</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="kern" href="#kern"><span class="n">40</span><span class="s">Kernels and NTK</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r">IX</span>Deep learning theory</div>
+<a class="ch" data-ch="dl-layers" href="#dl-layers"><span class="n">41</span><span class="s">Backprop through layers</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-attn" href="#dl-attn"><span class="n">42</span><span class="s">Attention, transformers</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-init" href="#dl-init"><span class="n">43</span><span class="s">Initialization</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-linear" href="#dl-linear"><span class="n">44</span><span class="s">Linear networks</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-ntk" href="#dl-ntk"><span class="n">45</span><span class="s">Tangent kernels</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-curv" href="#dl-curv"><span class="n">46</span><span class="s">Sharpness, preconditioning</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="dl-gen" href="#dl-gen"><span class="n">47</span><span class="s">Flows and diffusion</span><span class="ok">✓</span></a>
+<div class="toc-part"><span class="r"></span>Epilogue and appendices</div>
+<a class="ch" data-ch="next" href="#next"><span class="n">E</span><span class="s">Where next</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="appA" href="#appA"><span class="n">A</span><span class="s">Formula sheet</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="appB" href="#appB"><span class="n">B</span><span class="s">Reading notes</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="appC" href="#appC"><span class="n">C</span><span class="s">Python toolkit</span><span class="ok">✓</span></a>
+<a class="ch" data-ch="appD" href="#appD"><span class="n">D</span><span class="s">Sources</span><span class="ok">✓</span></a>
+  </div>
+</nav>
+<main id="view">
+<div class="home" id="home">
+<header class="hero">
+  <div class="kicker">A study guide to the mathematics of machine learning</div>
+  <h1>From Matrix Calculus to Deep Learning Theory</h1>
+  <p class="sub">A self-study course that starts from one idea, the derivative as a linear map, and carries it through optimization, probability, mathematical statistics, learning theory and the theory of deep learning. Every theorem has its proof and every problem has a full solution.</p>
+  <div class="cta">
+    <a class="btn primary" id="resume" href="#start" hidden>Continue</a>
+    <a class="btn primary" id="begin" href="#intro">Start here</a>
+    <button class="btn" type="button" data-act="search">Search the guide</button>
+  </div>
+</header>
+<div class="stats">
+  <div><b>48</b><span>modules in 9 parts</span></div>
+  <div><b>337</b><span>theorems, lemmas and corollaries</span></div>
+  <div><b>185</b><span>worked examples</span></div>
+  <div><b>445</b><span>problems with full solutions</span></div>
+  <div><b id="stat-done">0</b><span>modules you finished</span></div>
+  <div><b id="stat-solved">0</b><span>problems you marked solved</span></div>
+</div>
+
+<h2 id="using">Finding your way</h2>
+<ul>
+  <li><strong>Contents</strong> opens the list of every module and, for the module you are reading, its sections.</li>
+  <li><strong>Search</strong> finds any theorem, definition, example or problem by name, and can search the full text.</li>
+  <li><strong>Tap a reference</strong> such as a theorem number to read that result in a panel without losing your place.</li>
+  <li><strong>The memo pad</strong> gives every problem and every module its own page for handwriting or typing. Notes are saved in this browser on this device.</li>
+  <li><strong>Marks</strong>: tick problems as solved and modules as finished. The contents show your marks.</li>
+</ul>
+
+<h2 id="areas">Applications by area</h2>
+<p>Examples, theorems and problems that belong to one of the three application areas carry a tag. Open the full list for an area:</p>
+<div class="cta">
+  <button class="btn" type="button" data-act="areas" data-area-open="stat">Statistics · 152 items</button>
+  <button class="btn" type="button" data-act="areas" data-area-open="slt">Learning theory · 81 items</button>
+  <button class="btn" type="button" data-act="areas" data-area-open="dl">Deep learning · 158 items</button>
+</div>
+
+<h2 id="contents">Contents</h2>
+<details class="partcard" open id="part-found"><summary><span class="pn">Part I</span><span class="pt">Foundations: The Linear Algebra Behind the Calculus</span><span class="pc">4 modules</span></summary><div class="pbody"><p>Every derivative in this course is a linear map, and most of the objects we differentiate are matrices. This part collects the linear algebra that the later parts lean on: how a matrix acts (eigenvalues, the spectral theorem and the singular value decomposition), how big it is (norms and condition numbers), and when it is "positive" (semidefinite matrices, Schur complements and the Loewner order). Each result is proved, because the proofs are themselves the techniques used later.</p>
+<p>If your linear algebra is fresh, read <a class="ref" href="#m0">Module 0</a> and skim the rest, returning when a later module points back here.</p><ol class="modlist"><li><a data-ch="m0" href="#m0"><span class="n">0</span><span class="s">Orientation and Toolkit</span><span class="ok">✓</span></a></li><li><a data-ch="lsp" href="#lsp"><span class="n">1</span><span class="s">Spectral Theory: Eigenvalues, the Spectral Theorem and the SVD</span><span class="ok">✓</span></a></li><li><a data-ch="lnm" href="#lnm"><span class="n">2</span><span class="s">Norms, Duality and Conditioning</span><span class="ok">✓</span></a></li><li><a data-ch="lpd" href="#lpd"><span class="n">3</span><span class="s">Positive Semidefinite Matrices, Schur Complements and the Loewner Order</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-deriv"><summary><span class="pn">Part II</span><span class="pt">The Derivative as a Linear Map</span><span class="pc">8 modules</span></summary><div class="pbody"><p>This is the heart of the course and follows the MIT notes chapter by chapter. A derivative is the linear operator that maps a small change of the input to the first-order change of the output. From that single definition we get gradients and Jacobians, the product and chain rules for matrices, vec and Kronecker products, gradients in any inner-product space, finite-difference checks, Newton's method, adjoint methods, the derivatives of the determinant and the inverse, and automatic differentiation in forward and reverse mode.</p><ol class="modlist"><li><a data-ch="m1" href="#m1"><span class="n">4</span><span class="s">Overview and Motivation: Derivatives as Linearization</span><span class="ok">✓</span></a></li><li><a data-ch="m2" href="#m2"><span class="n">5</span><span class="s">Derivatives as Linear Operators</span><span class="ok">✓</span></a></li><li><a data-ch="m3" href="#m3"><span class="n">6</span><span class="s">Jacobians of Matrix Functions: vec and Kronecker Products</span><span class="ok">✓</span></a></li><li><a data-ch="m4" href="#m4"><span class="n">7</span><span class="s">Finite-Difference Approximations</span><span class="ok">✓</span></a></li><li><a data-ch="m5" href="#m5"><span class="n">8</span><span class="s">Derivatives in General Vector Spaces</span><span class="ok">✓</span></a></li><li><a data-ch="m6" href="#m6"><span class="n">9</span><span class="s">Root Finding, Optimization, and Adjoint Differentiation</span><span class="ok">✓</span></a></li><li><a data-ch="m7" href="#m7"><span class="n">10</span><span class="s">Derivatives of the Determinant and the Inverse</span><span class="ok">✓</span></a></li><li><a data-ch="m8" href="#m8"><span class="n">11</span><span class="s">Forward and Reverse-Mode Automatic Differentiation</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-curv"><summary><span class="pn">Part III</span><span class="pt">Curvature, Spectra and Matrix Functions</span><span class="pc">5 modules</span></summary><div class="pbody"><p>First derivatives tell us which way is downhill. Second derivatives tell us how the slope itself changes, which is what Newton-type methods and every curvature-aware algorithm need. This part studies Hessians as bilinear maps, shows how to use them at scale without ever forming them (Hessian-vector products, Gauss-Newton and Fisher matrices, randomized trace estimators), then differentiates spectral objects: eigenvalues, eigenvectors, singular values and general matrix functions such as the exponential, the square root and the logarithm. It ends with custom differentiation rules, complex variables and matrix factorizations.</p><ol class="modlist"><li><a data-ch="m12" href="#m12"><span class="n">12</span><span class="s">Second Derivatives, Bilinear Maps, and Hessians</span><span class="ok">✓</span></a></li><li><a data-ch="ad2" href="#ad2"><span class="n">13</span><span class="s">Curvature at Scale: Hessian-Vector Products, Gauss-Newton, Fisher and Randomized Estimators</span><span class="ok">✓</span></a></li><li><a data-ch="m13" href="#m13"><span class="n">14</span><span class="s">Derivatives of Eigenproblems</span><span class="ok">✓</span></a></li><li><a data-ch="mf" href="#mf"><span class="n">15</span><span class="s">Matrix Functions, Their Derivatives, and Operator Inequalities</span><span class="ok">✓</span></a></li><li><a data-ch="m14" href="#m14"><span class="n">16</span><span class="s">Custom Rules, Complex Variables, and Factorizations</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-prog"><summary><span class="pn">Part IV</span><span class="pt">Differentiating Through Programs</span><span class="pc">5 modules</span></summary><div class="pbody"><p>Real models contain solvers. A loss may depend on the solution of a differential equation, on a function chosen by a variational principle, on a random simulation, on the solution of an inner optimization problem, or on a discrete choice such as an argmax. This part shows how the same linear-operator view differentiates through each of these, and how to smooth programs whose derivatives are zero or undefined.</p><ol class="modlist"><li><a data-ch="m9" href="#m9"><span class="n">17</span><span class="s">Differentiating Solutions of ODEs</span><span class="ok">✓</span></a></li><li><a data-ch="m10" href="#m10"><span class="n">18</span><span class="s">Calculus of Variations: Functions as Inputs</span><span class="ok">✓</span></a></li><li><a data-ch="m11" href="#m11"><span class="n">19</span><span class="s">Derivatives of Random Functions</span><span class="ok">✓</span></a></li><li><a data-ch="dopt" href="#dopt"><span class="n">20</span><span class="s">Differentiating Through Optimization</span><span class="ok">✓</span></a></li><li><a data-ch="smo" href="#smo"><span class="n">21</span><span class="s">Smoothing: Convex Conjugates, Soft Maxima and Perturbations</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-opt"><summary><span class="pn">Part V</span><span class="pt">Optimization With Derivatives</span><span class="pc">4 modules</span></summary><div class="pbody"><p>Gradients are computed in order to be used. This part proves how fast first-order and second-order methods converge, and why. We meet the three properties that control everything, smoothness, convexity and strong convexity (with the Polyak-Lojasiewicz condition as a nonconvex substitute), then analyze gradient descent, stochastic gradient descent, subgradient, proximal and mirror descent methods, acceleration, lower bounds, and Newton's method. Each rate comes with a short complete proof.</p><ol class="modlist"><li><a data-ch="gd" href="#gd"><span class="n">22</span><span class="s">Smoothness, Convexity and Gradient Descent</span><span class="ok">✓</span></a></li><li><a data-ch="sgd" href="#sgd"><span class="n">23</span><span class="s">Stochastic Gradient Descent</span><span class="ok">✓</span></a></li><li><a data-ch="nsm" href="#nsm"><span class="n">24</span><span class="s">Nonsmooth Optimization: Subgradients, Proximal Steps and Mirror Descent</span><span class="ok">✓</span></a></li><li><a data-ch="acc" href="#acc"><span class="n">25</span><span class="s">Acceleration, Lower Bounds and Newton&#x27;s Method</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-stat"><summary><span class="pn">Part VI</span><span class="pt">Mathematical Statistics With Matrix Calculus</span><span class="pc">5 modules</span></summary><div class="pbody"><p>Statistics is where matrix calculus pays for itself. A likelihood is a function of parameters, so its gradient (the score), its Hessian (the information) and its behavior under reparameterization are exactly the objects of Parts II and III. This part derives the classical theory in matrix form: the Cramér-Rao bound as a Schur complement, exponential families through the derivatives of one convex function, Gaussian models through completing the square, large-sample theory through first-order expansion, and principal components and latent variable models through eigenvalues and the EM algorithm.</p><ol class="modlist"><li><a data-ch="st-lik" href="#st-lik"><span class="n">26</span><span class="s">Likelihood, Score and the Cramér-Rao Bound</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="st-exp" href="#st-exp"><span class="n">27</span><span class="s">Exponential Families and Generalized Linear Models</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="st-gauss" href="#st-gauss"><span class="n">28</span><span class="s">Gaussian Calculus: Conditioning, Bayes and Stein&#x27;s Identity</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="st-asym" href="#st-asym"><span class="n">29</span><span class="s">Large-Sample Theory: Delta Method, M-Estimators and the Sandwich</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="st-multi" href="#st-multi"><span class="n">30</span><span class="s">Multivariate Analysis: Covariance, PCA and Latent Variable Models</span><span class="new">New</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-prob"><summary><span class="pn">Part VII</span><span class="pt">Randomness in High Dimensions</span><span class="pc">4 modules</span></summary><div class="pbody"><p>Stochastic gradients, random projections, sketches and random features all replace an exact matrix computation by a random one. Whether that is safe depends on concentration: sums of many independent pieces are, with overwhelming probability, close to their mean. This part proves the scalar inequalities (Hoeffding, Bernstein, sub-Gaussian bounds), applies them to random vectors and matrices (norms, nets, Johnson-Lindenstrauss, covariance estimation), and then lifts them to sums of random matrices. The matrix version needs a genuinely deep fact, Lieb's concavity theorem, which we prove in full with the matrix calculus of the earlier parts.</p><ol class="modlist"><li><a data-ch="conc" href="#conc"><span class="n">31</span><span class="s">Concentration Inequalities</span><span class="ok">✓</span></a></li><li><a data-ch="rmat" href="#rmat"><span class="n">32</span><span class="s">Random Vectors, Random Matrices and Random Projections</span><span class="ok">✓</span></a></li><li><a data-ch="lieb" href="#lieb"><span class="n">33</span><span class="s">Lieb&#x27;s Concavity Theorem, With a Complete Proof</span><span class="ok">✓</span></a></li><li><a data-ch="mcon" href="#mcon"><span class="n">34</span><span class="s">Matrix Concentration: Sums of Random Matrices</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-learn"><summary><span class="pn">Part VIII</span><span class="pt">Statistical Learning Theory</span><span class="pc">6 modules</span></summary><div class="pbody"><p>This part asks why a model fitted to a sample works on new data. Least squares and ridge regression are analyzed exactly with traces and Schur complements, which leads to the double descent curve. Generalization bounds come from concentration, Rademacher complexity, margins, PAC-Bayes arguments and algorithmic stability. Matrix concentration handles random designs and spectral estimation. Kernels, random features and the neural tangent kernel connect wide networks to linear models through linearization, the first idea of the course.</p><ol class="modlist"><li><a data-ch="ls" href="#ls"><span class="n">35</span><span class="s">Least Squares and Ridge Regression, Exactly</span><span class="ok">✓</span></a></li><li><a data-ch="gen" href="#gen"><span class="n">36</span><span class="s">Generalization: Empirical Risk Minimization and Rademacher Complexity</span><span class="ok">✓</span></a></li><li><a data-ch="lt-margin" href="#lt-margin"><span class="n">37</span><span class="s">Margins, Surrogate Losses and PAC-Bayes Bounds</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="lt-stab" href="#lt-stab"><span class="n">38</span><span class="s">Algorithmic Stability and the Generalization of SGD</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="lt-rd" href="#lt-rd"><span class="n">39</span><span class="s">Random Design, Matrix Chernoff and Spectral Estimation</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="kern" href="#kern"><span class="n">40</span><span class="s">Kernels, Random Features and Wide Networks</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open id="part-deep"><summary><span class="pn">Part IX</span><span class="pt">Theory of Deep Learning</span><span class="pc">7 modules</span></summary><div class="pbody"><p>The last part turns the course's tools on neural networks themselves. It derives backpropagation for the layers used in practice, including attention, then studies what happens at initialization, how linear networks learn and which solutions gradient descent selects, when wide networks behave like kernel methods, how curvature and step size interact, and how flows, score matching and diffusion models rest on Jacobians, traces and Gaussian calculus. Proved statements are separated from heuristics and from empirical observations.</p><ol class="modlist"><li><a data-ch="dl-layers" href="#dl-layers"><span class="n">41</span><span class="s">Backpropagation Through Standard Layers</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-attn" href="#dl-attn"><span class="n">42</span><span class="s">Attention and Transformers in Matrix Form</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-init" href="#dl-init"><span class="n">43</span><span class="s">Signal Propagation, Initialization and Normalization</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-linear" href="#dl-linear"><span class="n">44</span><span class="s">Linear Networks: Dynamics, Conservation Laws and Implicit Bias</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-ntk" href="#dl-ntk"><span class="n">45</span><span class="s">Wide Networks: Tangent Kernels, Lazy Training and the PL Condition</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-curv" href="#dl-curv"><span class="n">46</span><span class="s">Curvature of the Loss: Sharpness, Stability and Preconditioning</span><span class="new">New</span><span class="ok">✓</span></a></li><li><a data-ch="dl-gen" href="#dl-gen"><span class="n">47</span><span class="s">Generative Models: Flows, Score Matching and Diffusion</span><span class="new">New</span><span class="ok">✓</span></a></li></ol></div></details>
+<details class="partcard" open><summary><span class="pn">After</span><span class="pt">Epilogue and appendices</span><span class="pc"></span></summary><div class="pbody"><ol class="modlist"><li><a data-ch="next" href="#next"><span class="n">E</span><span class="s">Where to Go Next</span><span class="ok">✓</span></a></li><li><a data-ch="appA" href="#appA"><span class="n">A</span><span class="s">Formula Sheet</span><span class="ok">✓</span></a></li><li><a data-ch="appB" href="#appB"><span class="n">B</span><span class="s">Reading Notes on the MIT Notes</span><span class="ok">✓</span></a></li><li><a data-ch="appC" href="#appC"><span class="n">C</span><span class="s">A Small Python Toolkit</span><span class="ok">✓</span></a></li><li><a data-ch="appD" href="#appD"><span class="n">D</span><span class="s">Sources and How They Map to the Modules</span><span class="ok">✓</span></a></li></ol></div></details>
+</div>
+
+<article id="chapter" hidden></article>
+</main>
+</div>
+
+<nav class="tabbar" aria-label="Quick actions">
+  <a id="tab-prev" href="#start"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Previous</a>
+  <button type="button" data-act="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Contents</button>
+  <button type="button" data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search</button>
+  <button type="button" data-act="pad" id="tab-pad"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg>Memo pad</button>
+  <a id="tab-next" href="#start"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>Next</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="search" aria-label="Search">
+  <form class="search-in" id="search-form"><label class="sr" for="q">Search the guide</label><input id="q" type="search" placeholder="Search theorems, examples, problems" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="ib" type="button" data-act="close" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="filters">
+    <button class="btn small" type="button" data-kind="all" aria-pressed="true">All</button>
+    <button class="btn small" type="button" data-kind="M" aria-pressed="false">Modules</button>
+    <button class="btn small" type="button" data-kind="T" aria-pressed="false">Theorems</button>
+    <button class="btn small" type="button" data-kind="D" aria-pressed="false">Definitions</button>
+    <button class="btn small" type="button" data-kind="E" aria-pressed="false">Examples</button>
+    <button class="btn small" type="button" data-kind="P" aria-pressed="false">Problems</button>
+  </div>
+  <div class="filters">
+    <button class="btn small" type="button" data-area-f="stat" aria-pressed="false">Statistics</button>
+    <button class="btn small" type="button" data-area-f="slt" aria-pressed="false">Learning theory</button>
+    <button class="btn small" type="button" data-area-f="dl" aria-pressed="false">Deep learning</button>
+  </div>
+  <div class="sheet-body">
+    <ul class="results" id="results"></ul>
+    <div id="fulltext" hidden><p class="hintline"><button class="btn small" type="button" data-act="fulltext">Search inside the full text of every module</button> <span id="ft-status"></span></p></div>
+  </div>
+</section>
+
+<section class="sheet" id="settings" aria-label="Display settings">
+  <div class="sheet-head"><span class="ttl">Display</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="setrow"><span class="lab">Theme</span><span class="seg"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></span></div>
+    <div class="setrow"><span class="lab">Text size</span><span class="seg"><button type="button" data-size-set="-1">Small</button><button type="button" data-size-set="0">Normal</button><button type="button" data-size-set="1">Large</button><button type="button" data-size-set="2">Larger</button></span></div>
+    <div class="setrow"><span class="lab">Progress marks<small>Finished modules and solved problems are remembered in this browser. Your memo pad notes are kept separately.</small></span><button class="btn small" type="button" data-act="reset">Erase progress marks</button></div>
+  </div>
+</section>
+
+<section class="sheet peek" id="peek" aria-label="Referenced result">
+  <div class="sheet-head"><span class="ttl" id="peek-title"></span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body"><div id="peek-body"></div><p><a class="btn small" id="peek-go" href="#start">Open it</a></p></div>
+</section>
+
+<section class="sheet" id="padlist" aria-label="Your memo pad pages">
+  <div class="sheet-head"><span class="ttl">Your memo pad pages</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body" id="padlist-body"></div>
+</section>
+
+<section class="pad" id="pad" aria-label="Memo pad" aria-hidden="true">
+  <div class="pad-grip" id="pad-grip" aria-hidden="true"></div>
+  <div class="pad-head">
+    <button class="pad-title" id="pad-title" type="button" aria-label="Choose a memo pad page">Scratch pad</button>
+    <span class="seg"><button type="button" data-mode="draw" aria-pressed="true">Write</button><button type="button" data-mode="type" aria-pressed="false">Type</button></span>
+    <button class="ib" type="button" id="pad-size" aria-label="Make the pad taller or shorter"><svg viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button>
+    <button class="ib" type="button" id="pad-close" aria-label="Close the memo pad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="pad-tools" id="pad-tools-draw">
+    <button class="tb" type="button" data-tool="pen" aria-pressed="true" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg></button>
+    <button class="tb" type="button" data-tool="eraser" aria-pressed="false" aria-label="Eraser, removes whole strokes"><svg viewBox="0 0 24 24"><path d="M8 19h11M5.5 15.5l8-8 5 5-6.5 6.5H8l-2.500-2.500a1 1 0 0 1 0-1z"/></svg></button>
+    <button class="tb" type="button" data-tool="hand" aria-pressed="false" aria-label="Move the page"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3"/></svg></button>
+    <span class="sep"></span>
+    <button class="sw" type="button" data-color="0" aria-pressed="true" aria-label="Black or white ink" style="background:var(--ink)"></button>
+    <button class="sw" type="button" data-color="1" aria-pressed="false" aria-label="Blue ink" style="background:#2f6fe4"></button>
+    <button class="sw" type="button" data-color="2" aria-pressed="false" aria-label="Red ink" style="background:#d6453d"></button>
+    <button class="sw" type="button" data-color="3" aria-pressed="false" aria-label="Green ink" style="background:#1f9d55"></button>
+    <span class="sep"></span>
+    <button class="tb" type="button" data-width="5" aria-pressed="true" aria-label="Fine line">Fine</button>
+    <button class="tb" type="button" data-width="10" aria-pressed="false" aria-label="Bold line">Bold</button>
+    <span class="sep"></span>
+    <button class="tb" type="button" id="pad-undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2"/></svg></button>
+    <button class="tb" type="button" id="pad-redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H10a5 5 0 0 0 0 10h2"/></svg></button>
+    <button class="tb" type="button" id="pad-up" aria-label="Scroll the pad up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="tb" type="button" id="pad-down" aria-label="Scroll the pad down for more room"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="tb" type="button" id="pad-grid" aria-pressed="true" aria-label="Ruled lines">Lines</button>
+    <button class="tb" type="button" id="pad-clear">Clear</button>
+  </div>
+  <div class="pad-tools" id="pad-tools-type" hidden>
+    <button class="tb" type="button" id="pad-preview" aria-pressed="false">Preview math</button>
+    <button class="tb" type="button" id="pad-copy">Copy text</button>
+    <button class="tb" type="button" id="pad-clear2" onclick="document.getElementById('pad-clear').click()">Clear</button>
+  </div>
+  <div class="pad-body">
+    <div id="pad-draw"><canvas class="pad-canvas" id="pad-canvas"></canvas></div>
+    <div class="pad-text" id="pad-type" hidden><label class="sr" for="pad-ta">Typed notes</label><textarea id="pad-ta" placeholder="Type your working here. Math between $ signs is shown when you turn on Preview math, for example $\nabla f = A^T(Ax-b)$." spellcheck="false" autocapitalize="off"></textarea><div class="pad-prev" id="pad-prev" hidden></div></div>
+  </div>
+  <div class="pad-foot"><span id="pad-pos"></span><span id="pad-saved">Notes stay on this device</span></div>
+</section>
+<button class="backpill" id="backpill" type="button" hidden>Back</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="guide-data" type="application/json">{"single":false,"macros":{"\\norm":"\\lVert #1\\rVert","\\E":"\\mathbb{E}","\\tr":"\\operatorname{tr}","\\eps":"\\varepsilon","\\ip":"\\langle #1,\\,#2\\rangle","\\diag":"\\operatorname{diag}","\\vecc":"\\operatorname{vec}","\\Var":"\\operatorname{Var}","\\sgn":"\\operatorname{sign}","\\adj":"\\operatorname{adj}","\\cof":"\\operatorname{cofactor}","\\sym":"\\operatorname{sym}","\\C":"\\mathbb{C}","\\Cov":"\\operatorname{Cov}","\\KL":"\\operatorname{KL}","\\rank":"\\operatorname{rank}","\\softmax":"\\operatorname{softmax}","\\LSE":"\\operatorname{LSE}","\\argmin":"\\operatorname*{arg\\,min}","\\argmax":"\\operatorname*{arg\\,max}","\\Prob":"P","\\Normal":"N"},"areas":{"stat":"Statistics","slt":"Learning theory","dl":"Deep learning"},"parts":[{"id":"part-found","r":"I","t":"Foundations: The Linear Algebra Behind the Calculus","s":"Foundations"},{"id":"part-deriv","r":"II","t":"The Derivative as a Linear Map","s":"Derivatives"},{"id":"part-curv","r":"III","t":"Curvature, Spectra and Matrix Functions","s":"Curvature and spectra"},{"id":"part-prog","r":"IV","t":"Differentiating Through Programs","s":"Through programs"},{"id":"part-opt","r":"V","t":"Optimization With Derivatives","s":"Optimization"},{"id":"part-stat","r":"VI","t":"Mathematical Statistics With Matrix Calculus","s":"Mathematical statistics"},{"id":"part-prob","r":"VII","t":"Randomness in High Dimensions","s":"High-dimensional probability"},{"id":"part-learn","r":"VIII","t":"Statistical Learning Theory","s":"Learning theory"},{"id":"part-deep","r":"IX","t":"Theory of Deep Learning","s":"Deep learning theory"}],"ch":[{"id":"intro","k":"f","l":"Start here","t":"Start Here: One Idea and How to Use This Course","s":"Start here","p":-1,"secs":[["first-calculation","A prediction, a loss, and one changed coefficient"],["parts-overview","The nine parts"],["how-to-use","How to use this course"],["prereq","What you need before starting"],["paths","Suggested routes"]],"np":0},{"id":"m0","k":"m","l":"Module 0","t":"Orientation and Toolkit","s":"Toolkit","p":0,"secs":[["m0-notation","Notation at a glance"],["m0-shapes","What shape is a derivative?"],["m0-algebra","Four algebra facts that do most of the work"],["m0-littleo","Little-o bookkeeping"],["m0-practice","Practice problems"]],"np":11},{"id":"lsp","k":"m","l":"Module 1","t":"Spectral Theory: Eigenvalues, the Spectral Theorem and the SVD","s":"Spectral theory","p":0,"secs":[["lsp-eig","Eigenvalues and triangular forms"],["lsp-normal","Normal matrices and the spectral theorem"],["lsp-var","Eigenvalues as optimization problems"],["lsp-svd","The singular value decomposition"],["lsp-trace","Trace inequalities"],["lsp-practice","Practice problems"]],"np":13},{"id":"lnm","k":"m","l":"Module 2","t":"Norms, Duality and Conditioning","s":"Norms and conditioning","p":0,"secs":[["lnm-vec","Vector norms and Hölder's inequality"],["lnm-dual","Dual norms"],["lnm-matrix","Matrix norms"],["lnm-radius","Spectral radius and powers of a matrix"],["lnm-neumann","The Neumann series and perturbed inverses"],["lnm-cond","Condition numbers"],["lnm-loc","Where are the eigenvalues of a non-symmetric matrix?"],["lnm-practice","Practice problems"]],"np":13},{"id":"lpd","k":"m","l":"Module 3","t":"Positive Semidefinite Matrices, Schur Complements and the Loewner Order","s":"Semidefinite matrices","p":0,"secs":[["lpd-def","Definitions and characterizations"],["lpd-schur","Schur complements and Cholesky"],["lpd-loewner","The Loewner order"],["lpd-products","Hadamard products and determinant inequalities"],["lpd-practice","Practice problems"]],"np":8},{"id":"m1","k":"m","l":"Module 4","t":"Overview and Motivation: Derivatives as Linearization","s":"Linearization","p":1,"secs":[["m1-why","Why go beyond vector calculus?"],["m1-linearization","The derivative is a linearization"],["m1-product","The product rule survives, with the order kept"],["m1-practice","Practice problems"]],"np":11},{"id":"m2","k":"m","l":"Module 5","t":"Derivatives as Linear Operators","s":"Linear operators","p":1,"secs":[["m2-def","The definition"],["m2-linear","Linear operators, and what is not one"],["m2-directional","Directional derivatives"],["m2-scalar","Scalar-valued functions: the gradient"],["m2-jacobian","Vector-valued functions: the Jacobian"],["m2-rules","Sum, product and chain rules"],["m2-cost","The order of multiplication sets the cost"],["m2-matrix","Beyond multivariable calculus: matrix functions"],["m2-practice","Practice problems"]],"np":13},{"id":"m3","k":"m","l":"Module 6","t":"Jacobians of Matrix Functions: vec and Kronecker Products","s":"vec and Kronecker","p":1,"secs":[["m3-operators","Derivatives of matrix functions are operators on matrices"],["m3-vec","Vectorization and the 2 by 2 example"],["m3-kron","Kronecker products"],["m3-algebra","The algebra of Kronecker products"],["m3-commutation","The commutation matrix"],["m3-cost","Kronecker products are a concept, rarely an algorithm"],["m3-practice","Practice problems"]],"np":11},{"id":"m4","k":"m","l":"Module 7","t":"Finite-Difference Approximations","s":"Finite differences","p":1,"secs":[["m4-why","Approximate derivatives: last resort, first check"],["m4-truncation","Truncation error and order of accuracy"],["m4-roundoff","Roundoff, and the best step size"],["m4-better","Doing better: Richardson extrapolation and the complex step"],["m4-highdim","High dimensions"],["m4-practice","Practice problems"]],"np":13},{"id":"m5","k":"m","l":"Module 8","t":"Derivatives in General Vector Spaces","s":"General vector spaces","p":1,"secs":[["m5-ip","Inner products and the Cauchy-Schwarz inequality"],["m5-riesz","The gradient, defined by Riesz representation"],["m5-frobenius","Matrix gradients with the Frobenius inner product"],["m5-sym","Gradients on a constrained space: symmetric matrices"],["m5-norms","Norms, Banach spaces and the Fréchet derivative"],["m5-practice","Practice problems"]],"np":13},{"id":"m6","k":"m","l":"Module 9","t":"Root Finding, Optimization, and Adjoint Differentiation","s":"Newton and adjoints","p":1,"secs":[["m6-newton","Newton's method"],["m6-newton-nd","Newton's method in several variables"],["m6-opt","Gradient-based optimization"],["m6-adjoint","The adjoint method"],["m6-implicit","Nonlinear equations and the implicit function theorem"],["m6-practice","Practice problems"]],"np":11},{"id":"m7","k":"m","l":"Module 10","t":"Derivatives of the Determinant and the Inverse","s":"det and inverse","p":1,"secs":[["m7-jacobi","The gradient of the determinant"],["m7-log","The logarithmic derivative and its uses"],["m7-inverse","The inverse: operator, Jacobian, and exact updates"],["m7-apps","Applications"],["m7-practice","Practice problems"]],"np":13},{"id":"m8","k":"m","l":"Module 11","t":"Forward and Reverse-Mode Automatic Differentiation","s":"Automatic differentiation","p":1,"secs":[["m8-what","What AD is, and what it is not"],["m8-dual","Forward mode with dual numbers"],["m8-graph","Computational graphs: forward and reverse"],["m8-choose","Forward or reverse?"],["m8-fwdrev","Forward over reverse: second derivatives"],["m8-practice","Practice problems"]],"np":12},{"id":"m12","k":"m","l":"Module 12","t":"Second Derivatives, Bilinear Maps, and Hessians","s":"Second derivatives","p":2,"secs":[["m12-hessian","The Hessian of a scalar function"],["m12-bilinear","Second derivatives in general: bilinear maps"],["m12-quadratic","Quadratic approximation and polarization"],["m12-opt","Hessians in optimization"],["m12-classify","Minima, maxima and saddle points"],["m12-practice","Practice problems"]],"np":13},{"id":"ad2","k":"m","l":"Module 13","t":"Curvature at Scale: Hessian-Vector Products, Gauss-Newton, Fisher and Randomized Estimators","s":"Curvature at scale","p":2,"secs":[["ad2-hvp","Hessian-vector products"],["ad2-gn","Gauss-Newton matrices"],["ad2-fisher","The Fisher information matrix"],["ad2-random","Randomized estimators"],["ad2-memory","Memory: checkpointing"],["ad2-practice","Practice problems"]],"np":8},{"id":"m13","k":"m","l":"Module 14","t":"Derivatives of Eigenproblems","s":"Eigenproblems","p":2,"secs":[["m13-sphere","Differentiating on the unit sphere"],["m13-orth","Differentiating on orthogonal matrices"],["m13-eig","Derivatives of symmetric eigenvalues and eigenvectors"],["m13-spectral","Spectral functions and singular values"],["m13-trouble","Where smoothness fails"],["m13-practice","Practice problems"]],"np":9},{"id":"mf","k":"m","l":"Module 15","t":"Matrix Functions, Their Derivatives, and Operator Inequalities","s":"Matrix functions","p":2,"secs":[["mf-def","Functions of a matrix"],["mf-exp","The matrix exponential and its derivative"],["mf-dk","The Daleckii-Krein formula"],["mf-trace","Trace inequalities"],["mf-op","Operator monotone and operator convex functions"],["mf-practice","Practice problems"]],"np":11},{"id":"m14","k":"m","l":"Module 16","t":"Custom Rules, Complex Variables, and Factorizations","s":"Custom rules","p":2,"secs":[["m14-rules","Custom rules for automatic differentiation"],["m14-complex","Complex variables: Wirtinger calculus"],["m14-factorizations","Derivatives of matrix factorizations"],["m14-practice","Practice problems"]],"np":10},{"id":"m9","k":"m","l":"Module 17","t":"Differentiating Solutions of ODEs","s":"ODE sensitivities","p":3,"secs":[["m9-odes","ODEs in one page"],["m9-sens","Sensitivity analysis: what we want"],["m9-forward","Forward sensitivities"],["m9-adjoint","The adjoint method for ODEs"],["m9-discrete","Discretize then differentiate: backpropagation through time"],["m9-apps","Applications: uncertainty and continuous-depth networks"],["m9-practice","Practice problems"]],"np":13},{"id":"m10","k":"m","l":"Module 18","t":"Calculus of Variations: Functions as Inputs","s":"Functions as inputs","p":3,"secs":[["m10-functionals","Functionals and their derivatives"],["m10-gradients","Gradients of functionals"],["m10-arclength","Example: the shortest curve"],["m10-el","The Euler-Lagrange equation"],["m10-examples","Classical results as \"gradient equals zero\""],["m10-practice","Practice problems"]],"np":9},{"id":"m11","k":"m","l":"Module 19","t":"Derivatives of Random Functions","s":"Random functions","p":3,"secs":[["m11-setting","Stochastic programs"],["m11-naive","The naive idea, and why it fails"],["m11-pathwise","Shared randomness and the pathwise derivative"],["m11-score","Another route: the score-function estimator"],["m11-discrete","Discrete randomness"],["m11-practice","Practice problems"]],"np":8},{"id":"dopt","k":"m","l":"Module 20","t":"Differentiating Through Optimization","s":"Through optimization","p":3,"secs":[["dopt-envelope","Differentiating an optimal value"],["dopt-argmin","Differentiating an optimal solution"],["dopt-qp","Constraints: differentiating through KKT conditions"],["dopt-unroll","Unrolling versus implicit differentiation"],["dopt-practice","Practice problems"]],"np":8},{"id":"smo","k":"m","l":"Module 21","t":"Smoothing: Convex Conjugates, Soft Maxima and Perturbations","s":"Smoothing","p":3,"secs":[["smo-conj","Convex conjugates"],["smo-max","Smoothing the max by regularization"],["smo-random","Smoothing by random perturbation"],["smo-fy","Fenchel-Young losses"],["smo-practice","Practice problems"]],"np":8},{"id":"gd","k":"m","l":"Module 22","t":"Smoothness, Convexity and Gradient Descent","s":"Gradient descent","p":4,"secs":[["gd-classes","Function classes"],["gd-lemmas","Three inequalities that do most of the work"],["gd-rates","Convergence rates of gradient descent"],["gd-quad","Quadratics: the exact picture"],["gd-practice","Practice problems"]],"np":12},{"id":"sgd","k":"m","l":"Module 23","t":"Stochastic Gradient Descent","s":"SGD","p":4,"secs":[["sgd-noise","Measuring the noise"],["sgd-rates","Convergence of SGD"],["sgd-minibatch","Minibatches"],["sgd-kaczmarz","Randomized Kaczmarz"],["sgd-practice","Practice problems"]],"np":10},{"id":"nsm","k":"m","l":"Module 24","t":"Nonsmooth Optimization: Subgradients, Proximal Steps and Mirror Descent","s":"Nonsmooth methods","p":4,"secs":[["nsm-sub","Subgradients"],["nsm-subgrad","The projected subgradient method"],["nsm-prox","Proximal operators"],["nsm-pgd","Proximal gradient descent"],["nsm-md","Mirror descent"],["nsm-practice","Practice problems"]],"np":8},{"id":"acc","k":"m","l":"Module 25","t":"Acceleration, Lower Bounds and Newton's Method","s":"Acceleration and Newton","p":4,"secs":[["acc-lower","How fast can a first-order method be?"],["acc-nesterov","Nesterov's accelerated gradient method"],["acc-hb","Momentum on quadratics"],["acc-newton","Newton's method for minimization"],["acc-practice","Practice problems"]],"np":7},{"id":"st-lik","k":"m","l":"Module 26","t":"Likelihood, Score and the Cramér-Rao Bound","s":"Likelihood and Cramér-Rao","p":5,"secs":[["st-lik-loglik","Likelihood, score and information"],["st-lik-fisher","Regular models and the information identity"],["st-lik-repar","Changing the parameterization"],["st-lik-crb","The Cramér-Rao bound"],["st-lik-nuis","Nuisance parameters"],["st-lik-kl","Information, divergence and data processing"],["st-lik-practice","Practice problems"]],"np":9,"nw":1},{"id":"st-exp","k":"m","l":"Module 27","t":"Exponential Families and Generalized Linear Models","s":"Exponential families, GLMs","p":5,"secs":[["st-exp-family","One form, five families"],["st-exp-logpartition","The log-partition function generates the moments"],["st-exp-mle","Maximum likelihood is moment matching"],["st-exp-dual","Mean parameters, the conjugate, and divergences"],["st-exp-glm","Generalized linear models"],["st-exp-separable","When does the logistic estimate exist?"],["st-exp-multi","Multinomial logistic regression"],["st-exp-practice","Practice problems"]],"np":9,"nw":1},{"id":"st-gauss","k":"m","l":"Module 28","t":"Gaussian Calculus: Conditioning, Bayes and Stein's Identity","s":"Gaussian calculus","p":5,"secs":[["st-gauss-square","Completing the square and the Gaussian integral"],["st-gauss-cond","Conditioning: covariance form and precision form"],["st-gauss-bayes","Bayesian linear regression and the Woodbury identity"],["st-gauss-kl","Quadratic forms, entropy and the KL divergence"],["st-gauss-stein","Stein's lemma and Gaussian moments"],["st-gauss-sure","Stein's unbiased risk estimate and James-Stein shrinkage"],["st-gauss-tweedie","Tweedie's formula"],["st-gauss-practice","Practice problems"]],"np":9,"nw":1},{"id":"st-asym","k":"m","l":"Module 29","t":"Large-Sample Theory: Delta Method, M-Estimators and the Sandwich","s":"Large-sample theory","p":5,"secs":[["st-asym-tools","Four tools"],["st-asym-delta","The delta method"],["st-asym-z","Estimators defined by an equation"],["st-asym-sgd","Averaged stochastic gradient descent"],["st-asym-if","Influence functions"],["st-asym-practice","Practice problems"]],"np":6,"nw":1},{"id":"st-multi","k":"m","l":"Module 30","t":"Multivariate Analysis: Covariance, PCA and Latent Variable Models","s":"PCA and latent variables","p":5,"secs":[["st-multi-est","The sample mean and covariance as estimators"],["st-multi-pca","Principal component analysis"],["st-multi-white","Whitening"],["st-multi-ppca","A latent variable model behind PCA"],["st-multi-practice","Practice problems"]],"np":6,"nw":1},{"id":"conc","k":"m","l":"Module 31","t":"Concentration Inequalities","s":"Concentration","p":6,"secs":[["conc-basic","From Markov to Chernoff"],["conc-subg","Sub-Gaussian random variables"],["conc-bern","Bernstein's inequality"],["conc-mcd","Functions of many independent variables"],["conc-mom","Robust means: median of means"],["conc-practice","Practice problems"]],"np":8},{"id":"rmat","k":"m","l":"Module 32","t":"Random Vectors, Random Matrices and Random Projections","s":"Random matrices","p":6,"secs":[["rmat-norm","The norm of a random vector"],["rmat-jl","The Johnson-Lindenstrauss lemma"],["rmat-nets","Nets and the norm of a random matrix"],["rmat-cov","Covariance estimation and singular values"],["rmat-sketch","Randomized linear algebra: sketching"],["rmat-practice","Practice problems"]],"np":8},{"id":"lieb","k":"m","l":"Module 33","t":"Lieb's Concavity Theorem, With a Complete Proof","s":"Lieb's theorem","p":6,"secs":[["lieb-entropy","Step 1: the matrix relative entropy"],["lieb-jensen","Step 2: the operator Jensen inequality"],["lieb-persp","Step 3: the matrix perspective"],["lieb-kron","Step 4: Kronecker products make the arguments commute"],["lieb-finish","Lieb's theorem and its corollary"],["lieb-practice","Practice problems"]],"np":6},{"id":"mcon","k":"m","l":"Module 34","t":"Matrix Concentration: Sums of Random Matrices","s":"Matrix concentration","p":6,"secs":[["mcon-lt","The matrix Laplace transform method"],["mcon-rad","Matrix Rademacher and Gaussian series"],["mcon-bern","The matrix Bernstein inequality"],["mcon-apps","Applications: sampling and covariance estimation"],["mcon-practice","Practice problems"]],"np":7},{"id":"ls","k":"m","l":"Module 35","t":"Least Squares and Ridge Regression, Exactly","s":"Least squares","p":7,"secs":[["ls-ols","Ordinary least squares"],["ls-ridge","Ridge regression: bias and variance"],["ls-loo","Leave-one-out without refitting"],["ls-random","Random design: Gaussian data"],["ls-dd","Beyond the interpolation threshold"],["ls-practice","Practice problems"]],"np":7},{"id":"gen","k":"m","l":"Module 36","t":"Generalization: Empirical Risk Minimization and Rademacher Complexity","s":"Generalization","p":7,"secs":[["gen-setup","Risks and the error decomposition"],["gen-finite","Finite classes"],["gen-rad","Rademacher complexity"],["gen-linear","Linear predictors"],["gen-practice","Practice problems"]],"np":7},{"id":"lt-margin","k":"m","l":"Module 37","t":"Margins, Surrogate Losses and PAC-Bayes Bounds","s":"Margins and PAC-Bayes","p":7,"secs":[["lt-margin-surr","Surrogate losses and conditional risks"],["lt-margin-calib","Calibration and the transfer of excess risk"],["lt-margin-bound","A margin bound for linear classifiers"],["lt-margin-perc","The perceptron"],["lt-margin-svm","The hard-margin support vector machine"],["lt-margin-pb","PAC-Bayes bounds"],["lt-margin-practice","Practice problems"]],"np":9,"nw":1},{"id":"lt-stab","k":"m","l":"Module 38","t":"Algorithmic Stability and the Generalization of SGD","s":"Stability of SGD","p":7,"secs":[["lt-stab-def","Uniform stability"],["lt-stab-erm","Regularization makes empirical risk minimization stable"],["lt-stab-step","Gradient steps do not expand distances"],["lt-stab-sgd","Stability of stochastic gradient descent"],["lt-stab-early","Early stopping as regularization"],["lt-stab-loo","Leave-one-out error"],["lt-stab-practice","Practice problems"]],"np":9,"nw":1},{"id":"lt-rd","k":"m","l":"Module 39","t":"Random Design, Matrix Chernoff and Spectral Estimation","s":"Random design, Chernoff","p":7,"secs":[["lt-rd-chernoff","Matrix Chernoff bounds"],["lt-rd-cov","The smallest eigenvalue of a sample covariance"],["lt-rd-ols","Random-design least squares"],["lt-rd-dk","Eigenvectors under perturbation: Davis-Kahan"],["lt-rd-lev","Sampling rows by leverage scores"],["lt-rd-effdim","Effective dimension"],["lt-rd-practice","Practice problems"]],"np":9,"nw":1},{"id":"kern","k":"m","l":"Module 40","t":"Kernels, Random Features and Wide Networks","s":"Kernels and NTK","p":7,"secs":[["kern-pd","Positive definite kernels"],["kern-krr","The representer theorem and kernel ridge regression"],["kern-rf","Random features"],["kern-ntk","Linearized networks and the neural tangent kernel"],["kern-bias","The implicit bias of gradient descent"],["kern-practice","Practice problems"]],"np":8},{"id":"dl-layers","k":"m","l":"Module 41","t":"Backpropagation Through Standard Layers","s":"Backprop through layers","p":8,"secs":[["dl-layers-contract","The contract of a layer"],["dl-layers-act","Elementwise activations and the ReLU kink"],["dl-layers-xent","Softmax with cross-entropy"],["dl-layers-norm","Normalization layers"],["dl-layers-conv","Convolution and pooling"],["dl-layers-res","Residual connections, shared parameters and dropout"],["dl-layers-full","A full backward pass"],["dl-layers-practice","Practice problems"]],"np":9,"nw":1},{"id":"dl-attn","k":"m","l":"Module 42","t":"Attention and Transformers in Matrix Form","s":"Attention, transformers","p":8,"secs":[["dl-attn-def","Attention in matrix form"],["dl-attn-back","The backward pass"],["dl-attn-lip","No global Lipschitz constant"],["dl-attn-paths","Paths through a residual stack"],["dl-attn-lora","Low-rank adaptation"],["dl-attn-practice","Practice problems"]],"np":5,"nw":1},{"id":"dl-init","k":"m","l":"Module 43","t":"Signal Propagation, Initialization and Normalization","s":"Initialization","p":8,"secs":[["dl-init-setting","A random network"],["dl-init-mean","The mean gain of a layer"],["dl-init-fluct","Fluctuations: depth over width"],["dl-init-angle","Two inputs"],["dl-init-res","Residual branches"],["dl-init-scale","Normalization makes the loss scale invariant"],["dl-init-practice","Practice problems"]],"np":6,"nw":1},{"id":"dl-linear","k":"m","l":"Module 44","t":"Linear Networks: Dynamics, Conservation Laws and Implicit Bias","s":"Linear networks","p":8,"secs":[["dl-linear-ls","Least squares, one singular direction at a time"],["dl-linear-deep","Deep linear networks: gradients and the saddle at the origin"],["dl-linear-balance","A conservation law"],["dl-linear-modes","Exact solution from a balanced, aligned start"],["dl-linear-e2e","The end-to-end matrix follows its own equation"],["dl-linear-landscape","The landscape of rank-one factorization"],["dl-linear-margin","Separable data: no minimizer, but a limit direction"],["dl-linear-practice","Practice problems"]],"np":9,"nw":1},{"id":"dl-ntk","k":"m","l":"Module 45","t":"Wide Networks: Tangent Kernels, Lazy Training and the PL Condition","s":"Tangent kernels","p":8,"secs":[["dl-ntk-setting","Setting"],["dl-ntk-pl","PL on a ball is enough"],["dl-ntk-scale","Two ways to become lazy"],["dl-ntk-relu","The kernel of a two-layer rectifier network"],["dl-ntk-practice","Practice problems"]],"np":5,"nw":1},{"id":"dl-curv","k":"m","l":"Module 46","t":"Curvature of the Loss: Sharpness, Stability and Preconditioning","s":"Sharpness, preconditioning","p":8,"secs":[["dl-curv-hessian","The Hessian at a minimum"],["dl-curv-gd","Gradient descent: the threshold \\(2/\\gamma\\)"],["dl-curv-sgd","SGD: a stricter threshold and a noise floor"],["dl-curv-sam","Sharpness-aware minimization"],["dl-curv-reparam","Sharpness depends on the parameterization"],["dl-curv-precond","Preconditioning"],["dl-curv-measure","Measuring sharpness"],["dl-curv-practice","Practice problems"]],"np":9,"nw":1},{"id":"dl-gen","k":"m","l":"Module 47","t":"Generative Models: Flows, Score Matching and Diffusion","s":"Flows and diffusion","p":8,"secs":[["dl-gen-flow","Invertible maps"],["dl-gen-cnf","Continuous flows"],["dl-gen-vae","Latent variables and the evidence lower bound"],["dl-gen-score","Learning a score by denoising"],["dl-gen-pf","From a score to a sampler"],["dl-gen-practice","Practice problems"]],"np":5,"nw":1},{"id":"next","k":"m","l":"Epilogue","t":"Where to Go Next","s":"Where next","p":-1,"secs":[["next-directions","Three directions"],["next-reading","Reading on"],["next-practice","Capstone problems"]],"np":4},{"id":"appA","k":"a","l":"Appendix A","t":"Formula Sheet","s":"Formula sheet","p":-1,"secs":[["appA-rules","Rules"],["appA-scalar","Scalar functions"],["appA-maps","Vector- and matrix-valued maps"],["appA-kron","vec and Kronecker products"],["appA-second","Second derivatives"],["appA-adjoint","Adjoint recipes"],["appA-numerics","Numerics and cost"],["appA-linalg","Matrix analysis"],["appA-curv","Curvature and matrix functions"],["appA-prog","Through programs and smoothing"],["appA-opt","Optimization rates"],["appA-prob","Concentration"],["appA-learn","Learning theory"],["appA-stat","Statistics"],["appA-deep","Deep learning"]],"np":0},{"id":"appB","k":"a","l":"Appendix B","t":"Reading Notes on the MIT Notes","s":"Reading notes","p":-1,"secs":[],"np":0},{"id":"appC","k":"a","l":"Appendix C","t":"A Small Python Toolkit","s":"Python toolkit","p":-1,"secs":[["appC-check","1. A finite-difference checker for any shapes"],["appC-dual","2. Forward mode in twenty lines"],["appC-dot","3. The dot-product test for a reverse rule"],["appC-hvp","4. A Hessian-vector product without the Hessian"],["appC-hutch","5. The trace of a Hessian from Hessian-vector products"],["appC-kacz","6. Randomized Kaczmarz"],["appC-gumbel","7. The Gumbel-max trick"],["appC-cols","8. Approximating \\(AA^T\\) from sampled columns"],["appC-hyper","9. A hypergradient by implicit differentiation"],["appC-accel","10. Gradient descent, Nesterov and heavy ball on one quadratic"]],"np":0},{"id":"appD","k":"a","l":"Appendix D","t":"Sources and How They Map to the Modules","s":"Sources","p":-1,"secs":[["appD-list","The eight sources"],["appD-map","Which modules draw on which source"],["appD-more","Further references cited in the modules"],["appD-how","How the sources were used"]],"np":0}],"ids":{"first-calculation":0,"parts-overview":0,"rm-arr":0,"rm-arr2":0,"how-to-use":0,"prereq":0,"paths":0,"thm-scalar-transpose":1,"thm-cyclic":1,"def-frob":1,"thm-move":1,"cor-scalar-ip":1,"def-hadamard":1,"def-littleo":1,"thm-littleo":1,"prob-cyclic-counter":1,"ex-xtx":5,"thm-product":5,"thm-bilinear-product":5,"ex-a2-counter":5,"ex-regression":5,"def-derivative":6,"thm-unique":6,"thm-linear-own":6,"thm-directional":6,"thm-steepest":6,"ex-quadform":6,"ex-layer":6,"ex-softmax":6,"thm-sumprod":6,"thm-chain":6,"prop-chaincost":6,"thm-power":6,"thm-inverse":6,"ex-normalize":6,"prob-rayleigh":6,"prob-trace-power":6,"prob-neumann":6,"def-vec":7,"ex-sq-jac":7,"def-kron":7,"thm-kron-key":7,"cor-vec-jac":7,"thm-kron-rules":7,"def-commutation":7,"thm-kron-swap":7,"ex-gram-jac":7,"ex-sylvester":7,"thm-sylvester":7,"prob-kron-orth":7,"prob-vecbilinear":7,"prob-kron-det":7,"def-fd":8,"ex-fd-square":8,"thm-fd-forward":8,"thm-fd-centered":8,"thm-optimal-h":8,"thm-richardson":8,"thm-complexstep":8,"ex-checker":8,"prob-fivepoint":8,"def-ip":9,"thm-cs":9,"thm-riesz":9,"def-gradient":9,"thm-weighted":9,"thm-grad-entries":9,"ex-frob-grad":9,"thm-symgrad":9,"def-norm":9,"thm-normequiv":9,"prob-gateaux":9,"ex-newton-sqrt2":10,"thm-newton-quad":10,"ex-newton2d":10,"thm-descent":10,"thm-zigzag":10,"thm-adjoint-linear":10,"ex-adjoint-toy":10,"thm-lagrange":10,"thm-adjoint-implicit":10,"ex-tridiag":10,"prob-deq":10,"def-adj":11,"thm-jacobi":11,"lem-detI":11,"ex-2x2-det":11,"cor-logdet":11,"ex-liouville":11,"thm-rank1":11,"ex-gauss-mle":11,"thm-logdet-concave":11,"def-dual":12,"thm-dual-poly":12,"thm-dual-program":12,"ex-dual-hand":12,"ex-bab-dual":12,"thm-bab-deriv":12,"arr8":12,"ex-tape":12,"prop-jvp-vjp":12,"ex-backprop":12,"ex-hvp":12,"ex-gradfun":12,"ex-hess53":13,"def-bilinear":13,"ex-55":13,"thm-symmetric":13,"arr12":13,"arr12g":13,"ex-quadform2":13,"ex-det2":13,"thm-taylor2":13,"thm-polarization":13,"thm-newton-quadratic":13,"thm-gauss-newton":13,"thm-second-test":13,"thm-sphere-grad":15,"thm-rayleigh-sphere":15,"thm-QdQ":15,"thm-eig-deriv":15,"thm-eig-second":15,"ex-repulsion":15,"thm-spectral":15,"thm-sv":15,"def-jvp-vjp":17,"thm-vjp-solve":17,"def-wirtinger":17,"thm-wirtinger-grad":17,"thm-cholesky":17,"thm-fwd-sens":18,"ex-decay-fwd":18,"thm-adj-ode":18,"thm-adj-terminal":18,"ex-decay-adj":18,"ex-ode-paper":18,"ex-linear-ode":18,"thm-euler-adj":18,"prob-checkpoint":18,"ex-sin-functional":19,"ex-arclength":19,"thm-fundlemma":19,"thm-el":19,"thm-beltrami":19,"thm-natural-bc":19,"ex-dirichlet":19,"ex-least-action":19,"ex-catenary":19,"def-unbiased":20,"prop-indep":20,"thm-inversion":20,"def-pathwise":20,"ex-exp-pathwise":20,"thm-dct":20,"ex-exp-squared":20,"ex-gauss-reparam":20,"thm-score":20,"ex-triple":20,"prob-score-var":20,"def-weak":49}}</script>
+
+<script>(function(){var u=["https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js", "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js", "https://unpkg.com/katex@0.19.1/dist/katex.min.js"],i=0;function next(){if(i>=u.length){window.__kfail=1;return;}var s=document.createElement('script');s.src=u[i++];s.crossOrigin='anonymous';s.integrity='sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE';s.onerror=function(){s.remove();next();};document.head.appendChild(s);}next();})();</script>
+<script>(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('guide-data').textContent);
+  var CH = D.ch, IDX = {}, MACROS = D.macros, SINGLE = !!D.single;
+  CH.forEach(function (c, i) { c.i = i; IDX[c.id] = i; });
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var view = $('#view'), home = $('#home'), chap = $('#chapter');
+
+  /* ---------- small helpers ---------- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var mem = {};
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('mcg:' + k); return v === null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } },
+    set: function (k, v) { mem[k] = v; try { localStorage.setItem('mcg:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: memory only */ } },
+    del: function (k) { delete mem[k]; try { localStorage.removeItem('mcg:' + k); } catch (e) { /* ignore */ } }
+  };
+  var toastEl = $('#toast'), toastT;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2200); }
+  function debounce(fn, ms) { var t; return function () { var a = arguments, me = this; clearTimeout(t); t = setTimeout(function () { fn.apply(me, a); }, ms); }; }
+
+  /* ---------- settings ---------- */
+  var settings = store.get('settings', { theme: 'auto', size: 0 });
+  var hostTheme = root.getAttribute('data-theme'), themeTouched = false;
+  function applySettings() {
+    if (settings.theme === 'auto') { if (themeTouched) { if (hostTheme) root.setAttribute('data-theme', hostTheme); else root.removeAttribute('data-theme'); themeTouched = false; } }
+    else { root.setAttribute('data-theme', settings.theme); themeTouched = true; }
+    root.style.setProperty('--fsd', (settings.size || 0) * 1.25 + 'px');
+    $$('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === settings.theme)); });
+    $$('[data-size-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-size-set')) === (settings.size || 0))); });
+    if (window.Pad && Pad.redraw) Pad.redraw();
+  }
+
+  /* ---------- progress ---------- */
+  var done = store.get('done', {});      // chapter id -> 1
+  var solved = store.get('solved', {});  // problem anchor -> 1
+  function paintDone() {
+    $$('a[data-ch]').forEach(function (a) { a.classList.toggle('done', !!done[a.getAttribute('data-ch')]); });
+    var n = 0; CH.forEach(function (c) { if (done[c.id]) n++; });
+    var el = $('#stat-done'); if (el) el.textContent = n;
+    var sv = $('#stat-solved'); if (sv) sv.textContent = Object.keys(solved).length;
+  }
+
+  /* ---------- math ---------- */
+  var mcache = new Map();
+  function mathHTML(tok) {
+    var tex = tok[0], disp = tok[1] === 1, punct = tok[2] || '';
+    var key = (disp ? 'D' : 'I') + punct + '\u0001' + tex;
+    var h = mcache.get(key);
+    if (h !== undefined) return h;
+    try { h = window.katex.renderToString(tex, { displayMode: disp, throwOnError: false, output: 'html', macros: MACROS, strict: false }); }
+    catch (e) { h = '<code>' + esc(tex) + '</code>'; }
+    h = h.replace(' aria-hidden="true"', '').replace('<span class="katex">', '<span class="katex" role="img" aria-label="' + esc(tex) + '">');
+    if (punct) {
+      var k = h.lastIndexOf('</span></span></span>');
+      h = k >= 0 ? h.slice(0, k) + '<span class="mord">' + esc(punct) + '</span>' + h.slice(k) : h + esc(punct);
+    }
+    if (disp) h = '<span class="md">' + h + '</span>';
+    mcache.set(key, h);
+    return h;
+  }
+  function tokensHTML(toks) {
+    var out = '';
+    for (var i = 0; i < toks.length; i++) out += typeof toks[i] === 'string' ? toks[i] : mathHTML(toks[i]);
+    return out;
+  }
+  var katexReady = new Promise(function (res, rej) {
+    var t0 = Date.now();
+    (function wait() {
+      if (window.katex && (SINGLE || window.__kcss || Date.now() - t0 > 6000)) res();
+      else if (window.__kfail) rej(new Error('The math renderer could not be loaded'));
+      else setTimeout(wait, 30);
+    })();
+  });
+  katexReady.catch(function () { /* reported where a module is shown */ });
+
+  /* ---------- data loading ---------- */
+  var chCache = {};
+  function loadChapter(id) {
+    if (chCache[id]) return chCache[id];
+    var p;
+    if (SINGLE) {
+      p = new Promise(function (res, rej) {
+        var el = document.getElementById('d-' + id);
+        if (!el) { rej(new Error('missing data for ' + id)); return; }
+        try { res(JSON.parse(el.textContent)); } catch (e) { rej(e); }
+      });
+    } else {
+      p = fetch('ch/' + id + '.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    }
+    chCache[id] = p;
+    p.catch(function () { delete chCache[id]; });
+    return p;
+  }
+  var searchIndex = null;
+  function loadSearch() {
+    if (searchIndex) return searchIndex;
+    if (SINGLE) searchIndex = Promise.resolve(JSON.parse(document.getElementById('d-search').textContent));
+    else searchIndex = fetch('search.json').then(function (r) { return r.json(); });
+    searchIndex.catch(function () { searchIndex = null; });
+    return searchIndex;
+  }
+  function chapterOfAnchor(a) {
+    if (a in IDX) return IDX[a];
+    if (a in D.ids) return D.ids[a];
+    var best = -1, len = 0;
+    for (var i = 0; i < CH.length; i++) {
+      var id = CH[i].id;
+      if (a.indexOf(id + '-') === 0 && id.length > len) { best = i; len = id.length; }
+    }
+    return best;
+  }
+
+  /* ---------- chapter view ---------- */
+  var cur = -1, gen = 0, pendingAnchor = null, pendingY = null, histKey = 0, scrollMem = {}, forceY = null;
+  function setBar(kicker, title, href) {
+    $('#where-k').textContent = kicker; $('#where-t').textContent = title; $('#where').setAttribute('href', href);
+  }
+  function headerHTML(c, data) {
+    var part = c.p >= 0 ? D.parts[c.p] : null;
+    var k = c.l + (part ? ' · Part ' + part.r + ', ' + part.s : '');
+    var h = '<div class="ch-head"><div class="kicker">' + esc(k) + '</div><h2>' + esc(c.t) + '</h2>';
+    if (data.src) h += '<div class="ch-src">' + data.src + '</div>';
+    h += '<div class="ch-tools">';
+    if (c.np) h += '<button class="btn small" type="button" data-act="sols" aria-pressed="false">Open all solutions</button>';
+    h += '<button class="btn small" type="button" data-pad="ch:' + c.id + '" data-pad-title="Notes: ' + esc(c.l) + '">Notes for this module</button>';
+    h += '</div></div>';
+    return h;
+  }
+  function pagerHTML(i) {
+    var p = i > 0 ? CH[i - 1] : null, n = i < CH.length - 1 ? CH[i + 1] : null, h = '';
+    h += '<div class="donebox"><button class="btn" type="button" data-act="done" aria-pressed="' + (done[CH[i].id] ? 'true' : 'false') + '">' + (done[CH[i].id] ? 'Marked as finished' : 'Mark this module as finished') + '</button></div>';
+    h += '<nav class="pager" aria-label="Previous and next module">';
+    if (p) h += '<a class="pv" href="#' + p.id + '"><span class="d">Previous</span>' + esc(p.l + ': ' + p.s) + '</a>';
+    if (n) h += '<a class="nx" href="#' + n.id + '"><span class="d">Next</span>' + esc(n.l + ': ' + n.s) + '</a>';
+    return h + '</nav>';
+  }
+  function enhance(scope) {
+    $$('.box.exer[id]', scope).forEach(function (b) {
+      if ($('.ptools', b)) return;
+      var lab = $('.label', b), title = lab ? lab.textContent.replace(/[★☆]/g, '').replace(/\s+/g, ' ').trim() : 'Problem';
+      var d = document.createElement('div'); d.className = 'ptools';
+      d.innerHTML = '<button class="btn small" type="button" data-pad="p:' + b.id + '" data-pad-title="' + esc(title) + '">Work in the memo pad</button>' +
+        '<button class="btn small' + (solved[b.id] ? ' done' : '') + '" type="button" data-solved="' + b.id + '" aria-pressed="' + (solved[b.id] ? 'true' : 'false') + '">' + (solved[b.id] ? 'Solved' : 'Mark solved') + '</button>';
+      var first = $('details', b);
+      if (first) b.insertBefore(d, first); else b.appendChild(d);
+    });
+    requestAnimationFrame(function () { markWide(scope); });
+  }
+  function markWide(scope) {
+    $$('.md', scope).forEach(function (m) {
+      var wide = m.scrollWidth > m.clientWidth + 2;
+      m.classList.toggle('ov', wide);
+      if (wide && !m._s) { m._s = 1; m.setAttribute('tabindex', '0'); m.addEventListener('scroll', function () { m.classList.toggle('end', m.scrollLeft + m.clientWidth >= m.scrollWidth - 4); }, { passive: true }); }
+    });
+    // inline formulas, tables and code that are wider than the column get their own sideways scroll
+    var host = scope.classList && scope.classList.contains('blk') ? [scope] : $$('.blk', scope);
+    if (!host.length && scope !== document) host = [scope];
+    host.forEach(function (h) {
+      if (h.scrollWidth <= h.clientWidth + 1) return;
+      var right = h.getBoundingClientRect().right + 1;
+      $$('.katex', h).forEach(function (k) {
+        if (k.closest('.md') || k.classList.contains('kwide')) return;
+        var r = k.getBoundingClientRect();
+        if (r.right > right || r.width > h.clientWidth) k.classList.add('kwide');
+      });
+    });
+  }
+  function openAncestors(el) { for (var p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; }
+  function goAnchor(a) {
+    var el = document.getElementById(a);
+    if (!el || !chap.contains(el)) return false;
+    openAncestors(el);
+    el.scrollIntoView();
+    return true;
+  }
+  function showChapter(i, anchor, restoreY) {
+    var c = CH[i], my = ++gen;
+    home.hidden = true; chap.hidden = false;
+    document.title = c.l + ': ' + c.s + ' · From Matrix Calculus to Deep Learning Theory';
+    var part = c.p >= 0 ? D.parts[c.p] : null;
+    setBar(c.l + (part ? ' · Part ' + part.r : ''), c.t, '#' + c.id);
+    cur = i; paintToc();
+    pendingAnchor = anchor && anchor !== c.id ? anchor : null; pendingY = restoreY;
+    if (chap.getAttribute('data-ch') === c.id && chap.getAttribute('data-ready') === '1') {
+      if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }
+      else window.scrollTo(0, restoreY || 0);
+      return;
+    }
+    chap.setAttribute('data-ch', c.id); chap.setAttribute('data-ready', '0');
+    chap.innerHTML = '<div class="ch-head"><div class="kicker">' + esc(c.l) + '</div><h2>' + esc(c.t) + '</h2></div><p class="loading">Loading this module…</p>';
+    if (!pendingAnchor && !restoreY) window.scrollTo(0, 0);
+    Promise.all([loadChapter(c.id), katexReady]).then(function (r) {
+      if (my !== gen) return;
+      var data = r[0], blocks = data.blocks, next = 0;
+      chap.innerHTML = headerHTML(c, data) + '<div class="content" id="content"></div>' + pagerHTML(i);
+      var content = $('#content');
+      function pump() {
+        if (my !== gen) return;
+        var t0 = performance.now();
+        while (next < blocks.length) {
+          var sec = document.createElement('section'); sec.className = 'blk';
+          sec.innerHTML = tokensHTML(blocks[next].c);
+          content.appendChild(sec); enhance(sec); next++;
+          if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;
+          if (pendingY !== null && pendingY !== undefined && document.documentElement.scrollHeight >= pendingY + window.innerHeight) { window.scrollTo(0, pendingY); pendingY = null; }
+          if (!pendingAnchor && (pendingY === null || pendingY === undefined) && performance.now() - t0 > 12) break;
+        }
+        if (next < blocks.length) { requestAnimationFrame(pump); return; }
+        chap.setAttribute('data-ready', '1');
+        if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }
+        if (pendingY) { window.scrollTo(0, pendingY); pendingY = null; }
+        spy(); checkFonts();
+      }
+      pump();
+    }).catch(function (e) {
+      if (my !== gen) return;
+      chap.setAttribute('data-ch', '');
+      chap.innerHTML = '<div class="err"><strong>This module did not load.</strong> ' + esc(e && e.message ? e.message : 'Unknown error') + '. Check your connection, then <a href="#' + c.id + '" data-act="retry">try again</a>.</div>';
+    });
+  }
+  function showHome(restoreY) {
+    ++gen; cur = -1;
+    chap.hidden = true; home.hidden = false;
+    document.title = 'From Matrix Calculus to Deep Learning Theory';
+    setBar('Study guide', 'From Matrix Calculus to Deep Learning Theory', '#start');
+    paintToc(); paintResume();
+    window.scrollTo(0, restoreY || 0);
+  }
+  function route() {
+    var st = null; try { st = history.state; } catch (e) { st = null; }
+    var isOld = st && st.k;
+    if (!isOld) { histKey = Date.now() + Math.random(); try { history.replaceState({ k: histKey }, ''); } catch (e) { /* ignore */ } }
+    else histKey = st.k;
+    var y = isOld ? scrollMem[histKey] : null;
+    if (forceY !== null) { y = forceY; isOld = true; forceY = null; }
+    var a = decodeURIComponent((location.hash || '').slice(1));
+    closeOverlays();
+    if (!a || a === 'start') { showHome(y); return; }
+    var hEl = document.getElementById(a);
+    if (hEl && home.contains(hEl)) { showHome(null); hEl.scrollIntoView(); return; }
+    var i = chapterOfAnchor(a);
+    if (i < 0) { showHome(y); return; }
+    showChapter(i, isOld && y ? null : a, isOld ? y : null);
+  }
+
+  /* ---------- contents drawer ---------- */
+  var drawer = $('#drawer'), scrim = $('#scrim');
+  function paintToc() {
+    $$('.toc a.ch').forEach(function (a) { a.classList.toggle('cur', cur >= 0 && a.getAttribute('data-ch') === CH[cur].id); });
+    var old = $('.toc .secs'); if (old) old.remove();
+    if (cur >= 0 && CH[cur].secs && CH[cur].secs.length) {
+      var a = $('.toc a.ch.cur');
+      if (a) {
+        var ul = document.createElement('ul'); ul.className = 'secs';
+        ul.innerHTML = CH[cur].secs.map(function (s) { return '<li><a href="#' + s[0] + '">' + s[1] + '</a></li>'; }).join('');
+        a.parentNode.insertBefore(ul, a.nextSibling);
+        if (window.katex) $$('a', ul).forEach(function (x) { if (x.innerHTML.indexOf('\\(') >= 0) x.innerHTML = inlineMath(x.innerHTML); });
+      }
+    }
+    var p = $('#tab-prev'), n = $('#tab-next'), bp = $('#bar-prev'), bn = $('#bar-next');
+    var pi = cur > 0 ? cur - 1 : -1, ni = cur < 0 ? 0 : (cur < CH.length - 1 ? cur + 1 : -1);
+    [[p, pi], [bp, pi], [n, ni], [bn, ni]].forEach(function (x) {
+      if (!x[0]) return;
+      x[0].classList.toggle('off', x[1] < 0);
+      x[0].setAttribute('href', x[1] < 0 ? '#start' : '#' + CH[x[1]].id);
+      if (x[1] >= 0) x[0].setAttribute('title', CH[x[1]].l + ': ' + CH[x[1]].s); else x[0].removeAttribute('title');
+    });
+    paintDone();
+  }
+  function inlineMath(s) {
+    return s.replace(/\\\((.*?)\\\)/g, function (_, t) { return mathHTML([t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'), 0]); });
+  }
+  function openDrawer() {
+    drawer.classList.add('open'); scrim.classList.add('on');
+    var c = $('.toc a.ch.cur'); if (c) c.scrollIntoView({ block: 'center' });
+  }
+  function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
+
+  /* ---------- scroll: section spy, position memory, read bar ---------- */
+  var ticking = false, lastSec = null;
+  function spy() {
+    ticking = false;
+    var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
+    $('#readbar').style.width = (cur >= 0 && max > 0 ? Math.min(100, 100 * window.scrollY / max) : 0) + '%';
+    scrollMem[histKey] = window.scrollY;
+    if (cur < 0) return;
+    var hs = $$('#content h3[id]'), sec = null;
+    for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top < 90) sec = hs[i].id; else break; }
+    if (sec !== lastSec) {
+      lastSec = sec;
+      $$('.toc .secs a').forEach(function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + sec); });
+    }
+    saveSpot(sec);
+  }
+  var saveSpot = debounce(function (sec) { if (cur >= 0) store.set('spot', { ch: CH[cur].id, sec: sec || null }); }, 500);
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', debounce(function () { if (cur >= 0) markWide(chap); }, 200));
+  function paintResume() {
+    var s = store.get('spot', null), b = $('#resume');
+    if (!b) return;
+    if (s && s.ch in IDX) {
+      var c = CH[IDX[s.ch]];
+      b.hidden = false; b.setAttribute('href', '#' + (s.sec || s.ch)); b.textContent = 'Continue: ' + c.l + ', ' + c.s;
+      $('#begin').classList.remove('primary');
+    } else b.hidden = true;
+  }
+
+  /* ---------- back pill ---------- */
+  var backEl = $('#backpill'), backT = 0, backTo = null;
+  function offerBack(sameChapter) {
+    backTo = { h: location.hash || '#start', y: window.scrollY };
+    backEl.textContent = '‹ Back to ' + (sameChapter ? 'where you were' : (cur >= 0 ? CH[cur].l : 'the home page'));
+    backEl.hidden = false;
+    clearTimeout(backT); backT = setTimeout(function () { backEl.hidden = true; }, 20000);
+  }
+  backEl.addEventListener('click', function () {
+    var to = backTo, before = location.hash; backEl.hidden = true;
+    if (!to) return;
+    try { history.back(); } catch (e) { /* ignore */ }
+    setTimeout(function () {
+      if (location.hash !== before) return;
+      forceY = to.y;
+      if (to.h === (location.hash || '#start')) route(); else location.hash = to.h;
+    }, 400);
+  });
+
+  /* ---------- sheets ---------- */
+  function openSheet(id) { closeOverlays(); $(id).classList.add('open'); scrim.classList.add('on'); }
+  function closeOverlays() {
+    $$('.sheet.open').forEach(function (s) { s.classList.remove('open'); });
+    closeDrawer();
+  }
+
+  /* ---------- search ---------- */
+  var sIn = $('#q'), sOut = $('#results'), sKind = 'all', sArea = '', KN = { D: 'Definition', T: 'Theorem', L: 'Lemma', C: 'Corollary', R: 'Proposition', E: 'Example', P: 'Problem', M: 'Module', S: 'Section' };
+  function hl(text, words) {
+    var h = esc(text);
+    words.forEach(function (w) { if (w.length > 1) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+    return h;
+  }
+  function runSearch() {
+    var q = sIn.value.trim().toLowerCase(), words = q ? q.split(/\s+/) : [];
+    $$('[data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-kind') === sKind)); });
+    $$('[data-area-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area-f') === sArea)); });
+    if (!q && !sArea && sKind === 'all') { sOut.innerHTML = '<li class="hintline">Type a name or a topic, for example "Jacobi", "Schur", "softmax" or "ridge". Pick an area to list every application in it.</li>'; $('#fulltext').hidden = true; return; }
+    loadSearch().then(function (ix) {
+      var res = [];
+      for (var i = 0; i < ix.length; i++) {
+        var e = ix[i], k = e[0];
+        if (sKind !== 'all') { if (sKind === 'T' ? 'TLCR'.indexOf(k) < 0 : k !== sKind) continue; }
+        if (sArea && (e[5] || '').indexOf(sArea) < 0) continue;
+        var c = CH[e[1]], hay = (e[3] + ' ' + e[4] + ' ' + (k === 'M' ? c.t : '')).toLowerCase(), ok = true, score = 0;
+        for (var w = 0; w < words.length; w++) { var p = hay.indexOf(words[w]); if (p < 0) { ok = false; break; } score += p === 0 ? 3 : (hay.charAt(p - 1) === ' ' ? 2 : 1); }
+        if (!ok) continue;
+        if (k === 'M') score += 4; else if (k === 'S') score += 1;
+        res.push([score, i]);
+      }
+      if (words.length) res.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      var total = res.length; res = res.slice(0, 80);
+      sOut.innerHTML = res.map(function (r) {
+        var e = ix[r[1]], c = CH[e[1]];
+        var areas = (e[5] || '').split(' ').filter(Boolean).map(function (a) { return '<span class="chip ' + a + '">' + D.areas[a] + '</span>'; }).join('');
+        return '<li><a href="#' + e[2] + '"><span class="rk">' + esc(e[3]) + '</span>' + areas + '<br>' + (e[4] ? hl(e[4], words) : esc(c.t)) + '<br><span class="rw">' + esc(c.l + ': ' + c.s) + '</span></a></li>';
+      }).join('') || '<li class="hintline">No title or name matches. Try the full text search below.</li>';
+      if (total > 80) sOut.innerHTML += '<li class="hintline">Showing 80 of ' + total + ' matches. Add a word to narrow the list.</li>';
+      $('#fulltext').hidden = !q || q.length < 3;
+      $('#ft-status').textContent = '';
+    });
+  }
+  function fullText() {
+    var q = sIn.value.trim().toLowerCase();
+    if (q.length < 3) return;
+    var st = $('#ft-status'), out = [], i = 0, my = ++ftGen;
+    sOut.innerHTML = '';
+    function step() {
+      if (my !== ftGen) return;
+      if (i >= CH.length) { st.textContent = out.length ? out.length + ' passages found.' : 'No passage contains that text.'; return; }
+      var c = CH[i++];
+      st.textContent = 'Searching ' + c.l + ' (' + i + ' of ' + CH.length + ')';
+      loadChapter(c.id).then(function (d) {
+        if (my !== ftGen) return;
+        var html = '';
+        d.blocks.forEach(function (b) {
+          var txt = b.c.map(function (t) { return typeof t === 'string' ? t.replace(/<[^>]+>/g, ' ') : ' ' + t[0] + (t[2] || '') + ' '; }).join('').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ');
+          var low = txt.toLowerCase(), p = low.indexOf(q), n = 0;
+          while (p >= 0 && n < 3 && out.length < 200) {
+            var a = Math.max(0, p - 60), z = Math.min(txt.length, p + q.length + 80);
+            out.push(1);
+            html += '<li><a href="#' + (b.i || c.id) + '"><span class="rk">' + esc(c.l) + '</span> <span class="rw">' + esc(b.t || c.s) + '</span><br>' + (a ? '…' : '') + hl(txt.slice(a, z), [q]) + '…</a></li>';
+            p = low.indexOf(q, p + q.length); n++;
+          }
+        });
+        if (html) sOut.insertAdjacentHTML('beforeend', html);
+        step();
+      }).catch(function () { step(); });
+    }
+    step();
+  }
+  var ftGen = 0;
+
+  /* ---------- reference preview ---------- */
+  function peek(anchor, linkText) {
+    var i = chapterOfAnchor(anchor);
+    if (i < 0) return false;
+    var c = CH[i];
+    if (anchor === c.id || (c.secs || []).some(function (s) { return s[0] === anchor; })) return false;
+    var local = document.getElementById(anchor);
+    Promise.all([loadChapter(c.id), katexReady]).then(function (r) {
+      var blocks = r[0].blocks, needle = 'id="' + anchor + '"', html = null;
+      for (var b = 0; b < blocks.length && html === null; b++) {
+        for (var t = 0; t < blocks[b].c.length; t++) if (typeof blocks[b].c[t] === 'string' && blocks[b].c[t].indexOf(needle) >= 0) { html = tokensHTML(blocks[b].c); break; }
+      }
+      if (html === null) { location.hash = '#' + anchor; return; }
+      var tmp = document.createElement('div'); tmp.innerHTML = html;
+      var el = tmp.querySelector('[id="' + anchor + '"]');
+      if (!el || !el.classList.contains('box')) { location.hash = '#' + anchor; return; }
+      $$('[id]', el).forEach(function (x) { x.removeAttribute('id'); }); el.removeAttribute('id');
+      var body = $('#peek-body'); body.innerHTML = '<div class="content"></div>'; body.firstChild.appendChild(el);
+      var nx = tmp.querySelector('.box.prf');
+      $('#peek-title').textContent = linkText + ' · ' + c.l;
+      $('#peek-go').setAttribute('href', '#' + anchor);
+      $('#peek-go').textContent = local && chap.contains(local) ? 'Jump to it on this page' : 'Open it in ' + c.l;
+      openSheet('#peek');
+      requestAnimationFrame(function () { markWide(body); });
+      void nx;
+    }).catch(function () { location.hash = '#' + anchor; });
+    return true;
+  }
+
+  /* ---------- memo pad ---------- */
+  var Pad = (function () {
+    var el = $('#pad'), canvas = $('#pad-canvas'), ctx = canvas.getContext('2d'), ta = $('#pad-ta'), prev = $('#pad-prev'), body = $('.pad-body', el);
+    var page = null, title = '', data = null, mode = 'draw', tool = 'pen', color = 0, width = 5, grid = store.get('padgrid', 1);
+    var offY = 0, W = 1, Hh = 1, dpr = 1, undo = [], redo = [], drawing = null, pointers = {}, panning = null, penSeen = false, dirty = false, erased = null;
+    var COLORS = [null, '#2f6fe4', '#d6453d', '#1f9d55'];
+    var fine = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+    var idb = null, idbTried = false;
+    function db() {
+      if (idbTried) return Promise.resolve(idb);
+      idbTried = true;
+      return new Promise(function (res) {
+        try {
+          var rq = indexedDB.open('mcg-pad', 1);
+          rq.onupgradeneeded = function () { rq.result.createObjectStore('pages'); };
+          rq.onsuccess = function () { idb = rq.result; res(idb); };
+          rq.onerror = function () { res(null); };
+          rq.onblocked = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    }
+    function dbGet(k) {
+      return db().then(function (d) {
+        if (!d) return store.get('pad:' + k, null);
+        return new Promise(function (res) {
+          try { var rq = d.transaction('pages').objectStore('pages').get(k); rq.onsuccess = function () { res(rq.result || store.get('pad:' + k, null)); }; rq.onerror = function () { res(store.get('pad:' + k, null)); }; }
+          catch (e) { res(store.get('pad:' + k, null)); }
+        });
+      });
+    }
+    function dbSet(k, v) {
+      return db().then(function (d) {
+        if (!d) { store.set('pad:' + k, v); return; }
+        try { d.transaction('pages', 'readwrite').objectStore('pages').put(v, k); } catch (e) { store.set('pad:' + k, v); }
+      });
+    }
+    var save = debounce(function () {
+      if (!page || !dirty) return;
+      dirty = false; data.u = Date.now(); data.title = title; data.m = mode;
+      dbSet(page, data);
+      var ix = store.get('pads', {});
+      var has = (data.s && data.s.length ? 'd' : '') + (data.t && data.t.trim() ? 't' : '');
+      if (has) ix[page] = { t: title, u: data.u, h: has }; else delete ix[page];
+      store.set('pads', ix);
+      $('#pad-saved').textContent = 'Saved on this device';
+    }, 500);
+    function touch() { dirty = true; $('#pad-saved').textContent = 'Saving…'; save(); }
+
+    function ink() { return getComputedStyle(root).getPropertyValue('--ink').trim() || '#222'; }
+    function fit() {
+      var r = body.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      W = r.width; Hh = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(Hh * dpr);
+      redraw();
+    }
+    function sc() { return W / 1000; }
+    function path(s, k) {
+      var p = s.p, n = p.length / 2;
+      ctx.beginPath();
+      ctx.lineWidth = Math.max(1, s.w * k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = COLORS[s.c] || ink();
+      var x0 = p[0] * k, y0 = (p[1] - offY) * k;
+      if (n === 1) { ctx.fillStyle = ctx.strokeStyle; ctx.arc(x0, y0, Math.max(1, s.w * k) / 2, 0, 6.2832); ctx.fill(); return; }
+      ctx.moveTo(x0, y0);
+      for (var i = 1; i < n - 1; i++) {
+        var x = p[2 * i] * k, y = (p[2 * i + 1] - offY) * k, xn = p[2 * i + 2] * k, yn = (p[2 * i + 3] - offY) * k;
+        ctx.quadraticCurveTo(x, y, (x + xn) / 2, (y + yn) / 2);
+      }
+      ctx.lineTo(p[2 * n - 2] * k, (p[2 * n - 1] - offY) * k);
+      ctx.stroke();
+    }
+    function redraw() {
+      if (!el.classList.contains('open') || mode !== 'draw') return;
+      var k = sc();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, Hh);
+      if (grid) {
+        var step = 50 * k, y = -((offY * k) % step);
+        ctx.strokeStyle = getComputedStyle(root).getPropertyValue('--border').trim(); ctx.lineWidth = 1; ctx.beginPath();
+        for (; y < Hh; y += step) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
+        ctx.stroke();
+      }
+      var top = offY - 30, bot = offY + Hh / k + 30, ss = data ? data.s : [];
+      for (var i = 0; i < ss.length; i++) { var s = ss[i]; if (s.b[1] < top || s.b[0] > bot) continue; path(s, k); }
+      if (drawing) path(drawing, k);
+      $('#pad-pos').textContent = offY > 5 ? 'Scrolled ' + Math.round(offY / (Hh / k) * 10) / 10 + ' screens down' : (penSeen ? 'Pen draws, finger scrolls' : (fine ? 'The scroll wheel moves the page' : 'Two fingers scroll the pad'));
+    }
+    function pt(e) { var r = canvas.getBoundingClientRect(), k = sc(); return [Math.round((e.clientX - r.left) / k * 10) / 10, Math.round(((e.clientY - r.top) / k + offY) * 10) / 10]; }
+    function bbox(s) { var lo = 1e9, hi = -1e9; for (var i = 1; i < s.p.length; i += 2) { if (s.p[i] < lo) lo = s.p[i]; if (s.p[i] > hi) hi = s.p[i]; } s.b = [lo, hi]; }
+    function eraseAt(q) {
+      var rad = 14 / sc(), ss = data.s, hit = false;
+      for (var i = ss.length - 1; i >= 0; i--) {
+        var s = ss[i]; if (q[1] < s.b[0] - rad || q[1] > s.b[1] + rad) continue;
+        for (var j = 0; j < s.p.length; j += 2) {
+          var dx = s.p[j] - q[0], dy = s.p[j + 1] - q[1];
+          if (dx * dx + dy * dy < rad * rad) { erased.push([i, s]); ss.splice(i, 1); hit = true; break; }
+        }
+      }
+      if (hit) redraw();
+    }
+    function buttons() {
+      $('#pad-undo').disabled = !undo.length; $('#pad-redo').disabled = !redo.length;
+      $$('[data-tool]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tool') === tool)); });
+      $$('[data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-color')) === color)); });
+      $$('[data-width]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-width')) === width)); });
+      $('#pad-grid').setAttribute('aria-pressed', String(!!grid));
+      $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      if (!data) return;
+      if (e.pointerType === 'pen') penSeen = true;
+      pointers[e.pointerId] = e.clientY;
+      var n = Object.keys(pointers).length;
+      var wantPan = tool === 'hand' || (e.pointerType === 'touch' && (penSeen || n >= 2));
+      if (wantPan) {
+        if (drawing) { drawing = null; }
+        panning = { y: e.clientY, o: offY, id: e.pointerId };
+        try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+        redraw(); e.preventDefault(); return;
+      }
+      if (n > 1) return;
+      try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      if (tool === 'eraser') { erased = []; eraseAt(pt(e)); drawing = null; }
+      else { var q = pt(e); drawing = { c: color, w: width, p: [q[0], q[1]], id: e.pointerId }; }
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (panning && e.pointerId === panning.id) { offY = Math.max(0, panning.o - (e.clientY - panning.y) / sc()); redraw(); return; }
+      if (erased && tool === 'eraser' && e.pointerId in pointers) { eraseAt(pt(e)); return; }
+      if (!drawing || e.pointerId !== drawing.id) return;
+      var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      if (!evs.length) evs = [e];
+      var k = sc(), p = drawing.p;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.beginPath(); ctx.lineWidth = Math.max(1, drawing.w * k); ctx.lineCap = 'round'; ctx.strokeStyle = COLORS[drawing.c] || ink();
+      ctx.moveTo(p[p.length - 2] * k, (p[p.length - 1] - offY) * k);
+      for (var i = 0; i < evs.length; i++) {
+        var q = pt(evs[i]), dx = q[0] - p[p.length - 2], dy = q[1] - p[p.length - 1];
+        if (dx * dx + dy * dy < 2) continue;
+        p.push(q[0], q[1]); ctx.lineTo(q[0] * k, (q[1] - offY) * k);
+      }
+      ctx.stroke();
+    });
+    function up(e) {
+      delete pointers[e.pointerId];
+      if (panning && e.pointerId === panning.id) { panning = null; return; }
+      if (erased) { if (erased.length) { undo.push({ k: 'e', a: erased }); redo = []; touch(); } erased = null; buttons(); return; }
+      if (!drawing || e.pointerId !== drawing.id) return;
+      var s = { c: drawing.c, w: drawing.w, p: drawing.p }; bbox(s); drawing = null;
+      data.s.push(s); undo.push({ k: 'a', s: s }); redo = [];
+      redraw(); buttons(); touch();
+    }
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', function (e) { offY = Math.max(0, offY + e.deltaY / sc()); redraw(); e.preventDefault(); }, { passive: false });
+    function doUndo() {
+      var a = undo.pop(); if (!a) return;
+      if (a.k === 'a') { var i = data.s.lastIndexOf(a.s); if (i >= 0) data.s.splice(i, 1); }
+      else if (a.k === 'e') { a.a.slice().reverse().forEach(function (x) { data.s.splice(Math.min(x[0], data.s.length), 0, x[1]); }); }
+      else if (a.k === 'c') { data.s = a.s; }
+      redo.push(a); redraw(); buttons(); touch();
+    }
+    function doRedo() {
+      var a = redo.pop(); if (!a) return;
+      if (a.k === 'a') data.s.push(a.s);
+      else if (a.k === 'e') { a.a.forEach(function (x) { var i = data.s.indexOf(x[1]); if (i >= 0) data.s.splice(i, 1); }); }
+      else if (a.k === 'c') { data.s = []; }
+      undo.push(a); redraw(); buttons(); touch();
+    }
+    var clearArm = 0;
+    function doClear() {
+      var b = $('#pad-clear');
+      if (Date.now() - clearArm > 3000) { clearArm = Date.now(); b.textContent = 'Tap again'; setTimeout(function () { b.textContent = 'Clear'; }, 3000); return; }
+      clearArm = 0; b.textContent = 'Clear';
+      if (mode === 'draw') { if (data.s.length) { undo.push({ k: 'c', s: data.s }); redo = []; data.s = []; offY = 0; redraw(); buttons(); touch(); } }
+      else { data.t = ''; ta.value = ''; renderPrev(); touch(); }
+    }
+    function renderPrev() {
+      if (prev.hidden) return;
+      var src = ta.value, out = '', re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g, last = 0, m;
+      function k(tex, d) { try { return window.katex.renderToString(tex, { displayMode: d, throwOnError: false, output: 'html', macros: MACROS, strict: false }); } catch (e) { return esc(tex); } }
+      while ((m = re.exec(src))) {
+        out += esc(src.slice(last, m.index));
+        out += m[1] !== undefined ? '<span class="md">' + k(m[1], true) + '</span>' : m[2] !== undefined ? '<span class="md">' + k(m[2], true) + '</span>' : k(m[3] !== undefined ? m[3] : m[4], false);
+        last = m.index + m[0].length;
+      }
+      out += esc(src.slice(last));
+      prev.innerHTML = '<p>' + out + '</p>';
+    }
+    ta.addEventListener('input', function () { if (!data) return; data.t = ta.value; touch(); renderPrevSoon(); });
+    var renderPrevSoon = debounce(renderPrev, 250);
+    function setMode(m) {
+      mode = m;
+      $('#pad-draw').hidden = m !== 'draw'; $('#pad-type').hidden = m !== 'type';
+      $('#pad-tools-draw').hidden = m !== 'draw'; $('#pad-tools-type').hidden = m !== 'type';
+      buttons();
+      if (m === 'draw') requestAnimationFrame(fit); else renderPrev();
+    }
+    function sizeVar() {
+      var h = el.classList.contains('open') && window.innerWidth < 1100 ? el.getBoundingClientRect().height : 0;
+      root.style.setProperty('--pad-h', Math.round(h) + 'px');
+      document.body.classList.toggle('pad-open', el.classList.contains('open'));
+    }
+    function open(pg, ttl, focusEl) {
+      var same = page === pg;
+      el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
+      $('#tab-pad').classList.add('on');
+      var hh = store.get('padh', null); if (hh && window.innerWidth < 1100) el.style.height = hh;
+      setTimeout(function () { sizeVar(); if (focusEl) focusEl.scrollIntoView({ block: 'start' }); fit(); }, 230);
+      if (same) { setMode(mode); return; }
+      if (page && dirty) { dirty = false; data.u = Date.now(); dbSet(page, data); }
+      page = pg; title = ttl; data = null; undo = []; redo = []; offY = 0;
+      $('#pad-title').innerHTML = esc(ttl) + ' <small>▾</small>';
+      store.set('padlast', { p: pg, t: ttl });
+      dbGet(pg).then(function (d) {
+        if (page !== pg) return;
+        data = d && typeof d === 'object' ? d : { s: [], t: '' };
+        if (!data.s) data.s = []; if (!data.t) data.t = '';
+        data.s.forEach(function (s) { if (!s.b) bbox(s); });
+        ta.value = data.t;
+        setMode(data.m || (data.t && !data.s.length ? 'type' : mode));
+        $('#pad-saved').textContent = data.u ? 'Saved on this device' : 'Notes stay on this device';
+        redraw();
+      });
+    }
+    function close() { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); $('#tab-pad').classList.remove('on'); if (dirty) { save(); } sizeVar(); }
+    function toggle() {
+      if (el.classList.contains('open')) { close(); return; }
+      var last = store.get('padlast', null);
+      if (cur >= 0) open('ch:' + CH[cur].id, 'Notes: ' + CH[cur].l); else if (last) open(last.p, last.t); else open('scratch', 'Scratch pad');
+    }
+    function pages() {
+      var ix = store.get('pads', {}), keys = Object.keys(ix).sort(function (a, b) { return ix[b].u - ix[a].u; });
+      var h = '<button class="row" type="button" data-pad="scratch" data-pad-title="Scratch pad">Scratch pad<span class="meta">always there</span></button>';
+      if (cur >= 0) h += '<button class="row" type="button" data-pad="ch:' + CH[cur].id + '" data-pad-title="Notes: ' + esc(CH[cur].l) + '">Notes: ' + esc(CH[cur].l) + '<span class="meta">this module</span></button>';
+      keys.forEach(function (k) {
+        if (k === 'scratch' || (cur >= 0 && k === 'ch:' + CH[cur].id)) return;
+        var a = k.indexOf('p:') === 0 ? k.slice(2) : (k.indexOf('ch:') === 0 ? k.slice(3) : ''), ci = a ? chapterOfAnchor(a) : -1;
+        h += '<button class="row" type="button" data-pad="' + esc(k) + '" data-pad-title="' + esc(ix[k].t) + '"' + (a ? ' data-goto="' + esc(a) + '"' : '') + '>' + esc(ix[k].t) + (ci >= 0 ? ' <span class="rw">' + esc(CH[ci].s) + '</span>' : '') + '<span class="meta">' + (ix[k].h.indexOf('d') >= 0 ? 'drawing' : '') + (ix[k].h === 'dt' ? ' + ' : '') + (ix[k].h.indexOf('t') >= 0 ? 'text' : '') + '</span></button>';
+      });
+      $('#padlist-body').innerHTML = '<p class="hintline">Each problem and each module has its own page. Pages with notes are listed here, newest first.</p><div class="pad-pages">' + h + '</div>';
+      openSheet('#padlist');
+    }
+    var grip = $('#pad-grip'), gy = null;
+    grip.addEventListener('pointerdown', function (e) { gy = e.clientY; grip.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+    grip.addEventListener('pointermove', function (e) {
+      if (gy === null) return;
+      var vh = window.innerHeight, h = Math.max(vh * 0.28, Math.min(vh - 54, vh - e.clientY + 8));
+      el.classList.remove('tall'); el.style.height = Math.round(h) + 'px';
+    });
+    function gripUp() { if (gy === null) return; gy = null; el.style.transition = ''; store.set('padh', el.style.height); sizeVar(); fit(); }
+    grip.addEventListener('pointerup', gripUp); grip.addEventListener('pointercancel', gripUp);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (el.classList.contains('open') && mode === 'draw') fit(); }).observe(body);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () {
+      if (window.innerWidth >= 1100) return;
+      var kb = Math.max(0, window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop);
+      el.style.bottom = kb > 40 ? kb + 'px' : '';
+      el.style.maxHeight = (window.visualViewport.height - 8) + 'px';
+    });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-tool')) { tool = b.getAttribute('data-tool'); buttons(); }
+      else if (b.hasAttribute('data-color')) { color = Number(b.getAttribute('data-color')); if (tool !== 'pen') tool = 'pen'; buttons(); }
+      else if (b.hasAttribute('data-width')) { width = Number(b.getAttribute('data-width')); buttons(); }
+      else if (b.hasAttribute('data-mode')) { setMode(b.getAttribute('data-mode')); if (data) { data.m = mode; touch(); } }
+      else if (b.id === 'pad-undo') doUndo(); else if (b.id === 'pad-redo') doRedo(); else if (b.id === 'pad-clear') doClear();
+      else if (b.id === 'pad-grid') { grid = grid ? 0 : 1; store.set('padgrid', grid); buttons(); redraw(); }
+      else if (b.id === 'pad-up') { offY = Math.max(0, offY - 0.6 * Hh / sc()); redraw(); }
+      else if (b.id === 'pad-down') { offY += 0.6 * Hh / sc(); redraw(); }
+      else if (b.id === 'pad-close') close();
+      else if (b.id === 'pad-size') { el.style.height = ''; el.classList.toggle('tall'); store.del('padh'); setTimeout(function () { sizeVar(); fit(); }, 230); }
+      else if (b.id === 'pad-title') pages();
+      else if (b.id === 'pad-preview') { prev.hidden = !prev.hidden; b.setAttribute('aria-pressed', String(!prev.hidden)); renderPrev(); }
+      else if (b.id === 'pad-copy') {
+        var txt = ta.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast('Copied your typed notes'); }, function () { ta.select(); toast('Select and copy the text by hand'); });
+        else { ta.select(); toast('Select and copy the text by hand'); }
+      }
+    });
+    return { open: open, close: close, toggle: toggle, redraw: redraw, isOpen: function () { return el.classList.contains('open'); } };
+  })();
+  window.Pad = Pad;
+
+  /* ---------- fonts fallback: if the math fonts did not load from files, use the embedded copy ---------- */
+  var fontsChecked = false;
+  function checkFonts() {
+    if (fontsChecked || SINGLE || !document.fonts || !document.fonts.load) return;
+    fontsChecked = true;
+    var t = setTimeout(fallback, 4000);
+    document.fonts.load('1em KaTeX_Main').then(function (f) { clearTimeout(t); if (!f || !f.length) fallback(); }, function () { clearTimeout(t); fallback(); });
+    function fallback() {
+      if ($('#kfb')) return;
+      var l = document.createElement('link'); l.id = 'kfb'; l.rel = 'stylesheet'; l.href = 'katex-embedded.css'; document.head.appendChild(l);
+    }
+  }
+
+  /* ---------- global clicks ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var padB = t.closest('[data-pad]');
+    if (padB) {
+      var gotoA = padB.getAttribute('data-goto'), box = padB.closest('.box.exer');
+      closeOverlays();
+      if (gotoA && !document.getElementById(gotoA)) location.hash = '#' + gotoA;
+      Pad.open(padB.getAttribute('data-pad'), padB.getAttribute('data-pad-title') || 'Notes', box || (gotoA ? document.getElementById(gotoA) : null));
+      return;
+    }
+    var sv = t.closest('[data-solved]');
+    if (sv) {
+      var id = sv.getAttribute('data-solved');
+      if (solved[id]) delete solved[id]; else solved[id] = 1;
+      store.set('solved', solved);
+      sv.classList.toggle('done', !!solved[id]); sv.setAttribute('aria-pressed', String(!!solved[id])); sv.textContent = solved[id] ? 'Solved' : 'Mark solved';
+      paintDone(); return;
+    }
+    var act = t.closest('[data-act]');
+    if (act) {
+      var a = act.getAttribute('data-act');
+      if (a === 'sols') { var on = act.getAttribute('aria-pressed') !== 'true'; act.setAttribute('aria-pressed', String(on)); act.textContent = on ? 'Close all solutions' : 'Open all solutions'; $$('details.sol, details.ans, details.hint', chap).forEach(function (d) { d.open = on; }); requestAnimationFrame(function () { markWide(chap); }); }
+      else if (a === 'done' && cur >= 0) { var cid = CH[cur].id; if (done[cid]) delete done[cid]; else done[cid] = 1; store.set('done', done); act.setAttribute('aria-pressed', String(!!done[cid])); act.textContent = done[cid] ? 'Marked as finished' : 'Mark this module as finished'; paintDone(); }
+      else if (a === 'retry') { e.preventDefault(); if (window.__kfail) { try { location.reload(); } catch (x) { route(); } } else route(); }
+      else if (a === 'menu') openDrawer();
+      else if (a === 'close') closeOverlays();
+      else if (a === 'search') { openSheet('#search'); runSearch(); setTimeout(function () { sIn.focus(); }, 60); }
+      else if (a === 'areas') { sArea = act.getAttribute('data-area-open') || 'stat'; sKind = 'all'; sIn.value = ''; openSheet('#search'); runSearch(); }
+      else if (a === 'settings') openSheet('#settings');
+      else if (a === 'pad') Pad.toggle();
+      else if (a === 'fulltext') fullText();
+      else if (a === 'reset') {
+        if (act.getAttribute('data-armed') !== '1') { act.setAttribute('data-armed', '1'); act.textContent = 'Tap again to erase progress marks'; setTimeout(function () { act.removeAttribute('data-armed'); act.textContent = 'Erase progress marks'; }, 3500); }
+        else { done = {}; solved = {}; store.set('done', done); store.set('solved', solved); act.removeAttribute('data-armed'); act.textContent = 'Erase progress marks'; paintDone(); toast('Progress marks erased. Your notes were kept.'); }
+      }
+      return;
+    }
+    var th = t.closest('[data-theme-set]'); if (th) { settings.theme = th.getAttribute('data-theme-set'); store.set('settings', settings); applySettings(); return; }
+    var sz = t.closest('[data-size-set]'); if (sz) { settings.size = Number(sz.getAttribute('data-size-set')); store.set('settings', settings); applySettings(); setTimeout(function () { if (cur >= 0) markWide(chap); }, 100); return; }
+    var kd = t.closest('[data-kind]'); if (kd) { sKind = kd.getAttribute('data-kind'); runSearch(); return; }
+    var ar = t.closest('[data-area-f]'); if (ar) { var v = ar.getAttribute('data-area-f'); sArea = sArea === v ? '' : v; runSearch(); return; }
+    var link = t.closest('a[href^="#"]');
+    if (link) {
+      var target = decodeURIComponent(link.getAttribute('href').slice(1));
+      if (link.classList.contains('ref') && !link.closest('#peek') && target) {
+        if (peek(target, link.textContent.replace(/\s+/g, ' ').trim())) { e.preventDefault(); return; }
+      }
+      if (link.id === 'where' && cur >= 0 && window.innerWidth < 1100) { e.preventDefault(); openDrawer(); return; }
+      closeOverlays();
+      if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }
+      if (!link.closest('.pager, .tabbar, .appbar, .hero') && target && target !== 'start') {
+        var ti = chapterOfAnchor(target);
+        if (cur >= 0 && ti >= 0) offerBack(ti === cur);
+      }
+    }
+  });
+  scrim.addEventListener('click', closeOverlays);
+  sIn.addEventListener('input', debounce(runSearch, 120));
+  $('#search-form').addEventListener('submit', function (e) { e.preventDefault(); sIn.blur(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeOverlays(); return; }
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); openSheet('#search'); runSearch(); sIn.focus(); }
+  });
+  window.addEventListener('hashchange', route);
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+
+  applySettings();
+  paintDone();
+  route();
+})();
+</script>
+</body>
+</html>
