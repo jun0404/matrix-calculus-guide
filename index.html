@@ -348,6 +348,50 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
 .partcard .pmini i { display: block; height: 100%; width: 0; background: var(--accent); }
 .box.exer p.uses { font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.35rem; }
 .box.exer p.uses a { color: inherit; }
+
+/* ---------- highlighter ---------- */
+:root { --hl-y: rgba(255, 210, 0, 0.42); --hl-g: rgba(40, 200, 100, 0.30); --hl-b: rgba(60, 140, 255, 0.28); --hl-p: rgba(255, 80, 165, 0.28);
+  --hl-ys: #f2c200; --hl-gs: #2fb36a; --hl-bs: #3d8bff; --hl-ps: #ec4f9c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl-y: rgba(255, 210, 0, 0.28); --hl-g: rgba(60, 210, 120, 0.25); --hl-b: rgba(90, 160, 255, 0.28); --hl-p: rgba(255, 100, 180, 0.27); } }
+:root[data-theme="dark"] { --hl-y: rgba(255, 210, 0, 0.28); --hl-g: rgba(60, 210, 120, 0.25); --hl-b: rgba(90, 160, 255, 0.28); --hl-p: rgba(255, 100, 180, 0.27); }
+mark.hlt { color: inherit; background: var(--hl-y); border-radius: 2px; padding: 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+.katex.hlk { background: var(--hl-y); border-radius: 3px; cursor: pointer; }
+[data-h][data-c="g"] { background: var(--hl-g); } [data-h][data-c="b"] { background: var(--hl-b); } [data-h][data-c="p"] { background: var(--hl-p); }
+[data-h].flash { outline: 2px solid var(--accent); outline-offset: 1px; }
+body.hl-on #content { cursor: text; }
+.hlmode { position: relative; }
+.hlmode .ul { stroke-width: 3; opacity: 0.55; }
+.hlmode[aria-pressed="true"] { color: var(--text); background: var(--surface); }
+.hlmode[aria-pressed="true"] .ul { opacity: 1; }
+.hlmode[data-c="y"] .ul { stroke: var(--hl-ys); } .hlmode[data-c="g"] .ul { stroke: var(--hl-gs); } .hlmode[data-c="b"] .ul { stroke: var(--hl-bs); } .hlmode[data-c="p"] .ul { stroke: var(--hl-ps); }
+.hlbar { position: fixed; z-index: 55; left: 50%; bottom: calc(var(--tab-h) + var(--pad-h) + 12px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 10px); opacity: 0;
+  display: flex; align-items: center; gap: 0.15rem; padding: 0.3rem 0.4rem; max-width: 96vw; overflow-x: auto; background: var(--bg); border: 1px solid var(--rule); border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.22); font-family: var(--font-sans); transition: opacity 0.15s, transform 0.15s; }
+.hlbar.on { opacity: 1; transform: translate(-50%, 0); }
+.hlbar .sep { width: 1px; align-self: stretch; background: var(--border); margin: 0.2rem 0.25rem; flex: none; }
+.hlbar:not(.edit) #hl-del { display: none; }
+.hlbar .tb { border-radius: 999px; }
+@media (min-width: 1100px) { .hlbar { bottom: calc(var(--pad-h) + 22px); } }
+.hlsw { width: 34px; height: 34px; border-radius: 50%; flex: none; border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--rule); margin: 0 0.12rem; }
+.hlsw[data-hlc="y"], .hlsw[data-hlf="y"] { background: var(--hl-ys); } .hlsw[data-hlc="g"], .hlsw[data-hlf="g"] { background: var(--hl-gs); }
+.hlsw[data-hlc="b"], .hlsw[data-hlf="b"] { background: var(--hl-bs); } .hlsw[data-hlc="p"], .hlsw[data-hlf="p"] { background: var(--hl-ps); }
+.hlsw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+#hllist .filters { align-items: center; padding-bottom: 0.4rem; }
+#hllist .filters .hintline { padding: 0 0.3rem 0 0; }
+#hllist .hlsw { width: 28px; height: 28px; }
+.hl-mod { font-size: 0.8rem; margin: 0.9rem 0 0.3rem; } .hl-mod a { color: var(--accent); text-decoration: none; }
+.hl-items { list-style: none; margin: 0; padding: 0; }
+.hl-items li { display: flex; align-items: flex-start; gap: 0.2rem; border-bottom: 1px solid var(--border); }
+.hl-go { flex: 1; min-width: 0; display: flex; gap: 0.55rem; align-items: flex-start; text-align: left; padding: 0.55rem 0.2rem; font-family: var(--font-serif); font-size: 0.92rem; line-height: 1.4; color: var(--text); }
+.hl-go .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-top: 0.3rem; background: var(--hl-ys); }
+.hl-go .dot[data-c="g"] { background: var(--hl-gs); } .hl-go .dot[data-c="b"] { background: var(--hl-bs); } .hl-go .dot[data-c="p"] { background: var(--hl-ps); }
+.hl-go .q { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.hl-go .lost { font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-muted); flex: none; }
+.hl-rm.armed { color: #d6453d; background: var(--surface); }
+.toc-quick button { display: block; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-align: left; font-family: var(--font-sans); }
+body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
+@media (min-width: 1100px) { body.hlbar-on .toast { bottom: calc(var(--pad-h) + 84px); } }
+.hl-go .q { overflow: hidden; } .hl-go .q .katex { font-size: 1em; }
 </style>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/KaTeX_Main-Regular.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/KaTeX_Math-Italic.woff2">
@@ -360,6 +404,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
   <a class="ib desk" id="bar-prev" href="#start" aria-label="Previous module"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
   <a class="ib desk" id="bar-next" href="#start" aria-label="Next module"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
   <button class="ib" type="button" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button class="ib hlmode" id="hl-mode" type="button" title="Highlighter" aria-pressed="false" aria-label="Turn on the highlighter"><svg viewBox="0 0 24 24"><path d="M15 3.5l5.5 5.5-7.5 7.5H9.5L7.5 14.5V11z"/><path d="M7.5 14.5L5 17h4.5"/><path class="ul" d="M3 21h18"/></svg></button>
   <button class="ib desk" type="button" data-act="pad" aria-label="Open or close the memo pad"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></button>
   <button class="ib" type="button" data-act="settings" aria-label="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   <div class="readbar" id="readbar"></div>
@@ -369,7 +414,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
 <nav class="drawer" id="drawer" aria-label="Contents">
   <div class="drawer-head"><span class="ttl">Contents</span><button class="ib" type="button" data-act="close" aria-label="Close the contents"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="drawer-body toc">
-    <div class="toc-quick"><a href="#start">Home</a><a href="#appA">Formula sheet</a></div>
+    <div class="toc-quick"><a href="#start">Home</a><a href="#appA">Formula sheet</a><button type="button" data-act="hls">Highlights</button></div>
 <a class="ch" data-ch="intro" href="#intro"><span class="n">•</span><span class="s">Start here</span><span class="ok">✓</span></a>
 <div class="toc-part"><span class="r">I</span>Foundations</div>
 <a class="ch" data-ch="m0" href="#m0"><span class="n">0</span><span class="s">Toolkit</span><span class="ok">✓</span></a>
@@ -475,6 +520,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
   <li><strong>Contents</strong> opens the list of every module and, for the module you are reading, its sections.</li>
   <li><strong>Search</strong> finds any theorem, definition, example or problem by name, and can search the full text.</li>
   <li><strong>Tap a reference</strong> such as a theorem number to read that result in a panel without losing your place.</li>
+  <li><strong>The highlighter.</strong> Select any text or formula and tap a color in the bar that appears. Tap a highlight to recolor, copy or remove it. The marker button at the top turns on quick mode, where every selection is highlighted at once. All highlights are listed under Highlights in the contents, and they are saved in this browser on this device.</li>
   <li><strong>The memo pad</strong> gives every problem and every module its own page for handwriting or typing. Notes are saved in this browser on this device.</li>
   <li><strong>Marks</strong>: tick problems as solved and modules as finished. The contents show your marks.</li>
 </ul>
@@ -592,6 +638,27 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
     <div class="pad-text" id="pad-type" hidden><label class="sr" for="pad-ta">Typed notes</label><textarea id="pad-ta" placeholder="Type your working here. Math between $ signs is shown when you turn on Preview math, for example $\nabla f = A^T(Ax-b)$." spellcheck="false" autocapitalize="off"></textarea><div class="pad-prev" id="pad-prev" hidden></div></div>
   </div>
   <div class="pad-foot"><span id="pad-pos"></span><span id="pad-saved">Notes stay on this device</span></div>
+</section>
+<div class="hlbar" id="hlbar" role="toolbar" aria-label="Highlight" hidden>
+  <button class="hlsw" type="button" data-hlc="y" aria-label="Yellow" aria-pressed="false"></button>
+  <button class="hlsw" type="button" data-hlc="g" aria-label="Green" aria-pressed="false"></button>
+  <button class="hlsw" type="button" data-hlc="b" aria-label="Blue" aria-pressed="false"></button>
+  <button class="hlsw" type="button" data-hlc="p" aria-label="Pink" aria-pressed="false"></button>
+  <span class="sep"></span>
+  <button class="tb" type="button" id="hl-copy" aria-label="Copy the text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+  <button class="tb" type="button" id="hl-del" aria-label="Remove this highlight"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+  <button class="tb" type="button" id="hl-list" aria-label="All your highlights"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+  <button class="tb" type="button" id="hl-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<section class="sheet" id="hllist" aria-label="Your highlights">
+  <div class="sheet-head"><span class="ttl">Your highlights <span id="hl-count"></span></span><button class="btn small" type="button" id="hl-copyall">Copy all</button><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="filters"><span class="hintline">Show</span>
+    <button class="hlsw" type="button" data-hlf="y" aria-label="Only yellow" aria-pressed="false"></button>
+    <button class="hlsw" type="button" data-hlf="g" aria-label="Only green" aria-pressed="false"></button>
+    <button class="hlsw" type="button" data-hlf="b" aria-label="Only blue" aria-pressed="false"></button>
+    <button class="hlsw" type="button" data-hlf="p" aria-label="Only pink" aria-pressed="false"></button>
+  </div>
+  <div class="sheet-body" id="hllist-body"></div>
 </section>
 <button class="backpill" id="backpill" type="button" hidden>Back</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -800,6 +867,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
   }
   function showChapter(i, anchor, restoreY) {
     var c = CH[i], my = ++gen;
+    if (cur !== i && typeof HL !== 'undefined') HL.hideBar();
     home.hidden = true; chap.hidden = false;
     document.title = c.l + ': ' + c.s + ' · The Mathematics of Machine Learning';
     var part = c.p >= 0 ? D.parts[c.p] : null;
@@ -825,7 +893,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
         while (next < blocks.length) {
           var sec = document.createElement('section'); sec.className = 'blk';
           sec.innerHTML = tokensHTML(blocks[next].c);
-          content.appendChild(sec); enhance(sec); next++;
+          content.appendChild(sec); enhance(sec); HL.paintBlock(sec, next); next++;
           if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;
           if (pendingY !== null && pendingY !== undefined && document.documentElement.scrollHeight >= pendingY + window.innerHeight) { window.scrollTo(0, pendingY); pendingY = null; }
           if (!pendingAnchor && (pendingY === null || pendingY === undefined) && performance.now() - t0 > 12) break;
@@ -834,7 +902,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
         chap.setAttribute('data-ready', '1');
         if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }
         if (pendingY) { window.scrollTo(0, pendingY); pendingY = null; }
-        spy(); checkFonts();
+        HL.paintLate(); spy(); checkFonts();
       }
       pump();
     }).catch(function (e) {
@@ -844,6 +912,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
     });
   }
   function showHome(restoreY) {
+    if (typeof HL !== 'undefined') HL.hideBar();
     ++gen; cur = -1;
     chap.hidden = true; home.hidden = false;
     document.title = 'The Mathematics of Machine Learning';
@@ -1336,6 +1405,330 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
   })();
   window.Pad = Pad;
 
+  /* ---------- highlighter ---------- */
+  var HL = (function () {
+    var COLORS = [['y', 'Yellow'], ['g', 'Green'], ['b', 'Blue'], ['p', 'Pink']];
+    var all = store.get('hl', {});           // { chapterId: [ {id, c, t, segs: [{b, s, e, q}]} ] }
+    var color = store.get('hlcolor', 'y');
+    var modeOn = !!store.get('hlmode', 0);
+    var bar = $('#hlbar'), barSel = null, barEdit = null, touching = false, pendingGo = null;
+    var modeBtn = $('#hl-mode');
+
+    function save() { store.set('hl', all); }
+    function list(ch) { return all[ch] || (all[ch] = []); }
+    function chId() { return cur >= 0 ? CH[cur].id : null; }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function blocks() { var c = $('#content'); return c ? Array.prototype.filter.call(c.children, function (x) { return x.classList.contains('blk'); }) : []; }
+
+    // visible text nodes of a block, in document order (KaTeX's hidden MathML copy and the injected buttons are skipped)
+    function nodes(blk) {
+      var out = [], w = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+        var p = n.parentElement;
+        return p && !p.closest('.ptools, button, script, style') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      } });
+      for (var n = w.nextNode(); n; n = w.nextNode()) out.push(n);
+      return out;
+    }
+    function textOf(ns) { return ns.map(function (n) { return n.nodeValue; }).join(''); }
+    function kat(n) { var p = n.parentElement; return p ? p.closest('.katex') : null; }
+
+    // turn a DOM range into per-block character segments; formulas are always taken whole
+    function segsOf(range) {
+      var bl = blocks(), segs = [];
+      bl.forEach(function (blk, bi) {
+        if (!range.intersectsNode(blk)) return;
+        var ns = nodes(blk), acc = 0, s = -1, e = -1, i, n, k;
+        var starts = [];
+        for (i = 0; i < ns.length; i++) { starts.push(acc); acc += ns[i].nodeValue.length; }
+        for (i = 0; i < ns.length; i++) {
+          n = ns[i];
+          if (!range.intersectsNode(n)) continue;
+          var a = starts[i] + (n === range.startContainer ? range.startOffset : 0);
+          var b = starts[i] + (n === range.endContainer ? range.endOffset : n.nodeValue.length);
+          if ((k = kat(n))) {
+            var kn = ns.filter(function (m) { return k.contains(m); });
+            var ki = ns.indexOf(kn[0]), kj = ns.indexOf(kn[kn.length - 1]);
+            a = starts[ki]; b = starts[kj] + ns[kj].nodeValue.length;
+          }
+          if (b <= a) continue;
+          if (s < 0 || a < s) s = a;
+          if (b > e) e = b;
+        }
+        if (s >= 0 && e > s) {
+          var txt = textOf(ns), W = /[A-Za-z0-9\u00C0-\u024F'\u2019-]/;
+          // whole words only: extend a selection that starts or ends inside a word
+          while (s > 0 && W.test(txt.charAt(s - 1)) && W.test(txt.charAt(s))) s--;
+          while (e < txt.length && W.test(txt.charAt(e)) && W.test(txt.charAt(e - 1))) e++;
+          var q = txt.slice(s, e);
+          // trim surrounding white space so a sloppy selection does not grab line breaks
+          var l = q.length - q.replace(/^\s+/, '').length, r = q.length - q.replace(/\s+$/, '').length;
+          if (e - s - l - r > 0) segs.push({ b: bi, s: s + l, e: e - r, q: q.slice(l, q.length - r) });
+        }
+      });
+      return segs;
+    }
+
+    // find where a stored segment lives now (the text may have moved if the module was revised)
+    function locate(seg, bl) {
+      var b = bl[seg.b];
+      if (b) { var t = textOf(nodes(b)); if (t.slice(seg.s, seg.e) === seg.q) return { blk: b, s: seg.s, e: seg.e }; var j = t.indexOf(seg.q); if (j >= 0) return { blk: b, s: j, e: j + seg.q.length }; }
+      for (var d = 1; d < bl.length; d++) {
+        var cand = [bl[seg.b - d], bl[seg.b + d]];
+        for (var x = 0; x < 2; x++) if (cand[x]) { var tt = textOf(nodes(cand[x])), jj = tt.indexOf(seg.q); if (jj >= 0) return { blk: cand[x], s: jj, e: jj + seg.q.length }; }
+      }
+      return null;
+    }
+
+    function wrap(blk, s, e, h) {
+      var ns = nodes(blk), acc = 0, jobs = [];
+      ns.forEach(function (n) {
+        var L = n.nodeValue.length, a = Math.max(s, acc), b = Math.min(e, acc + L);
+        if (b > a) jobs.push([n, a - acc, b - acc]);
+        acc += L;
+      });
+      jobs.forEach(function (j) {
+        var n = j[0], k = kat(n);
+        if (k) {
+          var ids = (k.getAttribute('data-h') || '').split(' ').filter(Boolean);
+          if (ids.indexOf(h.id) < 0) ids.push(h.id);
+          k.setAttribute('data-h', ids.join(' ')); k.setAttribute('data-c', h.c); k.classList.add('hlk');
+          return;
+        }
+        if (!n.nodeValue.slice(j[1], j[2]).trim() && n.parentNode && /^(TR|TBODY|TABLE|UL|OL)$/.test(n.parentNode.tagName)) return;
+        var mid = n;
+        if (j[1] > 0) mid = n.splitText(j[1]);
+        if (j[2] - j[1] < mid.nodeValue.length) mid.splitText(j[2] - j[1]);
+        var m = document.createElement('mark'); m.className = 'hlt'; m.setAttribute('data-h', h.id); m.setAttribute('data-c', h.c);
+        mid.parentNode.insertBefore(m, mid); m.appendChild(mid);
+      });
+    }
+    function unwrap(id) {
+      $$('mark.hlt[data-h="' + id + '"]', chap).forEach(function (m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+      $$('.hlk', chap).forEach(function (k) {
+        var ids = (k.getAttribute('data-h') || '').split(' ').filter(function (x) { return x && x !== id; });
+        if (!ids.length) { k.classList.remove('hlk'); k.removeAttribute('data-h'); k.removeAttribute('data-c'); return; }
+        k.setAttribute('data-h', ids.join(' '));
+        var last = find(ids[ids.length - 1]); if (last) k.setAttribute('data-c', last.c);
+      });
+    }
+    function find(id) { var ch = chId(), L = ch ? list(ch) : []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+    function recolor(id, c) {
+      $$('mark.hlt[data-h="' + id + '"]', chap).forEach(function (m) { m.setAttribute('data-c', c); });
+      $$('.hlk', chap).forEach(function (k) { var ids = (k.getAttribute('data-h') || '').split(' '); if (ids[ids.length - 1] === id) k.setAttribute('data-c', c); });
+    }
+
+    // called for each block as a module is drawn
+    function paintBlock(blk, bi) {
+      var ch = chId(); if (!ch || !all[ch]) return;
+      all[ch].forEach(function (h) {
+        h.segs.forEach(function (sg) {
+          if (sg.b !== bi) return;
+          var bl = blocks(), at = locate(sg, bl);
+          if (at && at.blk === blk) wrap(blk, at.s, at.e, h);
+        });
+      });
+    }
+    // after the whole module is drawn: paint segments that moved to another block, mark lost ones
+    function paintLate() {
+      var ch = chId(); if (!ch || !all[ch]) return;
+      var bl = blocks(), changed = false;
+      all[ch].forEach(function (h) {
+        var found = false;
+        h.segs.forEach(function (sg) {
+          if ($('[data-h~="' + h.id + '"]', chap)) { found = true; return; }
+          var at = locate(sg, bl);
+          if (at) { wrap(at.blk, at.s, at.e, h); found = true; sg.b = bl.indexOf(at.blk); sg.s = at.s; sg.e = at.e; changed = true; }
+        });
+        if (!!h.lost !== !found) { h.lost = !found; changed = true; }
+      });
+      if (changed) save();
+      if (pendingGo) { var m = $('[data-h~="' + pendingGo + '"]', chap); pendingGo = null; if (m) { openAncestors(m); m.scrollIntoView({ block: 'center' }); flash(m); } }
+    }
+    function flash(m) { $$('[data-h~="' + (m.getAttribute('data-h') || '').split(' ')[0] + '"]', chap).forEach(function (x) { x.classList.add('flash'); setTimeout(function () { x.classList.remove('flash'); }, 1300); }); }
+
+    function selRange() {
+      var s = window.getSelection && window.getSelection();
+      if (!s || s.isCollapsed || !s.rangeCount) return null;
+      var r = s.getRangeAt(0), c = $('#content');
+      if (!c || chap.hidden || !c.contains(r.commonAncestorContainer)) {
+        // a selection that starts or ends in the module but spans its header or pager is clipped to the content
+        if (!c || chap.hidden || !(c.contains(r.startContainer) || c.contains(r.endContainer))) return null;
+        r = r.cloneRange();
+        if (!c.contains(r.startContainer)) r.setStart(c, 0);
+        if (!c.contains(r.endContainer)) r.setEnd(c, c.childNodes.length);
+      }
+      return r.toString().trim() ? r : null;
+    }
+
+    function create(c) {
+      var r = selRange() || barSel; if (!r) return null;
+      var segs = segsOf(r); if (!segs.length) return null;
+      var h = { id: uid(), c: c || color, t: Date.now(), segs: segs }, bl = blocks();
+      h.d = display(segs, bl);
+      list(chId()).push(h); save();
+      segs.forEach(function (sg) { wrap(bl[sg.b], sg.s, sg.e, h); });
+      barSel = null;
+      try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
+      return h;
+    }
+    function remove(id) {
+      var ch = chId(); if (!ch) return;
+      all[ch] = list(ch).filter(function (h) { return h.id !== id; });
+      if (!all[ch].length) delete all[ch];
+      save(); unwrap(id);
+    }
+    function quote(h) {
+      if (!h.d) return h.segs.map(function (s) { return s.q; }).join(' … ').replace(/\s+/g, ' ').trim();
+      return h.d.map(function (x) { return x[0] ? '$' + x[1] + '$' : x[1]; }).join('').replace(/\s+/g, ' ').trim();
+    }
+    // text and formulas (as TeX) of a highlight, for the list and for copying
+    function display(segs, bl) {
+      var out = [];
+      segs.forEach(function (sg, i) {
+        if (i) out.push([0, ' … ']);
+        var blk = bl[sg.b]; if (!blk) return;
+        var acc = 0, lastK = null;
+        nodes(blk).forEach(function (n) {
+          var L = n.nodeValue.length, a = Math.max(sg.s, acc), b = Math.min(sg.e, acc + L), k = kat(n);
+          if (b > a) {
+            if (k) { if (k !== lastK) { lastK = k; out.push([1, k.getAttribute('aria-label') || n.nodeValue]); } }
+            else { var s = n.nodeValue.slice(a - acc, b - acc); if (out.length && !out[out.length - 1][0]) out[out.length - 1][1] += s; else out.push([0, s]); }
+          }
+          acc += L;
+        });
+      });
+      out.forEach(function (x) { if (!x[0]) x[1] = x[1].replace(/\s+/g, ' '); });
+      return out;
+    }
+    function displayHTML(h) {
+      if (!h.d) { var q = quote(h); return esc(q.length > 240 ? q.slice(0, 237) + '…' : q); }
+      var html = '', n = 0;
+      for (var i = 0; i < h.d.length && n < 240; i++) {
+        var x = h.d[i];
+        if (x[0]) { html += mathHTML([x[1], 0]); n += Math.min(x[1].length, 30); }
+        else { var s = x[1]; if (n + s.length > 240) s = s.slice(0, 240 - n) + '…'; html += esc(s); n += s.length; }
+      }
+      if (i < h.d.length) html += '…';
+      return html;
+    }
+
+    /* the floating bar: colors, copy, remove, list */
+    function showBar(mode, h) {
+      barEdit = mode === 'edit' ? h : null;
+      bar.classList.toggle('edit', mode === 'edit');
+      $$('[data-hlc]', bar).forEach(function (b) { b.setAttribute('aria-pressed', String(mode === 'edit' ? b.getAttribute('data-hlc') === h.c : b.getAttribute('data-hlc') === color)); });
+      bar.hidden = false; document.body.classList.add('hlbar-on'); requestAnimationFrame(function () { bar.classList.add('on'); });
+    }
+    function hideBar() { bar.classList.remove('on'); document.body.classList.remove('hlbar-on'); barEdit = null; barSel = null; setTimeout(function () { if (!bar.classList.contains('on')) bar.hidden = true; }, 160); }
+
+    function paintMode() {
+      modeBtn.setAttribute('aria-pressed', String(modeOn));
+      modeBtn.setAttribute('data-c', color);
+      modeBtn.setAttribute('aria-label', modeOn ? 'Highlighter is on: selected text is highlighted at once. Tap to turn it off.' : 'Turn on the highlighter');
+      document.body.classList.toggle('hl-on', modeOn);
+    }
+    function setMode(on) { modeOn = on; store.set('hlmode', on ? 1 : 0); paintMode(); toast(on ? 'Highlighter on: select text to highlight it' : 'Highlighter off'); }
+
+    var commitSoon = debounce(function () {
+      var r = selRange();
+      if (!r) { if (barSel) hideBar(); return; }
+      if (modeOn) { if (touching) return; var h = create(color); if (h) { showBar('edit', h); } return; }
+      barSel = r.cloneRange(); showBar('new');
+    }, 350);
+    document.addEventListener('selectionchange', function () {
+      var r = selRange();
+      if (!r) { if (bar.classList.contains('on') && !barEdit) hideBar(); return; }
+      commitSoon();
+    });
+    document.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    document.addEventListener('touchend', function () { touching = false; if (modeOn) setTimeout(commitSoon, 80); }, { passive: true });
+    document.addEventListener('mouseup', function () { if (modeOn) setTimeout(commitSoon, 10); });
+
+    // tap an existing highlight to edit it
+    chap.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest('a, button, summary, input, textarea')) return;
+      var s = window.getSelection && window.getSelection(); if (s && !s.isCollapsed) return;
+      var m = t.closest('[data-h]'); if (!m) { if (barEdit) hideBar(); return; }
+      var ids = m.getAttribute('data-h').split(' '), h = find(ids[ids.length - 1]);
+      if (h) showBar('edit', h);
+    });
+
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the text selection while tapping the bar
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var c = b.getAttribute('data-hlc');
+      if (c) {
+        color = c; store.set('hlcolor', c); paintMode();
+        if (barEdit) { barEdit.c = c; save(); recolor(barEdit.id, c); showBar('edit', barEdit); }
+        else { var h = create(c); if (h) { toast('Highlighted'); showBar('edit', h); } else hideBar(); }
+        return;
+      }
+      if (b.id === 'hl-del' && barEdit) { remove(barEdit.id); hideBar(); toast('Highlight removed'); return; }
+      if (b.id === 'hl-copy') {
+        var txt = barEdit ? quote(barEdit) : (selRange() || { toString: function () { return ''; } }).toString().trim();
+        copy(txt, 'Copied'); return;
+      }
+      if (b.id === 'hl-list') { hideBar(); openList(); return; }
+      if (b.id === 'hl-x') { try { window.getSelection().removeAllRanges(); } catch (x) { /* ignore */ } hideBar(); }
+    });
+    function copy(txt, msg) {
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }, function () { toast('Copying is blocked in this browser'); });
+      else toast('Copying is blocked in this browser');
+    }
+
+    /* the list of all highlights */
+    var filt = '';
+    function openList() { renderList(); openSheet('#hllist'); }
+    function renderList() {
+      var body = $('#hllist-body'), html = '', n = 0;
+      $$('[data-hlf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hlf') === filt)); });
+      CH.forEach(function (c) {
+        var L = (all[c.id] || []).filter(function (h) { return !filt || h.c === filt; });
+        if (!L.length) return;
+        L = L.slice().sort(function (a, b) { return a.segs[0].b - b.segs[0].b || a.segs[0].s - b.segs[0].s; });
+        html += '<h4 class="hl-mod"><a href="#' + c.id + '">' + esc(c.l) + ': ' + esc(c.s) + '</a></h4><ul class="hl-items">';
+        L.forEach(function (h) {
+          n++;
+          html += '<li><button type="button" class="hl-go" data-hlgo="' + c.id + ' ' + h.id + '"><span class="dot" data-c="' + h.c + '"></span><span class="q">' + displayHTML(h) + '</span>' + (h.lost ? '<span class="lost">text changed, not found</span>' : '') + '</button>' +
+            '<button type="button" class="ib hl-rm" data-hlrm="' + c.id + ' ' + h.id + '" aria-label="Delete this highlight"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';
+        });
+        html += '</ul>';
+      });
+      body.innerHTML = n ? html : '<p class="hintline">' + (filt ? 'No highlights in this color yet.' : 'No highlights yet. Select any text in a module and tap a color, or turn on the highlighter with the marker button at the top.') + '</p>';
+      $('#hl-count').textContent = n ? '(' + n + ')' : '';
+    }
+    $('#hllist').addEventListener('click', function (e) {
+      var t = e.target, f = t.closest('[data-hlf]');
+      if (f) { var v = f.getAttribute('data-hlf'); filt = filt === v ? '' : v; renderList(); return; }
+      var g = t.closest('[data-hlgo]');
+      if (g) { var p = g.getAttribute('data-hlgo').split(' '); go(p[0], p[1]); return; }
+      var rm = t.closest('[data-hlrm]');
+      if (rm) {
+        var q = rm.getAttribute('data-hlrm').split(' ');
+        if (rm.getAttribute('data-armed') !== '1') { rm.setAttribute('data-armed', '1'); rm.classList.add('armed'); setTimeout(function () { rm.removeAttribute('data-armed'); rm.classList.remove('armed'); }, 3000); toast('Tap the cross again to delete'); return; }
+        if (chId() === q[0]) remove(q[1]);
+        else { all[q[0]] = (all[q[0]] || []).filter(function (h) { return h.id !== q[1]; }); if (!all[q[0]].length) delete all[q[0]]; save(); }
+        renderList(); return;
+      }
+      if (t.closest('#hl-copyall')) {
+        var out = [];
+        CH.forEach(function (c) { var L = all[c.id] || []; if (!L.length) return; out.push(c.l + ': ' + c.s); L.forEach(function (h) { out.push('  • ' + quote(h)); }); });
+        copy(out.join('\n'), 'All highlights copied');
+      }
+    });
+    function go(ch, id) {
+      closeOverlays();
+      if (chId() === ch && chap.getAttribute('data-ready') === '1') { var m = $('[data-h~="' + id + '"]', chap); if (m) { openAncestors(m); m.scrollIntoView({ block: 'center' }); flash(m); } return; }
+      pendingGo = id; location.hash = '#' + ch;
+    }
+
+    modeBtn.addEventListener('click', function () { setMode(!modeOn); });
+    paintMode();
+    return { paintBlock: paintBlock, paintLate: paintLate, openList: openList, hideBar: hideBar };
+  })();
+
   /* ---------- fonts fallback: if the math fonts did not load from files, use the embedded copy ---------- */
   var fontsChecked = false;
   function checkFonts() {
@@ -1380,6 +1773,7 @@ figure.fig figcaption { font-family: var(--font-sans); font-size: 0.83rem; color
       else if (a === 'areas') { sArea = act.getAttribute('data-area-open') || 'stat'; sKind = 'all'; sIn.value = ''; openSheet('#search'); runSearch(); }
       else if (a === 'settings') openSheet('#settings');
       else if (a === 'pad') Pad.toggle();
+      else if (a === 'hls') HL.openList();
       else if (a === 'fulltext') fullText();
       else if (a === 'reset') {
         if (act.getAttribute('data-armed') !== '1') { act.setAttribute('data-armed', '1'); act.textContent = 'Tap again to erase progress marks'; setTimeout(function () { act.removeAttribute('data-armed'); act.textContent = 'Erase progress marks'; }, 3500); }
