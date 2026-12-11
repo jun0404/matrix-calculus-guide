@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var SDK = [
+    '/vendor/supabase-2.120.0.js',   // self-hosted copy (MIT), CDNs as fallback
     'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
     'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'
   ];
@@ -26,15 +27,25 @@
   /* hooks: { read() -> {done, solved, spot}, apply({done, solved, spot}), store, toast } */
   function MCGSync(h) {
     var row = document.getElementById('sync-row'), ctl = document.getElementById('sync-ctl'), st = document.getElementById('sync-status');
+    var home = document.getElementById('sync-home'), homeTx = document.getElementById('sync-home-text');
+    var configured = false, failed = '';
     var client = null, user = null, timer = null, busy = false, again = false, sentTo = '';
     var meta = h.store.get('sync', { user: null, dirty: true });
 
     function saveMeta() { h.store.set('sync', meta); }
     function status(t) { if (st) st.textContent = t; }
+    function homeText(t) { if (home) home.hidden = !configured; if (homeTx) homeTx.textContent = t; }
     function render() {
       if (!row) return;
-      row.hidden = !client;
-      if (!client) return;
+      row.hidden = !configured;
+      if (!configured) { homeText(''); return; }
+      if (!client) {
+        status(failed ? 'Cloud sync could not start: ' + failed + '. Progress is kept in this browser.' : 'Connecting to cloud sync…');
+        ctl.innerHTML = '';
+        homeText(failed ? 'Cloud sync is unavailable right now' : 'Connecting to cloud sync…');
+        return;
+      }
+      homeText(user ? 'Synced to ' + (user.email || 'your account') : 'Saved in this browser only. Sign in to sync across devices.');
       if (user) {
         status('Signed in as ' + (user.email || 'you') + '. Finished modules and solved problems are saved to your account and follow you to other devices.');
         ctl.innerHTML = '<button class="btn small" type="button" data-sync="now">Sync now</button> <button class="btn small" type="button" data-sync="out">Sign out</button>';
@@ -128,6 +139,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cfg) {
         if (!cfg || !cfg.url || !cfg.anonKey) return;
+        configured = true; render();
         return loadScript(SDK).then(function (sb) {
           client = sb.createClient(cfg.url, cfg.anonKey, {
             auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'mcg:sb-auth' }
@@ -137,7 +149,7 @@
             // run outside the auth lock, as supabase-js recommends
             setTimeout(function () { setUser(session && session.user); }, 0);
           });
-        });
+        }, function (e) { failed = (e && e.message) || 'the Supabase library did not load'; render(); });
       })
       .catch(function () { /* no cloud sync: browser storage only */ });
   }
