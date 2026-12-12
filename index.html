@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Mathematics of Machine Learning</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151518" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math of ML">
 <meta name="description" content="A study guide to the mathematics of machine learning: matrix calculus, optimization, mathematical statistics, high-dimensional probability, learning theory and the theory of deep learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1881,5 +1888,6 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   });
 })();
 </script>
+<script>if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () { /* app install unavailable */ }); });</script>
 </body>
 </html>
