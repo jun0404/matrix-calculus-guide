@@ -125,6 +125,12 @@ a { color: var(--accent); text-decoration: underline; text-decoration-thickness:
 .tabbar button, .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; min-width: 0; }
 .tabbar svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar .off { opacity: 0.35; pointer-events: none; }
+/* while reading a module the bar stays out of the way in both scroll directions; it is back at the top and the end of the page */
+.tabbar { transition: transform 0.2s ease; }
+body.tabhide .tabbar { transform: translateY(100%); pointer-events: none; }
+body.tabhide .backpill { bottom: calc(var(--pad-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+body.tabhide .hlbar { bottom: calc(var(--pad-h) + 12px + env(safe-area-inset-bottom, 0px)); }
+body.tabhide .toast { bottom: 18px; }
 .tabbar .on { color: var(--accent); }
 
 @media (min-width: 1100px) {
@@ -1019,6 +1025,8 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
     $('#readbar').style.width = (cur >= 0 && max > 0 ? Math.min(100, 100 * window.scrollY / max) : 0) + '%';
     scrollMem[histKey] = window.scrollY;
+    var y = window.scrollY;
+    document.body.classList.toggle('tabhide', cur >= 0 && y > 120 && y < max - 160 && !document.body.classList.contains('pad-open'));
     if (cur < 0) return;
     var hs = $$('#content h3[id]'), sec = null;
     for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top < 90) sec = hs[i].id; else break; }
