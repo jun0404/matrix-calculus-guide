@@ -428,7 +428,7 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   <button class="ib" type="button" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <button class="ib hlmode" id="hl-mode" type="button" title="Highlighter" aria-pressed="false" aria-label="Turn on the highlighter"><svg viewBox="0 0 24 24"><path d="M15 3.5l5.5 5.5-7.5 7.5H9.5L7.5 14.5V11z"/><path d="M7.5 14.5L5 17h4.5"/><path class="ul" d="M3 21h18"/></svg></button>
   <button class="ib desk" type="button" data-act="pad" aria-label="Open or close the memo pad"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></button>
-  <button class="ib" type="button" data-act="settings" aria-label="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  <button class="ib" type="button" data-act="settings" aria-label="Settings and cloud sync" title="Settings and cloud sync"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   <div class="readbar" id="readbar"></div>
 </header>
 
@@ -546,6 +546,7 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   <div class="plabel"><strong>Your progress</strong><span id="progress-text"></span></div>
   <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><i></i></div>
   <div class="plabel small"><span id="progress-prob"></span><span id="progress-next"></span></div>
+  <div class="plabel small" id="sync-home" hidden><span id="sync-home-text"></span><button class="btn small" type="button" data-act="settings">Cloud sync</button></div>
 </div>
 
 <h2 id="using">Finding your way</h2>
@@ -616,8 +617,8 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   </div>
 </section>
 
-<section class="sheet" id="settings" aria-label="Display settings">
-  <div class="sheet-head"><span class="ttl">Display</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<section class="sheet" id="settings" aria-label="Settings">
+  <div class="sheet-head"><span class="ttl">Settings</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-body">
     <div class="setrow"><span class="lab">Theme</span><span class="seg"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></span></div>
     <div class="setrow"><span class="lab">Text size</span><span class="seg"><button type="button" data-size-set="-1">Small</button><button type="button" data-size-set="0">Normal</button><button type="button" data-size-set="1">Large</button><button type="button" data-size-set="2">Larger</button></span></div>
