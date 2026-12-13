@@ -1,6 +1,6 @@
 /* Service worker: makes the guide installable as an app and keeps pages you have opened readable offline.
    Network first, so a new deploy shows up on the next load; the cache is only a fallback. */
-var CACHE = 'mcg-v1';
+var CACHE = 'mcg-v2';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
