@@ -138,12 +138,18 @@ body.tabhide .tabbar { transform: translateY(100%); pointer-events: none; }
 body.tabhide .backpill { bottom: calc(var(--pad-h) + env(safe-area-inset-bottom, 0px) + 12px); }
 body.tabhide .hlbar { bottom: calc(var(--pad-h) + 12px + env(safe-area-inset-bottom, 0px)); }
 body.tabhide .toast { bottom: 18px; }
+/* floating circle, top right: brings the hidden bar back and keeps it until tapped again */
+.tabfab { position: fixed; z-index: 34; top: calc(var(--bar-h) + 10px); right: calc(12px + env(safe-area-inset-right, 0px)); width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); box-shadow: 0 3px 14px rgba(0,0,0,0.22); opacity: 0; transform: scale(0.8); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.tabfab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.tabfab-on .tabfab { opacity: 1; transform: none; pointer-events: auto; }
+.tabfab[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .tabbar .on { color: var(--accent); }
 
 @media (min-width: 1100px) {
   .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); }
   .drawer { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); transform: none; visibility: visible; width: auto; z-index: 5; }
-  .drawer-head, .scrim, .tabbar, .appbar .menu { display: none; }
+  .drawer-head, .scrim, .tabbar, .tabfab, .appbar .menu { display: none; }
   .appbar .desk { display: inline-flex; }
   .appbar { padding: 0 0.9rem; }
   #view { padding: 2rem 2rem 6rem; margin: 0 auto; }
@@ -641,6 +647,7 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   <button type="button" data-act="pad" id="tab-pad"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg>Memo pad</button>
   <a id="tab-next" href="#start"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>Next</a>
 </nav>
+<button class="tabfab" id="tabfab" type="button" data-act="tabpin" aria-pressed="false" aria-label="Show the bottom toolbar"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15h16"/></svg></button>
 <div class="scrim" id="scrim"></div>
 
 <section class="sheet" id="search" aria-label="Search">
@@ -1333,14 +1340,18 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
   function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
 
   /* ---------- scroll: section spy, position memory, read bar ---------- */
-  var ticking = false, lastSec = null;
+  var ticking = false, lastSec = null, tabPin = !!store.get('tabpin', 0);
+  function paintPin() { var f = $('#tabfab'); f.setAttribute('aria-pressed', String(tabPin)); f.setAttribute('aria-label', tabPin ? 'Hide the bottom toolbar' : 'Show the bottom toolbar'); }
+  paintPin();
   function spy() {
     ticking = false;
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
     $('#readbar').style.width = (cur >= 0 && max > 0 ? Math.min(100, 100 * window.scrollY / max) : 0) + '%';
     scrollMem[histKey] = window.scrollY;
     var y = window.scrollY;
-    document.body.classList.toggle('tabhide', cur >= 0 && y > 120 && y < max - 160 && !document.body.classList.contains('pad-open'));
+    var mid = cur >= 0 && y > 120 && y < max - 160 && !document.body.classList.contains('pad-open');
+    document.body.classList.toggle('tabhide', mid && !tabPin);
+    document.body.classList.toggle('tabfab-on', mid);
     if (cur < 0) return;
     var hs = $$('#content h3[id]'), sec = null;
     for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top < 90) sec = hs[i].id; else break; }
@@ -2132,6 +2143,7 @@ body.hlbar-on .toast { bottom: calc(var(--tab-h) + var(--pad-h) + 74px); }
       else if (a === 'done' && cur >= 0) { var cid = CH[cur].id; if (done[cid]) delete done[cid]; else done[cid] = 1; store.set('done', done); act.setAttribute('aria-pressed', String(!!done[cid])); act.textContent = done[cid] ? 'Marked as finished' : 'Mark this module as finished'; paintDone(); }
       else if (a === 'retry') { e.preventDefault(); if (window.__kfail) { try { location.reload(); } catch (x) { route(); } } else route(); }
       else if (a === 'menu') openDrawer();
+      else if (a === 'tabpin') { tabPin = !tabPin; store.set('tabpin', tabPin ? 1 : 0); paintPin(); spy(); }
       else if (a === 'close') closeOverlays();
       else if (a === 'search') { openSheet('#search'); runSearch(); setTimeout(function () { sIn.focus(); }, 60); }
       else if (a === 'areas') { sArea = act.getAttribute('data-area-open') || 'stat'; sKind = 'all'; sIn.value = ''; openSheet('#search'); runSearch(); }
