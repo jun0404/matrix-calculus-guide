@@ -30,6 +30,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B3 | Session 2. What do right angles buy? | 1445 | 4 | 6 | 0 (0) | 42 (6) | 15 | **67** | 67 | yes |
 | Module B3 | Session 3. Which point of a subspace is closest? | 1808 | 7 | 13 | 0 (0) | 37 (5) | 15 | **72** | 72 | yes |
 | Module B3 | Session 4. What do all projections have in common? | 1896 | 6 | 4 | 0 (0) | 43 (6) | 15 | **68** | 68 | yes |
+| Module B4 | Session 1. What does it mean that a list of numbers settles down? | 1991 | 7 | 12 | 0 (0) | 39 (6) | 15 | **74** | 74 | yes |
+| Module B4 | Session 2. Why do the real numbers have no gaps? | 2193 | 6 | 13 | 0 (0) | 40 (5) | 15 | **74** | 74 | yes |
+| Module B4 | Session 3. What can be saved when a sequence does not converge? | 1905 | 7 | 9 | 0 (0) | 42 (6) | 15 | **73** | 73 | yes |
+| Module B4 | Session 4. How can you prove convergence without knowing the limit? | 1948 | 5 | 12 | 0 (0) | 42 (5) | 15 | **74** | 74 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -51,11 +55,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module T3 | Data tables | 4 | **257** | yes |
 | Module B2 | Span, independence, rank | 4 | **278** | yes |
 | Module B3 | Lengths and projections | 3 | **284** | yes |
+| Module B4 | Sequences and completeness | 3 | **298** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 25 of 34. Modules in range: 7 of 9.
+Sessions in range: 29 of 38. Modules in range: 8 of 10.
 
 ## Exceptions to review
 

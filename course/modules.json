@@ -68,6 +68,13 @@
    "group": "01"
   },
   {
+   "id": "br-seq",
+   "label": "Module B4",
+   "title": "Real Sequences and Completeness: Limits, Suprema, Subsequences and the Cauchy Criterion",
+   "short": "Sequences and completeness",
+   "group": "01"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",
