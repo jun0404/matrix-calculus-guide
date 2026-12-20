@@ -1,4 +1,448 @@
 {
+"m0-colrow~rmk1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm1~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~prose2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm2~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~ex1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm3~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~ex2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm4~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~ex3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm5~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~ex4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~warn1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-product-dr3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr8": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr9": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr10": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr11": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr12": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-product-dr4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr13": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr14": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr15": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr16": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr17": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~thm6~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~ex5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~prose1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product~rmk1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product~ex1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr20": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr18": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product-dr5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr19": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr32": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr21": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr33": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr22": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~thm7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm7~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~ex6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~ex7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~rmk3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~rmk2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~ex2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~prose2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~table1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr23": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr24": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr25": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr28": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr26": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr27": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr29": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr30": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr31": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr34": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~study1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
 "thm-scalar-transpose": {
 "module": "tk-trace",
 "module_label": "Module T2",
@@ -54,6 +498,12 @@
 "group": "01"
 },
 "m0-algebra-dr5": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-product-dr11": {
 "module": "tk-trace",
 "module_label": "Module T2",
 "session": "Session 1. When may factors change places?",

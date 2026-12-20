@@ -8,6 +8,13 @@
  },
  "modules": [
   {
+   "id": "tk-products",
+   "label": "Module T1",
+   "title": "Matrix Products by Hand: Columns, Rows, Outer Products and Long Products",
+   "short": "Matrix products by hand",
+   "group": "01"
+  },
+  {
    "id": "tk-trace",
    "label": "Module T2",
    "title": "Trace and Data Algebra: Transposes, Traces, Inner Products and Centering",

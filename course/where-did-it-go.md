@@ -45,69 +45,69 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.29 | `#m0-algebra-dr9` | Group 01: trace, Frobenius and Hadamard identities with the operations they justify | planned |
 | Drill 0.30 | `#m0-algebra-dr10` | Module T2, Session 3. Does a sum over data need the data points? | placed |
 | Drill 0.31 | `#m0-algebra-dr11` | Module T2, Session 3. Does a sum over data need the data points? | placed |
-| Check with numbers | `#m0-product` | Group 01: matrix products by hand | planned |
-| Check with numbers | `#m0-product` | Group 01: matrix products by hand | planned |
-| Check with numbers | `#m0-product` | Group 01: matrix products by hand | planned |
-| Drill 0.32 | `#m0-product-dr1` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.33 | `#m0-product-dr2` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.34 | `#m0-product-dr3` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.35 | `#m0-product-dr4` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.36 | `#m0-product-dr5` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.37 | `#m0-product-dr6` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.38 | `#m0-product-dr7` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.39 | `#m0-product-dr8` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
+| Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Check with numbers | `#m0-product` | Group 01: Gram matrices and data sums: Rule 8 and the remark on three consequences (after the trace module, rank statement as a preview) | planned |
+| Drill 0.32 | `#m0-product-dr1` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.33 | `#m0-product-dr2` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.34 | `#m0-product-dr3` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.35 | `#m0-product-dr4` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.36 | `#m0-product-dr5` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.37 | `#m0-product-dr6` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.38 | `#m0-product-dr7` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.39 | `#m0-product-dr8` | Group 01: Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering | planned |
 | Drill 0.40 | `#m0-product-dr9` | Group 02: matrix products, placed after rank | planned |
-| Drill 0.41 | `#m0-product-dr10` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.42 | `#m0-product-dr11` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Rule 1 | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 2 | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 3 | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 4 Must know | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 5 Must know | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 6 Must know | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Rule 7 | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Worked example | `#m0-colrow` | Group 01: matrix products by hand | planned |
-| Drill 0.43 | `#m0-colrow-dr1` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.44 | `#m0-colrow-dr2` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.45 | `#m0-colrow-dr3` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.46 | `#m0-colrow-dr4` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.47 | `#m0-colrow-dr5` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.48 | `#m0-colrow-dr6` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.49 | `#m0-colrow-dr7` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.50 | `#m0-colrow-dr8` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.51 | `#m0-colrow-dr9` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.52 | `#m0-colrow-dr10` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.53 | `#m0-colrow-dr11` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.54 | `#m0-colrow-dr12` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.55 | `#m0-colrow-dr13` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.56 | `#m0-colrow-dr14` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.57 | `#m0-colrow-dr15` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.58 | `#m0-colrow-dr16` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.59 | `#m0-colrow-dr17` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.60 | `#m0-colrow-dr18` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.61 | `#m0-colrow-dr19` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.62 | `#m0-colrow-dr20` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.63 | `#m0-colrow-dr21` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.64 | `#m0-colrow-dr22` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.65 | `#m0-colrow-dr23` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.66 | `#m0-colrow-dr24` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.67 | `#m0-colrow-dr25` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.68 | `#m0-colrow-dr26` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.69 | `#m0-colrow-dr27` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.70 | `#m0-colrow-dr28` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.71 | `#m0-colrow-dr29` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.72 | `#m0-colrow-dr30` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.73 | `#m0-colrow-dr31` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.74 | `#m0-colrow-dr32` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.75 | `#m0-colrow-dr33` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
-| Drill 0.76 | `#m0-colrow-dr34` | Group 01: matrix products by hand: columns, rows, outer and triple products, scaling, transposes | planned |
+| Drill 0.41 | `#m0-product-dr10` | Group 01: Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering | planned |
+| Drill 0.42 | `#m0-product-dr11` | Module T2, Session 1. When may factors change places? | placed |
+| Rule 1 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Rule 2 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Rule 3 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Rule 4 | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Rule 5 | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Rule 6 | `#m0-colrow` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Rule 7 | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Group 01: Gram matrices and data sums: Rule 8 and the remark on three consequences (after the trace module, rank statement as a preview) | planned |
+| Drill 0.43 | `#m0-colrow-dr1` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.44 | `#m0-colrow-dr2` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.45 | `#m0-colrow-dr3` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.46 | `#m0-colrow-dr4` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.47 | `#m0-colrow-dr5` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.48 | `#m0-colrow-dr6` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
+| Drill 0.49 | `#m0-colrow-dr7` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.50 | `#m0-colrow-dr8` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.51 | `#m0-colrow-dr9` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.52 | `#m0-colrow-dr10` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.53 | `#m0-colrow-dr11` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.54 | `#m0-colrow-dr12` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.55 | `#m0-colrow-dr13` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.56 | `#m0-colrow-dr14` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.57 | `#m0-colrow-dr15` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.58 | `#m0-colrow-dr16` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.59 | `#m0-colrow-dr17` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
+| Drill 0.60 | `#m0-colrow-dr18` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.61 | `#m0-colrow-dr19` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.62 | `#m0-colrow-dr20` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.63 | `#m0-colrow-dr21` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.64 | `#m0-colrow-dr22` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.65 | `#m0-colrow-dr23` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.66 | `#m0-colrow-dr24` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.67 | `#m0-colrow-dr25` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.68 | `#m0-colrow-dr26` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.69 | `#m0-colrow-dr27` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.70 | `#m0-colrow-dr28` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.71 | `#m0-colrow-dr29` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.72 | `#m0-colrow-dr30` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.73 | `#m0-colrow-dr31` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Drill 0.74 | `#m0-colrow-dr32` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.75 | `#m0-colrow-dr33` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
+| Drill 0.76 | `#m0-colrow-dr34` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Drill 0.77 | `#m0-colrow-dr35` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
 | Drill 0.78 | `#m0-colrow-dr36` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
 | Drill 0.79 | `#m0-colrow-dr37` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |

@@ -40,14 +40,24 @@ def group_of_module(n, cid):
     return '10', ''
 
 
+WORKSHOP = ('01', 'Toolkit index and ordered workshop view: round captions, question generator, study notes of the workshop')
+GRAM = ('01', 'Gram matrices and data sums: Rule 8 and the remark on three consequences (after the trace module, rank statement as a preview)')
+TOOLKIT_IDS = dict([(i, WORKSHOP) for i in ['m0-product~prose3', 'm0-colrow~prose1', 'm0-colrow~note1', 'm0-colrow~study1'] + ['m0-colrow~prose%d' % k for k in range(4, 13)]]
+                   + [(i, GRAM) for i in ['m0-product~rmk3', 'm0-product~ex3', 'm0-colrow~prose3', 'm0-colrow~table1', 'm0-colrow~ex8', 'm0-colrow~rmk2']])
+
+
 def toolkit_rule(u):
     """Item-level destination for Toolkit units, from section 5 of the brief."""
     lab, sec = u['label'], u['section'] or ''
+    if u['id'] in TOOLKIT_IDS:
+        return TOOLKIT_IDS[u['id']]
     m = re.match(r'Drill 0\.(\d+)', lab)
     if m:
         d = int(m.group(1))
         if d == 93: return '03', 'gradient lesson (gradient-dependent step)'
         if d == 40: return '02', 'matrix products, placed after rank'
+        if d in (39, 41): return '01', 'Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering'
+        if d == 42: return '01', 'trace and data algebra, session 1, after the cyclic rule that its solution uses'
         if 1 <= d <= 20: return '03', 'symbols introduced at first use (finite change, linear map, action, gradient)'
         if 21 <= d <= 31: return '01', 'trace, Frobenius and Hadamard identities with the operations they justify'
         if 32 <= d <= 76: return '01', 'matrix products by hand: columns, rows, outer and triple products, scaling, transposes'

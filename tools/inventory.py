@@ -62,7 +62,7 @@ def label_text(text, node):
             raw = text[c.open_end:c.close_start]
             name = re.search(r'<span class="bname">\((.*?)\)</span>', raw, re.S)
             stars = raw.count('\u2605')
-            lab = norm(re.sub(r'<span class="(bname|chip[^"]*|stars)"[^>]*>.*?</span>', '', raw, flags=re.S))
+            lab = norm(re.sub(r'<span class="(bname|chip[^"]*|stars|mkpill)"[^>]*>.*?</span>', '', raw, flags=re.S))
             lab = norm(re.sub(r'<[^>]+>', '', lab))
             return lab, (norm(re.sub(r'<[^>]+>', '', name.group(1))) if name else ''), stars
     return '', '', 0

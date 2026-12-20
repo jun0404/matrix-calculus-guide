@@ -108,7 +108,7 @@ def main():
                 if t.count(u['_raw']) == 1:
                     pl = placements[uid]
                     name = (u['label'] + (' (%s)' % u['title'] if u['title'] else '')) or 'This passage'
-                    stub = '<p class="uses" data-moved="%s">%s now lives in <a class="ref" href="%s">%s</a>.</p>' % (uid, name, u['old_url'] if u['ids'] else '#' + pl['module'], pl['module_label'])
+                    stub = '<p class="uses" data-moved="%s">%s: now in <a class="ref" href="%s">%s</a>.</p>' % (uid, name, u['old_url'] if u['ids'] else '#' + pl['module'], pl['module_label'])
                     if uid in splits:
                         cut, sp = splits[uid]
                         stub += '\n<div class="box %s" id="%s-b"><div class="label">%s</div>\n%s' % (u['type'], uid, sp['label'], u['_raw'][cut:])
