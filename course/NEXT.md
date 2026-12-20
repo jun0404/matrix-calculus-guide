@@ -14,14 +14,16 @@ every batch.
 | Module T2, Trace and data algebra (group 01) | `course/lessons/tk-trace.src.html`, 35 original units moved from the Toolkit, 4 new problems, 1 new definition, 1 new proposition with proof | build, preservation, formulas, browser test |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
+| Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
+| Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
 
 ## Exact next units, in order
 
-1. **One paper lesson.** Start with Zhang et al., COLT 2025 (scalar quadratic, step orders (3,1) and (1,3)). The
-   cited version must be found and read beyond the abstract before the theorem is stated.
-2. **T1, Matrix products by hand** (`#m0-product`, `#m0-colrow`, Drills 0.32 to 0.76). T2 depends on it.
-3. The rest of group 01, then groups in the order of the brief.
+1. **T1, Matrix products by hand** (`#m0-product`, `#m0-colrow`, Drills 0.32 to 0.76). T2 depends on it.
+2. The rest of group 01 (diagnostic and proof skills, rank, inner products, projections, real sequences, completeness,
+   compactness), then the groups in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any
+   further use of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
 
 ## Open dependencies of the finished modules
 
@@ -37,6 +39,9 @@ every batch.
 
 ## Unverified or unfinished, to be named in every report
 
+- R1: the proceedings PDF of the paper could not be opened. The theorem was checked against arXiv version 2 through
+  an automated text extraction. Page numbers, constants and differences between the versions are not verified.
+  Two 2026 preprints are listed by title only. The status of the open question is not asserted.
 - The source locator in S4 for the density of step processes (Øksendal, sixth edition, Section 3.1, Steps 1 to 3)
   was written from memory and has not been checked against the book.
 - The time estimates are computed from length and type. They are editorial, not measured.

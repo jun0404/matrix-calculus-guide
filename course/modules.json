@@ -45,6 +45,13 @@
    "title": "The Stochastic Integral: Predictable Sums, the Itô Isometry and the Itô Correction",
    "short": "The stochastic integral",
    "group": "09"
+  },
+  {
+   "id": "rs-anytime",
+   "label": "Module R1",
+   "title": "Research Lesson: Step Sizes That Must Work at Every Stopping Time",
+   "short": "Anytime step sizes",
+   "group": "10"
   }
  ]
 }
