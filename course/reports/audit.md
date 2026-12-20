@@ -187,7 +187,7 @@ Forward references inside exercise statements:
 | 02 | Linear systems, least squares, spectra, norms, PSD | 557 | 0 | 2 | 555 |
 | 03 | Limits, derivatives as linear maps, matrix calculus, automatic differentiation, Hessians | 1000 | 0 | 220 | 780 |
 | 04 | Optimization, implicit differentiation, ODEs, spectral derivatives | 996 | 0 | 1 | 995 |
-| 05 | Measure, probability, exchanging limits | 166 | 0 | 3 | 163 |
+| 05 | Measure, probability, exchanging limits | 166 | 3 | 1 | 162 |
 | 06 | Statistics and mixed models | 907 | 0 | 1 | 906 |
 | 07 | Concentration, learning theory, random matrices, kernels | 1194 | 0 | 0 | 1194 |
 | 08 | Deep learning theory | 1287 | 0 | 0 | 1287 |

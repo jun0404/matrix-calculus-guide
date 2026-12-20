@@ -1636,7 +1636,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Theorem 19.3 | `#thm-inversion` | Group 05: Measure, probability, exchanging limits | planned |
 | Definition 19.4 | `#def-pathwise` | Group 05: Measure, probability, exchanging limits | planned |
 | Example 19.5 | `#ex-exp-pathwise` | Group 05: Measure, probability, exchanging limits | planned |
-| Theorem 19.6 | `#thm-dct` | Group 05: M4, session 4, differentiation under an integral, after the moving-interval example | planned |
+| Theorem 19.6 | `#thm-dct` | Module M4, Session 4. When may a derivative go inside an expectation? | placed |
 | Example 19.7 | `#ex-exp-squared` | Group 05: Measure, probability, exchanging limits | planned |
 | Example 19.8 | `#ex-gauss-reparam` | Group 05: Measure, probability, exchanging limits | planned |
 | Drill 19.15 | `#m11-pathwise-dr1` | Group 05: Measure, probability, exchanging limits | planned |
@@ -1669,7 +1669,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 19.5 | `#m11-p5` | Group 05: Measure, probability, exchanging limits | planned |
 | Problem 19.6 | `#m11-p6` | Group 05: M4, session 4, after Theorem 19.6 | planned |
 | Problem 19.7 | `#m11-p7` | Group 05: Measure, probability, exchanging limits | planned |
-| Problem 19.8 | `#m11-p8` | Group 05: M4, session 4, after Problem 19.6 | planned |
+| Problem 19.8 | `#m11-p8` | Module M4, Session 4. When may a derivative go inside an expectation? | placed |
 | Problem 19.9 | `#m11-c1` | Group 05: Measure, probability, exchanging limits | planned |
 | Problem 19.10 | `#m11-c2` | Group 05: Measure, probability, exchanging limits | planned |
 | Problem 19.11 | `#m11-c3` | Group 05: Measure, probability, exchanging limits | planned |

@@ -210,6 +210,24 @@
 "session": "Session 4. Is subtracting the mean a matrix multiplication?",
 "group": "01"
 },
+"thm-dct": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
+"thm-dct~proof": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
+"m11-p8": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
 "sp-ito-why~prose1": {
 "module": "sc-integral",
 "module_label": "Module S4",

@@ -13,24 +13,24 @@ every batch.
 | Prerequisite graph | `course/prereq-graph.json` (references, split into statement and solution, classified as earlier, later, same module) | generated |
 | Module T2, Trace and data algebra (group 01) | `course/lessons/tk-trace.src.html`, 35 original units moved from the Toolkit, 4 new problems, 1 new definition, 1 new proposition with proof | build, preservation, formulas, browser test |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
+| Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
 
 ## Exact next units, in order
 
-1. **M4, Interchanging limits, with P19.8.** Four sessions: Fatou, dominated convergence, concentration of mass and
-   uniform integrability, differentiation under an integral. Required sequence of the brief: `g_n` and `f_n = n g_n`
-   on (0,1), no common dominator, the moving indicator `X_p`, then Theorem 19.6 (`m11`), Problems 19.6 and 19.8,
-   and a valid Gaussian reparameterization with its dominator. Read the units of old Module 19 first.
-2. **One paper lesson.** Start with Zhang et al., COLT 2025 (scalar quadratic, step orders (3,1) and (1,3)). The
+1. **One paper lesson.** Start with Zhang et al., COLT 2025 (scalar quadratic, step orders (3,1) and (1,3)). The
    cited version must be found and read beyond the abstract before the theorem is stated.
-3. **T1, Matrix products by hand** (`#m0-product`, `#m0-colrow`, Drills 0.32 to 0.76). T2 depends on it.
-4. The rest of group 01, then groups in the order of the brief.
+2. **T1, Matrix products by hand** (`#m0-product`, `#m0-colrow`, Drills 0.32 to 0.76). T2 depends on it.
+3. The rest of group 01, then groups in the order of the brief.
 
 ## Open dependencies of the finished modules
 
 - T2 needs T1 (matrix products, the vectors `e_i`). T2 refers forward, as previews only, to the derivative modules,
   to expectation (second part of Example 0.8, Drill 0.29, both still in the old Toolkit) and to PCA (`lsp-ex-pca`).
   When Module 1 is rebuilt, its PCA example must reuse the scatter matrix diag(2,6) of Problem 0.9.
+- M4 needs M3 (integral of nonnegative functions, monotone convergence) and the analysis bridge (lower and upper limits).
+  Problem 19.6 stays in old Module 19 until the estimators of that module are rebuilt. M6 must prove the version of
+  Theorem M4.5 for convergence in probability and the converse.
 - S4 needs S1 (filtrations, martingales), S3 (Brownian motion, fourth moment, quadratic variation), M5 (Tonelli),
   M6 (completeness of L2, Cauchy-Schwarz), M8 (conditional expectation), M9 (characteristic functions,
   Borel-Cantelli, Chebyshev). None of these is rebuilt yet.
