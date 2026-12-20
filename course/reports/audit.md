@@ -183,8 +183,8 @@ Forward references inside exercise statements:
 
 | Group | Destination | Units | Placed | Planned at item level | Planned at module level |
 |---|---|---:|---:|---:|---:|
-| 01 | Start, proof skills, matrix arithmetic, real analysis bridges | 199 | 150 | 15 | 34 |
-| 02 | Linear systems, least squares, spectra, norms, PSD | 558 | 0 | 3 | 555 |
+| 01 | Start, proof skills, matrix arithmetic, real analysis bridges | 201 | 152 | 15 | 34 |
+| 02 | Linear systems, least squares, spectra, norms, PSD | 556 | 0 | 1 | 555 |
 | 03 | Limits, derivatives as linear maps, matrix calculus, automatic differentiation, Hessians | 1000 | 0 | 220 | 780 |
 | 04 | Optimization, implicit differentiation, ODEs, spectral derivatives | 996 | 0 | 1 | 995 |
 | 05 | Measure, probability, exchanging limits | 166 | 3 | 1 | 162 |

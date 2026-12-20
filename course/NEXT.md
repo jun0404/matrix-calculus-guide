@@ -15,33 +15,34 @@ every batch.
 | Module T1, Matrix products by hand (group 01) | `course/lessons/tk-products.src.html`, 75 original units moved from the Toolkit (Rules 1 to 7 with proofs and worked examples, the four readings, the data matrix remark, Drills 0.32 to 0.38 and 0.43 to 0.76, study notes), 2 new definitions, 1 new lemma with proof (brackets, sums, transposes), 3 new problems, 3 new figures, a copy of the question generator | build, preservation, formulas, browser test, figures checked by eye at 1100 and 390 pixels |
 | Module T2, Trace and inner products of matrices (group 01) | `course/lessons/tk-trace.src.html`, rebuilt: 30 original units from the Toolkit (Theorems 0.2, 0.3, 0.6, 0.10, Definitions 0.4, 0.9, Corollary 0.7, Example 0.5, Drills 0.21 to 0.28, 0.30, 0.42, Problems 0.2, 0.3, 0.13, 0.15, 0.11, study notes), 2 new lemmas with proofs (trace of a sum and a transpose, the inner product as a dot product with the squared norm of a sum), 3 new definitions, 1 worked example, 6 new problems. Session 4 is the orthogonal decomposition, Problem 0.15 before Problem 0.11. | build, preservation, formulas, browser test, all four sessions in range |
 | Module T3, Data tables (group 01) | `course/lessons/tk-data.src.html`, 46 original units from the Toolkit (Rule 8 with table and worked example, Rounds 7 to 10 without Drills 0.93 and 0.104, Drills 0.31, 0.39, 0.41, first part of Example 0.8, Problems 0.12 and 0.9, both remarks, study notes and generator of the workshop), 2 worked examples (a first fit with prediction, residual and squared loss, packing a sum), 6 new problems, 1 proposition with proof. The centering session came from the old T2. | build, preservation, formulas, browser test, all four sessions in range |
+| Module B2, Combinations, span, independence and rank (group 01, new bridge, after T3) | `course/lessons/br-rank.src.html`, new except Drills 0.104 and 0.40 from the Toolkit: span and subspaces, linear independence, the theorem that p+1 combinations of p vectors are dependent (proof by induction), basis and dimension, rank factorization A = CR with equal row and column rank, rank of a product, square matrices of full rank, invertibility of X^T X. 3 definitions, 10 results with proofs, 3 worked examples, 20 solved problems. Proves that Definition T1.3 agrees with the general rank. | build, preservation, formulas, browser test, all four sessions in range |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 17 of 26 sessions and 5 of 7 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 21 of 30 sessions and 6 of 8 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
 The Toolkit part of group 01 is placed (T1, T2, T3). Still in the old Toolkit and waiting for their lessons:
-Drill 0.40 and Drill 0.104 (rank and linear dependence), Drill 0.93 (backward rule of a layer), Drill 0.29 and the
+Drill 0.93 (backward rule of a layer), Drill 0.29 and the
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
 proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.14).
 
-1. **Rank** (new bridge, label B2): combinations, span, linear dependence, column space, rank, rank of a product. Takes Drill 0.40
-   and Drill 0.104, proves that Definition T1.3 agrees with the general definition, and turns the rank previews of T1
-   and T3 into links.
-2. **Inner products, elementary norms, orthogonality, projections** (new bridge). Must return to the centering matrix
+1. **Inner products, elementary norms, orthogonality, projections** (new bridge, label B3). Must return to the centering matrix
    of T3 as a projection and to the orthogonal split of T2.
-3. **Real sequences, completeness, compactness** (new bridge), before the spectral existence proofs of group 02.
-4. Then group 02 in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any further use
+2. **Real sequences, completeness, compactness** (new bridge, label B4), before the spectral existence proofs of group 02.
+3. Then group 02 in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any further use
    of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
 
 ## Open dependencies of the finished modules
 
 - B1 needs school algebra only. Its examples avoid matrices. T1 cites its Proposition B1.3 (order of a double sum).
   Later modules must cite B1 for induction, contradiction and uniqueness proofs where they first use them.
+- B2 needs T1 (Rules 2, 4, 5, 6, Problem T1.3), B1 and, in session 4, the sum of squares of T3. Group 02 must start
+  from its Theorems B2.13 and B2.14 (linear systems, null spaces, least squares) and must not redefine rank. Rank and
+  nullity (the dimension of the set of v with Av = 0) is not proved yet and belongs to the first module of group 02.
 - T1 needs only vectors and the dot product. It refers forward, as previews only, to the module on rank (the word rank
   is used in T1 only for a column times a row, Definition T1.3), to `m2-cost`, to the derivative modules and to
   Problem 0.9 in T2. The round captions, the generator and the study notes of the workshop stay in the old Toolkit,

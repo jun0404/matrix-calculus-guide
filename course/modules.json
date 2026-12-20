@@ -54,6 +54,13 @@
    ]
   },
   {
+   "id": "br-rank",
+   "label": "Module B2",
+   "title": "Combinations, Span, Independence and Rank",
+   "short": "Span, independence, rank",
+   "group": "01"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

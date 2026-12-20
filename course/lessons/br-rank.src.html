@@ -1,0 +1,485 @@
+@@id br-rank
+@@src New bridge module of the revised course. It defines what the Toolkit assumed: combinations, span, linear independence, dimension and rank. It takes Drill 0.40 and Drill 0.104 from the Toolkit (old Module 0).
+@@block
+<p class="lead">A matrix with a million entries can carry very little information: every column may be a multiple of one single vector. The rank of a matrix counts how many columns are needed to build all the others. This module defines the words that make this count precise, proves that the count is the same for rows and for columns, and shows what a product does to it. The older modules of the course used all of this without proof.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Decide whether a vector is a combination of given vectors, and describe the set of all combinations.</li>
+<li>Decide whether a list of vectors is linearly independent, and prove that more than ⟦n⟧ vectors in ⟦\R^n⟧ never are.</li>
+<li>Find a basis and the dimension of a span, and the rank of a matrix.</li>
+<li>Write a matrix of rank ⟦r⟧ as a product of a matrix with ⟦r⟧ columns and a matrix with ⟦r⟧ rows, and conclude that rows and columns give the same rank.</li>
+<li>Bound the rank of a product, and decide when a square matrix or a matrix ⟦X^TX⟧ has an inverse.</li>
+</ul>
+</div>
+<div class="box note" id="br-rank-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the rules of <a class="ref" href="#tk-products">Module T1</a>: a matrix times a vector is a combination of its columns (Rule 2), a column of ⟦AB⟧ is a combination of the columns of ⟦A⟧ (Rule 4), a row of ⟦AB⟧ is a combination of the rows of ⟦B⟧ (Rule 5), and a product is a sum of column times row pieces (Rule 6). From <a class="ref" href="#br-proofs">Module B1</a> you need two inclusions for sets, induction, contradiction and uniqueness proofs. Session 4 uses the sum of squares ⟦v^TX^TXv=\norm{Xv}^2⟧ from <a class="ref" href="#tk-data">Module T3</a>. You should be able to solve two or three linear equations by substitution.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>When is a vector a combination of others?</td><td>None. All items are new.</td><td>61 minutes</td></tr>
+<tr><td>2</td><td>When is a list of vectors redundant?</td><td>Drill 0.104</td><td>73 minutes</td></tr>
+<tr><td>3</td><td>How many independent directions does a matrix have?</td><td>None. All items are new.</td><td>71 minutes</td></tr>
+<tr><td>4</td><td>What does a product do to the rank?</td><td>Drill 0.40</td><td>69 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> A span is defined before independence, because independence asks whether a vector lies in the span of the others. The theorem of Session 2, that ⟦p+1⟧ combinations of ⟦p⟧ vectors are always dependent, is the one hard proof of the module. Everything in Sessions 3 and 4 follows from it in a few lines. Drill 0.104 is the definition of linear dependence in the language of matrices, so it opens the practice of Session 2. Drill 0.40 asks for the rank of a product and comes right after the theorem that bounds it.</p>
+<p><strong>What this module settles.</strong> Module T1 used the words rank one for a column times a row. Corollary B2.11 proves that this agrees with the definition of rank given here. The remarks of Modules T1 and T3 that mention the rank of a product are proved in Theorem B2.12. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=br-rank-s1
+@@title Session 1. When is a vector a combination of others?
+<h3 id="br-rank-s1">Session 1. When is a vector a combination of others?</h3>
+<p class="uses">Session plan, 61 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 6, practice 37, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write Rule 2 for ⟦Av⟧ and Rule 4 for a column of ⟦AB⟧. Then say how an equality of two sets is proved.</p>
+<p><strong>A question to answer first.</strong> Take the two columns of the matrix that was used all through Module T1, ⟦a_1=(1,0,3)⟧ and ⟦a_2=(2,1,-1)⟧. They are vectors in ⟦\R^3⟧. Predict: can every vector of ⟦\R^3⟧ be written as ⟦v_1a_1+v_2a_2⟧ with suitable numbers ⟦v_1⟧ and ⟦v_2⟧? Try ⟦b=(4,1,5)⟧ and ⟦c=(1,1,1)⟧.</p>
+<p>For ⟦b⟧ the three entries give three equations for two unknowns: ⟦v_1+2v_2=4⟧, ⟦v_2=1⟧ and ⟦3v_1-v_2=5⟧. The second gives ⟦v_2=1⟧, the first then gives ⟦v_1=2⟧, and the third is satisfied: ⟦6-1=5⟧. So ⟦b=2a_1+a_2⟧. For ⟦c⟧ the equations are ⟦v_1+2v_2=1⟧, ⟦v_2=1⟧ and ⟦3v_1-v_2=1⟧. The first two force ⟦v_2=1⟧ and ⟦v_1=-1⟧, and then the third reads ⟦-4=1⟧, which is false. So ⟦c⟧ cannot be written in this way. Two vectors do not reach all of ⟦\R^3⟧. This session describes exactly what they do reach.</p>
+<p><strong>The objects.</strong> Let ⟦a_1,\dots,a_p⟧ be vectors in ⟦\R^m⟧. A <strong>linear combination</strong> of them is a vector ⟦v_1a_1+\dots+v_pa_p⟧ with numbers ⟦v_1,\dots,v_p⟧, the <strong>weights</strong>. The <strong>span</strong> of the vectors is the set of all their linear combinations,</p>
+⟪\operatorname{span}(a_1,\dots,a_p)=\{v_1a_1+\dots+v_pa_p:\ v_1,\dots,v_p\in\R\}.⟫
+<p>Put the vectors into the columns of a matrix ⟦A\in\R^{m\times p}⟧. By Rule 2 of Module T1 the combination with the weights ⟦v⟧ is the product ⟦Av⟧. So the span is the set ⟦\{Av:v\in\R^p\}⟧ of all outputs of ⟦A⟧. It is called the <strong>column space</strong> of ⟦A⟧ and written ⟦\mathcal C(A)⟧. The question "is ⟦b⟧ a combination of the columns" is the question "does the system ⟦Av=b⟧ have a solution".</p>
+<div class="box def" id="br-rank-def-sub"><div class="label">Definition B2.1 <span class="bname">(Subspace)</span></div>
+<p>A subset ⟦U⟧ of ⟦\R^m⟧ is a <strong>subspace</strong> when it contains the zero vector and is closed under the two operations of vectors: if ⟦u⟧ and ⟦u'⟧ are in ⟦U⟧, then ⟦u+u'⟧ is in ⟦U⟧, and if ⟦u⟧ is in ⟦U⟧ and ⟦c⟧ is a number, then ⟦cu⟧ is in ⟦U⟧.</p>
+</div>
+<p><strong>Why this definition.</strong> A subspace is a set in which combinations never lead outside. Lines and planes through the origin are subspaces of ⟦\R^3⟧. A line that misses the origin is not, because it does not contain the zero vector.</p>
+<div class="box thm" id="br-rank-lem-span"><div class="label">Lemma B2.2 <span class="bname">(A span is the smallest subspace that contains its vectors)</span></div>
+<p>Let ⟦a_1,\dots,a_p\in\R^m⟧ and ⟦S=\operatorname{span}(a_1,\dots,a_p)⟧.</p>
+<ol>
+<li>⟦S⟧ is a subspace of ⟦\R^m⟧, and it contains each ⟦a_k⟧.</li>
+<li>If ⟦U⟧ is any subspace that contains ⟦a_1,\dots,a_p⟧, then ⟦S\subseteq U⟧.</li>
+<li>For a further vector ⟦b⟧: ⟦\operatorname{span}(a_1,\dots,a_p,b)=S⟧ exactly when ⟦b\in S⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> All weights equal to 0 give the zero vector. The sum of two combinations is the combination with the added weights: ⟦\sum_kv_ka_k+\sum_kv'_ka_k=\sum_k(v_k+v'_k)a_k⟧. A multiple is the combination with the multiplied weights: ⟦c\sum_kv_ka_k=\sum_k(cv_k)a_k⟧. And ⟦a_k⟧ itself is the combination with weight 1 on ⟦a_k⟧ and 0 elsewhere.</p>
+<p><strong>Part 2.</strong> Let ⟦U⟧ be a subspace that contains every ⟦a_k⟧. Then it contains every multiple ⟦v_ka_k⟧, and it contains the sum of ⟦p⟧ such multiples, because adding one term at a time never leaves ⟦U⟧. So every combination is in ⟦U⟧.</p>
+<p><strong>Part 3.</strong> If the two spans are equal, then ⟦b⟧, which lies in the larger one, lies in ⟦S⟧. In the other direction let ⟦b\in S⟧. The set ⟦S⟧ is a subspace by part 1, and it contains ⟦a_1,\dots,a_p⟧ and ⟦b⟧. By part 2, applied to the longer list, ⟦\operatorname{span}(a_1,\dots,a_p,b)\subseteq S⟧. The other inclusion holds because a combination of ⟦a_1,\dots,a_p⟧ is a combination of the longer list with weight 0 on ⟦b⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-rank-ex-plane"><div class="label">Worked example <span class="bname">(the span of two vectors as one equation)</span></div>
+<p>Describe ⟦\operatorname{span}(a_1,a_2)⟧ for ⟦a_1=(1,0,3)⟧ and ⟦a_2=(2,1,-1)⟧ by a condition on the entries.</p>
+<p>A vector ⟦y=(y_1,y_2,y_3)⟧ is in the span when ⟦v_1+2v_2=y_1⟧, ⟦v_2=y_2⟧ and ⟦3v_1-v_2=y_3⟧ have a solution. The second equation gives ⟦v_2=y_2⟧, and then the first gives ⟦v_1=y_1-2y_2⟧. These two weights are forced. The third equation holds for them exactly when ⟦3(y_1-2y_2)-y_2=y_3⟧, that is,</p>
+⟪3y_1-7y_2-y_3=0.⟫
+<p>So the span is the plane of all vectors that satisfy this one equation. Check the opening question: for ⟦b=(4,1,5)⟧ the left side is ⟦12-7-5=0⟧, and for ⟦c=(1,1,1)⟧ it is ⟦3-7-1=-5⟧.</p>
+</div>
+<p><strong>What changes when a vector is added.</strong> By part 3 of the lemma, adding ⟦b=(4,1,5)⟧ to the list changes nothing: the span of ⟦a_1,a_2,b⟧ is the same plane. Adding ⟦c=(1,1,1)⟧ enlarges the span. Session 3 shows that it then becomes all of ⟦\R^3⟧.</p>
+<p><strong>Read as data.</strong> Let the columns of a data matrix ⟦X⟧ be the features. The predictions ⟦Xw⟧ of all linear models are exactly the vectors of the column space ⟦\mathcal C(X)⟧. Observations ⟦y⟧ can be fitted without any error only when ⟦y⟧ lies in that subspace. For the table of the worked example in Session 2 of <a class="ref" href="#tk-data-s2">Module T3</a>, whose columns are ⟦a_1⟧ and ⟦a_2⟧, the observations were ⟦y=(3,1,7)⟧. Here ⟦3\cdot3-7\cdot1-7=-5⟧ is not 0. So no weight vector fits these observations exactly, and every model leaves a residual.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Is the set of all vectors ⟦(x,y)⟧ in ⟦\R^2⟧ with ⟦x+y=1⟧ a subspace? Is the set with ⟦x+y=0⟧ one? Write the second set as a span.</p>
+<details class="ans"><summary>Answer</summary><div><p>The first is not: it does not contain ⟦(0,0)⟧. The second is: it contains ⟦(0,0)⟧, and sums and multiples of vectors with ⟦x+y=0⟧ again have entry sum 0. It is ⟦\operatorname{span}\big((1,-1)\big)⟧, since ⟦x+y=0⟧ means ⟦(x,y)=x\,(1,-1)⟧.</p></div></details></div>
+<h4 class="drillh" id="br-rank-s1-practice">Independent practice, about 35 minutes</h4>
+<p class="uses">Order: find weights or show that none exist, describe three spans, decide which sets are subspaces, prove a statement about column spaces, then decide which observations a table can fit exactly.</p>
+<div class="box exer" id="br-rank-p1"><div class="label">Problem B2.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Find the weights, or show there are none)</span></div>
+<p class="uses">Skill: turning "is a combination of" into a small system of equations. About 6 minutes.</p>
+<p>(a) Write ⟦(5,5)⟧ as a combination of ⟦(1,2)⟧ and ⟦(3,1)⟧.</p>
+<p>(b) Show that ⟦(3,5)⟧ is not a combination of ⟦(1,2)⟧ and ⟦(2,4)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write one equation for each entry.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>In (b), compare twice the first equation with the second.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦v_1+3v_2=5⟧ and ⟦2v_1+v_2=5⟧. From the second, ⟦v_2=5-2v_1⟧. Then ⟦v_1+15-6v_1=5⟧ gives ⟦v_1=2⟧ and ⟦v_2=1⟧. Check: ⟦2\,(1,2)+(3,1)=(5,5)⟧.</p>
+<p>(b) The equations are ⟦v_1+2v_2=3⟧ and ⟦2v_1+4v_2=5⟧. Twice the first is ⟦2v_1+4v_2=6⟧, which contradicts the second. There are no weights.</p>
+<p><strong>What to notice.</strong> In (b) the second vector is twice the first. Every combination is a multiple of ⟦(1,2)⟧, and ⟦(3,5)⟧ is not such a multiple.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p2"><div class="label">Problem B2.2 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Three spans in the plane)</span></div>
+<p class="uses">Skill: describing a span as a set. About 6 minutes.</p>
+<p>Describe each span as a subset of ⟦\R^2⟧: (a) ⟦\operatorname{span}\big((1,2)\big)⟧ (b) ⟦\operatorname{span}\big((1,2),(2,4)\big)⟧ (c) ⟦\operatorname{span}\big((1,0),(1,1)\big)⟧. For (c) give a proof.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) take an arbitrary vector ⟦(x,y)⟧ and solve for the two weights.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) All multiples of ⟦(1,2)⟧: the line through the origin with ⟦y=2x⟧.</p>
+<p>(b) The same line. The vector ⟦(2,4)⟧ lies in the span of ⟦(1,2)⟧, so by part 3 of Lemma B2.2 it adds nothing.</p>
+<p>(c) All of ⟦\R^2⟧. Let ⟦(x,y)⟧ be arbitrary. The equations ⟦v_1+v_2=x⟧ and ⟦v_2=y⟧ have the solution ⟦v_2=y⟧, ⟦v_1=x-y⟧. So ⟦(x,y)=(x-y)\,(1,0)+y\,(1,1)⟧.</p>
+<p><strong>Typical error.</strong> Saying that two vectors always span a plane. In (b) they span a line.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p3"><div class="label">Problem B2.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Subspace or not)</span></div>
+<p class="uses">Skill: checking the three conditions, and refuting with one example. About 8 minutes.</p>
+<p>Decide which of these subsets of ⟦\R^2⟧ are subspaces. Prove your answer or give a counterexample.</p>
+<p>(a) The vectors with ⟦y=2x⟧. (b) The vectors with ⟦y=2x+1⟧. (c) The vectors with ⟦xy=0⟧. (d) The vectors with ⟦x\ge0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A set fails as soon as one of the three conditions fails for one choice of vectors.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) add two vectors of the set that lie on different axes. For (d) multiply by a negative number.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) A subspace. It contains ⟦(0,0)⟧. If ⟦y=2x⟧ and ⟦y'=2x'⟧, then ⟦y+y'=2(x+x')⟧ and ⟦cy=2(cx)⟧.</p>
+<p>(b) Not a subspace: ⟦(0,0)⟧ does not satisfy ⟦0=2\cdot0+1⟧.</p>
+<p>(c) Not a subspace. ⟦(1,0)⟧ and ⟦(0,1)⟧ are in the set, and their sum ⟦(1,1)⟧ has ⟦xy=1⟧.</p>
+<p>(d) Not a subspace. ⟦(1,0)⟧ is in the set, and ⟦(-1)\cdot(1,0)=(-1,0)⟧ is not.</p>
+<p><strong>What to notice.</strong> The sets in (c) and (d) contain the zero vector and still fail. Each fails one condition only: (c) is closed under multiples, (d) is closed under sums.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p4"><div class="label">Problem B2.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The column space of a product)</span></div>
+<p class="uses">Skill: an inclusion of sets proved with a rule of Module T1, and a counterexample for the converse. About 8 minutes.</p>
+<p>Let ⟦A\in\R^{m\times p}⟧ and ⟦B\in\R^{p\times n}⟧.</p>
+<p>(a) Prove that ⟦\mathcal C(AB)\subseteq\mathcal C(A)⟧.</p>
+<p>(b) Show by an example that the two column spaces can be different.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>An element of ⟦\mathcal C(AB)⟧ has the form ⟦(AB)v⟧. Move the brackets.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) choose a ⟦B⟧ that throws information away, for example a matrix with a zero column or the zero matrix.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦y\in\mathcal C(AB)⟧, so ⟦y=(AB)v⟧ for some ⟦v\in\R^n⟧. Then ⟦y=A(Bv)⟧, and ⟦Bv⟧ is a vector in ⟦\R^p⟧. So ⟦y⟧ is an output of ⟦A⟧, that is, ⟦y\in\mathcal C(A)⟧.</p>
+<p>(b) Take ⟦A=I⟧, the ⟦2\times2⟧ identity, and ⟦B=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧. Then ⟦\mathcal C(A)=\R^2⟧, while ⟦AB=B⟧ has the column space ⟦\operatorname{span}\big((1,0)\big)⟧, a line.</p>
+<p><strong>Why the key move works.</strong> Moving the brackets shows the output of ⟦AB⟧ as an output of ⟦A⟧ for another input. This is Rule 4 of Module T1 said for all columns at once.</p>
+<p><strong>Where this returns.</strong> Session 4 turns this inclusion into the statement that a product cannot have a larger rank than its left factor.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p5"><div class="label">Problem B2.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Which observations can be fitted exactly?)</span></div>
+<p class="uses">Skill: the column space of a small data table. About 7 minutes.</p>
+<p>A table has the feature columns ⟦c_1=(1,1,1)⟧ and ⟦c_2=(0,1,2)⟧. A linear model predicts ⟦w_1c_1+w_2c_2⟧.</p>
+<p>(a) Find one equation in ⟦y_1,y_2,y_3⟧ that holds exactly for the observation vectors ⟦y⟧ that some model predicts without error.</p>
+<p>(b) Which of ⟦y=(1,3,5)⟧ and ⟦y'=(1,3,4)⟧ can be fitted exactly? Give the weights where they exist.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Follow the worked example: two of the three equations fix the weights, the third becomes the condition.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The equations are ⟦w_1=y_1⟧, ⟦w_1+w_2=y_2⟧ and ⟦w_1+2w_2=y_3⟧. The first two give ⟦w_1=y_1⟧ and ⟦w_2=y_2-y_1⟧. The third then reads ⟦y_1+2(y_2-y_1)=y_3⟧, that is, ⟦y_1-2y_2+y_3=0⟧.</p>
+<p>(b) For ⟦y=(1,3,5)⟧: ⟦1-6+5=0⟧, so it can be fitted, with ⟦w=(1,2)⟧. For ⟦y'=(1,3,4)⟧: ⟦1-6+4=-1⟧, so it cannot.</p>
+<p><strong>What the equation says.</strong> The inputs 0, 1, 2 are equally spaced and the model is a straight line with intercept ⟦w_1⟧ and slope ⟦w_2⟧. The condition ⟦y_2-y_1=y_3-y_2⟧ says that the observations rise by equal steps, which is what lying on a line means here.</p>
+</div></details>
+</div>
+
+@@block i=br-rank-s2
+@@title Session 2. When is a list of vectors redundant?
+<h3 id="br-rank-s2">Session 2. When is a list of vectors redundant?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 13, practice 42, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Define the span of ⟦a_1,\dots,a_p⟧, and state when adding a vector ⟦b⟧ to the list leaves the span unchanged.</p>
+<p><strong>A question to answer first.</strong> In <a class="ref" href="#m0-colrow-dr2">Drill 0.44</a> the matrix ⟦A=\begin{pmatrix}1&0&2\\-1&3&1\end{pmatrix}⟧ and the vector ⟦v=(2,1,-1)⟧ gave ⟦Av=0⟧. So a combination of the three columns with weights that are not all zero is the zero vector. Predict: was that a special property of this matrix, or does every matrix with two rows and three columns have such a vector ⟦v\ne0⟧?</p>
+<p>Every such matrix has one. Three vectors with two entries can never avoid it, whatever their entries are. The main theorem of this session proves this for all sizes: more than ⟦n⟧ vectors in ⟦\R^n⟧ always admit a combination with weights not all zero that gives the zero vector.</p>
+<div class="box def" id="br-rank-def-dep"><div class="label">Definition B2.3 <span class="bname">(Linear dependence and independence)</span></div>
+<p>Vectors ⟦a_1,\dots,a_p\in\R^m⟧ are <strong>linearly dependent</strong> when there are weights ⟦v_1,\dots,v_p⟧, not all zero, with ⟦v_1a_1+\dots+v_pa_p=0⟧. They are <strong>linearly independent</strong> when this is impossible, that is: if ⟦v_1a_1+\dots+v_pa_p=0⟧, then ⟦v_1=\dots=v_p=0⟧.</p>
+</div>
+<p><strong>Why this definition.</strong> For two or more vectors, dependence means that at least one vector of the list is a combination of the others, so it could be removed without changing the span. Problem B2.7 proves this. The definition with weights is preferred because it treats all vectors alike and does not say in advance which one is redundant. In matrix language: the columns of ⟦A⟧ are dependent exactly when ⟦Av=0⟧ for some ⟦v\ne0⟧. That is the content of Drill 0.104 in the practice below.</p>
+<p><strong>How to test.</strong> Write the equation ⟦v_1a_1+\dots+v_pa_p=0⟧ entry by entry and solve. If only the zero solution exists, the vectors are independent.</p>
+<div class="box ex" id="br-rank-ex-test"><div class="label">Worked example <span class="bname">(one dependent list, one independent list)</span></div>
+<p><strong>First list.</strong> ⟦a_1=(1,0,3)⟧, ⟦a_2=(2,1,-1)⟧, ⟦b=(4,1,5)⟧. Session 1 found ⟦b=2a_1+a_2⟧. So ⟦2a_1+a_2-b=0⟧ with the weights ⟦(2,1,-1)⟧, which are not all zero. The list is dependent.</p>
+<p><strong>Second list.</strong> ⟦a_1⟧, ⟦a_2⟧ and ⟦c=(1,1,1)⟧. Suppose ⟦v_1a_1+v_2a_2+v_3c=0⟧. The entries give ⟦v_1+2v_2+v_3=0⟧, ⟦v_2+v_3=0⟧ and ⟦3v_1-v_2+v_3=0⟧. The second gives ⟦v_2=-v_3⟧. The first then gives ⟦v_1=v_3⟧. The third becomes ⟦3v_3+v_3+v_3=5v_3=0⟧, so ⟦v_3=0⟧, and then ⟦v_1=v_2=0⟧. Only the zero weights work. The list is independent.</p>
+</div>
+<div class="box thm" id="br-rank-prop-unique"><div class="label">Proposition B2.4 <span class="bname">(Independent vectors give unique weights)</span></div>
+<p>Let ⟦a_1,\dots,a_p⟧ be linearly independent. Then every vector of their span is a combination of them with exactly one list of weights. If the vectors are dependent, no vector of the span has unique weights.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦\sum_kv_ka_k=\sum_kv'_ka_k⟧ be two ways to write the same vector. Subtracting gives ⟦\sum_k(v_k-v'_k)a_k=0⟧. By independence every weight ⟦v_k-v'_k⟧ is 0, so the two lists are equal. If the vectors are dependent, there are weights ⟦u_k⟧, not all zero, with ⟦\sum_ku_ka_k=0⟧. Then for any vector ⟦\sum_kv_ka_k⟧ of the span, the weights ⟦v_k+u_k⟧ give the same vector and form a different list. <span class="qed">∎</span></p>
+</div>
+<p><strong>The decisive idea of the main theorem: remove one vector and one direction at a time.</strong> Suppose ⟦p+1⟧ vectors are all combinations of ⟦p⟧ given vectors. Use one of the ⟦p+1⟧ vectors to cancel the last given vector out of the other ⟦p⟧. What remains are ⟦p⟧ vectors built from only ⟦p-1⟧ given vectors, the same situation one size smaller. Induction does the rest.</p>
+<div class="box thm" id="br-rank-thm-exchange"><div class="label">Theorem B2.5 <span class="bname">(More combinations than vectors are dependent)</span></div>
+<p>Let ⟦p\ge1⟧, let ⟦a_1,\dots,a_p\in\R^m⟧, and let ⟦b_1,\dots,b_{p+1}⟧ be vectors in ⟦\operatorname{span}(a_1,\dots,a_p)⟧. Then ⟦b_1,\dots,b_{p+1}⟧ are linearly dependent.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦p⟧.</p>
+<p><strong>Base, ⟦p=1⟧.</strong> Here ⟦b_1=c_1a_1⟧ and ⟦b_2=c_2a_1⟧ for two numbers ⟦c_1,c_2⟧. If ⟦c_1=0⟧, then ⟦b_1=0⟧, and ⟦1\cdot b_1+0\cdot b_2=0⟧ has a weight that is not zero. If ⟦c_1\ne0⟧, then ⟦c_2b_1-c_1b_2=c_2c_1a_1-c_1c_2a_1=0⟧, and the weight ⟦-c_1⟧ is not zero.</p>
+<p><strong>Step.</strong> Let ⟦p\ge2⟧ and assume the theorem for ⟦p-1⟧ given vectors. Write each ⟦b_i⟧ with its weights: ⟦b_i=c_{i1}a_1+\dots+c_{ip}a_p⟧ for ⟦i=1,\dots,p+1⟧.</p>
+<p><em>Case 1: every ⟦c_{ip}⟧ is zero.</em> Then ⟦b_1,\dots,b_p⟧ are ⟦p⟧ vectors in ⟦\operatorname{span}(a_1,\dots,a_{p-1})⟧. By the induction assumption they are dependent. The same weights, with weight 0 on ⟦b_{p+1}⟧, show that ⟦b_1,\dots,b_{p+1}⟧ are dependent.</p>
+<p><em>Case 2: some ⟦c_{ip}⟧ is not zero.</em> Renumber the vectors ⟦b_i⟧ so that ⟦c_{p+1,p}\ne0⟧. For ⟦i=1,\dots,p⟧ put</p>
+⟪b'_i=b_i-\frac{c_{ip}}{c_{p+1,p}}\,b_{p+1}.⟫
+<p>In ⟦b'_i⟧ the weight on ⟦a_p⟧ is ⟦c_{ip}-\frac{c_{ip}}{c_{p+1,p}}c_{p+1,p}=0⟧. So ⟦b'_1,\dots,b'_p⟧ are ⟦p⟧ vectors in ⟦\operatorname{span}(a_1,\dots,a_{p-1})⟧. By the induction assumption there are numbers ⟦\lambda_1,\dots,\lambda_p⟧, not all zero, with ⟦\lambda_1b'_1+\dots+\lambda_pb'_p=0⟧. Insert the definition of the ⟦b'_i⟧:</p>
+⟪\lambda_1b_1+\dots+\lambda_pb_p-\Big(\sum_{i=1}^p\lambda_i\frac{c_{ip}}{c_{p+1,p}}\Big)b_{p+1}=0.⟫
+<p>This is a combination of ⟦b_1,\dots,b_{p+1}⟧ that gives 0, and among its weights are ⟦\lambda_1,\dots,\lambda_p⟧, which are not all zero. So ⟦b_1,\dots,b_{p+1}⟧ are dependent. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="br-rank-cor-n"><div class="label">Corollary B2.6 <span class="bname">(At most n independent vectors in n dimensions)</span></div>
+<p>Any ⟦n+1⟧ vectors in ⟦\R^n⟧ are linearly dependent. So a matrix with more columns than rows always has a vector ⟦v\ne0⟧ with ⟦Av=0⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Every vector ⟦x\in\R^n⟧ is the combination ⟦x_1e_1+\dots+x_ne_n⟧ of the ⟦n⟧ basis vectors. So any ⟦n+1⟧ vectors of ⟦\R^n⟧ lie in ⟦\operatorname{span}(e_1,\dots,e_n)⟧, and Theorem B2.5 with ⟦p=n⟧ applies. If a matrix has ⟦n⟧ rows and more than ⟦n⟧ columns, its first ⟦n+1⟧ columns are dependent. Weights for them that are not all zero, extended by zeros for the other columns, form a vector ⟦v\ne0⟧ with ⟦Av=0⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where each assumption was used.</strong> The theorem needs ⟦p+1⟧ vectors. With only ⟦p⟧ combinations the statement is false: ⟦a_1,\dots,a_p⟧ themselves are ⟦p⟧ combinations and may be independent. In the proof the extra vector is the one that is spent in Case 2 to remove ⟦a_p⟧.</p>
+<p><strong>Read as data.</strong> When the feature columns of a table are dependent, Proposition B2.4 says that different weight vectors give the same predictions. No amount of data of this kind can tell those weight vectors apart. Problem B2.10 works this out for a temperature that is recorded in two units.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A table has 5 data points and 8 features. Without seeing a single number, what can you say about the feature columns, and what follows for the weights of a linear model?</p>
+<details class="ans"><summary>Answer</summary><div><p>The feature columns are 8 vectors in ⟦\R^5⟧, so they are linearly dependent by Corollary B2.6. By Proposition B2.4 every vector of predictions is produced by more than one weight vector.</p></div></details></div>
+<h4 class="drillh" id="br-rank-s2-practice">Independent practice, about 40 minutes</h4>
+<p class="uses">Order: the definition in matrix language, four lists to test, the equivalence with "one vector is a combination of the others", a proof that a list stays independent when a new direction is added, two false statements, then a feature that is recorded twice.</p>
+<p class="uses">Drill 0.104 speaks of linearly dependent columns. That is Definition B2.3 for the columns of ⟦A⟧.</p>
+{{UNIT:m0-colrow-dr62}}
+<div class="box exer" id="br-rank-p6"><div class="label">Problem B2.6 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Dependent or independent)</span></div>
+<p class="uses">Skill: testing a list with the definition. About 7 minutes.</p>
+<p>Decide for each list. For a dependent list give weights that are not all zero.</p>
+<p>(a) ⟦(1,2),(2,4)⟧ (b) ⟦(1,2),(3,1)⟧ (c) ⟦(1,0,1),(0,1,1),(1,1,2)⟧ (d) ⟦(1,1,0),(0,1,1),(1,0,1)⟧</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Look first for an obvious relation, such as one vector being a multiple or a sum of others.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d) write the three equations and add them.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Dependent: ⟦2\,(1,2)-(2,4)=0⟧.</p>
+<p>(b) Independent. ⟦v_1+3v_2=0⟧ and ⟦2v_1+v_2=0⟧ give ⟦v_2=-2v_1⟧ and then ⟦v_1-6v_1=0⟧, so ⟦v_1=0=v_2⟧.</p>
+<p>(c) Dependent: the third vector is the sum of the first two, so the weights ⟦(1,1,-1)⟧ give 0.</p>
+<p>(d) Independent. The equations are ⟦v_1+v_3=0⟧, ⟦v_1+v_2=0⟧ and ⟦v_2+v_3=0⟧. Adding all three gives ⟦2(v_1+v_2+v_3)=0⟧. Subtracting each equation from ⟦v_1+v_2+v_3=0⟧ gives ⟦v_2=0⟧, ⟦v_3=0⟧ and ⟦v_1=0⟧.</p>
+<p><strong>Typical error.</strong> Calling (d) dependent because the three vectors look alike. Similar patterns of entries are no relation. Only a combination that gives 0 counts.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p7"><div class="label">Problem B2.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Dependent means one vector is redundant)</span></div>
+<p class="uses">Skill: an "exactly when" proof in two directions. About 8 minutes.</p>
+<p>Let ⟦p\ge2⟧. Prove: ⟦a_1,\dots,a_p⟧ are linearly dependent exactly when at least one of them is a combination of the others.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>First direction: take weights that are not all zero and pick an index ⟦j⟧ with ⟦v_j\ne0⟧. Solve for ⟦a_j⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Second direction: if ⟦a_j=\sum_{k\ne j}u_ka_k⟧, bring everything to one side. Which weight is surely not zero?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>First direction.</strong> Let ⟦\sum_kv_ka_k=0⟧ with weights not all zero, and let ⟦v_j\ne0⟧. Then ⟦v_ja_j=-\sum_{k\ne j}v_ka_k⟧, and dividing by ⟦v_j⟧ gives ⟦a_j=\sum_{k\ne j}\big(-\tfrac{v_k}{v_j}\big)a_k⟧, a combination of the others.</p>
+<p><strong>Second direction.</strong> Let ⟦a_j=\sum_{k\ne j}u_ka_k⟧. Then ⟦a_j-\sum_{k\ne j}u_ka_k=0⟧ is a combination that gives 0, and its weight on ⟦a_j⟧ is 1, which is not zero.</p>
+<p><strong>Where the assumption is used.</strong> The division needs ⟦v_j\ne0⟧. This is why the statement says "at least one of them" and not "each of them": only a vector with a weight different from zero can be solved for.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p8"><div class="label">Problem B2.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A new direction keeps a list independent)</span></div>
+<p class="uses">Skill: a proof by cases on one weight. About 8 minutes.</p>
+<p>Let ⟦a_1,\dots,a_p⟧ be linearly independent, and let ⟦b⟧ be a vector that is not in ⟦\operatorname{span}(a_1,\dots,a_p)⟧. Prove that ⟦a_1,\dots,a_p,b⟧ are linearly independent.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Start with ⟦v_1a_1+\dots+v_pa_p+\beta b=0⟧ and show that all weights are zero.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Distinguish ⟦\beta\ne0⟧ and ⟦\beta=0⟧. One case contradicts an assumption, the other uses the other assumption.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>Let ⟦\sum_kv_ka_k+\beta b=0⟧. If ⟦\beta\ne0⟧, then ⟦b=\sum_k\big(-\tfrac{v_k}{\beta}\big)a_k⟧ would be in the span, which contradicts the assumption on ⟦b⟧. So ⟦\beta=0⟧. Then ⟦\sum_kv_ka_k=0⟧, and all ⟦v_k⟧ are zero because the ⟦a_k⟧ are independent. So all weights are zero.</p>
+<p><strong>Which assumption is used where.</strong> "⟦b⟧ is not in the span" removes the case ⟦\beta\ne0⟧. "The ⟦a_k⟧ are independent" finishes the case ⟦\beta=0⟧. Both are needed.</p>
+<p><strong>Where this returns.</strong> Session 3 uses this problem again and again to build a basis one vector at a time.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p9"><div class="label">Problem B2.9 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two tempting statements)</span></div>
+<p class="uses">Skill: counterexamples. About 6 minutes.</p>
+<p>Refute each statement with an example in ⟦\R^2⟧.</p>
+<p>(a) If every two vectors of a list are linearly independent, then the whole list is linearly independent.</p>
+<p>(b) If ⟦a_1,a_2,a_3⟧ are linearly dependent, then ⟦a_3⟧ is a combination of ⟦a_1⟧ and ⟦a_2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) remember how many independent vectors fit into ⟦\R^2⟧. For (b) let the relation live among ⟦a_1⟧ and ⟦a_2⟧ alone.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦(1,0)⟧, ⟦(0,1)⟧, ⟦(1,1)⟧. No one is a multiple of another, so every pair is independent. The three are dependent, since ⟦(1,0)+(0,1)-(1,1)=0⟧.</p>
+<p>(b) ⟦a_1=(1,0)⟧, ⟦a_2=(2,0)⟧, ⟦a_3=(0,1)⟧. They are dependent, since ⟦2a_1-a_2+0\cdot a_3=0⟧. But every combination of ⟦a_1⟧ and ⟦a_2⟧ has second entry 0, so ⟦a_3⟧ is not one.</p>
+<p><strong>What to notice.</strong> Problem B2.7 promises that some vector of a dependent list is a combination of the others. It does not promise which one. In (b) it is ⟦a_2⟧ or ⟦a_1⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p10"><div class="label">Problem B2.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A temperature recorded in two units)</span></div>
+<p class="uses">Skill: seeing a dependent feature and its effect on the weights. About 8 minutes.</p>
+<p>A table has three data points and three features: a constant ⟦c_1=(1,1,1)⟧, the temperature in degrees Celsius ⟦c_2=(0,10,20)⟧ and the same temperature in degrees Fahrenheit ⟦c_3=(32,50,68)⟧.</p>
+<p>(a) Find weights, not all zero, with ⟦v_1c_1+v_2c_2+v_3c_3=0⟧.</p>
+<p>(b) Show that the weight vectors ⟦w=(0,0,1)⟧ and ⟦w'=(32,1.8,0)⟧ give the same predictions.</p>
+<p>(c) Describe all weight vectors that give the same predictions as ⟦w⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Fahrenheit is 32 plus 1.8 times Celsius.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) add a multiple of the weights from (a) to ⟦w⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦c_3=32c_1+1.8c_2⟧: indeed ⟦32+0=32⟧, ⟦32+18=50⟧ and ⟦32+36=68⟧. So ⟦32c_1+1.8c_2-c_3=0⟧, with the weights ⟦u=(32,1.8,-1)⟧.</p>
+<p>(b) ⟦Xw=c_3=(32,50,68)⟧ and ⟦Xw'=32c_1+1.8c_2=(32,50,68)⟧.</p>
+<p>(c) For every number ⟦t⟧ the vector ⟦w+tu⟧ gives ⟦X(w+tu)=Xw+tXu=Xw⟧, because ⟦Xu=0⟧. These are all of them: if ⟦Xw''=Xw⟧, then ⟦X(w''-w)=0⟧. Write ⟦v=w''-w⟧, so ⟦v_1c_1+v_2c_2+v_3c_3=0⟧. Adding ⟦v_3⟧ times the relation of part (a) removes ⟦c_3⟧: ⟦(v_1+32v_3)c_1+(v_2+1.8v_3)c_2=0⟧. The columns ⟦c_1⟧ and ⟦c_2⟧ are independent, so both brackets are 0. Hence ⟦v=-v_3u⟧, a multiple of ⟦u⟧.</p>
+<p><strong>Why this matters.</strong> The data cannot say whether the model uses Celsius, Fahrenheit or a mixture. A method that returns one weight vector for such a table has made a choice that the data did not make.</p>
+</div></details>
+</div>
+
+@@block i=br-rank-s3
+@@title Session 3. How many independent directions does a matrix have?
+<h3 id="br-rank-s3">Session 3. How many independent directions does a matrix have?</h3>
+<p class="uses">Session plan, 71 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 14, practice 38, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem B2.5 and its corollary for vectors in ⟦\R^n⟧. Then write the definition of linear independence.</p>
+<p><strong>A question to answer first.</strong> A matrix ⟦A⟧ has 2 rows and 5 columns, and its two rows are linearly independent. Its columns are five vectors in ⟦\R^2⟧, its rows are two vectors in ⟦\R^5⟧. Predict the largest number of linearly independent columns: 2, some number up to 5, or does it depend on the entries?</p>
+<p>It is exactly 2, whatever the entries are. At most 2, because three vectors in ⟦\R^2⟧ are always dependent (Corollary B2.6). That it cannot be 1 is the surprising half: rows and columns live in different spaces, and still the number of independent rows always equals the number of independent columns. This session proves it. Here is a ⟦3\times3⟧ example to keep in mind:</p>
+⟪M=\begin{pmatrix}1&2&4\\0&1&1\\1&3&5\end{pmatrix}.⟫
+<p>The third row is the sum of the first two. The third column is twice the first plus the second. The two relations have different weights, and both leave two independent vectors.</p>
+<div class="box def" id="br-rank-def-basis"><div class="label">Definition B2.7 <span class="bname">(Basis and dimension)</span></div>
+<p>Let ⟦U⟧ be a subspace of ⟦\R^m⟧. A <strong>basis</strong> of ⟦U⟧ is a list of linearly independent vectors whose span is ⟦U⟧. The number of vectors in a basis is the <strong>dimension</strong> of ⟦U⟧, written ⟦\dim U⟧. The subspace that contains only the zero vector has dimension 0.</p>
+</div>
+<p><strong>Why the definition needs a theorem.</strong> A subspace has many bases. The dimension is a property of ⟦U⟧ only if all of them have the same number of vectors. The theorem below says so, and Theorem B2.5 is the reason.</p>
+<div class="box thm" id="br-rank-thm-dim"><div class="label">Theorem B2.8 <span class="bname">(Bases exist and all have the same size)</span></div>
+<p>Let ⟦U⟧ be a subspace of ⟦\R^m⟧ that contains a vector other than 0.</p>
+<ol>
+<li>⟦U⟧ has a basis, and every basis of ⟦U⟧ has the same number of vectors, at most ⟦m⟧.</li>
+<li>If ⟦U⟧ is the span of finitely many vectors, a basis can be chosen among those vectors.</li>
+<li>More than ⟦\dim U⟧ vectors of ⟦U⟧ are always linearly dependent.</li>
+<li>If ⟦V⟧ is a subspace with ⟦U\subseteq V⟧, then ⟦\dim U\le\dim V⟧. If in addition ⟦\dim U=\dim V⟧, then ⟦U=V⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>A basis exists.</strong> Choose a vector ⟦u_1\ne0⟧ in ⟦U⟧. The list with the single vector ⟦u_1⟧ is independent. As long as the span of the chosen vectors is not all of ⟦U⟧, choose a further vector of ⟦U⟧ outside that span. By <a class="ref" href="#br-rank-p8">Problem B2.8</a> the longer list is again independent. A list of more than ⟦m⟧ vectors in ⟦\R^m⟧ cannot be independent (Corollary B2.6), so the process stops after at most ⟦m⟧ choices. When it stops, the chosen vectors are independent and span ⟦U⟧. For part 2, make every choice, including the first, among the given spanning vectors. That is possible, because as long as the span of the chosen vectors is smaller than ⟦U⟧, at least one of the spanning vectors lies outside it, by part 2 of Lemma B2.2.</p>
+<p><strong>Part 3 and equal sizes.</strong> Let ⟦u_1,\dots,u_p⟧ be a basis of ⟦U⟧. Any ⟦p+1⟧ vectors of ⟦U⟧ are combinations of the ⟦p⟧ basis vectors, so they are dependent by Theorem B2.5. Hence an independent list in ⟦U⟧ has at most ⟦p⟧ vectors. A second basis with ⟦q⟧ vectors is an independent list, so ⟦q\le p⟧. Exchanging the roles of the two bases gives ⟦p\le q⟧.</p>
+<p><strong>Part 4.</strong> A basis of ⟦U⟧ is an independent list in ⟦V⟧, so by part 3 for ⟦V⟧ it has at most ⟦\dim V⟧ vectors. Now let the dimensions be equal, and suppose some ⟦v\in V⟧ is not in ⟦U⟧. Adding ⟦v⟧ to a basis of ⟦U⟧ gives an independent list of ⟦\dim V+1⟧ vectors in ⟦V⟧, by Problem B2.8. This contradicts part 3. So ⟦V\subseteq U⟧. <span class="qed">∎</span></p>
+</div>
+<p>The space ⟦\R^n⟧ has the basis ⟦e_1,\dots,e_n⟧, so its dimension is ⟦n⟧, as it should be.</p>
+<div class="box def" id="br-rank-def-rank"><div class="label">Definition B2.9 <span class="bname">(Rank)</span></div>
+<p>The <strong>rank</strong> of a matrix ⟦A⟧ is the dimension of its column space, ⟦\rank A=\dim\mathcal C(A)⟧. By Theorem B2.8 it is the largest number of linearly independent columns of ⟦A⟧. The zero matrix has rank 0.</p>
+</div>
+<p><strong>The decisive idea: write every column with a basis of the column space.</strong> If the column space has a basis of ⟦r⟧ vectors, every column of ⟦A⟧ is a combination of these ⟦r⟧ vectors. Collect the basis in a matrix ⟦C⟧ and the weights in a matrix ⟦R⟧. Then ⟦A=CR⟧, and Rule 5 of Module T1 reads the same product by rows: every row of ⟦A⟧ is a combination of the ⟦r⟧ rows of ⟦R⟧.</p>
+<div class="box thm" id="br-rank-thm-cr"><div class="label">Theorem B2.10 <span class="bname">(Rank factorization. Rows and columns give the same rank)</span></div>
+<p>Let ⟦A\in\R^{m\times n}⟧ have rank ⟦r\ge1⟧.</p>
+<ol>
+<li>There are matrices ⟦C\in\R^{m\times r}⟧ and ⟦R\in\R^{r\times n}⟧ with ⟦A=CR⟧. The columns of ⟦C⟧ can be chosen among the columns of ⟦A⟧.</li>
+<li>⟦\rank(A^T)=\rank A⟧. In words: the largest number of independent rows equals the largest number of independent columns.</li>
+<li>⟦A⟧ is a sum of ⟦r⟧ outer products, and of no fewer.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> By part 2 of Theorem B2.8 the column space has a basis ⟦c_1,\dots,c_r⟧ that consists of columns of ⟦A⟧. Let ⟦C⟧ be the matrix with these columns. Each column ⟦a_j⟧ of ⟦A⟧ is a combination ⟦a_j=R_{1j}c_1+\dots+R_{rj}c_r⟧. Let ⟦R⟧ be the ⟦r\times n⟧ matrix of these weights. By Rule 4 of Module T1, column ⟦j⟧ of ⟦CR⟧ is ⟦\sum_kR_{kj}c_k=a_j⟧. So ⟦CR=A⟧.</p>
+<p><strong>Part 2.</strong> By Rule 5 of Module T1, row ⟦i⟧ of ⟦A=CR⟧ is a combination of the ⟦r⟧ rows of ⟦R⟧. So all rows of ⟦A⟧ lie in the span of ⟦r⟧ vectors. By Theorem B2.5 any ⟦r+1⟧ rows of ⟦A⟧ are dependent. The rows of ⟦A⟧ are the columns of ⟦A^T⟧, so ⟦\rank(A^T)\le r=\rank A⟧. This holds for every matrix. Applied to ⟦A^T⟧ it gives ⟦\rank A=\rank\big((A^T)^T\big)\le\rank(A^T)⟧. The two inequalities together are the claim.</p>
+<p><strong>Part 3.</strong> By Rule 6 of Module T1, ⟦A=CR=\sum_{k=1}^r\operatorname{col}_{k}(C)\,\operatorname{row}_{k}(R)⟧, a sum of ⟦r⟧ outer products. In the other direction, suppose ⟦A=\sum_{k=1}^su_kv_k^T⟧ with ⟦s⟧ pieces. Column ⟦j⟧ of ⟦A⟧ is then ⟦\sum_k(v_k)_j\,u_k⟧, a combination of ⟦u_1,\dots,u_s⟧. So ⟦\mathcal C(A)\subseteq\operatorname{span}(u_1,\dots,u_s)⟧, and by Theorem B2.5 more than ⟦s⟧ columns of ⟦A⟧ are dependent. Hence ⟦r\le s⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-rank-ex-cr"><div class="label">Worked example <span class="bname">(the factorization of the opening matrix)</span></div>
+<p>For ⟦M=\begin{pmatrix}1&2&4\\0&1&1\\1&3&5\end{pmatrix}⟧ the first two columns are independent, since neither is a multiple of the other, and the third is ⟦2c_1+c_2⟧. So the rank is 2, and a basis of the column space is ⟦c_1=(1,0,1)⟧, ⟦c_2=(2,1,3)⟧.</p>
+<p><strong>The weights.</strong> Column 1 is ⟦1c_1+0c_2⟧, column 2 is ⟦0c_1+1c_2⟧, column 3 is ⟦2c_1+1c_2⟧. These weights are the columns of ⟦R⟧:</p>
+⟪M=CR=\begin{pmatrix}1&2\\0&1\\1&3\end{pmatrix}\begin{pmatrix}1&0&2\\0&1&1\end{pmatrix}.⟫
+<p><strong>Rows.</strong> The rows of ⟦M⟧ are combinations of the two rows of ⟦R⟧ with the rows of ⟦C⟧ as weights. Row 3 is ⟦1\,(1,0,2)+3\,(0,1,1)=(1,3,5)⟧.</p>
+<p><strong>Pieces.</strong> ⟦M=\begin{pmatrix}1\\0\\1\end{pmatrix}(1,\,0,\,2)+\begin{pmatrix}2\\1\\3\end{pmatrix}(0,\,1,\,1)⟧, two outer products.</p>
+</div>
+<div class="box thm" id="br-rank-cor-one"><div class="label">Corollary B2.11 <span class="bname">(Rank one means column times row)</span></div>
+<p>A matrix has rank 1 exactly when it is an outer product ⟦ab^T⟧ of two vectors that are both not zero. So the words rank one in <a class="ref" href="#tk-products-def-outer">Definition T1.3</a> agree with Definition B2.9.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>If ⟦\rank A=1⟧, part 1 of Theorem B2.10 gives ⟦A=CR⟧ with one column ⟦a⟧ in ⟦C⟧ and one row ⟦b^T⟧ in ⟦R⟧. Neither is zero, because ⟦A\ne0⟧. In the other direction let ⟦A=ab^T⟧ with ⟦a\ne0⟧ and ⟦b\ne0⟧. Column ⟦j⟧ of ⟦A⟧ is ⟦b_ja⟧. All columns are multiples of ⟦a⟧, so the rank is at most 1. Some ⟦b_j⟧ is not zero, so some column is not zero, and the rank is not 0. <span class="qed">∎</span></p>
+</div>
+<p><strong>What the rank does not see.</strong> The rank counts independent directions and ignores their sizes. The matrices ⟦\begin{pmatrix}1&0\\0&1\end{pmatrix}⟧ and ⟦\begin{pmatrix}1&0\\0&0.001\end{pmatrix}⟧ both have rank 2, although the second is very close to a matrix of rank 1. The singular values of a later module measure how close.</p>
+<p><strong>Read as data.</strong> A table of rank ⟦r⟧ can be stored as ⟦C⟧ and ⟦R⟧, with ⟦r(n+d)⟧ numbers in place of ⟦nd⟧. Each data point, a row of ⟦X=CR⟧, is described by the ⟦r⟧ numbers in a row of ⟦C⟧, and the rows of ⟦R⟧ are ⟦r⟧ patterns shared by all data points. Finding a good ⟦C⟧ and ⟦R⟧ for a table that has only approximately small rank is the task of principal component analysis.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A matrix has 4 rows and 7 columns. What is the largest rank it can have? If its rank is 2, how many numbers do ⟦C⟧ and ⟦R⟧ contain together, compared with the 28 entries of the matrix?</p>
+<details class="ans"><summary>Answer</summary><div><p>At most 4: the columns lie in ⟦\R^4⟧, and by the theorem the rank is also the number of independent rows, of which there are only 4. For rank 2, ⟦C⟧ is ⟦4\times2⟧ and ⟦R⟧ is ⟦2\times7⟧, together ⟦8+14=22⟧ numbers.</p></div></details></div>
+<h4 class="drillh" id="br-rank-s3-practice">Independent practice, about 36 minutes</h4>
+<p class="uses">Order: ranks and bases of small matrices, two factorizations, a proof about the rank of a sum with examples, a statement about the dimension of a plane, then the rank of a centered table.</p>
+<div class="box exer" id="br-rank-p11"><div class="label">Problem B2.11 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Rank and a basis of the column space)</span></div>
+<p class="uses">Skill: choosing independent columns. About 6 minutes.</p>
+<p>Find the rank and a basis of the column space, chosen among the columns.</p>
+<p>(a) ⟦\begin{pmatrix}1&2\\2&4\end{pmatrix}⟧ (b) ⟦\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ (c) ⟦\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}⟧</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Go through the columns from left to right and keep a column when it is not in the span of the columns kept so far.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The second column is twice the first. Rank 1, basis ⟦(1,2)⟧.</p>
+<p>(b) Neither column is a multiple of the other. Rank 2, and both columns form a basis. The column space is ⟦\R^2⟧.</p>
+<p>(c) The first two columns are independent. The third is their sum. Rank 2, basis ⟦(1,0,1)⟧, ⟦(0,1,1)⟧.</p>
+<p><strong>Check by rows.</strong> In (c) the third row is the sum of the first two, and the first two rows are independent. The number of independent rows is 2 as well, as part 2 of Theorem B2.10 demands.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p12"><div class="label">Problem B2.12 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two factorizations)</span></div>
+<p class="uses">Skill: building ⟦C⟧ and ⟦R⟧ and checking the product. About 7 minutes.</p>
+<p>Write each matrix as ⟦CR⟧ with as few columns in ⟦C⟧ as possible, and check your answer.</p>
+<p>(a) ⟦\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}⟧ (b) ⟦\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}⟧</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Put a basis of the column space into ⟦C⟧. Column ⟦j⟧ of ⟦R⟧ holds the weights that build column ⟦j⟧ of the matrix from the columns of ⟦C⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Every column is a multiple of ⟦(1,2)⟧, with the factors 1, 2 and 3. So ⟦C=\begin{pmatrix}1\\2\end{pmatrix}⟧ and ⟦R=(1,\,2,\,3)⟧. The product is the outer product ⟦\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}⟧.</p>
+<p>(b) With the basis of Problem B2.11, ⟦C=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}⟧. The columns are ⟦c_1⟧, ⟦c_2⟧ and ⟦c_1+c_2⟧, so ⟦R=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}⟧. Check row 3 of ⟦CR⟧: ⟦1\,(1,0,1)+1\,(0,1,1)=(1,1,2)⟧.</p>
+<p><strong>What to notice.</strong> In (b) the matrix ⟦R⟧ consists of the first two rows of the matrix itself. That is an accident of this example, in which ⟦C⟧ begins with an identity block.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p13"><div class="label">Problem B2.13 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The rank of a sum)</span></div>
+<p class="uses">Skill: bounding a rank by counting spanning vectors. A proof and two examples. About 9 minutes.</p>
+<p>Let ⟦A⟧ and ⟦B⟧ be matrices of the same shape.</p>
+<p>(a) Prove that ⟦\rank(A+B)\le\rank A+\rank B⟧.</p>
+<p>(b) Give an example with equality and an example with ⟦\rank(A+B)<\rank A+\rank B⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Take a basis of ⟦\mathcal C(A)⟧ and a basis of ⟦\mathcal C(B)⟧. Every column of ⟦A+B⟧ is a combination of the vectors of both lists.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Then use Theorem B2.5 to bound the number of independent columns of ⟦A+B⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦r=\rank A⟧ and ⟦s=\rank B⟧. If both are 0 the claim is clear, so let ⟦r+s\ge1⟧. Column ⟦j⟧ of ⟦A+B⟧ is ⟦a_j+b_j⟧. Here ⟦a_j⟧ is a combination of ⟦r⟧ basis vectors of ⟦\mathcal C(A)⟧ and ⟦b_j⟧ is a combination of ⟦s⟧ basis vectors of ⟦\mathcal C(B)⟧. So all columns of ⟦A+B⟧ lie in the span of ⟦r+s⟧ vectors. By Theorem B2.5 any ⟦r+s+1⟧ of them are dependent. So ⟦A+B⟧ has at most ⟦r+s⟧ independent columns.</p>
+<p>(b) Equality: ⟦\begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\0&1\end{pmatrix}=I⟧, with ranks ⟦1+1=2⟧. Strict inequality: ⟦A+(-A)=0⟧ for any ⟦A\ne0⟧, with rank 0 on the left.</p>
+<p><strong>Why the key move works.</strong> A rank is bounded from above as soon as all columns are shown to lie in the span of a few vectors. The few vectors need not be independent.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p14"><div class="label">Problem B2.14 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Three vectors that fill the space)</span></div>
+<p class="uses">Skill: using dimension to prove that a span is everything. About 7 minutes.</p>
+<p>In Session 2 the vectors ⟦a_1=(1,0,3)⟧, ⟦a_2=(2,1,-1)⟧ and ⟦c=(1,1,1)⟧ were shown to be linearly independent.</p>
+<p>(a) Prove that their span is all of ⟦\R^3⟧, without solving any system.</p>
+<p>(b) Generalize: what is the span of ⟦n⟧ linearly independent vectors in ⟦\R^n⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The three vectors are a basis of their span. What is its dimension? Then use part 4 of Theorem B2.8.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦U⟧ be the span. The three vectors are independent and span ⟦U⟧, so they are a basis of ⟦U⟧ and ⟦\dim U=3⟧. Also ⟦U\subseteq\R^3⟧ and ⟦\dim\R^3=3⟧. By part 4 of Theorem B2.8, a subspace of the same dimension as the space around it is that space: ⟦U=\R^3⟧.</p>
+<p>(b) The same argument shows that ⟦n⟧ linearly independent vectors in ⟦\R^n⟧ span ⟦\R^n⟧.</p>
+<p><strong>Why the key move works.</strong> Counting replaces computing. No weights were found, and yet every vector of ⟦\R^3⟧ is known to be a combination.</p>
+<p><strong>Where this returns.</strong> Part (b) is the first step of the theorem on square matrices in Session 4.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p15"><div class="label">Problem B2.15 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The rank of a centered table)</span></div>
+<p class="uses">Skill: reading a relation among the rows as a bound on the rank. About 7 minutes.</p>
+<p>Let ⟦X\in\R^{n\times d}⟧ be a data table and ⟦CX⟧ the centered table of <a class="ref" href="#m0-p-center">Problem 0.9</a>, in which the mean row has been subtracted from every row.</p>
+<p>(a) Show that the rows of ⟦CX⟧ are linearly dependent.</p>
+<p>(b) Conclude that ⟦\rank(CX)\le n-1⟧.</p>
+<p>(c) For three data points in ⟦\R^5⟧, what is the largest possible rank of the centered table?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The columns of a centered table add up to zero. Say this as a statement about the sum of its rows.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b), the rank is the largest number of independent rows.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Module T3 showed ⟦\mathbf 1^T(CX)=0⟧: each column of the centered table adds up to 0. The row vector ⟦\mathbf 1^T(CX)⟧ is the sum of the rows of ⟦CX⟧. So the rows, with all weights equal to 1, give the zero vector, and they are dependent.</p>
+<p>(b) By part 2 of Theorem B2.10 the rank is the largest number of independent rows. All ⟦n⟧ rows together are dependent, so at most ⟦n-1⟧ of them are independent.</p>
+<p>(c) At most 2. The table has 3 rows, and after centering at most 2 are independent. The 5 columns do not help.</p>
+<p><strong>Why this matters.</strong> This is the ⟦n-1⟧ of statistics seen as a rank: centering removes one independent direction from the data points.</p>
+</div></details>
+</div>
+
+@@block i=br-rank-s4
+@@title Session 4. What does a product do to the rank?
+<h3 id="br-rank-s4">Session 4. What does a product do to the rank?</h3>
+<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 10, practice 41, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Define the rank of a matrix. State the factorization ⟦A=CR⟧ and what it says about rows and columns.</p>
+<p><strong>A question to answer first.</strong> ⟦A⟧ and ⟦B⟧ are ⟦3\times3⟧ matrices. ⟦A⟧ has rank 1 and ⟦B⟧ has rank 3. Predict the rank of ⟦AB⟧: is it 3, because ⟦B⟧ is as rich as possible? Is it at most 1? Or can it be anything from 0 to 3?</p>
+<p>It is at most 1. Every column of ⟦AB⟧ is a combination of the columns of ⟦A⟧, and those all lie on one line. A product is never richer than its poorer factor. The theorem makes this precise for both factors.</p>
+<div class="box thm" id="br-rank-thm-prod"><div class="label">Theorem B2.12 <span class="bname">(The rank of a product)</span></div>
+<p>For ⟦A\in\R^{m\times p}⟧ and ⟦B\in\R^{p\times n}⟧,</p>
+⟪\rank(AB)\le\rank A\qquad\text{and}\qquad\rank(AB)\le\rank B.⟫
+<p>If ⟦P⟧ is a square matrix with an inverse, then ⟦\rank(PA)=\rank A⟧, and ⟦\rank(AQ)=\rank A⟧ for a square ⟦Q⟧ with an inverse.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Left factor.</strong> By <a class="ref" href="#br-rank-p4">Problem B2.4</a>, ⟦\mathcal C(AB)\subseteq\mathcal C(A)⟧. By part 4 of Theorem B2.8 the dimension of the smaller subspace is at most that of the larger one.</p>
+<p><strong>Right factor.</strong> Transpose, and use that a transpose does not change the rank (Theorem B2.10): ⟦\rank(AB)=\rank\big((AB)^T\big)=\rank(B^TA^T)\le\rank(B^T)=\rank B⟧. The inequality in the middle is the statement for the left factor, applied to the product ⟦B^TA^T⟧.</p>
+<p><strong>Factors with an inverse.</strong> ⟦\rank(PA)\le\rank A⟧ by the first part. And ⟦A=P^{-1}(PA)⟧, so ⟦\rank A\le\rank(PA)⟧, again by the first part. The argument for ⟦Q⟧ is the same with ⟦A=(AQ)Q^{-1}⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>What changes when the bound is not reached.</strong> The rank of a product can be smaller than both ranks. For ⟦A=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&0\\0&1\end{pmatrix}⟧ both ranks are 1 and ⟦AB=0⟧. The first factor keeps only the first coordinate, and the second factor produces only vectors whose first coordinate is 0.</p>
+<p><strong>Square matrices.</strong> For a square matrix the largest possible rank is its size ⟦n⟧. The next theorem says that this one number decides whether the matrix can be undone. It also justifies <a class="ref" href="#m0-colrow-dr27">Drill 0.69</a> of Module T1, which found a column of an inverse by solving a system.</p>
+<div class="box thm" id="br-rank-thm-square"><div class="label">Theorem B2.13 <span class="bname">(Square matrices of full rank)</span></div>
+<p>For a matrix ⟦A\in\R^{n\times n}⟧ the following four statements are true together or false together.</p>
+<ol>
+<li>The columns of ⟦A⟧ are linearly independent, that is, ⟦\rank A=n⟧.</li>
+<li>⟦Av=0⟧ only for ⟦v=0⟧.</li>
+<li>For every ⟦b\in\R^n⟧ the system ⟦Av=b⟧ has exactly one solution.</li>
+<li>⟦A⟧ has an inverse: there is a matrix ⟦A^{-1}⟧ with ⟦AA^{-1}=A^{-1}A=I⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The proof goes around a circle: 1 gives 2, 2 gives 3, 3 gives 4, and 4 gives 1.</p>
+<p><strong>From 1 to 2.</strong> ⟦Av⟧ is the combination of the columns with the weights ⟦v⟧. If the columns are independent and ⟦Av=0⟧, the weights are all zero.</p>
+<p><strong>From 2 to 3.</strong> Statement 2 says that the columns are independent. By <a class="ref" href="#br-rank-p14">Problem B2.14</a>, ⟦n⟧ independent vectors in ⟦\R^n⟧ span ⟦\R^n⟧, so every ⟦b⟧ is a combination ⟦Av⟧ of the columns. By Proposition B2.4 the weights ⟦v⟧ are unique.</p>
+<p><strong>From 3 to 4.</strong> For each ⟦j⟧ let ⟦x_j⟧ be the solution of ⟦Ax=e_j⟧, and let ⟦X⟧ be the matrix with the columns ⟦x_1,\dots,x_n⟧. By Rule 4 of Module T1, column ⟦j⟧ of ⟦AX⟧ is ⟦Ax_j=e_j⟧, so ⟦AX=I⟧. It remains to show ⟦XA=I⟧. Compute ⟦A(XA-I)=(AX)A-A=A-A=0⟧. So ⟦A⟧ sends every column of ⟦XA-I⟧ to the zero vector. By statement 3 with ⟦b=0⟧, the only vector that ⟦A⟧ sends to 0 is the zero vector. So every column of ⟦XA-I⟧ is zero, that is, ⟦XA=I⟧. The matrix ⟦X⟧ is the inverse.</p>
+<p><strong>From 4 to 1.</strong> If ⟦Av=0⟧, then ⟦v=A^{-1}Av=A^{-1}0=0⟧. So only the zero weights combine the columns to 0, and the columns are independent. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where the square shape is used.</strong> In the step from 2 to 3 the count must fit: ⟦n⟧ independent vectors fill ⟦\R^n⟧. For a matrix with 3 rows and 2 independent columns, statement 2 holds and statement 3 fails, as the opening question of Session 1 showed. Problem B2.19 shows what remains true for matrices that are not square.</p>
+<p><strong>The matrix of a data table.</strong> The last theorem of the module answers a question that every method of fitting has to ask: when can the small matrix ⟦X^TX⟧ be inverted?</p>
+<div class="box thm" id="br-rank-thm-gram"><div class="label">Theorem B2.14 <span class="bname">(When the matrix of inner products of the features has an inverse)</span></div>
+<p>Let ⟦X\in\R^{n\times d}⟧. The ⟦d\times d⟧ matrix ⟦X^TX⟧ has an inverse exactly when the columns of ⟦X⟧ are linearly independent.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The key is that ⟦X^TXv=0⟧ exactly when ⟦Xv=0⟧. If ⟦Xv=0⟧, then ⟦X^TXv=X^T0=0⟧. If ⟦X^TXv=0⟧, multiply by ⟦v^T⟧ from the left: ⟦0=v^TX^TXv=\norm{Xv}^2⟧, the sum of the squares of the entries of ⟦Xv⟧, by Module T3. A sum of squares is 0 only when every term is 0, so ⟦Xv=0⟧.</p>
+<p>Now use Theorem B2.13 for the square matrix ⟦X^TX⟧. It has an inverse exactly when ⟦X^TXv=0⟧ only for ⟦v=0⟧. By the key step this holds exactly when ⟦Xv=0⟧ only for ⟦v=0⟧, which says that the columns of ⟦X⟧ are independent. <span class="qed">∎</span></p>
+</div>
+<p><strong>Read as data.</strong> The features of a table are independent exactly when ⟦X^TX⟧ can be inverted. A feature that is a combination of others, like the two temperature scales of Problem B2.10, makes ⟦X^TX⟧ a matrix without an inverse. By Corollary B2.6 the same happens whenever there are more features than data points. The modules on least squares start from this theorem. That is a preview. Nothing in this module depends on it.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> ⟦A⟧ is ⟦4\times4⟧ and its third column is the sum of the first two. Which of the four statements of Theorem B2.13 fail? Name a vector ⟦v\ne0⟧ with ⟦Av=0⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>All four fail, since they are true or false together and the first is false. The relation ⟦a_1+a_2-a_3=0⟧ gives ⟦v=(1,1,-1,0)⟧.</p></div></details></div>
+<h4 class="drillh" id="br-rank-s4-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: the ranks of two products, the original drill on a rank that can be predicted, a proof that more columns than rows spoil the inverse, statements that hold only for square matrices, then features and the inverse of the small matrix.</p>
+<div class="box exer" id="br-rank-p16"><div class="label">Problem B2.16 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(The order matters for the rank too)</span></div>
+<p class="uses">Skill: computing ranks of products and comparing with the bound. About 6 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}1&2\\2&4\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}2&4\\-1&-2\end{pmatrix}⟧. Find the ranks of ⟦A⟧, ⟦B⟧, ⟦AB⟧ and ⟦BA⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Both matrices are outer products. Write them as a column times a row, and use the product of two outer products from Problem T1.3.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦A=\begin{pmatrix}1\\2\end{pmatrix}(1,\,2)⟧ and ⟦B=\begin{pmatrix}2\\-1\end{pmatrix}(1,\,2)⟧, so both have rank 1. By <a class="ref" href="#tk-products-n3">Problem T1.3</a>, ⟦AB=\big((1,2)\cdot(2,-1)\big)\begin{pmatrix}1\\2\end{pmatrix}(1,\,2)=0⟧, because the inner product in the middle is ⟦2-2=0⟧. So ⟦\rank(AB)=0⟧. In the other order the inner product is ⟦(1,2)\cdot(1,2)=5⟧, and ⟦BA=5\begin{pmatrix}2\\-1\end{pmatrix}(1,\,2)=\begin{pmatrix}10&20\\-5&-10\end{pmatrix}⟧ has rank 1.</p>
+<p><strong>What to notice.</strong> Both results respect the bound of Theorem B2.12, which is 1. The bound is reached in one order and missed in the other.</p>
+</div></details>
+</div>
+<p class="uses">Drill 0.40 asks for a rank and for the reason why it could be predicted. The reason is Theorem B2.12. The words column space in its solution are those of Session 1.</p>
+{{UNIT:m0-product-dr9}}
+<div class="box exer" id="br-rank-p17"><div class="label">Problem B2.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Too many columns)</span></div>
+<p class="uses">Skill: combining a counting argument with a theorem. About 7 minutes.</p>
+<p>Let ⟦A\in\R^{m\times n}⟧ with ⟦m<n⟧.</p>
+<p>(a) Prove that the ⟦n\times n⟧ matrix ⟦A^TA⟧ has no inverse.</p>
+<p>(b) Show by an example that the ⟦m\times m⟧ matrix ⟦AA^T⟧ can have an inverse.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The columns of ⟦A⟧ are ⟦n⟧ vectors in ⟦\R^m⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) take a matrix with one row.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The ⟦n⟧ columns of ⟦A⟧ lie in ⟦\R^m⟧ and ⟦n>m⟧, so they are dependent by Corollary B2.6. By Theorem B2.14, applied with ⟦X=A⟧, the matrix ⟦A^TA⟧ has no inverse.</p>
+<p>(b) ⟦A=(1,\,2)⟧ has ⟦AA^T=1+4=5⟧, a ⟦1\times1⟧ matrix with the inverse ⟦\tfrac15⟧. Here ⟦A^TA=\begin{pmatrix}1&2\\2&4\end{pmatrix}⟧ has rank 1 and no inverse, in agreement with (a).</p>
+<p><strong>Another proof of (a).</strong> By Theorem B2.12, ⟦\rank(A^TA)\le\rank A\le m<n⟧, and a square matrix of size ⟦n⟧ with rank below ⟦n⟧ has no inverse by Theorem B2.13.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p18"><div class="label">Problem B2.18 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A rank that survives)</span></div>
+<p class="uses">Skill: using the factorization and the product bound together. About 8 minutes.</p>
+<p>Let ⟦A=CR⟧ be the factorization of Theorem B2.10 for a matrix of rank ⟦r\ge1⟧, with ⟦C\in\R^{m\times r}⟧ and ⟦R\in\R^{r\times n}⟧.</p>
+<p>(a) Show that ⟦\rank C=r⟧ and ⟦\rank R=r⟧.</p>
+<p>(b) Conclude that the ⟦r⟧ rows of ⟦R⟧ are linearly independent, and that they form a basis of the span of the rows of ⟦A⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦C⟧ has only ⟦r⟧ columns and ⟦R⟧ has only ⟦r⟧ rows, so neither rank can be larger than ⟦r⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For the other inequality apply Theorem B2.12 to the product ⟦CR⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦C⟧ has ⟦r⟧ columns, so ⟦\rank C\le r⟧. ⟦R⟧ has ⟦r⟧ rows, and its rank is the number of independent rows, so ⟦\rank R\le r⟧. By Theorem B2.12, ⟦r=\rank(CR)\le\rank C⟧ and ⟦r=\rank(CR)\le\rank R⟧. So both ranks are exactly ⟦r⟧.</p>
+<p>(b) ⟦R⟧ has ⟦r⟧ rows and ⟦r⟧ of its rows are independent, so all its rows are independent. Every row of ⟦A⟧ is a combination of the rows of ⟦R⟧ (Rule 5), so the span of the rows of ⟦A⟧ lies in the span of the rows of ⟦R⟧. Both spans have dimension ⟦r⟧: the first because ⟦\rank(A^T)=r⟧, the second because the rows of ⟦R⟧ are independent. By part 4 of Theorem B2.8 the two spans are equal.</p>
+<p><strong>Why this matters.</strong> The factorization gives a basis for the columns in ⟦C⟧ and a basis for the rows in ⟦R⟧ at the same time.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p19"><div class="label">Problem B2.19 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What is special about square matrices)</span></div>
+<p class="uses">Skill: finding where a proof uses an assumption, with counterexamples. About 8 minutes.</p>
+<p>(a) Let ⟦A⟧ and ⟦B⟧ be ⟦n\times n⟧ matrices with ⟦AB=I⟧. Prove that ⟦BA=I⟧.</p>
+<p>(b) Let ⟦A=(1,\,0)⟧ and ⟦B=\begin{pmatrix}1\\0\end{pmatrix}⟧. Compute ⟦AB⟧ and ⟦BA⟧. Which step of your proof of (a) fails here?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) show first that ⟦Bv=0⟧ only for ⟦v=0⟧. Then Theorem B2.13 gives ⟦B⟧ an inverse.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Multiply ⟦AB=I⟧ by ⟦B^{-1}⟧ from the right.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If ⟦Bv=0⟧, then ⟦v=Iv=ABv=A0=0⟧. So statement 2 of Theorem B2.13 holds for ⟦B⟧, and ⟦B⟧ has an inverse ⟦B^{-1}⟧. Multiplying ⟦AB=I⟧ by ⟦B^{-1}⟧ from the right gives ⟦A=B^{-1}⟧. Hence ⟦BA=BB^{-1}=I⟧.</p>
+<p>(b) ⟦AB=1⟧, the ⟦1\times1⟧ identity. ⟦BA=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧, which is not the ⟦2\times2⟧ identity. The first step of the proof still works: ⟦Bv=0⟧ only for ⟦v=0⟧. The second step fails, because Theorem B2.13 is a theorem about square matrices and ⟦B⟧ is ⟦2\times1⟧.</p>
+<p><strong>Why this matters.</strong> For square matrices an inverse from one side is an inverse from both sides. For other shapes it is not, and by Theorem B2.12 the product ⟦BA⟧ cannot even have the rank of the larger identity.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-rank-p20"><div class="label">Problem B2.20 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A copied feature)</span></div>
+<p class="uses">Skill: Theorem B2.14 on a small table. About 8 minutes.</p>
+<p>The table of the worked example in Session 2 of Module T3 has the feature columns ⟦c_1=(1,0,3)⟧ and ⟦c_2=(2,1,-1)⟧ and the matrix ⟦X^TX=\begin{pmatrix}10&-1\\-1&6\end{pmatrix}⟧.</p>
+<p>(a) Explain with Theorem B2.14 why this matrix has an inverse, and check it by showing that its two columns are linearly independent.</p>
+<p>(b) Add a third feature ⟦c_3=c_1+c_2=(3,1,2)⟧ and call the new table ⟦X'⟧. Find a vector ⟦v\ne0⟧ with ⟦X'^TX'v=0⟧.</p>
+<p>(c) What does (b) mean for the weights of a linear model on the new table?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) you do not need to compute ⟦X'^TX'⟧. Find ⟦v⟧ with ⟦X'v=0⟧ first.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦c_1⟧ and ⟦c_2⟧ are independent, because neither is a multiple of the other. By Theorem B2.14, ⟦X^TX⟧ has an inverse. Check: if ⟦v_1(10,-1)+v_2(-1,6)=0⟧, then ⟦10v_1=v_2⟧ and ⟦v_1=6v_2=60v_1⟧, so ⟦v_1=0⟧ and ⟦v_2=0⟧.</p>
+<p>(b) ⟦c_1+c_2-c_3=0⟧, so ⟦v=(1,1,-1)⟧ has ⟦X'v=0⟧ and therefore ⟦X'^TX'v=0⟧.</p>
+<p>(c) The matrix ⟦X'^TX'⟧ has no inverse, and by Proposition B2.4 different weight vectors give the same predictions: ⟦w⟧ and ⟦w+tv⟧ for every number ⟦t⟧. The copied feature adds a column to the table and nothing to the column space.</p>
+<p><strong>Typical error.</strong> Thinking that more features always make a table richer. The rank of ⟦X'⟧ is still 2.</p>
+</div></details>
+</div>

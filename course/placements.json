@@ -900,6 +900,18 @@
 "session": "Session 4. Is subtracting the mean a matrix multiplication?",
 "group": "01"
 },
+"m0-colrow-dr62": {
+"module": "br-rank",
+"module_label": "Module B2",
+"session": "Session 2. When is a list of vectors redundant?",
+"group": "01"
+},
+"m0-product-dr9": {
+"module": "br-rank",
+"module_label": "Module B2",
+"session": "Session 4. What does a product do to the rank?",
+"group": "01"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",

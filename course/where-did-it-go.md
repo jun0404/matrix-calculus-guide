@@ -56,7 +56,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.37 | `#m0-product-dr6` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Drill 0.38 | `#m0-product-dr7` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Drill 0.39 | `#m0-product-dr8` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
-| Drill 0.40 | `#m0-product-dr9` | Group 02: matrix products, placed after rank | planned |
+| Drill 0.40 | `#m0-product-dr9` | Module B2, Session 4. What does a product do to the rank? | placed |
 | Drill 0.41 | `#m0-product-dr10` | Module T3, Session 4. Is subtracting the mean a matrix multiplication? | placed |
 | Drill 0.42 | `#m0-product-dr11` | Module T2, Session 1. When may factors change places? | placed |
 | Rule 1 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
@@ -135,7 +135,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.101 | `#m0-colrow-dr59` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
 | Drill 0.102 | `#m0-colrow-dr60` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
 | Drill 0.103 | `#m0-colrow-dr61` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
-| Drill 0.104 | `#m0-colrow-dr62` | Group 02: with linear dependence, in the module on rank | planned |
+| Drill 0.104 | `#m0-colrow-dr62` | Module B2, Session 2. When is a list of vectors redundant? | placed |
 | Drill 0.105 | `#m0-colrow-dr63` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
 | Drill 0.106 | `#m0-colrow-dr64` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
 | Check with numbers | `#m0-cheat` | Group 03: with the matching derivative lessons, reference sheet kept whole | planned |
