@@ -61,6 +61,13 @@
    "group": "01"
   },
   {
+   "id": "br-proj",
+   "label": "Module B3",
+   "title": "Lengths, Angles and Projections: Inner Products, Orthogonality and the Closest Point",
+   "short": "Lengths and projections",
+   "group": "01"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

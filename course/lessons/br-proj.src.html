@@ -1,0 +1,569 @@
+@@id br-proj
+@@src New bridge module of the revised course. It teaches for vectors in real coordinate space what later modules use at once: length, the Cauchy-Schwarz inequality, orthogonality and the closest point of a subspace. It returns to the centering of Problem 0.9 and to the orthogonal split of Problem 0.11.
+@@block
+<p class="lead">How far is a prediction from an observation? Which constant comes closest to a list of numbers? Both questions are about lengths and right angles. This module defines the length of a vector, proves the one inequality that makes angles meaningful, and finds the closest point of a line or a subspace to a given vector. The answer is always the same: drop a perpendicular. The mean of a list of numbers and the centering of a data table turn out to be examples.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Compute lengths, distances and the cosine of the angle between two vectors.</li>
+<li>Prove and use the Cauchy-Schwarz inequality and the triangle inequality.</li>
+<li>Recognize orthogonal and orthonormal lists, and find coordinates with inner products instead of solving a system.</li>
+<li>Project a vector onto a line and onto a subspace, and prove that the projection is the closest point.</li>
+<li>Recognize a projection matrix, and read the centering matrix and the mean as a projection.</li>
+</ul>
+</div>
+<div class="box note" id="br-proj-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need matrix products and outer products from <a class="ref" href="#tk-products">Module T1</a>, the trace and the squared norm of a sum from <a class="ref" href="#tk-trace">Module T2</a>, and span, basis and dimension from <a class="ref" href="#br-rank">Module B2</a>. Session 4 returns to the centering matrix of <a class="ref" href="#tk-data">Module T3</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>How long is a vector, and how large can a dot product be?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+<tr><td>2</td><td>What do right angles buy?</td><td>None. All items are new.</td><td>67 minutes</td></tr>
+<tr><td>3</td><td>Which point of a subspace is closest?</td><td>None. All items are new.</td><td>72 minutes</td></tr>
+<tr><td>4</td><td>What do all projections have in common?</td><td>None. All items are new. Returns to Problem 0.9 and Problem 0.11 by links.</td><td>68 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> Lengths come first, because orthogonality is defined through the dot product and its use rests on the formula for the squared length of a sum. Orthonormal lists come before projections, because the projection onto a subspace has a simple formula only in an orthonormal basis. Projection matrices come last and collect what Sessions 2 and 3 proved.</p>
+<p><strong>What this module prepares.</strong> The later module on general inner products proves the Cauchy-Schwarz inequality again for functions and matrices, with the proof given here. The module on norms treats other ways to measure length. The modules on least squares project onto the column space of a data table. This module does the case of one column, which is the mean. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=br-proj-s1
+@@title Session 1. How long is a vector, and how large can a dot product be?
+<h3 id="br-proj-s1">Session 1. How long is a vector, and how large can a dot product be?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 12, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the formula for the squared norm of a sum of two matrices from Module T2. Then say what the inner product and the outer product of two vectors are.</p>
+<p><strong>A question to answer first.</strong> Two vectors ⟦a⟧ and ⟦b⟧ in ⟦\R^{100}⟧ both have length 1, which means ⟦a^Ta=1⟧ and ⟦b^Tb=1⟧. Their dot product ⟦a^Tb⟧ is a sum of 100 products. Predict: how large can it be? Could a clever choice of the 200 entries make it equal to 2?</p>
+<p>It cannot exceed 1, in any dimension. The largest value 1 is reached only for ⟦a=b⟧. This is the Cauchy-Schwarz inequality, the main result of the session. It is the reason why the dot product of two vectors, divided by their lengths, can be read as the cosine of an angle.</p>
+<p><strong>The objects.</strong> For vectors ⟦a,b\in\R^n⟧ the <strong>dot product</strong> or inner product is ⟦a^Tb=\sum_ia_ib_i⟧. The <strong>length</strong> or <strong>norm</strong> of ⟦a⟧ is</p>
+⟪\norm{a}=\sqrt{a^Ta}=\sqrt{a_1^2+\dots+a_n^2},⟫
+<p>and the <strong>distance</strong> between ⟦a⟧ and ⟦b⟧ is ⟦\norm{a-b}⟧. In the plane this is the theorem of Pythagoras: ⟦(3,4)⟧ has length ⟦\sqrt{9+16}=5⟧. A vector is an ⟦n\times1⟧ matrix, and for such matrices the inner product ⟦\ip{a}{b}⟧ of Module T2 is ⟦a^Tb⟧ and the norm ⟦\norm{a}_F⟧ is ⟦\norm{a}⟧. So everything proved there holds here.</p>
+<div class="box thm" id="br-proj-lem-norm"><div class="label">Lemma B3.1 <span class="bname">(Three facts about length)</span></div>
+<p>For ⟦a,b\in\R^n⟧ and a number ⟦c⟧:</p>
+<ol>
+<li>⟦\norm{a}\ge0⟧, and ⟦\norm{a}=0⟧ only for ⟦a=0⟧.</li>
+<li>⟦\norm{ca}=|c|\,\norm{a}⟧.</li>
+<li>⟦\norm{a+b}^2=\norm{a}^2+2\,a^Tb+\norm{b}^2⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Parts 1 and 3 are parts 3 and 4 of <a class="ref" href="#tk-trace-lem-ip">Lemma T2.3</a> for matrices with one column. For part 2, ⟦\norm{ca}^2=\sum_i(ca_i)^2=c^2\norm{a}^2⟧, and the square root of ⟦c^2⟧ is ⟦|c|⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>The decisive idea: take away the part of ⟦a⟧ that points along ⟦b⟧.</strong> For a number ⟦t⟧ the vector ⟦a-tb⟧ has a squared length, and a squared length is never negative. Choosing ⟦t⟧ so that this squared length is as small as possible gives the inequality.</p>
+<div class="box thm" id="br-proj-thm-cs"><div class="label">Theorem B3.2 <span class="bname">(Cauchy-Schwarz inequality)</span></div>
+<p>For all ⟦a,b\in\R^n⟧,</p>
+⟪|a^Tb|\le\norm{a}\,\norm{b}.⟫
+<p>Equality holds exactly when one of the two vectors is a multiple of the other.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>If ⟦b=0⟧, both sides are 0, and ⟦b=0\cdot a⟧ is a multiple of ⟦a⟧. Let ⟦b\ne0⟧, and put ⟦t=\frac{a^Tb}{\norm{b}^2}⟧. By part 3 of Lemma B3.1 for the vectors ⟦a⟧ and ⟦-tb⟧, and by part 2,</p>
+⟪0\le\norm{a-tb}^2=\norm{a}^2-2t\,a^Tb+t^2\norm{b}^2=\norm{a}^2-\frac{(a^Tb)^2}{\norm{b}^2}.⟫
+<p>The last step inserts ⟦t⟧: the middle term becomes ⟦-2\frac{(a^Tb)^2}{\norm{b}^2}⟧ and the last term becomes ⟦+\frac{(a^Tb)^2}{\norm{b}^2}⟧. So ⟦(a^Tb)^2\le\norm{a}^2\norm{b}^2⟧, and taking square roots gives the inequality.</p>
+<p>Equality holds exactly when ⟦\norm{a-tb}^2=0⟧, that is, when ⟦a=tb⟧. So for ⟦b\ne0⟧ equality means that ⟦a⟧ is a multiple of ⟦b⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="br-proj-thm-tri"><div class="label">Theorem B3.3 <span class="bname">(Triangle inequality)</span></div>
+<p>For all ⟦a,b\in\R^n⟧, ⟦\norm{a+b}\le\norm{a}+\norm{b}⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By part 3 of Lemma B3.1 and then by Theorem B3.2,</p>
+⟪\norm{a+b}^2=\norm{a}^2+2\,a^Tb+\norm{b}^2\le\norm{a}^2+2\,\norm{a}\norm{b}+\norm{b}^2=\big(\norm{a}+\norm{b}\big)^2.⟫
+<p>Both ⟦\norm{a+b}⟧ and ⟦\norm{a}+\norm{b}⟧ are not negative, so the inequality between their squares gives the inequality between the numbers (Problem B1.5). <span class="qed">∎</span></p>
+</div>
+<p><strong>Angles.</strong> For two vectors that are not zero, Theorem B3.2 says that the number</p>
+⟪\cos\theta=\frac{a^Tb}{\norm{a}\,\norm{b}}⟫
+<p>lies between ⟦-1⟧ and 1. It is called the cosine of the angle between ⟦a⟧ and ⟦b⟧, and in the plane it is the cosine of the angle of school geometry. In data analysis it is the <strong>cosine similarity</strong>. It is 1 when the vectors point the same way, 0 when they are at a right angle, and ⟦-1⟧ when they point in opposite directions.</p>
+<div class="box ex" id="br-proj-ex-docs"><div class="label">Worked example <span class="bname">(distance and direction disagree)</span></div>
+<p>Three texts are described by how often three words occur in them: ⟦u=(2,0,1)⟧, ⟦v=(4,0,2)⟧ and ⟦w=(1,2,2)⟧.</p>
+<p><strong>Lengths.</strong> ⟦\norm{u}=\sqrt5⟧, ⟦\norm{v}=\sqrt{20}=2\sqrt5⟧, ⟦\norm{w}=\sqrt9=3⟧.</p>
+<p><strong>Distances.</strong> ⟦\norm{u-v}=\norm{(-2,0,-1)}=\sqrt5\approx2.24⟧ and ⟦\norm{u-w}=\norm{(1,-2,-1)}=\sqrt6\approx2.45⟧. Measured by distance, ⟦v⟧ and ⟦w⟧ are almost equally far from ⟦u⟧.</p>
+<p><strong>Cosines.</strong> ⟦u^Tv=8+0+2=10⟧, so the cosine is ⟦\frac{10}{\sqrt5\cdot2\sqrt5}=1⟧. And ⟦u^Tw=2+0+2=4⟧, with cosine ⟦\frac{4}{3\sqrt5}\approx0.60⟧. Measured by direction, ⟦v⟧ is the same as ⟦u⟧: it is the text ⟦u⟧ written out twice. The text ⟦w⟧ uses the words in other proportions.</p>
+</div>
+<p><strong>What changes when the vectors have length 1.</strong> For vectors of length 1, ⟦\norm{a-b}^2=1-2a^Tb+1=2-2\cos\theta⟧. Distance and cosine then carry the same information: a small distance means a cosine close to 1. This is why many methods divide every vector by its length first.</p>
+<p><strong>Other ways to measure length.</strong> The three properties ⟦\norm{a}\ge0⟧ with 0 only for the zero vector, ⟦\norm{ca}=|c|\norm{a}⟧ and the triangle inequality are what one asks of any measure of length. A function with these three properties is called a <strong>norm</strong>. Problem B3.4 meets two more norms. The later module on norms studies them in general.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Compute the cosine of the angle between ⟦a=(1,1)⟧ and ⟦b=(1,0)⟧, and between ⟦a⟧ and ⟦c=(-2,-2)⟧. Check that ⟦|a^Tb|\le\norm{a}\norm{b}⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦a^Tb=1⟧, ⟦\norm{a}=\sqrt2⟧, ⟦\norm{b}=1⟧, so the cosine is ⟦\tfrac1{\sqrt2}\approx0.71⟧, the angle of 45 degrees. And ⟦1\le\sqrt2⟧. For ⟦c=-2a⟧: ⟦a^Tc=-4⟧ and ⟦\norm{a}\norm{c}=\sqrt2\cdot2\sqrt2=4⟧, so the cosine is ⟦-1⟧. Here Cauchy-Schwarz holds with equality, because ⟦c⟧ is a multiple of ⟦a⟧.</p></div></details></div>
+<h4 class="drillh" id="br-proj-s1-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: lengths, distances and cosines with numbers, a second inequality between lengths, two other norms, an identity that only the usual length satisfies, then the mean of a list and the mean of its squares.</p>
+<div class="box exer" id="br-proj-p1"><div class="label">Problem B3.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Lengths, distances, cosines)</span></div>
+<p class="uses">Skill: the three basic computations. About 6 minutes.</p>
+<p>Let ⟦a=(1,2,2)⟧ and ⟦b=(2,1,-2)⟧ and ⟦c=(3,0,4)⟧.</p>
+<p>(a) Compute the three lengths. (b) Compute ⟦\norm{a-c}⟧. (c) Compute the cosine of the angle between ⟦a⟧ and ⟦b⟧, and between ⟦a⟧ and ⟦c⟧. (d) Check the triangle inequality for ⟦a⟧ and ⟦c⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>All three squared lengths are perfect squares.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\norm{a}=\sqrt{1+4+4}=3⟧, ⟦\norm{b}=\sqrt{4+1+4}=3⟧, ⟦\norm{c}=\sqrt{9+0+16}=5⟧.</p>
+<p>(b) ⟦a-c=(-2,2,-2)⟧, with length ⟦\sqrt{12}=2\sqrt3\approx3.46⟧.</p>
+<p>(c) ⟦a^Tb=2+2-4=0⟧, so the cosine is 0: the vectors are at a right angle. ⟦a^Tc=3+0+8=11⟧, with cosine ⟦\tfrac{11}{15}\approx0.73⟧.</p>
+<p>(d) ⟦a+c=(4,2,6)⟧ has length ⟦\sqrt{56}\approx7.48⟧, which is smaller than ⟦3+5=8⟧.</p>
+<p><strong>Check.</strong> By part 3 of Lemma B3.1, ⟦\norm{a+c}^2=9+2\cdot11+25=56⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p2"><div class="label">Problem B3.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The other triangle inequality)</span></div>
+<p class="uses">Skill: applying a theorem to a cleverly chosen pair. About 7 minutes.</p>
+<p>Prove that ⟦\big|\norm{a}-\norm{b}\big|\le\norm{a-b}⟧ for all ⟦a,b\in\R^n⟧. Then say in words what it means for a prediction ⟦a⟧ and an observation ⟦b⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write ⟦a=(a-b)+b⟧ and apply the triangle inequality.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>That gives ⟦\norm{a}-\norm{b}\le\norm{a-b}⟧. Exchange the roles of ⟦a⟧ and ⟦b⟧ for the other sign.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>By Theorem B3.3, ⟦\norm{a}=\norm{(a-b)+b}\le\norm{a-b}+\norm{b}⟧, so ⟦\norm{a}-\norm{b}\le\norm{a-b}⟧. Exchanging ⟦a⟧ and ⟦b⟧ gives ⟦\norm{b}-\norm{a}\le\norm{b-a}=\norm{a-b}⟧, by part 2 of Lemma B3.1 with ⟦c=-1⟧. The absolute value is one of these two differences.</p>
+<p><strong>In words.</strong> If a vector of predictions is close to the vector of observations, their lengths are close as well. The converse is false: two vectors of the same length can be far apart.</p>
+<p><strong>Why the key move works.</strong> The triangle inequality bounds the length of a sum. Writing ⟦a⟧ as a sum that contains ⟦a-b⟧ brings the distance into play.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p3"><div class="label">Problem B3.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Cauchy-Schwarz with numbers, and its equality case)</span></div>
+<p class="uses">Skill: checking an inequality and its case of equality. About 5 minutes.</p>
+<p>(a) For ⟦a=(1,2,3)⟧ and ⟦b=(3,2,1)⟧ compute both sides of the Cauchy-Schwarz inequality.</p>
+<p>(b) Find all numbers ⟦s⟧ for which ⟦a=(1,2,3)⟧ and ⟦b=(2,4,s)⟧ give equality.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) use the statement about equality in Theorem B3.2. No computation with square roots is needed.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦a^Tb=3+4+3=10⟧ and ⟦\norm{a}\norm{b}=\sqrt{14}\sqrt{14}=14⟧. Indeed ⟦10\le14⟧.</p>
+<p>(b) Equality holds exactly when one vector is a multiple of the other. The first two entries force ⟦b=2a⟧, so ⟦s=6⟧. Check: ⟦a^Tb=2+8+18=28⟧ and ⟦\norm{a}\norm{b}=\sqrt{14}\cdot2\sqrt{14}=28⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p4"><div class="label">Problem B3.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Two other norms)</span></div>
+<p class="uses">Skill: checking the properties of a norm, and comparing norms. About 8 minutes.</p>
+<p>For ⟦x\in\R^n⟧ put ⟦\norm{x}_1=|x_1|+\dots+|x_n|⟧ and ⟦\norm{x}_\infty=\max_i|x_i|⟧, the largest absolute value of an entry.</p>
+<p>(a) Compute ⟦\norm{x}_1⟧, ⟦\norm{x}⟧ and ⟦\norm{x}_\infty⟧ for ⟦x=(3,-4,0)⟧.</p>
+<p>(b) Prove the triangle inequality for ⟦\norm{\cdot}_1⟧. You may use ⟦|s+t|\le|s|+|t|⟧ for numbers.</p>
+<p>(c) Prove that ⟦\norm{x}_\infty\le\norm{x}\le\sqrt n\,\norm{x}_\infty⟧ for every ⟦x\in\R^n⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c), compare ⟦\sum_ix_i^2⟧ with its largest term from below, and with ⟦n⟧ times its largest term from above.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\norm{x}_1=7⟧, ⟦\norm{x}=5⟧, ⟦\norm{x}_\infty=4⟧.</p>
+<p>(b) ⟦\norm{x+y}_1=\sum_i|x_i+y_i|\le\sum_i(|x_i|+|y_i|)=\norm{x}_1+\norm{y}_1⟧.</p>
+<p>(c) Let ⟦M=\norm{x}_\infty⟧, so ⟦M^2⟧ is the largest of the numbers ⟦x_i^2⟧. The sum ⟦\sum_ix_i^2⟧ contains the term ⟦M^2⟧ and no negative terms, so it is at least ⟦M^2⟧. Each of its ⟦n⟧ terms is at most ⟦M^2⟧, so it is at most ⟦nM^2⟧. Taking square roots gives ⟦M\le\norm{x}\le\sqrt n\,M⟧.</p>
+<p><strong>What to notice.</strong> The three numbers in (a) are different, but (c) shows that they cannot be far apart in a fixed dimension. A list of vectors that shrinks to zero in one of these norms shrinks in the others too. The module on real sequences uses this.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p5"><div class="label">Problem B3.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The parallelogram identity)</span></div>
+<p class="uses">Skill: expanding squared lengths. A proof and a counterexample for another norm. About 8 minutes.</p>
+<p>(a) Prove that ⟦\norm{a+b}^2+\norm{a-b}^2=2\norm{a}^2+2\norm{b}^2⟧ for all ⟦a,b\in\R^n⟧.</p>
+<p>(b) Show that the norm ⟦\norm{\cdot}_1⟧ of Problem B3.4 does not satisfy this identity, with ⟦a=(1,0)⟧ and ⟦b=(0,1)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Use part 3 of Lemma B3.1 twice, once with ⟦b⟧ and once with ⟦-b⟧, and add.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\norm{a+b}^2=\norm{a}^2+2a^Tb+\norm{b}^2⟧ and ⟦\norm{a-b}^2=\norm{a}^2-2a^Tb+\norm{b}^2⟧. Adding the two cancels the mixed terms.</p>
+<p>(b) ⟦\norm{a+b}_1=\norm{(1,1)}_1=2⟧ and ⟦\norm{a-b}_1=\norm{(1,-1)}_1=2⟧, so the left side is ⟦4+4=8⟧. The right side is ⟦2\cdot1+2\cdot1=4⟧.</p>
+<p><strong>Why this matters.</strong> The identity was proved from the formula with the dot product. A norm that violates it cannot be the square root of any inner product. Right angles and projections, the subject of the next sessions, belong to the usual length only.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p6"><div class="label">Problem B3.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The mean and the mean of the squares)</span></div>
+<p class="uses">Skill: choosing the second vector in the Cauchy-Schwarz inequality. About 8 minutes.</p>
+<p>Let ⟦x\in\R^n⟧ and let ⟦\mathbf 1⟧ be the vector of ⟦n⟧ ones.</p>
+<p>(a) Apply Theorem B3.2 to ⟦x⟧ and ⟦\mathbf 1⟧, and conclude that ⟦\big(\tfrac1n\sum_ix_i\big)^2\le\tfrac1n\sum_ix_i^2⟧.</p>
+<p>(b) When does equality hold?</p>
+<p>(c) The mean squared error of predictions ⟦\hat y⟧ for observations ⟦y⟧ is ⟦\tfrac1n\norm{\hat y-y}^2⟧. Show that the square of the mean error is never larger than the mean squared error.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦x^T\mathbf 1=\sum_ix_i⟧ and ⟦\norm{\mathbf 1}^2=n⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\big(\sum_ix_i\big)^2=(x^T\mathbf 1)^2\le\norm{x}^2\norm{\mathbf 1}^2=n\sum_ix_i^2⟧. Divide by ⟦n^2⟧.</p>
+<p>(b) Exactly when ⟦x⟧ is a multiple of ⟦\mathbf 1⟧, that is, when all entries of ⟦x⟧ are equal. The vector ⟦\mathbf 1⟧ is not zero, so "one is a multiple of the other" means here that ⟦x=c\mathbf 1⟧.</p>
+<p>(c) Take ⟦x=\hat y-y⟧, the vector of errors. Part (a) says that the square of its mean is at most the mean of its squares.</p>
+<p><strong>Why this matters.</strong> The difference between the two sides of (a) is the variance of the numbers ⟦x_i⟧. Session 4 computes it as a squared length. A model can have mean error 0 and still a large mean squared error, when its misses cancel.</p>
+</div></details>
+</div>
+
+@@block i=br-proj-s2
+@@title Session 2. What do right angles buy?
+<h3 id="br-proj-s2">Session 2. What do right angles buy?</h3>
+<p class="uses">Session plan, 67 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 6, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the Cauchy-Schwarz inequality with its case of equality. Then write ⟦\norm{a+b}^2⟧ in terms of ⟦\norm{a}⟧, ⟦\norm{b}⟧ and ⟦a^Tb⟧.</p>
+<p><strong>A question to answer first.</strong> The vectors ⟦a_1=(1,2,2)⟧, ⟦a_2=(2,1,-2)⟧ and ⟦a_3=(2,-2,1)⟧ have the dot products ⟦a_1^Ta_2=0⟧, ⟦a_1^Ta_3=0⟧ and ⟦a_2^Ta_3=0⟧. Each stands at a right angle to the other two. Predict: is there a fourth vector in ⟦\R^3⟧, not the zero vector, at a right angle to all three?</p>
+<p>There is none. Vectors that are pairwise at right angles and not zero are linearly independent, and ⟦\R^3⟧ has room for three independent vectors only (Corollary B2.6). This session proves the first statement, and shows a second gain: with such vectors, weights are found by dot products, with no system of equations to solve.</p>
+<div class="box def" id="br-proj-def-orth"><div class="label">Definition B3.4 <span class="bname">(Orthogonal and orthonormal)</span></div>
+<p>Two vectors ⟦a,b\in\R^n⟧ are <strong>orthogonal</strong> when ⟦a^Tb=0⟧. A list of vectors is orthogonal when every two different vectors of it are orthogonal. It is <strong>orthonormal</strong> when in addition every vector has length 1. In symbols, ⟦q_1,\dots,q_k⟧ are orthonormal when ⟦q_i^Tq_j=0⟧ for ⟦i\ne j⟧ and ⟦q_i^Tq_i=1⟧.</p>
+</div>
+<p><strong>Why the dot product defines the right angle.</strong> By part 3 of Lemma B3.1, ⟦\norm{a+b}^2=\norm{a}^2+\norm{b}^2⟧ holds exactly when ⟦a^Tb=0⟧. So orthogonal vectors are those for which the theorem of Pythagoras holds, and in the plane those are the vectors at a right angle. The zero vector is orthogonal to every vector. A vector ⟦a\ne0⟧ is brought to length 1 by dividing by its length: ⟦a/\norm{a}⟧.</p>
+<p><strong>Matrix language.</strong> Put the vectors ⟦q_1,\dots,q_k\in\R^n⟧ into the columns of a matrix ⟦Q\in\R^{n\times k}⟧. Entry ⟦(i,j)⟧ of ⟦Q^TQ⟧ is ⟦q_i^Tq_j⟧. So the list is orthonormal exactly when ⟦Q^TQ=I⟧, the ⟦k\times k⟧ identity.</p>
+<div class="box thm" id="br-proj-prop-orth"><div class="label">Proposition B3.5 <span class="bname">(What orthogonality gives)</span></div>
+<p>Let ⟦q_1,\dots,q_k\in\R^n⟧ be orthonormal and let ⟦x=v_1q_1+\dots+v_kq_k⟧ be a vector of their span.</p>
+<ol>
+<li><strong>Weights are dot products.</strong> ⟦v_j=q_j^Tx⟧ for every ⟦j⟧.</li>
+<li><strong>Lengths add like in Pythagoras.</strong> ⟦\norm{x}^2=v_1^2+\dots+v_k^2⟧.</li>
+<li><strong>Independence.</strong> The vectors ⟦q_1,\dots,q_k⟧ are linearly independent. More generally, orthogonal vectors that are all different from zero are linearly independent.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Multiply ⟦x=\sum_iv_iq_i⟧ from the left by ⟦q_j^T⟧: ⟦q_j^Tx=\sum_iv_i\,q_j^Tq_i⟧. All terms with ⟦i\ne j⟧ are 0, and the term with ⟦i=j⟧ is ⟦v_j\cdot1⟧.</p>
+<p><strong>Part 2.</strong> ⟦\norm{x}^2=x^Tx=\big(\sum_iv_iq_i\big)^T\big(\sum_jv_jq_j\big)=\sum_i\sum_jv_iv_j\,q_i^Tq_j⟧. This is the product of two sums of <a class="ref" href="#br-proofs-s3">Module B1</a>. Only the terms with ⟦i=j⟧ remain, and they are ⟦v_i^2⟧.</p>
+<p><strong>Part 3.</strong> Let ⟦a_1,\dots,a_k⟧ be orthogonal and all different from zero, and let ⟦\sum_iv_ia_i=0⟧. Multiplying by ⟦a_j^T⟧ gives ⟦v_j\,a_j^Ta_j=0⟧, as in part 1. Since ⟦a_j^Ta_j=\norm{a_j}^2\ne0⟧, it follows that ⟦v_j=0⟧. This holds for every ⟦j⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-proj-ex-onb"><div class="label">Worked example <span class="bname">(coordinates without solving a system)</span></div>
+<p>The three vectors of the opening question all have length 3. So ⟦q_1=\tfrac13(1,2,2)⟧, ⟦q_2=\tfrac13(2,1,-2)⟧ and ⟦q_3=\tfrac13(2,-2,1)⟧ are orthonormal. They are three independent vectors in ⟦\R^3⟧, so they are a basis of ⟦\R^3⟧ (Problem B2.14).</p>
+<p><strong>Task.</strong> Write ⟦x=(3,3,3)⟧ as a combination of them.</p>
+<p><strong>Weights.</strong> ⟦q_1^Tx=\tfrac13(3+6+6)=5⟧, ⟦q_2^Tx=\tfrac13(6+3-6)=1⟧ and ⟦q_3^Tx=\tfrac13(6-6+3)=1⟧. So ⟦x=5q_1+q_2+q_3⟧.</p>
+<p><strong>Check.</strong> ⟦5q_1+q_2+q_3=\tfrac13\big((5,10,10)+(2,1,-2)+(2,-2,1)\big)=\tfrac13(9,9,9)⟧. And the lengths: ⟦\norm{x}^2=27=5^2+1^2+1^2⟧.</p>
+<p>For a basis that is not orthonormal the same task needs three equations in three unknowns.</p>
+</div>
+<p><strong>What changes when the vectors are only orthogonal.</strong> If ⟦a_1,\dots,a_k⟧ are orthogonal and not zero, but not of length 1, the weights of ⟦x=\sum_iv_ia_i⟧ are ⟦v_j=\frac{a_j^Tx}{a_j^Ta_j}⟧. The proof is the same, and the division repairs the missing normalization. Session 3 meets this quotient again as the projection onto a line.</p>
+<p><strong>A matrix that keeps lengths.</strong> If ⟦Q^TQ=I⟧, then ⟦\norm{Qv}^2=v^TQ^TQv=v^Tv=\norm{v}^2⟧ for every ⟦v⟧. Multiplying by ⟦Q⟧ changes no length, and by the same computation it changes no dot product: ⟦(Qu)^T(Qv)=u^Tv⟧. Rotations and reflections are matrices of this kind.</p>
+<p><strong>Read as data.</strong> When the feature columns of a table are orthonormal, ⟦X^TX=I⟧, and by part 1 the weights that reproduce a vector of the column space are the dot products of the features with that vector. Each weight can be found without looking at the other features. With features that are not orthogonal the weights are entangled, and a whole system has to be solved.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Are ⟦(1,1)⟧ and ⟦(1,-1)⟧ orthogonal? Are they orthonormal? Write ⟦x=(4,2)⟧ as a combination of them, using dot products.</p>
+<details class="ans"><summary>Answer</summary><div><p>Their dot product is ⟦1-1=0⟧, so they are orthogonal. Each has length ⟦\sqrt2⟧, so they are not orthonormal. The weights are ⟦\frac{(1,1)\cdot(4,2)}{2}=3⟧ and ⟦\frac{(1,-1)\cdot(4,2)}{2}=1⟧. Check: ⟦3\,(1,1)+(1,-1)=(4,2)⟧.</p></div></details></div>
+<h4 class="drillh" id="br-proj-s2-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: test and normalize, coordinates in an orthonormal basis of the plane, Pythagoras for many vectors, the set of all vectors orthogonal to given ones, a matrix whose transpose undoes it from one side only, then a table with orthogonal features.</p>
+<div class="box exer" id="br-proj-p7"><div class="label">Problem B3.7 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Test and normalize)</span></div>
+<p class="uses">Skill: checking orthogonality and bringing vectors to length 1. About 5 minutes.</p>
+<p>(a) Which pairs among ⟦a=(1,1,0)⟧, ⟦b=(1,-1,2)⟧ and ⟦c=(1,-1,-1)⟧ are orthogonal?</p>
+<p>(b) Divide each vector by its length. Is the resulting list orthonormal?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>There are three dot products to compute.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦a^Tb=1-1+0=0⟧, ⟦a^Tc=1-1+0=0⟧ and ⟦b^Tc=1+1-2=0⟧. All three pairs are orthogonal.</p>
+<p>(b) The lengths are ⟦\sqrt2⟧, ⟦\sqrt6⟧ and ⟦\sqrt3⟧. The vectors ⟦\tfrac1{\sqrt2}(1,1,0)⟧, ⟦\tfrac1{\sqrt6}(1,-1,2)⟧ and ⟦\tfrac1{\sqrt3}(1,-1,-1)⟧ have length 1. Dividing by a number does not change which dot products are 0, so the list is orthonormal.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p8"><div class="label">Problem B3.8 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Coordinates by dot products)</span></div>
+<p class="uses">Skill: part 1 and part 2 of Proposition B3.5 with numbers. About 6 minutes.</p>
+<p>Let ⟦q_1=\tfrac15(3,4)⟧ and ⟦q_2=\tfrac15(-4,3)⟧.</p>
+<p>(a) Check that they are orthonormal. (b) Write ⟦x=(5,10)⟧ as ⟦v_1q_1+v_2q_2⟧. (c) Check that ⟦\norm{x}^2=v_1^2+v_2^2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦v_1=q_1^Tx⟧ and ⟦v_2=q_2^Tx⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦q_1^Tq_2=\tfrac1{25}(-12+12)=0⟧, and both squared lengths are ⟦\tfrac1{25}(9+16)=1⟧.</p>
+<p>(b) ⟦v_1=\tfrac15(15+40)=11⟧ and ⟦v_2=\tfrac15(-20+30)=2⟧. Check: ⟦11q_1+2q_2=\tfrac15\big((33,44)+(-8,6)\big)=\tfrac15(25,50)=(5,10)⟧.</p>
+<p>(c) ⟦\norm{x}^2=25+100=125⟧ and ⟦11^2+2^2=125⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p9"><div class="label">Problem B3.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Pythagoras for many vectors)</span></div>
+<p class="uses">Skill: a proof by induction that uses orthogonality in the step. About 8 minutes.</p>
+<p>Let ⟦a_1,\dots,a_k⟧ be an orthogonal list in ⟦\R^n⟧. Prove by induction on ⟦k⟧ that ⟦\norm{a_1+\dots+a_k}^2=\norm{a_1}^2+\dots+\norm{a_k}^2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In the step, write the sum of ⟦k+1⟧ vectors as ⟦s+a_{k+1}⟧ with ⟦s=a_1+\dots+a_k⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>You need ⟦s^Ta_{k+1}=0⟧. Why is that true?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>Base.</strong> For ⟦k=1⟧ both sides are ⟦\norm{a_1}^2⟧.</p>
+<p><strong>Step.</strong> Assume the formula for orthogonal lists of ⟦k⟧ vectors, and let ⟦a_1,\dots,a_{k+1}⟧ be orthogonal. Put ⟦s=a_1+\dots+a_k⟧. Then ⟦s^Ta_{k+1}=a_1^Ta_{k+1}+\dots+a_k^Ta_{k+1}=0⟧, because each term is 0. By part 3 of Lemma B3.1, ⟦\norm{s+a_{k+1}}^2=\norm{s}^2+\norm{a_{k+1}}^2⟧. The induction assumption replaces ⟦\norm{s}^2⟧ by ⟦\norm{a_1}^2+\dots+\norm{a_k}^2⟧.</p>
+<p><strong>Where orthogonality is used.</strong> Twice: in ⟦s^Ta_{k+1}=0⟧, and inside the induction assumption, which needs the first ⟦k⟧ vectors to be orthogonal.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p10"><div class="label">Problem B3.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(All vectors orthogonal to a given list)</span></div>
+<p class="uses">Skill: checking that a set is a subspace, and describing it. About 8 minutes.</p>
+<p>For vectors ⟦a_1,\dots,a_p\in\R^n⟧ let ⟦W⟧ be the set of all ⟦x\in\R^n⟧ with ⟦a_k^Tx=0⟧ for every ⟦k⟧.</p>
+<p>(a) Prove that ⟦W⟧ is a subspace.</p>
+<p>(b) Prove that every ⟦x\in W⟧ is orthogonal to every vector of ⟦\operatorname{span}(a_1,\dots,a_p)⟧.</p>
+<p>(c) For the single vector ⟦a=(1,2,2)⟧ in ⟦\R^3⟧, find a basis of ⟦W⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) the opening question of this session already names two vectors of ⟦W⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦a_k^T0=0⟧. If ⟦a_k^Tx=0⟧ and ⟦a_k^Tx'=0⟧, then ⟦a_k^T(x+x')=0⟧ and ⟦a_k^T(cx)=c\,a_k^Tx=0⟧.</p>
+<p>(b) Let ⟦x\in W⟧ and ⟦u=\sum_kv_ka_k⟧. Then ⟦u^Tx=\sum_kv_k\,a_k^Tx=0⟧.</p>
+<p>(c) ⟦a_2=(2,1,-2)⟧ and ⟦a_3=(2,-2,1)⟧ are orthogonal to ⟦a⟧, so they are in ⟦W⟧. They are orthogonal to each other and not zero, so they are independent (Proposition B3.5). So ⟦\dim W\ge2⟧. The vector ⟦a⟧ itself is not in ⟦W⟧, because ⟦a^Ta=9⟧. So ⟦W⟧ is not all of ⟦\R^3⟧, and by part 4 of Theorem B2.8 its dimension is not 3. Hence ⟦\dim W=2⟧, and ⟦a_2,a_3⟧ is a basis.</p>
+<p><strong>What to notice.</strong> In matrix language, ⟦W⟧ is the set of ⟦x⟧ with ⟦Ax=0⟧, where the rows of ⟦A⟧ are the ⟦a_k^T⟧. The set of vectors that a matrix sends to 0 is the set of vectors orthogonal to all its rows.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p11"><div class="label">Problem B3.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(One side only)</span></div>
+<p class="uses">Skill: seeing which product of a matrix with orthonormal columns is the identity. About 7 minutes.</p>
+<p>Let ⟦Q=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}⟧.</p>
+<p>(a) Compute ⟦Q^TQ⟧ and ⟦QQ^T⟧.</p>
+<p>(b) Explain with a theorem of Module B2 why ⟦QQ^T⟧ cannot be the ⟦3\times3⟧ identity for any matrix ⟦Q⟧ with three rows and two columns.</p>
+<p>(c) What does ⟦QQ^T⟧ do to a vector ⟦(x_1,x_2,x_3)⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) compare ranks.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦Q^TQ=\begin{pmatrix}1&0\\0&1\end{pmatrix}⟧ and ⟦QQ^T=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}⟧.</p>
+<p>(b) By Theorem B2.12, ⟦\rank(QQ^T)\le\rank Q\le2⟧, and the ⟦3\times3⟧ identity has rank 3.</p>
+<p>(c) It sends ⟦(x_1,x_2,x_3)⟧ to ⟦(x_1,x_2,0)⟧. It keeps the part of the vector in the plane spanned by the columns of ⟦Q⟧ and removes the rest.</p>
+<p><strong>Where this returns.</strong> The matrix ⟦QQ^T⟧ is the projection onto the column space of ⟦Q⟧. Sessions 3 and 4 prove this for every matrix with orthonormal columns.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p12"><div class="label">Problem B3.12 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A table with orthogonal features)</span></div>
+<p class="uses">Skill: reading ⟦X^TX⟧ for orthogonal columns, and finding weights one at a time. About 8 minutes.</p>
+<p>A table with four data points has the feature columns ⟦c_1=(1,1,1,1)⟧, ⟦c_2=(1,-1,1,-1)⟧ and ⟦c_3=(1,1,-1,-1)⟧.</p>
+<p>(a) Compute ⟦X^TX⟧.</p>
+<p>(b) The vector ⟦y=(6,2,4,0)⟧ lies in the column space. Find the weights ⟦w⟧ with ⟦Xw=y⟧ without solving a system.</p>
+<p>(c) Show that ⟦\norm{Xw}^2=4\norm{w}^2⟧ for every ⟦w\in\R^3⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The columns are orthogonal and each has squared length 4. Use the formula for orthogonal vectors that are not of length 1.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The entries of ⟦X^TX⟧ are the dot products of the columns. Different columns have dot product 0, for example ⟦c_2^Tc_3=1-1-1+1=0⟧, and ⟦c_j^Tc_j=4⟧. So ⟦X^TX=4I⟧.</p>
+<p>(b) ⟦w_j=\frac{c_j^Ty}{c_j^Tc_j}⟧: ⟦w_1=\tfrac14(6+2+4+0)=3⟧, ⟦w_2=\tfrac14(6-2+4-0)=2⟧, ⟦w_3=\tfrac14(6+2-4-0)=1⟧. Check: ⟦3c_1+2c_2+c_3=(6,2,4,0)⟧.</p>
+<p>(c) ⟦\norm{Xw}^2=w^TX^TXw=w^T(4I)w=4\norm{w}^2⟧.</p>
+<p><strong>Why this matters.</strong> With orthogonal features each weight is found from its own feature alone. Designed experiments choose their tables in this way for exactly that reason.</p>
+</div></details>
+</div>
+
+@@block i=br-proj-s3
+@@title Session 3. Which point of a subspace is closest?
+<h3 id="br-proj-s3">Session 3. Which point of a subspace is closest?</h3>
+<p class="uses">Session plan, 72 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 13, practice 39, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> For orthonormal vectors ⟦q_1,\dots,q_k⟧ and a vector ⟦x⟧ of their span, write the weights of ⟦x⟧ and the formula for ⟦\norm{x}^2⟧.</p>
+<p><strong>A question to answer first.</strong> The line through the origin and ⟦u=(1,1)⟧ consists of the points ⟦(t,t)⟧. Which of its points is closest to ⟦b=(2,3)⟧? Three candidates: ⟦(2,2)⟧, which has the same first entry as ⟦b⟧, ⟦(3,3)⟧, which has the same second entry, and ⟦(2.5,2.5)⟧. Predict before you compute the three distances.</p>
+<p>The distances are ⟦\norm{(0,1)}=1⟧, ⟦\norm{(-1,0)}=1⟧ and ⟦\norm{(-0.5,0.5)}=\sqrt{0.5}\approx0.71⟧. The third point wins. Matching one entry exactly is not the best that can be done. The winning point has a property that the others lack: the error ⟦b-(2.5,2.5)=(-0.5,0.5)⟧ is orthogonal to the line, since ⟦(-0.5,0.5)\cdot(1,1)=0⟧. This session proves that a right angle always marks the closest point, first for a line and then for any subspace.</p>
+<figure class="fig" style="max-width:400px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 320 240" role="img" aria-label="The line through the origin and the point (1,1), the point b = (2,3) above it, and three candidate points on the line: (2,2) and (3,3) at distance 1 from b, and (2.5,2.5) at distance 0.71, where the segment to b meets the line at a right angle">
+<line x1="40" y1="220" x2="300" y2="220" class="ln-muted" stroke-width="1"></line>
+<line x1="40" y1="220" x2="40" y2="14" class="ln-muted" stroke-width="1"></line>
+<g class="ln-muted" stroke-width="1"><line x1="95" y1="217" x2="95" y2="223"></line><line x1="150" y1="217" x2="150" y2="223"></line><line x1="205" y1="217" x2="205" y2="223"></line><line x1="260" y1="217" x2="260" y2="223"></line><line x1="37" y1="165" x2="43" y2="165"></line><line x1="37" y1="110" x2="43" y2="110"></line><line x1="37" y1="55" x2="43" y2="55"></line></g>
+<text x="95" y="235" font-size="10" text-anchor="middle" class="muted">1</text><text x="150" y="235" font-size="10" text-anchor="middle" class="muted">2</text><text x="205" y="235" font-size="10" text-anchor="middle" class="muted">3</text><text x="260" y="235" font-size="10" text-anchor="middle" class="muted">4</text>
+<text x="30" y="168" font-size="10" text-anchor="end" class="muted">1</text><text x="30" y="113" font-size="10" text-anchor="end" class="muted">2</text><text x="30" y="58" font-size="10" text-anchor="end" class="muted">3</text>
+<line x1="40" y1="220" x2="238" y2="22" class="ln-a" stroke-width="2"></line>
+<text x="106" y="190" font-size="10.5" class="ta">the line: all points (t, t)</text>
+<line x1="150" y1="55" x2="150" y2="110" class="ln-muted" stroke-width="1.2" stroke-dasharray="4 3"></line>
+<line x1="150" y1="55" x2="205" y2="55" class="ln-muted" stroke-width="1.2" stroke-dasharray="4 3"></line>
+<line x1="150" y1="55" x2="177.5" y2="82.5" class="ln-b" stroke-width="2"></line>
+<polyline points="171.8,88.2 166.2,82.5 171.8,76.8" class="ln-b" stroke-width="1"></polyline>
+<circle cx="150" cy="110" r="3.2" class="fill-a"></circle><circle cx="205" cy="55" r="3.2" class="fill-a"></circle><circle cx="177.5" cy="82.5" r="3.6" class="fill-b"></circle>
+<circle cx="150" cy="55" r="3.6"></circle>
+<text x="144" y="47" font-size="11" text-anchor="end">b = (2, 3)</text>
+<text x="143" y="88" font-size="10.5" text-anchor="end" class="muted">1</text>
+<text x="180" y="48" font-size="10.5" text-anchor="middle" class="muted">1</text>
+<text x="180" y="68" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">0.71</text>
+<text x="158" y="124" font-size="10.5" class="ta">(2, 2)</text>
+<text x="213" y="59" font-size="10.5" class="ta">(3, 3)</text>
+<text x="186" y="95" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">(2.5, 2.5)</text>
+</svg>
+<figcaption>Three points of the line and their distances from ⟦b⟧. The shortest segment (orange) meets the line at a right angle.</figcaption>
+</figure>
+<p><strong>The decisive idea: split the error into two orthogonal parts.</strong> Let ⟦p⟧ be a point of the line whose error ⟦b-p⟧ is orthogonal to the line. For any other point ⟦tu⟧ of the line, ⟦b-tu=(b-p)+(p-tu)⟧. The second part lies in the line and the first is orthogonal to it. By Pythagoras the squared distance to ⟦tu⟧ is the squared distance to ⟦p⟧ plus something that is not negative.</p>
+<div class="box thm" id="br-proj-thm-line"><div class="label">Theorem B3.6 <span class="bname">(Projection onto a line)</span></div>
+<p>Let ⟦u\in\R^n⟧ with ⟦u\ne0⟧, and let ⟦b\in\R^n⟧. Put</p>
+⟪p=\frac{u^Tb}{u^Tu}\,u.⟫
+<ol>
+<li>The error ⟦b-p⟧ is orthogonal to ⟦u⟧.</li>
+<li>For every number ⟦t⟧, ⟦\norm{b-tu}^2=\norm{b-p}^2+\norm{p-tu}^2⟧.</li>
+<li>So ⟦p⟧ is the point of the line ⟦\operatorname{span}(u)⟧ that is closest to ⟦b⟧, and it is the only closest point.</li>
+</ol>
+<p>The vector ⟦p⟧ is called the <strong>orthogonal projection</strong> of ⟦b⟧ onto the line.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> ⟦u^T(b-p)=u^Tb-\frac{u^Tb}{u^Tu}\,u^Tu=0⟧.</p>
+<p><strong>Part 2.</strong> Write ⟦b-tu=(b-p)+(p-tu)⟧. The vector ⟦p-tu⟧ is a multiple of ⟦u⟧, so by part 1 it is orthogonal to ⟦b-p⟧. By part 3 of Lemma B3.1 with mixed term 0, the squared lengths add.</p>
+<p><strong>Part 3.</strong> By part 2, ⟦\norm{b-tu}^2\ge\norm{b-p}^2⟧ for every ⟦t⟧, with equality only when ⟦\norm{p-tu}=0⟧, that is, when ⟦tu=p⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>The same number as in Session 1.</strong> The factor ⟦\frac{u^Tb}{u^Tu}⟧ is the number ⟦t⟧ in the proof of the Cauchy-Schwarz inequality, with the letters ⟦a,b⟧ there in the roles of ⟦b,u⟧ here. That proof projected one vector onto the line of the other and used that the error has a squared length that is not negative.</p>
+<p><strong>The mean is a projection.</strong> Let ⟦y\in\R^n⟧ be a list of observations and take ⟦u=\mathbf 1⟧. The points of the line are the constant vectors ⟦c\mathbf 1⟧, and the projection is ⟦p=\frac{\mathbf 1^Ty}{n}\mathbf 1=\bar y\,\mathbf 1⟧ with the mean ⟦\bar y⟧. Part 2 reads</p>
+⟪\sum_{i=1}^n(y_i-c)^2=\sum_{i=1}^n(y_i-\bar y)^2+n(\bar y-c)^2.⟫
+<p>So among all constants the mean has the smallest sum of squared errors, and every other constant ⟦c⟧ pays the extra amount ⟦n(\bar y-c)^2⟧. For ⟦y=(1,3,8)⟧ the mean is 4, with squared errors ⟦9+1+16=26⟧. The constant ⟦c=3⟧ gives ⟦4+0+25=29=26+3\cdot1⟧.</p>
+<p><strong>What changes with another loss.</strong> The mean is best for squared errors only. For the sum of absolute errors and the same ⟦y⟧, the constant 3 gives ⟦2+0+5=7⟧ and the mean 4 gives ⟦3+1+4=8⟧. The right angle belongs to the squared loss. The sum of absolute errors is the norm ⟦\norm{\cdot}_1⟧ of the vector of errors, and that norm does not come from a dot product (Problem B3.5).</p>
+<p><strong>From a line to a subspace.</strong> For a subspace ⟦U⟧ with an orthonormal basis ⟦q_1,\dots,q_k⟧ the natural guess is to project onto each basis vector and add. Two things have to be settled: that every subspace has an orthonormal basis, and that the sum is the closest point.</p>
+<div class="box thm" id="br-proj-thm-gs"><div class="label">Theorem B3.7 <span class="bname">(Orthonormal bases exist)</span></div>
+<p>Let ⟦a_1,\dots,a_k\in\R^n⟧ be linearly independent. Then there are orthonormal vectors ⟦q_1,\dots,q_k⟧ with ⟦\operatorname{span}(q_1,\dots,q_j)=\operatorname{span}(a_1,\dots,a_j)⟧ for every ⟦j=1,\dots,k⟧. In particular every subspace of ⟦\R^n⟧ other than ⟦\{0\}⟧ has an orthonormal basis.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦k⟧. The construction is called the Gram-Schmidt process.</p>
+<p><strong>Base.</strong> ⟦a_1\ne0⟧, because a list that contains the zero vector is dependent. Put ⟦q_1=a_1/\norm{a_1}⟧.</p>
+<p><strong>Step.</strong> Let ⟦q_1,\dots,q_k⟧ be found for ⟦a_1,\dots,a_k⟧, and let ⟦a_1,\dots,a_{k+1}⟧ be independent. Take away from ⟦a_{k+1}⟧ its projections onto the vectors found so far:</p>
+⟪r=a_{k+1}-\sum_{i=1}^k(q_i^Ta_{k+1})\,q_i.⟫
+<p>For every ⟦j\le k⟧, ⟦q_j^Tr=q_j^Ta_{k+1}-\sum_i(q_i^Ta_{k+1})\,q_j^Tq_i=q_j^Ta_{k+1}-q_j^Ta_{k+1}=0⟧, because only the term ⟦i=j⟧ of the sum remains. So ⟦r⟧ is orthogonal to ⟦q_1,\dots,q_k⟧. And ⟦r\ne0⟧: otherwise ⟦a_{k+1}⟧ would be a combination of ⟦q_1,\dots,q_k⟧ and so lie in ⟦\operatorname{span}(a_1,\dots,a_k)⟧, against independence. Put ⟦q_{k+1}=r/\norm{r}⟧. The list ⟦q_1,\dots,q_{k+1}⟧ is orthonormal.</p>
+<p><strong>Spans.</strong> By construction ⟦a_{k+1}=\norm{r}\,q_{k+1}+\sum_i(q_i^Ta_{k+1})q_i⟧ is in the span of ⟦q_1,\dots,q_{k+1}⟧, and ⟦q_{k+1}⟧ is a combination of ⟦a_{k+1}⟧ and ⟦q_1,\dots,q_k⟧, which lie in the span of ⟦a_1,\dots,a_{k+1}⟧. With the equality of the spans for ⟦k⟧ and part 2 of Lemma B2.2, each of the two spans for ⟦k+1⟧ contains the other.</p>
+<p><strong>Subspaces.</strong> A subspace other than ⟦\{0\}⟧ has a basis by Theorem B2.8. Apply the construction to it. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-proj-ex-gs"><div class="label">Worked example <span class="bname">(two steps of the process)</span></div>
+<p>Take ⟦a_1=(1,1,0)⟧ and ⟦a_2=(1,0,1)⟧.</p>
+<p><strong>First vector.</strong> ⟦\norm{a_1}=\sqrt2⟧, so ⟦q_1=\tfrac1{\sqrt2}(1,1,0)⟧.</p>
+<p><strong>Second vector.</strong> ⟦q_1^Ta_2=\tfrac1{\sqrt2}⟧, so ⟦r=a_2-\tfrac1{\sqrt2}q_1=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)⟧. Its squared length is ⟦\tfrac14+\tfrac14+1=\tfrac32⟧. Dividing by the length gives ⟦q_2=\tfrac1{\sqrt6}(1,-1,2)⟧.</p>
+<p><strong>Check.</strong> ⟦q_1^Tq_2=\tfrac1{\sqrt{12}}(1-1+0)=0⟧, and ⟦\norm{q_2}^2=\tfrac16(1+1+4)=1⟧.</p>
+</div>
+<div class="box thm" id="br-proj-thm-sub"><div class="label">Theorem B3.8 <span class="bname">(Projection onto a subspace)</span></div>
+<p>Let ⟦U⟧ be a subspace of ⟦\R^n⟧ with an orthonormal basis ⟦q_1,\dots,q_k⟧, and let ⟦Q⟧ be the matrix with these columns. For ⟦b\in\R^n⟧ put</p>
+⟪p=\sum_{j=1}^k(q_j^Tb)\,q_j=QQ^Tb.⟫
+<ol>
+<li>⟦p\in U⟧, and the error ⟦b-p⟧ is orthogonal to every vector of ⟦U⟧.</li>
+<li>For every ⟦u\in U⟧, ⟦\norm{b-u}^2=\norm{b-p}^2+\norm{p-u}^2⟧. So ⟦p⟧ is the point of ⟦U⟧ closest to ⟦b⟧, and the only closest point.</li>
+<li>⟦p⟧ is the only vector of ⟦U⟧ whose error ⟦b-p⟧ is orthogonal to every vector of ⟦U⟧. In particular ⟦p⟧ does not depend on the orthonormal basis that was used.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The two forms of ⟦p⟧ agree: ⟦Q^Tb⟧ is the vector with the entries ⟦q_j^Tb⟧, and ⟦Q⟧ times it is the combination of the columns ⟦q_j⟧ with these weights.</p>
+<p><strong>Part 1.</strong> ⟦p⟧ is a combination of the ⟦q_j⟧, so ⟦p\in U⟧. As in the proof of Theorem B3.7, ⟦q_j^T(b-p)=q_j^Tb-q_j^Tb=0⟧ for every ⟦j⟧. A vector ⟦u\in U⟧ is a combination ⟦\sum_jv_jq_j⟧, so ⟦u^T(b-p)=\sum_jv_j\,q_j^T(b-p)=0⟧.</p>
+<p><strong>Part 2.</strong> ⟦b-u=(b-p)+(p-u)⟧, and ⟦p-u⟧ is in ⟦U⟧, so it is orthogonal to ⟦b-p⟧ by part 1. The squared lengths add, and the argument of Theorem B3.6 finishes the proof.</p>
+<p><strong>Part 3.</strong> Let ⟦p'\in U⟧ with ⟦b-p'⟧ orthogonal to ⟦U⟧. The vector ⟦p-p'=(b-p')-(b-p)⟧ lies in ⟦U⟧, and it is a difference of two vectors that are orthogonal to ⟦U⟧, so it is orthogonal to ⟦U⟧. Hence it is orthogonal to itself: ⟦\norm{p-p'}^2=0⟧, and ⟦p'=p⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where each assumption is used.</strong> The formula ⟦p=QQ^Tb⟧ needs an orthonormal basis: part 1 used ⟦q_j^Tq_i=0⟧ and ⟦q_j^Tq_j=1⟧. For a basis that is not orthonormal the closest point still exists, by part 3 it is the same point, but its formula is another one. The modules on least squares derive it.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Project ⟦b=(1,2,3)⟧ onto the plane of the worked example, with ⟦q_1=\tfrac1{\sqrt2}(1,1,0)⟧ and ⟦q_2=\tfrac1{\sqrt6}(1,-1,2)⟧. Then check that the error is orthogonal to ⟦a_1=(1,1,0)⟧ and ⟦a_2=(1,0,1)⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦q_1^Tb=\tfrac3{\sqrt2}⟧ and ⟦q_2^Tb=\tfrac1{\sqrt6}(1-2+6)=\tfrac5{\sqrt6}⟧. So ⟦p=\tfrac32(1,1,0)+\tfrac56(1,-1,2)=(\tfrac73,\tfrac23,\tfrac53)⟧. The error is ⟦b-p=(-\tfrac43,\tfrac43,\tfrac43)⟧. Its dot products with ⟦a_1⟧ and ⟦a_2⟧ are ⟦-\tfrac43+\tfrac43=0⟧ in both cases.</p></div></details></div>
+<h4 class="drillh" id="br-proj-s3-practice">Independent practice, about 37 minutes</h4>
+<p class="uses">Order: a projection onto a line, the process and a projection onto a plane, the projection found by completing a square, a statement about the length of a projection, then the best weight for a single feature.</p>
+<div class="box exer" id="br-proj-p13"><div class="label">Problem B3.13 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A projection onto a line)</span></div>
+<p class="uses">Skill: the formula of Theorem B3.6 and its check. About 5 minutes.</p>
+<p>Project ⟦b=(3,4)⟧ onto the line through ⟦u=(1,2)⟧. Check that the error is orthogonal to ⟦u⟧, and find the distance from ⟦b⟧ to the line.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦u^Tb=11⟧ and ⟦u^Tu=5⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦p=\tfrac{11}5(1,2)=(2.2,\,4.4)⟧. The error is ⟦b-p=(0.8,-0.4)⟧, and ⟦(0.8,-0.4)\cdot(1,2)=0.8-0.8=0⟧. The distance is ⟦\norm{b-p}=\sqrt{0.64+0.16}=\sqrt{0.8}\approx0.89⟧.</p>
+<p><strong>Check with Pythagoras.</strong> ⟦\norm{b}^2=25⟧, ⟦\norm{p}^2=4.84+19.36=24.2⟧ and ⟦\norm{b-p}^2=0.8⟧. Indeed ⟦24.2+0.8=25⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p14"><div class="label">Problem B3.14 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The process, then a projection onto a plane)</span></div>
+<p class="uses">Skill: Gram-Schmidt for two vectors and the formula of Theorem B3.8. About 9 minutes.</p>
+<p>Let ⟦a_1=(1,0,1)⟧ and ⟦a_2=(1,1,1)⟧, and let ⟦U⟧ be their span.</p>
+<p>(a) Find an orthonormal basis ⟦q_1,q_2⟧ of ⟦U⟧ with the Gram-Schmidt process.</p>
+<p>(b) Project ⟦b=(2,3,4)⟧ onto ⟦U⟧, and check that the error is orthogonal to ⟦a_1⟧ and ⟦a_2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦q_1=\tfrac1{\sqrt2}(1,0,1)⟧, and ⟦q_1^Ta_2=\sqrt2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦q_1=\tfrac1{\sqrt2}(1,0,1)⟧. Then ⟦r=a_2-\sqrt2\,q_1=(1,1,1)-(1,0,1)=(0,1,0)⟧, which has length 1. So ⟦q_2=(0,1,0)⟧.</p>
+<p>(b) ⟦q_1^Tb=\tfrac6{\sqrt2}=3\sqrt2⟧ and ⟦q_2^Tb=3⟧. So ⟦p=3\sqrt2\,q_1+3q_2=(3,0,3)+(0,3,0)=(3,3,3)⟧. The error is ⟦b-p=(-1,0,1)⟧, with ⟦a_1^T(b-p)=-1+1=0⟧ and ⟦a_2^T(b-p)=-1+0+1=0⟧.</p>
+<p><strong>What to notice.</strong> The error was checked against ⟦a_1⟧ and ⟦a_2⟧, not against ⟦q_1⟧ and ⟦q_2⟧. Both pairs span ⟦U⟧, and by part 1 of the theorem the error is orthogonal to all of ⟦U⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p15"><div class="label">Problem B3.15 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The projection by completing a square)</span></div>
+<p class="uses">Skill: a second derivation of Theorem B3.6, without right angles. About 8 minutes.</p>
+<p>Let ⟦u\ne0⟧ and ⟦b⟧ be vectors in ⟦\R^n⟧, and put ⟦f(t)=\norm{b-tu}^2⟧ for real ⟦t⟧.</p>
+<p>(a) Show that ⟦f(t)=\norm{u}^2t^2-2(u^Tb)\,t+\norm{b}^2⟧.</p>
+<p>(b) Complete the square and read off the number ⟦t⟧ at which ⟦f⟧ is smallest, and the smallest value.</p>
+<p>(c) Deduce the Cauchy-Schwarz inequality from the fact that the smallest value is not negative.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) write ⟦f(t)=\norm{u}^2\big(t-t_0\big)^2+\text{rest}⟧ and find ⟦t_0⟧ and the rest. Then argue as in <a class="ref" href="#br-proofs-p24">Problem B1.24</a>.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) By part 3 of Lemma B3.1 for ⟦b⟧ and ⟦-tu⟧: ⟦f(t)=\norm{b}^2-2t\,u^Tb+t^2\norm{u}^2⟧.</p>
+<p>(b) With ⟦t_0=\frac{u^Tb}{\norm{u}^2}⟧: ⟦\norm{u}^2(t-t_0)^2=\norm{u}^2t^2-2(u^Tb)t+\frac{(u^Tb)^2}{\norm{u}^2}⟧. So ⟦f(t)=\norm{u}^2(t-t_0)^2+\norm{b}^2-\frac{(u^Tb)^2}{\norm{u}^2}⟧. The first term is never negative and is 0 only at ⟦t=t_0⟧. So ⟦f⟧ is smallest at ⟦t_0⟧, the factor of Theorem B3.6, with the smallest value ⟦\norm{b}^2-\frac{(u^Tb)^2}{\norm{u}^2}⟧.</p>
+<p>(c) The smallest value is a squared length, ⟦f(t_0)=\norm{b-t_0u}^2\ge0⟧. So ⟦(u^Tb)^2\le\norm{u}^2\norm{b}^2⟧.</p>
+<p><strong>Why two derivations.</strong> The right angle generalizes to subspaces, where there is no single number ⟦t⟧ to solve for. Completing the square generalizes to the quadratic functions of the modules on optimization.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p16"><div class="label">Problem B3.16 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A projection is never longer)</span></div>
+<p class="uses">Skill: using part 2 of Theorem B3.8 with a well chosen point. About 7 minutes.</p>
+<p>Let ⟦p⟧ be the projection of ⟦b⟧ onto a subspace ⟦U⟧.</p>
+<p>(a) Prove that ⟦\norm{b}^2=\norm{p}^2+\norm{b-p}^2⟧, and conclude ⟦\norm{p}\le\norm{b}⟧.</p>
+<p>(b) Prove that ⟦\norm{p}=\norm{b}⟧ exactly when ⟦b\in U⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The zero vector is a point of ⟦U⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Part 2 of Theorem B3.8 with ⟦u=0⟧ reads ⟦\norm{b}^2=\norm{b-p}^2+\norm{p}^2⟧. Both terms are not negative, so ⟦\norm{p}^2\le\norm{b}^2⟧.</p>
+<p>(b) By (a), ⟦\norm{p}=\norm{b}⟧ exactly when ⟦\norm{b-p}=0⟧, that is, when ⟦b=p⟧. If ⟦b=p⟧ then ⟦b\in U⟧, because ⟦p\in U⟧. If ⟦b\in U⟧, then ⟦b⟧ itself is a point of ⟦U⟧ at distance 0 from ⟦b⟧, so it is the closest point, and ⟦p=b⟧ by uniqueness.</p>
+<p><strong>Read as data.</strong> If ⟦U⟧ is the set of predictions that a family of models can make, ⟦\norm{b-p}⟧ is the smallest possible error. It is 0 exactly when the observations can be fitted exactly.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p17"><div class="label">Problem B3.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The best weight for one feature)</span></div>
+<p class="uses">Skill: reading a fit with one weight as a projection onto a line. About 8 minutes.</p>
+<p>A model with one feature and no constant predicts ⟦w\,x_i⟧ for data point ⟦i⟧. The feature values are ⟦x=(1,2,3)⟧ and the observations are ⟦y=(2,3,7)⟧.</p>
+<p>(a) Which ⟦w⟧ makes the squared loss ⟦\tfrac12\norm{wx-y}^2⟧ smallest?</p>
+<p>(b) Compute the residual ⟦r=wx-y⟧ for this ⟦w⟧ and check that ⟦x^Tr=0⟧.</p>
+<p>(c) Is this ⟦w⟧ the same as the average of the three ratios ⟦y_i/x_i⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The predictions ⟦wx⟧ are the points of the line through ⟦x⟧. The closest one to ⟦y⟧ is the projection.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) By Theorem B3.6 the closest point of the line is ⟦\frac{x^Ty}{x^Tx}\,x⟧, so ⟦w=\frac{x^Ty}{x^Tx}=\frac{2+6+21}{1+4+9}=\frac{29}{14}\approx2.07⟧.</p>
+<p>(b) ⟦r=\tfrac{29}{14}(1,2,3)-(2,3,7)=\tfrac1{14}(1,16,-11)⟧, and ⟦x^Tr=\tfrac1{14}(1+32-33)=0⟧.</p>
+<p>(c) No. The ratios are 2, 1.5 and ⟦\tfrac73⟧, with average ⟦\tfrac{35}{18}\approx1.94⟧. The projection weights each data point by ⟦x_i^2⟧: ⟦w=\frac{\sum_ix_i^2\,(y_i/x_i)}{\sum_ix_i^2}⟧.</p>
+<p><strong>Why this matters.</strong> The condition ⟦x^Tr=0⟧ is the first instance of the equation that determines every least squares fit: the residual is orthogonal to the feature. In Module T3 the vector ⟦X^Tr⟧ was computed for a table with two features. A best fit makes all of its entries 0.</p>
+</div></details>
+</div>
+
+@@block i=br-proj-s4
+@@title Session 4. What do all projections have in common?
+<h3 id="br-proj-s4">Session 4. What do all projections have in common?</h3>
+<p class="uses">Session plan, 68 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 4, practice 45, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the projection of ⟦b⟧ onto a subspace with the orthonormal basis matrix ⟦Q⟧, and state the property of the error that characterizes it.</p>
+<p><strong>A question to answer first.</strong> A projection leaves a vector alone once it has been projected: doing it twice is the same as doing it once. For a matrix this reads ⟦PP=P⟧. Take ⟦P=\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧. It satisfies ⟦PP=P⟧, and all its outputs lie on the line through ⟦(1,0)⟧. Predict: does ⟦P⟧ send every vector to the closest point of that line?</p>
+<p>It does not. ⟦P⟧ sends ⟦b=(0,1)⟧ to ⟦(1,0)⟧, at distance ⟦\sqrt2⟧ from ⟦b⟧. The closest point of the line to ⟦b⟧ is ⟦(0,0)⟧, at distance 1. The error ⟦b-Pb=(-1,1)⟧ is not orthogonal to the line. So ⟦PP=P⟧ alone does not make an orthogonal projection. This session finds the missing condition. It is symmetry.</p>
+<figure class="fig" style="max-width:420px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 190" role="img" aria-label="The point b = (2,3) above a horizontal line. The matrix P of the opening question moves b along a slanted path to (5,0), at distance 4.24. The orthogonal projection drops b straight down to (2,0), at distance 3">
+<line x1="20" y1="160" x2="320" y2="160" class="ln-a" stroke-width="2"></line>
+<g class="ln-muted" stroke-width="1"><line x1="80" y1="157" x2="80" y2="163"></line><line x1="130" y1="157" x2="130" y2="163"></line><line x1="180" y1="157" x2="180" y2="163"></line><line x1="230" y1="157" x2="230" y2="163"></line><line x1="280" y1="157" x2="280" y2="163"></line></g>
+<text x="30" y="177" font-size="10" text-anchor="middle" class="muted">0</text><text x="80" y="177" font-size="10" text-anchor="middle" class="muted">1</text><text x="180" y="177" font-size="10" text-anchor="middle" class="muted">3</text><text x="230" y="177" font-size="10" text-anchor="middle" class="muted">4</text>
+<line x1="30" y1="160" x2="30" y2="6" class="ln-muted" stroke-width="1"></line>
+<line x1="130" y1="10" x2="130" y2="160" class="ln-b" stroke-width="2"></line>
+<polyline points="130,152 138,152 138,160" class="ln-b" stroke-width="1"></polyline>
+<line x1="130" y1="10" x2="280" y2="160" class="ln-muted" stroke-width="1.6" stroke-dasharray="5 3"></line>
+<circle cx="130" cy="10" r="3.6"></circle>
+<circle cx="130" cy="160" r="3.6" class="fill-b"></circle>
+<circle cx="280" cy="160" r="3.6" class="muted"></circle>
+<text x="122" y="16" font-size="11" text-anchor="end">b = (2, 3)</text>
+<text x="122" y="92" font-size="10.5" text-anchor="end" class="tb" style="font-size:10.5px;font-weight:400">distance 3</text>
+<text x="222" y="84" font-size="10.5" class="muted">distance 4.24</text>
+<text x="130" y="177" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">(2, 0)</text>
+<text x="280" y="177" font-size="10.5" text-anchor="middle" class="muted">Pb = (5, 0)</text>
+<text x="42" y="150" font-size="10.5" class="ta">column space</text>
+</svg>
+<figcaption>Two matrices with ⟦PP=P⟧ and the same column space, applied to ⟦b=(2,3)⟧. The matrix of the opening question moves ⟦b⟧ along a slanted path (dashed). The symmetric one drops a perpendicular (orange). Problem B3.19 computes both.</figcaption>
+</figure>
+<div class="box def" id="br-proj-def-pm"><div class="label">Definition B3.9 <span class="bname">(The projection matrix of a subspace)</span></div>
+<p>Let ⟦U⟧ be a subspace of ⟦\R^n⟧ other than ⟦\{0\}⟧, and let ⟦Q⟧ be a matrix whose columns are an orthonormal basis of ⟦U⟧. The matrix ⟦P_U=QQ^T⟧ is the <strong>orthogonal projection matrix</strong> of ⟦U⟧. For ⟦U=\{0\}⟧ it is the zero matrix.</p>
+</div>
+<p><strong>Why the definition does not depend on ⟦Q⟧.</strong> By Theorem B3.8, ⟦QQ^Tb⟧ is the closest point of ⟦U⟧ to ⟦b⟧, and the closest point is unique. So two orthonormal bases give matrices with the same value at every ⟦b⟧, and a matrix is known by what it does to all vectors (<a class="ref" href="#tk-products-n2">Problem T1.2</a>).</p>
+<div class="box thm" id="br-proj-thm-pm"><div class="label">Theorem B3.10 <span class="bname">(Projection matrices)</span></div>
+<p>Let ⟦P=P_U⟧ for a subspace ⟦U⟧ of ⟦\R^n⟧ of dimension ⟦k⟧.</p>
+<ol>
+<li>⟦PP=P⟧ and ⟦P^T=P⟧.</li>
+<li>The column space of ⟦P⟧ is ⟦U⟧, and ⟦Pb=b⟧ exactly when ⟦b\in U⟧.</li>
+<li>For every ⟦b⟧, the two parts ⟦Pb⟧ and ⟦(I-P)b⟧ are orthogonal, and ⟦\norm{b}^2=\norm{Pb}^2+\norm{(I-P)b}^2⟧.</li>
+<li>⟦\tr P=k⟧ and ⟦\rank P=k⟧.</li>
+</ol>
+<p>Conversely, every ⟦n\times n⟧ matrix ⟦P⟧ with ⟦PP=P⟧ and ⟦P^T=P⟧ is the orthogonal projection matrix of its column space.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>For ⟦k=0⟧ everything is clear. Let ⟦k\ge1⟧ and ⟦P=QQ^T⟧ with ⟦Q^TQ=I⟧.</p>
+<p><strong>Part 1.</strong> ⟦PP=Q(Q^TQ)Q^T=QQ^T=P⟧, and ⟦P^T=(QQ^T)^T=(Q^T)^TQ^T=QQ^T⟧.</p>
+<p><strong>Part 2.</strong> Every output ⟦Pb⟧ is in ⟦U⟧ by Theorem B3.8. If ⟦b\in U⟧, then ⟦b=Qv⟧ for some ⟦v⟧, and ⟦Pb=QQ^TQv=Qv=b⟧. So every vector of ⟦U⟧ is an output, and ⟦\mathcal C(P)=U⟧. If ⟦Pb=b⟧, then ⟦b⟧ is an output, so ⟦b\in U⟧.</p>
+<p><strong>Part 3.</strong> ⟦(I-P)b=b-Pb⟧ is the error of the projection, which is orthogonal to ⟦U⟧, and ⟦Pb\in U⟧. The formula for the lengths is Pythagoras for ⟦b=Pb+(I-P)b⟧.</p>
+<p><strong>Part 4.</strong> By the cyclic rule of Module T2, ⟦\tr(QQ^T)=\tr(Q^TQ)=\tr(I)=k⟧, the trace of the ⟦k\times k⟧ identity. And ⟦\rank P=\dim\mathcal C(P)=\dim U=k⟧.</p>
+<p><strong>Converse.</strong> Let ⟦PP=P⟧ and ⟦P^T=P⟧, and let ⟦U=\mathcal C(P)⟧. For any ⟦b⟧ and ⟦c⟧,</p>
+⟪(Pc)^T(b-Pb)=c^TP^T(b-Pb)=c^T(Pb-PPb)=c^T(Pb-Pb)=0.⟫
+<p>The second equality uses ⟦P^T=P⟧ and the third uses ⟦PP=P⟧. So ⟦Pb⟧ is a vector of ⟦U⟧ whose error is orthogonal to every vector ⟦Pc⟧ of ⟦U⟧. If ⟦U=\{0\}⟧, then ⟦P⟧ is the zero matrix, which is ⟦P_U⟧. Otherwise, by part 3 of Theorem B3.8, ⟦Pb⟧ is the projection of ⟦b⟧ onto ⟦U⟧. Hence ⟦P⟧ and ⟦P_U⟧ agree at every ⟦b⟧, and ⟦P=P_U⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Which assumption the opening example lacks.</strong> The matrix ⟦\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧ satisfies ⟦PP=P⟧ and is not symmetric. In the converse, symmetry was used once, to move ⟦P⟧ from ⟦c⟧ to the error. Without it the error need not be orthogonal to the outputs.</p>
+<p><strong>The centering matrix is a projection.</strong> Take ⟦U=\operatorname{span}(\mathbf 1)⟧ in ⟦\R^n⟧. Its orthonormal basis is the single vector ⟦\tfrac1{\sqrt n}\mathbf 1⟧, so ⟦P=\tfrac1n\mathbf 1\mathbf 1^T⟧. This is the matrix ⟦P⟧ of <a class="ref" href="#tk-products-n3">Problem T1.3</a>, and ⟦Py=\bar y\,\mathbf 1⟧ replaces every entry by the mean, as Session 3 found. The centering matrix of <a class="ref" href="#m0-p-center">Problem 0.9</a> is ⟦C=I-P⟧. The theorem now explains everything that was computed there by hand.</p>
+<ul>
+<li>⟦C^T=C⟧ and ⟦CC=C⟧, because ⟦(I-P)(I-P)=I-2P+PP=I-P⟧.</li>
+<li>⟦Cy=y-\bar y\,\mathbf 1⟧ is the error of projecting ⟦y⟧ onto the constants. It is orthogonal to ⟦\mathbf 1⟧, which says that its entries add up to 0.</li>
+<li>⟦\norm{y}^2=n\bar y^2+\norm{Cy}^2⟧, by part 3. Divided by ⟦n⟧: the mean of the squares is the square of the mean plus the <strong>variance</strong> ⟦\tfrac1n\norm{Cy}^2⟧ of the numbers ⟦y_i⟧.</li>
+<li>⟦\tr C=n-\tr P=n-1⟧. Problem B3.21 shows that ⟦C⟧ is itself an orthogonal projection matrix, so by part 4 its subspace, the vectors with entry sum 0, has dimension ⟦n-1⟧.</li>
+</ul>
+<p>For ⟦y=(1,3,8)⟧: ⟦\norm{y}^2=74⟧, ⟦n\bar y^2=3\cdot16=48⟧ and ⟦\norm{Cy}^2=9+1+16=26⟧, and indeed ⟦48+26=74⟧. The inequality of Problem B3.6 is this identity with the last term dropped.</p>
+<p><strong>The same picture for matrices.</strong> Everything in Sessions 3 and 4 used only the properties of the dot product listed in Lemma T2.3. Those hold for the inner product of matrices as well. So the split of a square matrix into its symmetric and antisymmetric parts in <a class="ref" href="#m0-p6">Problem 0.11</a> is an orthogonal projection in the space of matrices. Problem B3.22 draws the conclusion.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A matrix ⟦P⟧ is the orthogonal projection matrix of a plane in ⟦\R^5⟧. What are ⟦\tr P⟧, ⟦\rank P⟧ and ⟦\tr(I-P)⟧? What is ⟦P(I-P)⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\tr P=2⟧ and ⟦\rank P=2⟧, the dimension of the plane. ⟦\tr(I-P)=5-2=3⟧. And ⟦P(I-P)=P-PP=0⟧: projecting the error gives the zero vector.</p></div></details></div>
+<h4 class="drillh" id="br-proj-s4-practice">Independent practice, about 43 minutes</h4>
+<p class="uses">Order: build a projection matrix and test it, repair the opening example, prove that the other part is a projection as well, find the closest symmetric matrix, then split a mean square into mean and variance.</p>
+<div class="box exer" id="br-proj-p18"><div class="label">Problem B3.18 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A projection matrix for a line)</span></div>
+<p class="uses">Skill: building ⟦P⟧ from a vector and checking its properties. About 6 minutes.</p>
+<p>Let ⟦U⟧ be the line through ⟦u=(1,2)⟧ in ⟦\R^2⟧.</p>
+<p>(a) Write down ⟦P_U⟧. (b) Check ⟦PP=P⟧, ⟦P^T=P⟧ and ⟦\tr P=1⟧. (c) Compute ⟦Pb⟧ for ⟦b=(3,4)⟧ and compare with Problem B3.13.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The orthonormal basis is ⟦q=\tfrac1{\sqrt5}(1,2)⟧, so ⟦P=qq^T=\tfrac15uu^T⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦P=\tfrac15\begin{pmatrix}1&2\\2&4\end{pmatrix}⟧.</p>
+<p>(b) ⟦PP=\tfrac1{25}\begin{pmatrix}5&10\\10&20\end{pmatrix}=P⟧. The matrix is symmetric, and its trace is ⟦\tfrac15(1+4)=1⟧.</p>
+<p>(c) ⟦Pb=\tfrac15(3+8,\ 6+16)=(2.2,\,4.4)⟧, the projection found in Problem B3.13.</p>
+<p><strong>What to notice.</strong> ⟦P=\frac{uu^T}{u^Tu}⟧ is an outer product divided by an inner product. Applied to ⟦b⟧ it gives ⟦\frac{u\,(u^Tb)}{u^Tu}⟧, the formula of Theorem B3.6 with the brackets moved.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p19"><div class="label">Problem B3.19 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Repair the opening example)</span></div>
+<p class="uses">Skill: telling an orthogonal projection from a matrix that only satisfies ⟦PP=P⟧. About 6 minutes.</p>
+<p>Let ⟦P=\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧.</p>
+<p>(a) Check that ⟦PP=P⟧, and describe the column space of ⟦P⟧.</p>
+<p>(b) Write down the orthogonal projection matrix of that column space.</p>
+<p>(c) For ⟦b=(2,3)⟧ compute the output of both matrices and the two distances to ⟦b⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The column space is the line through ⟦(1,0)⟧, and that vector already has length 1.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦PP=\begin{pmatrix}1&1\\0&0\end{pmatrix}\begin{pmatrix}1&1\\0&0\end{pmatrix}=\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧. Both columns are ⟦(1,0)⟧, so the column space is the line through ⟦(1,0)⟧.</p>
+<p>(b) With ⟦q=(1,0)⟧: ⟦qq^T=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧.</p>
+<p>(c) ⟦Pb=(5,0)⟧, at distance ⟦\norm{(-3,3)}=\sqrt{18}\approx4.24⟧. The orthogonal projection gives ⟦(2,0)⟧, at distance 3.</p>
+<p><strong>What to notice.</strong> Both matrices leave the points of the line fixed and send everything onto the line. Only the symmetric one moves each point along a perpendicular.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p20"><div class="label">Problem B3.20 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(All vectors orthogonal to a subspace)</span></div>
+<p class="uses">Skill: using the two parts of a vector. About 8 minutes.</p>
+<p>Let ⟦P⟧ be the orthogonal projection matrix of a subspace ⟦U⟧ of ⟦\R^n⟧, and let ⟦W⟧ be the set of all vectors that are orthogonal to every vector of ⟦U⟧. By <a class="ref" href="#br-proj-p10">Problem B3.10</a>, applied to a list of vectors that spans ⟦U⟧, the set ⟦W⟧ is a subspace.</p>
+<p>(a) Prove that ⟦x\in W⟧ exactly when ⟦Px=0⟧.</p>
+<p>(b) Prove that ⟦\mathcal C(I-P)=W⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): if ⟦x⟧ is orthogonal to ⟦U⟧, which point of ⟦U⟧ has an error orthogonal to ⟦U⟧? Use part 3 of Theorem B3.8.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b): every ⟦(I-P)b⟧ is an error of a projection. In the other direction use (a).</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦x\in W⟧. The zero vector is in ⟦U⟧, and its error ⟦x-0=x⟧ is orthogonal to ⟦U⟧. By part 3 of Theorem B3.8 the projection of ⟦x⟧ is 0, so ⟦Px=0⟧. In the other direction let ⟦Px=0⟧. Then ⟦x=x-Px⟧ is the error of the projection, which is orthogonal to ⟦U⟧, so ⟦x\in W⟧.</p>
+<p>(b) Every output ⟦(I-P)b=b-Pb⟧ is an error of a projection, so it is in ⟦W⟧. If ⟦x\in W⟧, then ⟦Px=0⟧ by (a), so ⟦x=(I-P)x⟧ is an output of ⟦I-P⟧.</p>
+<p><strong>Why this matters.</strong> Every vector is the sum ⟦Pb+(I-P)b⟧ of a part in ⟦U⟧ and a part in ⟦W⟧, and the two parts are orthogonal. For ⟦U=\operatorname{span}(\mathbf 1)⟧ the part in ⟦W⟧ is the centered vector.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p21"><div class="label">Problem B3.21 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The other part is a projection too)</span></div>
+<p class="uses">Skill: checking the two conditions of the converse. About 7 minutes.</p>
+<p>Let ⟦P⟧ be an ⟦n\times n⟧ matrix with ⟦PP=P⟧ and ⟦P^T=P⟧.</p>
+<p>(a) Prove that ⟦I-P⟧ satisfies the same two conditions, so that it is an orthogonal projection matrix as well.</p>
+<p>(b) For ⟦P=\tfrac1n\mathbf 1\mathbf 1^T⟧ conclude that the vectors of ⟦\R^n⟧ whose entries add up to 0 form a subspace of dimension ⟦n-1⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Multiply out ⟦(I-P)(I-P)⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) use part 4 of Theorem B3.10 for the matrix ⟦I-P⟧, and Problem B3.20 for its column space.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦(I-P)(I-P)=I-P-P+PP=I-2P+P=I-P⟧, and ⟦(I-P)^T=I^T-P^T=I-P⟧. By the converse in Theorem B3.10, ⟦I-P⟧ is the orthogonal projection matrix of its column space.</p>
+<p>(b) Here ⟦P⟧ is the projection matrix of ⟦U=\operatorname{span}(\mathbf 1)⟧. By Problem B3.20 the column space of ⟦I-P⟧ is the set of vectors orthogonal to ⟦\mathbf 1⟧, and ⟦\mathbf 1^Tx=0⟧ says that the entries of ⟦x⟧ add up to 0. By part 4 of Theorem B3.10 its dimension is ⟦\tr(I-P)=n-\tr P=n-1⟧.</p>
+<p><strong>Where this returns.</strong> This is Proposition T3.1 of Module T3, now with the dimension proved. The divisor ⟦n-1⟧ of statistics is the trace of the centering matrix.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p22"><div class="label">Problem B3.22 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The closest symmetric matrix)</span></div>
+<p class="uses">Skill: carrying the proof of the closest point over to matrices. About 8 minutes.</p>
+<p>Let ⟦A⟧ be a square matrix with symmetric part ⟦\sym(A)=\tfrac12(A+A^T)⟧ and antisymmetric part ⟦K=\tfrac12(A-A^T)⟧.</p>
+<p>(a) Prove that for every symmetric matrix ⟦S⟧ of the same size, ⟦\norm{A-S}_F^2=\norm{K}_F^2+\norm{\sym(A)-S}_F^2⟧.</p>
+<p>(b) Conclude which symmetric matrix is closest to ⟦A⟧ in the norm ⟦\norm{\cdot}_F⟧, and how far away it is.</p>
+<p>(c) Carry this out for ⟦A=\begin{pmatrix}1&4\\0&2\end{pmatrix}⟧, the matrix of <a class="ref" href="#m0-c4">Problem 0.15</a>.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦A-S=K+(\sym(A)-S)⟧. What kind of matrix is the second bracket?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Use the orthogonality of Problem 0.11 and part 4 of Lemma T2.3.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦A=\sym(A)+K⟧, so ⟦A-S=K+(\sym(A)-S)⟧. The matrix ⟦\sym(A)-S⟧ is a difference of symmetric matrices and so symmetric. ⟦K⟧ is antisymmetric. By Problem 0.11 their inner product is 0, and part 4 of Lemma T2.3 gives the formula.</p>
+<p>(b) By (a), ⟦\norm{A-S}_F\ge\norm{K}_F⟧ for every symmetric ⟦S⟧, with equality exactly for ⟦S=\sym(A)⟧. The closest symmetric matrix is the symmetric part, and the distance is the norm of the antisymmetric part.</p>
+<p>(c) ⟦\sym(A)=\begin{pmatrix}1&2\\2&2\end{pmatrix}⟧ and ⟦K=\begin{pmatrix}0&2\\-2&0\end{pmatrix}⟧, with ⟦\norm{K}_F=\sqrt8\approx2.83⟧.</p>
+<p><strong>Why the key move works.</strong> The proof of the closest point used an orthogonal split of the error and nothing else. Wherever an inner product gives such a split, the same proof applies.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proj-p23"><div class="label">Problem B3.23 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Mean, variance and a table)</span></div>
+<p class="uses">Skill: the split of part 3 of Theorem B3.10 for observations and for the columns of a table. About 8 minutes.</p>
+<p>(a) For ⟦y=(2,4,9)⟧ compute the mean, the centered vector ⟦Cy⟧, and check ⟦\norm{y}^2=n\bar y^2+\norm{Cy}^2⟧. What is the variance of the three numbers?</p>
+<p>(b) Let ⟦X⟧ be a data table with ⟦n⟧ rows and mean row ⟦\bar x^T⟧. Apply the split to every column and show that ⟦\norm{X}_F^2=n\norm{\bar x}^2+\norm{CX}_F^2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): the squared norm of a matrix is the sum of the squared lengths of its columns, and the mean of column ⟦j⟧ is entry ⟦j⟧ of ⟦\bar x⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\bar y=5⟧ and ⟦Cy=(-3,-1,4)⟧. ⟦\norm{y}^2=4+16+81=101⟧, ⟦n\bar y^2=75⟧ and ⟦\norm{Cy}^2=9+1+16=26⟧, with ⟦75+26=101⟧. The variance is ⟦\tfrac{26}3⟧.</p>
+<p>(b) Let ⟦c_j⟧ be column ⟦j⟧ of ⟦X⟧, with mean ⟦\bar x_j⟧. By part 3 of Theorem B3.10, ⟦\norm{c_j}^2=n\bar x_j^2+\norm{Cc_j}^2⟧. Column ⟦j⟧ of ⟦CX⟧ is ⟦Cc_j⟧, by Rule 4 of Module T1. Adding over ⟦j⟧ gives ⟦\norm{X}_F^2=n\sum_j\bar x_j^2+\sum_j\norm{Cc_j}^2=n\norm{\bar x}^2+\norm{CX}_F^2⟧.</p>
+<p><strong>What to notice.</strong> The numbers in (a) are those of the text shifted by 1. The mean moved by 1 and the centered vector, and with it the variance, did not change. Centering removes exactly the part of the data that a shift can change.</p>
+<p><strong>Where this returns.</strong> ⟦\tfrac1n\norm{CX}_F^2⟧ is the total variance of Problem 0.9. Part (b) says how the total sum of squares of a table splits into a part due to the mean and a part due to the spread.</p>
+</div></details>
+</div>

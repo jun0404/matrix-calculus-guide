@@ -26,6 +26,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B2 | Session 2. When is a list of vectors redundant? | 1839 | 5 | 13 | 3 (1) | 37 (5) | 15 | **73** | 73 | yes |
 | Module B2 | Session 3. How many independent directions does a matrix have? | 2252 | 6 | 14 | 0 (0) | 36 (5) | 15 | **71** | 71 | yes |
 | Module B2 | Session 4. What does a product do to the rank? | 1854 | 5 | 10 | 2 (1) | 37 (5) | 15 | **69** | 69 | yes |
+| Module B3 | Session 1. How long is a vector, and how large can a dot product be? | 1610 | 5 | 12 | 0 (0) | 42 (6) | 15 | **74** | 74 | yes |
+| Module B3 | Session 2. What do right angles buy? | 1445 | 4 | 6 | 0 (0) | 42 (6) | 15 | **67** | 67 | yes |
+| Module B3 | Session 3. Which point of a subspace is closest? | 1808 | 7 | 13 | 0 (0) | 37 (5) | 15 | **72** | 72 | yes |
+| Module B3 | Session 4. What do all projections have in common? | 1896 | 6 | 4 | 0 (0) | 43 (6) | 15 | **68** | 68 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -46,11 +50,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module T2 | Trace and inner products | 4 | **254** | yes |
 | Module T3 | Data tables | 4 | **257** | yes |
 | Module B2 | Span, independence, rank | 4 | **278** | yes |
+| Module B3 | Lengths and projections | 3 | **284** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 21 of 30. Modules in range: 6 of 8.
+Sessions in range: 25 of 34. Modules in range: 7 of 9.
 
 ## Exceptions to review
 
