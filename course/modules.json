@@ -4,9 +4,16 @@
   "r": "R",
   "t": "Revised course: modules rebuilt so far",
   "s": "Revised modules",
-  "intro": "These modules belong to the revised order of the course. Each one is complete: four study sessions with their original items, new connecting lessons, and solved practice. They are listed here until the whole course has been rebuilt and renumbered. An original item that moved into one of them keeps its old address, its solved mark and its memo page."
+  "intro": "These modules belong to the revised order of the course. Each one is complete: study sessions of about an hour with their original items, new connecting lessons, and solved practice. They are listed here until the whole course has been rebuilt and renumbered. An original item that moved into one of them keeps its old address, its solved mark and its memo page."
  },
  "modules": [
+  {
+   "id": "br-proofs",
+   "label": "Module B1",
+   "title": "Statements, Sets, Sums and Proofs: A Diagnostic with Repair Lessons",
+   "short": "Statements and proofs",
+   "group": "01"
+  },
   {
    "id": "tk-products",
    "label": "Module T1",

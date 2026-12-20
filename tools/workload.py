@@ -80,6 +80,7 @@ def sync(ids):
     for mid in ids:
         obj = json.load(open(os.path.join(CH, mid + '.json'), encoding='utf-8'))
         ses = [session_minutes(to_text(b['c']), mid, b['i']) for b in obj['blocks'] if 'i' in b]
+        titles = [b['t'] for b in obj['blocks'] if 'i' in b]
         p = os.path.join(C, 'lessons', mid + '.src.html')
         blocks = re.split(r'(?m)^(?=@@block)', open(p, encoding='utf-8').read())
         k = 0
@@ -90,7 +91,7 @@ def sync(ids):
             blk = re.sub(r'<p class="uses">Session plan, [^<]*</p>', '<p class="uses">%s</p>' % plan_line(s), blk, count=1)
             blk = re.sub(r'Independent practice, about \d+ minutes', 'Independent practice, about %d minutes' % round(s['drills'] + s['problems']), blk, count=1)
             blocks[bi] = blk
-        it = iter(ses)
+        it = iter([x for x, t in zip(ses, titles) if not t.startswith('Diagnostic')])
         head = [i for i, blk in enumerate(blocks) if blk.startswith('@@block') and not blk.startswith('@@block i=')][0]
         blocks[head] = re.sub(r'<td>\d+ minutes</td>', lambda m: '<td>%d minutes</td>' % round(next(it)['total']), blocks[head])
         open(p, 'w', encoding='utf-8', newline='\n').write(''.join(blocks))
@@ -117,10 +118,16 @@ def main():
                 lead = s['reading'] + s['derivation']
                 tot += lead
                 continue
+            tot += s['total']
+            if b['t'].startswith('Diagnostic'):                       # orientation, not a teaching session
+                lines.append('| %s | %s | %d | %.0f | %.0f | %.0f (%d) | %.0f (%d) | %.0f | **%.0f** | | orientation |' % (
+                    mod['label'], b['t'], s['words'], s['reading'], s['derivation'], s['drills'], s['n_drills'], s['problems'], s['n_problems'],
+                    s['predict'] + s['retrieval'] + s['recall'], s['total'] - s['correction']))
+                tot -= s['correction']
+                continue
             ns += 1
             ok = SES[0] <= s['total'] <= SES[1]
             n_in += ok
-            tot += s['total']
             lines.append('| %s | %s | %d | %.0f | %.0f | %.0f (%d) | %.0f (%d) | %.0f | **%.0f** | %s | %s |' % (
                 mod['label'], b['t'], s['words'], s['reading'], s['derivation'], s['drills'], s['n_drills'], s['problems'], s['n_problems'],
                 s['predict'] + s['retrieval'] + s['recall'] + s['correction'], s['total'], s['stated'] if s['stated'] else '', 'yes' if ok else 'no'))

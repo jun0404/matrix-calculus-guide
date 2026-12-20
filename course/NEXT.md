@@ -11,6 +11,7 @@ every batch.
 | Destination map and lookup | `course/map.json`, `course/where-did-it-go.md` | every unit has one destination |
 | Audit before the revision | `course/reports/audit.md` | generated |
 | Prerequisite graph | `course/prereq-graph.json` (references, split into statement and solution, classified as earlier, later, same module) | generated |
+| Module B1, Statements, sets, sums and proofs (group 01, new bridge, first module after Start here) | `course/lessons/br-proofs.src.html`, all new: a diagnostic of 12 questions with routing, 4 sessions (quantifiers and implications, sets and functions, sums and induction, methods of proof), 5 propositions with proofs, 4 worked examples, 24 solved problems, 1 figure | build, formulas, browser test, figure checked by eye, all four sessions in range |
 | Module T1, Matrix products by hand (group 01) | `course/lessons/tk-products.src.html`, 75 original units moved from the Toolkit (Rules 1 to 7 with proofs and worked examples, the four readings, the data matrix remark, Drills 0.32 to 0.38 and 0.43 to 0.76, study notes), 2 new definitions, 1 new lemma with proof (brackets, sums, transposes), 3 new problems, 3 new figures, a copy of the question generator | build, preservation, formulas, browser test, figures checked by eye at 1100 and 390 pixels |
 | Module T2, Trace and inner products of matrices (group 01) | `course/lessons/tk-trace.src.html`, rebuilt: 30 original units from the Toolkit (Theorems 0.2, 0.3, 0.6, 0.10, Definitions 0.4, 0.9, Corollary 0.7, Example 0.5, Drills 0.21 to 0.28, 0.30, 0.42, Problems 0.2, 0.3, 0.13, 0.15, 0.11, study notes), 2 new lemmas with proofs (trace of a sum and a transpose, the inner product as a dot product with the squared norm of a sum), 3 new definitions, 1 worked example, 6 new problems. Session 4 is the orthogonal decomposition, Problem 0.15 before Problem 0.11. | build, preservation, formulas, browser test, all four sessions in range |
 | Module T3, Data tables (group 01) | `course/lessons/tk-data.src.html`, 46 original units from the Toolkit (Rule 8 with table and worked example, Rounds 7 to 10 without Drills 0.93 and 0.104, Drills 0.31, 0.39, 0.41, first part of Example 0.8, Problems 0.12 and 0.9, both remarks, study notes and generator of the workshop), 2 worked examples (a first fit with prediction, residual and squared loss, packing a sum), 6 new problems, 1 proposition with proof. The centering session came from the old T2. | build, preservation, formulas, browser test, all four sessions in range |
@@ -19,7 +20,7 @@ every batch.
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 13 of 22 sessions and 4 of 6 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 17 of 26 sessions and 5 of 7 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
@@ -28,20 +29,19 @@ Drill 0.40 and Drill 0.104 (rank and linear dependence), Drill 0.93 (backward ru
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
 proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.14).
 
-1. **Diagnostic and proof skills** (new bridge, first module after Start here): quantifiers, sums and indices, functions,
-   sets, direct proof, contradiction, induction, each with a repair lesson. T1 already relies on sums with indices and
-   on proofs that compare entries.
-2. **Rank** (new bridge): combinations, span, linear dependence, column space, rank, rank of a product. Takes Drill 0.40
+1. **Rank** (new bridge, label B2): combinations, span, linear dependence, column space, rank, rank of a product. Takes Drill 0.40
    and Drill 0.104, proves that Definition T1.3 agrees with the general definition, and turns the rank previews of T1
    and T3 into links.
-3. **Inner products, elementary norms, orthogonality, projections** (new bridge). Must return to the centering matrix
+2. **Inner products, elementary norms, orthogonality, projections** (new bridge). Must return to the centering matrix
    of T3 as a projection and to the orthogonal split of T2.
-4. **Real sequences, completeness, compactness** (new bridge), before the spectral existence proofs of group 02.
-5. Then group 02 in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any further use
+3. **Real sequences, completeness, compactness** (new bridge), before the spectral existence proofs of group 02.
+4. Then group 02 in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any further use
    of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
 
 ## Open dependencies of the finished modules
 
+- B1 needs school algebra only. Its examples avoid matrices. T1 cites its Proposition B1.3 (order of a double sum).
+  Later modules must cite B1 for induction, contradiction and uniqueness proofs where they first use them.
 - T1 needs only vectors and the dot product. It refers forward, as previews only, to the module on rank (the word rank
   is used in T1 only for a column times a row, Definition T1.3), to `m2-cost`, to the derivative modules and to
   Problem 0.9 in T2. The round captions, the generator and the study notes of the workshop stay in the old Toolkit,

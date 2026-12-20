@@ -13,7 +13,7 @@
 </ul>
 </div>
 <div class="box note" id="tk-products-plan"><div class="label">Four sessions and what they need</div>
-<p><strong>Before you start</strong> you should be able to add two vectors, multiply a vector by a number, and compute a dot product such as ⟦(1,2)\cdot(3,4)=3+8=11⟧. Multiplying two matrices is recalled at the start of Session 1.</p>
+<p><strong>Before you start</strong> you should be able to add two vectors, multiply a vector by a number, and compute a dot product such as ⟦(1,2)\cdot(3,4)=3+8=11⟧. Multiplying two matrices is recalled at the start of Session 1. The proofs use sums with an index, double sums and the proof patterns of <a class="ref" href="#br-proofs">Module B1</a>.</p>
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>What does a vector next to a matrix do?</td><td>Rule 1, Rule 2 and its worked example, Rule 3 and its worked example, Drills 0.43, 0.44, 0.45, 0.46, 0.47, 0.48</td><td>66 minutes</td></tr>
@@ -56,7 +56,7 @@
 ⟪\sum_{l=1}^q(AB)_{il}C_{lj}=\sum_{l=1}^q\Big(\sum_{k=1}^pA_{ik}B_{kl}\Big)C_{lj}=\sum_{l=1}^q\sum_{k=1}^pA_{ik}B_{kl}C_{lj}.⟫
 <p>The last step multiplies each term of the inner sum by the number ⟦C_{lj}⟧. In the same way entry ⟦(i,j)⟧ of ⟦A(BC)⟧ is</p>
 ⟪\sum_{k=1}^pA_{ik}(BC)_{kj}=\sum_{k=1}^pA_{ik}\Big(\sum_{l=1}^qB_{kl}C_{lj}\Big)=\sum_{k=1}^p\sum_{l=1}^qA_{ik}B_{kl}C_{lj}.⟫
-<p>Both results add up the same ⟦pq⟧ numbers ⟦A_{ik}B_{kl}C_{lj}⟧, one for each pair ⟦(k,l)⟧. A finite sum does not depend on the order in which its terms are added. So the two entries agree for all ⟦i⟧ and ⟦j⟧.</p>
+<p>Both results add up the same ⟦pq⟧ numbers ⟦A_{ik}B_{kl}C_{lj}⟧, one for each pair ⟦(k,l)⟧. A finite double sum does not depend on the order in which it is added (<a class="ref" href="#br-proofs-prop-double">Proposition B1.3</a>). So the two entries agree for all ⟦i⟧ and ⟦j⟧.</p>
 <p><strong>Part 2.</strong> Entry ⟦(i,j)⟧ of ⟦A(B+B')⟧ is ⟦\sum_kA_{ik}(B_{kj}+B'_{kj})=\sum_kA_{ik}B_{kj}+\sum_kA_{ik}B'_{kj}⟧, which is entry ⟦(i,j)⟧ of ⟦AB+AB'⟧. The second identity is proved in the same way. For the third, ⟦\sum_kA_{ik}(cB_{kj})=c\sum_kA_{ik}B_{kj}⟧.</p>
 <p><strong>Part 3.</strong> First the shapes. ⟦AB⟧ is ⟦m\times q⟧, so ⟦(AB)^T⟧ is ⟦q\times m⟧. Also ⟦B^T⟧ is ⟦q\times p⟧ and ⟦A^T⟧ is ⟦p\times m⟧, so ⟦B^TA^T⟧ is defined and is ⟦q\times m⟧. Now the entries. Entry ⟦(i,j)⟧ of ⟦(AB)^T⟧ is ⟦(AB)_{ji}=\sum_kA_{jk}B_{ki}⟧. Entry ⟦(i,j)⟧ of ⟦B^TA^T⟧ is ⟦\sum_k(B^T)_{ik}(A^T)_{kj}=\sum_kB_{ki}A_{jk}⟧. The two sums have the same terms. <span class="qed">∎</span></p>
 </div>

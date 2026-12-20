@@ -5,7 +5,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 
 | Module | Session | Words | Reading | Examples and proofs | Drills | Problems | Predictions, retrieval, recall, correction | Total | Stated in the lesson | In range |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Module T1 | Session 1. What does a vector next to a matrix do? | 1994 | 13 | 19 | 13 (6) | 8 (1) | 13 | **66** | 66 | yes |
+| Module B1 | Diagnostic. Which sessions do you need? | 657 | 0 | 0 | 0 (0) | 0 (0) | 24 | **24** | | orientation |
+| Module B1 | Session 1. What exactly does a statement claim? | 2227 | 7 | 6 | 0 (0) | 39 (6) | 10 | **62** | 62 | yes |
+| Module B1 | Session 2. When are two sets equal, and what is a function? | 1967 | 7 | 6 | 0 (0) | 40 (6) | 15 | **68** | 68 | yes |
+| Module B1 | Session 3. How do you compute with a sum sign, and prove a formula for every n? | 1831 | 7 | 6 | 0 (0) | 42 (6) | 15 | **70** | 70 | yes |
+| Module B1 | Session 4. What counts as a proof? | 2053 | 5 | 9 | 0 (0) | 41 (6) | 15 | **70** | 70 | yes |
+| Module T1 | Session 1. What does a vector next to a matrix do? | 1998 | 13 | 19 | 13 (6) | 8 (1) | 13 | **66** | 66 | yes |
 | Module T1 | Session 2. Where do the columns and rows of a product come from? | 1896 | 8 | 12 | 28 (13) | 10 (1) | 15 | **74** | 74 | yes |
 | Module T1 | Session 3. Can a product be taken apart into simple pieces? | 2013 | 10 | 9 | 20 (9) | 15 (1) | 18 | **72** | 72 | yes |
 | Module T1 | Session 4. How do you read one entry of a long product? | 1928 | 12 | 12 | 28 (13) | 0 (0) | 15 | **67** | 67 | yes |
@@ -32,6 +37,7 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 
 | Module | Title | Opening page | Total minutes | In range |
 |---|---|---|---|---|
+| Module B1 | Statements and proofs | 3 | **297** | yes |
 | Module T1 | Matrix products by hand | 5 | **283** | yes |
 | Module T2 | Trace and inner products | 4 | **254** | yes |
 | Module T3 | Data tables | 4 | **257** | yes |
@@ -39,7 +45,7 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 13 of 22. Modules in range: 4 of 6.
+Sessions in range: 17 of 26. Modules in range: 5 of 7.
 
 ## Exceptions to review
 
