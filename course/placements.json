@@ -1,0 +1,393 @@
+{
+"thm-scalar-transpose": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-scalar-transpose~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra~prose1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-cyclic": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-cyclic~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra~warn1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr3": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr4": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr5": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr6": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"prob-cyclic-counter": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"def-frob": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-ex-small": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"thm-move": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"thm-move~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"cor-scalar-ip": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"cor-scalar-ip~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra~rmk1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr7": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr8": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-p2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-ex-moment": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01",
+"note": "first part placed, second part (#m0-ex-moment-b) planned: which comes after expectation and covariance have been taught"
+},
+"def-hadamard": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-i7": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-i7~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-algebra~prose2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-algebra~qc1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-algebra-dr11": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-algebra-dr10": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-c1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-c2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-algebra~study1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. Does a sum over data need the data points?",
+"group": "01"
+},
+"m0-p-center": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 4. Is subtracting the mean a matrix multiplication?",
+"group": "01"
+},
+"sp-ito-why~prose1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-why-dr1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-why-dr4": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-integral-dr1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-integral-dr8": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-p-iso": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-ito": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-itoprop": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-itoprop~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral~qc1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wiener": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wiener~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wnum": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr4": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr5": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr3": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr6": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-two": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-two~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why~prose2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-twonum": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr5": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr3": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr7": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-integral-dr7": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr6": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why~study1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-integral~study1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+}
+}

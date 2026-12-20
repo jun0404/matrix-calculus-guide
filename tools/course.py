@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Build the rebuilt modules of the revised course and wire them into the site.
+
+    python3 tools/course.py build      (reads course/modules.json and course/lessons/*.src.html)
+
+A lesson source is a chapter in the editable text form of tools/chsrc.py. It may pull original units from the baseline
+(the main branch) by id, so that moved material is copied by the machine and never retyped:
+
+    {{UNIT:m0-p-center}}             the whole unit, unchanged
+    {{UNIT:thm-cyclic+proof}}        a result followed by its proof
+
+What the build does, and checks:
+  1. Fills the placeholders and writes ch/<new id>.json.
+  2. Takes each moved unit out of its old chapter and leaves one line there that links to the new place, so the old
+     chapter stays a complete ordered index of its original items.
+  3. Preservation: every formula and every piece of text of a moved unit must be present in its new module.
+     Nothing else of the baseline may change.
+  4. Registers the new modules: contents drawer, home page, chapter records, legacy anchors (old links, solved marks
+     and memo pages keep working because every moved item keeps its id), search entries, and the list that lets a
+     reader's highlight follow moved text.
+  5. Writes course/placements.json for the map and the "Where did it go?" lookup.
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
+from check import parse, MATH, prose
+import inventory
+
+C = os.path.join(ROOT, 'course')
+BASE = 'main'
+TAGS = {'Theorem': 'T', 'Definition': 'D', 'Example': 'E', 'Problem': 'P', 'Drill': 'P', 'Exercise': 'P', 'Lemma': 'L', 'Corollary': 'C', 'Proposition': 'R'}
+
+
+def atoms(raw):
+    """Formulas and text fragments of a unit, for the preservation check."""
+    f = [re.sub(r'\s+', '', m.group(0)[1:-1]) for m in MATH.finditer(raw)]
+    t = [re.sub(r'\s+', ' ', x).strip() for x in re.split(r'<[^>]+>|[\u27e6\u27ea][^\u27e7\u27eb]*[\u27e7\u27eb][.,:?)]*', raw)]
+    return f, [x for x in t if len(x.split()) >= 3]
+
+
+def main():
+    cfg = json.load(open(os.path.join(C, 'modules.json'), encoding='utf-8'))
+    data, units = inventory.build(BASE, keep_raw=True)
+    U = dict((u['id'], u) for u in units)
+    base_ids = set(i for u in units for i in u['ids']) | set(c['id'] for c in data['ch']) | set(s[0] for c in data['ch'] for s in c['secs']) | set(p['id'] for p in data['parts'])
+    errors, placements, moved_by_old, new_objs, splits = [], {}, {}, {}, {}
+    for mod in cfg['modules']:
+        src = open(os.path.join(C, 'lessons', mod['id'] + '.src.html'), encoding='utf-8').read()
+        used = []
+
+        def fill(m):
+            out = []
+            for uid in m.group(1).split('+'):
+                if uid == 'proof':
+                    uid = used[-1] + '~proof'
+                first_part = uid.endswith('#1')              # a split unit: its first part goes here, the rest stays behind
+                if first_part:
+                    uid = uid[:-2]
+                if uid not in U:
+                    errors.append('%s: unknown unit %s' % (mod['id'], uid)); return ''
+                raw = U[uid]['_raw']
+                if first_part:
+                    sp = [x for x in mod.get('splits', []) if x['unit'] == uid][0]
+                    cut = raw.index(sp['at'])
+                    splits[uid] = (cut, sp)
+                    raw = raw[:cut] + '<p class="uses">This item continues in <a class="ref" href="#%s-b">its second part</a>, %s.</p>\n</div>' % (uid, sp['why'])
+                for e in mod.get('edits', []):
+                    if e['unit'] == uid and 'cut_from' in e:
+                        a0, b0 = raw.find(e['cut_from']), raw.find(e['cut_to'])
+                        if a0 < 0 or b0 < a0:
+                            errors.append('%s: edit of %s does not apply' % (mod['id'], uid)); continue
+                        b0 += len(e['cut_to'])
+                        piece, rest = raw[a0:b0], raw[:a0] + raw[b0:]
+                        k0 = rest.index(e['insert_before'])
+                        raw = rest[:k0] + e['before'] + piece + e['after'] + rest[k0:]
+                used.append(uid); out.append(raw)
+            return '\n'.join(out)
+        text = re.sub(r'\{\{UNIT:([^}]+)\}\}', fill, src)
+        obj = build_chapter(text)
+        if obj['id'] != mod['id']:
+            errors.append('%s: @@id mismatch' % mod['id'])
+        new_objs[mod['id']] = obj
+        full = ''.join(to_text(b['c']) for b in obj['blocks'])
+        ff = set(re.sub(r'\s+', '', m.group(0)[1:-1]) for m in MATH.finditer(full))
+        ft = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|[\u27e6\u27ea][^\u27e7\u27eb]*[\u27e7\u27eb][.,:?)]*', ' ', full))
+        for uid in used:
+            f, t = atoms(U[uid]['_raw'][:splits[uid][0]] if uid in splits else U[uid]['_raw'])
+            miss = [x for x in f if x not in ff] + [x for x in t if x not in ft]
+            if miss:
+                errors.append('%s: %d pieces of %s are missing after the move, first: %r' % (mod['id'], len(miss), uid, miss[0][:80]))
+            sec = None
+            for b in obj['blocks']:
+                if U[uid]['_raw'][:60] in to_text(b['c']):
+                    sec = b.get('t')
+            placements[uid] = {'module': mod['id'], 'module_label': mod['label'], 'session': sec or '', 'group': mod['group']}
+            if uid in splits:
+                placements[uid]['note'] = 'first part placed, second part (#%s-b) planned: %s' % (uid, splits[uid][1]['why'])
+            moved_by_old.setdefault(U[uid]['chapter'], []).append(uid)
+        mod['_used'] = used
+    # old chapters: take the moved units out, leave a link
+    old_objs = {}
+    for old, uids in moved_by_old.items():
+        obj = json.loads(inventory.git_show(BASE, 'ch/%s.json' % old))
+        for uid in uids:
+            u, done = U[uid], False
+            for b in obj['blocks']:
+                t = to_text(b['c'])
+                if t.count(u['_raw']) == 1:
+                    pl = placements[uid]
+                    name = (u['label'] + (' (%s)' % u['title'] if u['title'] else '')) or 'This passage'
+                    stub = '<p class="uses" data-moved="%s">%s now lives in <a class="ref" href="%s">%s</a>.</p>' % (uid, name, u['old_url'] if u['ids'] else '#' + pl['module'], pl['module_label'])
+                    if uid in splits:
+                        cut, sp = splits[uid]
+                        stub += '\n<div class="box %s" id="%s-b"><div class="label">%s</div>\n%s' % (u['type'], uid, sp['label'], u['_raw'][cut:])
+                    b['c'] = to_tokens(t.replace(u['_raw'], stub)); done = True
+                    break
+            if not done:
+                errors.append('%s: could not find unit %s exactly once in its old chapter' % (old, uid))
+        old_objs[old] = obj
+    # checks on the new chapters
+    new_ids = {}
+    for cid, obj in new_objs.items():
+        for bi, b in enumerate(obj['blocks']):
+            t = to_text(b['c'])
+            parse(t, errors, '%s block %d' % (cid, bi))
+            for i in re.findall(r'\bid="([^"]+)"', MATH.sub('', t)):
+                if i in new_ids:
+                    errors.append('%s: id %s used twice' % (cid, i))
+                new_ids[i] = cid
+            p = prose(t)
+            for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
+                if ch in p:
+                    k = p.find(ch); errors.append('%s block %d: %s near %r' % (cid, bi, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
+    moved_ids = set(i for uids in moved_by_old.values() for uid in uids for i in U[uid]['ids'])
+    for i, cid in new_ids.items():
+        if i in base_ids and i not in moved_ids:
+            errors.append('%s: new id %s collides with an existing id' % (cid, i))
+    for cid, obj in list(new_objs.items()) + list(old_objs.items()):
+        for b in obj['blocks']:
+            for t in re.findall(r'href="#([^"]+)"', MATH.sub('', to_text(b['c']))):
+                if t not in base_ids and t not in new_ids and t not in new_objs and not (t.endswith('-b') and t[:-2] in splits):
+                    errors.append('%s: link to #%s has no target' % (cid, t))
+    if errors:
+        print('\n'.join('  FAIL ' + e for e in errors)); print('course build: %d problem(s), nothing written' % len(errors)); return 1
+    for cid, obj in list(new_objs.items()) + list(old_objs.items()):
+        open(os.path.join(CH, cid + '.json'), 'w', encoding='utf-8', newline='\n').write(dumps(obj))
+    json.dump(placements, open(os.path.join(C, 'placements.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    # ---- register in index.html ----
+    page = inventory.git_show(BASE, 'index.html')
+    m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
+    D = json.loads(m.group(2))
+    part = cfg['part']
+    D['parts'].append(part); pi = len(D['parts']) - 1
+    toc = ['<div class="toc-part"><span class="r">%s</span>%s</div>' % (part['r'], part['s'])]
+    card = ['<details class="partcard" open id="%s"><summary><span class="pn">Part %s</span><span class="pt">%s</span><span class="pc" data-n="%d"></span></summary><div class="pbody"><p>%s</p><ol class="modlist">' % (
+        part['id'], part['r'], part['t'], len(cfg['modules']), part['intro'])]
+    search, moved_map = [], {}
+    for mod in cfg['modules']:
+        obj = new_objs[mod['id']]; ci = len(D['ch'])
+        full = ''.join(to_text(b['c']) for b in obj['blocks'])
+        D['ch'].append({'id': mod['id'], 'k': 'm', 'l': mod['label'], 't': mod['title'], 's': mod['short'], 'p': pi,
+                        'secs': [[b['i'], b['t']] for b in obj['blocks'] if 'i' in b], 'np': full.count('class="box exer"')})
+        n = mod['label'].split()[-1]
+        toc.append('<a class="ch" data-ch="%s" href="#%s"><span class="n">%s</span><span class="s">%s</span><span class="ok">\u2713</span></a>' % (mod['id'], mod['id'], n, mod['short']))
+        card.append('<li><a data-ch="%s" href="#%s"><span class="n">%s</span><span class="s">%s</span><span class="ok">\u2713</span></a></li>' % (mod['id'], mod['id'], n, mod['title']))
+        search.append(['M', ci, mod['id'], mod['label'], mod['title'], ''])
+        for b in obj['blocks']:
+            if 'i' in b:
+                search.append(['S', ci, b['i'], mod['label'], b['t'], ''])
+            t = to_text(b['c'])
+            for bx in re.finditer(r'<div class="box (?:thm|def|ex|exer)"[^>]*\bid="([^"]+)"[^>]*><div class="label">(.*?)</div>', t, re.S):
+                lab = re.sub(r'\s+', ' ', re.sub(r'<span class="(?:chip[^"]*|stars|bname)"[^>]*>.*?</span>|<[^>]+>', '', bx.group(2), flags=re.S)).strip()
+                nm = re.search(r'<span class="bname">\((.*?)\)</span>', bx.group(2), re.S)
+                if bx.group(1) not in moved_ids and lab.split(' ')[0] in TAGS:
+                    search.append([TAGS[lab.split(' ')[0]], ci, bx.group(1), lab, re.sub(r'<[^>]+>|[\u27e6\u27e7]', '', nm.group(1)) if nm else '', ''])
+        for uid in mod['_used']:
+            for i in U[uid]['ids']:
+                D['ids'][i] = ci
+            moved_map.setdefault(mod['id'], [])
+            if U[uid]['chapter'] not in moved_map[mod['id']]:
+                moved_map[mod['id']].append(U[uid]['chapter'])
+    card.append('</ol></div></details>')
+    D['moved'] = moved_map
+    page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]
+    k = page.index('<div class="toc-part"><span class="r"></span>Epilogue and appendices</div>')
+    k = page.index('  </div>\n</nav>', k)
+    page = page[:k] + '\n'.join(toc) + '\n' + page[k:]
+    k = page.rindex('</details>', 0, page.index('<nav class="tabbar"')) + len('</details>')
+    page = page[:k] + '\n' + ''.join(card) + page[k:]
+    hook = "    function paintLate() {\n      var ch = chId(); if (!ch || !all[ch]) return;"
+    if hook not in page:
+        print('  FAIL the highlight hook was not found in index.html'); return 1
+    mig = ("    // Revision migration, version 1. When text moved from an old module to this one, a highlight that the old\n"
+           "    // module can no longer place follows its text here. A highlight that is not found stays where it was, listed as lost.\n"
+           "    function migrateInto(ch) {\n      var from = (D.moved && D.moved[ch]) || [], bl = blocks(), log = store.get('hlmig', { v: 1, moved: [] }), n = 0;\n"
+           "      from.forEach(function (old) {\n        (all[old] || []).slice().forEach(function (h) {\n          if (!h.lost) return;\n"
+           "          var at = h.segs.map(function (sg) { for (var i = 0; i < bl.length; i++) { var j = textOf(nodes(bl[i])).indexOf(sg.q); if (j >= 0) return { b: i, s: j, e: j + sg.q.length }; } return null; });\n"
+           "          if (at.some(function (x) { return !x; })) return;\n"
+           "          h.segs.forEach(function (sg, i) { sg.b = at[i].b; sg.s = at[i].s; sg.e = at[i].e; });\n"
+           "          delete h.lost; h.from = old; list(ch).push(h);\n"
+           "          all[old] = all[old].filter(function (x) { return x.id !== h.id; }); if (!all[old].length) delete all[old];\n"
+           "          log.moved.push({ id: h.id, from: old, to: ch }); n++;\n        });\n      });\n"
+           "      if (n) { store.set('hlmig', log); save(); }\n    }\n")
+    page = page.replace(hook, mig + "    function paintLate() {\n      var ch0 = chId(); if (ch0) migrateInto(ch0);\n      var ch = chId(); if (!ch || !all[ch]) return;")
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+    s1 = json.loads(inventory.git_show(BASE, 'search.json'))
+    for e in s1:
+        if e[2] in D['ids'] and e[2] in moved_ids:
+            e[1] = D['ids'][e[2]]
+    open(os.path.join(ROOT, 'search.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s1, ensure_ascii=False, separators=(',', ':')))
+    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search
+    open(os.path.join(ROOT, 'search2.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s2, ensure_ascii=False, separators=(',', ':')))
+    print('course build: %d new module(s), %d unit(s) moved out of %d old chapter(s), %d search entries added' % (len(new_objs), len(placements), len(old_objs), len(search)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,43 @@
+{
+ "part": {
+  "id": "part-rev",
+  "r": "R",
+  "t": "Revised course: modules rebuilt so far",
+  "s": "Revised modules",
+  "intro": "These modules belong to the revised order of the course. Each one is complete: four study sessions with their original items, new connecting lessons, and solved practice. They are listed here until the whole course has been rebuilt and renumbered. An original item that moved into one of them keeps its old address, its solved mark and its memo page."
+ },
+ "modules": [
+  {
+   "id": "tk-trace",
+   "label": "Module T2",
+   "title": "Trace and Data Algebra: Transposes, Traces, Inner Products and Centering",
+   "short": "Trace and data algebra",
+   "group": "01",
+   "splits": [
+    {
+     "unit": "m0-ex-moment",
+     "at": "<p>The same step works for a random vector",
+     "why": "which comes after expectation and covariance have been taught",
+     "label": "Example 0.8, second part <span class=\"bname\">(The expected quadratic form)</span>"
+    }
+   ],
+   "edits": [
+    {
+     "unit": "m0-p-center",
+     "cut_from": "<p>The three points",
+     "cut_to": "</table></div>",
+     "insert_before": "<details class=\"sol\"",
+     "before": "<details class=\"hint\"><summary>Check each operation (open after your first attempt)</summary><div>\n",
+     "after": "\n</div></details>\n"
+    }
+   ]
+  },
+  {
+   "id": "sc-integral",
+   "label": "Module S4",
+   "title": "The Stochastic Integral: Predictable Sums, the Itô Isometry and the Itô Correction",
+   "short": "The stochastic integral",
+   "group": "09"
+  }
+ ]
+}
