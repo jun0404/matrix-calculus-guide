@@ -12,3 +12,7 @@ Finished modules, solved problems and the last reading spot are kept in the brow
 4. In Vercel, Project settings > Environment Variables, add `SUPABASE_URL` (`https://<project>.supabase.co`) and `SUPABASE_ANON_KEY` (the anon or publishable key), then redeploy.
 
 `api/config.js` hands these two public values to the page. Without them the site works as before, with browser storage only. Never put the service role key here.
+
+## Revising the content
+
+The chapters are being rewritten so that a reader can follow every step. The rules, the checks and the progress table are in [`docs/revision-standard.md`](docs/revision-standard.md) and [`docs/revision-progress.md`](docs/revision-progress.md). `tools/` holds the scripts that convert a chapter to editable text and verify a revised chapter before it is published. Neither folder is deployed.
