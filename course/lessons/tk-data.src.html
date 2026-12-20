@@ -1,0 +1,253 @@
+@@id tk-data
+@@src Rebuilt from the Toolkit (old Module 0, Rule 8 and Rounds 7 to 10 of "Columns, rows and sums", Drills 0.77 to 0.106 without 0.93 and 0.104, Drills 0.31, 0.39 and 0.41, the first part of Example 0.8, Problems 0.9 and 0.12). Notation follows the MIT notes.
+@@block
+<p class="lead">This module reads a table of data as a matrix. The rows are data points, the columns are measured features, and the products of Module T1 turn into statements about data: which features move together, how far two data points are from each other, what a linear model predicts and by how much it misses. The module ends by centering a table, the first step of almost every calculation in statistics.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Name the data points and the feature columns of a table, and say what each entry, each column and each piece of ⟦X^TX⟧ and ⟦XX^T⟧ contains.</li>
+<li>Replace a sum over all data points by one inner product with the small matrix ⟦X^TX⟧.</li>
+<li>Compute predictions, residuals and a squared loss, and read ⟦X^Tr⟧ in two ways.</li>
+<li>Recognize the matrix product that is hiding in a sum.</li>
+<li>Write "subtract the mean from every row" as multiplication by one matrix, and use it to compute a total variance.</li>
+</ul>
+</div>
+<div class="box note" id="tk-data-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the seven rules of <a class="ref" href="#tk-products">Module T1</a>, in particular the sum of pieces ⟦X^TX=\sum_ix_ix_i^T⟧ and the diagonal factor in the middle, and from <a class="ref" href="#tk-trace">Module T2</a> the cyclic rule for the trace, the inner product ⟦\ip{A}{B}⟧ of two matrices and the norm ⟦\norm{A}_F⟧.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>What do the two products of a data table contain?</td><td>Rule 8 with its table and its worked example, the first part of Example 0.8, Drills 0.77 to 0.85, Drill 0.31, Problem 0.12</td><td>62 minutes</td></tr>
+<tr><td>2</td><td>What do the products with a vector say about a fit?</td><td>The remark on later uses, the remark on three consequences and its check with numbers, Drills 0.86 to 0.92, Drill 0.39</td><td>60 minutes</td></tr>
+<tr><td>3</td><td>Which matrix product is hiding in this sum?</td><td>Drills 0.94 to 0.99, Drills 0.100 to 0.103, 0.105 and 0.106, the study notes of the workshop, the question generator</td><td>62 minutes</td></tr>
+<tr><td>4</td><td>Is subtracting the mean a matrix multiplication?</td><td>Problem 0.9, Drill 0.41</td><td>69 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> Rule 8 is followed at once by its rounds, as in Module T1. The first part of Example 0.8, Drill 0.31 and Problem 0.12 come from the Toolkit section on algebra facts. They answer the question what the matrix ⟦X^TX⟧ is good for, so they stand next to it in Session 1. Drill 0.39 belongs to the remark on three consequences, whose first statement it checks with numbers. Rounds 9 and 10 run in the reverse direction, from a sum to a product, and come after both forward sessions. Drill 0.41 asks for the covariance of centered points and follows the centering of Session 4. Problem 0.9 is last because it uses every tool of the three Toolkit modules. Three short problems prepare it.</p>
+<p><strong>What waits.</strong> Drill 0.93 uses the backward rule of a network layer and goes to the lesson that proves that rule. Drill 0.104 is about linear dependence and waits, with Drill 0.40, for the module on rank. The second part of Example 0.8 and Drill 0.29 use expectations of random vectors and wait until those have been taught. Two remarks in Session 2 mention rank, gradients and curvature. Those sentences are previews. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=tk-data-s1
+@@title Session 1. What do the two products of a data table contain?
+<h3 id="tk-data-s1">Session 1. What do the two products of a data table contain?</h3>
+<p class="uses">Session plan, 62 minutes: recall 5, two predictions 6, reading 7, worked examples and proofs 6, practice 33, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write Rule 6 for a product ⟦AB⟧ and the formula for ⟦ADB⟧ with a diagonal matrix ⟦D⟧. Then write the three forms of the inner product ⟦\ip{A}{B}⟧.</p>
+<p><strong>A question to answer first.</strong> A table ⟦X⟧ has 1000 rows, one for each data point, and 3 columns, one for each feature. Two products can be formed from it, ⟦X^TX⟧ and ⟦XX^T⟧. Predict: which of the two is small enough to write on a card? And what does entry ⟦(1,2)⟧ of that small matrix compare: two data points or two features?</p>
+<p>By the shape pattern ⟦X^TX⟧ is ⟦(3\times1000)(1000\times3)=3\times3⟧ and ⟦XX^T⟧ is ⟦1000\times1000⟧. The small one is ⟦X^TX⟧. Many people expect its entries to compare data points, because Module T1 wrote it as a sum over data points. They compare features. Entry ⟦(1,2)⟧ is row 1 of ⟦X^T⟧ times column 2 of ⟦X⟧, and row 1 of ⟦X^T⟧ is the first column of ⟦X⟧ written as a row. So the entry is the dot product of the first two feature columns, a sum of 1000 products with one term for each data point. The large matrix ⟦XX^T⟧ is the one whose entries compare data points.</p>
+<p><strong>The decisive idea: one matrix, two descriptions.</strong> Every entry of ⟦X^TX⟧ is ⟦\sum_iX_{ij}X_{ik}⟧. Read with ⟦j⟧ and ⟦k⟧ fixed, this is an inner product of two feature columns. Read with ⟦i⟧ fixed and all ⟦j⟧, ⟦k⟧ at once, the terms number ⟦i⟧ form the outer product ⟦x_ix_i^T⟧ of one data point with itself. The entries of the matrix are indexed by features, and its pieces are indexed by data points. The Toolkit records every reading of this kind in one table.</p>
+{{UNIT:m0-colrow~prose3}}
+{{UNIT:m0-colrow~table1}}
+<p><strong>How to use the table.</strong> Its first four rows describe ⟦X^TX⟧ and the next three describe ⟦XX^T⟧. The last three rows, on ⟦Xw⟧, ⟦X^Tr⟧ and ⟦X^TDX⟧, are the subject of Session 2. The worked example goes through all of them on one small table. Read its first four paragraphs now and its last paragraph in Session 2.</p>
+{{UNIT:m0-colrow~ex8}}
+<p><strong>A second question.</strong> You have a million data points ⟦x_i⟧ in ⟦\R^2⟧, and you need the number ⟦\sum_ix_i^TMx_i⟧ for a hundred different ⟦2\times2⟧ matrices ⟦M⟧. Predict: do you have to go through the million points a hundred times?</p>
+<p>No. One pass is enough. The pass computes the ⟦2\times2⟧ matrix ⟦X^TX=\sum_ix_ix_i^T⟧, and after that each ⟦M⟧ costs four multiplications. The reason is a pair of rules from Module T2: a number is its own trace, and factors rotate inside a trace. The example below carries this out.</p>
+{{UNIT:m0-ex-moment#1}}
+<p><strong>What changes when the data points are stored as columns.</strong> Some texts put each data point in a column. Their data matrix is ⟦Z=X^T⟧, and all roles are exchanged: ⟦ZZ^T⟧ is the sum of the outer products of the data points, and ⟦Z^TZ⟧ holds their inner products. Before you use a formula with a data matrix, check which convention it was written for. In this course the data points are the rows.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> There are four data points in ⟦\R^2⟧. How many numbers do you have to keep in order to compute ⟦\sum_ix_i^TMx_i⟧ later for any ⟦2\times2⟧ matrix ⟦M⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>Three. The sum is ⟦\ip{X^TX}{M}⟧, so the ⟦2\times2⟧ matrix ⟦X^TX⟧ is enough. It is symmetric, so it holds only three different numbers: ⟦\sum_ix_{i1}^2⟧, ⟦\sum_ix_{i1}x_{i2}⟧ and ⟦\sum_ix_{i2}^2⟧. The eight coordinates of the four points are not needed.</p></div></details></div>
+<h4 class="drillh" id="tk-data-s1-practice">Independent practice, about 32 minutes</h4>
+<p class="uses">Order: name the pieces of one table, then its small product by columns, as a sum and by rows, then its large product by entries, by columns and as a sum, then the trace of both. After that one data sum in two ways on two points and on three points. In every drill the data points are the rows of ⟦X⟧.</p>
+{{UNIT:m0-colrow-dr35}}
+{{UNIT:m0-colrow-dr36}}
+{{UNIT:m0-colrow-dr37}}
+{{UNIT:m0-colrow-dr38}}
+{{UNIT:m0-colrow-dr39}}
+{{UNIT:m0-colrow-dr40}}
+{{UNIT:m0-colrow-dr41}}
+{{UNIT:m0-colrow-dr42}}
+{{UNIT:m0-colrow-dr43}}
+{{UNIT:m0-algebra-dr11}}
+{{UNIT:m0-c1}}
+
+@@block i=tk-data-s2
+@@title Session 2. What do the products with a vector say about a fit?
+<h3 id="tk-data-s2">Session 2. What do the products with a vector say about a fit?</h3>
+<p class="uses">Session plan, 60 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 6, practice 35, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> For a data matrix ⟦X⟧ with rows ⟦x_i^T⟧ and columns ⟦c_j⟧, say what entry ⟦(j,k)⟧ of ⟦X^TX⟧ is, and write ⟦X^TX⟧ as a sum over data points.</p>
+<p><strong>The objects.</strong> A linear model has one weight for each feature, collected in ⟦w\in\R^d⟧. Its <strong>prediction</strong> for data point ⟦i⟧ is the number ⟦x_i^Tw⟧, and the vector ⟦Xw\in\R^n⟧ holds all predictions. The observed values are collected in ⟦y\in\R^n⟧. The <strong>residual</strong> is ⟦r=Xw-y⟧, prediction minus observation, with entries ⟦r_i=x_i^Tw-y_i⟧. The <strong>squared loss</strong> is ⟦\tfrac12\norm{r}^2=\tfrac12\sum_ir_i^2⟧, where ⟦\norm{r}^2=r^Tr⟧ is the squared length of a vector.</p>
+<p><strong>A question to answer first.</strong> Take the table of the worked example of Session 1, ⟦X=\begin{pmatrix}1&2\\0&1\\3&-1\end{pmatrix}⟧, and the observations ⟦y=(3,1,7)⟧. One model has the weights ⟦w=(2,1)⟧, another has ⟦w'=(1,1)⟧. The second model predicts two of the three observations exactly. The first predicts only one exactly. Predict: which model has the smaller squared loss?</p>
+<div class="box ex" id="tk-data-ex-fit"><div class="label">Worked example <span class="bname">(two models, their residuals and their losses)</span></div>
+<p><strong>Predictions.</strong> By Rule 2, ⟦Xw=2c_1+c_2=(4,1,5)⟧ and ⟦Xw'=c_1+c_2=(3,1,2)⟧.</p>
+<p><strong>Residuals.</strong> ⟦r=Xw-y=(1,0,-2)⟧ and ⟦r'=Xw'-y=(0,0,-5)⟧.</p>
+<p><strong>Losses.</strong> ⟦\tfrac12\norm{r}^2=\tfrac12(1+0+4)=2.5⟧ and ⟦\tfrac12\norm{r'}^2=\tfrac12\cdot25=12.5⟧.</p>
+<p>The first model has the smaller loss by a factor of five, although it is exact on fewer points. The squared loss does not count how many predictions are exact. It adds the squares of all misses, so one large miss weighs more than several small ones.</p>
+<p><strong>The residual seen from the features.</strong> By Rule 2 for ⟦X^T⟧, whose columns are the data points, ⟦X^Tr=1\,x_1+0\,x_2-2\,x_3=\begin{pmatrix}1\\2\end{pmatrix}-2\begin{pmatrix}3\\-1\end{pmatrix}=\begin{pmatrix}-5\\4\end{pmatrix}⟧. Entry by entry it is ⟦c_1^Tr=1+0-6=-5⟧ and ⟦c_2^Tr=2+0+2=4⟧. Each entry measures how strongly the residual lines up with one feature column.</p>
+</div>
+<p><strong>The decisive idea: the two readings of Session 1, now with a vector.</strong> A vector on the right of ⟦X⟧ combines the feature columns, and each entry of the result belongs to one data point. A vector on the left side, as in ⟦X^Tr⟧, combines the data points, and each entry of the result belongs to one feature. These are the last three rows of the table of Session 1.</p>
+<p><strong>A look ahead, not needed yet.</strong> The box below says where these two products are used later. It speaks of a gradient, of normal equations, of a matrix of second derivatives and of rank. Read these words as names for now. Each is defined and proved in its own module. No task of this session depends on them.</p>
+{{UNIT:m0-colrow~rmk2}}
+<p><strong>The length of a vector of predictions.</strong> For any vector ⟦v\in\R^d⟧ the squared length of ⟦Xv⟧ can be written in three ways. First, ⟦\norm{Xv}^2=(Xv)^T(Xv)=v^TX^TXv⟧, by part 3 of <a class="ref" href="#tk-products-lem-facts">Lemma T1.2</a> and by moving brackets. Second, entry ⟦i⟧ of ⟦Xv⟧ is ⟦x_i^Tv⟧, so ⟦\norm{Xv}^2=\sum_i(x_i^Tv)^2⟧. This is the first statement of the next box. Its second statement is Example 0.8 of Session 1, which the box calls the previous section. Its third statement uses rank and is a preview. The words positive semidefinite in the first statement are the later name for a matrix ⟦G⟧ with ⟦v^TGv\ge0⟧ for every ⟦v⟧.</p>
+{{UNIT:m0-product~rmk3}}
+<p class="uses">The check below uses the matrix ⟦X=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ of the check with two data points in Module T1, for which ⟦X^TX=\begin{pmatrix}10&14\\14&20\end{pmatrix}⟧.</p>
+{{UNIT:m0-product~ex3}}
+<div class="qc"><p><strong>Retrieval question.</strong> In the worked example the residual was ⟦r=(1,0,-2)⟧, with ⟦X^Tr=(-5,4)⟧ and loss 2.5. Suppose every residual is doubled. What are the new ⟦X^Tr⟧ and the new loss?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦X^T(2r)=2X^Tr=(-10,8)⟧, because a number passes through a product. The loss is ⟦\tfrac12\norm{2r}^2=4\cdot\tfrac12\norm{r}^2=10⟧. The product with ⟦X^T⟧ doubles, the squared loss is multiplied by four.</p></div></details></div>
+<h4 class="drillh" id="tk-data-s2-practice">Independent practice, about 33 minutes</h4>
+<p class="uses">Order: predictions in two ways, a sum of data points in two ways, residual and the product with the transposed table, two weighted products, a batch of data points through a layer, the sum of squares in three ways, then two proofs about the loss.</p>
+{{UNIT:m0-colrow-dr44}}
+{{UNIT:m0-colrow-dr45}}
+{{UNIT:m0-colrow-dr46}}
+<p class="uses">Drill 0.89 calls the vector ⟦X^Tr⟧ the gradient of the squared loss. Read the word as a name for now. The first lesson on regression proves that the name is deserved. The drill itself needs only products.</p>
+{{UNIT:m0-colrow-dr47}}
+{{UNIT:m0-colrow-dr48}}
+{{UNIT:m0-colrow-dr49}}
+{{UNIT:m0-colrow-dr50}}
+<p class="uses">Drill 0.39 uses the data matrix of <a class="ref" href="#m0-product-dr7">Drill 0.38</a>, whose rows are ⟦(1,2)⟧, ⟦(0,1)⟧ and ⟦(1,1)⟧.</p>
+{{UNIT:m0-product-dr8}}
+<div class="box exer" id="tk-data-n1"><div class="label">Problem T3.1 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The loss needs only three small tables)</span></div>
+<p class="uses">Skill: expanding a squared length and merging two terms with the scalar transpose rule. About 10 minutes.</p>
+<p>(a) Show that ⟦\norm{Xw-y}^2=w^TX^TXw-2\,w^TX^Ty+y^Ty⟧ for every ⟦X\in\R^{n\times d}⟧, ⟦w\in\R^d⟧ and ⟦y\in\R^n⟧. Say which step uses <a class="ref" href="#thm-scalar-transpose">Theorem 0.2</a>.</p>
+<p>(b) Check the formula on the worked example of this session, with ⟦w=(2,1)⟧ and ⟦y=(3,1,7)⟧.</p>
+<p>(c) A table has a million rows and two columns. After one pass through the data, how many numbers are enough to compute the loss of any ⟦w⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write ⟦\norm{u}^2=u^Tu⟧ with ⟦u=Xw-y⟧ and multiply out. You get four terms.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Two of the four terms are ⟦w^TX^Ty⟧ and ⟦y^TXw⟧. Each is a ⟦1\times1⟧ matrix.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For part (b) you need ⟦X^TX=\begin{pmatrix}10&-1\\-1&6\end{pmatrix}⟧ from Session 1, and ⟦X^Ty=3x_1+x_2+7x_3⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) With ⟦(Xw-y)^T=w^TX^T-y^T⟧,</p>
+⟪\norm{Xw-y}^2=(w^TX^T-y^T)(Xw-y)=w^TX^TXw-w^TX^Ty-y^TXw+y^Ty.⟫
+<p>The number ⟦y^TXw⟧ equals its own transpose ⟦w^TX^Ty⟧. That is the scalar transpose rule, Theorem 0.2. So the two middle terms are equal and merge into ⟦-2\,w^TX^Ty⟧.</p>
+<p>(b) ⟦X^TXw=\begin{pmatrix}10&-1\\-1&6\end{pmatrix}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}19\\4\end{pmatrix}⟧, so ⟦w^TX^TXw=38+4=42⟧. Next ⟦X^Ty=3\begin{pmatrix}1\\2\end{pmatrix}+\begin{pmatrix}0\\1\end{pmatrix}+7\begin{pmatrix}3\\-1\end{pmatrix}=\begin{pmatrix}24\\0\end{pmatrix}⟧, so ⟦w^TX^Ty=48⟧. And ⟦y^Ty=9+1+49=59⟧. The formula gives ⟦42-96+59=5⟧, which is ⟦\norm{r}^2=1+0+4⟧ for the residual ⟦r=(1,0,-2)⟧.</p>
+<p>(c) Six. The matrix ⟦X^TX⟧ is ⟦2\times2⟧ and symmetric, which makes three numbers. The vector ⟦X^Ty⟧ has two entries, and ⟦y^Ty⟧ is one number.</p>
+<p><strong>Why the key move works.</strong> A squared length is a product of a row and a column, so it can be multiplied out like a square of a difference of numbers. Only the order of the factors has to be kept, and the scalar transpose rule repairs the one place where the order differs.</p>
+<p><strong>Typical error.</strong> Writing the middle term as ⟦-2\,X^Ty\,w⟧ or ⟦-2\,y^TX^Tw⟧. Check the shapes: ⟦w^TX^Ty⟧ is ⟦(1\times d)(d\times n)(n\times1)⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="tk-data-n2"><div class="label">Problem T3.2 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A loss with weights)</span></div>
+<p class="uses">Skill: placing a diagonal matrix of weights. About 6 minutes.</p>
+<p>Give the three data points of the worked example the weights ⟦d=(2,1,1)⟧ and let ⟦D=\diag(d)⟧. With the residual ⟦r=(1,0,-2)⟧:</p>
+<p>(a) Compute the weighted sum of squares ⟦\sum_id_ir_i^2⟧ and write it as a product of ⟦r⟧, ⟦D⟧ and ⟦r^T⟧ in the right order.</p>
+<p>(b) Compute ⟦X^TDr⟧ as a sum over data points.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A weighted sum of squares was written with a diagonal matrix in the worked example of <a class="ref" href="#tk-trace-ex-weights">Session 3 of Module T2</a>.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For part (b), ⟦Dr⟧ has the entries ⟦d_ir_i⟧. Then use ⟦X^Tu=\sum_iu_ix_i⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\sum_id_ir_i^2=2\cdot1+1\cdot0+1\cdot4=6⟧, and it equals ⟦r^TDr⟧: a row, the diagonal matrix, a column.</p>
+<p>(b) ⟦Dr=(2,0,-2)⟧, so ⟦X^TDr=2\,x_1+0\,x_2-2\,x_3=\begin{pmatrix}2\\4\end{pmatrix}-\begin{pmatrix}6\\-2\end{pmatrix}=\begin{pmatrix}-4\\6\end{pmatrix}⟧.</p>
+<p><strong>Check.</strong> By features: ⟦c_1^T(Dr)=2+0-6=-4⟧ and ⟦c_2^T(Dr)=4+0+2=6⟧.</p>
+<p><strong>Typical error.</strong> Writing ⟦DX^Tr⟧. The matrix ⟦D⟧ is ⟦3\times3⟧ and weights data points, so it must stand next to the factor whose rows are the data points.</p>
+</div></details>
+</div>
+
+@@block i=tk-data-s3
+@@title Session 3. Which matrix product is hiding in this sum?
+<h3 id="tk-data-s3">Session 3. Which matrix product is hiding in this sum?</h3>
+<p class="uses">Session plan, 62 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 3, practice 40, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write ⟦Xw⟧ as a combination of columns, ⟦X^Tr⟧ as a sum over data points and ⟦X^TDX⟧ as a sum of weighted pieces.</p>
+<p><strong>A question to answer first.</strong> The mean of ⟦n⟧ data points is ⟦\bar x=\tfrac1n(x_1+\dots+x_n)⟧, a vector in ⟦\R^d⟧. Let ⟦\mathbf 1⟧ be the vector of ⟦n⟧ ones. Predict: which of the products ⟦X\mathbf 1⟧ and ⟦X^T\mathbf 1⟧ gives ⟦n\bar x⟧, the sum of the data points?</p>
+<p>The first guess is often ⟦X\mathbf 1⟧, because ⟦X⟧ is the table and its rows are the data points. Check the shapes. ⟦X\mathbf 1⟧ needs a vector of ⟦d⟧ ones and has ⟦n⟧ entries, one for each data point: it adds up each row. The sum of the data points must have ⟦d⟧ entries. It is ⟦X^T\mathbf 1⟧, the combination of the columns of ⟦X^T⟧, which are the data points, with all weights equal to 1. So ⟦\bar x=\tfrac1nX^T\mathbf 1⟧. For the table of Session 2, ⟦X^T\mathbf 1=(1,2)+(0,1)+(3,-1)=(4,2)⟧ and ⟦\bar x=(\tfrac43,\tfrac23)⟧.</p>
+<p><strong>The decisive idea: read the rules from right to left.</strong> Until now a product was given and you wrote it as a sum. In a derivation the sum usually comes first, and the skill is to pack it into matrices. Four steps do it.</p>
+<ol>
+<li>Name the index that is summed, and what kind of object each term is: a number, a vector or a matrix.</li>
+<li>Find the factor that carries the index. The data points ⟦x_i⟧ are the columns of ⟦X^T⟧, and the rows ⟦x_i^T⟧ are the rows of ⟦X⟧.</li>
+<li>A number that depends on the summed index becomes an entry of a vector next to that factor, or a diagonal entry of a matrix between two factors.</li>
+<li>Check the shapes of the product against the kind of object from step 1.</li>
+</ol>
+<div class="box ex" id="tk-data-ex-pack"><div class="label">Worked example <span class="bname">(packing a sum over data points)</span></div>
+<p>Pack ⟦\sum_i(x_i^Tw-y_i)\,x_i⟧ into a product.</p>
+<p><strong>Step 1.</strong> The index is ⟦i⟧, and each term is a number times a vector in ⟦\R^d⟧. The result is a vector in ⟦\R^d⟧.</p>
+<p><strong>Step 2.</strong> The vectors ⟦x_i⟧ are the columns of ⟦X^T⟧, so the sum is ⟦X^T⟧ times a vector of weights.</p>
+<p><strong>Step 3.</strong> The weights are the numbers ⟦x_i^Tw-y_i⟧. They are the entries of ⟦Xw-y⟧.</p>
+<p><strong>Step 4.</strong> The product is ⟦X^T(Xw-y)⟧, of shape ⟦(d\times n)(n\times1)=d\times1⟧, as required.</p>
+<p>With the numbers of Session 2 this is ⟦X^Tr=(-5,4)⟧, found there by adding the three terms.</p>
+</div>
+<p><strong>What changes when the summed number sits between two vectors.</strong> In ⟦\sum_id_i\,x_ix_i^T⟧ each term is a matrix, and the number ⟦d_i⟧ stands between a column and a row that carry the same index. Step 3 then puts it on the diagonal of a matrix between the two factors: ⟦X^T\diag(d)\,X⟧. A vector of weights next to one factor would give the wrong shape.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Each of ⟦n⟧ data points has a weight ⟦p_i⟧, and the weights add up to 1. Write the weighted mean ⟦\sum_ip_ix_i⟧ as a product. What is the shape of each factor?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\sum_ip_ix_i=X^Tp⟧ with ⟦p=(p_1,\dots,p_n)⟧. The factor ⟦X^T⟧ is ⟦d\times n⟧ and ⟦p⟧ is ⟦n\times1⟧. The ordinary mean is the case ⟦p=\tfrac1n\mathbf 1⟧.</p></div></details></div>
+<h4 class="drillh" id="tk-data-s3-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: six sums to pack, from weighted columns to quadratic forms. Then mixed questions: an explanation without arithmetic, a statement with a false twin, two short proofs from the entry formula, one product by every rule, and four claims to judge. The session closes with a proof that packs a sum over pairs of data points.</p>
+{{UNIT:m0-colrow-dr52}}
+{{UNIT:m0-colrow-dr53}}
+{{UNIT:m0-colrow-dr54}}
+{{UNIT:m0-colrow-dr55}}
+{{UNIT:m0-colrow-dr56}}
+{{UNIT:m0-colrow-dr57}}
+<p class="uses">Mixed questions and short proofs. Drill 0.98 above named the singular value decomposition, which is a preview.</p>
+{{UNIT:m0-colrow-dr58}}
+{{UNIT:m0-colrow-dr59}}
+{{UNIT:m0-colrow-dr60}}
+{{UNIT:m0-colrow-dr61}}
+{{UNIT:m0-colrow-dr63}}
+{{UNIT:m0-colrow-dr64}}
+<div class="box exer" id="tk-data-n3"><div class="label">Problem T3.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A sum over all pairs of data points)</span></div>
+<p class="uses">Skill: packing a double sum and rotating factors inside a trace. About 10 minutes.</p>
+<p>Let the rows of ⟦X\in\R^{n\times d}⟧ be the data points ⟦x_i^T⟧.</p>
+<p>(a) Show that ⟦\sum_{i=1}^n\sum_{l=1}^n(x_i^Tx_l)^2=\norm{XX^T}_F^2⟧.</p>
+<p>(b) Show that ⟦\norm{XX^T}_F^2=\norm{X^TX}_F^2⟧.</p>
+<p>(c) Check part (b) for ⟦X=\begin{pmatrix}1&2\\0&1\\3&-1\end{pmatrix}⟧, using the two matrices found in the worked example of Session 1.</p>
+<p>(d) For a million data points in ⟦\R^2⟧, which side of part (b) would you compute, and why?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For part (a): which matrix has the numbers ⟦x_i^Tx_l⟧ as its entries? The squared norm of a matrix is the sum of its squared entries.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For part (b): write ⟦\norm{M}_F^2=\tr(M^TM)⟧ for ⟦M=XX^T⟧, and rotate one factor from the front to the back.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Entry ⟦(i,l)⟧ of ⟦XX^T⟧ is ⟦x_i^Tx_l⟧. The squared norm ⟦\norm{XX^T}_F^2⟧ is the sum of the squares of all entries, which is the double sum.</p>
+<p>(b) The matrix ⟦XX^T⟧ is symmetric, so ⟦\norm{XX^T}_F^2=\tr\big((XX^T)(XX^T)\big)=\tr(XX^TXX^T)⟧. Move the first factor ⟦X⟧ to the back with the cyclic rule: ⟦\tr(X\cdot X^TXX^T)=\tr(X^TXX^T\cdot X)=\tr\big((X^TX)(X^TX)\big)⟧. The matrix ⟦X^TX⟧ is symmetric as well, so this is ⟦\norm{X^TX}_F^2⟧.</p>
+<p>(c) ⟦XX^T=\begin{pmatrix}5&2&1\\2&1&-1\\1&-1&10\end{pmatrix}⟧ has the squared norm ⟦25+4+1+4+1+1+1+1+100=138⟧. And ⟦X^TX=\begin{pmatrix}10&-1\\-1&6\end{pmatrix}⟧ has ⟦100+1+1+36=138⟧.</p>
+<p>(d) The right side. ⟦X^TX⟧ is ⟦2\times2⟧ and is found in one pass through the data. The left side asks for a matrix with a million rows and a million columns.</p>
+<p><strong>Why the key move works.</strong> The trace form of the norm turns a sum of squares into a product of four factors, and inside a trace the factors may rotate. The rotation exchanges the large matrix for the small one.</p>
+<p><strong>Typical error.</strong> Claiming ⟦XX^T=X^TX⟧. The two matrices do not even have the same shape. Only their traces and, by this problem, their norms agree.</p>
+</div></details>
+</div>
+<p><strong>Review notes for Rules 1 to 8.</strong> The box below is the original study guide of the workshop on columns, rows and sums. Its rounds are spread over two modules: Rounds 1 to 6 are in Module T1, Rounds 7 and 8 in Sessions 1 and 2 of this module, and Rounds 9 and 10 in this session. The Toolkit keeps the list of all ten rounds with links.</p>
+{{UNIT:m0-colrow~study1}}
+{{UNIT:m0-colrow~note1}}
+
+@@block i=tk-data-s4
+@@title Session 4. Is subtracting the mean a matrix multiplication?
+<h3 id="tk-data-s4">Session 4. Is subtracting the mean a matrix multiplication?</h3>
+<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 3, practice 47, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the rule that turns ⟦\sum_ix_i^TMx_i⟧ into one inner product, say what ⟦\tr(X^TX)⟧ measures, and write the mean of the data points as a product with ⟦X^T⟧.</p>
+<p><strong>A question to answer first.</strong> Statistics starts almost every calculation by subtracting the mean of the data from every data point. Predict: can "subtract the mean row from every row of ⟦X⟧" be written as one matrix multiplying ⟦X⟧? And if so, what happens when you multiply by that matrix twice?</p>
+<p>This session answers both, on three data points that you can check by hand: ⟦(0,0)⟧, ⟦(2,0)⟧ and ⟦(1,3)⟧. They are the rows of</p>
+⟪X=\begin{pmatrix}0&0\\2&0\\1&3\end{pmatrix}.⟫
+<p><strong>The decisive idea: a row of ones adds the rows.</strong> The vector ⟦e_i⟧ has a 1 in position ⟦i⟧ and zeros elsewhere. The product ⟦e_i^TX⟧ has entries ⟦\sum_k(e_i)_kX_{kj}=X_{ij}⟧, so ⟦e_i^TX=x_i^T⟧: multiplying by ⟦e_i^T⟧ from the left picks out row ⟦i⟧. This is Rule 1 of Module T1, and the sum below is what <a class="ref" href="#m0-colrow-dr6">Drill 0.48</a> found with numbers. The all-ones vector is ⟦\mathbf 1=e_1+\dots+e_n⟧. Therefore</p>
+⟪\mathbf 1^TX=\sum_{i=1}^ne_i^TX=\sum_{i=1}^nx_i^T.⟫
+<p>A row of ones on the left adds up the rows. Dividing by ⟦n⟧ gives the mean row ⟦\bar x^T⟧. The three problems below make each step concrete before the main problem puts them together.</p>
+<div class="box exer" id="tk-data-n4"><div class="label">Problem T3.4 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A row of ones adds the rows)</span></div>
+<p class="uses">Skill: reading ⟦\mathbf 1^TX⟧ as a row sum. About 4 minutes.</p>
+<p>For the matrix ⟦X⟧ above, compute ⟦e_2^TX⟧ and ⟦\mathbf 1^TX⟧ by matrix multiplication. Then find the mean row ⟦\bar x^T⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦e_2^T=(0,1,0)⟧ and ⟦\mathbf 1^T=(1,1,1)⟧. Multiply each row vector into the two columns of ⟦X⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦e_2^TX=(0\cdot0+1\cdot2+0\cdot1,\ 0\cdot0+1\cdot0+0\cdot3)=(2,0)⟧, which is row 2.</p>
+<p>⟦\mathbf 1^TX=(0+2+1,\ 0+0+3)=(3,3)⟧, the sum of the three rows. The mean row is ⟦\bar x^T=\tfrac13(3,3)=(1,1)⟧.</p>
+<p><strong>Check.</strong> The result has one row and two columns, the shape of a single data point.</p>
+</div></details>
+</div>
+<div class="box exer" id="tk-data-n5"><div class="label">Problem T3.5 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A column of ones repeats a row)</span></div>
+<p class="uses">Skill: reading ⟦\mathbf 1\,\bar x^T⟧ as a repeated row. About 5 minutes.</p>
+<p>With ⟦\bar x^T=(1,1)⟧, write out the ⟦3\times2⟧ matrix ⟦\mathbf 1\,\bar x^T⟧. Then compute ⟦\tfrac13\mathbf 1\mathbf 1^TX⟧ by grouping it as ⟦\mathbf 1\big(\tfrac13\mathbf 1^TX\big)⟧, and compare.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A column times a row is an outer product: entry ⟦(i,j)⟧ is entry ⟦i⟧ of the column times entry ⟦j⟧ of the row.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Problem T3.4 already gave ⟦\tfrac13\mathbf 1^TX=\bar x^T⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>Every entry of the column is 1, so every row of the outer product is ⟦\bar x^T⟧: ⟦\mathbf 1\,\bar x^T=\begin{pmatrix}1&1\\1&1\\1&1\end{pmatrix}⟧.</p>
+<p>By associativity ⟦\tfrac13\mathbf 1\mathbf 1^TX=\mathbf 1\big(\tfrac13\mathbf 1^TX\big)=\mathbf 1\,\bar x^T⟧, the same matrix.</p>
+<p><strong>Why group it this way.</strong> Computing ⟦\mathbf 1\mathbf 1^T⟧ first would build a ⟦3\times3⟧ matrix of ones and then multiply. Grouping from the right uses the row sum that is already known and never forms that matrix.</p>
+</div></details>
+</div>
+<div class="box exer" id="tk-data-n6"><div class="label">Problem T3.6 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Centered columns add up to zero)</span></div>
+<p class="uses">Skill: centering a data table and checking it. About 6 minutes.</p>
+<p>Compute ⟦X-\mathbf 1\,\bar x^T⟧ for the three points. Check that each of its two columns adds up to zero. Then explain, without numbers, why this must happen for every data matrix.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Subtract the row ⟦(1,1)⟧ from each row of ⟦X⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For the explanation, multiply ⟦X-\mathbf 1\,\bar x^T⟧ from the left by ⟦\mathbf 1^T⟧, which adds the rows, and use ⟦\mathbf 1^T\mathbf 1=n⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦X-\mathbf 1\,\bar x^T=\begin{pmatrix}-1&-1\\1&-1\\0&2\end{pmatrix}⟧. The column sums are ⟦-1+1+0=0⟧ and ⟦-1-1+2=0⟧.</p>
+<p><strong>In general.</strong> The column sums are the entries of ⟦\mathbf 1^T(X-\mathbf 1\,\bar x^T)=\mathbf 1^TX-(\mathbf 1^T\mathbf 1)\,\bar x^T=n\bar x^T-n\bar x^T=0⟧. The first term is ⟦n\bar x^T⟧ by the row-sum rule, and ⟦\mathbf 1^T\mathbf 1=n⟧ because it adds ⟦n⟧ ones.</p>
+<p><strong>Typical error.</strong> Replacing ⟦\mathbf 1^TX⟧ by ⟦\bar x^T⟧. The row of ones gives the sum of the rows, which is ⟦n⟧ times the mean.</p>
+</div></details>
+</div>
+<p><strong>Now the main problem.</strong> Work parts (a) to (c) on paper before you open anything. The table of numbers that belonged to the statement is folded under "Check each operation". Open it after your first attempt and compare line by line.</p>
+{{UNIT:m0-p-center}}
+<h4 id="tk-data-s4-map">After the problem: what the centering matrix does as a map</h4>
+<p>The solution showed ⟦C^T=C⟧ and ⟦C^2=C⟧. Two more facts describe ⟦C=I-\tfrac1n\mathbf 1\mathbf 1^T⟧ completely as a map on vectors ⟦v\in\R^n⟧. Note first what it does to one vector: ⟦Cv=v-\bar v\,\mathbf 1⟧, where ⟦\bar v=\tfrac1n\mathbf 1^Tv⟧ is the mean of the entries of ⟦v⟧. So ⟦C⟧ subtracts from every entry the mean of all entries.</p>
+<div class="box thm" id="tk-data-prop-c"><div class="label">Proposition T3.1 <span class="bname">(Kernel and range of the centering matrix)</span></div>
+<p>Let ⟦C=I-\tfrac1n\mathbf 1\mathbf 1^T⟧. Then ⟦Cv=0⟧ exactly when ⟦v⟧ is a multiple of ⟦\mathbf 1⟧, and a vector ⟦w⟧ has the form ⟦w=Cv⟧ exactly when its entries add up to zero. For such ⟦w⟧, ⟦Cw=w⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<ol>
+<li><strong>Kernel.</strong> If ⟦Cv=0⟧ then ⟦v=\bar v\,\mathbf 1⟧, a multiple of ⟦\mathbf 1⟧. In the other direction, ⟦C\mathbf 1=\mathbf 1-\tfrac1n\mathbf 1(\mathbf 1^T\mathbf 1)=\mathbf 1-\mathbf 1=0⟧, because ⟦\mathbf 1^T\mathbf 1=n⟧, so every multiple of ⟦\mathbf 1⟧ is sent to zero.</li>
+<li><strong>Every output adds up to zero.</strong> ⟦\mathbf 1^TCv=\mathbf 1^Tv-\tfrac1n(\mathbf 1^T\mathbf 1)(\mathbf 1^Tv)=\mathbf 1^Tv-\mathbf 1^Tv=0⟧.</li>
+<li><strong>Every vector that adds up to zero is an output.</strong> If ⟦\mathbf 1^Tw=0⟧ then ⟦Cw=w-\tfrac1n\mathbf 1(\mathbf 1^Tw)=w⟧. So ⟦w⟧ is the output for the input ⟦w⟧ itself.</li>
+</ol>
+<p>Step 1 uses only the formula ⟦Cv=v-\bar v\,\mathbf 1⟧. Steps 2 and 3 use only ⟦\mathbf 1^T\mathbf 1=n⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>What the proposition explains.</strong> The constant vectors, a line in ⟦\R^n⟧, are erased. The vectors with entry sum zero, a space of dimension ⟦n-1⟧, are left untouched. That is why centering twice changes nothing: after the first pass every column already adds up to zero, and such a column is left as it is. With the three points, the first column ⟦(0,2,1)⟧ has mean 1 and becomes ⟦(-1,1,0)⟧. The second column ⟦(0,0,3)⟧ has mean 1 and becomes ⟦(-1,-1,2)⟧. Both results add up to zero.</p>
+<p><strong>Why two different answers for the variance are both right.</strong> The centered table has scatter matrix ⟦(CX)^T(CX)=\begin{pmatrix}2&0\\0&6\end{pmatrix}⟧, whose trace 8 is the sum of the squared lengths of the three centered points, ⟦2+2+4⟧. Dividing by the number of points, 3, gives the total variance ⟦8/3⟧ of these three points as they are. Dividing by ⟦n-1=2⟧ gives 4. The second divisor is used when the points are a sample and the goal is to estimate the variance of the source they came from. The proposition shows where the ⟦n-1⟧ comes from: after centering, a column can no longer be any vector in ⟦\R^n⟧, only one of the ⟦n-1⟧ dimensional space of vectors that add up to zero. The statistics modules make this precise.</p>
+<p><strong>A name for the divided matrix.</strong> For a centered table ⟦X⟧, the matrix ⟦\tfrac1nX^TX⟧ is called the <strong>sample covariance</strong> of the data, here with the divisor ⟦n⟧. For the three centered points of this session it is ⟦\tfrac13\begin{pmatrix}2&0\\0&6\end{pmatrix}⟧. Its diagonal entries are the variances of the two features, and its trace ⟦8/3⟧ is the total variance found above. The drill below computes one more, for points that are already centered.</p>
+{{UNIT:m0-product-dr10}}
+<p><strong>Where this calculation returns.</strong> The matrix ⟦\diag(2,6)⟧ is used again when principal components are introduced in <a class="ref" href="#lsp-ex-pca">the first example of principal component analysis</a>: its two diagonal entries are the amounts of spread along the two coordinate directions. That is a preview. Nothing in this module depends on it.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A table has 5 rows. What is ⟦C\mathbf 1⟧, and what is the dimension of the space of vectors that ⟦C⟧ leaves unchanged?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦C\mathbf 1=0⟧: a constant column has nothing left after its mean is subtracted. The vectors left unchanged are those whose five entries add up to zero, a space of dimension ⟦5-1=4⟧.</p></div></details></div>

@@ -17,8 +17,15 @@
   {
    "id": "tk-trace",
    "label": "Module T2",
-   "title": "Trace and Data Algebra: Transposes, Traces, Inner Products and Centering",
-   "short": "Trace and data algebra",
+   "title": "Trace and Inner Products of Matrices: Cyclic Rule, Frobenius Inner Product, Elementwise Products and Orthogonal Parts",
+   "short": "Trace and inner products",
+   "group": "01"
+  },
+  {
+   "id": "tk-data",
+   "label": "Module T3",
+   "title": "Data Tables: Gram Matrices, Sums over Data Points, a First Fit and Centering",
+   "short": "Data tables",
    "group": "01",
    "splits": [
     {

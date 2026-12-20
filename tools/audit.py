@@ -56,6 +56,7 @@ def toolkit_rule(u):
         d = int(m.group(1))
         if d == 93: return '03', 'gradient lesson (gradient-dependent step)'
         if d == 40: return '02', 'matrix products, placed after rank'
+        if d == 104: return '02', 'with linear dependence, in the module on rank'
         if d in (39, 41): return '01', 'Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering'
         if d == 42: return '01', 'trace and data algebra, session 1, after the cyclic rule that its solution uses'
         if 1 <= d <= 20: return '03', 'symbols introduced at first use (finite change, linear map, action, gradient)'

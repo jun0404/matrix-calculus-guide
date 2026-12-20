@@ -12,27 +12,33 @@ every batch.
 | Audit before the revision | `course/reports/audit.md` | generated |
 | Prerequisite graph | `course/prereq-graph.json` (references, split into statement and solution, classified as earlier, later, same module) | generated |
 | Module T1, Matrix products by hand (group 01) | `course/lessons/tk-products.src.html`, 75 original units moved from the Toolkit (Rules 1 to 7 with proofs and worked examples, the four readings, the data matrix remark, Drills 0.32 to 0.38 and 0.43 to 0.76, study notes), 2 new definitions, 1 new lemma with proof (brackets, sums, transposes), 3 new problems, 3 new figures, a copy of the question generator | build, preservation, formulas, browser test, figures checked by eye at 1100 and 390 pixels |
-| Module T2, Trace and data algebra (group 01) | `course/lessons/tk-trace.src.html`, 36 original units moved from the Toolkit (Drill 0.42 added in session 1, after the cyclic rule that its solution uses), 4 new problems, 1 new definition, 1 new proposition with proof. Now rests on T1 by links. | build, preservation, formulas, browser test |
+| Module T2, Trace and inner products of matrices (group 01) | `course/lessons/tk-trace.src.html`, rebuilt: 30 original units from the Toolkit (Theorems 0.2, 0.3, 0.6, 0.10, Definitions 0.4, 0.9, Corollary 0.7, Example 0.5, Drills 0.21 to 0.28, 0.30, 0.42, Problems 0.2, 0.3, 0.13, 0.15, 0.11, study notes), 2 new lemmas with proofs (trace of a sum and a transpose, the inner product as a dot product with the squared norm of a sum), 3 new definitions, 1 worked example, 6 new problems. Session 4 is the orthogonal decomposition, Problem 0.15 before Problem 0.11. | build, preservation, formulas, browser test, all four sessions in range |
+| Module T3, Data tables (group 01) | `course/lessons/tk-data.src.html`, 46 original units from the Toolkit (Rule 8 with table and worked example, Rounds 7 to 10 without Drills 0.93 and 0.104, Drills 0.31, 0.39, 0.41, first part of Example 0.8, Problems 0.12 and 0.9, both remarks, study notes and generator of the workshop), 2 worked examples (a first fit with prediction, residual and squared loss, packing a sum), 6 new problems, 1 proposition with proof. The centering session came from the old T2. | build, preservation, formulas, browser test, all four sessions in range |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes | generated, 7 of 18 sessions and 2 of 5 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 13 of 22 sessions and 4 of 6 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
-1. **Rebalance T2 with the orthogonal decomposition sequence.** Sessions 1 and 2 of T2 are estimated at 43 and 49
-   minutes. Place Problem 0.15 before Problem 0.11 there (split one matrix, predict which pieces are orthogonal, prove
-   uniqueness and the norm identity). Problem 0.15 needs the Frobenius norm of session 2 and Theorem 0.2 of session 1.
-   Problem 0.11 needs Theorem 0.6. Recalibrate the stars of Problem 0.11 from its actual proof burden, with a change record.
-2. **T3, Gram matrices and data sums** (Rule 8 with its table and worked example, Rounds 7 to 10: Drills 0.77 to 0.106
-   without 0.93, Drills 0.39 and 0.41, the remark on three consequences with its check, the remark on later uses).
-   It comes after T2 because it uses the trace (Drill 0.85), the Frobenius norm and centering (Drill 0.41). The rank
-   statements in it are previews until rank is taught. Drill 0.93 goes to the gradient lesson. Drill 0.40 waits for rank.
-3. The rest of group 01 (diagnostic and proof skills, rank, inner products, projections, real sequences, completeness,
-   compactness), then the groups in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any
-   further use of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
+The Toolkit part of group 01 is placed (T1, T2, T3). Still in the old Toolkit and waiting for their lessons:
+Drill 0.40 and Drill 0.104 (rank and linear dependence), Drill 0.93 (backward rule of a layer), Drill 0.29 and the
+second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
+proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.14).
+
+1. **Diagnostic and proof skills** (new bridge, first module after Start here): quantifiers, sums and indices, functions,
+   sets, direct proof, contradiction, induction, each with a repair lesson. T1 already relies on sums with indices and
+   on proofs that compare entries.
+2. **Rank** (new bridge): combinations, span, linear dependence, column space, rank, rank of a product. Takes Drill 0.40
+   and Drill 0.104, proves that Definition T1.3 agrees with the general definition, and turns the rank previews of T1
+   and T3 into links.
+3. **Inner products, elementary norms, orthogonality, projections** (new bridge). Must return to the centering matrix
+   of T3 as a projection and to the orthogonal split of T2.
+4. **Real sequences, completeness, compactness** (new bridge), before the spectral existence proofs of group 02.
+5. Then group 02 in the order of the brief. M1 to M3 before any further use of M4. S1 to S3 before any further use
+   of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
 
 ## Open dependencies of the finished modules
 
@@ -40,9 +46,15 @@ every batch.
   is used in T1 only for a column times a row, Definition T1.3), to `m2-cost`, to the derivative modules and to
   Problem 0.9 in T2. The round captions, the generator and the study notes of the workshop stay in the old Toolkit,
   which is the complete ordered view of the workshop. T1 carries a second copy of the generator.
-- T2 needs T1 (matrix products, the vectors `e_i`, Lemma T1.2, the sum of outer products). T2 refers forward, as previews only, to the derivative modules,
-  to expectation (second part of Example 0.8, Drill 0.29, both still in the old Toolkit) and to PCA (`lsp-ex-pca`).
-  When Module 1 is rebuilt, its PCA example must reuse the scatter matrix diag(2,6) of Problem 0.9.
+- T2 needs T1 (matrix products, the vectors `e_i`, Lemma T1.2, diagonal factors, the inverse as defined in T1). It refers
+  forward, as previews only, to the derivative modules, to eigenvalues (Problem T2.2), to `lpd-products` (Problem T2.6)
+  and to Modules 8 and 14 (solution of Problem 0.11). Drill 0.29 and the second part of Example 0.8 stay in the old
+  Toolkit until expectation is taught. The stars of Problem 0.11 are unchanged.
+- T3 needs T1 and T2. It refers forward, as previews only, to regression (the word gradient in Drill 0.89 and in the
+  remark on later uses), to rank, to positive semidefinite matrices, to the singular value decomposition (Drill 0.98)
+  and to PCA (`lsp-ex-pca`). When Module 1 is rebuilt, its PCA example must reuse the scatter matrix diag(2,6) of
+  Problem 0.9. The first regression lesson must prove that X^T r is the gradient of the squared loss and should reuse
+  the worked example of T3 session 2 (X, y = (3,1,7), w = (2,1)).
 - M4 needs M3 (integral of nonnegative functions, monotone convergence) and the analysis bridge (lower and upper limits).
   Problem 19.6 stays in old Module 19 until the estimators of that module are rebuilt. M6 must prove the version of
   Theorem M4.5 for convergence in probability and the converse.
@@ -58,10 +70,10 @@ every batch.
 - The source locator in S4 for the density of step processes (Øksendal, sixth edition, Section 3.1, Steps 1 to 3)
   was written from memory and has not been checked against the book.
 - The time estimates are computed from length and type by `tools/workload.py`. They are editorial, not measured.
-  The session plans printed in T1 and T2 now state these computed times. Exceptions that are not yet resolved:
-  T2 sessions 1 and 2 (43 and 49 minutes, see next unit 1). M4 sessions 1 to 3 (36, 44, 49) and session 4 (87).
-  S4 sessions 1, 2 and 4 (45, 52, 57), session 3 (89) and the laboratory (50). R1 is one lesson of 70 minutes and
-  becomes part of a module when group 10 is rebuilt. The plans printed inside M4 and S4 still show the earlier
+  The session plans printed in T1, T2 and T3 state these computed times, and all twelve sessions are in range.
+  Exceptions that are not yet resolved: M4 sessions 1 to 3 (36, 44, 49) and session 4 (87). S4 sessions 1, 2 and 4
+  (45, 52, 57), session 3 (89) and the laboratory (50). R1 is one lesson of 70 minutes and becomes part of a module
+  when group 10 is rebuilt. The plans printed inside M4 and S4 still show the earlier
   hand-set times. The rule counts a proof at twice its reading time with a minimum of 3 minutes. That is too low
   for the long proofs of M4 and S4, so their sessions need a manual check before they are rebalanced.
 - The prerequisite graph is built from links. It does not yet see a dependency that is not linked. The item-level

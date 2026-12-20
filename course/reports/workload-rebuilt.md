@@ -7,12 +7,16 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Module T1 | Session 1. What does a vector next to a matrix do? | 1994 | 13 | 19 | 13 (6) | 8 (1) | 13 | **66** | 66 | yes |
 | Module T1 | Session 2. Where do the columns and rows of a product come from? | 1896 | 8 | 12 | 28 (13) | 10 (1) | 15 | **74** | 74 | yes |
-| Module T1 | Session 3. Can a product be taken apart into simple pieces? | 2012 | 10 | 9 | 20 (9) | 15 (1) | 18 | **72** | 72 | yes |
-| Module T1 | Session 4. How do you read one entry of a long product? | 1934 | 12 | 12 | 28 (13) | 0 (0) | 15 | **67** | 67 | yes |
-| Module T2 | Session 1. When may factors change places? | 781 | 4 | 6 | 13 (6) | 10 (1) | 10 | **43** | 43 | no |
-| Module T2 | Session 2. What is the inner product of two matrices? | 865 | 4 | 9 | 6 (3) | 14 (2) | 15 | **49** | 49 | no |
-| Module T2 | Session 3. Does a sum over data need the data points? | 862 | 4 | 6 | 4 (2) | 30 (2) | 17 | **61** | 61 | yes |
-| Module T2 | Session 4. Is subtracting the mean a matrix multiplication? | 1668 | 5 | 3 | 0 (0) | 43 (4) | 15 | **66** | 66 | yes |
+| Module T1 | Session 3. Can a product be taken apart into simple pieces? | 2013 | 10 | 9 | 20 (9) | 15 (1) | 18 | **72** | 72 | yes |
+| Module T1 | Session 4. How do you read one entry of a long product? | 1928 | 12 | 12 | 28 (13) | 0 (0) | 15 | **67** | 67 | yes |
+| Module T2 | Session 1. When may factors change places? | 1301 | 5 | 9 | 13 (6) | 25 (3) | 10 | **62** | 62 | yes |
+| Module T2 | Session 2. What is the inner product of two matrices? | 1253 | 6 | 12 | 6 (3) | 20 (3) | 17 | **61** | 61 | yes |
+| Module T2 | Session 3. What does multiplying entry by entry do? | 1291 | 6 | 6 | 2 (1) | 34 (3) | 15 | **63** | 63 | yes |
+| Module T2 | Session 4. Which parts of a matrix stand at a right angle? | 800 | 4 | 0 | 0 (0) | 45 (2) | 15 | **64** | 64 | yes |
+| Module T3 | Session 1. What do the two products of a data table contain? | 1370 | 7 | 6 | 22 (10) | 10 (1) | 18 | **62** | 62 | yes |
+| Module T3 | Session 2. What do the products with a vector say about a fit? | 1581 | 6 | 6 | 17 (8) | 16 (2) | 15 | **60** | 60 | yes |
+| Module T3 | Session 3. Which matrix product is hiding in this sum? | 1731 | 6 | 3 | 28 (12) | 10 (1) | 15 | **62** | 62 | yes |
+| Module T3 | Session 4. Is subtracting the mean a matrix multiplication? | 1777 | 6 | 3 | 2 (1) | 43 (4) | 15 | **69** | 69 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -29,17 +33,16 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module | Title | Opening page | Total minutes | In range |
 |---|---|---|---|---|
 | Module T1 | Matrix products by hand | 5 | **283** | yes |
-| Module T2 | Trace and data algebra | 3 | **222** | no |
+| Module T2 | Trace and inner products | 4 | **254** | yes |
+| Module T3 | Data tables | 4 | **257** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 7 of 18. Modules in range: 2 of 5.
+Sessions in range: 13 of 22. Modules in range: 4 of 6.
 
 ## Exceptions to review
 
-- Module T2, Session 1. When may factors change places?: 43 minutes
-- Module T2, Session 2. What is the inner product of two matrices?: 49 minutes
 - Module M4, Session 1. Which inequality always holds?: 36 minutes
 - Module M4, Session 1. Which inequality always holds?: the lesson states 60 minutes, the estimate is 36
 - Module M4, Session 2. What stops the spike?: 44 minutes

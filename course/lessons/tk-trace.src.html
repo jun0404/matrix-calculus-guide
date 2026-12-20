@@ -1,35 +1,45 @@
 @@id tk-trace
-@@src Rebuilt from the Toolkit (old Module 0, section "Four algebra facts that do most of the work", Drills 0.21 to 0.31, Problems 0.2, 0.3, 0.9, 0.12, 0.13). Notation follows the MIT notes.
+@@src Rebuilt from the Toolkit (old Module 0, section "Four algebra facts that do most of the work", Drills 0.21 to 0.28, 0.30 and 0.42, Problems 0.2, 0.3, 0.11, 0.13 and 0.15). Notation follows the MIT notes.
 @@block
-<p class="lead">This module teaches four small rules about transposes, traces and sums of entries. Each rule is one line long, and each is proved here. Together they let you rewrite a calculation about a whole table of data as one short matrix expression, and that is how every later module handles data. The module ends by centering a data table, which is the first step of the variance and covariance calculations of statistics.</p>
+<p class="lead">This module teaches the small rules about transposes, traces and sums of entries that every later calculation with matrices uses. Each rule is one line long, and each is proved here. The trace turns a square matrix into a number. The inner product turns two matrices of the same shape into a number. The last session uses both to cut a square matrix into two parts that stand at a right angle.</p>
 <div class="box goal"><div class="label">In this module</div>
 <ul>
 <li>Use the fact that a number equals its own transpose to merge two terms into one.</li>
 <li>Rotate factors inside a trace, and know which reorderings are not allowed.</li>
-<li>Compute the inner product of two matrices in three ways, and move a factor from one side to the other.</li>
-<li>Replace a sum over data points by one inner product with ⟦X^TX⟧.</li>
-<li>Write "subtract the mean from every row" as multiplication by one matrix, and use it to compute a total variance.</li>
+<li>Compute the inner product of two matrices in three ways, move a factor from one side to the other, and expand the squared norm of a sum.</li>
+<li>Multiply entry by entry, and translate between elementwise products and diagonal matrices.</li>
+<li>Split a square matrix into its symmetric and antisymmetric parts, and prove that the two parts are orthogonal.</li>
 </ul>
 </div>
 <div class="box note" id="tk-trace-plan"><div class="label">Four sessions and what they need</div>
-<p><strong>Before you start</strong> you should be able to multiply two matrices by hand, take a transpose, and use the vectors ⟦e_i⟧ that have a 1 in position ⟦i⟧ and zeros elsewhere. You should also know that ⟦X^TX=\sum_ix_ix_i^T⟧ when the rows of ⟦X⟧ are ⟦x_1^T,\dots,x_n^T⟧. All of this is taught in <a class="ref" href="#tk-products">Module T1</a>, which comes just before this one in the revised order.</p>
+<p><strong>Before you start</strong> you should be able to multiply two matrices by hand, take a transpose, use the vectors ⟦e_i⟧ that have a 1 in position ⟦i⟧ and zeros elsewhere, and scale rows or columns with a diagonal matrix. All of this is taught in <a class="ref" href="#tk-products">Module T1</a>, which comes just before this one in the revised order.</p>
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
-<tr><td>1</td><td>When may factors change places?</td><td>Theorem 0.2, Theorem 0.3, Drills 0.21, 0.23, 0.24, 0.25, 0.42, 0.26, Problem 0.2</td><td>43 minutes</td></tr>
-<tr><td>2</td><td>What is the inner product of two matrices?</td><td>Definition 0.4, Example 0.5, Theorem 0.6, Corollary 0.7, Drills 0.22, 0.27, 0.28, Problem 0.3</td><td>49 minutes</td></tr>
-<tr><td>3</td><td>Does a sum over data need the data points?</td><td>Example 0.8 (first part), Definition 0.9, Theorem 0.10, Drills 0.31, 0.30, Problems 0.12, 0.13, study notes</td><td>61 minutes</td></tr>
-<tr><td>4</td><td>Is subtracting the mean a matrix multiplication?</td><td>Problem 0.9</td><td>66 minutes</td></tr>
+<tr><td>1</td><td>When may factors change places?</td><td>Theorem 0.2, Theorem 0.3, Drills 0.21, 0.23, 0.24, 0.25, 0.42, 0.26, Problem 0.2</td><td>62 minutes</td></tr>
+<tr><td>2</td><td>What is the inner product of two matrices?</td><td>Definition 0.4, Example 0.5, the quick check, Theorem 0.6, Corollary 0.7, Drills 0.22, 0.27, 0.28, Problem 0.3</td><td>61 minutes</td></tr>
+<tr><td>3</td><td>What does multiplying entry by entry do?</td><td>Definition 0.9, Theorem 0.10, Drill 0.30, Problem 0.13, study notes</td><td>63 minutes</td></tr>
+<tr><td>4</td><td>Which parts of a matrix stand at a right angle?</td><td>Problem 0.15, Problem 0.11</td><td>64 minutes</td></tr>
 </table></div>
-<p><strong>Why this order.</strong> Problem 0.2 follows the cyclic rule at once, because it shows the limit of the rule while the rule is fresh. Drill 0.42 comes from the Toolkit section on matrix products. Its solution uses the cyclic rule, so it is placed here, right after the drill on rectangular factors. Problem 0.3 needs the stacking of columns, which is defined just before it. Problems 0.12 and 0.13 come after the two ideas they use, data sums and elementwise products. Problem 0.9 is last because it uses every rule of the module. Three short new problems prepare it. Drill 0.29 and the second part of Example 0.8 use expectations of random vectors, so they wait until expectation and covariance have been taught. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+<p><strong>Why this order.</strong> Problem 0.2 follows the cyclic rule at once, because it shows the limit of the rule while the rule is fresh. Drill 0.42 comes from the Toolkit section on matrix products. Its solution uses the cyclic rule, so it is placed here, right after the drill on rectangular factors. Problem 0.3 needs the stacking of columns, which is defined just before it. The quick check stood after the elementwise identities in the Toolkit. It is a statement about the symmetry of the inner product, so it now follows that statement. Problem 0.13 is about elementwise products of matrices, which are defined in Session 3 before it. Problem 0.15 comes before Problem 0.11: first you split one matrix with numbers and see that the squared norms add up, then you prove that this always happens.</p>
+<p><strong>What is new.</strong> Two short lemmas state and prove facts that the Toolkit used without comment: the trace of a sum or of a transpose, and the rules that make the inner product behave like a dot product. Six new problems use them. Two of them show what the cyclic rule excludes and what it preserves. The others prepare the right angle of Session 4 and connect elementwise products with the outer products of Module T1.</p>
+<p><strong>What waits or lives elsewhere.</strong> The sums over data points (the first part of Example 0.8, Drill 0.31, Problem 0.12) and the centering of a data table (Problem 0.9) are in <a class="ref" href="#tk-data">Module T3</a> on data tables. Drill 0.29 and the second part of Example 0.8 use expectations of random vectors, so they wait until expectation and covariance have been taught. The times are editorial estimates from the length and kind of each item, not measurements.</p>
 </div>
 
 @@block i=tk-trace-s1
 @@title Session 1. When may factors change places?
 <h3 id="tk-trace-s1">Session 1. When may factors change places?</h3>
-<p class="uses">Session plan, 43 minutes: one prediction 3, reading 4, worked examples and proofs 6, practice 25, correction 5.</p>
+<p class="uses">Session plan, 62 minutes: one prediction 3, reading 5, worked examples and proofs 9, practice 40, correction 5.</p>
 <p><strong>A question to answer first.</strong> Take ⟦A=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&1\\0&0\end{pmatrix}⟧. You know that ⟦AB⟧ and ⟦BA⟧ are usually different matrices. Before computing, decide: is the sum of the diagonal entries of ⟦AB⟧ different from that of ⟦BA⟧?</p>
 <p>Now compute. ⟦AB=\begin{pmatrix}0&1\\0&3\end{pmatrix}⟧ and ⟦BA=\begin{pmatrix}3&4\\0&0\end{pmatrix}⟧. The matrices differ in every row, yet both diagonals add up to 3. This session explains why that had to happen, and where the freedom ends.</p>
 <p><strong>The objects.</strong> The <strong>trace</strong> ⟦\tr M⟧ of a square matrix ⟦M⟧ is the sum of its diagonal entries. A ⟦1\times1⟧ matrix is a single number. Vectors are columns, so for two vectors ⟦a⟧ and ⟦c⟧ of the same length ⟦a^Tc⟧ is a ⟦1\times1⟧ matrix, a number.</p>
+<div class="box thm" id="tk-trace-lem-tr"><div class="label">Lemma T2.1 <span class="bname">(The trace of a sum, a multiple and a transpose)</span></div>
+<p>For square matrices ⟦A⟧ and ⟦B⟧ of the same size and a number ⟦c⟧,</p>
+⟪\tr(A+B)=\tr A+\tr B,\qquad\tr(cA)=c\,\tr A,\qquad\tr(A^T)=\tr A.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The diagonal entries of ⟦A+B⟧ are the numbers ⟦A_{ii}+B_{ii}⟧, and those of ⟦cA⟧ are ⟦cA_{ii}⟧. Adding them up gives the first two identities. For the third, ⟦(A^T)_{ii}=A_{ii}⟧: a transpose moves every entry except those on the diagonal. <span class="qed">∎</span></p>
+</div>
+<p>The lemma is used below without mention, for example whenever a trace of a difference is split into two traces.</p>
 <p><strong>The first rule and its idea.</strong> Transposing a ⟦1\times1⟧ matrix changes nothing. So whenever a product of matrices comes out as a single number, you may transpose the whole product. Transposing a product reverses the order of its factors and transposes each one (<a class="ref" href="#tk-products-lem-facts">Lemma T1.2</a>, part 3). That is the entire proof of the next theorem.</p>
 {{UNIT:thm-scalar-transpose+proof}}
 <p><strong>A look ahead, not needed yet.</strong> In the paragraph below a vector is called ⟦dx⟧. For now read ⟦dx⟧ as the name of an ordinary vector. The derivative modules explain the name. The algebra is all that matters here: two terms that look different are the same number, so they can be added.</p>
@@ -40,8 +50,8 @@
 <p><strong>What changes with three factors.</strong> The rule moves one block from the front to the back. With three factors that gives ⟦\tr(ABC)=\tr(BCA)=\tr(CAB)⟧, the three rotations. It does not give ⟦\tr(ACB)⟧, which exchanges two neighbors. Problem 0.2 below shows with numbers that this last trace can be different.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> ⟦A⟧, ⟦B⟧, ⟦C⟧ and ⟦D⟧ are square matrices of the same size. Besides ⟦ABCD⟧ itself, which orders of the four factors must have the same trace as ⟦ABCD⟧ by the cyclic rule alone? How many orders is that in total?</p>
 <details class="ans"><summary>Answer</summary><div><p>Moving the first factor to the back gives ⟦BCDA⟧, then ⟦CDAB⟧, then ⟦DABC⟧, and one more move returns to ⟦ABCD⟧. So four orders have the same trace: ⟦\tr(ABCD)=\tr(BCDA)=\tr(CDAB)=\tr(DABC)⟧. The rule says nothing about the other twenty orders, for example ⟦ACBD⟧.</p></div></details></div>
-<h4 class="drillh" id="tk-trace-s1-practice">Independent practice, about 23 minutes</h4>
-<p class="uses">Order: two calculations with the trace and the transpose, a merging step, the cyclic rule with rectangular factors and with two vectors, then the limit of the rule.</p>
+<h4 class="drillh" id="tk-trace-s1-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: two calculations with the trace and the transpose, a merging step, the cyclic rule with rectangular factors and with two vectors, the limit of the rule, then two consequences: an equation that no matrices can satisfy, and a quantity that a change of basis cannot alter.</p>
 {{UNIT:m0-algebra-dr1}}
 {{UNIT:m0-algebra-dr3}}
 {{UNIT:m0-algebra-dr4}}
@@ -49,21 +59,68 @@
 {{UNIT:m0-product-dr11}}
 {{UNIT:m0-algebra-dr6}}
 {{UNIT:prob-cyclic-counter}}
+<div class="box exer" id="tk-trace-n5"><div class="label">Problem T2.1 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(No two matrices have ⟦AB-BA=I⟧)</span></div>
+<p class="uses">Skill: taking the trace of both sides of a matrix equation. A calculation, a proof and an example. About 10 minutes.</p>
+<p>(a) For the opening pair of this session, ⟦A=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&1\\0&0\end{pmatrix}⟧, compute ⟦AB-BA⟧ and its trace.</p>
+<p>(b) Prove that ⟦\tr(AB-BA)=0⟧ for all square matrices ⟦A⟧ and ⟦B⟧ of the same size.</p>
+<p>(c) Conclude that no two ⟦n\times n⟧ matrices satisfy ⟦AB-BA=I⟧.</p>
+<p>(d) Find two ⟦2\times2⟧ matrices with ⟦AB-BA=\begin{pmatrix}1&0\\0&-1\end{pmatrix}⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For part (b), split the trace of the difference with Lemma T2.1. Then use the theorem of this session that compares ⟦\tr(AB)⟧ and ⟦\tr(BA)⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For part (c), what is the trace of the identity matrix?</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For part (d), try matrices with a single entry equal to 1, as in Problem 0.2.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦AB=\begin{pmatrix}0&1\\0&3\end{pmatrix}⟧ and ⟦BA=\begin{pmatrix}3&4\\0&0\end{pmatrix}⟧, so ⟦AB-BA=\begin{pmatrix}-3&-3\\0&3\end{pmatrix}⟧. Its trace is ⟦-3+3=0⟧.</p>
+<p>(b) By Lemma T2.1, ⟦\tr(AB-BA)=\tr(AB)-\tr(BA)⟧. By the cyclic rule (Theorem 0.3) the two traces are equal, so the difference is 0.</p>
+<p>(c) The trace of the ⟦n\times n⟧ identity matrix is ⟦n⟧, which is not 0. By part (b) the matrix ⟦AB-BA⟧ always has trace 0. So it can never be the identity.</p>
+<p>(d) Take ⟦A=\begin{pmatrix}0&1\\0&0\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&0\\1&0\end{pmatrix}⟧. Then ⟦AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧ and ⟦BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}⟧, and the difference is the matrix asked for. Its trace is 0, as it must be.</p>
+<p><strong>Why the key move works.</strong> Taking the trace turns an equation between matrices into an equation between two numbers. The cyclic rule then removes every difference of the form ⟦AB-BA⟧.</p>
+<p><strong>Typical error.</strong> Concluding from trace 0 that the matrix is zero. Part (a) shows a matrix with trace 0 that has three entries different from zero.</p>
+</div></details>
+</div>
+<div class="box exer" id="tk-trace-n6"><div class="label">Problem T2.2 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(The trace does not see a change of basis)</span></div>
+<p class="uses">Skill: rotating a block of factors to the back. About 5 minutes.</p>
+<p>Let ⟦A⟧ and ⟦P⟧ be ⟦n\times n⟧ matrices, and let ⟦P⟧ have an inverse ⟦P^{-1}⟧, so that ⟦PP^{-1}=P^{-1}P=I⟧. Show that ⟦\tr(P^{-1}AP)=\tr A⟧. Check it for ⟦A=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ and ⟦P=\begin{pmatrix}1&1\\0&1\end{pmatrix}⟧, for which ⟦P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Treat ⟦P^{-1}⟧ as the first block and ⟦AP⟧ as the second, and exchange them inside the trace.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>By the cyclic rule for the two blocks ⟦P^{-1}⟧ and ⟦AP⟧, ⟦\tr\big(P^{-1}(AP)\big)=\tr\big((AP)P^{-1}\big)⟧. Moving the brackets gives ⟦\tr\big(A(PP^{-1})\big)=\tr(AI)=\tr A⟧.</p>
+<p><strong>Check.</strong> ⟦AP=\begin{pmatrix}1&3\\3&7\end{pmatrix}⟧ and ⟦P^{-1}AP=\begin{pmatrix}-2&-4\\3&7\end{pmatrix}⟧, with trace ⟦-2+7=5⟧. And ⟦\tr A=1+4=5⟧.</p>
+<p><strong>Where this returns.</strong> The matrix ⟦P^{-1}AP⟧ describes the same map as ⟦A⟧ in other coordinates. The module on eigenvalues uses this problem to show that the trace is the sum of the eigenvalues. That is a preview. Nothing here depends on it.</p>
+<p><strong>Typical error.</strong> Writing ⟦\tr(P^{-1}AP)=\tr(P^{-1})\,\tr(A)\,\tr(P)⟧. The trace of a product is not the product of the traces. In the check that product would be ⟦2\cdot5\cdot2=20⟧.</p>
+</div></details>
+</div>
 
 @@block i=tk-trace-s2
 @@title Session 2. What is the inner product of two matrices?
 <h3 id="tk-trace-s2">Session 2. What is the inner product of two matrices?</h3>
-<p class="uses">Session plan, 49 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 9, practice 23, correction 5.</p>
+<p class="uses">Session plan, 61 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 12, practice 30, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> Without looking back, write the cyclic rule for two factors, and say which of ⟦\tr(BCA)⟧ and ⟦\tr(ACB)⟧ must equal ⟦\tr(ABC)⟧.</p>
 <p><strong>A question to answer first.</strong> For two vectors, the dot product ⟦a^Tb=\sum_ia_ib_i⟧ measures how much they point the same way, and ⟦\sqrt{a^Ta}⟧ is the length of ⟦a⟧. Two matrices of the same shape are also just two lists of numbers. So it is natural to multiply matching entries and add. Predict: can this sum be computed with matrix products alone, without ever looking at single entries?</p>
 <p>It can, and the tool is the trace. The diagonal entry ⟦(j,j)⟧ of ⟦A^TB⟧ is ⟦\sum_iA_{ij}B_{ij}⟧, the sum over column ⟦j⟧. Adding over ⟦j⟧ gives the sum over all entries. The definition below records this, together with a third way to say the same thing.</p>
-<div class="box def" id="tk-trace-def-vec"><div class="label">Definition T2.1 <span class="bname">(Stacking the columns)</span></div>
+<div class="box def" id="tk-trace-def-vec"><div class="label">Definition T2.2 <span class="bname">(Stacking the columns)</span></div>
 <p>For an ⟦m\times n⟧ matrix ⟦A⟧, the vector ⟦\vecc(A)⟧ has ⟦mn⟧ entries. It lists the columns of ⟦A⟧ one below the other, the first column on top. For example</p>
 ⟪\vecc\begin{pmatrix}1&2\\3&4\end{pmatrix}=\begin{pmatrix}1\\3\\2\\4\end{pmatrix}.⟫
 </div>
 <p><strong>Why this definition is the right one.</strong> With it, the inner product of two matrices is the ordinary dot product of their stacked entries. Everything you know about dot products, lengths and right angles of vectors then holds for matrices without new proofs.</p>
 {{UNIT:def-frob}}
 {{UNIT:m0-ex-small}}
+<p><strong>Why it may be called an inner product.</strong> The dot product of vectors has three properties that every argument about lengths and right angles uses. The lemma below checks them for matrices, and adds the formula for the squared length of a sum.</p>
+<div class="box thm" id="tk-trace-lem-ip"><div class="label">Lemma T2.3 <span class="bname">(The inner product of matrices behaves like a dot product)</span></div>
+<p>Let ⟦A⟧, ⟦B⟧ and ⟦C⟧ be ⟦m\times n⟧ matrices and ⟦c⟧ a number.</p>
+<ol>
+<li><strong>Symmetry.</strong> ⟦\ip{A}{B}=\ip{B}{A}⟧.</li>
+<li><strong>Sums and numbers pass through.</strong> ⟦\ip{A+B}{C}=\ip{A}{C}+\ip{B}{C}⟧ and ⟦\ip{cA}{B}=c\,\ip{A}{B}⟧. By part 1 the same holds in the second place.</li>
+<li><strong>Positivity.</strong> ⟦\ip{A}{A}=\norm{A}_F^2\ge0⟧, and it is 0 only for ⟦A=0⟧.</li>
+<li><strong>The squared norm of a sum.</strong> ⟦\norm{A+B}_F^2=\norm{A}_F^2+2\,\ip{A}{B}+\norm{B}_F^2⟧.</li>
+</ol>
+<p>Two matrices of the same shape are called <strong>orthogonal</strong> when ⟦\ip{A}{B}=0⟧. For orthogonal matrices part 4 reads ⟦\norm{A+B}_F^2=\norm{A}_F^2+\norm{B}_F^2⟧, the theorem of Pythagoras.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Use the first form of the definition, ⟦\ip{A}{B}=\sum_{i,j}A_{ij}B_{ij}⟧. Part 1 holds because ⟦A_{ij}B_{ij}=B_{ij}A_{ij}⟧. Part 2 holds because ⟦(A_{ij}+B_{ij})C_{ij}=A_{ij}C_{ij}+B_{ij}C_{ij}⟧ and ⟦(cA_{ij})B_{ij}=c\,A_{ij}B_{ij}⟧ for every pair ⟦(i,j)⟧. For part 3, ⟦\ip{A}{A}=\sum_{i,j}A_{ij}^2⟧ is a sum of squares. It is never negative, and it is 0 only when every entry is 0. For part 4, expand with part 2 in both places and then use part 1:</p>
+⟪\ip{A+B}{A+B}=\ip{A}{A}+\ip{A}{B}+\ip{B}{A}+\ip{B}{B}=\norm{A}_F^2+2\,\ip{A}{B}+\norm{B}_F^2.⟫
+<p><span class="qed">∎</span></p>
+</div>
+<p><strong>A warning about the word.</strong> Orthogonal here means that one number, ⟦\ip{A}{B}⟧, is zero. It does not mean that the product ⟦A^TB⟧ is the zero matrix. Problem T2.4 below has a pair with ⟦\ip{A}{B}=0⟧ and ⟦A^TB\ne0⟧. The quick check that follows is part 1 of the lemma, seen through the trace form.</p>
+{{UNIT:m0-algebra~qc1}}
 <p><strong>Moving a factor to the other side.</strong> Here is a claim that is easy to get wrong: is ⟦\ip{A}{BC}⟧ equal to ⟦\ip{AB}{C}⟧? Try ⟦A=C=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&1\\0&0\end{pmatrix}⟧. Then ⟦BC=0⟧, so the first number is 0. But ⟦AB=B⟧, and ⟦\ip{B}{C}=0⟧ as well, so this example does not decide it. Take ⟦C=B⟧ instead: ⟦BC=B^2=0⟧ gives 0 on the left, while ⟦\ip{AB}{B}=\ip{B}{B}=1⟧ on the right. The claim is false. The correct rule is the next theorem: a factor crosses the inner product by taking a transpose, and it stays on the side of the product where it stood, left or right.</p>
 {{UNIT:thm-move+proof}}
 {{UNIT:cor-scalar-ip+proof}}
@@ -71,9 +128,9 @@
 {{UNIT:m0-algebra~rmk1}}
 <div class="qc"><p><strong>Retrieval question.</strong> What is ⟦\ip{I}{M}⟧ for a square matrix ⟦M⟧, and what is ⟦\ip{M}{M}⟧ for ⟦M=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧?</p>
 <details class="ans"><summary>Answer</summary><div><p>⟦\ip{I}{M}=\tr(I^TM)=\tr M⟧, the sum of the diagonal entries, because ⟦I⟧ has ones exactly there. ⟦\ip{M}{M}=1+4+9+16=30⟧, the sum of the squared entries, which is ⟦\norm{M}_F^2⟧.</p></div></details></div>
-<h4 class="drillh" id="tk-trace-s2-practice">Independent practice, about 20 minutes</h4>
-<p class="uses">Order: stacking by hand, the inner product with numbers, moving a factor, a number written as an inner product, then the proof that the three forms agree.</p>
-<div class="box exer" id="tk-trace-n1"><div class="label">Problem T2.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Stack, then take a dot product)</span></div>
+<h4 class="drillh" id="tk-trace-s2-practice">Independent practice, about 26 minutes</h4>
+<p class="uses">Order: stacking by hand, the inner product with numbers, a test for orthogonality, moving a factor, a number written as an inner product, then the proof that the three forms agree.</p>
+<div class="box exer" id="tk-trace-n1"><div class="label">Problem T2.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Stack, then take a dot product)</span></div>
 <p class="uses">Skill: column stacking and the entrywise sum. About 4 minutes.</p>
 <p>Let ⟦A=\begin{pmatrix}1&0&2\\-1&3&1\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}2&1&0\\1&1&4\end{pmatrix}⟧. Write ⟦\vecc(A)⟧ and ⟦\vecc(B)⟧, and compute ⟦\vecc(A)^T\vecc(B)⟧. Then compute the sum of the products of matching entries directly.</p>
 <details class="hint"><summary>Hint 1</summary><div><p>Each matrix has three columns of two entries. Write the first column, then the second below it, then the third.</p></div></details>
@@ -86,94 +143,105 @@
 </div></details>
 </div>
 {{UNIT:m0-algebra-dr2}}
+<div class="box exer" id="tk-trace-n7"><div class="label">Problem T2.4 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Orthogonal or not)</span></div>
+<p class="uses">Skill: deciding with one inner product whether squared norms add up. About 6 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}1&2\\0&1\end{pmatrix}⟧, ⟦B=\begin{pmatrix}2&-1\\3&0\end{pmatrix}⟧ and ⟦C=\begin{pmatrix}1&0\\0&1\end{pmatrix}⟧.</p>
+<p>(a) Compute ⟦\ip{A}{B}⟧ and ⟦\ip{A}{C}⟧.</p>
+<p>(b) Predict from part 4 of Lemma T2.3 the values of ⟦\norm{A+B}_F^2⟧ and ⟦\norm{A+C}_F^2⟧. Then compute both sums of matrices and check.</p>
+<p>(c) Compute ⟦A^TB⟧. Is it the zero matrix?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Multiply matching entries and add. For the norms you need ⟦\norm{A}_F^2=6⟧, ⟦\norm{B}_F^2=14⟧ and ⟦\norm{C}_F^2=2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\ip{A}{B}=1\cdot2+2\cdot(-1)+0\cdot3+1\cdot0=0⟧ and ⟦\ip{A}{C}=1+0+0+1=2⟧.</p>
+<p>(b) ⟦A⟧ and ⟦B⟧ are orthogonal, so ⟦\norm{A+B}_F^2=6+14=20⟧. For ⟦A⟧ and ⟦C⟧ the formula gives ⟦6+2\cdot2+2=12⟧. Check: ⟦A+B=\begin{pmatrix}3&1\\3&1\end{pmatrix}⟧ has ⟦9+1+9+1=20⟧, and ⟦A+C=\begin{pmatrix}2&2\\0&2\end{pmatrix}⟧ has ⟦4+4+0+4=12⟧.</p>
+<p>(c) ⟦A^TB=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2&-1\\3&0\end{pmatrix}=\begin{pmatrix}2&-1\\7&-2\end{pmatrix}⟧. It is not zero. Only its trace, ⟦2-2=0⟧, is zero, and that trace is ⟦\ip{A}{B}⟧.</p>
+<p><strong>Typical error.</strong> Reading orthogonal as ⟦A^TB=0⟧ or as ⟦AB=0⟧. The inner product of two matrices is one number, and only that number has to vanish.</p>
+</div></details>
+</div>
 {{UNIT:m0-algebra-dr7}}
 {{UNIT:m0-algebra-dr8}}
 {{UNIT:m0-p2}}
 
 @@block i=tk-trace-s3
-@@title Session 3. Does a sum over data need the data points?
-<h3 id="tk-trace-s3">Session 3. Does a sum over data need the data points?</h3>
-<p class="uses">Session plan, 61 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 6, practice 38, correction 5.</p>
-<p><strong>Recall, 5 minutes.</strong> Write the three forms of ⟦\ip{A}{B}⟧ from memory, and the rule for moving a left factor across the inner product.</p>
-<p><strong>A question to answer first.</strong> You have a million data points ⟦x_i⟧ in ⟦\R^2⟧ and you need ⟦\sum_ix_i^TMx_i⟧ for a hundred different ⟦2\times2⟧ matrices ⟦M⟧. Predict: do you have to go through the million points a hundred times?</p>
-<p>No. One pass is enough. The pass computes the ⟦2\times2⟧ matrix ⟦X^TX=\sum_ix_ix_i^T⟧, the sum of outer products from Session 4 of <a class="ref" href="#tk-products-s4">Module T1</a>, and after that each ⟦M⟧ costs four multiplications. The reason is the pair of rules from the first two sessions: a number is its own trace, and factors rotate inside a trace. The example below carries this out. Here and from now on, a <strong>data matrix</strong> ⟦X⟧ holds one data point in each row.</p>
-{{UNIT:m0-ex-moment#1}}
-<p><strong>A second product, entry by entry.</strong> Some formulas multiply two vectors entry by entry and keep the result as a vector. The definition and the theorem below give this product a name and connect it to ordinary matrix products.</p>
+@@title Session 3. What does multiplying entry by entry do?
+<h3 id="tk-trace-s3">Session 3. What does multiplying entry by entry do?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 6, practice 38, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the three forms of ⟦\ip{A}{B}⟧ from memory, the rule for moving a left factor across the inner product, and the squared norm of a sum.</p>
+<p><strong>A question to answer first.</strong> Take ⟦x=(1,2,3)⟧ and ⟦y=(2,0,1)⟧. Multiplying entry by entry gives the vector ⟦(2,0,3)⟧. This is not a matrix product of ⟦x⟧ and ⟦y⟧, because two columns cannot be multiplied. Predict: is there a matrix ⟦M⟧, built from ⟦x⟧ alone, such that ⟦My⟧ is this entry by entry product for every ⟦y⟧? What does ⟦M⟧ look like?</p>
+<p>There is one. Entry ⟦i⟧ of the result must be ⟦x_iy_i⟧, so row ⟦i⟧ of ⟦M⟧ must pick out ⟦y_i⟧ and multiply it by ⟦x_i⟧. That is the diagonal matrix with the entries of ⟦x⟧ on its diagonal. By Rule 7 of <a class="ref" href="#tk-products-s4">Module T1</a>, a diagonal matrix on the left multiplies row ⟦i⟧ by its diagonal entry number ⟦i⟧, and the rows of a column vector are its entries. So multiplying entry by entry is an ordinary matrix product after all, with a diagonal matrix as one factor. The definition and the theorem below give this product a name and record the two identities that are used most.</p>
 {{UNIT:def-hadamard}}
 {{UNIT:m0-i7+proof}}
 {{UNIT:m0-algebra~prose2}}
-{{UNIT:m0-algebra~qc1}}
-<div class="qc"><p><strong>Retrieval question.</strong> For a data matrix ⟦X⟧ with rows ⟦x_i^T⟧, which single number about ⟦X⟧ equals ⟦\sum_ix_i^Tx_i⟧? Check it on the rows ⟦(1,2)⟧ and ⟦(3,0)⟧.</p>
-<details class="ans"><summary>Answer</summary><div><p>Take ⟦M=I⟧ in the data sum: ⟦\sum_ix_i^Tx_i=\ip{X^TX}{I}=\tr(X^TX)=\norm{X}_F^2⟧, the sum of all squared entries. Check: ⟦(1+4)+(9+0)=14⟧, and the squared entries of ⟦X⟧ add up to ⟦1+4+9+0=14⟧.</p></div></details></div>
-<h4 class="drillh" id="tk-trace-s3-practice">Independent practice, about 34 minutes</h4>
-<p class="uses">Order: one data sum, one elementwise calculation, the data sum on three points in two ways, then a proof about elementwise products.</p>
-{{UNIT:m0-algebra-dr11}}
+<p><strong>From vectors to matrices.</strong> Definition 0.9 is stated for vectors. Problem 0.13 below uses the same product for matrices, so it is defined here.</p>
+<div class="box def" id="tk-trace-def-had"><div class="label">Definition T2.4 <span class="bname">(Elementwise product of two matrices)</span></div>
+<p>For two matrices ⟦A⟧ and ⟦B⟧ of the same shape ⟦m\times n⟧, the elementwise product ⟦A\mathbin{.*}B⟧ is the ⟦m\times n⟧ matrix with entries ⟦(A\mathbin{.*}B)_{ij}=A_{ij}B_{ij}⟧. It is defined only for equal shapes, and ⟦A\mathbin{.*}B=B\mathbin{.*}A⟧.</p>
+</div>
+<p><strong>Why two products are needed.</strong> The matrix product ⟦AB⟧ describes doing one linear map after another. The elementwise product describes acting on every entry separately: a weight for each data point, a mask that switches entries off, a function applied to each coordinate. For square matrices both products exist and they are different. With ⟦A=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}0&1\\1&0\end{pmatrix}⟧, ⟦A\mathbin{.*}B=\begin{pmatrix}0&2\\3&0\end{pmatrix}⟧ while ⟦AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}⟧.</p>
+<div class="box ex" id="tk-trace-ex-weights"><div class="label">Worked example <span class="bname">(a weighted sum of squares, three ways)</span></div>
+<p>Three errors ⟦r=(1,0,-2)⟧ are to be squared and added, with the weights ⟦d=(2,1,1)⟧.</p>
+<p><strong>Directly.</strong> ⟦\sum_id_ir_i^2=2\cdot1+1\cdot0+1\cdot4=6⟧.</p>
+<p><strong>With the elementwise product.</strong> ⟦d\mathbin{.*}r=(2,0,-2)⟧, and ⟦\ip{d\mathbin{.*}r}{r}=2+0+4=6⟧.</p>
+<p><strong>With a diagonal matrix.</strong> By Theorem 0.10, ⟦d\mathbin{.*}r=\diag(d)\,r⟧. So the number is ⟦(\diag(d)\,r)^Tr=r^T\diag(d)\,r⟧, because a diagonal matrix is its own transpose. A weighted sum of squares is a product of a row, a diagonal matrix and a column.</p>
+</div>
+<p><strong>What changes without equal shapes.</strong> For a ⟦2\times3⟧ matrix and a ⟦3\times2⟧ matrix the matrix product exists in both orders and the elementwise product does not exist at all. The two products ask for different things: the matrix product needs the inner sizes to agree, the elementwise product needs both sizes to agree.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Without multiplying any matrices, find ⟦\ip{x\mathbin{.*}y}{z}⟧ for ⟦x=(1,2)⟧, ⟦y=(3,1)⟧ and ⟦z=(2,2)⟧. Then name a diagonal matrix ⟦D⟧ with ⟦Dy=x\mathbin{.*}y⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>The number is ⟦\sum_ix_iy_iz_i=1\cdot3\cdot2+2\cdot1\cdot2=10⟧. The matrix is ⟦D=\diag(x)=\diag(1,2)⟧, by the first identity of Theorem 0.10.</p></div></details></div>
+<h4 class="drillh" id="tk-trace-s3-practice">Independent practice, about 36 minutes</h4>
+<p class="uses">Order: the two identities with numbers, diagonal factors on both sides of a matrix, the original proof about elementwise products inside inner products, then the elementwise product of two outer products.</p>
 {{UNIT:m0-algebra-dr10}}
-{{UNIT:m0-c1}}
+<div class="box exer" id="tk-trace-n8"><div class="label">Problem T2.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Scaling rows and columns is an elementwise product)</span></div>
+<p class="uses">Skill: translating diagonal factors into an elementwise product with an outer product. About 8 minutes.</p>
+<p>Let ⟦A\in\R^{m\times n}⟧, ⟦x\in\R^m⟧ and ⟦y\in\R^n⟧.</p>
+<p>(a) Show that ⟦\diag(x)\,A\,\diag(y)=A\mathbin{.*}(xy^T)⟧.</p>
+<p>(b) Check it for ⟦A=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}⟧, ⟦x=(2,-1)⟧ and ⟦y=(1,0,3)⟧ by computing both sides.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Rule 7 of Module T1: a diagonal matrix on the left scales the rows, and on the right it scales the columns.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Write entry ⟦(i,j)⟧ of each side. Entry ⟦(i,j)⟧ of the outer product ⟦xy^T⟧ is ⟦x_iy_j⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\diag(x)\,A⟧ multiplies row ⟦i⟧ of ⟦A⟧ by ⟦x_i⟧, so its entry ⟦(i,j)⟧ is ⟦x_iA_{ij}⟧. Multiplying by ⟦\diag(y)⟧ on the right multiplies column ⟦j⟧ by ⟦y_j⟧. So entry ⟦(i,j)⟧ of the left side is ⟦x_iA_{ij}y_j⟧. Entry ⟦(i,j)⟧ of the right side is ⟦A_{ij}(xy^T)_{ij}=A_{ij}\,x_iy_j⟧. The two agree.</p>
+<p>(b) ⟦xy^T=\begin{pmatrix}2&0&6\\-1&0&-3\end{pmatrix}⟧, so the right side is ⟦\begin{pmatrix}2&0&18\\-4&0&-18\end{pmatrix}⟧. For the left side, ⟦\diag(x)\,A=\begin{pmatrix}2&4&6\\-4&-5&-6\end{pmatrix}⟧, and scaling its columns by 1, 0 and 3 gives the same matrix.</p>
+<p><strong>Why the key move works.</strong> Both sides act on single entries, so comparing one general entry settles the whole identity.</p>
+<p><strong>Typical error.</strong> Writing ⟦\diag(x)\,A\,\diag(y)=(x\mathbin{.*}y)A⟧. The vectors ⟦x⟧ and ⟦y⟧ have different lengths here, so ⟦x\mathbin{.*}y⟧ does not exist. Check shapes first.</p>
+</div></details>
+</div>
 {{UNIT:m0-c2}}
+<div class="box exer" id="tk-trace-n9"><div class="label">Problem T2.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The elementwise product of two outer products)</span></div>
+<p class="uses">Skill: comparing one general entry. A proof, a check and a consequence. About 6 minutes.</p>
+<p>Let ⟦a⟧ and ⟦c⟧ be in ⟦\R^m⟧ and ⟦b⟧ and ⟦d⟧ in ⟦\R^n⟧.</p>
+<p>(a) Show that ⟦(ab^T)\mathbin{.*}(cd^T)=(a\mathbin{.*}c)(b\mathbin{.*}d)^T⟧.</p>
+<p>(b) Check it for ⟦a=(1,2)⟧, ⟦b=(1,0,3)⟧, ⟦c=(2,1)⟧ and ⟦d=(1,-1,1)⟧.</p>
+<p>(c) What does part (a) say about the elementwise product of two matrices of rank at most one, in the sense of <a class="ref" href="#tk-products-def-outer">Definition T1.3</a>?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Entry ⟦(i,j)⟧ of ⟦ab^T⟧ is ⟦a_ib_j⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Entry ⟦(i,j)⟧ of the left side is ⟦(a_ib_j)(c_id_j)⟧. Numbers may be multiplied in any order, so this is ⟦(a_ic_i)(b_jd_j)⟧, which is entry ⟦(i,j)⟧ of the outer product of ⟦a\mathbin{.*}c⟧ and ⟦b\mathbin{.*}d⟧.</p>
+<p>(b) ⟦ab^T=\begin{pmatrix}1&0&3\\2&0&6\end{pmatrix}⟧ and ⟦cd^T=\begin{pmatrix}2&-2&2\\1&-1&1\end{pmatrix}⟧, with elementwise product ⟦\begin{pmatrix}2&0&6\\2&0&6\end{pmatrix}⟧. On the other side ⟦a\mathbin{.*}c=(2,2)⟧ and ⟦b\mathbin{.*}d=(1,0,3)⟧, and their outer product is the same matrix.</p>
+<p>(c) The elementwise product of two matrices of rank at most one is again a column times a row, so it has rank at most one.</p>
+<p><strong>Where this returns.</strong> The module on positive semidefinite matrices proves a theorem about elementwise products by writing each factor as a sum of outer products and applying this identity to every pair of pieces. See <a class="ref" href="#lpd-products">Hadamard products and determinant inequalities</a> when you reach it. That is a preview.</p>
+<p><strong>Typical error.</strong> Pairing ⟦a⟧ with ⟦d⟧. The vectors that are multiplied entry by entry must have the same length: ⟦a⟧ with ⟦c⟧, and ⟦b⟧ with ⟦d⟧.</p>
+</div></details>
+</div>
 <p><strong>Review notes for sessions 1 to 3.</strong> The box below is the original study guide for these rules. Its last Memorize line and its opening task mention expectations and differentials. Those belong to later modules, and you can skip them on a first visit.</p>
 {{UNIT:m0-algebra~study1}}
 
 @@block i=tk-trace-s4
-@@title Session 4. Is subtracting the mean a matrix multiplication?
-<h3 id="tk-trace-s4">Session 4. Is subtracting the mean a matrix multiplication?</h3>
-<p class="uses">Session plan, 66 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 3, three preparing problems, Problem 0.9 and a retrieval question 45, correction 5.</p>
-<p><strong>Recall, 5 minutes.</strong> Write the rule that turns ⟦\sum_ix_i^TMx_i⟧ into one inner product, and say what ⟦\tr(X^TX)⟧ measures.</p>
-<p><strong>A question to answer first.</strong> Statistics starts almost every calculation by subtracting the mean of the data from every data point. Predict: can "subtract the mean row from every row of ⟦X⟧" be written as one matrix multiplying ⟦X⟧? And if so, what happens when you multiply by that matrix twice?</p>
-<p>This session answers both, on three data points that you can check by hand: ⟦(0,0)⟧, ⟦(2,0)⟧ and ⟦(1,3)⟧. They are the rows of</p>
-⟪X=\begin{pmatrix}0&0\\2&0\\1&3\end{pmatrix}.⟫
-<p><strong>The decisive idea: a row of ones adds the rows.</strong> The vector ⟦e_i⟧ has a 1 in position ⟦i⟧ and zeros elsewhere. The product ⟦e_i^TX⟧ has entries ⟦\sum_k(e_i)_kX_{kj}=X_{ij}⟧, so ⟦e_i^TX=x_i^T⟧: multiplying by ⟦e_i^T⟧ from the left picks out row ⟦i⟧. This is Rule 1 of Module T1, and the sum below is what <a class="ref" href="#m0-colrow-dr6">Drill 0.48</a> found with numbers. The all-ones vector is ⟦\mathbf 1=e_1+\dots+e_n⟧. Therefore</p>
-⟪\mathbf 1^TX=\sum_{i=1}^ne_i^TX=\sum_{i=1}^nx_i^T.⟫
-<p>A row of ones on the left adds up the rows. Dividing by ⟦n⟧ gives the mean row ⟦\bar x^T⟧. The three problems below make each step concrete before the main problem puts them together.</p>
-<div class="box exer" id="tk-trace-n2"><div class="label">Problem T2.2 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A row of ones adds the rows)</span></div>
-<p class="uses">Skill: reading ⟦\mathbf 1^TX⟧ as a row sum. About 4 minutes.</p>
-<p>For the matrix ⟦X⟧ above, compute ⟦e_2^TX⟧ and ⟦\mathbf 1^TX⟧ by matrix multiplication. Then find the mean row ⟦\bar x^T⟧.</p>
-<details class="hint"><summary>Hint 1</summary><div><p>⟦e_2^T=(0,1,0)⟧ and ⟦\mathbf 1^T=(1,1,1)⟧. Multiply each row vector into the two columns of ⟦X⟧.</p></div></details>
-<details class="sol"><summary>Show solution</summary><div>
-<p>⟦e_2^TX=(0\cdot0+1\cdot2+0\cdot1,\ 0\cdot0+1\cdot0+0\cdot3)=(2,0)⟧, which is row 2.</p>
-<p>⟦\mathbf 1^TX=(0+2+1,\ 0+0+3)=(3,3)⟧, the sum of the three rows. The mean row is ⟦\bar x^T=\tfrac13(3,3)=(1,1)⟧.</p>
-<p><strong>Check.</strong> The result has one row and two columns, the shape of a single data point.</p>
-</div></details>
+@@title Session 4. Which parts of a matrix stand at a right angle?
+<h3 id="tk-trace-s4">Session 4. Which parts of a matrix stand at a right angle?</h3>
+<p class="uses">Session plan, 64 minutes: recall 5, one prediction 3, reading 4, practice 47, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the squared norm of a sum (Lemma T2.3, part 4), and say when two matrices are called orthogonal. Then write the third identity of Theorem 0.6, the one with two transposes.</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦M=\begin{pmatrix}2&1\\5&3\end{pmatrix}⟧ has ⟦\norm{M}_F^2=4+1+25+9=39⟧. Cut it into two pieces in three ways:</p>
+⟪M=\begin{pmatrix}2&0\\0&3\end{pmatrix}+\begin{pmatrix}0&1\\5&0\end{pmatrix}=\tfrac12M+\tfrac12M=\begin{pmatrix}2&3\\3&3\end{pmatrix}+\begin{pmatrix}0&-2\\2&0\end{pmatrix}.⟫
+<p>Predict, for each of the three cuts, whether the squared norms of the two pieces add up to 39.</p>
+<p>Now compute. In the first cut the pieces have squared norms ⟦4+9=13⟧ and ⟦1+25=26⟧, with sum 39. That was to be expected: the two pieces live on different entries, so every product of matching entries is 0. In the second cut each half has squared norm ⟦39/4⟧, and the sum is only ⟦39/2⟧. The surprise is the third cut. Its pieces overlap in both entries off the diagonal, and still ⟦(4+9+9+9)+(4+4)=31+8=39⟧. The inner product of the two pieces shows why: ⟦3\cdot(-2)+3\cdot2=0⟧. The two overlapping products cancel. This session proves that this cancellation always happens for this kind of cut, and that the cut is the only one of its kind.</p>
+<div class="box def" id="tk-trace-def-sym"><div class="label">Definition T2.5 <span class="bname">(Symmetric and antisymmetric matrices)</span></div>
+<p>A square matrix ⟦S⟧ is <strong>symmetric</strong> when ⟦S^T=S⟧, that is, ⟦S_{ij}=S_{ji}⟧ for all ⟦i⟧ and ⟦j⟧. A square matrix ⟦K⟧ is <strong>antisymmetric</strong> when ⟦K^T=-K⟧, that is, ⟦K_{ij}=-K_{ji}⟧. Taking ⟦i=j⟧ shows that an antisymmetric matrix has zeros on its diagonal.</p>
 </div>
-<div class="box exer" id="tk-trace-n3"><div class="label">Problem T2.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A column of ones repeats a row)</span></div>
-<p class="uses">Skill: reading ⟦\mathbf 1\,\bar x^T⟧ as a repeated row. About 5 minutes.</p>
-<p>With ⟦\bar x^T=(1,1)⟧, write out the ⟦3\times2⟧ matrix ⟦\mathbf 1\,\bar x^T⟧. Then compute ⟦\tfrac13\mathbf 1\mathbf 1^TX⟧ by grouping it as ⟦\mathbf 1\big(\tfrac13\mathbf 1^TX\big)⟧, and compare.</p>
-<details class="hint"><summary>Hint 1</summary><div><p>A column times a row is an outer product: entry ⟦(i,j)⟧ is entry ⟦i⟧ of the column times entry ⟦j⟧ of the row.</p></div></details>
-<details class="hint"><summary>Hint 2</summary><div><p>Problem T2.2 already gave ⟦\tfrac13\mathbf 1^TX=\bar x^T⟧.</p></div></details>
-<details class="sol"><summary>Show solution</summary><div>
-<p>Every entry of the column is 1, so every row of the outer product is ⟦\bar x^T⟧: ⟦\mathbf 1\,\bar x^T=\begin{pmatrix}1&1\\1&1\\1&1\end{pmatrix}⟧.</p>
-<p>By associativity ⟦\tfrac13\mathbf 1\mathbf 1^TX=\mathbf 1\big(\tfrac13\mathbf 1^TX\big)=\mathbf 1\,\bar x^T⟧, the same matrix.</p>
-<p><strong>Why group it this way.</strong> Computing ⟦\mathbf 1\mathbf 1^T⟧ first would build a ⟦3\times3⟧ matrix of ones and then multiply. Grouping from the right uses the row sum that is already known and never forms that matrix.</p>
-</div></details>
-</div>
-<div class="box exer" id="tk-trace-n4"><div class="label">Problem T2.4 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Centered columns add up to zero)</span></div>
-<p class="uses">Skill: centering a data table and checking it. About 6 minutes.</p>
-<p>Compute ⟦X-\mathbf 1\,\bar x^T⟧ for the three points. Check that each of its two columns adds up to zero. Then explain, without numbers, why this must happen for every data matrix.</p>
-<details class="hint"><summary>Hint 1</summary><div><p>Subtract the row ⟦(1,1)⟧ from each row of ⟦X⟧.</p></div></details>
-<details class="hint"><summary>Hint 2</summary><div><p>For the explanation, multiply ⟦X-\mathbf 1\,\bar x^T⟧ from the left by ⟦\mathbf 1^T⟧, which adds the rows, and use ⟦\mathbf 1^T\mathbf 1=n⟧.</p></div></details>
-<details class="sol"><summary>Show solution</summary><div>
-<p>⟦X-\mathbf 1\,\bar x^T=\begin{pmatrix}-1&-1\\1&-1\\0&2\end{pmatrix}⟧. The column sums are ⟦-1+1+0=0⟧ and ⟦-1-1+2=0⟧.</p>
-<p><strong>In general.</strong> The column sums are the entries of ⟦\mathbf 1^T(X-\mathbf 1\,\bar x^T)=\mathbf 1^TX-(\mathbf 1^T\mathbf 1)\,\bar x^T=n\bar x^T-n\bar x^T=0⟧. The first term is ⟦n\bar x^T⟧ by the row-sum rule, and ⟦\mathbf 1^T\mathbf 1=n⟧ because it adds ⟦n⟧ ones.</p>
-<p><strong>Typical error.</strong> Replacing ⟦\mathbf 1^TX⟧ by ⟦\bar x^T⟧. The row of ones gives the sum of the rows, which is ⟦n⟧ times the mean.</p>
-</div></details>
-</div>
-<p><strong>Now the main problem.</strong> Work parts (a) to (c) on paper before you open anything. The table of numbers that belonged to the statement is folded under "Check each operation". Open it after your first attempt and compare line by line.</p>
-{{UNIT:m0-p-center}}
-<h4 id="tk-trace-s4-map">After the problem: what the centering matrix does as a map</h4>
-<p>The solution showed ⟦C^T=C⟧ and ⟦C^2=C⟧. Two more facts describe ⟦C=I-\tfrac1n\mathbf 1\mathbf 1^T⟧ completely as a map on vectors ⟦v\in\R^n⟧. Note first what it does to one vector: ⟦Cv=v-\bar v\,\mathbf 1⟧, where ⟦\bar v=\tfrac1n\mathbf 1^Tv⟧ is the mean of the entries of ⟦v⟧. So ⟦C⟧ subtracts from every entry the mean of all entries.</p>
-<div class="box thm" id="tk-trace-prop-c"><div class="label">Proposition T2.2 <span class="bname">(Kernel and range of the centering matrix)</span></div>
-<p>Let ⟦C=I-\tfrac1n\mathbf 1\mathbf 1^T⟧. Then ⟦Cv=0⟧ exactly when ⟦v⟧ is a multiple of ⟦\mathbf 1⟧, and a vector ⟦w⟧ has the form ⟦w=Cv⟧ exactly when its entries add up to zero. For such ⟦w⟧, ⟦Cw=w⟧.</p>
-</div>
-<div class="box prf"><div class="label">Proof</div>
-<ol>
-<li><strong>Kernel.</strong> If ⟦Cv=0⟧ then ⟦v=\bar v\,\mathbf 1⟧, a multiple of ⟦\mathbf 1⟧. In the other direction, ⟦C\mathbf 1=\mathbf 1-\tfrac1n\mathbf 1(\mathbf 1^T\mathbf 1)=\mathbf 1-\mathbf 1=0⟧, because ⟦\mathbf 1^T\mathbf 1=n⟧, so every multiple of ⟦\mathbf 1⟧ is sent to zero.</li>
-<li><strong>Every output adds up to zero.</strong> ⟦\mathbf 1^TCv=\mathbf 1^Tv-\tfrac1n(\mathbf 1^T\mathbf 1)(\mathbf 1^Tv)=\mathbf 1^Tv-\mathbf 1^Tv=0⟧.</li>
-<li><strong>Every vector that adds up to zero is an output.</strong> If ⟦\mathbf 1^Tw=0⟧ then ⟦Cw=w-\tfrac1n\mathbf 1(\mathbf 1^Tw)=w⟧. So ⟦w⟧ is the output for the input ⟦w⟧ itself.</li>
-</ol>
-<p>Step 1 uses only the formula ⟦Cv=v-\bar v\,\mathbf 1⟧. Steps 2 and 3 use only ⟦\mathbf 1^T\mathbf 1=n⟧. <span class="qed">∎</span></p>
-</div>
-<p><strong>What the proposition explains.</strong> The constant vectors, a line in ⟦\R^n⟧, are erased. The vectors with entry sum zero, a space of dimension ⟦n-1⟧, are left untouched. That is why centering twice changes nothing: after the first pass every column already adds up to zero, and such a column is left as it is. With the three points, the first column ⟦(0,2,1)⟧ has mean 1 and becomes ⟦(-1,1,0)⟧. The second column ⟦(0,0,3)⟧ has mean 1 and becomes ⟦(-1,-1,2)⟧. Both results add up to zero.</p>
-<p><strong>Why two different answers for the variance are both right.</strong> The centered table has scatter matrix ⟦(CX)^T(CX)=\begin{pmatrix}2&0\\0&6\end{pmatrix}⟧, whose trace 8 is the sum of the squared lengths of the three centered points, ⟦2+2+4⟧. Dividing by the number of points, 3, gives the total variance ⟦8/3⟧ of these three points as they are. Dividing by ⟦n-1=2⟧ gives 4. The second divisor is used when the points are a sample and the goal is to estimate the variance of the source they came from. The proposition shows where the ⟦n-1⟧ comes from: after centering, a column can no longer be any vector in ⟦\R^n⟧, only one of the ⟦n-1⟧ dimensional space of vectors that add up to zero. The statistics modules make this precise.</p>
-<p><strong>Where this calculation returns.</strong> The matrix ⟦\diag(2,6)⟧ is used again when principal components are introduced in <a class="ref" href="#lsp-ex-pca">the first example of principal component analysis</a>: its two diagonal entries are the amounts of spread along the two coordinate directions. That is a preview. Nothing in this module depends on it.</p>
-<div class="qc"><p><strong>Retrieval question.</strong> A table has 5 rows. What is ⟦C\mathbf 1⟧, and what is the dimension of the space of vectors that ⟦C⟧ leaves unchanged?</p>
-<details class="ans"><summary>Answer</summary><div><p>⟦C\mathbf 1=0⟧: a constant column has nothing left after its mean is subtracted. The vectors left unchanged are those whose five entries add up to zero, a space of dimension ⟦5-1=4⟧.</p></div></details></div>
+<p>In the third cut above the first piece is symmetric and the second is antisymmetric.</p>
+<p><strong>The decisive idea: transpose both partners.</strong> The inner product does not change when both matrices are transposed: ⟦\ip{S}{K}=\ip{S^T}{K^T}⟧. This is the third identity of Theorem 0.6, and it holds because the same pairs of entries are multiplied, only listed in another order. For a symmetric ⟦S⟧ and an antisymmetric ⟦K⟧ the right side is ⟦\ip{S}{-K}=-\ip{S}{K}⟧. A number that equals its own negative is 0.</p>
+<p><strong>How to find the two parts.</strong> Suppose ⟦A=S+K⟧ with ⟦S⟧ symmetric and ⟦K⟧ antisymmetric. Transposing gives ⟦A^T=S-K⟧. Adding and subtracting the two equations tells you what ⟦S⟧ and ⟦K⟧ must be. Work this out in the first problem before you look at its solution.</p>
+<h4 class="drillh" id="tk-trace-s4-practice">Independent practice, about 45 minutes</h4>
+<p class="uses">Order: split one matrix with numbers and check the norms, then prove the general statement, its uniqueness and the norm identity.</p>
+{{UNIT:m0-c4}}
+<p class="uses">Problem 0.11 is the general statement behind Problem 0.15. Its three claims are: the two kinds of matrices are orthogonal, the split exists and is unique, and the squared norms add up. For the last claim use part 4 of Lemma T2.3.</p>
+{{UNIT:m0-p6}}
+<p><strong>What fails for a matrix that is not square.</strong> For an ⟦m\times n⟧ matrix with ⟦m\ne n⟧ the transpose has another shape, so ⟦A+A^T⟧ is not defined and there is no symmetric part. The split belongs to square matrices only.</p>
+<p><strong>Why the split matters later.</strong> Problem 0.15 showed that a quadratic form ⟦x^TAx⟧ sees only the symmetric part of ⟦A⟧. This is the reason why the matrices of second derivatives and the covariance matrices of later modules are always taken symmetric. The solution of Problem 0.11 names two more places where the split returns. Those are previews.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A symmetric ⟦3\times3⟧ matrix is fixed by how many freely chosen numbers? And an antisymmetric one? Compare the sum of the two counts with the number of entries of a ⟦3\times3⟧ matrix.</p>
+<details class="ans"><summary>Answer</summary><div><p>A symmetric ⟦3\times3⟧ matrix is fixed by its three diagonal entries and the three entries above the diagonal, six numbers. An antisymmetric one has zeros on the diagonal and is fixed by the three entries above it. The counts add up to ⟦6+3=9⟧, the number of entries of a ⟦3\times3⟧ matrix. That fits the result of Problem 0.11: every matrix is one symmetric part plus one antisymmetric part, in exactly one way.</p></div></details></div>

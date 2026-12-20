@@ -2,6 +2,8 @@
 """Estimated study time of the rebuilt modules, session by session.
 
     python3 tools/workload.py            writes course/reports/workload-rebuilt.md
+    python3 tools/workload.py --sync tk-products tk-trace      writes the computed times into those lesson sources
+                                         (plan line and practice heading of each session, plan table). Build, sync, build.
 
 Uses the rules of tools/inventory.py on the chapters in the working tree: reading at 150 words a minute plus time
 for each formula, a worked example or proof at twice its reading time and at least 3 minutes, a drill at 2 to 5
@@ -58,7 +60,46 @@ def session_minutes(text, cid, sec):
     return out
 
 
+def plan_line(s):
+    """The printed plan of a session, from the same numbers as the report."""
+    n = int(round(s['total']))
+    parts = []
+    if s['recall']: parts.append(['recall', 5])
+    k = int(round(s['predict'] / 3.0))
+    if k: parts.append(['one prediction' if k == 1 else '%s predictions' % {2: 'two', 3: 'three', 4: 'four'}.get(k, str(k)), 3 * k])
+    parts.append(['reading', int(round(s['reading']))])
+    parts.append(['worked examples and proofs', int(round(s['derivation']))])
+    parts.append(['practice', 0])
+    parts.append(['correction', 5])
+    parts[-2][1] = n - sum(v for _, v in parts)                     # practice takes the rounding, so the parts add up
+    return 'Session plan, %d minutes: %s.' % (n, ', '.join('%s %d' % (a, v) for a, v in parts if v))
+
+
+def sync(ids):
+    """Write the computed times into the lesson sources: the plan line and practice heading of each session, the plan table."""
+    for mid in ids:
+        obj = json.load(open(os.path.join(CH, mid + '.json'), encoding='utf-8'))
+        ses = [session_minutes(to_text(b['c']), mid, b['i']) for b in obj['blocks'] if 'i' in b]
+        p = os.path.join(C, 'lessons', mid + '.src.html')
+        blocks = re.split(r'(?m)^(?=@@block)', open(p, encoding='utf-8').read())
+        k = 0
+        for bi, blk in enumerate(blocks):
+            if not blk.startswith('@@block i='):
+                continue
+            s = ses[k]; k += 1
+            blk = re.sub(r'<p class="uses">Session plan, [^<]*</p>', '<p class="uses">%s</p>' % plan_line(s), blk, count=1)
+            blk = re.sub(r'Independent practice, about \d+ minutes', 'Independent practice, about %d minutes' % round(s['drills'] + s['problems']), blk, count=1)
+            blocks[bi] = blk
+        it = iter(ses)
+        head = [i for i, blk in enumerate(blocks) if blk.startswith('@@block') and not blk.startswith('@@block i=')][0]
+        blocks[head] = re.sub(r'<td>\d+ minutes</td>', lambda m: '<td>%d minutes</td>' % round(next(it)['total']), blocks[head])
+        open(p, 'w', encoding='utf-8', newline='\n').write(''.join(blocks))
+        print('synced', mid, [int(round(x['total'])) for x in ses])
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == '--sync':
+        sync(sys.argv[2:]); return 0
     cfg = json.load(open(os.path.join(C, 'modules.json'), encoding='utf-8'))
     lines = ['# Estimated study time of the rebuilt modules', '',
              'Editorial estimates computed by `tools/workload.py` with the rules of the inventory. They are not measurements of students.',

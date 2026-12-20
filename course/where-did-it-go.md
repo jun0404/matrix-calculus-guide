@@ -31,9 +31,9 @@ Old label, old address and the destination of every exercise and every numbered 
 | Example 0.5 | `#m0-ex-small` | Module T2, Session 2. What is the inner product of two matrices? | placed |
 | Theorem 0.6 | `#thm-move` | Module T2, Session 2. What is the inner product of two matrices? | placed |
 | Corollary 0.7 | `#cor-scalar-ip` | Module T2, Session 2. What is the inner product of two matrices? | placed |
-| Example 0.8 | `#m0-ex-moment` | Module T2, Session 3. Does a sum over data need the data points? | placed |
-| Definition 0.9 | `#def-hadamard` | Module T2, Session 3. Does a sum over data need the data points? | placed |
-| Theorem 0.10 | `#m0-i7` | Module T2, Session 3. Does a sum over data need the data points? | placed |
+| Example 0.8 | `#m0-ex-moment` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Definition 0.9 | `#def-hadamard` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
+| Theorem 0.10 | `#m0-i7` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
 | Drill 0.21 | `#m0-algebra-dr1` | Module T2, Session 1. When may factors change places? | placed |
 | Drill 0.22 | `#m0-algebra-dr2` | Module T2, Session 2. What is the inner product of two matrices? | placed |
 | Drill 0.23 | `#m0-algebra-dr3` | Module T2, Session 1. When may factors change places? | placed |
@@ -43,11 +43,11 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.27 | `#m0-algebra-dr7` | Module T2, Session 2. What is the inner product of two matrices? | placed |
 | Drill 0.28 | `#m0-algebra-dr8` | Module T2, Session 2. What is the inner product of two matrices? | placed |
 | Drill 0.29 | `#m0-algebra-dr9` | Group 01: trace, Frobenius and Hadamard identities with the operations they justify | planned |
-| Drill 0.30 | `#m0-algebra-dr10` | Module T2, Session 3. Does a sum over data need the data points? | placed |
-| Drill 0.31 | `#m0-algebra-dr11` | Module T2, Session 3. Does a sum over data need the data points? | placed |
+| Drill 0.30 | `#m0-algebra-dr10` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
+| Drill 0.31 | `#m0-algebra-dr11` | Module T3, Session 1. What do the two products of a data table contain? | placed |
 | Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
-| Check with numbers | `#m0-product` | Group 01: Gram matrices and data sums: Rule 8 and the remark on three consequences (after the trace module, rank statement as a preview) | planned |
+| Check with numbers | `#m0-product` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
 | Drill 0.32 | `#m0-product-dr1` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Drill 0.33 | `#m0-product-dr2` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Drill 0.34 | `#m0-product-dr3` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
@@ -55,9 +55,9 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.36 | `#m0-product-dr5` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Drill 0.37 | `#m0-product-dr6` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Drill 0.38 | `#m0-product-dr7` | Module T1, Session 4. How do you read one entry of a long product? | placed |
-| Drill 0.39 | `#m0-product-dr8` | Group 01: Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering | planned |
+| Drill 0.39 | `#m0-product-dr8` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
 | Drill 0.40 | `#m0-product-dr9` | Group 02: matrix products, placed after rank | planned |
-| Drill 0.41 | `#m0-product-dr10` | Group 01: Gram matrices and data sums: Drill 0.39 with the remark on three consequences, Drill 0.41 after centering | planned |
+| Drill 0.41 | `#m0-product-dr10` | Module T3, Session 4. Is subtracting the mean a matrix multiplication? | placed |
 | Drill 0.42 | `#m0-product-dr11` | Module T2, Session 1. When may factors change places? | placed |
 | Rule 1 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Rule 2 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
@@ -73,7 +73,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Rule 7 | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
-| Worked example | `#m0-colrow` | Group 01: Gram matrices and data sums: Rule 8 and the remark on three consequences (after the trace module, rank statement as a preview) | planned |
+| Worked example | `#m0-colrow` | Module T3, Session 1. What do the two products of a data table contain? | placed |
 | Drill 0.43 | `#m0-colrow-dr1` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Drill 0.44 | `#m0-colrow-dr2` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Drill 0.45 | `#m0-colrow-dr3` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
@@ -108,36 +108,36 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.74 | `#m0-colrow-dr32` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Drill 0.75 | `#m0-colrow-dr33` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Drill 0.76 | `#m0-colrow-dr34` | Module T1, Session 4. How do you read one entry of a long product? | placed |
-| Drill 0.77 | `#m0-colrow-dr35` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.78 | `#m0-colrow-dr36` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.79 | `#m0-colrow-dr37` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.80 | `#m0-colrow-dr38` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.81 | `#m0-colrow-dr39` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.82 | `#m0-colrow-dr40` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.83 | `#m0-colrow-dr41` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.84 | `#m0-colrow-dr42` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.85 | `#m0-colrow-dr43` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.86 | `#m0-colrow-dr44` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.87 | `#m0-colrow-dr45` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.88 | `#m0-colrow-dr46` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.89 | `#m0-colrow-dr47` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.90 | `#m0-colrow-dr48` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.91 | `#m0-colrow-dr49` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.92 | `#m0-colrow-dr50` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
+| Drill 0.77 | `#m0-colrow-dr35` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.78 | `#m0-colrow-dr36` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.79 | `#m0-colrow-dr37` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.80 | `#m0-colrow-dr38` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.81 | `#m0-colrow-dr39` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.82 | `#m0-colrow-dr40` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.83 | `#m0-colrow-dr41` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.84 | `#m0-colrow-dr42` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.85 | `#m0-colrow-dr43` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Drill 0.86 | `#m0-colrow-dr44` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.87 | `#m0-colrow-dr45` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.88 | `#m0-colrow-dr46` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.89 | `#m0-colrow-dr47` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.90 | `#m0-colrow-dr48` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.91 | `#m0-colrow-dr49` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
+| Drill 0.92 | `#m0-colrow-dr50` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
 | Drill 0.93 | `#m0-colrow-dr51` | Group 03: gradient lesson (gradient-dependent step) | planned |
-| Drill 0.94 | `#m0-colrow-dr52` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.95 | `#m0-colrow-dr53` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.96 | `#m0-colrow-dr54` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.97 | `#m0-colrow-dr55` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.98 | `#m0-colrow-dr56` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.99 | `#m0-colrow-dr57` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.100 | `#m0-colrow-dr58` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.101 | `#m0-colrow-dr59` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.102 | `#m0-colrow-dr60` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.103 | `#m0-colrow-dr61` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.104 | `#m0-colrow-dr62` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.105 | `#m0-colrow-dr63` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
-| Drill 0.106 | `#m0-colrow-dr64` | Group 01: Gram matrices, data sums, weighted products, sums as products (ten workshop rounds) | planned |
+| Drill 0.94 | `#m0-colrow-dr52` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.95 | `#m0-colrow-dr53` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.96 | `#m0-colrow-dr54` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.97 | `#m0-colrow-dr55` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.98 | `#m0-colrow-dr56` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.99 | `#m0-colrow-dr57` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.100 | `#m0-colrow-dr58` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.101 | `#m0-colrow-dr59` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.102 | `#m0-colrow-dr60` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.103 | `#m0-colrow-dr61` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.104 | `#m0-colrow-dr62` | Group 02: with linear dependence, in the module on rank | planned |
+| Drill 0.105 | `#m0-colrow-dr63` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
+| Drill 0.106 | `#m0-colrow-dr64` | Module T3, Session 3. Which matrix product is hiding in this sum? | placed |
 | Check with numbers | `#m0-cheat` | Group 03: with the matching derivative lessons, reference sheet kept whole | planned |
 | Check with numbers | `#m0-cheat` | Group 03: with the matching derivative lessons, reference sheet kept whole | planned |
 | Check with numbers | `#m0-cheat` | Group 03: with the matching derivative lessons, reference sheet kept whole | planned |
@@ -279,13 +279,13 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 0.6 | `#m0-p4` | Group 03: differentiation, order P0.1, P0.6, P0.5, P0.7 | planned |
 | Problem 0.7 | `#m0-p-decay` | Group 03: differentiation, order P0.1, P0.6, P0.5, P0.7 | planned |
 | Problem 0.8 | `#m0-p-risk` | Group 02: parts (a) to (c) in the first regression lesson, intact with (d) after finite second moments (05) | planned |
-| Problem 0.9 | `#m0-p-center` | Module T2, Session 4. Is subtracting the mean a matrix multiplication? | placed |
+| Problem 0.9 | `#m0-p-center` | Module T3, Session 4. Is subtracting the mean a matrix multiplication? | placed |
 | Problem 0.10 | `#m0-p5` | Group 03: remainders, P0.14 before P0.10 | planned |
-| Problem 0.11 | `#m0-p6` | Group 01: orthogonal decomposition, P0.15 before P0.11 | planned |
-| Problem 0.12 | `#m0-c1` | Module T2, Session 3. Does a sum over data need the data points? | placed |
-| Problem 0.13 | `#m0-c2` | Module T2, Session 3. Does a sum over data need the data points? | placed |
+| Problem 0.11 | `#m0-p6` | Module T2, Session 4. Which parts of a matrix stand at a right angle? | placed |
+| Problem 0.12 | `#m0-c1` | Module T3, Session 1. What do the two products of a data table contain? | placed |
+| Problem 0.13 | `#m0-c2` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
 | Problem 0.14 | `#m0-c3` | Group 03: remainders, P0.14 before P0.10 | planned |
-| Problem 0.15 | `#m0-c4` | Group 01: orthogonal decomposition, P0.15 before P0.11 | planned |
+| Problem 0.15 | `#m0-c4` | Module T2, Session 4. Which parts of a matrix stand at a right angle? | placed |
 | Drill 1.1 | `#lsp-map-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.2 | `#lsp-map-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.3 | `#lsp-map-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

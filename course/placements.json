@@ -533,6 +533,12 @@
 "session": "Session 2. What is the inner product of two matrices?",
 "group": "01"
 },
+"m0-algebra~qc1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
 "thm-move": {
 "module": "tk-trace",
 "module_label": "Module T2",
@@ -587,76 +593,310 @@
 "session": "Session 2. What is the inner product of two matrices?",
 "group": "01"
 },
-"m0-ex-moment": {
-"module": "tk-trace",
-"module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
-"group": "01",
-"note": "first part placed, second part (#m0-ex-moment-b) planned: which comes after expectation and covariance have been taught"
-},
 "def-hadamard": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-i7": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-i7~proof": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-algebra~prose2": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
-"group": "01"
-},
-"m0-algebra~qc1": {
-"module": "tk-trace",
-"module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
-"group": "01"
-},
-"m0-algebra-dr11": {
-"module": "tk-trace",
-"module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-algebra-dr10": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
-"group": "01"
-},
-"m0-c1": {
-"module": "tk-trace",
-"module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-c2": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
 "group": "01"
 },
 "m0-algebra~study1": {
 "module": "tk-trace",
 "module_label": "Module T2",
-"session": "Session 3. Does a sum over data need the data points?",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-c4": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 4. Which parts of a matrix stand at a right angle?",
+"group": "01"
+},
+"m0-p6": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 4. Which parts of a matrix stand at a right angle?",
+"group": "01"
+},
+"m0-colrow~prose3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~table1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~ex8": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-ex-moment": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01",
+"note": "first part placed, second part (#m0-ex-moment-b) planned: which comes after expectation and covariance have been taught"
+},
+"m0-colrow-dr35": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr36": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr37": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr38": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr39": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr40": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr41": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr42": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr43": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-algebra-dr11": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-c1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~rmk2": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product~rmk3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product~ex3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr44": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr45": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr46": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr47": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr48": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr49": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr50": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product-dr8": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr52": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr53": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr54": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr55": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr56": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr57": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr58": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr59": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr60": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr61": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr63": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr64": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow~study1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow~note1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
 "group": "01"
 },
 "m0-p-center": {
-"module": "tk-trace",
-"module_label": "Module T2",
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 4. Is subtracting the mean a matrix multiplication?",
+"group": "01"
+},
+"m0-product-dr10": {
+"module": "tk-data",
+"module_label": "Module T3",
 "session": "Session 4. Is subtracting the mean a matrix multiplication?",
 "group": "01"
 },
