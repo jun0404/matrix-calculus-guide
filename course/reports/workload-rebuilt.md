@@ -42,6 +42,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L1 | Session 2. How many solutions are there, and how are they arranged? | 1912 | 6 | 12 | 0 (0) | 40 (6) | 15 | **73** | 73 | yes |
 | Module L1 | Session 3. When can every right side be reached, and when is the answer unique? | 1849 | 5 | 15 | 0 (0) | 39 (6) | 15 | **74** | 74 | yes |
 | Module L1 | Session 4. How do the four subspaces of a matrix fit together? | 2081 | 6 | 14 | 0 (0) | 38 (5) | 15 | **73** | 74 | yes |
+| Module L2 | Session 1. What is the best fit when no exact fit exists? | 1939 | 7 | 9 | 6 (3) | 34 (4) | 15 | **72** | 72 | yes |
+| Module L2 | Session 2. What does the hat matrix do? | 1407 | 4 | 9 | 4 (2) | 35 (5) | 15 | **67** | 67 | yes |
+| Module L2 | Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | 1696 | 4 | 15 | 8 (4) | 31 (5) | 15 | **74** | 74 | yes |
+| Module L2 | Session 4. What does a penalty change? | 1634 | 4 | 10 | 4 (2) | 36 (5) | 15 | **69** | 69 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -66,11 +70,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B4 | Sequences and completeness | 3 | **298** | yes |
 | Module B5 | Continuity and compactness | 3 | **286** | yes |
 | Module L1 | Linear systems | 3 | **297** | yes |
+| Module L2 | Least squares | 3 | **285** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 37 of 46. Modules in range: 10 of 12.
+Sessions in range: 41 of 50. Modules in range: 11 of 13.
 
 ## Exceptions to review
 

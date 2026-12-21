@@ -278,7 +278,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 0.5 | `#m0-p3` | Group 03: differentiation, order P0.1, P0.6, P0.5, P0.7 | planned |
 | Problem 0.6 | `#m0-p4` | Group 03: differentiation, order P0.1, P0.6, P0.5, P0.7 | planned |
 | Problem 0.7 | `#m0-p-decay` | Group 03: differentiation, order P0.1, P0.6, P0.5, P0.7 | planned |
-| Problem 0.8 | `#m0-p-risk` | Group 02: parts (a) to (c) in the first regression lesson, intact with (d) after finite second moments (05) | planned |
+| Problem 0.8 | `#m0-p-risk` | Module L2, Session 1. What is the best fit when no exact fit exists? | placed |
 | Problem 0.9 | `#m0-p-center` | Module T3, Session 4. Is subtracting the mean a matrix multiplication? | placed |
 | Problem 0.10 | `#m0-p5` | Group 03: remainders, P0.14 before P0.10 | planned |
 | Problem 0.11 | `#m0-p6` | Module T2, Session 4. Which parts of a matrix stand at a right angle? | placed |
@@ -2871,18 +2871,18 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 39.14 | `#mcon-bk-p4` | Group 07: Concentration, learning theory, random matrices, kernels | planned |
 | Theorem 40.1 | `#ls-thm-ols` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Theorem 40.2 | `#ls-thm-fixed` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.1 | `#ls-ols-dr1` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.1 | `#ls-ols-dr1` | Module L2, Session 1. What is the best fit when no exact fit exists? | placed |
 | Drill 40.2 | `#ls-ols-dr2` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.3 | `#ls-ols-dr3` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.4 | `#ls-ols-dr4` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.5 | `#ls-ols-dr5` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.3 | `#ls-ols-dr3` | Module L2, Session 1. What is the best fit when no exact fit exists? | placed |
+| Drill 40.4 | `#ls-ols-dr4` | Module L2, Session 2. What does the hat matrix do? | placed |
+| Drill 40.5 | `#ls-ols-dr5` | Module L2, Session 2. What does the hat matrix do? | placed |
 | Drill 40.6 | `#ls-ols-dr6` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.7 | `#ls-ols-dr7` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.7 | `#ls-ols-dr7` | Module L2, Session 1. What is the best fit when no exact fit exists? | placed |
 | Theorem 40.3 | `#ls-thm-ridge` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Corollary 40.4 | `#ls-cor-rate` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.8 | `#ls-ridge-dr1` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.8 | `#ls-ridge-dr1` | Module L2, Session 4. What does a penalty change? | placed |
 | Drill 40.9 | `#ls-ridge-dr2` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.10 | `#ls-ridge-dr3` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.10 | `#ls-ridge-dr3` | Module L2, Session 4. What does a penalty change? | placed |
 | Drill 40.11 | `#ls-ridge-dr4` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Drill 40.12 | `#ls-ridge-dr5` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Drill 40.13 | `#ls-ridge-dr6` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
@@ -2905,13 +2905,13 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 40.27 | `#ls-random-dr6` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Drill 40.28 | `#ls-random-dr7` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Theorem 40.8 | `#ls-thm-minnorm` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.29 | `#ls-dd-dr1` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.29 | `#ls-dd-dr1` | Module L2, Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | placed |
 | Drill 40.30 | `#ls-dd-dr2` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.31 | `#ls-dd-dr3` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.31 | `#ls-dd-dr3` | Module L2, Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | placed |
 | Drill 40.32 | `#ls-dd-dr4` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Drill 40.33 | `#ls-dd-dr5` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.34 | `#ls-dd-dr6` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
-| Drill 40.35 | `#ls-dd-dr7` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
+| Drill 40.34 | `#ls-dd-dr6` | Module L2, Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | placed |
+| Drill 40.35 | `#ls-dd-dr7` | Module L2, Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | placed |
 | Problem 40.1 | `#ls-p1` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Problem 40.2 | `#ls-p2` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |
 | Problem 40.3 | `#ls-p3` | Group 07: early algebra to 02, deterministic part to 04, statistics to 06 | planned |

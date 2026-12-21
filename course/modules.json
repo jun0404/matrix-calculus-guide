@@ -89,6 +89,30 @@
    "group": "02"
   },
   {
+   "id": "la-ls",
+   "label": "Module L2",
+   "title": "Least Squares as Projection: Normal Equations, the Hat Matrix, QR, the Pseudoinverse and Ridge",
+   "short": "Least squares",
+   "group": "02",
+   "edits": [
+    {
+     "unit": "m0-p-risk",
+     "insert_before": "<p>A linear predictor",
+     "insert": "<p class=\"uses\">First visit, in Module L2: parts (a) to (c). About 12 minutes. Part (d) needs the expectation of a random vector. The module on finite second moments sends you back here for it, and your memo and solved mark stay with this problem.</p>\n"
+    },
+    {
+     "unit": "ls-ols-dr7",
+     "insert_before": "<details class=\"hint\">",
+     "insert": "<p class=\"uses\">Correction: \"the first drill\" in this statement is <a class=\"ref\" href=\"#ls-ols-dr3\">Drill 40.3</a>, the line ⟦y=a+bx⟧ fitted to ⟦x=(0,1,2)⟧ and ⟦y=(1,3,4)⟧, as the hint and the solution show. Drill 40.1 fits a line through the origin to other data.</p>\n"
+    },
+    {
+     "unit": "ls-ridge-dr1",
+     "insert_before": "<details class=\"hint\">",
+     "insert": "<p class=\"uses\">The same data are those of <a class=\"ref\" href=\"#ls-ols-dr1\">Drill 40.1</a>: the line ⟦y=\\beta x⟧ through the origin, fitted to ⟦x=(1,2,3)⟧ and ⟦y=(1,2,4)⟧.</p>\n"
+    }
+   ]
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

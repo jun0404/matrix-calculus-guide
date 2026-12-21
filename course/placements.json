@@ -912,6 +912,78 @@
 "session": "Session 4. What does a product do to the rank?",
 "group": "01"
 },
+"ls-ols-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr7": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"m0-p-risk": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr4": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 2. What does the hat matrix do?",
+"group": "02"
+},
+"ls-ols-dr5": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 2. What does the hat matrix do?",
+"group": "02"
+},
+"ls-dd-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr7": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr6": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-ridge-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 4. What does a penalty change?",
+"group": "02"
+},
+"ls-ridge-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 4. What does a penalty change?",
+"group": "02"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",

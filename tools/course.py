@@ -73,6 +73,11 @@ def main():
                         piece, rest = raw[a0:b0], raw[:a0] + raw[b0:]
                         k0 = rest.index(e['insert_before'])
                         raw = rest[:k0] + e['before'] + piece + e['after'] + rest[k0:]
+                    if e['unit'] == uid and 'insert' in e:          # add a note (a visit, a correction), remove nothing
+                        k0 = raw.find(e['insert_before'])
+                        if k0 < 0:
+                            errors.append('%s: insertion into %s does not apply' % (mod['id'], uid)); continue
+                        raw = raw[:k0] + e['insert'] + raw[k0:]
                 used.append(uid); out.append(raw)
             return '\n'.join(out)
         text = re.sub(r'\{\{UNIT:([^}]+)\}\}', fill, src)

@@ -20,33 +20,27 @@ every batch.
 | Module B4, Real sequences and completeness (group 01, new bridge, after B3) | `course/lessons/br-seq.src.html`, all new: convergence with tolerance and index, uniqueness and boundedness, limit laws, squeeze, Bernoulli and the geometric sequence, supremum and the completeness axiom, the Archimedean property, bounded monotone sequences, existence of the square root of 2, upper and lower limits, subsequences, Bolzano and Weierstrass, the Cauchy criterion, finite geometric sums, the contraction principle with an error bound. 1 axiom, 13 results with proofs, 3 worked examples, 22 solved problems, 2 figures | build, formulas (1092), browser test, numbers checked by `tools/numcheck/b4.py`, 4 of 4 sessions in range (74, 74, 73, 74), module 298 minutes |
 | Module B5, Series, continuity and compactness (group 01, new bridge, after B4) | `course/lessons/br-compact.src.html`, all new: series and their rules, geometric series, comparison and absolute convergence, convergence of vectors entry by entry, closed, bounded and compact sets, Bolzano and Weierstrass in R^n, continuity with sequences and with tolerances, rules and a stock of continuous functions, Lipschitz functions, closed sets from continuous functions, the extreme value theorem, existence of minimizers for functions that grow at infinity, ridge and lasso losses have minimizers, the logistic loss on one example has none. 15 results with proofs, 1 worked example, 23 solved problems, 2 figures | build, formulas (1008), browser test, dark mode check of all new figures, numbers checked by `tools/numcheck/b5.py`, 4 of 4 sessions in range (74, 71, 74, 65), module 286 minutes |
 | Module L1, Linear systems and null spaces (group 02, first module) | `course/lessons/la-sys.src.html`, all new: row operations as invertible matrices, reduced echelon form and Gauss-Jordan elimination with proofs, the columns and the solutions read off the reduced form, null spaces and special solutions, the rank-nullity theorem, solution sets as shifted null spaces, rank of the Gram matrix, one-sided inverses, the inverse by elimination, LU, the four subspaces with orthogonal complements, certificates of impossibility, the shortest solution. A rank-deficient example (redundant features, interpolating weights) comes before every uniqueness claim. 20 results with proofs, 3 worked examples, 22 solved problems, 2 figures | build, formulas (1201), browser test, light and dark screenshots, numbers checked by `tools/numcheck/l1.py`, 4 of 4 sessions in range (74, 73, 74, 74), module 297 minutes |
+| Module L2, Least squares as projection (group 02) | `course/lessons/la-ls.src.html`: the normal equations proved by projection, a rank-deficient fit (redundant cat and dog features with noisy observations) before the uniqueness theorem, the hat matrix and leverages, QR and why the normal equations lose digits (the Läuchli matrix), the shortest least squares solution and the pseudoinverse, ridge as least squares on augmented data, the limit of ridge as the penalty goes to 0 by compactness, a penalty toward a guess. 11 results with proofs, 5 worked examples, 18 new solved problems. Original items placed: Drills 40.1, 40.3, 40.4, 40.5, 40.7, 40.8, 40.10, 40.29, 40.31, 40.34, 40.35 and the first visit of Problem 0.8 (parts a to c). Three inserted notes: the first visit of Problem 0.8, a correction in Drill 40.7, the data of Drill 40.8. 2 figures | build, formulas (3722 in L2, Module 40 and the Toolkit), browser test, light and dark screenshots, numbers checked by `tools/numcheck/l2.py`, including the original drills and the claim that QR solves the Läuchli example to the last digit while the normal equations fail, 4 of 4 sessions in range (72, 67, 74, 69), module 285 minutes |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 37 of 46 sessions and 10 of 12 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 41 of 50 sessions and 11 of 13 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
 The Toolkit part of group 01 is placed (T1, T2, T3). Still in the old Toolkit and waiting for their lessons:
 Drill 0.93 (backward rule of a layer), Drill 0.29 and the
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
-proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.14).
+proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.14). Problem 0.8 is in Module L2 (first visit).
 
-1. **Group 02, Module L2: least squares as projection** (id `la-ls`). Plan, decided after reading Module 40 and the
-   Toolkit: Session 1 the best fit and the normal equations proved by projection (no derivatives), a rank-deficient
-   fit (the redundant cat and dog features of Problem L1.5 with noisy observations) before the uniqueness theorem,
-   first visit of Problem 0.8 (parts a to c, by an inserted note, the intact problem is scheduled again after finite
-   second moments). Session 2 the hat matrix as the projection onto the column space, leverages. Session 3 QR and
-   why the normal equations lose digits, the minimum-norm least squares solution and the pseudoinverse. Session 4 ridge
-   as least squares on augmented data, its limit as the penalty goes to 0 (by compactness, Theorem B5.15).
-   Original items: Drills 40.1, 40.3, 40.4, 40.5, 40.7, 40.8, 40.10, 40.29, 40.31, 40.34, 40.35 and Problem 0.8.
-   Drill 40.7 says "the fit of the first drill" but means Drill 40.3: add a visible correction note (a mistake in
-   the original, to go into the corrections list). Drills 40.8 and 40.10 need a note that restates the data of
-   Drill 40.1. Theorem 40.1 stays for group 04 (its proof uses gradients and a Hessian), and so do Theorem 40.5
-   (needs Sherman-Morrison, Theorem 10.8), Problem 40.1 (leave-one-out) and Drill 40.2, which silently uses the data
-   of Drill 40.1: when it is placed, restate the data in an inserted note.
+1. **Group 02, Module L3: symmetric eigenproblems** (id `la-sym`). Existence of an eigenvector of a symmetric
+   matrix by maximizing x^T A x on the unit sphere (Theorem B5.15) and a first-order argument without derivatives,
+   orthogonality of eigenvectors, the real spectral theorem by induction on orthogonal complements (Theorem L1.18),
+   2 by 2 eigenvalues from trace and determinant without general determinants, then the original items that need
+   nothing more: read old Module 1 (`lsp`) sections lsp-map, lsp-var (Theorem 1.11 Rayleigh, Example 1.12 PCA) and
+   their drills, and place what fits. The old proof of the spectral theorem through Schur stays for L4.
 2. Then the rest of group 02. Provisional plan: L3 symmetric eigenproblems (existence of an eigenvector by
    maximizing the Rayleigh quotient on the sphere with Theorem B5.15, the real spectral theorem by induction, then
    Rayleigh's theorem and the PCA example of old Module 1), L4 determinants, complex numbers and the characteristic
@@ -66,6 +60,14 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.1
 - B2 needs T1 (Rules 2, 4, 5, 6, Problem T1.3), B1 and, in session 4, the sum of squares of T3. Group 02 must start
   from its Theorems B2.13 and B2.14 (linear systems, null spaces, least squares) and must not redefine rank. Rank and
   nullity (the dimension of the set of v with Av = 0) is not proved yet and belongs to the first module of group 02.
+- L2 needs L1 (Theorems L1.9, L1.13, L1.18, L1.20, Proposition L1.12, Problems L1.5, L1.21, L1.22), B3 (Theorems
+  B3.6, B3.7, B3.8, B3.10, Proposition B3.5, Problems B3.16, B3.21), B5 (Theorem B5.15, Propositions B5.8, B5.13,
+  Problem B5.9), T1 (Rules 2 and 4, Problem T1.2) and T2 (cyclic rule). It previews by name: quadratic losses (where
+  Theorem 40.1 must be placed as a second derivation of Theorem L2.3), norms and conditioning (the condition number
+  of X^T X), the SVD (the exact rate in Problem L2.17), semidefinite matrices (Problem L2.16), Gaussian conditioning
+  and Bayesian regression (Problem L2.18), leave-one-out (Module 40). Obligations created: the module on finite second
+  moments must link back to Problem 0.8 (`#m0-p-risk`) for part (d) with its own minutes, and Drill 40.2, when
+  placed, needs an inserted note with the data of Drill 40.1.
 - L1 needs B2 (Theorems B2.8, B2.10, B2.12, B2.13, B2.14, Lemma B2.2), B3 (Theorems B3.6, B3.8, B3.10, Problems
   B3.10, B3.16, B3.20, B3.21), T1 (Rules 2, 4, 5, Lemma T1.2) and, in Problem L1.22, Proposition B5.8. It previews by
   name only: gradient descent (Problem L1.22 states the update rule and assumes convergence), the SVD and the
@@ -119,7 +121,7 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.1
 - The source locator in S4 for the density of step processes (Øksendal, sixth edition, Section 3.1, Steps 1 to 3)
   was written from memory and has not been checked against the book.
 - The time estimates are computed from length and type by `tools/workload.py`. They are editorial, not measured.
-  The session plans printed in B1, T1, T2, T3, B2, B3, B4, B5 and L1 state these computed times, and all thirty-six sessions are in range.
+  The session plans printed in B1, T1, T2, T3, B2, B3, B4, B5, L1 and L2 state these computed times, and all forty sessions are in range.
   Exceptions that are not yet resolved: M4 sessions 1 to 3 (36, 44, 49) and session 4 (87). S4 sessions 1, 2 and 4
   (45, 52, 57), session 3 (89) and the laboratory (50). R1 is one lesson of 70 minutes and becomes part of a module
   when group 10 is rebuilt. The plans printed inside M4 and S4 still show the earlier
@@ -157,3 +159,10 @@ The rule `figure.fig svg { width: 100%; display: block }` also styles the inline
 roots and wide accents, so `\sqrt` inside a figure caption renders without its radical sign. New captions avoid
 formulas that KaTeX draws with inline SVG. The site CSS is unchanged (visual language preserved), the owner may
 want to narrow the rule to `figure.fig > svg`.
+
+## New build feature in this batch
+
+`course/modules.json` edits now have a second kind, `{"unit", "insert_before", "insert"}`, which adds a note to a moved
+item and removes nothing. It is used for visits (Problem 0.8), corrections (Drill 40.7) and restated data (Drill
+40.8). Corrections are listed in `course/reports/corrections.md`. A visit note that states "About N minutes" is what
+the time estimator counts for that item in that session.

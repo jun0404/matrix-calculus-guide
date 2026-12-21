@@ -184,12 +184,12 @@ Forward references inside exercise statements:
 | Group | Destination | Units | Placed | Planned at item level | Planned at module level |
 |---|---|---:|---:|---:|---:|
 | 01 | Start, proof skills, matrix arithmetic, real analysis bridges | 201 | 152 | 15 | 34 |
-| 02 | Linear systems, least squares, spectra, norms, PSD | 556 | 0 | 1 | 555 |
+| 02 | Linear systems, least squares, spectra, norms, PSD | 567 | 12 | 0 | 555 |
 | 03 | Limits, derivatives as linear maps, matrix calculus, automatic differentiation, Hessians | 1000 | 0 | 220 | 780 |
 | 04 | Optimization, implicit differentiation, ODEs, spectral derivatives | 996 | 0 | 1 | 995 |
 | 05 | Measure, probability, exchanging limits | 166 | 3 | 1 | 162 |
 | 06 | Statistics and mixed models | 907 | 0 | 1 | 906 |
-| 07 | Concentration, learning theory, random matrices, kernels | 1194 | 0 | 0 | 1194 |
+| 07 | Concentration, learning theory, random matrices, kernels | 1183 | 0 | 0 | 1183 |
 | 08 | Deep learning theory | 1287 | 0 | 0 | 1287 |
 | 09 | Stochastic processes and calculus | 734 | 30 | 21 | 683 |
 | 10 | Research lessons, epilogue, appendices | 539 | 0 | 0 | 539 |
