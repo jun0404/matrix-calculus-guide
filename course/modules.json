@@ -75,6 +75,13 @@
    "group": "01"
   },
   {
+   "id": "br-compact",
+   "label": "Module B5",
+   "title": "Series, Continuity and Compactness: When a Largest Value Exists",
+   "short": "Continuity and compactness",
+   "group": "01"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

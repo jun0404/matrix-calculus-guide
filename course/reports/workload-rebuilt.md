@@ -34,6 +34,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B4 | Session 2. Why do the real numbers have no gaps? | 2193 | 6 | 13 | 0 (0) | 40 (5) | 15 | **74** | 74 | yes |
 | Module B4 | Session 3. What can be saved when a sequence does not converge? | 1905 | 7 | 9 | 0 (0) | 42 (6) | 15 | **73** | 73 | yes |
 | Module B4 | Session 4. How can you prove convergence without knowing the limit? | 1948 | 5 | 12 | 0 (0) | 42 (5) | 15 | **74** | 74 | yes |
+| Module B5 | Session 1. When does a sum of infinitely many numbers have a value? | 1818 | 5 | 12 | 0 (0) | 42 (6) | 15 | **74** | 74 | yes |
+| Module B5 | Session 2. Which sets keep the limits of their sequences? | 2146 | 6 | 9 | 0 (0) | 41 (6) | 15 | **71** | 71 | yes |
+| Module B5 | Session 3. When does a small change of the input change the output only a little? | 2080 | 8 | 12 | 0 (0) | 39 (6) | 15 | **74** | 74 | yes |
+| Module B5 | Session 4. When does a largest value exist? | 1984 | 7 | 6 | 0 (0) | 37 (5) | 15 | **65** | 65 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -56,11 +60,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B2 | Span, independence, rank | 4 | **278** | yes |
 | Module B3 | Lengths and projections | 3 | **284** | yes |
 | Module B4 | Sequences and completeness | 3 | **298** | yes |
+| Module B5 | Continuity and compactness | 3 | **286** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 29 of 38. Modules in range: 8 of 10.
+Sessions in range: 33 of 42. Modules in range: 9 of 11.
 
 ## Exceptions to review
 
