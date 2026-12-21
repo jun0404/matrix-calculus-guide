@@ -82,6 +82,13 @@
    "group": "01"
   },
   {
+   "id": "la-sys",
+   "label": "Module L1",
+   "title": "Linear Systems and Null Spaces: Elimination, Solution Sets, Inverses and the Four Subspaces",
+   "short": "Linear systems",
+   "group": "02"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

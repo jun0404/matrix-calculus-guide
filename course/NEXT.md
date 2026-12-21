@@ -19,12 +19,13 @@ every batch.
 | Module B3, Lengths, angles and projections (group 01, new bridge, after B2) | `course/lessons/br-proj.src.html`, all new: length and distance, the Cauchy-Schwarz and triangle inequalities, cosine similarity, orthogonal and orthonormal lists, coordinates by dot products, projection onto a line, the Gram-Schmidt process, projection onto a subspace with the closest point proof, projection matrices with the converse (symmetric and idempotent), the mean and the centering matrix as projections, the closest symmetric matrix. 10 results with proofs, 3 worked examples, 23 solved problems, 2 figures. Returns by links to Problem 0.9, Problem 0.11, Problem 0.15, Problem T1.3 and Proposition T3.1 | build, formulas (969), browser test, numbers checked with `numpy` (30 checks), 4 of 4 sessions in range (74, 67, 72, 68) |
 | Module B4, Real sequences and completeness (group 01, new bridge, after B3) | `course/lessons/br-seq.src.html`, all new: convergence with tolerance and index, uniqueness and boundedness, limit laws, squeeze, Bernoulli and the geometric sequence, supremum and the completeness axiom, the Archimedean property, bounded monotone sequences, existence of the square root of 2, upper and lower limits, subsequences, Bolzano and Weierstrass, the Cauchy criterion, finite geometric sums, the contraction principle with an error bound. 1 axiom, 13 results with proofs, 3 worked examples, 22 solved problems, 2 figures | build, formulas (1092), browser test, numbers checked by `tools/numcheck/b4.py`, 4 of 4 sessions in range (74, 74, 73, 74), module 298 minutes |
 | Module B5, Series, continuity and compactness (group 01, new bridge, after B4) | `course/lessons/br-compact.src.html`, all new: series and their rules, geometric series, comparison and absolute convergence, convergence of vectors entry by entry, closed, bounded and compact sets, Bolzano and Weierstrass in R^n, continuity with sequences and with tolerances, rules and a stock of continuous functions, Lipschitz functions, closed sets from continuous functions, the extreme value theorem, existence of minimizers for functions that grow at infinity, ridge and lasso losses have minimizers, the logistic loss on one example has none. 15 results with proofs, 1 worked example, 23 solved problems, 2 figures | build, formulas (1008), browser test, dark mode check of all new figures, numbers checked by `tools/numcheck/b5.py`, 4 of 4 sessions in range (74, 71, 74, 65), module 286 minutes |
+| Module L1, Linear systems and null spaces (group 02, first module) | `course/lessons/la-sys.src.html`, all new: row operations as invertible matrices, reduced echelon form and Gauss-Jordan elimination with proofs, the columns and the solutions read off the reduced form, null spaces and special solutions, the rank-nullity theorem, solution sets as shifted null spaces, rank of the Gram matrix, one-sided inverses, the inverse by elimination, LU, the four subspaces with orthogonal complements, certificates of impossibility, the shortest solution. A rank-deficient example (redundant features, interpolating weights) comes before every uniqueness claim. 20 results with proofs, 3 worked examples, 22 solved problems, 2 figures | build, formulas (1201), browser test, light and dark screenshots, numbers checked by `tools/numcheck/l1.py`, 4 of 4 sessions in range (74, 73, 74, 74), module 297 minutes |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 33 of 42 sessions and 9 of 11 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 37 of 46 sessions and 10 of 12 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
@@ -33,10 +34,28 @@ Drill 0.93 (backward rule of a layer), Drill 0.29 and the
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
 proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.14).
 
-1. **Group 02, first module: linear systems and null spaces.** Elimination, the null space, rank and nullity, a
-   rank-deficient example before any uniqueness claim. Starts from Theorems B2.13 and B2.14 and from Problem B3.10
-   (the null space is the set of vectors orthogonal to all rows).
-2. Then the rest of group 02 in the order of the brief (least squares as projection, symmetric eigenproblems,
+1. **Group 02, Module L2: least squares as projection** (id `la-ls`). Plan, decided after reading Module 40 and the
+   Toolkit: Session 1 the best fit and the normal equations proved by projection (no derivatives), a rank-deficient
+   fit (the redundant cat and dog features of Problem L1.5 with noisy observations) before the uniqueness theorem,
+   first visit of Problem 0.8 (parts a to c, by an inserted note, the intact problem is scheduled again after finite
+   second moments). Session 2 the hat matrix as the projection onto the column space, leverages. Session 3 QR and
+   why the normal equations lose digits, the minimum-norm least squares solution and the pseudoinverse. Session 4 ridge
+   as least squares on augmented data, its limit as the penalty goes to 0 (by compactness, Theorem B5.15).
+   Original items: Drills 40.1, 40.3, 40.4, 40.5, 40.7, 40.8, 40.10, 40.29, 40.31, 40.34, 40.35 and Problem 0.8.
+   Drill 40.7 says "the fit of the first drill" but means Drill 40.3: add a visible correction note (a mistake in
+   the original, to go into the corrections list). Drills 40.8 and 40.10 need a note that restates the data of
+   Drill 40.1. Theorem 40.1 stays for group 04 (its proof uses gradients and a Hessian), and so do Theorem 40.5
+   (needs Sherman-Morrison, Theorem 10.8), Problem 40.1 (leave-one-out) and Drill 40.2, which silently uses the data
+   of Drill 40.1: when it is placed, restate the data in an inserted note.
+2. Then the rest of group 02. Provisional plan: L3 symmetric eigenproblems (existence of an eigenvector by
+   maximizing the Rayleigh quotient on the sphere with Theorem B5.15, the real spectral theorem by induction, then
+   Rayleigh's theorem and the PCA example of old Module 1), L4 determinants, complex numbers and the characteristic
+   polynomial with old 1.1 to 1.7 (Schur), L5 the spectral theorem for normal matrices with Courant-Fischer, Weyl and
+   interlacing, L6 the SVD with Eckart-Young and the trace inequalities, L7 Davis-Kahan, majorization and graph
+   Laplacians, then practice modules for the remaining problems of old Module 1 and the modules for old 2 and 3.
+   Items of old Modules 1 and 2 that need probability (Markov chains may, Problems 1.21, 1.24, 1.25, sections on
+   norm balls and random matrices) or subgradients (lnm-sub) wait for groups 04, 05 and 07.
+3. Then the rest of group 02 in the order of the brief (least squares as projection, symmetric eigenproblems,
    spectral theorem, SVD, norms and conditioning, PSD order and Schur complements). M1 to M3 before any further use of M4. S1 to S3 before any further use
    of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
 
@@ -47,6 +66,11 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.1
 - B2 needs T1 (Rules 2, 4, 5, 6, Problem T1.3), B1 and, in session 4, the sum of squares of T3. Group 02 must start
   from its Theorems B2.13 and B2.14 (linear systems, null spaces, least squares) and must not redefine rank. Rank and
   nullity (the dimension of the set of v with Av = 0) is not proved yet and belongs to the first module of group 02.
+- L1 needs B2 (Theorems B2.8, B2.10, B2.12, B2.13, B2.14, Lemma B2.2), B3 (Theorems B3.6, B3.8, B3.10, Problems
+  B3.10, B3.16, B3.20, B3.21), T1 (Rules 2, 4, 5, Lemma T1.2) and, in Problem L1.22, Proposition B5.8. It previews by
+  name only: gradient descent (Problem L1.22 states the update rule and assumes convergence), the SVD and the
+  pseudoinverse, ridge regression, double descent. L2 must cite Proposition L1.12 for the solvability of the normal
+  equations and Theorem L1.20 for the minimum-norm solution, and must not prove them again.
 - B5 needs B4 (all of it), B3 (norm, Cauchy-Schwarz, Problems B3.2 and B3.4, Theorems B3.8 and B3.10) and B1
   (Problem B1.16). It takes the continuity of exp, log, sin, cos and the square root from school calculus, says so,
   and does not prove it. It previews by name only: the matrix exponential and Taylor series (Problem B5.4), logistic
@@ -95,7 +119,7 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.1
 - The source locator in S4 for the density of step processes (Øksendal, sixth edition, Section 3.1, Steps 1 to 3)
   was written from memory and has not been checked against the book.
 - The time estimates are computed from length and type by `tools/workload.py`. They are editorial, not measured.
-  The session plans printed in B1, T1, T2, T3, B2, B3, B4 and B5 state these computed times, and all thirty-two sessions are in range.
+  The session plans printed in B1, T1, T2, T3, B2, B3, B4, B5 and L1 state these computed times, and all thirty-six sessions are in range.
   Exceptions that are not yet resolved: M4 sessions 1 to 3 (36, 44, 49) and session 4 (87). S4 sessions 1, 2 and 4
   (45, 52, 57), session 3 (89) and the laboratory (50). R1 is one lesson of 70 minutes and becomes part of a module
   when group 10 is rebuilt. The plans printed inside M4 and S4 still show the earlier
@@ -126,3 +150,10 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.8, 0.10, 0.1
 - `ov.json` says Part XIII has sixteen topics in Modules 72 to 89. The contents list Modules 72 to 90.
 - 107 references inside exercises point to a later module (15 in statements, 92 in hints or solutions).
   They are listed by `tools/audit.py` and must be resolved when their units are placed.
+
+## Known issue of the site found in this batch
+
+The rule `figure.fig svg { width: 100%; display: block }` also styles the inline SVG that KaTeX uses for square
+roots and wide accents, so `\sqrt` inside a figure caption renders without its radical sign. New captions avoid
+formulas that KaTeX draws with inline SVG. The site CSS is unchanged (visual language preserved), the owner may
+want to narrow the rule to `figure.fig > svg`.

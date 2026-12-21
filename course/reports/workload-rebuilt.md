@@ -38,6 +38,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B5 | Session 2. Which sets keep the limits of their sequences? | 2146 | 6 | 9 | 0 (0) | 41 (6) | 15 | **71** | 71 | yes |
 | Module B5 | Session 3. When does a small change of the input change the output only a little? | 2080 | 8 | 12 | 0 (0) | 39 (6) | 15 | **74** | 74 | yes |
 | Module B5 | Session 4. When does a largest value exist? | 1984 | 7 | 6 | 0 (0) | 37 (5) | 15 | **65** | 65 | yes |
+| Module L1 | Session 1. What does elimination keep? | 2477 | 7 | 20 | 0 (0) | 31 (5) | 15 | **74** | 74 | yes |
+| Module L1 | Session 2. How many solutions are there, and how are they arranged? | 1912 | 6 | 12 | 0 (0) | 40 (6) | 15 | **73** | 73 | yes |
+| Module L1 | Session 3. When can every right side be reached, and when is the answer unique? | 1849 | 5 | 15 | 0 (0) | 39 (6) | 15 | **74** | 74 | yes |
+| Module L1 | Session 4. How do the four subspaces of a matrix fit together? | 2081 | 6 | 14 | 0 (0) | 38 (5) | 15 | **73** | 74 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -61,11 +65,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B3 | Lengths and projections | 3 | **284** | yes |
 | Module B4 | Sequences and completeness | 3 | **298** | yes |
 | Module B5 | Continuity and compactness | 3 | **286** | yes |
+| Module L1 | Linear systems | 3 | **297** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 33 of 42. Modules in range: 9 of 11.
+Sessions in range: 37 of 46. Modules in range: 10 of 12.
 
 ## Exceptions to review
 
