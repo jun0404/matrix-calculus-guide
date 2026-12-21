@@ -16,6 +16,9 @@ CFG = json.load(open(os.path.join(ROOT, 'course', 'modules.json'), encoding='utf
 PL = json.load(open(os.path.join(ROOT, 'course', 'placements.json'), encoding='utf-8'))
 INV = dict((u['id'], u) for u in json.load(open(os.path.join(ROOT, 'course', 'inventory.json'), encoding='utf-8'))['units'])
 fails, notes = [], []
+SEEN = """id => { const e=document.getElementById(id); if(!e) return false;
+    if (e.closest('defs') || /^(marker|linearGradient|radialGradient|clipPath|pattern|mask|symbol|filter)$/.test(e.tagName)) return 'drawing';
+    const r=e.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0; }"""
 
 
 async def page_for(b, width, storage=None):
@@ -61,7 +64,14 @@ async def main():
                     if not u['ids']:
                         continue
                     ch = await go(page, u['ids'][0])
-                    ok = await page.evaluate("id => { const e=document.getElementById(id); if(!e) return false; const r=e.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0; }", u['ids'][0])
+                    ok = await page.evaluate(SEEN, u['ids'][0])
+                    if ok == 'drawing':
+                        # an id that only names a part of a drawing (an arrowhead) is not an address a reader can be
+                        # taken to: follow the link left in the old chapter instead, which must lead to the item
+                        await go(page, u['chapter'])
+                        href = await page.evaluate("uid => { const a=document.querySelector('p[data-moved=\"'+uid+'\"] a.ref'); return a ? a.getAttribute('href') : null; }", uid)
+                        ch = await go(page, href[1:]) if href else None
+                        ok = bool(href) and (await page.evaluate(SEEN, href[1:])) is True
                     if ch != pl['module'] or not ok:
                         bad += 1; fails.append('old address #%s opens %s (expected %s), visible %s' % (u['ids'][0], ch, pl['module'], ok))
                 notes.append('%dpx: %d old addresses of moved items checked, %d wrong' % (width, sum(1 for u in PL if INV[u]['ids']), bad))

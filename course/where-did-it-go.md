@@ -286,13 +286,13 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 0.13 | `#m0-c2` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
 | Problem 0.14 | `#m0-c3` | Group 03: remainders, P0.14 before P0.10 | planned |
 | Problem 0.15 | `#m0-c4` | Module T2, Session 4. Which parts of a matrix stand at a right angle? | placed |
-| Drill 1.1 | `#lsp-map-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.1 | `#lsp-map-dr1` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
 | Drill 1.2 | `#lsp-map-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.3 | `#lsp-map-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.4 | `#lsp-map-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.3 | `#lsp-map-dr3` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
+| Drill 1.4 | `#lsp-map-dr4` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.5 | `#lsp-map-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.6 | `#lsp-map-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.7 | `#lsp-map-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.7 | `#lsp-map-dr7` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Drill 1.8 | `#lsp-map-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Definition 1.1 | `#lsp-def-eig` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Example 1.2 | `#lsp-ex-eig2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -311,35 +311,35 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.16 | `#lsp-eig-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Definition 1.8 | `#lsp-def-normal` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Theorem 1.9 | `#lsp-thm-spectral` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.10 | `#lsp-ex-spec2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-normal` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-normal` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.17 | `#lsp-normal-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Example 1.10 | `#lsp-ex-spec2` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
+| Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.17 | `#lsp-normal-dr1` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.18 | `#lsp-normal-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.19 | `#lsp-normal-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.20 | `#lsp-normal-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.21 | `#lsp-normal-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.19 | `#lsp-normal-dr3` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
+| Drill 1.20 | `#lsp-normal-dr4` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
+| Drill 1.21 | `#lsp-normal-dr5` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Drill 1.22 | `#lsp-normal-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.23 | `#lsp-normal-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.24 | `#lsp-normal-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.11 | `#lsp-thm-rayleigh` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.23 | `#lsp-normal-dr7` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
+| Drill 1.24 | `#lsp-normal-dr8` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
+| Theorem 1.11 | `#lsp-thm-rayleigh` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Example 1.12 | `#lsp-ex-pca` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.13 | `#lsp-thm-cf` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.14 | `#lsp-ex-cf3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.15 | `#lsp-thm-weyl` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.16 | `#lsp-thm-interlace` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.17 | `#lsp-ex-interlace` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-var` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-var` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-var` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.25 | `#lsp-var-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.26 | `#lsp-var-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.27 | `#lsp-var-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Theorem 1.13 | `#lsp-thm-cf` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Example 1.14 | `#lsp-ex-cf3` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Theorem 1.15 | `#lsp-thm-weyl` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Theorem 1.16 | `#lsp-thm-interlace` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Example 1.17 | `#lsp-ex-interlace` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Check with numbers | `#lsp-var` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Check with numbers | `#lsp-var` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Check with numbers | `#lsp-var` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.25 | `#lsp-var-dr1` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
+| Drill 1.26 | `#lsp-var-dr2` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.27 | `#lsp-var-dr3` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.28 | `#lsp-var-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.29 | `#lsp-var-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.30 | `#lsp-var-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.31 | `#lsp-var-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.32 | `#lsp-var-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.29 | `#lsp-var-dr5` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.30 | `#lsp-var-dr6` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.31 | `#lsp-var-dr7` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Drill 1.32 | `#lsp-var-dr8` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Theorem 1.18 | `#lsp-thm-svd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Example 1.19 | `#lsp-ex-svd2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Theorem 1.20 | `#lsp-thm-svdcons` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -417,7 +417,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.75 | `#lsp-mc-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.1 | `#lsp-p-eig2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.2 | `#lsp-p1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.3 | `#lsp-p-rq` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.3 | `#lsp-p-rq` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Problem 1.4 | `#lsp-p-svd1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.5 | `#lsp-p-path` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.6 | `#lsp-p-complete` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -440,7 +440,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 1.23 | `#lsp-p8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.24 | `#lsp-p-sbm` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.25 | `#lsp-p-ess` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.26 | `#lsp-c1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.26 | `#lsp-c1` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Problem 1.27 | `#lsp-c2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.28 | `#lsp-c3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.29 | `#lsp-c4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

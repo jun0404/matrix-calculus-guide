@@ -21,12 +21,13 @@ every batch.
 | Module B5, Series, continuity and compactness (group 01, new bridge, after B4) | `course/lessons/br-compact.src.html`, all new: series and their rules, geometric series, comparison and absolute convergence, convergence of vectors entry by entry, closed, bounded and compact sets, Bolzano and Weierstrass in R^n, continuity with sequences and with tolerances, rules and a stock of continuous functions, Lipschitz functions, closed sets from continuous functions, the extreme value theorem, existence of minimizers for functions that grow at infinity, ridge and lasso losses have minimizers, the logistic loss on one example has none. 15 results with proofs, 1 worked example, 23 solved problems, 2 figures | build, formulas (1008), browser test, dark mode check of all new figures, numbers checked by `tools/numcheck/b5.py`, 4 of 4 sessions in range (74, 71, 74, 65), module 286 minutes |
 | Module L1, Linear systems and null spaces (group 02, first module) | `course/lessons/la-sys.src.html`, all new: row operations as invertible matrices, reduced echelon form and Gauss-Jordan elimination with proofs, the columns and the solutions read off the reduced form, null spaces and special solutions, the rank-nullity theorem, solution sets as shifted null spaces, rank of the Gram matrix, one-sided inverses, the inverse by elimination, LU, the four subspaces with orthogonal complements, certificates of impossibility, the shortest solution. A rank-deficient example (redundant features, interpolating weights) comes before every uniqueness claim. 20 results with proofs, 3 worked examples, 22 solved problems, 2 figures | build, formulas (1201), browser test, light and dark screenshots, numbers checked by `tools/numcheck/l1.py`, 4 of 4 sessions in range (74, 73, 74, 74), module 297 minutes |
 | Module L2, Least squares as projection (group 02) | `course/lessons/la-ls.src.html`: the normal equations proved by projection, a rank-deficient fit (redundant cat and dog features with noisy observations) before the uniqueness theorem, the hat matrix and leverages, QR and why the normal equations lose digits (the Läuchli matrix), the shortest least squares solution and the pseudoinverse, ridge as least squares on augmented data, the limit of ridge as the penalty goes to 0 by compactness, a penalty toward a guess. 11 results with proofs, 5 worked examples, 18 new solved problems. Original items placed: Drills 40.1, 40.3, 40.4, 40.5, 40.7, 40.8, 40.10, 40.29, 40.31, 40.34, 40.35 and the first visit of Problem 0.8 (parts a to c). Three inserted notes: the first visit of Problem 0.8, a correction in Drill 40.7, the data of Drill 40.8. 2 figures | build, formulas (3722 in L2, Module 40 and the Toolkit), browser test, light and dark screenshots, numbers checked by `tools/numcheck/l2.py`, including the original drills and the claim that QR solves the Läuchli example to the last digit while the normal equations fail, 4 of 4 sessions in range (72, 67, 74, 69), module 285 minutes |
+| Module L3, Symmetric matrices and the spectral theorem (group 02) | `course/lessons/la-sym.src.html`: an orientation block with the map of old Module 1, then the largest Rayleigh quotient is an eigenvalue (compactness and a first-order argument without derivatives), orthogonality of eigenvectors and invariance of the complement, orthogonal matrices, the real spectral theorem by induction with all eigenvalues and eigenspaces accounted for, 2 by 2 eigenvalues and the characteristic polynomial without general determinants, functions of a symmetric matrix with a proof that they do not depend on the eigenbasis, square roots and whitening, the curvature of a quadratic loss. 3 definitions, 5 results with proofs, 1 worked example, 11 new solved problems. Original items placed (51 units, counting each proof): the map (prose, five master ideas, figure, table, study notes), Example 1.10 and the insight on stretching, Theorem 1.11, Theorem 1.13, Example 1.14, Theorem 1.15, Theorem 1.16, Example 1.17, master ideas 1 and 2 at work, five checks with numbers, the quick check after Weyl, the insight on Lipschitz eigenvalues, the opening of the optimization section, its study notes, Drills 1.1, 1.3, 1.4, 1.7, 1.17, 1.19, 1.20, 1.21, 1.23 to 1.27, 1.29 to 1.32, Problems 1.3 and 1.26. 3 figures | build, formulas (3323 in L3 and old Module 1), browser test, light and dark screenshots, no display formula wider than a phone screen, numbers checked by `tools/numcheck/l3.py` (50 checks, including the original drills and random tests of Weyl and interlacing), 4 of 4 sessions in range (72, 73, 70, 72), module 298 minutes |
 | Module S4, The stochastic integral (group 09) | `course/lessons/sc-integral.src.html`, 30 original units moved from old Module 66, 7 new problems, 5 new results with proofs, 1 recorded simulation | build, preservation, formulas, browser test, simulation |
 | Module M4, Interchanging limits (group 05) | `course/lessons/mp-limits.src.html`, Theorem 19.6 with its proof and Problem 19.8 moved from old Module 19, 8 new problems, 6 new results with proofs | build, preservation, formulas, browser test |
 | Module R1, research lesson on anytime step sizes (group 10, for old Module 84) | `course/lessons/rs-anytime.src.html`, one cited theorem with its source record, 4 solved problems labeled as course derivations, 1 open question marked as such | build, formulas, browser test |
 | Verified bibliography | `course/bibliography.md` (6 entries, each with how far it was read) | written |
 | Move machinery | `tools/course.py`: moves by id, split of a unit, folded table, link left in the old place, legacy anchors, search entries, highlight migration version 1 | browser test with saved data |
-| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 41 of 50 sessions and 11 of 13 modules in range, exceptions listed below |
+| Time estimates of the rebuilt modules | `tools/workload.py`, `course/reports/workload-rebuilt.md`: every session with reading, examples and proofs, drills, problems, predictions, recall and correction, against the ranges 60 to 75 and 240 to 300 minutes. `--sync` writes the computed times into the lessons. | generated, 45 of 54 sessions and 12 of 14 modules in range, exceptions listed below |
 
 ## Exact next units, in order
 
@@ -35,26 +36,38 @@ Drill 0.93 (backward rule of a layer), Drill 0.29 and the
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
 proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.14). Problem 0.8 is in Module L2 (first visit).
 
-1. **Group 02, Module L3: symmetric eigenproblems** (id `la-sym`). Existence of an eigenvector of a symmetric
-   matrix by maximizing x^T A x on the unit sphere (Theorem B5.15) and a first-order argument without derivatives,
-   orthogonality of eigenvectors, the real spectral theorem by induction on orthogonal complements (Theorem L1.18),
-   2 by 2 eigenvalues from trace and determinant without general determinants, then the original items that need
-   nothing more: read old Module 1 (`lsp`) sections lsp-map, lsp-var (Theorem 1.11 Rayleigh, Example 1.12 PCA) and
-   their drills, and place what fits. The old proof of the spectral theorem through Schur stays for L4.
-2. Then the rest of group 02. Provisional plan: L3 symmetric eigenproblems (existence of an eigenvector by
-   maximizing the Rayleigh quotient on the sphere with Theorem B5.15, the real spectral theorem by induction, then
-   Rayleigh's theorem and the PCA example of old Module 1), L4 determinants, complex numbers and the characteristic
-   polynomial with old 1.1 to 1.7 (Schur), L5 the spectral theorem for normal matrices with Courant-Fischer, Weyl and
-   interlacing, L6 the SVD with Eckart-Young and the trace inequalities, L7 Davis-Kahan, majorization and graph
-   Laplacians, then practice modules for the remaining problems of old Module 1 and the modules for old 2 and 3.
-   Items of old Modules 1 and 2 that need probability (Markov chains may, Problems 1.21, 1.24, 1.25, sections on
-   norm balls and random matrices) or subgradients (lnm-sub) wait for groups 04, 05 and 07.
-3. Then the rest of group 02 in the order of the brief (least squares as projection, symmetric eigenproblems,
-   spectral theorem, SVD, norms and conditioning, PSD order and Schur complements). M1 to M3 before any further use of M4. S1 to S3 before any further use
-   of S4. Old Module 84 is rebuilt around R1 when group 10 is reached.
+1. **Group 02, Module L4: determinants** (id `la-det`, new bridge). Definition for every size (multilinear and
+   alternating in the columns, normalized at I), existence and uniqueness, the product rule, invertibility exactly when
+   det A is not 0, expansion along a row, the determinant of a triangular matrix and of A^T, the characteristic
+   polynomial det(tI - A) of every size with trace and determinant as its coefficients. It must agree with Lemma L3.6
+   for 2 by 2 matrices and say so. Module L3 promises by name that L4 defines determinants and characteristic
+   polynomials for every size. Complex numbers are needed next, so L4 or L5 must teach them before use.
+2. **Module L5: complex eigenvalues, Schur and normal matrices** (id `la-schur`). Old Module 1 section lsp-eig
+   (Definition 1.1, Example 1.2, Theorems 1.3, 1.4, Example 1.5, Corollary 1.6, Example 1.7, quick check, Drills 1.9
+   to 1.16, study notes) and the rest of lsp-normal (Definition 1.8, Theorem 1.9 with the proof through Schur, the
+   quick check on normality, Drills 1.18 and 1.22, study notes), map Drill 1.8, Problems 1.1, 1.2, 1.8. Module L3
+   promises by name that Example 1.2 and Example 1.7 are in L5. Theorem 1.9 must be presented as a second proof of
+   Theorem L3.5 for real symmetric matrices.
+3. Then L6 the SVD with Eckart-Young and the trace inequalities (map Drills 1.2 and 1.5, Problems 1.4, 1.9, 1.11,
+   1.12, 1.15), L7 Davis-Kahan, majorization, graph Laplacians and Markov chains (map Drill 1.6, Problems 1.5, 1.6),
+   then the practice of the spectral modules, which must contain Problems 1.10, 1.23 and 1.27 (promised by name in
+   the plan note of L3), then old Modules 2 (norms, duality, conditioning) and 3 (semidefinite order, Schur
+   complements) in the order of the brief. Items of old Modules 1 and 2 that need probability (Example 1.12, Drill
+   1.28, Problems 1.13, 1.21, 1.24, 1.25, the sections on norm balls and random matrices) or subgradients (lnm-sub)
+   wait for groups 04, 05 and 07. M1 to M3 before any further use of M4. S1 to S3 before any further use of S4. Old
+   Module 84 is rebuilt around R1 when group 10 is reached.
 
 ## Open dependencies of the finished modules
 
+- L3 needs B5 (Theorem B5.15, Propositions B5.8 and B5.13), B4 (Lemma B4.4, Problem B4.22), B3 (Proposition B3.5,
+  Theorems B3.7, B3.8, B3.10, Definition B3.9, the opening example of Session 4), B2 (Corollary B2.6, Theorems B2.8,
+  B2.13), L1 (Theorem L1.10, Corollary L1.14, Problem L1.5), L2 (Theorem L2.10), T1 (Rules 1, 6, 7) and T2 (Lemma T2.1,
+  Theorem 0.3, Problem 0.11). It previews by name: L4 (determinants and characteristic polynomials of every size), L5
+  (Examples 1.2 and 1.7, Schur), the optimization modules (they must call lambda_n and lambda_1 of a quadratic loss its
+  strong convexity and smoothness constants, and prove the rate (kappa - 1)/(kappa + 1) for every symmetric matrix
+  with positive eigenvalues by the change of coordinates of Problem L3.8), whitening. The orientation block keeps the
+  map of old Module 1, where "this module" means old Module 1, and says so. The obligation of T3 (reuse the scatter
+  matrix diag(2,6) of Problem 0.9 in the PCA example) moves with Example 1.12 to the probability modules.
 - B1 needs school algebra only. Its examples avoid matrices. T1 cites its Proposition B1.3 (order of a double sum).
   Later modules must cite B1 for induction, contradiction and uniqueness proofs where they first use them.
 - B2 needs T1 (Rules 2, 4, 5, 6, Problem T1.3), B1 and, in session 4, the sum of squares of T3. Group 02 must start
@@ -121,7 +134,7 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.1
 - The source locator in S4 for the density of step processes (Øksendal, sixth edition, Section 3.1, Steps 1 to 3)
   was written from memory and has not been checked against the book.
 - The time estimates are computed from length and type by `tools/workload.py`. They are editorial, not measured.
-  The session plans printed in B1, T1, T2, T3, B2, B3, B4, B5, L1 and L2 state these computed times, and all forty sessions are in range.
+  The session plans printed in B1, T1, T2, T3, B2, B3, B4, B5, L1, L2 and L3 state these computed times, and all forty-four sessions are in range.
   Exceptions that are not yet resolved: M4 sessions 1 to 3 (36, 44, 49) and session 4 (87). S4 sessions 1, 2 and 4
   (45, 52, 57), session 3 (89) and the laboratory (50). R1 is one lesson of 70 minutes and becomes part of a module
   when group 10 is rebuilt. The plans printed inside M4 and S4 still show the earlier
@@ -130,8 +143,9 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.1
 - The prerequisite graph is built from links. It does not yet see a dependency that is not linked. The item-level
   review (statement and solution of every exercise) is done only for T2 and S4.
 - Skills taught are so far the titles of the items. Item-level skill tags exist only for the new problems.
-- Study plans for 3, 5 and 10 hours a week, the before and after workload table, the bibliography and the
-  list of mathematical corrections do not exist yet. No mathematical error has been corrected so far.
+- Study plans for 3, 5 and 10 hours a week and the before and after workload table do not exist yet. The list of
+  corrections (`course/reports/corrections.md`) has two entries so far, both in Module 40 (a wrong reference in
+  Drill 40.7 and restated data in Drill 40.8). No theorem or proof of the original has needed a correction so far.
 - The rebuilt modules are listed in a provisional part at the end of the contents. Final order and numbering
   are generated when all groups are rebuilt. Moved items keep their old labels until then.
 - Module-level completion is not migrated. A reader who finished old Module 0 does not get T2 marked finished.
@@ -166,3 +180,11 @@ want to narrow the rule to `figure.fig > svg`.
 item and removes nothing. It is used for visits (Problem 0.8), corrections (Drill 40.7) and restated data (Drill
 40.8). Corrections are listed in `course/reports/corrections.md`. A visit note that states "About N minutes" is what
 the time estimator counts for that item in that session.
+
+`tools/workload.py` treats a block whose title starts with "Orientation" like a diagnostic: it is reported apart
+from the sessions and is not written into the plan table. Module L3 uses it for the map of old Module 1.
+
+The link left in an old chapter for a moved item points to the item's own address, unless the item has none or its
+first id only names a part of a drawing (the arrowhead marker `sp-arr` of the map figure of old Module 1). Then it points
+to the session of the new module that holds the item. `tools/site_test.py` follows that link for such items instead of
+the drawing id. 163 old addresses pass at both widths.

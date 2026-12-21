@@ -984,6 +984,312 @@
 "session": "Session 4. What does a penalty change?",
 "group": "02"
 },
+"lsp-map~prose1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~figure1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~table1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~study1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-map-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-map-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-var-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-ex-spec2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr8": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-map-dr4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-var-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-var~prose1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-rayleigh": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-rayleigh~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-normal~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-normal~ex2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-normal~ex3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-normal-dr5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-var-dr8": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-map-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-p-rq": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-c1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-cf": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-cf~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-ex-cf3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-weyl": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-weyl~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~qc1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-interlace": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-interlace~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-ex-interlace": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex6": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr6": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~study1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",

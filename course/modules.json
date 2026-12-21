@@ -113,6 +113,13 @@
    ]
   },
   {
+   "id": "la-sym",
+   "label": "Module L3",
+   "title": "Symmetric Matrices and the Spectral Theorem: Rayleigh Quotients, Functions of a Matrix, Courant-Fischer, Weyl and Interlacing",
+   "short": "Symmetric eigenproblems",
+   "group": "02"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

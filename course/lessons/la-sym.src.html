@@ -1,0 +1,412 @@
+@@id la-sym
+@@src New module of the revised course, group 02. It proves that a symmetric matrix has an orthonormal basis of eigenvectors by maximizing a quotient on the sphere, without determinants or complex numbers, and then places the parts of old Module 1 (Spectral Theory) that need nothing more: the map of the module, the real spectral decomposition, functions of a symmetric matrix, Rayleigh's theorem, Courant-Fischer, Weyl and interlacing, with their examples, checks, drills and two cumulative problems.
+@@block
+<p class="lead">A symmetric matrix stretches space along perpendicular directions, and the stretching factors are its eigenvalues. That one picture explains why principal components exist, why gradient descent on a quadratic converges at the rate it does, and why the eigenvalues of a symmetric matrix barely move when the matrix is disturbed. This module proves the picture with the tools of group 01: a continuous function on a sphere has a largest value, and the place where a quotient is largest must be a direction that is only stretched. Determinants and complex numbers are not needed, and they come in the next modules, where matrices need not be symmetric.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Prove that the largest Rayleigh quotient of a symmetric matrix is an eigenvalue, taken at an eigenvector.</li>
+<li>Prove the real spectral theorem, and compute spectral decompositions of small matrices by hand.</li>
+<li>Compute powers, inverses, square roots and traces from the eigenvalues, and bound quadratic forms by Rayleigh's theorem.</li>
+<li>Describe every eigenvalue by a max-min over subspaces, and derive Weyl's inequalities and Cauchy interlacing from it.</li>
+<li>Read the step sizes of gradient descent on a quadratic and the spread of a data table from the eigenvalues.</li>
+</ul>
+</div>
+<div class="box note" id="la-sym-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the extreme value theorem B5.15 of <a class="ref" href="#br-compact">Module B5</a>, orthonormal bases and projections from <a class="ref" href="#br-proj">Module B3</a>, null spaces and orthogonal complements from <a class="ref" href="#la-sys">Module L1</a>, and the trace and the inner product of matrices from <a class="ref" href="#tk-trace">Module T2</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>Does every symmetric matrix have an eigenvector?</td><td>Drills 1.1, 1.3, 1.25</td><td>72 minutes</td></tr>
+<tr><td>2</td><td>How does a symmetric matrix act on space?</td><td>Example 1.10 and the insight on stretching, Drills 1.17, 1.19, 1.20, 1.23, 1.24, 1.4, 1.27</td><td>73 minutes</td></tr>
+<tr><td>3</td><td>What does the spectral decomposition compute?</td><td>The opening of "Eigenvalues as optimization problems", Theorem 1.11, master idea 1 at work, two checks with numbers, Drills 1.21, 1.32, 1.7, Problems 1.3, 1.26</td><td>70 minutes</td></tr>
+<tr><td>4</td><td>Which subspace forces which eigenvalue?</td><td>Theorem 1.13, Example 1.14, a check with numbers, master idea 2 at work, Theorem 1.15 with its quick check, a check with numbers and the insight, Theorem 1.16, Example 1.17, a check with numbers, Drills 1.26, 1.31, 1.29, 1.30, the study notes</td><td>72 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> Old Module 1 obtained the spectral theorem from Schur's triangular form, which needs determinants, complex numbers and the fundamental theorem of algebra. Sessions 1 and 2 prove the real case from the extreme value theorem instead. Sessions 3 and 4 then use it exactly as old Module 1 did. The original proof through Schur comes in Module L5, after determinants.</p>
+<p><strong>What waits, and why.</strong> Example 1.12 and Drill 1.28 read a Rayleigh quotient as the variance of a random vector, so they wait for expectations and covariances. Drills 1.2, 1.5, 1.6 and 1.8 of the map need singular values, eigenvector perturbation or non-symmetric eigenvalues and go to the modules on those topics. Old Module 1 has many more problems than four sessions can hold. Those that need only this module, such as Problems 1.10, 1.23 and 1.27, come in the practice of the later spectral modules, where they also serve as review. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-sym-map
+@@title Orientation. A map of the spectral modules
+<h3 id="la-sym-map">Orientation. A map of the spectral modules</h3>
+<p>Old Module 1 developed spectral theory in one long module, and opened with the map below. The revised course spreads its sections over this module, Module L5 (complex eigenvalues and Schur's theorem), Module L6 (the singular value decomposition and trace inequalities) and Module L7 (perturbation, majorization, graphs and Markov chains). In the map, "this module" means old Module 1, so it names several results that are proved later. Read it now to see where the sequence goes, and come back to it after each of those modules. Nothing in this module depends on a result that comes later.</p>
+{{UNIT:lsp-map~prose1}}
+{{UNIT:lsp-map~rmk1}}
+{{UNIT:lsp-map~rmk2}}
+{{UNIT:lsp-map~rmk3}}
+{{UNIT:lsp-map~rmk4}}
+{{UNIT:lsp-map~rmk5}}
+{{UNIT:lsp-map~figure1}}
+{{UNIT:lsp-map~table1}}
+{{UNIT:lsp-map~study1}}
+
+@@block i=la-sym-s1
+@@title Session 1. Does every symmetric matrix have an eigenvector?
+<h3 id="la-sym-s1">Session 1. Does every symmetric matrix have an eigenvector?</h3>
+<p class="uses">Session plan, 72 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 11, practice 42, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the extreme value theorem B5.15. Which results of Module B5 show that the unit sphere is compact and that ⟦x\mapsto x^TAx⟧ is continuous? Then recall from Module L1 what the orthogonal complement ⟦q^\perp⟧ of a vector ⟦q\ne0⟧ is, and its dimension.</p>
+<p><strong>A question to answer first.</strong> Look at three matrices: the quarter turn ⟦T=\begin{pmatrix}0&-1\\1&0\end{pmatrix}⟧, the shear ⟦S=\begin{pmatrix}1&1\\0&1\end{pmatrix}⟧ and the symmetric ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧. Predict for each: are there vectors other than 0 that the matrix only stretches, sending them to a multiple of themselves? In how many directions?</p>
+<p>The quarter turn has none: it turns every vector by a right angle. The shear has one direction: ⟦S(x,y)=(x+y,y)⟧ is a multiple of ⟦(x,y)⟧ only when ⟦y=0⟧. The symmetric matrix has two, and they are perpendicular: ⟦A(1,1)=3\,(1,1)⟧ and ⟦A(1,-1)=(1,-1)⟧. This session proves that every symmetric matrix has at least one such direction, and finds it as the place where a quotient is largest. Session 2 proves that there are always enough perpendicular directions to fill the space.</p>
+<div class="box def" id="la-sym-def-eig"><div class="label">Definition L3.1 <span class="bname">(Eigenvalue, eigenvector, Rayleigh quotient)</span></div>
+<p>Let ⟦A\in\R^{n\times n}⟧. A real number ⟦\lambda⟧ is an <strong>eigenvalue</strong> of ⟦A⟧, and a vector ⟦v\ne0⟧ an <strong>eigenvector</strong> for it, when</p>
+⟪Av=\lambda v.⟫
+<p>Equivalently, ⟦v⟧ is a vector other than 0 in the null space ⟦\mathcal N(A-\lambda I)⟧, which is called the <strong>eigenspace</strong> of ⟦\lambda⟧. So ⟦\lambda⟧ is an eigenvalue exactly when ⟦A-\lambda I⟧ has no inverse (Theorem B2.13). For ⟦x\ne0⟧ the <strong>Rayleigh quotient</strong> of ⟦A⟧ is</p>
+⟪R_A(x)=\frac{x^TAx}{x^Tx}.⟫
+</div>
+<p><strong>Two remarks.</strong> At an eigenvector, ⟦R_A(v)=\lambda v^Tv/v^Tv=\lambda⟧: the quotient reads off the eigenvalue. And ⟦R_A(cx)=R_A(x)⟧ for every number ⟦c\ne0⟧, so the quotient depends only on the direction of ⟦x⟧, and it is enough to look at unit vectors. In this module eigenvalues are real numbers. Module L5 admits complex ones, which a quarter turn needs.</p>
+<p><strong>The decisive idea: at the top, no direction leads higher.</strong> Let ⟦q⟧ be a direction where ⟦R_A⟧ is largest. If ⟦Aq⟧ had a component orthogonal to ⟦q⟧, a small tilt of ⟦q⟧ toward that component would raise the quotient. So at the top, ⟦Aq⟧ has no such component, and ⟦Aq⟧ is a multiple of ⟦q⟧. The proof turns the small tilt into an inequality between two polynomials in the size ⟦t⟧ of the tilt.</p>
+<div class="box thm" id="la-sym-thm-max"><div class="label">Theorem L3.2 <span class="bname">(The largest Rayleigh quotient is an eigenvalue)</span></div>
+<p>Let ⟦A\in\R^{n\times n}⟧ be symmetric. The Rayleigh quotient has a largest value ⟦\lambda_{\max}⟧ and a smallest value ⟦\lambda_{\min}⟧ over all ⟦x\ne0⟧.</p>
+<ol>
+<li>Every ⟦q\ne0⟧ with ⟦R_A(q)=\lambda_{\max}⟧ is an eigenvector: ⟦Aq=\lambda_{\max}q⟧. The same holds for ⟦\lambda_{\min}⟧.</li>
+<li>Every eigenvalue of ⟦A⟧ lies between ⟦\lambda_{\min}⟧ and ⟦\lambda_{\max}⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Existence.</strong> The function ⟦x\mapsto x^TAx⟧ is a polynomial in the entries of ⟦x⟧, so it is continuous (Proposition B5.13), and the unit sphere is compact (Proposition B5.8). By Theorem B5.15 it has a largest and a smallest value on the sphere. Since ⟦R_A(x)=R_A(x/\norm{x})⟧, these are the largest and smallest values of ⟦R_A⟧.</p>
+<p><strong>Part 1.</strong> Let ⟦R_A(q)=\lambda=\lambda_{\max}⟧. Then ⟦x^TAx\le\lambda\,x^Tx⟧ for every ⟦x⟧, also for ⟦x=0⟧. Fix a vector ⟦v⟧, and put ⟦x=q+tv⟧ for a number ⟦t⟧. Since ⟦A⟧ is symmetric, ⟦q^TAv=(A^Tq)^Tv=(Aq)^Tv=v^TAq⟧, so</p>
+⟪\begin{aligned}&q^TAq+2t\,v^TAq+t^2\,v^TAv\\&\quad\le\lambda\big(q^Tq+2t\,v^Tq+t^2\,v^Tv\big).\end{aligned}⟫
+<p>The first terms cancel, because ⟦q^TAq=\lambda q^Tq⟧. With ⟦c=v^T(Aq-\lambda q)⟧ and ⟦d=v^TAv-\lambda v^Tv⟧ this leaves</p>
+⟪2tc+t^2d\le0\qquad\text{for every number }t.⟫
+<p>For ⟦t>0⟧ divide by ⟦t⟧: ⟦2c\le-td\le t|d|⟧, and letting ⟦t⟧ tend to 0 gives ⟦c\le0⟧. For ⟦t<0⟧ dividing by ⟦t⟧ reverses the inequality: ⟦2c\ge-td\ge-|t|\,|d|⟧, and letting ⟦t⟧ tend to 0 gives ⟦c\ge0⟧. So ⟦c=0⟧ for every ⟦v⟧. Choosing ⟦v=Aq-\lambda q⟧ gives ⟦\norm{Aq-\lambda q}^2=0⟧, that is ⟦Aq=\lambda q⟧.</p>
+<p>For the smallest value apply this to ⟦-A⟧, which is symmetric with ⟦R_{-A}=-R_A⟧, so its largest quotient is ⟦-\lambda_{\min}⟧.</p>
+<p><strong>Part 2.</strong> If ⟦Av=\mu v⟧ with ⟦v\ne0⟧, then ⟦\mu=R_A(v)⟧, which lies between the smallest and the largest value. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="la-sym-ex-circle"><div class="label">Worked example <span class="bname">(the quotient around the circle)</span></div>
+<p>For ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ and the unit vector ⟦x=(\cos\theta,\sin\theta)⟧,</p>
+⟪\begin{aligned}R_A(x)&=2\cos^2\theta+2\cos\theta\sin\theta+2\sin^2\theta\\&=2+\sin2\theta.\end{aligned}⟫
+<p>The largest value 3 is taken at ⟦\theta=45^\circ⟧, that is at ⟦x=\tfrac1{\sqrt2}(1,1)⟧, and indeed ⟦Ax=\tfrac1{\sqrt2}(3,3)=3x⟧. The smallest value 1 is taken at ⟦\theta=135^\circ⟧, at ⟦x=\tfrac1{\sqrt2}(-1,1)⟧, with ⟦Ax=x⟧. At every other angle the vector is not an eigenvector: at ⟦\theta=0⟧, ⟦A(1,0)=(2,1)⟧ points elsewhere.</p>
+</div>
+<figure class="fig" style="max-width:420px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 310 220" role="img" aria-label="The Rayleigh quotient 2 + sin 2 theta of the matrix with rows (2,1) and (1,2), plotted for angles from 0 to 180 degrees. It rises from 2 to its maximum 3 at 45 degrees, falls to its minimum 1 at 135 degrees and returns to 2 at 180 degrees. The two extremes are marked as the eigenvector directions (1,1) and (-1,1)">
+<line x1="40" y1="200" x2="300" y2="200" class="ln-muted" stroke-width="1"></line>
+<line x1="40" y1="205" x2="40" y2="15" class="ln-muted" stroke-width="1"></line>
+<g class="ln-muted" stroke-width="1"><line x1="100" y1="197" x2="100" y2="203"></line><line x1="160" y1="197" x2="160" y2="203"></line><line x1="220" y1="197" x2="220" y2="203"></line><line x1="280" y1="197" x2="280" y2="203"></line><line x1="37" y1="150" x2="43" y2="150"></line><line x1="37" y1="100" x2="43" y2="100"></line><line x1="37" y1="50" x2="43" y2="50"></line></g>
+<text x="100" y="214" font-size="10" text-anchor="middle" class="muted">45°</text><text x="160" y="214" font-size="10" text-anchor="middle" class="muted">90°</text><text x="220" y="214" font-size="10" text-anchor="middle" class="muted">135°</text><text x="280" y="214" font-size="10" text-anchor="middle" class="muted">180°</text>
+<text x="32" y="154" font-size="10" text-anchor="end" class="muted">1</text><text x="32" y="104" font-size="10" text-anchor="end" class="muted">2</text><text x="32" y="54" font-size="10" text-anchor="end" class="muted">3</text>
+<line x1="40" y1="50" x2="280" y2="50" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="40" y1="150" x2="280" y2="150" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<polyline points="40.0,100.0 44.0,94.8 48.0,89.6 52.0,84.5 56.0,79.7 60.0,75.0 64.0,70.6 68.0,66.5 72.0,62.8 76.0,59.5 80.0,56.7 84.0,54.3 88.0,52.4 92.0,51.1 96.0,50.3 100.0,50.0 104.0,50.3 108.0,51.1 112.0,52.4 116.0,54.3 120.0,56.7 124.0,59.5 128.0,62.8 132.0,66.5 136.0,70.6 140.0,75.0 144.0,79.7 148.0,84.5 152.0,89.6 156.0,94.8 160.0,100.0 164.0,105.2 168.0,110.4 172.0,115.5 176.0,120.3 180.0,125.0 184.0,129.4 188.0,133.5 192.0,137.2 196.0,140.5 200.0,143.3 204.0,145.7 208.0,147.6 212.0,148.9 216.0,149.7 220.0,150.0 224.0,149.7 228.0,148.9 232.0,147.6 236.0,145.7 240.0,143.3 244.0,140.5 248.0,137.2 252.0,133.5 256.0,129.4 260.0,125.0 264.0,120.3 268.0,115.5 272.0,110.4 276.0,105.2 280.0,100.0" class="ln-a" stroke-width="2"></polyline>
+<circle cx="100" cy="50" r="4" class="fill-b"></circle>
+<circle cx="220" cy="150" r="4" class="fill-b"></circle>
+<text x="108" y="40" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">eigenvector (1, 1): 3</text>
+<text x="212" y="170" font-size="10.5" text-anchor="end" class="tb" style="font-size:10.5px;font-weight:400">eigenvector (-1, 1): 1</text>
+</svg>
+<figcaption>The Rayleigh quotient ⟦2+\sin2\theta⟧ of ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ around the half circle of directions. Its largest and smallest values (orange) sit exactly at the two eigenvectors, as Theorem L3.2 predicts.</figcaption>
+</figure>
+<p><strong>What changes without symmetry.</strong> The proof used ⟦q^TAv=v^TAq⟧ once. For any square ⟦A⟧ the quadratic form sees only the symmetric part ⟦\sym(A)=\tfrac12(A+A^T)⟧ of <a class="ref" href="#m0-p6">Problem 0.11</a>: for an antisymmetric ⟦K⟧ the number ⟦x^TKx⟧ equals its own transpose ⟦x^TK^Tx=-x^TKx⟧, so it is 0, and ⟦x^TAx=x^T\sym(A)\,x⟧. So the largest quotient of the shear ⟦S⟧ is an eigenvalue of ⟦\sym(S)=\begin{pmatrix}1&\tfrac12\\\tfrac12&1\end{pmatrix}⟧, namely ⟦\tfrac32⟧ at ⟦(1,1)⟧, while ⟦S(1,1)=(2,1)⟧ is not a multiple of ⟦(1,1)⟧. For the quarter turn ⟦T⟧ every quotient is 0, the largest value is taken everywhere, and no vector is an eigenvector.</p>
+<div class="box thm" id="la-sym-lem-orth"><div class="label">Lemma L3.3 <span class="bname">(Eigenvectors of a symmetric matrix)</span></div>
+<p>Let ⟦A⟧ be symmetric.</p>
+<ol>
+<li>Eigenvectors for different eigenvalues are orthogonal: if ⟦Au=\lambda u⟧ and ⟦Av=\mu v⟧ with ⟦\lambda\ne\mu⟧, then ⟦u^Tv=0⟧.</li>
+<li>If ⟦Aq=\lambda q⟧, then ⟦A⟧ maps the orthogonal complement ⟦q^\perp⟧ into itself: ⟦v\perp q⟧ implies ⟦Av\perp q⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> ⟦\lambda\,u^Tv=(Au)^Tv=u^TA^Tv=u^TAv=\mu\,u^Tv⟧, so ⟦(\lambda-\mu)\,u^Tv=0⟧, and ⟦\lambda-\mu\ne0⟧.</p>
+<p><strong>Part 2.</strong> ⟦q^TAv=(A^Tq)^Tv=(Aq)^Tv=\lambda\,q^Tv=0⟧. <span class="qed">∎</span></p>
+</div>
+<div class="qc"><p><strong>Retrieval question.</strong> Why must a vector ⟦q⟧ at which ⟦R_A⟧ is largest be an eigenvector? Give the reason in one sentence, and name the step of the proof that needs ⟦A⟧ to be symmetric.</p>
+<details class="ans"><summary>Answer</summary><div><p>If ⟦Aq⟧ had a part orthogonal to ⟦q⟧, a small tilt of ⟦q⟧ toward that part would raise the quotient. Symmetry turns ⟦q^TAv+v^TAq⟧ into ⟦2\,v^TAq⟧, so that the term of first order in ⟦t⟧ is ⟦2t\,v^T(Aq-\lambda q)⟧.</p></div></details></div>
+<h4 class="drillh" id="la-sym-s1-practice">Independent practice, about 41 minutes</h4>
+<p class="uses">Order: three drills on Rayleigh quotients from old Module 1, eigenvectors by inspection, the extremes on a circle, a proof with a counterexample, what goes wrong without symmetry, then how eigenvectors are computed in practice.</p>
+{{UNIT:lsp-map-dr1}}
+{{UNIT:lsp-map-dr3}}
+{{UNIT:lsp-var-dr1}}
+<div class="box exer" id="la-sym-p1"><div class="label">Problem L3.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Eigenvectors by inspection)</span></div>
+<p class="uses">Skill: Definition L3.1 for matrices with a geometric meaning. About 5 minutes.</p>
+<p>Find all eigenvalues and eigenvectors of: (a) ⟦\begin{pmatrix}2&0\\0&3\end{pmatrix}⟧, (b) the projection ⟦P=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}⟧ onto the line through ⟦(1,1)⟧, (c) the reflection ⟦F=\begin{pmatrix}0&1\\1&0\end{pmatrix}⟧, which exchanges the two coordinates.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Ask which vectors the map leaves on their own line. For (b): which vectors does a projection keep, and which does it send to 0?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The eigenvalue 2 with the eigenvectors ⟦c\,e_1⟧, and 3 with ⟦c\,e_2⟧, for ⟦c\ne0⟧.</p>
+<p>(b) ⟦P⟧ keeps the vectors of its line, so 1 is an eigenvalue with the eigenvectors ⟦c\,(1,1)⟧. It sends the orthogonal direction to 0, so 0 is an eigenvalue with the eigenvectors ⟦c\,(1,-1)⟧.</p>
+<p>(c) ⟦F(1,1)=(1,1)⟧ and ⟦F(1,-1)=(-1,1)=-(1,-1)⟧: the eigenvalues 1 and ⟦-1⟧.</p>
+<p><strong>What to notice.</strong> All three matrices are symmetric, and in each case the two eigenvector directions are perpendicular.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p2"><div class="label">Problem L3.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The extremes on a circle)</span></div>
+<p class="uses">Skill: the worked example with a matrix whose extremes are not at round angles. About 8 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}3&2\\2&0\end{pmatrix}⟧ and ⟦x=(\cos\theta,\sin\theta)⟧. (a) Show that ⟦R_A(x)=\tfrac32+\tfrac32\cos2\theta+2\sin2\theta⟧. (b) Find the largest and smallest values. (c) Find the vectors where they are taken, and check that they are eigenvectors.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Use ⟦\cos^2\theta=\tfrac12(1+\cos2\theta)⟧ and ⟦2\cos\theta\sin\theta=\sin2\theta⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>⟦a\cos\varphi+b\sin\varphi⟧ takes the values between ⟦-\sqrt{a^2+b^2}⟧ and ⟦\sqrt{a^2+b^2}⟧, as the inner product of ⟦(a,b)⟧ with a unit vector (Cauchy-Schwarz).</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦x^TAx=3\cos^2\theta+4\cos\theta\sin\theta=\tfrac32(1+\cos2\theta)+2\sin2\theta⟧.</p>
+<p>(b) ⟦\tfrac32\cos2\theta+2\sin2\theta⟧ ranges over ⟦[-\tfrac52,\tfrac52]⟧, because ⟦\sqrt{\tfrac94+4}=\tfrac52⟧. So ⟦R_A⟧ ranges over ⟦[-1,4]⟧.</p>
+<p>(c) The value 4 needs ⟦(\cos2\theta,\sin2\theta)=(\tfrac35,\tfrac45)⟧, which gives ⟦\tan\theta=\tfrac12⟧ and the direction ⟦(2,1)⟧. Indeed ⟦A(2,1)=(8,4)=4\,(2,1)⟧. The value ⟦-1⟧ is taken at the perpendicular direction ⟦(-1,2)⟧, and ⟦A(-1,2)=(1,-2)=-(-1,2)⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p3"><div class="label">Problem L3.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A constant quotient)</span></div>
+<p class="uses">Skill: a short proof with Theorem L3.2, and a counterexample without symmetry. About 6 minutes.</p>
+<p>(a) Let ⟦A⟧ be symmetric, and let ⟦R_A(x)=c⟧ for every ⟦x\ne0⟧. Prove that ⟦A=cI⟧. (b) Find a matrix that is not symmetric, whose Rayleigh quotient is constant, and which is not a multiple of ⟦I⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): every ⟦x⟧ is a place where the quotient is largest.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The largest value is ⟦c⟧ and it is taken at every ⟦x\ne0⟧, so every ⟦x⟧ is an eigenvector with the eigenvalue ⟦c⟧ by Theorem L3.2. Then ⟦Ae_j=c\,e_j⟧ for every column, and ⟦A=cI⟧.</p>
+<p>(b) The quarter turn ⟦T⟧ has ⟦x^TTx=x_1(-x_2)+x_2x_1=0⟧ for every ⟦x⟧, so its Rayleigh quotient is 0 everywhere, and ⟦T\ne0⟧.</p>
+<p><strong>Why the key move works.</strong> Theorem L3.2 is about every maximizer, not just one. When the maximizers are all vectors, the conclusion covers all vectors.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p4"><div class="label">Problem L3.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Without symmetry the right angles disappear)</span></div>
+<p class="uses">Skill: checking Lemma L3.3 on a matrix that is not symmetric. About 6 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}1&1\\0&2\end{pmatrix}⟧. (a) Check that ⟦e_1⟧ and ⟦(1,1)⟧ are eigenvectors, and find their eigenvalues. (b) Are they orthogonal? (c) Does ⟦A⟧ map the orthogonal complement of ⟦e_1⟧ into itself?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦Ae_1=e_1⟧, eigenvalue 1. ⟦A(1,1)=(2,2)⟧, eigenvalue 2.</p>
+<p>(b) No: ⟦e_1^T(1,1)=1⟧, although the eigenvalues differ.</p>
+<p>(c) The complement of ⟦e_1⟧ is the line through ⟦e_2⟧, and ⟦Ae_2=(1,2)⟧ is not on it.</p>
+<p><strong>What to notice.</strong> Both parts of Lemma L3.3 fail, and with them the induction of Session 2. Non-symmetric matrices need the different tools of Module L5.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p5"><div class="label">Problem L3.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Finding the top eigenvector by repetition)</span></div>
+<p class="uses">Skill: following a simple algorithm and explaining why it works. About 9 minutes.</p>
+<p>Start with ⟦x_0=(1,0)⟧ and repeat ⟦x_{k+1}=Ax_k⟧ for ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧.</p>
+<p>(a) Compute ⟦x_1⟧, ⟦x_2⟧, ⟦x_3⟧, and the Rayleigh quotients ⟦R_A(x_k)⟧. (b) Write ⟦x_k=(a_k,b_k)⟧. Show that ⟦a_k-b_k⟧ stays equal to 1 and that ⟦a_k+b_k=3^k⟧. (c) Conclude that the direction of ⟦x_k⟧ approaches the direction of ⟦(1,1)⟧, and that ⟦R_A(x_k)\to3⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦A(a,b)=(2a+b,\ a+2b)⟧. Compute the difference and the sum of the two entries.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦x_1=(2,1)⟧, ⟦x_2=(5,4)⟧, ⟦x_3=(14,13)⟧. The quotients are ⟦R_A(x_1)=\tfrac{8+4+2}{5}=2.8⟧, ⟦R_A(x_2)=\tfrac{50+40+32}{41}\approx2.976⟧ and ⟦R_A(x_3)=\tfrac{392+364+338}{365}\approx2.997⟧.</p>
+<p>(b) The difference of the entries of ⟦A(a,b)⟧ is ⟦(2a+b)-(a+2b)=a-b⟧, and the sum is ⟦3(a+b)⟧. With ⟦a_0-b_0=1⟧ and ⟦a_0+b_0=1⟧ the claims follow by induction.</p>
+<p>(c) ⟦x_k=\tfrac12\big(3^k+1,\ 3^k-1\big)⟧, so ⟦x_k/3^k\to\tfrac12(1,1)⟧ by Lemma B4.4 applied to ⟦(1/3)^k⟧. The quotient depends only on the direction and is continuous, so ⟦R_A(x_k)=R_A(x_k/3^k)\to R_A\big(\tfrac12(1,1)\big)=3⟧.</p>
+<p><strong>Where this returns.</strong> The sum and the difference are the coordinates along the two eigenvectors. Each multiplication by ⟦A⟧ triples one and keeps the other, so the top direction wins. This is the power method. With a normalization in every step it computes the top eigenvector of very large matrices, for example the ranking vector of web pages or the first principal component of a large data table.</p>
+</div></details>
+</div>
+
+@@block i=la-sym-s2
+@@title Session 2. How does a symmetric matrix act on space?
+<h3 id="la-sym-s2">Session 2. How does a symmetric matrix act on space?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 13, practice 41, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem L3.2 and Lemma L3.3. Then use Corollary L1.14 to show that a square matrix ⟦Q⟧ with ⟦Q^TQ=I⟧ also satisfies ⟦QQ^T=I⟧.</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ is applied to every vector of the unit circle. Predict the shape of the image: a circle, an ellipse with axes along the coordinate axes, or an ellipse with axes in some other direction? How long are its axes?</p>
+<p>The image is an ellipse whose axes lie along the eigenvectors ⟦(1,1)⟧ and ⟦(1,-1)⟧, with half-axes 3 and 1. In the coordinates along the eigenvectors, ⟦A⟧ just multiplies the first coordinate by 3 and keeps the second. Every symmetric matrix acts this way: this session proves that perpendicular eigenvectors always fill the space.</p>
+<figure class="fig" style="max-width:380px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 300 260" role="img" aria-label="The unit circle and its image under the matrix with rows (2,1) and (1,2): an ellipse tilted by 45 degrees with half-axes 3 along the direction (1,1) and 1 along (1,-1). The vector (1,0) on the circle is sent to (2,1), which is not on its own line, while the eigenvector (1,1)/sqrt2 is sent to three times itself">
+<line x1="10" y1="130" x2="290" y2="130" class="ln-muted" stroke-width="1"></line>
+<line x1="150" y1="250" x2="150" y2="10" class="ln-muted" stroke-width="1"></line>
+<line x1="60" y1="220" x2="240" y2="40" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="105" y1="85" x2="195" y2="175" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<circle cx="150" cy="130" r="30" class="ln-a" fill="none" stroke-width="1.8"></circle>
+<ellipse cx="150" cy="130" rx="90" ry="30" transform="rotate(-45 150 130)" class="ln-b" fill="none" stroke-width="2"></ellipse>
+<line x1="150" y1="130" x2="180" y2="130" class="ln" stroke-width="1.4"></line>
+<line x1="150" y1="130" x2="210" y2="100" class="ln" stroke-width="1.4" stroke-dasharray="4 3"></line>
+<circle cx="180" cy="130" r="3" style="fill:var(--text)"></circle>
+<circle cx="210" cy="100" r="3" style="fill:var(--text)"></circle>
+<circle cx="171.2" cy="108.8" r="3" class="fill-a"></circle>
+<circle cx="213.6" cy="66.4" r="3.4" class="fill-b"></circle>
+<text x="184" y="144" font-size="10.5">(1, 0)</text>
+<text x="216" y="104" font-size="10.5">(2, 1)</text>
+<text x="224" y="77" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">3 times</text>
+<text x="246" y="36" font-size="10.5" class="muted" text-anchor="end">(1, 1)</text>
+<text x="200" y="190" font-size="10.5" class="muted">(1, -1)</text>
+</svg>
+<figcaption>The unit circle (blue) and its image under ⟦A⟧ (orange). Along the eigenvector ⟦(1,1)⟧ the circle is stretched by 3, along ⟦(1,-1)⟧ it is kept. The vector ⟦(1,0)⟧ is not an eigenvector, and its image ⟦(2,1)⟧ (dashed) leaves its line.</figcaption>
+</figure>
+<p><strong>The decisive idea: peel off one eigenvector at a time.</strong> Theorem L3.2 gives one eigenvector ⟦q_1⟧. By Lemma L3.3, ⟦A⟧ maps the orthogonal complement of ⟦q_1⟧ into itself, so ⟦A⟧ restricted to that complement is again a symmetric map, on a space with one dimension less. Induction does the rest.</p>
+<div class="box def" id="la-sym-def-orth"><div class="label">Definition L3.4 <span class="bname">(Orthogonal matrix)</span></div>
+<p>A square matrix ⟦Q⟧ with ⟦Q^TQ=I⟧ is <strong>orthogonal</strong>. Its columns are orthonormal (Module B3), and by Corollary L1.14 also ⟦QQ^T=I⟧, so ⟦Q^{-1}=Q^T⟧ and the rows are orthonormal as well. A product of orthogonal matrices is orthogonal, because ⟦(Q_1Q_2)^TQ_1Q_2=Q_2^T(Q_1^TQ_1)Q_2=I⟧.</p>
+</div>
+<div class="box thm" id="la-sym-thm-spec"><div class="label">Theorem L3.5 <span class="bname">(The real spectral theorem)</span></div>
+<p>Let ⟦A\in\R^{n\times n}⟧ be symmetric. There are an orthogonal matrix ⟦Q⟧, with orthonormal columns ⟦q_1,\dots,q_n⟧, and real numbers ⟦\lambda_1\ge\lambda_2\ge\dots\ge\lambda_n⟧ with</p>
+⟪A=Q\Lambda Q^T=\sum_{i=1}^n\lambda_i\,q_iq_i^T,⟫
+<p>where ⟦\Lambda=\diag(\lambda_1,\dots,\lambda_n)⟧. Each ⟦q_i⟧ is an eigenvector for ⟦\lambda_i⟧, and ⟦\lambda_1=\lambda_{\max}⟧ and ⟦\lambda_n=\lambda_{\min}⟧ are the extreme Rayleigh quotients. Every eigenvalue of ⟦A⟧ is one of the ⟦\lambda_i⟧, and for each eigenvalue ⟦\lambda⟧ the ⟦q_i⟧ with ⟦\lambda_i=\lambda⟧ are an orthonormal basis of its eigenspace. So the list ⟦\lambda_1\ge\dots\ge\lambda_n⟧, in which each eigenvalue appears as often as the dimension of its eigenspace, is determined by ⟦A⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦n⟧. For ⟦n=1⟧ take ⟦Q=(1)⟧.</p>
+<p><strong>The first eigenvector.</strong> Let ⟦n\ge2⟧. By Theorem L3.2 there is a unit vector ⟦q_1⟧ with ⟦Aq_1=\lambda_1q_1⟧ and ⟦\lambda_1=\lambda_{\max}⟧. The complement ⟦q_1^\perp=\mathcal N(q_1^T)⟧ has dimension ⟦n-1⟧ (Theorem L1.10), and it has an orthonormal basis (Theorem B3.7). Collect it in ⟦W\in\R^{n\times(n-1)}⟧, so that ⟦Q_1=(q_1\ \ W)⟧ is square with orthonormal columns, an orthogonal matrix (Definition L3.4).</p>
+<p><strong>The block form.</strong> Write ⟦u_1,\dots,u_n⟧ for the columns of ⟦Q_1⟧. By Rule 7 of Module T1, entry ⟦(i,j)⟧ of ⟦Q_1^TAQ_1⟧ is ⟦u_i^TAu_j⟧. Keeping the first column apart from the columns of ⟦W⟧ groups these entries into four blocks: ⟦q_1^TAq_1=\lambda_1⟧, ⟦W^TAq_1=\lambda_1W^Tq_1=0⟧, its transpose ⟦q_1^TAW=0⟧, and ⟦B=W^TAW⟧:</p>
+⟪Q_1^TAQ_1=\begin{pmatrix}\lambda_1&0\\0&B\end{pmatrix}.⟫
+<p>⟦B⟧ is symmetric, because ⟦B^T=W^TA^TW=B⟧.</p>
+<p><strong>Induction.</strong> By the induction hypothesis ⟦B=V\Lambda'V^T⟧ with ⟦V⟧ orthogonal and the diagonal of ⟦\Lambda'⟧ decreasing. The matrix ⟦D=\begin{pmatrix}1&0\\0&V\end{pmatrix}⟧ is orthogonal, since by Rule 7 again ⟦D^TD⟧ has the diagonal blocks 1 and ⟦V^TV=I⟧ and zero blocks beside them. Put ⟦Q=Q_1D⟧, a product of orthogonal matrices and so orthogonal. Then</p>
+⟪\begin{aligned}Q^TAQ&=D^T\begin{pmatrix}\lambda_1&0\\0&B\end{pmatrix}D=\begin{pmatrix}\lambda_1&0\\0&V^TBV\end{pmatrix}\\&=\begin{pmatrix}\lambda_1&0\\0&\Lambda'\end{pmatrix}=\Lambda,\end{aligned}⟫
+<p>and ⟦A=Q\Lambda Q^T⟧ because ⟦QQ^T=I⟧. Column ⟦i⟧ of ⟦AQ=Q\Lambda⟧ reads ⟦Aq_i=\lambda_iq_i⟧. The sum form is Rule 6 of Module T1 applied to ⟦(Q\Lambda)Q^T⟧.</p>
+<p><strong>All eigenvalues.</strong> Let ⟦Av=\mu v⟧ with ⟦v\ne0⟧, and write ⟦v=\sum_ic_iq_i⟧ with ⟦c_i=q_i^Tv⟧ (Proposition B3.5). Then ⟦0=Av-\mu v=\sum_i(\lambda_i-\mu)\,c_iq_i⟧, and since the weights of the zero vector are all 0 (Proposition B3.5 again), ⟦(\lambda_i-\mu)\,c_i=0⟧ for every ⟦i⟧. Some ⟦c_i⟧ is not 0, so ⟦\mu⟧ is one of the ⟦\lambda_i⟧. And ⟦c_i=0⟧ whenever ⟦\lambda_i\ne\mu⟧, so ⟦v⟧ is a combination of the ⟦q_i⟧ with ⟦\lambda_i=\mu⟧. These lie in the eigenspace of ⟦\mu⟧ and are orthonormal, so they are an orthonormal basis of it. The number of them is its dimension (Theorem B2.8), which fixes how often ⟦\mu⟧ appears in the list.</p>
+<p><strong>The order.</strong> Every ⟦\lambda_i⟧ is an eigenvalue of ⟦A⟧, so ⟦\lambda_i\le\lambda_{\max}=\lambda_1⟧ by Theorem L3.2, and the rest of the diagonal decreases by the induction hypothesis. Finally ⟦\lambda_{\min}⟧ is an eigenvalue (Theorem L3.2), so it is one of the ⟦\lambda_i⟧ and ⟦\lambda_n\le\lambda_{\min}⟧. And ⟦\lambda_n\ge\lambda_{\min}⟧ by part 2 of Theorem L3.2. <span class="qed">∎</span></p>
+</div>
+<p><strong>What the theorem says in coordinates.</strong> Write any ⟦x⟧ in the eigenbasis, ⟦x=\sum_ic_iq_i⟧ with ⟦c_i=q_i^Tx⟧ (Proposition B3.5). Then ⟦Ax=\sum_i\lambda_ic_iq_i⟧: each coordinate is multiplied by its own eigenvalue, and nothing mixes. That is the ellipse of the opening question. Taking the dot product with ⟦x=\sum_jc_jq_j⟧ gives ⟦x^TAx=\sum_i\lambda_ic_i^2⟧, because ⟦q_i^Tq_j⟧ is 1 for ⟦i=j⟧ and 0 otherwise.</p>
+<div class="box thm" id="la-sym-lem-two"><div class="label">Lemma L3.6 <span class="bname">(Eigenvalues of a 2 by 2 matrix)</span></div>
+<p>A matrix ⟦M=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}⟧ has a null vector other than 0 exactly when ⟦\alpha\delta-\beta\gamma=0⟧. Consequently a real number ⟦t⟧ is an eigenvalue of ⟦A=\begin{pmatrix}a&b\\c&d\end{pmatrix}⟧ exactly when</p>
+⟪p(t)=t^2-(a+d)\,t+(ad-bc)=0.⟫
+<p>If ⟦A⟧ is symmetric (⟦c=b⟧), the roots are real, their sum is the trace ⟦a+d⟧ and their product is ⟦ad-b^2⟧. The polynomial ⟦p⟧ is the <strong>characteristic polynomial</strong> of ⟦A⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>If ⟦\alpha\delta-\beta\gamma\ne0⟧, the matrix ⟦\frac1{\alpha\delta-\beta\gamma}\begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}⟧ is an inverse of ⟦M⟧, as multiplying out shows, so ⟦\mathcal N(M)=\{0\}⟧. If ⟦\alpha\delta-\beta\gamma=0⟧, then ⟦M\,(\delta,-\gamma)=(\alpha\delta-\beta\gamma,\ \gamma\delta-\delta\gamma)=0⟧ and ⟦M\,(\beta,-\alpha)=(\alpha\beta-\beta\alpha,\ \gamma\beta-\delta\alpha)=0⟧. One of the vectors ⟦(\delta,-\gamma)⟧ and ⟦(\beta,-\alpha)⟧ is not 0 unless ⟦M=0⟧, and the zero matrix sends every vector to 0.</p>
+<p>Apply this to ⟦M=A-tI⟧: ⟦t⟧ is an eigenvalue exactly when ⟦(a-t)(d-t)-bc=0⟧, which is the displayed equation. Write it as ⟦t^2-St+P⟧ with ⟦S=a+d⟧ and ⟦P=ad-bc⟧. For ⟦c=b⟧ the discriminant is ⟦\Delta=S^2-4P=(a-d)^2+4b^2\ge0⟧, so the roots ⟦\tfrac12(S\pm\sqrt\Delta)⟧ are real. Their sum is ⟦S⟧ and their product is ⟦\tfrac14(S^2-\Delta)=P⟧. <span class="qed">∎</span></p>
+</div>
+<p>The number ⟦ad-bc⟧ is the determinant of a ⟦2\times2⟧ matrix. Module L4 defines determinants and characteristic polynomials for every size. For a ⟦2\times2⟧ matrix the lemma is all that is needed. For ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ the equation is ⟦t^2-4t+3=0⟧ with the roots 3 and 1, and the null vectors of ⟦A-3I⟧ and ⟦A-I⟧ are the multiples of ⟦(1,1)⟧ and ⟦(1,-1)⟧. Example 1.10 of old Module 1 takes it from there. It points back to Example 1.2, which finds the same eigenvalues with a determinant and is placed in Module L5.</p>
+{{UNIT:lsp-ex-spec2}}
+{{UNIT:lsp-normal~rmk1}}
+<p><strong>Read as machine learning.</strong> A quadratic loss ⟦f(w)=\tfrac12w^TAw-b^Tw⟧ with a symmetric ⟦A⟧ splits, in the eigenbasis of ⟦A⟧, into ⟦n⟧ separate one-dimensional problems, one for each eigenvalue. Every question about gradient descent on such a loss becomes a question about ⟦n⟧ numbers, as <a class="ref" href="#la-sym-p8">Problem L3.8</a> shows.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A symmetric ⟦2\times2⟧ matrix has the eigenvector ⟦(1,2)⟧ for the eigenvalue 5, and its trace is 7. Find its other eigenvalue and an eigenvector for it, and write the matrix.</p>
+<details class="ans"><summary>Answer</summary><div><p>The eigenvalues add up to the trace, so the other one is 2. Its eigenvectors are orthogonal to ⟦(1,2)⟧ (Lemma L3.3), for example ⟦(2,-1)⟧. Then ⟦A=5\cdot\tfrac15\begin{pmatrix}1&2\\2&4\end{pmatrix}+2\cdot\tfrac15\begin{pmatrix}4&-2\\-2&1\end{pmatrix}=\tfrac15\begin{pmatrix}13&6\\6&22\end{pmatrix}⟧.</p></div></details></div>
+<h4 class="drillh" id="la-sym-s2-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: five spectral decompositions and two drills on the extremes of a ⟦2\times2⟧ quadratic form from old Module 1, a repeated eigenvalue and the freedom it leaves, symmetric projections as a second proof of Theorem B3.10, then the step sizes of gradient descent on a quadratic.</p>
+{{UNIT:lsp-normal-dr1}}
+{{UNIT:lsp-normal-dr3}}
+{{UNIT:lsp-normal-dr4}}
+{{UNIT:lsp-normal-dr7}}
+{{UNIT:lsp-normal-dr8}}
+{{UNIT:lsp-map-dr4}}
+{{UNIT:lsp-var-dr3}}
+<div class="box exer" id="la-sym-p6"><div class="label">Problem L3.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A repeated eigenvalue)</span></div>
+<p class="uses">Skill: eigenspaces of dimension larger than 1, and the freedom in choosing ⟦Q⟧. About 7 minutes.</p>
+<p>Let ⟦J=\mathbf 1\mathbf 1^T\in\R^{3\times3}⟧, the matrix of ones. (a) Show that ⟦\mathbf 1⟧ is an eigenvector for the eigenvalue 3, and that every ⟦v\perp\mathbf 1⟧ is an eigenvector for 0. (b) Give two different orthonormal eigenbases. (c) Write ⟦J=\sum_i\lambda_iq_iq_i^T⟧ and compare with the projection onto the constants of Module B3.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦J\mathbf 1=\mathbf 1(\mathbf 1^T\mathbf 1)=3\cdot\mathbf 1⟧, and ⟦Jv=\mathbf 1(\mathbf 1^Tv)=0⟧ for ⟦v\perp\mathbf 1⟧. The eigenvalues are 3, 0, 0.</p>
+<p>(b) ⟦\tfrac1{\sqrt3}\mathbf 1⟧ with ⟦\tfrac1{\sqrt2}(1,-1,0)⟧ and ⟦\tfrac1{\sqrt6}(1,1,-2)⟧, or ⟦\tfrac1{\sqrt3}\mathbf 1⟧ with ⟦\tfrac1{\sqrt2}(1,0,-1)⟧ and ⟦\tfrac1{\sqrt6}(1,-2,1)⟧. Any orthonormal basis of the plane ⟦\mathbf 1^\perp⟧ can complete ⟦\tfrac1{\sqrt3}\mathbf 1⟧.</p>
+<p>(c) The terms with eigenvalue 0 vanish: ⟦J=3\cdot\tfrac13\mathbf 1\mathbf 1^T⟧. So ⟦\tfrac13J⟧ is the projection onto the constants, the matrix ⟦P⟧ of Session 4 of Module B3.</p>
+<p><strong>What to notice.</strong> The matrix ⟦Q⟧ of Theorem L3.5 is not unique when an eigenvalue repeats. The sum of ⟦q_iq_i^T⟧ over one eigenvalue is unique: it is the projection onto the eigenspace.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p7"><div class="label">Problem L3.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Symmetric projections, a second proof)</span></div>
+<p class="uses">Skill: reading a property of a matrix off its eigenvalues. About 7 minutes.</p>
+<p>Let ⟦P⟧ be symmetric with ⟦P^2=P⟧. (a) Prove that every eigenvalue of ⟦P⟧ is 0 or 1. (b) Deduce from Theorem L3.5 that ⟦P=\sum_{i:\lambda_i=1}q_iq_i^T⟧, the orthogonal projection matrix of ⟦\mathcal C(P)⟧. This reproves the converse in Theorem B3.10. (c) Why does the matrix ⟦\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧, which also satisfies ⟦P^2=P⟧, escape this conclusion?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): apply ⟦P⟧ twice to an eigenvector.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) From ⟦Pv=\lambda v⟧: ⟦\lambda v=Pv=P^2v=\lambda^2v⟧, so ⟦\lambda^2=\lambda⟧ and ⟦\lambda\in\{0,1\}⟧.</p>
+<p>(b) In ⟦P=\sum_i\lambda_iq_iq_i^T⟧ only the terms with ⟦\lambda_i=1⟧ remain. Their ⟦q_i⟧ are orthonormal, so the sum is the projection matrix of their span (Definition B3.9). That span is ⟦\mathcal C(P)⟧: it contains every ⟦Px=\sum_{\lambda_i=1}(q_i^Tx)q_i⟧, and each such ⟦q_i=Pq_i⟧ is an output of ⟦P⟧.</p>
+<p>(c) It is not symmetric, so Theorem L3.5 does not apply. Its eigenvectors ⟦(1,0)⟧ and ⟦(1,-1)⟧ are not orthogonal: it is the matrix of the opening question of Session 4 of Module B3, which moves vectors along a slanted direction.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p8"><div class="label">Problem L3.8 <span class="stars" title="difficulty 3 of 3">★★★</span> <span class="bname">(Step sizes for a quadratic loss)</span></div>
+<p class="uses">Skill: turning an iteration with a matrix into separate iterations along the eigenvectors. About 9 minutes.</p>
+<p>Gradient descent on ⟦f(w)=\tfrac12w^TAw-b^Tw⟧ updates ⟦w_{k+1}=w_k-\eta\,(Aw_k-b)⟧. Here ⟦A=\begin{pmatrix}3&1\\1&3\end{pmatrix}⟧ and ⟦b=(4,4)⟧. The module on gradient descent derives the rule, and here only the rule is used.</p>
+<p>(a) Check that ⟦w^*=(1,1)⟧ solves ⟦Aw^*=b⟧, and show that the error ⟦e_k=w_k-w^*⟧ satisfies ⟦e_{k+1}=(I-\eta A)\,e_k⟧. (b) Find the eigenvalues and eigenvectors of ⟦A⟧, and show that the two coordinates of ⟦e_k⟧ in the eigenbasis are multiplied by ⟦1-4\eta⟧ and ⟦1-2\eta⟧ in each step. (c) For which ⟦\eta⟧ does ⟦w_k\to w^*⟧ from every start? (d) Which ⟦\eta⟧ makes the slower of the two factors as small as possible?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦(I-\eta A)q_i=(1-\eta\lambda_i)q_i⟧ for an eigenvector ⟦q_i⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d) compare with Problem B4.22, where the matrix was already diagonal.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦A(1,1)=(4,4)⟧. Subtracting ⟦w^*=w^*-\eta(Aw^*-b)⟧ from the update gives ⟦e_{k+1}=e_k-\eta Ae_k⟧.</p>
+<p>(b) Lemma L3.6 gives ⟦t^2-6t+8=0⟧, so the eigenvalues are 4 and 2, with the eigenvectors ⟦q_1=\tfrac1{\sqrt2}(1,1)⟧ and ⟦q_2=\tfrac1{\sqrt2}(1,-1)⟧. With ⟦e_k=c_1q_1+c_2q_2⟧, ⟦(I-\eta A)e_k=(1-4\eta)c_1q_1+(1-2\eta)c_2q_2⟧.</p>
+<p>(c) Each coordinate is a geometric sequence, which tends to 0 for every start exactly when its factor has absolute value below 1 (Lemma B4.4). ⟦|1-4\eta|<1⟧ and ⟦|1-2\eta|<1⟧ hold together exactly for ⟦0<\eta<\tfrac12⟧.</p>
+<p>(d) As in Problem B4.22, the larger of ⟦|1-4\eta|⟧ and ⟦|1-2\eta|⟧ is smallest when they are equal with opposite signs: ⟦4\eta-1=1-2\eta⟧, so ⟦\eta=\tfrac13⟧, and both factors have size ⟦\tfrac13⟧.</p>
+<p><strong>Where this returns.</strong> The ratio of the largest to the smallest eigenvalue, here 2, is the condition number of the loss. The best factor is ⟦\frac{2-1}{2+1}=\tfrac13⟧, the formula ⟦\frac{\kappa-1}{\kappa+1}⟧ announced after Problem B4.22, where ⟦\kappa=10⟧ gave ⟦\tfrac9{11}⟧. The modules on gradient descent prove it for every symmetric matrix with positive eigenvalues, with exactly this change of coordinates.</p>
+</div></details>
+</div>
+
+@@block i=la-sym-s3
+@@title Session 3. What does the spectral decomposition compute?
+<h3 id="la-sym-s3">Session 3. What does the spectral decomposition compute?</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 13, practice 38, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the spectral decomposition of ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ from Example 1.10, and say why the products ⟦q_iq_i^T\,q_jq_j^T⟧ with ⟦i\ne j⟧ are 0.</p>
+<p><strong>A question to answer first.</strong> For the same ⟦A⟧, predict ⟦A^{10}⟧, and find a matrix ⟦B⟧ with ⟦B^2=A⟧. A first guess applies the operation entry by entry: ⟦2^{10}⟧ on the diagonal of ⟦A^{10}⟧ with 1 beside it, and ⟦\sqrt2⟧ on the diagonal of ⟦B⟧. Is the guess right?</p>
+<p>It is not. The entrywise ⟦B=\begin{pmatrix}\sqrt2&1\\1&\sqrt2\end{pmatrix}⟧ has ⟦B^2=\begin{pmatrix}3&2\sqrt2\\2\sqrt2&3\end{pmatrix}⟧. A matrix product mixes the entries, but in the eigenbasis it only multiplies stretching factors. So the operation must be applied to the eigenvalues: ⟦A^{10}=3^{10}q_1q_1^T+q_2q_2^T⟧, with the diagonal entries ⟦\tfrac12(3^{10}+1)=29525⟧ and the other entries ⟦\tfrac12(3^{10}-1)=29524⟧. This session turns that recipe into a definition, and then reads Rayleigh's theorem off the eigenbasis.</p>
+<div class="box def" id="la-sym-def-fun"><div class="label">Definition L3.7 <span class="bname">(Functions of a symmetric matrix)</span></div>
+<p>Let ⟦A=\sum_{i=1}^n\lambda_iq_iq_i^T=Q\Lambda Q^T⟧ be a spectral decomposition as in Theorem L3.5, and let ⟦f⟧ be a real function defined at the eigenvalues of ⟦A⟧. Then</p>
+⟪\begin{aligned}f(A)&=\sum_{i=1}^nf(\lambda_i)\,q_iq_i^T=Q\,f(\Lambda)\,Q^T,\\ f(\Lambda)&=\diag\big(f(\lambda_1),\dots,f(\lambda_n)\big).\end{aligned}⟫
+<p>If every ⟦\lambda_i\ge0⟧, ⟦A^{1/2}⟧ is ⟦f(A)⟧ for ⟦f(t)=\sqrt t⟧. If every ⟦\lambda_i>0⟧, ⟦A^{-1/2}⟧ is ⟦f(A)⟧ for ⟦f(t)=1/\sqrt t⟧.</p>
+</div>
+<div class="box thm" id="la-sym-prop-fun"><div class="label">Proposition L3.8 <span class="bname">(Computing with the eigenvalues)</span></div>
+<p>Let ⟦A⟧ be symmetric, with a spectral decomposition as in Definition L3.7, and let ⟦f⟧ and ⟦g⟧ be real functions defined at its eigenvalues.</p>
+<ol>
+<li>⟦f(A)⟧ does not depend on the spectral decomposition that was used.</li>
+<li>⟦f(A)+g(A)=(f+g)(A)⟧, ⟦c\,f(A)=(cf)(A)⟧ for every number ⟦c⟧, and ⟦f(A)\,g(A)=(fg)(A)⟧.</li>
+<li>For ⟦f(t)=t^k⟧ with ⟦k=0,1,2,\dots⟧, ⟦f(A)=A^k⟧, with ⟦A^0=I⟧. So for a polynomial ⟦p⟧, ⟦p(A)⟧ is the usual polynomial in ⟦A⟧. If no eigenvalue is 0, ⟦A⟧ has the inverse ⟦A^{-1}=f(A)⟧ for ⟦f(t)=1/t⟧. If no eigenvalue is negative, ⟦(A^{1/2})^2=A⟧.</li>
+<li>⟦f(A)⟧ is symmetric and ⟦f(A)q_i=f(\lambda_i)\,q_i⟧ for every ⟦i⟧. Moreover ⟦\tr f(A)=\sum_if(\lambda_i)⟧, and ⟦x^Tf(A)x=\sum_if(\lambda_i)\,c_i^2⟧ with ⟦c_i=q_i^Tx⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Group the terms by the distinct eigenvalues. For an eigenvalue ⟦\lambda⟧, the ⟦q_i⟧ with ⟦\lambda_i=\lambda⟧ are an orthonormal basis of the eigenspace ⟦\mathcal N(A-\lambda I)⟧ (Theorem L3.5), so ⟦\sum_{i:\lambda_i=\lambda}q_iq_i^T⟧ is the projection matrix ⟦P_\lambda⟧ of that eigenspace (Definition B3.9). Hence ⟦f(A)=\sum_\lambda f(\lambda)P_\lambda⟧, summed over the distinct eigenvalues. The eigenspaces depend only on ⟦A⟧, and ⟦P_\lambda⟧ does not depend on the orthonormal basis (Definition B3.9).</p>
+<p><strong>Part 2.</strong> Sums and multiples are clear. For the product, ⟦q_i^Tq_j⟧ is 1 for ⟦i=j⟧ and 0 otherwise, so</p>
+⟪\begin{aligned}f(A)\,g(A)&=\sum_i\sum_jf(\lambda_i)\,g(\lambda_j)\,q_i\,(q_i^Tq_j)\,q_j^T\\&=\sum_if(\lambda_i)\,g(\lambda_i)\,q_iq_i^T.\end{aligned}⟫
+<p><strong>Part 3.</strong> For ⟦f(t)=1⟧, ⟦f(A)=\sum_iq_iq_i^T=QQ^T=I⟧ by Rule 6 of Module T1 and Definition L3.4. For ⟦f(t)=t⟧, ⟦f(A)=A⟧ by Theorem L3.5. Part 2 and induction on ⟦k⟧ give ⟦A^k⟧ for ⟦t^k⟧, and sums and multiples give the polynomials. If no ⟦\lambda_i⟧ is 0, part 2 gives ⟦A\,f(A)=I⟧ for ⟦f(t)=1/t⟧, and by Corollary L1.14 ⟦f(A)⟧ is the inverse of ⟦A⟧. Likewise ⟦A^{1/2}A^{1/2}⟧ is ⟦f(A)⟧ for ⟦f(t)=\sqrt t\,\sqrt t=t⟧, which is ⟦A⟧.</p>
+<p><strong>Part 4.</strong> Each ⟦q_iq_i^T⟧ is symmetric, and ⟦f(A)q_j=\sum_if(\lambda_i)\,q_i(q_i^Tq_j)=f(\lambda_j)\,q_j⟧. The trace is linear (Lemma T2.1), and ⟦\tr(q_iq_i^T)=q_i^Tq_i=1⟧ by the cyclic property, Theorem 0.3. Finally ⟦x^Tq_iq_i^Tx=(q_i^Tx)^2⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>What the definition says.</strong> In the eigenbasis, ⟦f(A)⟧ applies ⟦f⟧ to each stretching factor and keeps the directions. Example 1.10 used ⟦f(t)=t^5⟧ and ⟦f(t)=1/t⟧. The square root asked for in the opening question is</p>
+⟪A^{1/2}=\sqrt3\,q_1q_1^T+q_2q_2^T=\tfrac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1\end{pmatrix},⟫
+<p>and squaring it gives back ⟦A⟧: the diagonal entries are ⟦\tfrac14\big((\sqrt3+1)^2+(\sqrt3-1)^2\big)=2⟧ and the other entries ⟦\tfrac14\cdot2\,(\sqrt3+1)(\sqrt3-1)=1⟧.</p>
+<p><strong>Rayleigh's theorem, a second time.</strong> Theorem L3.2 found the extreme values of the Rayleigh quotient by compactness. Old Module 1 starts its section on optimization from the spectral decomposition instead, and its proof shows where every value of the quotient lies: between the extremes, as a weighted average of the eigenvalues. The section opens as follows. It mentions Module 14, which studies the quotient with derivatives. Theorem L3.2 has already proved the part of that result about the largest and the smallest value.</p>
+{{UNIT:lsp-var~prose1}}
+{{UNIT:lsp-thm-rayleigh+proof}}
+{{UNIT:lsp-normal~rmk2}}
+{{UNIT:lsp-normal~ex2}}
+{{UNIT:lsp-normal~ex3}}
+<p><strong>Read as machine learning.</strong> For the quadratic loss ⟦f(w)=\tfrac12w^TAw⟧, a step of length ⟦s⟧ from 0 along a unit vector ⟦u⟧ gives ⟦f(su)=\tfrac12s^2\,R_A(u)⟧. So by Rayleigh's theorem the loss bends at least like ⟦\tfrac12\lambda_ns^2⟧ and at most like ⟦\tfrac12\lambda_1s^2⟧, in every direction. The modules on optimization call these two numbers the strong convexity constant and the smoothness constant of the loss.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A symmetric matrix ⟦A⟧ has the eigenvalues 4 and 1. Give the eigenvalues of ⟦A^{-1}⟧, of ⟦A^{1/2}⟧ and of ⟦A^2-5A+4I⟧, and the range of ⟦x^TA^{-1}x/x^Tx⟧ over ⟦x\ne0⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>Apply each function to the eigenvalues (Proposition L3.8): ⟦\tfrac14⟧ and 1, then 2 and 1, then ⟦16-20+4=0⟧ and ⟦1-5+4=0⟧. So ⟦A^2-5A+4I=\sum_i0\cdot q_iq_i^T⟧ is the zero matrix. The quotient of ⟦A^{-1}⟧ is a weighted average of ⟦\tfrac14⟧ and 1, so its range is ⟦[\tfrac14,1]⟧.</p></div></details></div>
+<h4 class="drillh" id="la-sym-s3-practice">Independent practice, about 36 minutes</h4>
+<p class="uses">Order: a function of a matrix, a quotient at a near eigenvector and a diagonal inside the spectrum from old Module 1, then Problems 1.3 and 1.26 of old Module 1 by hand, then square roots and whitening.</p>
+{{UNIT:lsp-normal-dr5}}
+{{UNIT:lsp-var-dr8}}
+{{UNIT:lsp-map-dr7}}
+{{UNIT:lsp-p-rq}}
+{{UNIT:lsp-c1}}
+<div class="box exer" id="la-sym-p9"><div class="label">Problem L3.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Square roots and whitening)</span></div>
+<p class="uses">Skill: computing ⟦f(A)⟧, and using it to decorrelate the features of a data table. About 9 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}5&4\\4&5\end{pmatrix}⟧.</p>
+<p>(a) Compute ⟦A^{1/2}⟧ and ⟦A^{-1/2}⟧. (b) Check that ⟦C=\begin{pmatrix}1&2\\2&1\end{pmatrix}⟧ is symmetric with ⟦C^2=A⟧ as well, and find its eigenvalues. Which of the four matrices ⟦\pm A^{1/2}⟧ and ⟦\pm C⟧, all of which square to ⟦A⟧, has no negative eigenvalue? (c) The data table ⟦X=\begin{pmatrix}2&2\\1&0\\0&1\end{pmatrix}⟧ has ⟦X^TX=A⟧. Show that the table ⟦Z=XA^{-1/2}⟧ of transformed features has ⟦Z^TZ=I⟧, first in general and then by computing ⟦Z⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The eigenvectors of ⟦A⟧ are ⟦(1,1)⟧ and ⟦(1,-1)⟧, and Lemma L3.6 gives the eigenvalues.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c): ⟦A^{-1/2}⟧ is symmetric, so ⟦Z^TZ=A^{-1/2}\,(X^TX)\,A^{-1/2}⟧. Then use part 2 of Proposition L3.8.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦t^2-10t+9=0⟧ gives the eigenvalues 9 and 1, with ⟦q_1=\tfrac1{\sqrt2}(1,1)⟧ and ⟦q_2=\tfrac1{\sqrt2}(1,-1)⟧. So</p>
+⟪\begin{aligned}A^{1/2}&=3\,q_1q_1^T+q_2q_2^T=\begin{pmatrix}2&1\\1&2\end{pmatrix},\\ A^{-1/2}&=\tfrac13\,q_1q_1^T+q_2q_2^T=\tfrac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.\end{aligned}⟫
+<p>(b) ⟦C^2=\begin{pmatrix}1+4&2+2\\2+2&4+1\end{pmatrix}=A⟧. ⟦C⟧ has the eigenvectors ⟦q_1⟧ and ⟦q_2⟧ with the eigenvalues 3 and ⟦-1⟧, so ⟦C=3q_1q_1^T-q_2q_2^T⟧. The eigenvalues of ⟦\pm A^{1/2}⟧ are ⟦\pm3,\pm1⟧ and those of ⟦\pm C⟧ are ⟦\pm3,\mp1⟧. Only ⟦A^{1/2}⟧ has no negative eigenvalue: Definition L3.7 takes the root ⟦\sqrt{\lambda_i}\ge0⟧ of each eigenvalue.</p>
+<p>(c) ⟦Z^TZ=A^{-1/2}AA^{-1/2}⟧ is ⟦f(A)⟧ for ⟦f(t)=t^{-1/2}\,t\,t^{-1/2}=1⟧, which is ⟦I⟧ by parts 2 and 3. By computation,</p>
+⟪\begin{aligned}Z&=\tfrac13\begin{pmatrix}2&2\\1&0\\0&1\end{pmatrix}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\\&=\tfrac13\begin{pmatrix}2&2\\2&-1\\-1&2\end{pmatrix}.\end{aligned}⟫
+<p>Its columns have length 1, since ⟦\tfrac19(4+4+1)=1⟧, and they are orthogonal, since ⟦\tfrac19(4-2-2)=0⟧.</p>
+<p><strong>Where this returns.</strong> The new features are uncorrelated and on the same scale, because their Gram matrix is ⟦I⟧. This change of features is called whitening. It is the best case for gradient descent on least squares: with every eigenvalue equal to 1, the factors of Problem L3.8 become the single factor ⟦1-\eta⟧, which is 0 for ⟦\eta=1⟧.</p>
+<p><strong>A typical error.</strong> Taking square roots of the entries. The entrywise root ⟦\begin{pmatrix}\sqrt5&2\\2&\sqrt5\end{pmatrix}⟧ squares to ⟦\begin{pmatrix}9&4\sqrt5\\4\sqrt5&9\end{pmatrix}⟧, not to ⟦A⟧.</p>
+</div></details>
+</div>
+
+@@block i=la-sym-s4
+@@title Session 4. Which subspace forces which eigenvalue?
+<h3 id="la-sym-s4">Session 4. Which subspace forces which eigenvalue?</h3>
+<p class="uses">Session plan, 72 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 24, practice 28, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Rayleigh's theorem 1.11 in the form of master idea 1, as a weighted average of the eigenvalues. Then use Corollary B2.6 to show that two subspaces of ⟦\R^n⟧ whose dimensions add up to more than ⟦n⟧ share a vector other than 0.</p>
+<p><strong>A question to answer first.</strong> Let ⟦A=\diag(3,2,1)⟧. You choose a plane through 0 in ⟦\R^3⟧, and then an opponent picks the vector of your plane with the smallest Rayleigh quotient. Which plane would you choose, and what is the best value you can guarantee? Can a tilted plane do better than the plane of ⟦e_1⟧ and ⟦e_2⟧?</p>
+<p>The plane of ⟦e_1⟧ and ⟦e_2⟧ guarantees 2, the middle eigenvalue, and no plane does better: every plane meets the plane of ⟦e_2⟧ and ⟦e_3⟧, where the quotient is at most 2. That count of dimensions is the idea of this session. It describes every eigenvalue, not only the largest and the smallest, as the value of an optimization over subspaces. Two consequences follow at once. Eigenvalues move at most as far as the matrix moves (Weyl), and the eigenvalues of a part of a matrix sit between those of the whole (Cauchy interlacing).</p>
+{{UNIT:lsp-thm-cf+proof}}
+{{UNIT:lsp-ex-cf3}}
+{{UNIT:lsp-var~ex4}}
+{{UNIT:lsp-var~rmk2}}
+{{UNIT:lsp-thm-weyl+proof}}
+{{UNIT:lsp-var~qc1}}
+{{UNIT:lsp-var~ex5}}
+{{UNIT:lsp-var~rmk1}}
+<p>Example 1.7, named in the insight, is a matrix that is not symmetric. It comes in Module L5, together with the eigenvalues of such matrices.</p>
+{{UNIT:lsp-thm-interlace+proof}}
+{{UNIT:lsp-ex-interlace}}
+<figure class="fig" style="max-width:440px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 320 128" role="img" aria-label="Cauchy interlacing in Example 1.17, on a number line from 0 to 4. The eigenvalues 0.586, 2 and 3.414 of the 3 by 3 matrix A are marked in one row. The eigenvalues 1 and 3 of the 2 by 2 matrix B, which is A without its last row and column, are marked in a second row, one in each gap between the eigenvalues of A">
+<line x1="100" y1="106" x2="310" y2="106" class="ln-muted" stroke-width="1"></line>
+<g class="ln-muted" stroke-width="1"><line x1="100" y1="102" x2="100" y2="110"></line><line x1="152.5" y1="102" x2="152.5" y2="110"></line><line x1="205" y1="102" x2="205" y2="110"></line><line x1="257.5" y1="102" x2="257.5" y2="110"></line><line x1="310" y1="102" x2="310" y2="110"></line></g>
+<text x="100" y="122" font-size="10" text-anchor="middle" class="muted">0</text><text x="152.5" y="122" font-size="10" text-anchor="middle" class="muted">1</text><text x="205" y="122" font-size="10" text-anchor="middle" class="muted">2</text><text x="257.5" y="122" font-size="10" text-anchor="middle" class="muted">3</text><text x="310" y="122" font-size="10" text-anchor="middle" class="muted">4</text>
+<g class="ln-muted" stroke-width="1" stroke-dasharray="3 3"><line x1="130.8" y1="46" x2="130.8" y2="102"></line><line x1="205" y1="46" x2="205" y2="102"></line><line x1="279.2" y1="46" x2="279.2" y2="102"></line></g>
+<text x="8" y="44" font-size="10.5" class="ta">A, 3 by 3</text>
+<circle cx="130.8" cy="40" r="4.5" class="fill-a"></circle><circle cx="205" cy="40" r="4.5" class="fill-a"></circle><circle cx="279.2" cy="40" r="4.5" class="fill-a"></circle>
+<text x="130.8" y="29" font-size="10" text-anchor="middle">0.586</text><text x="205" y="29" font-size="10" text-anchor="middle">2</text><text x="279.2" y="29" font-size="10" text-anchor="middle">3.414</text>
+<text x="8" y="82" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">B, 2 by 2</text>
+<circle cx="152.5" cy="78" r="4.5" class="fill-b"></circle><circle cx="257.5" cy="78" r="4.5" class="fill-b"></circle>
+<text x="152.5" y="95" font-size="10" text-anchor="middle">1</text><text x="257.5" y="95" font-size="10" text-anchor="middle">3</text>
+</svg>
+<figcaption>Interlacing in Example 1.17. ⟦B⟧ is ⟦A⟧ without its last row and column. Each eigenvalue of ⟦B⟧ (orange) lies between two neighboring eigenvalues of ⟦A⟧ (blue), like the teeth of a zipper.</figcaption>
+</figure>
+{{UNIT:lsp-var~ex6}}
+<div class="qc"><p><strong>Retrieval question.</strong> A symmetric ⟦3\times3⟧ matrix ⟦A⟧ has the eigenvalues 5, 3 and 1. (a) Delete its first row and column. In which intervals must the two eigenvalues of the remaining ⟦2\times2⟧ matrix lie? (b) Add a symmetric ⟦E⟧ with ⟦\norm E_2\le0.5⟧ to ⟦A⟧. Where can the middle eigenvalue of ⟦A+E⟧ be?</p>
+<details class="ans"><summary>Answer</summary><div><p>(a) By Theorem 1.16 with ⟦m=n-1⟧, one in ⟦[3,5]⟧ and one in ⟦[1,3]⟧. (b) By Theorem 1.15, in ⟦[2.5,3.5]⟧.</p></div></details></div>
+<h4 class="drillh" id="la-sym-s4-practice">Independent practice, about 24 minutes</h4>
+<p class="uses">Order: four drills on min-max, Weyl and interlacing from old Module 1, then what dropping a feature does to the conditioning of least squares, then a short proof with a converse that fails. The study notes of old Module 1 close the session.</p>
+{{UNIT:lsp-var-dr2}}
+{{UNIT:lsp-var-dr7}}
+{{UNIT:lsp-var-dr5}}
+{{UNIT:lsp-var-dr6}}
+<div class="box exer" id="la-sym-p10"><div class="label">Problem L3.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Dropping a feature never worsens the conditioning)</span></div>
+<p class="uses">Skill: Cauchy interlacing for a Gram matrix. About 8 minutes.</p>
+<p>The data table ⟦X=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\\0&0&1\end{pmatrix}⟧ has three feature columns.</p>
+<p>(a) Compute ⟦G=X^TX⟧, and check that ⟦(1,\sqrt2,1)⟧, ⟦(1,0,-1)⟧ and ⟦(1,-\sqrt2,1)⟧ are eigenvectors with the eigenvalues ⟦2+\sqrt2⟧, 2 and ⟦2-\sqrt2⟧. (b) Dropping the third feature deletes the third column of ⟦X⟧. Show that the new Gram matrix is ⟦G⟧ without its third row and column, and find its eigenvalues. (c) The ratio ⟦\kappa=\lambda_{\max}/\lambda_{\min}⟧ of a Gram matrix governs how fast gradient descent on least squares can converge (Problems B4.22 and L3.8). Prove: if the Gram matrix of a table has only positive eigenvalues, deleting one feature never increases ⟦\kappa⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Entry ⟦(i,j)⟧ of ⟦X^TX⟧ is the dot product of columns ⟦i⟧ and ⟦j⟧ of ⟦X⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c): deleting row and column ⟦j⟧ of ⟦G⟧ gives ⟦W^TGW⟧, where the columns of ⟦W⟧ are the ⟦e_i⟧ with ⟦i\ne j⟧. Use Theorem 1.16 with ⟦m=n-1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The columns ⟦(1,1,0,0)⟧, ⟦(0,1,1,0)⟧ and ⟦(0,0,1,1)⟧ have the squared lengths 2, 2, 2, and neighbors have the dot product 1, so ⟦G=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}⟧, the matrix of Example 1.17. For instance ⟦G(1,\sqrt2,1)=(2+\sqrt2,\ 2+2\sqrt2,\ 2+\sqrt2)=(2+\sqrt2)(1,\sqrt2,1)⟧, and the other two are checked the same way.</p>
+<p>(b) The entries of the new Gram matrix are the dot products of the first two columns, the same numbers as in ⟦G⟧: ⟦\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧, with the eigenvalues 3 and 1. The ratio ⟦\kappa⟧ falls from ⟦\frac{2+\sqrt2}{2-\sqrt2}=3+2\sqrt2\approx5.83⟧ to 3.</p>
+<p>(c) The columns of ⟦W⟧ are orthonormal, and entry ⟦(a,b)⟧ of ⟦B=W^TGW⟧ is an entry of ⟦G⟧ by Rule 1 of Module T1, so ⟦B⟧ is ⟦G⟧ without row and column ⟦j⟧, the Gram matrix of the remaining features. Theorem 1.16 with ⟦m=n-1⟧ gives ⟦\lambda_1(B)\le\lambda_1(G)⟧ and ⟦\lambda_{n-1}(B)\ge\lambda_n(G)>0⟧. So</p>
+⟪\kappa(B)=\frac{\lambda_1(B)}{\lambda_{n-1}(B)}\le\frac{\lambda_1(G)}{\lambda_n(G)}=\kappa(G).⟫
+<p><strong>Where this returns.</strong> Read backwards, adding a feature never lowers ⟦\kappa⟧. A feature that nearly repeats another, as in Problem L1.5, pushes the smallest eigenvalue toward 0 and ⟦\kappa⟧ toward infinity, which slows gradient descent down.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-sym-p11"><div class="label">Problem L3.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Adding a matrix without negative eigenvalues)</span></div>
+<p class="uses">Skill: a short proof from Weyl's inequalities, and a converse that fails. About 7 minutes.</p>
+<p>(a) Let ⟦A⟧ and ⟦E⟧ be symmetric, and let no eigenvalue of ⟦E⟧ be negative. Prove that ⟦\lambda_k(A+E)\ge\lambda_k(A)⟧ for every ⟦k⟧. (b) Show that ⟦\lambda_k(A+cI)=\lambda_k(A)+c⟧ for every number ⟦c⟧. (c) Does the converse of (a) hold? That is, if ⟦\lambda_k(A+E)\ge\lambda_k(A)⟧ for every ⟦k⟧, must every eigenvalue of ⟦E⟧ be at least 0? Test ⟦A=\diag(2,0)⟧ and ⟦E=\diag(-1,3)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): every eigenvector ⟦q_i⟧ of ⟦A⟧ is an eigenvector of ⟦A+cI⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The lower bound of Theorem 1.15 gives ⟦\lambda_k(A+E)\ge\lambda_k(A)+\lambda_n(E)\ge\lambda_k(A)⟧.</p>
+<p>(b) ⟦(A+cI)q_i=(\lambda_i+c)\,q_i⟧, so ⟦A+cI⟧ has the orthonormal eigenbasis ⟦q_1,\dots,q_n⟧ with the eigenvalues ⟦\lambda_i+c⟧, in the same order. By Theorem L3.5 these are all its eigenvalues.</p>
+<p>(c) No. ⟦A+E=\diag(1,3)⟧ has the eigenvalues ⟦3\ge1⟧ and ⟦A⟧ has ⟦2\ge0⟧, so both sorted eigenvalues went up. Yet ⟦E⟧ has the eigenvalue ⟦-1⟧. The first diagonal entry did go down, from 2 to 1, but the sorting hides it: the largest eigenvalue of ⟦A+E⟧ sits in the second coordinate.</p>
+<p><strong>Where this returns.</strong> Ridge regression replaces ⟦X^TX⟧ by ⟦X^TX+\alpha I⟧ (Theorem L2.10, which calls the parameter ⟦\lambda⟧). By (b) every eigenvalue goes up by ⟦\alpha⟧, so the ratio of the extreme eigenvalues falls from ⟦\lambda_1/\lambda_n⟧ to ⟦(\lambda_1+\alpha)/(\lambda_n+\alpha)⟧.</p>
+</div></details>
+</div>
+{{UNIT:lsp-var~study1}}
+<p>Example 1.12, named in the study notes, reads a Rayleigh quotient as the variance of a random vector along a direction. It needs expectations and covariances, so it waits for the modules on probability, together with Drill 1.28.</p>

@@ -31,6 +31,21 @@ BASE = 'main'
 TAGS = {'Theorem': 'T', 'Definition': 'D', 'Example': 'E', 'Problem': 'P', 'Drill': 'P', 'Exercise': 'P', 'Lemma': 'L', 'Corollary': 'C', 'Proposition': 'R'}
 
 
+DRAWING_PART = re.compile(r'<(?:marker|linearGradient|radialGradient|clipPath|pattern|mask|symbol|filter)\b[^>]*\bid="([^"]+)"')
+
+
+def reader_href(u, pl, anchor):
+    """Where the link left in the old chapter points: the unit's own address, unless the unit has none or its first id
+    only names a part of a drawing (an arrowhead, a gradient), which a reader cannot be taken to. Then the session of
+    the new module that holds the unit, or the module itself."""
+    inner = set(DRAWING_PART.findall(u['_raw']))
+    for d in re.findall(r'<defs>(.*?)</defs>', u['_raw'], re.S):
+        inner |= set(re.findall(r'\bid="([^"]+)"', d))
+    if u['ids'] and u['old_url'][1:] not in inner:
+        return u['old_url']
+    return '#' + (anchor or pl['module'])
+
+
 def atoms(raw):
     """Formulas and text fragments of a unit, for the preservation check."""
     f = [re.sub(r'\s+', '', m.group(0)[1:-1]) for m in MATH.finditer(raw)]
@@ -43,7 +58,7 @@ def main():
     data, units = inventory.build(BASE, keep_raw=True)
     U = dict((u['id'], u) for u in units)
     base_ids = set(i for u in units for i in u['ids']) | set(c['id'] for c in data['ch']) | set(s[0] for c in data['ch'] for s in c['secs']) | set(p['id'] for p in data['parts'])
-    errors, placements, moved_by_old, new_objs, splits = [], {}, {}, {}, {}
+    errors, placements, moved_by_old, new_objs, splits, anchors = [], {}, {}, {}, {}, {}
     for mod in cfg['modules']:
         src = open(os.path.join(C, 'lessons', mod['id'] + '.src.html'), encoding='utf-8').read()
         used = []
@@ -96,7 +111,7 @@ def main():
             sec = None
             for b in obj['blocks']:
                 if U[uid]['_raw'][:60] in to_text(b['c']):
-                    sec = b.get('t')
+                    sec = b.get('t'); anchors[uid] = b.get('i')
             placements[uid] = {'module': mod['id'], 'module_label': mod['label'], 'session': sec or '', 'group': mod['group']}
             if uid in splits:
                 placements[uid]['note'] = 'first part placed, second part (#%s-b) planned: %s' % (uid, splits[uid][1]['why'])
@@ -113,7 +128,7 @@ def main():
                 if t.count(u['_raw']) == 1:
                     pl = placements[uid]
                     name = (u['label'] + (' (%s)' % u['title'] if u['title'] else '')) or 'This passage'
-                    stub = '<p class="uses" data-moved="%s">%s: now in <a class="ref" href="%s">%s</a>.</p>' % (uid, name, u['old_url'] if u['ids'] else '#' + pl['module'], pl['module_label'])
+                    stub = '<p class="uses" data-moved="%s">%s: now in <a class="ref" href="%s">%s</a>.</p>' % (uid, name, reader_href(u, pl, anchors.get(uid)), pl['module_label'])
                     if uid in splits:
                         cut, sp = splits[uid]
                         stub += '\n<div class="box %s" id="%s-b"><div class="label">%s</div>\n%s' % (u['type'], uid, sp['label'], u['_raw'][cut:])

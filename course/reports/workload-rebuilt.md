@@ -46,6 +46,11 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L2 | Session 2. What does the hat matrix do? | 1407 | 4 | 9 | 4 (2) | 35 (5) | 15 | **67** | 67 | yes |
 | Module L2 | Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | 1696 | 4 | 15 | 8 (4) | 31 (5) | 15 | **74** | 74 | yes |
 | Module L2 | Session 4. What does a penalty change? | 1634 | 4 | 10 | 4 (2) | 36 (5) | 15 | **69** | 69 | yes |
+| Module L3 | Orientation. A map of the spectral modules | 862 | 7 | 0 | 0 (0) | 0 (0) | 0 | **7** | | orientation |
+| Module L3 | Session 1. Does every symmetric matrix have an eigenvector? | 1681 | 6 | 11 | 7 (3) | 34 (5) | 15 | **72** | 72 | yes |
+| Module L3 | Session 2. How does a symmetric matrix act on space? | 1964 | 6 | 13 | 15 (7) | 23 (3) | 15 | **73** | 73 | yes |
+| Module L3 | Session 3. What does the spectral decomposition compute? | 1527 | 6 | 13 | 7 (3) | 29 (3) | 15 | **70** | 70 | yes |
+| Module L3 | Session 4. Which subspace forces which eigenvalue? | 2080 | 7 | 24 | 9 (4) | 15 (2) | 17 | **72** | 72 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -71,11 +76,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module B5 | Continuity and compactness | 3 | **286** | yes |
 | Module L1 | Linear systems | 3 | **297** | yes |
 | Module L2 | Least squares | 3 | **285** | yes |
+| Module L3 | Symmetric eigenproblems | 4 | **298** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 41 of 50. Modules in range: 11 of 13.
+Sessions in range: 45 of 54. Modules in range: 12 of 14.
 
 ## Exceptions to review
 

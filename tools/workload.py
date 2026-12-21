@@ -91,7 +91,7 @@ def sync(ids):
             blk = re.sub(r'<p class="uses">Session plan, [^<]*</p>', '<p class="uses">%s</p>' % plan_line(s), blk, count=1)
             blk = re.sub(r'Independent practice, about \d+ minutes', 'Independent practice, about %d minutes' % round(s['drills'] + s['problems']), blk, count=1)
             blocks[bi] = blk
-        it = iter([x for x, t in zip(ses, titles) if not t.startswith('Diagnostic')])
+        it = iter([x for x, t in zip(ses, titles) if not t.startswith(('Diagnostic', 'Orientation'))])
         head = [i for i, blk in enumerate(blocks) if blk.startswith('@@block') and not blk.startswith('@@block i=')][0]
         blocks[head] = re.sub(r'<td>\d+ minutes</td>', lambda m: '<td>%d minutes</td>' % round(next(it)['total']), blocks[head])
         open(p, 'w', encoding='utf-8', newline='\n').write(''.join(blocks))
@@ -119,7 +119,7 @@ def main():
                 tot += lead
                 continue
             tot += s['total']
-            if b['t'].startswith('Diagnostic'):                       # orientation, not a teaching session
+            if b['t'].startswith(('Diagnostic', 'Orientation')):      # orientation, not a teaching session
                 lines.append('| %s | %s | %d | %.0f | %.0f | %.0f (%d) | %.0f (%d) | %.0f | **%.0f** | | orientation |' % (
                     mod['label'], b['t'], s['words'], s['reading'], s['derivation'], s['drills'], s['n_drills'], s['problems'], s['n_problems'],
                     s['predict'] + s['retrieval'] + s['recall'], s['total'] - s['correction']))
