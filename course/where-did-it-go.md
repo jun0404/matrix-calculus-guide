@@ -416,7 +416,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.74 | `#lsp-mc-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.75 | `#lsp-mc-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.1 | `#lsp-p-eig2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.2 | `#lsp-p1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.2 | `#lsp-p1` | Module L4, Session 4. Which polynomial has the eigenvalues as its roots? | placed |
 | Problem 1.3 | `#lsp-p-rq` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Problem 1.4 | `#lsp-p-svd1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.5 | `#lsp-p-path` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

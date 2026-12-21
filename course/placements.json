@@ -1290,6 +1290,12 @@
 "session": "Session 4. Which subspace forces which eigenvalue?",
 "group": "02"
 },
+"lsp-p1": {
+"module": "la-det",
+"module_label": "Module L4",
+"session": "Session 4. Which polynomial has the eigenvalues as its roots?",
+"group": "02"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",

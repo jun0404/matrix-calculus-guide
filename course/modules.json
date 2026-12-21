@@ -120,6 +120,13 @@
    "group": "02"
   },
   {
+   "id": "la-det",
+   "label": "Module L4",
+   "title": "Determinants: Volume, the Product Rule, Cofactors and the Characteristic Polynomial",
+   "short": "Determinants",
+   "group": "02"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

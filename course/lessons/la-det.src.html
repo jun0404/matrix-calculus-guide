@@ -1,0 +1,423 @@
+@@id la-det
+@@src New bridge module of the revised course, group 02. It defines the determinant by three rules on the columns, proves that exactly one function obeys them, and derives the product rule, the transpose rule, the expansions along rows and columns, the adjugate and Cramer's rule, block triangular matrices and the characteristic polynomial of every size. Old Module 1 and the modules on matrix calculus use all of these. Problem 1.2 of old Module 1 is placed in Session 4.
+@@block
+<p class="lead">A square matrix sends the unit square, or the unit cube, to a slanted box spanned by its columns. The determinant is the volume of that box, with a sign that records whether the matrix flips orientation. One number then decides whether the matrix has an inverse, multiplies when matrices multiply, and gives the polynomial whose roots are the eigenvalues. This module builds the determinant from three rules on the columns and proves every property that the later modules use. Module L3 used the ⟦2\times2⟧ case through Lemma L3.6. Here it becomes a special case of the general theory.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Compute determinants from the three rules, by column operations, by expansion along any row or column, and with the triangular shortcut.</li>
+<li>Prove that exactly one function obeys the three rules, and that it is not 0 exactly at the invertible matrices.</li>
+<li>Prove the product rule ⟦\det(AB)=\det A\,\det B⟧ and the rule ⟦\det A^T=\det A⟧, and use them for inverses, orthogonal matrices and block triangular matrices.</li>
+<li>Write the inverse with cofactors, and solve small systems and the normal equations of a line by Cramer's rule.</li>
+<li>Find characteristic polynomials of every size, read the trace and the determinant off their coefficients, and connect roots, eigenvalues and eigenspaces.</li>
+</ul>
+</div>
+<div class="box note" id="la-det-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need row operations as invertible matrices and the inverse by elimination from <a class="ref" href="#la-sys">Module L1</a>, square matrices of full rank (Theorem B2.13) from <a class="ref" href="#br-rank">Module B2</a>, induction from <a class="ref" href="#br-proofs">Module B1</a>, and eigenvalues of symmetric matrices from <a class="ref" href="#la-sym">Module L3</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>Which number measures how a matrix changes area and volume?</td><td>None. All items are new.</td><td>63 minutes</td></tr>
+<tr><td>2</td><td>Does such a number exist, and how does it treat products?</td><td>None. All items are new.</td><td>61 minutes</td></tr>
+<tr><td>3</td><td>How can a determinant be computed and used?</td><td>None. All items are new.</td><td>63 minutes</td></tr>
+<tr><td>4</td><td>Which polynomial has the eigenvalues as its roots?</td><td>Problem 1.2</td><td>67 minutes</td></tr>
+</table></div>
+<p><strong>Why a bridge module.</strong> Old Module 1 uses determinants without proving their rules: the characteristic polynomial, the product rule for similar matrices, the expansion along a row. Old Module 7 differentiates determinants and inverses. This module proves what they use, and nothing in it depends on a later module. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-det-s1
+@@title Session 1. Which number measures how a matrix changes area and volume?
+<h3 id="la-det-s1">Session 1. Which number measures how a matrix changes area and volume?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, two predictions 6, reading 7, worked examples and proofs 12, practice 28, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Lemma L1.2: what does a row operation do to a matrix, in terms of a product? Then state Theorem B2.13 on square matrices of full rank, and say which of its statements is about the columns.</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ sends the unit square to the parallelogram spanned by its columns ⟦(2,1)⟧ and ⟦(1,2)⟧. Predict its area. Then predict what happens to the area if the second column is replaced by ⟦(4,2)⟧.</p>
+<p>The area is 3. Take ⟦(2,1)⟧ as the base, of length ⟦\sqrt5⟧. The part of ⟦(1,2)⟧ orthogonal to it is ⟦(1,2)-\tfrac45(2,1)=\tfrac35(-1,2)⟧ (Theorem B3.6), of length ⟦3/\sqrt5⟧, and base times height is 3. This is ⟦2\cdot2-1\cdot1⟧. With the second column ⟦(4,2)=2\,(2,1)⟧ the two columns point the same way, the parallelogram collapses to a segment, and the area is 0, which is ⟦2\cdot2-4\cdot1⟧. This session finds the rules behind such numbers and shows that they force one formula in every size.</p>
+<figure class="fig" style="max-width:340px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 230 230" role="img" aria-label="The unit square with corners 0, (1,0), (1,1) and (0,1), and the parallelogram with corners 0, (2,1), (3,3) and (1,2) to which the matrix with rows (2,1) and (1,2) sends it. The square has area 1 and the parallelogram has area 3">
+<line x1="20" y1="200" x2="220" y2="200" class="ln-muted" stroke-width="1"></line>
+<line x1="40" y1="220" x2="40" y2="20" class="ln-muted" stroke-width="1"></line>
+<polygon points="40,200 120,160 160,80 80,120" class="ln-b fill-b" stroke-width="2" style="fill-opacity:0.15"></polygon>
+<polygon points="40,200 80,200 80,160 40,160" class="ln-a fill-a" stroke-width="2" style="fill-opacity:0.25"></polygon>
+<circle cx="120" cy="160" r="3" style="fill:var(--text)"></circle>
+<circle cx="80" cy="120" r="3" style="fill:var(--text)"></circle>
+<text x="126" y="168" font-size="10.5">(2, 1)</text>
+<text x="48" y="112" font-size="10.5">(1, 2)</text>
+<text x="166" y="78" font-size="10.5">(3, 3)</text>
+<text x="35" y="184" font-size="10" text-anchor="end" class="ta">area 1</text>
+<text x="88" y="146" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">area 3</text>
+</svg>
+<figcaption>The unit square (blue) and its image under ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ (orange): the parallelogram spanned by the columns of ⟦A⟧. Its area is ⟦2\cdot2-1\cdot1=3⟧.</figcaption>
+</figure>
+<p><strong>The decisive idea: describe the volume by its rules, not by a formula.</strong> Write ⟦D(A)⟧ for the signed volume of the box spanned by the columns ⟦a_1,\dots,a_n⟧ of ⟦A⟧. Stretching one column by ⟦c⟧ stretches the box by ⟦c⟧. Splitting one column into a sum splits the box into two boxes with the same base. Two equal columns give a flat box. The unit cube has volume 1. These rules do not mention a formula, and the session shows that they leave no freedom at all.</p>
+<div class="box def" id="la-det-def"><div class="label">Definition L4.1 <span class="bname">(Determinant function)</span></div>
+<p>Write a matrix ⟦A\in\R^{n\times n}⟧ by its columns, ⟦A=(a_1\ \cdots\ a_n)⟧. A function ⟦D⟧ from ⟦\R^{n\times n}⟧ to ⟦\R⟧ is a <strong>determinant function</strong> when it has these three properties.</p>
+<ol>
+<li><strong>Linear in each column.</strong> For each ⟦j⟧, with the other columns held fixed, ⟦D(\dots,a_j+a_j',\dots)=D(\dots,a_j,\dots)+D(\dots,a_j',\dots)⟧ and ⟦D(\dots,c\,a_j,\dots)=c\,D(\dots,a_j,\dots)⟧ for every number ⟦c⟧.</li>
+<li><strong>Alternating.</strong> ⟦D(A)=0⟧ when two columns of ⟦A⟧ are equal.</li>
+<li><strong>Normalized.</strong> ⟦D(I)=1⟧.</li>
+</ol>
+</div>
+<div class="box ex" id="la-det-ex-two"><div class="label">Worked example <span class="bname">(the 2 by 2 case from the rules alone)</span></div>
+<p>Let ⟦D⟧ be a determinant function on ⟦2\times2⟧ matrices. The columns of ⟦A=\begin{pmatrix}a&b\\c&d\end{pmatrix}⟧ are ⟦a\,e_1+c\,e_2⟧ and ⟦b\,e_1+d\,e_2⟧. Rule 1, used on each column, expands ⟦D(A)⟧ into four terms:</p>
+⟪\begin{aligned}D(A)&=ab\,D(e_1,e_1)+ad\,D(e_1,e_2)\\&\quad+cb\,D(e_2,e_1)+cd\,D(e_2,e_2).\end{aligned}⟫
+<p>Rule 2 removes the first and the last term. For the third, ⟦0=D(e_1+e_2,e_1+e_2)=D(e_1,e_1)+D(e_1,e_2)+D(e_2,e_1)+D(e_2,e_2)⟧, so ⟦D(e_2,e_1)=-D(e_1,e_2)⟧, and ⟦D(e_1,e_2)=D(I)=1⟧ by rule 3. So ⟦D(A)=ad-bc⟧, the number of Lemma L3.6: the rules force the formula.</p>
+</div>
+<div class="box thm" id="la-det-lem-ops"><div class="label">Lemma L4.2 <span class="bname">(What the rules imply)</span></div>
+<p>Let ⟦D⟧ be linear in each column and alternating (rules 1 and 2). Then:</p>
+<ol>
+<li>Exchanging two columns changes the sign of ⟦D⟧.</li>
+<li>Adding a multiple of one column to another column does not change ⟦D⟧.</li>
+<li>If the columns of ⟦A⟧ are linearly dependent, then ⟦D(A)=0⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Only the two columns in positions ⟦k\ne l⟧ change. Write ⟦D(u,v)⟧ for the value with ⟦u⟧ in position ⟦k⟧, ⟦v⟧ in position ⟦l⟧, and the other columns fixed.</p>
+<p><strong>Part 1.</strong> By rule 2 and then rule 1, ⟦0=D(u+v,u+v)=D(u,u)+D(u,v)+D(v,u)+D(v,v)=D(u,v)+D(v,u)⟧.</p>
+<p><strong>Part 2.</strong> ⟦D(u+c\,v,v)=D(u,v)+c\,D(v,v)=D(u,v)⟧.</p>
+<p><strong>Part 3.</strong> If the columns are dependent, one of them is a combination of the others: ⟦a_k=\sum_{j\ne k}c_ja_j⟧. Subtracting ⟦c_ja_j⟧ from column ⟦k⟧ for each ⟦j\ne k⟧ does not change ⟦D⟧ by part 2, and leaves a zero column in position ⟦k⟧. A zero column is ⟦0⟧ times itself, so rule 1 gives ⟦D=0\cdot D=0⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Column operations.</strong> The three row operations of Definition L1.1 have column versions: add ⟦c⟧ times one column to another, exchange two columns, multiply a column by ⟦c\ne0⟧. A column operation on ⟦A⟧ is a row operation on ⟦A^T⟧, followed by transposing back. So if ⟦A⟧ has independent columns, then ⟦A^T⟧ has rank ⟦n⟧ (Theorem B2.10), its reduced echelon form is ⟦I⟧ (Theorem L1.15), and column operations take ⟦A⟧ to ⟦I⟧.</p>
+<div class="box thm" id="la-det-thm-unique"><div class="label">Theorem L4.3 <span class="bname">(The rules determine the value)</span></div>
+<p>Let ⟦D⟧ be linear in each column and alternating, and let ⟦A\in\R^{n\times n}⟧.</p>
+<ol>
+<li>If the columns of ⟦A⟧ are dependent, then ⟦D(A)=0⟧.</li>
+<li>If they are independent, choose column operations that take ⟦A⟧ to ⟦I⟧. If they contain ⟦s⟧ exchanges and multiply columns by the numbers ⟦c_1,\dots,c_r⟧, then ⟪D(A)=\frac{(-1)^s}{c_1c_2\cdots c_r}\,D(I).⟫</li>
+<li>Consequently there is at most one determinant function on ⟦\R^{n\times n}⟧. If one exists, it is not 0 at ⟦A⟧ exactly when ⟦A⟧ has an inverse.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Part 1 is part 3 of Lemma L4.2. For part 2, follow the operations one by one. An addition keeps the value of ⟦D⟧ (Lemma L4.2, part 2), an exchange changes its sign (part 1), and multiplying a column by ⟦c⟧ multiplies the value by ⟦c⟧ (rule 1). So ⟦D(I)=(-1)^s\,c_1\cdots c_r\,D(A)⟧, and every ⟦c_i⟧ is not 0.</p>
+<p>Part 3. Let ⟦D⟧ and ⟦D'⟧ be determinant functions. If ⟦A⟧ has dependent columns, both values are 0. Otherwise use one sequence of operations for both: part 2 gives the same number ⟦(-1)^s/(c_1\cdots c_r)⟧, because ⟦D(I)=D'(I)=1⟧. Finally, ⟦D(A)\ne0⟧ exactly when the columns are independent, by parts 1 and 2, which is exactly when ⟦A⟧ has an inverse (Theorem B2.13). <span class="qed">∎</span></p>
+</div>
+<p><strong>A warning about part 2.</strong> Different sequences of operations lead from ⟦A⟧ to ⟦I⟧. Part 2 does not say that they give the same number. It says that every determinant function must take that number, whatever sequence was used. Whether such a function exists at all is the question of Session 2.</p>
+<div class="box thm" id="la-det-prop-tri"><div class="label">Proposition L4.4 <span class="bname">(Triangular matrices)</span></div>
+<p>If ⟦D⟧ is a determinant function and ⟦U⟧ is upper triangular, then ⟦D(U)=u_{11}u_{22}\cdots u_{nn}⟧, the product of the diagonal entries.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>If some ⟦u_{ii}=0⟧, take the first such ⟦i⟧. The columns ⟦1,\dots,i⟧ of ⟦U⟧ have zeros below row ⟦i-1⟧, so they are ⟦i⟧ vectors in the span of ⟦e_1,\dots,e_{i-1}⟧, which has dimension ⟦i-1⟧. They are dependent (Corollary B2.6), and ⟦D(U)=0⟧, the product. If no ⟦u_{ii}⟧ is 0, take ⟦u_{jj}⟧ out of column ⟦j⟧ for every ⟦j⟧ (rule 1). What remains is upper triangular with ones on the diagonal. Its first column is ⟦e_1⟧. Going through the columns from left to right, subtract from column ⟦j⟧ its entries above the diagonal times the earlier columns, which are already ⟦e_1,\dots,e_{j-1}⟧. This leaves ⟦e_j⟧ and does not change the value (Lemma L4.2). So ⟦D(U)=u_{11}\cdots u_{nn}\,D(I)⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>A second question.</strong> Before reading on, predict ⟦D(e_2,e_3,e_1)⟧ and ⟦D(e_3,e_2,e_1)⟧ for a determinant function on ⟦3\times3⟧ matrices.</p>
+<p>Exchanging the first and the third column turns ⟦(e_2,e_3,e_1)⟧ into ⟦(e_1,e_3,e_2)⟧, and exchanging the last two then gives ⟦I⟧. Two exchanges give ⟦D=(-1)^2=1⟧. One exchange turns ⟦(e_3,e_2,e_1)⟧ into ⟦I⟧, so ⟦D=-1⟧. Shifting the columns around a cycle keeps the sign in size 3, and reversing their order does not.</p>
+<p><strong>Read as machine learning.</strong> Put two features of a data table in the columns ⟦x_1,x_2⟧ of ⟦X⟧. The determinant of the Gram matrix ⟦X^TX⟧ is ⟦\norm{x_1}^2\norm{x_2}^2-(x_1^Tx_2)^2⟧, which is at least 0 by Cauchy-Schwarz and is 0 exactly when the two features are linearly dependent (Theorem B3.2). It is the squared area of the parallelogram spanned by the two features. <a class="ref" href="#la-det-p4">Problem L4.4</a> computes it, and <a class="ref" href="#la-det-p15">Problem L4.15</a> proves the version for any number of features.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Without any formula, use the rules to find ⟦D(B)⟧ for ⟦B⟧ the ⟦3\times3⟧ identity with its first two columns exchanged, and for ⟦3I⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>One exchange takes ⟦B⟧ to ⟦I⟧, so ⟦D(B)=-1⟧ (Lemma L4.2). Taking the factor 3 out of each of the three columns gives ⟦D(3I)=3^3D(I)=27⟧.</p></div></details></div>
+<h4 class="drillh" id="la-det-s1-practice">Independent practice, about 26 minutes</h4>
+<p class="uses">Order: signed areas, a determinant by column operations, a proof with a counterexample, then the Gram determinant of two features.</p>
+<div class="box exer" id="la-det-p1"><div class="label">Problem L4.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Signed areas)</span></div>
+<p class="uses">Skill: the ⟦2\times2⟧ formula and the meaning of its sign. About 5 minutes.</p>
+<p>Compute ⟦ad-bc⟧ for the column pairs (a) ⟦(3,0)⟧ and ⟦(1,2)⟧, (b) ⟦(1,2)⟧ and ⟦(3,0)⟧, (c) ⟦(1,2)⟧ and ⟦(-2,-4)⟧, (d) ⟦(\cos\theta,\sin\theta)⟧ and ⟦(-\sin\theta,\cos\theta)⟧. Say in each case what the number means for the parallelogram.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The first column is ⟦(a,c)⟧ and the second is ⟦(b,d)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦3\cdot2-1\cdot0=6⟧: area 6, and turning from the first column to the second is counterclockwise. (b) ⟦1\cdot0-3\cdot2=-6⟧: the same parallelogram, with the order reversed, so the sign changes (Lemma L4.2, part 1). (c) ⟦1\cdot(-4)-(-2)\cdot2=0⟧: the second column is ⟦-2⟧ times the first, and the parallelogram is flat. (d) ⟦\cos^2\theta+\sin^2\theta=1⟧: a rotation keeps areas and orientation.</p>
+<p><strong>A typical error.</strong> Reading the entries by rows instead of columns. Here it gives the same number, because ⟦ad-bc⟧ is symmetric under that change, which Session 2 proves for every size.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p2"><div class="label">Problem L4.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A determinant by column operations)</span></div>
+<p class="uses">Skill: Theorem L4.3 with numbers. About 8 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}0&2&1\\1&1&0\\2&0&1\end{pmatrix}⟧. Using only Lemma L4.2, rule 1 and Proposition L4.4, bring ⟦A⟧ to triangular form by column operations and find ⟦D(A)⟧ for a determinant function ⟦D⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Exchange the first two columns to get a nonzero entry in the corner, and count the sign.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Then clear the rest of the first row by subtracting multiples of the first column.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>Exchanging columns 1 and 2 gives ⟦\begin{pmatrix}2&0&1\\1&1&0\\0&2&1\end{pmatrix}⟧ and the factor ⟦-1⟧. Subtract ⟦\tfrac12⟧ of column 1 from column 3: ⟦\begin{pmatrix}2&0&0\\1&1&-\tfrac12\\0&2&1\end{pmatrix}⟧. Subtract ⟦-\tfrac12⟧ of column 2 from column 3, that is, add half of column 2: ⟦\begin{pmatrix}2&0&0\\1&1&0\\0&2&2\end{pmatrix}⟧. This is lower triangular. Transposes come only in Session 2, so finish with columns: subtract column 3 from column 2, which gives ⟦(0,1,0)⟧, then subtract column 2 from column 1, which gives ⟦(2,0,0)⟧. The result is ⟦\diag(2,1,2)⟧, with the value ⟦4⟧ by Proposition L4.4. So ⟦D(A)=-4⟧.</p>
+<p><strong>Check.</strong> Session 2 gives the formula of expansion along the first row: ⟦0\cdot(1-0)-2\cdot(1-0)+1\cdot(0-2)=-4⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p3"><div class="label">Problem L4.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Scaling a matrix, and adding two)</span></div>
+<p class="uses">Skill: a short proof from rule 1, and a counterexample to a tempting rule. About 6 minutes.</p>
+<p>Let ⟦D⟧ be a determinant function on ⟦\R^{n\times n}⟧. (a) Prove that ⟦D(cA)=c^n\,D(A)⟧ for every number ⟦c⟧. (b) Is ⟦D(A+B)=D(A)+D(B)⟧ for all ⟦A,B⟧? Test ⟦A=B=I_2⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Every one of the ⟦n⟧ columns of ⟦cA⟧ is ⟦c⟧ times a column of ⟦A⟧. Rule 1 takes the factor ⟦c⟧ out of each column in turn, ⟦n⟧ times.</p>
+<p>(b) No. ⟦D(2I_2)=4⟧ by (a), while ⟦D(I_2)+D(I_2)=2⟧.</p>
+<p><strong>Why the rule fails.</strong> Rule 1 is linearity in one column with the others fixed. Adding two matrices changes all columns at once, and expanding gives ⟦2^n⟧ terms, not 2.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p4"><div class="label">Problem L4.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The Gram determinant of two features)</span></div>
+<p class="uses">Skill: the ⟦2\times2⟧ formula with Cauchy-Schwarz, for features of a data table. About 7 minutes.</p>
+<p>Let ⟦x_1,x_2\in\R^m⟧ be the columns of ⟦X⟧. (a) Show that ⟦\det(X^TX)=\norm{x_1}^2\norm{x_2}^2-(x_1^Tx_2)^2⟧, that it is at least 0, and that it is 0 exactly when ⟦x_1⟧ and ⟦x_2⟧ are dependent. (b) Compute it for ⟦x_1=(1,1,0)⟧ and ⟦x_2=(1,0,1)⟧, and for ⟦x_1=(1,1,0)⟧ and ⟦x_2=(2,2,0)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Entry ⟦(i,j)⟧ of ⟦X^TX⟧ is ⟦x_i^Tx_j⟧. For the equality case, use Theorem B3.2.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦X^TX=\begin{pmatrix}\norm{x_1}^2&x_1^Tx_2\\x_2^Tx_1&\norm{x_2}^2\end{pmatrix}⟧, and ⟦ad-bc⟧ is the formula. By Cauchy-Schwarz (Theorem B3.2), ⟦(x_1^Tx_2)^2\le\norm{x_1}^2\norm{x_2}^2⟧, with equality exactly when the two vectors are dependent.</p>
+<p>(b) ⟦2\cdot2-1^2=3⟧. For the second pair, ⟦2\cdot8-4^2=0⟧: the second feature is twice the first.</p>
+<p><strong>Where this returns.</strong> By Theorem L4.3 the Gram matrix has an inverse exactly when this number is not 0, which is the condition of Theorem B2.14 for a unique least squares fit. A small Gram determinant warns of nearly dependent features.</p>
+</div></details>
+</div>
+
+@@block i=la-det-s2
+@@title Session 2. Does such a number exist, and how does it treat products?
+<h3 id="la-det-s2">Session 2. Does such a number exist, and how does it treat products?</h3>
+<p class="uses">Session plan, 61 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 13, practice 31, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the three rules of Definition L4.1 and the three parts of Theorem L4.3. Why does Theorem L4.3 not yet prove that a determinant function exists?</p>
+<p><strong>A question to answer first.</strong> Two ⟦2\times2⟧ matrices have ⟦\det A=2⟧ and ⟦\det B=3⟧. Predict ⟦\det(AB)⟧. Is it 5, 6, or does it depend on more than these two numbers? And what about ⟦\det(A+B)⟧?</p>
+<p>The product has determinant 6, always: ⟦B⟧ scales areas by 3 and then ⟦A⟧ scales them by 2. The sum can have almost any determinant: ⟦A=\diag(2,1)⟧ and ⟦B=\diag(1,3)⟧ give ⟦\det(A+B)=12⟧, while ⟦A=\diag(2,1)⟧ and ⟦B=\diag(-3,-1)⟧ give ⟦\det(A+B)=0⟧. This session first builds a determinant function, and then proves the product rule.</p>
+<div class="box thm" id="la-det-thm-exist"><div class="label">Theorem L4.5 <span class="bname">(Existence: expansion along the first row)</span></div>
+<p>For ⟦A\in\R^{n\times n}⟧ let ⟦A_{ij}⟧ be the ⟦(n-1)\times(n-1)⟧ matrix left when row ⟦i⟧ and column ⟦j⟧ are deleted. Define ⟦\det(a)=a⟧ for ⟦1\times1⟧ matrices, and for ⟦n\ge2⟧</p>
+⟪\det A=\sum_{j=1}^n(-1)^{1+j}\,a_{1j}\det A_{1j}.⟫
+<p>Then ⟦\det⟧ is a determinant function on ⟦\R^{n\times n}⟧ for every ⟦n⟧, the only one by Theorem L4.3. It is called the <strong>determinant</strong>.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦n⟧. For ⟦n=1⟧ the three rules are clear. Let ⟦n\ge2⟧, and let ⟦\det⟧ on ⟦(n-1)\times(n-1)⟧ matrices obey the rules. Then it also changes sign when two columns are exchanged (Lemma L4.2).</p>
+<p><strong>Rule 1.</strong> Fix a column ⟦k⟧. In the term ⟦j=k⟧, the factor ⟦a_{1k}⟧ is linear in column ⟦k⟧ and ⟦A_{1k}⟧ does not contain it. In a term ⟦j\ne k⟧, the factor ⟦a_{1j}⟧ is fixed, and column ⟦k⟧ without its first entry is one column of ⟦A_{1j}⟧, so ⟦\det A_{1j}⟧ is linear in it by the induction hypothesis. A sum of linear functions is linear.</p>
+<p><strong>Rule 2.</strong> Let columns ⟦k<l⟧ of ⟦A⟧ be equal. For ⟦j\ne k,l⟧ the matrix ⟦A_{1j}⟧ has two equal columns, so its determinant is 0. The two remaining terms have the same factor ⟦a=a_{1k}=a_{1l}⟧. The matrices ⟦A_{1k}⟧ and ⟦A_{1l}⟧ consist of the same columns: they differ only in the place of the common column, which sits in position ⟦l-1⟧ of ⟦A_{1k}⟧ and in position ⟦k⟧ of ⟦A_{1l}⟧. Moving it there takes ⟦l-1-k⟧ exchanges of neighboring columns, so ⟦\det A_{1l}=(-1)^{l-1-k}\det A_{1k}⟧. Hence the two terms add to</p>
+⟪\begin{aligned}&a\det A_{1k}\big((-1)^{1+k}+(-1)^{1+l}(-1)^{l-1-k}\big)\\&\quad=a\det A_{1k}\big((-1)^{1+k}+(-1)^{k}\big)=0.\end{aligned}⟫
+<p><strong>Rule 3.</strong> For ⟦A=I_n⟧ only the term ⟦j=1⟧ remains, and it is ⟦1\cdot\det I_{n-1}=1⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="la-det-ex-three"><div class="label">Worked example <span class="bname">(a 3 by 3 determinant)</span></div>
+<p>For ⟦A=\begin{pmatrix}1&2&0\\3&1&1\\0&2&4\end{pmatrix}⟧ the expansion along the first row has three terms, with the signs ⟦+,-,+⟧:</p>
+⟪\begin{aligned}\det A&=1\cdot\det\begin{pmatrix}1&1\\2&4\end{pmatrix}-2\cdot\det\begin{pmatrix}3&1\\0&4\end{pmatrix}+0\\&=1\cdot2-2\cdot12=-22.\end{aligned}⟫
+<p>The value is not 0, so ⟦A⟧ has an inverse by Theorem L4.3.</p>
+</div>
+<p><strong>Now every function with rules 1 and 2 is known.</strong> Let ⟦D⟧ be linear in each column and alternating, without rule 3. Apply part 2 of Theorem L4.3 to ⟦D⟧ and to ⟦\det⟧ with the same column operations: ⟦D(A)=\det A\cdot D(I)⟧ for every invertible ⟦A⟧, and both sides are 0 for the others. So</p>
+⟪D(A)=D(I)\,\det A\qquad\text{for every }A.⟫
+<p>The product rule is one application of this.</p>
+<div class="box thm" id="la-det-thm-prod"><div class="label">Theorem L4.6 <span class="bname">(The product rule)</span></div>
+<p>For ⟦A,B\in\R^{n\times n}⟧, ⟦\det(AB)=\det A\,\det B⟧. Consequently:</p>
+<ol>
+<li>If ⟦A⟧ has an inverse, ⟦\det(A^{-1})=1/\det A⟧.</li>
+<li>If ⟦B=P^{-1}AP⟧ for an invertible ⟦P⟧, then ⟦\det B=\det A⟧.</li>
+<li>⟦\det(A^k)=(\det A)^k⟧ for ⟦k=1,2,\dots⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Fix ⟦A⟧ and put ⟦D(B)=\det(AB)⟧. Column ⟦k⟧ of ⟦AB⟧ is ⟦A\,b_k⟧ (Rule 4 of Module T1), which is linear in ⟦b_k⟧, so ⟦D⟧ is linear in each column of ⟦B⟧. If two columns of ⟦B⟧ are equal, so are the same two columns of ⟦AB⟧, and ⟦D(B)=0⟧. Hence ⟦D(B)=D(I)\det B=\det A\,\det B⟧.</p>
+<p>Part 1: ⟦\det A\,\det(A^{-1})=\det(AA^{-1})=\det I=1⟧. Part 2: ⟦\det B=\det(P^{-1})\det A\,\det P=\det A⟧ by part 1. Part 3 follows by induction on ⟦k⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="la-det-thm-transpose"><div class="label">Theorem L4.7 <span class="bname">(Transposes)</span></div>
+<p>⟦\det A^T=\det A⟧ for every ⟦A\in\R^{n\times n}⟧. Consequently the determinant is linear in each row, it is 0 when two rows are equal, exchanging two rows changes its sign, and adding a multiple of one row to another does not change it.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>If ⟦A⟧ has no inverse, neither has ⟦A^T⟧, because both have the same rank (Theorem B2.10), and both determinants are 0 by Theorem L4.3. Otherwise row operations take ⟦A⟧ to ⟦I⟧ (Theorem L1.15): ⟦E_k\cdots E_1A=I⟧, so ⟦A=E_1^{-1}\cdots E_k^{-1}⟧, and each ⟦E_i^{-1}⟧ is again the matrix of a row operation (Lemma L1.2). For such a matrix ⟦E⟧, ⟦\det E^T=\det E⟧. An exchange and a scaling give symmetric matrices, ⟦E^T=E⟧. Adding ⟦c⟧ times row ⟦j⟧ to row ⟦i⟧ gives ⟦E=I+c\,e_ie_j^T⟧ with ⟦i\ne j⟧, a triangular matrix with ones on the diagonal, and so is ⟦E^T=I+c\,e_je_i^T⟧. Both have determinant 1. For a lower triangular matrix this follows from Theorem L4.5, since its first row has only one entry that can be nonzero, and induction finishes it. Now the product rule gives</p>
+⟪\begin{aligned}\det A^T&=\det\big((E_k^{-1})^T\cdots(E_1^{-1})^T\big)\\&=\prod_i\det E_i^{-1}=\det A.\end{aligned}⟫
+<p>The statements about rows are the column statements for ⟦A^T⟧, whose columns are the rows of ⟦A⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Read as machine learning.</strong> A linear network ⟦x\mapsto W_3W_2W_1x⟧ with square weight matrices scales volumes by ⟦\det W_3\,\det W_2\,\det W_1⟧. Models that transform a simple distribution through a chain of invertible layers keep track of ⟦\log|\det W|⟧ for each layer, and the product rule says that these numbers add. <a class="ref" href="#la-det-p7">Problem L4.7</a> checks it with numbers.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> An orthogonal matrix ⟦Q⟧ has ⟦Q^TQ=I⟧. What can ⟦\det Q⟧ be? Give an example of each possible value in ⟦\R^{2\times2}⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦1=\det(Q^TQ)=\det Q^T\det Q=(\det Q)^2⟧, so ⟦\det Q=\pm1⟧. A rotation ⟦\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}⟧ has determinant 1, and the exchange ⟦\begin{pmatrix}0&1\\1&0\end{pmatrix}⟧ has determinant ⟦-1⟧.</p></div></details></div>
+<h4 class="drillh" id="la-det-s2-practice">Independent practice, about 29 minutes</h4>
+<p class="uses">Order: two expansions, consequences of the product rule, a chain of layers, what a determinant cannot see, then integer matrices.</p>
+<div class="box exer" id="la-det-p5"><div class="label">Problem L4.5 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two expansions)</span></div>
+<p class="uses">Skill: Theorem L4.5 with numbers. About 5 minutes.</p>
+<p>Compute ⟦\det\begin{pmatrix}2&0&1\\1&3&2\\1&1&1\end{pmatrix}⟧ by expansion along the first row. Then compute the determinant of the matrix with the first two rows exchanged in the same way, and compare.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦2\cdot(3-2)-0+1\cdot(1-3)=2-2=0⟧. With the rows exchanged: ⟦1\cdot(0-1)-3\cdot(2-1)+2\cdot(2-0)=-1-3+4=0⟧. Both are 0, as they must be, since an exchange only changes the sign. The columns are dependent: the third column is ⟦\tfrac12⟧ of the first plus ⟦\tfrac12⟧ of the second.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p6"><div class="label">Problem L4.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(No real square root of minus the identity in odd size)</span></div>
+<p class="uses">Skill: a proof with the product rule. About 6 minutes.</p>
+<p>(a) Prove that no ⟦A\in\R^{3\times3}⟧ satisfies ⟦A^2=-I⟧. More generally, prove it for every odd size ⟦n⟧. (b) Find a matrix ⟦A\in\R^{2\times2}⟧ with ⟦A^2=-I⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Take determinants on both sides, and use Problem L4.3 for ⟦\det(-I)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦(\det A)^2=\det(A^2)=\det(-I)=(-1)^n⟧. For odd ⟦n⟧ the right side is ⟦-1⟧, but a real square is never negative.</p>
+<p>(b) The quarter turn ⟦\begin{pmatrix}0&-1\\1&0\end{pmatrix}⟧, turned twice, is the half turn ⟦-I⟧.</p>
+<p><strong>What the argument shows.</strong> The determinant gives a necessary condition only. For ⟦n=2⟧ it allows ⟦\det A=\pm1⟧, but ⟦\det A=-1⟧ cannot occur: then the equation ⟦t^2-(\tr A)\,t-1=0⟧ of Lemma L3.6 has a real root ⟦\lambda⟧, an eigenvalue with ⟦\lambda^2=-1⟧, because ⟦A^2v=\lambda^2v=-v⟧ for an eigenvector ⟦v⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p7"><div class="label">Problem L4.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A chain of three layers)</span></div>
+<p class="uses">Skill: the product rule for a composition of linear maps. About 7 minutes.</p>
+<p>Let ⟦W_1=\begin{pmatrix}2&0\\1&1\end{pmatrix}⟧, ⟦W_2=\begin{pmatrix}1&3\\0&1\end{pmatrix}⟧ and ⟦W_3=\begin{pmatrix}0&1\\1&0\end{pmatrix}⟧. (a) Find the three determinants and predict ⟦\det(W_3W_2W_1)⟧. (b) Compute ⟦W=W_3W_2W_1⟧ and check. (c) What is the area of the image of the unit square under ⟦W⟧, and what does the sign say?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦2⟧, ⟦1⟧ and ⟦-1⟧, so ⟦\det W=-2⟧.</p>
+<p>(b) ⟦W_2W_1=\begin{pmatrix}5&3\\1&1\end{pmatrix}⟧ and ⟦W=\begin{pmatrix}1&1\\5&3\end{pmatrix}⟧, with ⟦3-5=-2⟧.</p>
+<p>(c) The area is ⟦|\det W|=2⟧. The sign says that ⟦W⟧ reverses orientation, because of the exchange ⟦W_3⟧. The shear ⟦W_2⟧ changes shapes but no areas.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p8"><div class="label">Problem L4.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What a determinant cannot see)</span></div>
+<p class="uses">Skill: counterexamples that mark the limits of one number. About 6 minutes.</p>
+<p>(a) Show that ⟦A=\begin{pmatrix}1&1\\0&0\end{pmatrix}⟧ and ⟦A^T⟧ have the same determinant but different null spaces. (b) Compare ⟦\diag(10^{-3},10^{3})⟧ with ⟦I_2⟧, and ⟦10^{-1}I_{10}⟧ with ⟦I_{10}⟧. Does the size of the determinant tell how close a matrix is to having no inverse? (c) Show that ⟦\det(AB)=\det(BA)⟧ for all square ⟦A,B⟧, and find ⟦A,B⟧ with ⟦AB\ne BA⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Both determinants are 0. ⟦\mathcal N(A)⟧ is spanned by ⟦(1,-1)⟧ and ⟦\mathcal N(A^T)⟧ by ⟦(0,1)⟧.</p>
+<p>(b) No. ⟦\diag(10^{-3},10^{3})⟧ and ⟦I_2⟧ both have determinant 1, but the first stretches one direction ⟦10^6⟧ times more than the other, and changing its corner entry by ⟦10^{-3}⟧ makes it lose its inverse. ⟦10^{-1}I_{10}⟧ has the tiny determinant ⟦10^{-10}⟧, yet it is a multiple of ⟦I_{10}⟧, with the inverse ⟦10\,I_{10}⟧, and stretches all directions alike.</p>
+<p>(c) Both are ⟦\det A\,\det B⟧. With ⟦A=\begin{pmatrix}1&1\\0&1\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}1&0\\1&1\end{pmatrix}⟧, ⟦AB=\begin{pmatrix}2&1\\1&1\end{pmatrix}⟧ and ⟦BA=\begin{pmatrix}1&1\\1&2\end{pmatrix}⟧.</p>
+<p><strong>Where this returns.</strong> Part (b) is why a small determinant is a poor test of near singularity. The module on conditioning measures it with singular values instead.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p9"><div class="label">Problem L4.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Integer matrices with integer inverses)</span></div>
+<p class="uses">Skill: the product rule as a necessary condition. About 5 minutes.</p>
+<p>(a) Explain why the determinant of a matrix with integer entries is an integer. (b) Prove: if ⟦A⟧ and ⟦A^{-1}⟧ both have integer entries, then ⟦\det A=1⟧ or ⟦\det A=-1⟧. (c) Check it on ⟦A=\begin{pmatrix}2&1\\1&1\end{pmatrix}⟧, and show that ⟦\begin{pmatrix}2&0\\0&1\end{pmatrix}⟧ has no inverse with integer entries.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a), use Theorem L4.5 and induction on the size.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The expansion of Theorem L4.5 adds and multiplies entries and determinants of smaller integer matrices, which are integers by induction.</p>
+<p>(b) ⟦\det A\cdot\det A^{-1}=1⟧, and both factors are integers by (a). The only integers whose product is 1 are ⟦1,1⟧ and ⟦-1,-1⟧.</p>
+<p>(c) ⟦A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}⟧, and ⟦\det A=2-1=1⟧. The second matrix has determinant 2, so by (b) its inverse ⟦\diag(\tfrac12,1)⟧ cannot have integer entries.</p>
+<p><strong>The converse.</strong> An integer matrix with determinant ⟦\pm1⟧ does have an integer inverse. Session 3 proves it with the formula for the inverse by cofactors.</p>
+</div></details>
+</div>
+
+@@block i=la-det-s3
+@@title Session 3. How can a determinant be computed and used?
+<h3 id="la-det-s3">Session 3. How can a determinant be computed and used?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, two predictions 6, reading 5, worked examples and proofs 12, practice 30, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the product rule L4.6 and the transpose rule L4.7. Why does exchanging two rows change the sign of a determinant?</p>
+<p><strong>A question to answer first.</strong> In a ⟦4\times4⟧ matrix, row 2 has a single entry different from 0: the number 5, in column 3. How many ⟦3\times3⟧ determinants are needed to find the determinant, and with which sign?</p>
+<p>One is enough, with the sign ⟦(-1)^{2+3}=-1⟧: the determinant is ⟦-5⟧ times the determinant of the matrix without row 2 and column 3. The expansion of Session 2 used the first row only. This session expands along any row or column, writes the inverse with the same numbers, and solves small systems with them.</p>
+<div class="box thm" id="la-det-thm-expand"><div class="label">Theorem L4.8 <span class="bname">(Expansion along any row or column)</span></div>
+<p>For ⟦A\in\R^{n\times n}⟧ with ⟦n\ge2⟧ and every row index ⟦i⟧ and column index ⟦j⟧,</p>
+⟪\begin{aligned}\det A&=\sum_{k=1}^n(-1)^{i+k}\,a_{ik}\det A_{ik}\\&=\sum_{k=1}^n(-1)^{k+j}\,a_{kj}\det A_{kj}.\end{aligned}⟫
+<p>The signs ⟦(-1)^{i+j}⟧ form a checkerboard, with ⟦+⟧ in the top left corner.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Along row ⟦i⟧.</strong> Move row ⟦i⟧ to the top by ⟦i-1⟧ exchanges of neighboring rows, which multiplies the determinant by ⟦(-1)^{i-1}⟧ (Theorem L4.7). The new matrix ⟦B⟧ has row ⟦i⟧ of ⟦A⟧ on top and the other rows in their old order, so ⟦b_{1k}=a_{ik}⟧ and ⟦B_{1k}=A_{ik}⟧. Expanding ⟦\det B⟧ along its first row (Theorem L4.5),</p>
+⟪\begin{aligned}\det A&=(-1)^{i-1}\sum_k(-1)^{1+k}\,a_{ik}\det A_{ik}\\&=\sum_k(-1)^{i+k}\,a_{ik}\det A_{ik}.\end{aligned}⟫
+<p><strong>Along column ⟦j⟧.</strong> Apply the row expansion to ⟦A^T⟧ along its row ⟦j⟧, and use ⟦\det A^T=\det A⟧ twice: entry ⟦(j,k)⟧ of ⟦A^T⟧ is ⟦a_{kj}⟧, and deleting row ⟦j⟧ and column ⟦k⟧ of ⟦A^T⟧ leaves ⟦(A_{kj})^T⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box def" id="la-det-def-cof"><div class="label">Definition L4.9 <span class="bname">(Cofactors and the adjugate)</span></div>
+<p>The <strong>cofactor</strong> of entry ⟦(i,j)⟧ of ⟦A\in\R^{n\times n}⟧ is ⟦C_{ij}=(-1)^{i+j}\det A_{ij}⟧. The <strong>adjugate</strong> ⟦\operatorname{adj}A⟧ is the transpose of the matrix of cofactors: entry ⟦(j,i)⟧ of ⟦\operatorname{adj}A⟧ is ⟦C_{ij}⟧. For ⟦n=1⟧ put ⟦\operatorname{adj}A=(1)⟧.</p>
+</div>
+<div class="box thm" id="la-det-thm-adj"><div class="label">Theorem L4.10 <span class="bname">(The adjugate and Cramer's rule)</span></div>
+<p>For every ⟦A\in\R^{n\times n}⟧,</p>
+⟪A\,\operatorname{adj}A=(\operatorname{adj}A)\,A=(\det A)\,I.⟫
+<p>So if ⟦\det A\ne0⟧, then ⟦A^{-1}=\operatorname{adj}A/\det A⟧, and the solution of ⟦Ax=b⟧ has the entries</p>
+⟪x_i=\frac{\det A_i(b)}{\det A},⟫
+<p>where ⟦A_i(b)⟧ is ⟦A⟧ with its column ⟦i⟧ replaced by ⟦b⟧ (Cramer's rule).</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Entry ⟦(i,l)⟧ of ⟦A\,\operatorname{adj}A⟧ is ⟦\sum_ka_{ik}C_{lk}⟧. For ⟦l=i⟧ it is the expansion of ⟦\det A⟧ along row ⟦i⟧ (Theorem L4.8). For ⟦l\ne i⟧, let ⟦A'⟧ be ⟦A⟧ with row ⟦l⟧ replaced by a copy of row ⟦i⟧. Deleting row ⟦l⟧ removes the only change, so ⟦A'_{lk}=A_{lk}⟧, and the expansion of ⟦\det A'⟧ along row ⟦l⟧ is ⟦\sum_ka_{ik}C_{lk}⟧. But ⟦A'⟧ has two equal rows, so this is 0 (Theorem L4.7). The same argument with columns, using the column expansion, gives ⟦(\operatorname{adj}A)\,A=(\det A)\,I⟧.</p>
+<p>If ⟦\det A\ne0⟧, divide by ⟦\det A⟧. Then ⟦x=A^{-1}b=\operatorname{adj}(A)\,b/\det A⟧ has the entries ⟦x_i=\sum_kC_{ki}b_k/\det A⟧, and ⟦\sum_kb_kC_{ki}⟧ is the expansion of ⟦\det A_i(b)⟧ along its column ⟦i⟧, because deleting that column of ⟦A_i(b)⟧ leaves the same matrices ⟦A_{ki}⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="la-det-ex-cramer"><div class="label">Worked example <span class="bname">(the 2 by 2 inverse and a small system)</span></div>
+<p>For ⟦A=\begin{pmatrix}a&b\\c&d\end{pmatrix}⟧ the cofactors are ⟦C_{11}=d⟧, ⟦C_{12}=-c⟧, ⟦C_{21}=-b⟧ and ⟦C_{22}=a⟧, so</p>
+⟪\begin{aligned}\operatorname{adj}A&=\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\\ A^{-1}&=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\end{aligned}⟫
+<p>the formula used in the proof of Lemma L3.6. For the system ⟦3x_1+x_2=5⟧, ⟦x_1+2x_2=5⟧, with ⟦\det A=5⟧, Cramer's rule gives ⟦x_1=\det\begin{pmatrix}5&1\\5&2\end{pmatrix}/5=1⟧ and ⟦x_2=\det\begin{pmatrix}3&5\\1&5\end{pmatrix}/5=2⟧. Check: ⟦3+2=5⟧ and ⟦1+4=5⟧.</p>
+</div>
+<p><strong>A second question.</strong> Every row of a ⟦3\times3⟧ matrix ⟦A⟧ adds up to 0. Predict ⟦\det A⟧, and an eigenvalue of ⟦A⟧.</p>
+<p>Entry ⟦i⟧ of ⟦A\mathbf 1⟧ is the sum of row ⟦i⟧, so ⟦A\mathbf 1=0⟧. The columns are dependent and ⟦\det A=0⟧ (Lemma L4.2), and ⟦\mathbf 1⟧ is an eigenvector for the eigenvalue 0. The Laplacian matrices of graphs, which come with the later spectral modules, are of this kind.</p>
+<p><strong>When to use which.</strong> Cramer's rule and the adjugate are formulas, good for ⟦2\times2⟧ and ⟦3\times3⟧ matrices, for proofs, and for seeing how a solution depends on the data. For larger systems, elimination (Module L1) needs far fewer operations: the expansion of an ⟦n\times n⟧ determinant along rows, carried to the end, has ⟦n!⟧ products.</p>
+<div class="box thm" id="la-det-prop-block"><div class="label">Proposition L4.11 <span class="bname">(Block triangular matrices)</span></div>
+<p>Let ⟦A\in\R^{k\times k}⟧, ⟦D\in\R^{m\times m}⟧ and ⟦B\in\R^{k\times m}⟧. Then</p>
+⟪\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\,\det D,⟫
+<p>and the same holds for ⟦\begin{pmatrix}A&0\\C&D\end{pmatrix}⟧ with any ⟦C\in\R^{m\times k}⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Hold ⟦B⟧ and ⟦D⟧ fixed and let ⟦f(A)⟧ be the determinant on the left. The first ⟦k⟧ columns of the block matrix are the columns of ⟦A⟧ with ⟦m⟧ zeros below. So ⟦f⟧ is linear in each column of ⟦A⟧, and ⟦f(A)=0⟧ when two columns of ⟦A⟧ are equal. As in Session 2, ⟦f(A)=f(I_k)\det A⟧. In ⟦f(I_k)⟧ the first column is ⟦e_1⟧. Expanding along it leaves the same kind of matrix with ⟦I_{k-1}⟧ in the corner and ⟦B⟧ without its first row, and after ⟦k⟧ such steps only ⟦\det D⟧ remains. The second form follows by transposing (Theorem L4.7). <span class="qed">∎</span></p>
+</div>
+<p><strong>Read as machine learning.</strong> Cramer's rule applied to the normal equations of a line gives the classical formula for the slope of a regression line, with a denominator that is 0 exactly when all inputs are equal. <a class="ref" href="#la-det-p12">Problem L4.12</a> derives it and checks it on Drill 40.3 of Module L2.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A matrix ⟦A⟧ with integer entries has ⟦\det A=-1⟧. Why does ⟦A^{-1}⟧ have integer entries? And what is ⟦\det(\operatorname{adj}A)⟧ for ⟦A\in\R^{3\times3}⟧ with ⟦\det A=2⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦A^{-1}=\operatorname{adj}A/\det A=-\operatorname{adj}A⟧, and the cofactors are determinants of integer matrices, so integers (Problem L4.9). This is the converse promised there. Taking determinants in ⟦A\,\operatorname{adj}A=2I⟧ gives ⟦2\det(\operatorname{adj}A)=\det(2I_3)=8⟧, so ⟦\det(\operatorname{adj}A)=4⟧.</p></div></details></div>
+<h4 class="drillh" id="la-det-s3-practice">Independent practice, about 28 minutes</h4>
+<p class="uses">Order: choosing the best row, the inverse by cofactors, the regression line by Cramer's rule, then block matrices, where a tempting formula fails.</p>
+<div class="box exer" id="la-det-p10"><div class="label">Problem L4.10 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Choosing the best row)</span></div>
+<p class="uses">Skill: Theorem L4.8 with numbers. About 5 minutes.</p>
+<p>Compute ⟦\det\begin{pmatrix}2&0&1&3\\0&0&5&0\\1&0&2&1\\4&1&0&2\end{pmatrix}⟧ with as few small determinants as possible.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Expand along row 2, then along the column of the smaller matrix that has a single entry different from 0.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>Row 2 gives ⟦(-1)^{2+3}\cdot5\cdot\det\begin{pmatrix}2&0&3\\1&0&1\\4&1&2\end{pmatrix}⟧. In the ⟦3\times3⟧ matrix, column 2 has the single entry 1 in row 3, with the sign ⟦(-1)^{3+2}=-1⟧: its determinant is ⟦-\det\begin{pmatrix}2&3\\1&1\end{pmatrix}=-(2-3)=1⟧. So the determinant is ⟦-5\cdot1=-5⟧.</p>
+<p><strong>A typical error.</strong> Forgetting the checkerboard sign. Both signs here are ⟦-1⟧, and dropping either one changes the answer.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p11"><div class="label">Problem L4.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The inverse by cofactors)</span></div>
+<p class="uses">Skill: Theorem L4.10 for a ⟦3\times3⟧ matrix, with a check. About 8 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}⟧. (a) Compute ⟦\det A⟧, all nine cofactors, ⟦\operatorname{adj}A⟧ and ⟦A^{-1}⟧. (b) Solve ⟦Ax=(1,0,1)⟧ with ⟦A^{-1}⟧, and check one entry with Cramer's rule.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Along the first row, ⟦\det A=2(4-1)-1(2-0)=4⟧. The cofactors are ⟦C_{11}=3⟧, ⟦C_{12}=-2⟧, ⟦C_{13}=1⟧, ⟦C_{21}=-2⟧, ⟦C_{22}=4⟧, ⟦C_{23}=-2⟧, ⟦C_{31}=1⟧, ⟦C_{32}=-2⟧, ⟦C_{33}=3⟧. The matrix of cofactors is symmetric, so</p>
+⟪\begin{aligned}\operatorname{adj}A&=\begin{pmatrix}3&-2&1\\-2&4&-2\\1&-2&3\end{pmatrix},\\ A^{-1}&=\tfrac14\operatorname{adj}A.\end{aligned}⟫
+<p>Check: row 1 of ⟦A⟧ times the columns of ⟦\operatorname{adj}A⟧ gives ⟦6-2=4⟧, ⟦-4+4=0⟧ and ⟦2-2=0⟧.</p>
+<p>(b) ⟦x=\tfrac14(3+1,\,-2-2,\,1+3)=(1,-1,1)⟧, and indeed ⟦A(1,-1,1)=(1,0,1)⟧. Cramer: ⟦x_2=\det\begin{pmatrix}2&1&0\\1&0&1\\0&1&2\end{pmatrix}/4=\big(2(0-1)-1(2-0)\big)/4=-1⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p12"><div class="label">Problem L4.12 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The regression line by Cramer's rule)</span></div>
+<p class="uses">Skill: Cramer's rule on the normal equations of Module L2. About 8 minutes.</p>
+<p>Fitting ⟦y\approx w_0+w_1x⟧ to the points ⟦(x_1,y_1),\dots,(x_n,y_n)⟧ by least squares leads to the normal equations</p>
+⟪\begin{pmatrix}n&\sum_ix_i\\\sum_ix_i&\sum_ix_i^2\end{pmatrix}\begin{pmatrix}w_0\\w_1\end{pmatrix}=\begin{pmatrix}\sum_iy_i\\\sum_ix_iy_i\end{pmatrix}.⟫
+<p>(a) Solve them by Cramer's rule. (b) Show that the determinant equals ⟦n\sum_i(x_i-\bar x)^2⟧, so it is 0 exactly when all ⟦x_i⟧ are equal. (c) Check your formulas on the data ⟦x=(0,1,2)⟧, ⟦y=(1,3,4)⟧ of Drill 40.3.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b), expand ⟦\sum_i(x_i-\bar x)^2⟧ with ⟦\bar x=\tfrac1n\sum_ix_i⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) With ⟦\Delta=n\sum x_i^2-(\sum x_i)^2⟧,</p>
+⟪\begin{aligned}w_1&=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{\Delta},\\ w_0&=\frac{\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i}{\Delta}.\end{aligned}⟫
+<p>(b) ⟦\sum_i(x_i-\bar x)^2=\sum_ix_i^2-2\bar x\sum_ix_i+n\bar x^2=\sum_ix_i^2-\tfrac1n(\sum_ix_i)^2⟧, and multiplying by ⟦n⟧ gives ⟦\Delta⟧. A sum of squares is 0 exactly when every term is 0.</p>
+<p>(c) ⟦n=3⟧, ⟦\sum x_i=3⟧, ⟦\sum x_i^2=5⟧, ⟦\sum y_i=8⟧, ⟦\sum x_iy_i=11⟧, so ⟦\Delta=6⟧, ⟦w_1=(33-24)/6=\tfrac32⟧ and ⟦w_0=(40-33)/6=\tfrac76⟧, the fit of Drill 40.3.</p>
+<p><strong>Where this returns.</strong> Divided by ⟦n^2⟧, the numerator of ⟦w_1⟧ is the covariance of the data and ⟦\Delta/n^2⟧ is the variance of the inputs. The modules on statistics read the slope as their ratio.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p13"><div class="label">Problem L4.13 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Block matrices: what holds and what fails)</span></div>
+<p class="uses">Skill: Proposition L4.11, and a counterexample to a tempting extension. About 7 minutes.</p>
+<p>(a) Compute ⟦\det\begin{pmatrix}A&B\\0&D\end{pmatrix}⟧ for ⟦A=\begin{pmatrix}1&2\\3&4\end{pmatrix}⟧, ⟦D=\begin{pmatrix}2&0\\1&3\end{pmatrix}⟧ and any ⟦B⟧. (b) For ⟦2\times2⟧ numbers, ⟦\det=ad-bc⟧. Is ⟦\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det A\det D-\det B\det C⟧ for ⟦2\times2⟧ blocks? Test ⟦A=B=C=I_2⟧ and ⟦D=2I_2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b), subtract rows 1 and 2 from rows 3 and 4, which does not change the determinant (Theorem L4.7).</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\det A\det D=(4-6)(6-0)=-12⟧, whatever ⟦B⟧ is.</p>
+<p>(b) No. Subtracting row 1 from row 3 and row 2 from row 4 turns the matrix into ⟦\begin{pmatrix}I&I\\0&I\end{pmatrix}⟧, with determinant 1 by Proposition L4.11. The tempting formula gives ⟦1\cdot4-1\cdot1=3⟧.</p>
+<p><strong>The correct formula.</strong> When ⟦A⟧ has an inverse, the same row operation in blocks, subtracting ⟦CA^{-1}⟧ times the first block row from the second, gives ⟦\det A\,\det(D-CA^{-1}B)⟧. Here this is ⟦1\cdot\det(2I-I)=1⟧. The matrix ⟦D-CA^{-1}B⟧ is the Schur complement, which the module on semidefinite matrices studies.</p>
+</div></details>
+</div>
+
+@@block i=la-det-s4
+@@title Session 4. Which polynomial has the eigenvalues as its roots?
+<h3 id="la-det-s4">Session 4. Which polynomial has the eigenvalues as its roots?</h3>
+<p class="uses">Session plan, 67 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 10, practice 40, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Definition L3.1 and Lemma L3.6. Then state the expansion along a column, Theorem L4.8, and part 3 of Theorem L4.3.</p>
+<p><strong>A question to answer first.</strong> The identity ⟦I_2⟧ and the shear ⟦S=\begin{pmatrix}1&1\\0&1\end{pmatrix}⟧ both have trace 2 and determinant 1. Do they have the same eigenvalues? The same eigenvectors?</p>
+<p>Both have the single eigenvalue 1: by Lemma L3.6 both equations are ⟦t^2-2t+1=(t-1)^2=0⟧. But every vector is an eigenvector of ⟦I_2⟧, while ⟦S⟧ keeps only the multiples of ⟦e_1⟧ on their line (Session 1 of Module L3). The polynomial sees the eigenvalues and how often they repeat, not the eigenvectors. This session defines that polynomial for every size, and shows that for symmetric matrices the repetitions do match the eigenvectors.</p>
+<div class="box def" id="la-det-def-char"><div class="label">Definition L4.12 <span class="bname">(Characteristic polynomial)</span></div>
+<p>The <strong>characteristic polynomial</strong> of ⟦A\in\R^{n\times n}⟧ is ⟦p_A(t)=\det(tI-A)⟧. The largest ⟦k⟧ for which ⟦(t-\lambda)^k⟧ divides ⟦p_A(t)⟧ is the <strong>multiplicity</strong> of ⟦\lambda⟧ as a root.</p>
+</div>
+<div class="box thm" id="la-det-lem-deg"><div class="label">Lemma L4.13 <span class="bname">(Determinants of matrices of polynomials)</span></div>
+<p>Let every entry of a square matrix ⟦M(t)⟧ be a polynomial in ⟦t⟧, and let every entry in column ⟦j⟧ have degree at most ⟦d_j⟧. Then ⟦\det M(t)⟧ is a polynomial in ⟦t⟧ of degree at most ⟦d_1+\dots+d_m⟧, where ⟦m⟧ is the size.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦m⟧, with the expansion along the first row, ⟦\det M=\sum_j(-1)^{1+j}m_{1j}(t)\det M_{1j}(t)⟧. The columns of ⟦M_{1j}⟧ are the columns ⟦k\ne j⟧ of ⟦M⟧ without their first entries, so ⟦\det M_{1j}⟧ is a polynomial of degree at most ⟦\sum_{k\ne j}d_k⟧ by the induction hypothesis. Multiplying by ⟦m_{1j}⟧, of degree at most ⟦d_j⟧, gives degree at most ⟦\sum_kd_k⟧, and so does the sum. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="la-det-thm-char"><div class="label">Theorem L4.14 <span class="bname">(The characteristic polynomial)</span></div>
+<p>Let ⟦A\in\R^{n\times n}⟧.</p>
+<ol>
+<li>⟦p_A(t)=t^n-(\tr A)\,t^{n-1}+\dots+(-1)^n\det A⟧: a polynomial of degree ⟦n⟧ with leading coefficient 1, the coefficient ⟦-\tr A⟧ of ⟦t^{n-1}⟧, and the constant term ⟦(-1)^n\det A⟧.</li>
+<li>A real number ⟦\lambda⟧ is an eigenvalue of ⟦A⟧ exactly when ⟦p_A(\lambda)=0⟧. So ⟦A⟧ has at most ⟦n⟧ different eigenvalues.</li>
+<li>If ⟦P⟧ has an inverse, then ⟦p_{P^{-1}AP}=p_A⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1</strong>, by induction on ⟦n⟧. For ⟦n=1⟧, ⟦p_A(t)=t-a_{11}⟧. Let ⟦n\ge2⟧ and expand ⟦\det(tI-A)⟧ along its first column, which is ⟦(t-a_{11},-a_{21},\dots,-a_{n1})⟧ (Theorem L4.8). The first term is ⟦(t-a_{11})\,p_{A'}(t)⟧, where ⟦A'⟧ is ⟦A⟧ without row 1 and column 1. By the induction hypothesis it equals</p>
+⟪\begin{aligned}&(t-a_{11})\big(t^{n-1}-(\tr A')\,t^{n-2}+\dots\big)\\&\quad=t^n-(a_{11}+\tr A')\,t^{n-1}+\dots,\end{aligned}⟫
+<p>where the dots have degree at most ⟦n-2⟧, and ⟦a_{11}+\tr A'=\tr A⟧. The term of row ⟦i\ge2⟧ contains the determinant of ⟦tI-A⟧ without row ⟦i⟧ and column 1. In that matrix the column that came from column ⟦i⟧ of ⟦tI-A⟧ has lost its only ⟦t⟧, which sat in row ⟦i⟧. So by Lemma L4.13 its determinant has degree at most ⟦n-2⟧, and these terms change neither ⟦t^n⟧ nor ⟦t^{n-1}⟧. The constant term is ⟦p_A(0)=\det(-A)=(-1)^n\det A⟧ by Problem L4.3.</p>
+<p><strong>Part 2.</strong> ⟦\lambda⟧ is an eigenvalue exactly when ⟦\lambda I-A⟧ has no inverse (Definition L3.1), that is, when ⟦\det(\lambda I-A)=0⟧ (Theorem L4.3). A polynomial of degree ⟦n⟧ other than 0 has at most ⟦n⟧ roots.</p>
+<p><strong>Part 3.</strong> ⟦tI-P^{-1}AP=P^{-1}(tI-A)P⟧, and the product rule gives ⟦\det\big(P^{-1}(tI-A)P\big)=\det(tI-A)⟧ (Theorem L4.6, part 2). <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="la-det-thm-sym"><div class="label">Theorem L4.15 <span class="bname">(Symmetric matrices)</span></div>
+<p>Let ⟦A⟧ be symmetric with the eigenvalues ⟦\lambda_1\ge\dots\ge\lambda_n⟧ of Theorem L3.5, each listed as often as the dimension of its eigenspace. Then</p>
+⟪p_A(t)=(t-\lambda_1)(t-\lambda_2)\cdots(t-\lambda_n).⟫
+<p>So the multiplicity of each eigenvalue as a root equals the dimension of its eigenspace, ⟦\tr A=\lambda_1+\dots+\lambda_n⟧, and ⟦\det A=\lambda_1\lambda_2\cdots\lambda_n⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>With ⟦A=Q\Lambda Q^T⟧, ⟦tI-A=Q(tI-\Lambda)Q^T⟧, so ⟦p_A(t)=\det Q\,\det(tI-\Lambda)\,\det Q^T⟧ by the product rule. Here ⟦\det Q\,\det Q^T=\det(QQ^T)=1⟧, and ⟦tI-\Lambda⟧ is diagonal, with determinant ⟦\prod_i(t-\lambda_i)⟧ (Proposition L4.4). Expanding the product, the coefficient of ⟦t^{n-1}⟧ is ⟦-\sum_i\lambda_i⟧ and the constant term is ⟦(-1)^n\prod_i\lambda_i⟧. Compare with part 1 of Theorem L4.14. <span class="qed">∎</span></p>
+</div>
+<p><strong>What changes without symmetry.</strong> Two things can go wrong, and the opening question showed one of them. The shear has ⟦p_S(t)=(t-1)^2⟧, a root of multiplicity 2, but an eigenspace of dimension 1. The quarter turn has ⟦p(t)=t^2+1⟧, with no real root at all. Module L5 admits complex roots, which every polynomial of degree at least 1 has, and studies what is left of the spectral theorem.</p>
+<p><strong>Read as machine learning.</strong> For a symmetric matrix with positive eigenvalues, ⟦\log\det A=\sum_i\log\lambda_i⟧. This log determinant of a covariance matrix appears in the likelihood of a Gaussian model, which the modules on probability and statistics derive, and Theorem L4.15 is how it is computed from eigenvalues.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A ⟦3\times3⟧ matrix has the characteristic polynomial ⟦t^3-6t^2+11t-6⟧. What are its trace, its determinant and its eigenvalues?</p>
+<details class="ans"><summary>Answer</summary><div><p>By Theorem L4.14 the trace is 6 and ⟦(-1)^3\det A=-6⟧, so ⟦\det A=6⟧. The polynomial is ⟦(t-1)(t-2)(t-3)⟧, so the eigenvalues are 1, 2 and 3. Check: ⟦1+2+3=6⟧ and ⟦1\cdot2\cdot3=6⟧.</p></div></details></div>
+<h4 class="drillh" id="la-det-s4-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: characteristic polynomials by hand, Problem 1.2 of old Module 1, Gram determinants of any size, a converse that fails, then a test for a bowl-shaped loss.</p>
+<div class="box exer" id="la-det-p14"><div class="label">Problem L4.14 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Characteristic polynomials by hand)</span></div>
+<p class="uses">Skill: Definition L4.12 with block and triangular shortcuts. About 6 minutes.</p>
+<p>Find the characteristic polynomial, the real eigenvalues and their multiplicities of (a) ⟦\begin{pmatrix}2&1&0\\1&2&0\\0&0&5\end{pmatrix}⟧, (b) ⟦\begin{pmatrix}1&4&7\\0&2&5\\0&0&3\end{pmatrix}⟧, (c) ⟦\begin{pmatrix}0&-1\\1&0\end{pmatrix}⟧. Check the trace and the determinant in each case.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦tI-A⟧ is block diagonal, so ⟦p(t)=(t^2-4t+3)(t-5)=(t-1)(t-3)(t-5)⟧ by Proposition L4.11. Eigenvalues 1, 3, 5, each of multiplicity 1. Trace ⟦9=1+3+5⟧, determinant ⟦3\cdot5=15⟧.</p>
+<p>(b) ⟦tI-A⟧ is triangular, so ⟦p(t)=(t-1)(t-2)(t-3)⟧. Trace 6, determinant 6, as the diagonal says.</p>
+<p>(c) ⟦p(t)=t^2+1⟧ has no real root: no real eigenvalue. Still the trace 0 and the determinant 1 are the coefficients.</p>
+</div></details>
+</div>
+{{UNIT:lsp-p1}}
+<div class="box exer" id="la-det-p15"><div class="label">Problem L4.15 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Gram determinants of any size)</span></div>
+<p class="uses">Skill: Theorem L4.15 for the Gram matrix of a data table. About 8 minutes.</p>
+<p>Let ⟦X\in\R^{m\times n}⟧. (a) Prove that every eigenvalue of ⟦X^TX⟧ is at least 0, and that ⟦\det(X^TX)\ge0⟧. (b) Prove that ⟦\det(X^TX)=0⟧ exactly when the columns of ⟦X⟧ are linearly dependent. (c) Compute ⟦\det(X^TX)⟧ for the table of Problem L3.10, and compare with the product of the eigenvalues found there.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For an eigenvector ⟦q⟧ of length 1, compute ⟦q^TX^TXq⟧ in two ways.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b), use Proposition L1.12: ⟦X^TX⟧ and ⟦X⟧ have the same null space.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦X^TX⟧ is symmetric. If ⟦X^TXq=\lambda q⟧ with ⟦\norm q=1⟧, then ⟦\lambda=q^TX^TXq=\norm{Xq}^2\ge0⟧. By Theorem L4.15 the determinant is the product of these eigenvalues.</p>
+<p>(b) The determinant is 0 exactly when ⟦X^TX⟧ has no inverse (Theorem L4.3), that is, when its null space is not ⟦\{0\}⟧. That null space is ⟦\mathcal N(X)⟧ (Proposition L1.12), which is not ⟦\{0\}⟧ exactly when the columns of ⟦X⟧ are dependent.</p>
+<p>(c) ⟦X^TX=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}⟧ has the determinant 4 (Problem L4.11), and ⟦(2+\sqrt2)\cdot2\cdot(2-\sqrt2)=2\cdot2=4⟧.</p>
+<p><strong>Why the key move works.</strong> The eigenvalue ⟦\lambda⟧ is a Rayleigh quotient of ⟦X^TX⟧, and that quotient is a squared length. This is the version of Problem L4.4 for any number of features.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p16"><div class="label">Problem L4.16 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Same polynomial, different matrices)</span></div>
+<p class="uses">Skill: part 3 of Theorem L4.14, and a converse that fails. About 6 minutes.</p>
+<p>(a) Show that ⟦I_2⟧ and the shear ⟦S⟧ have the same characteristic polynomial. (b) Show that no invertible ⟦P⟧ gives ⟦P^{-1}I_2P=S⟧. So equal characteristic polynomials do not make two matrices similar. (c) Show that two symmetric matrices with the same characteristic polynomial are similar, through an orthogonal matrix.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Both are ⟦(t-1)^2⟧.</p>
+<p>(b) ⟦P^{-1}I_2P=P^{-1}P=I_2\ne S⟧ for every ⟦P⟧.</p>
+<p>(c) By Theorem L4.15 both have the same list of eigenvalues ⟦\lambda_1\ge\dots\ge\lambda_n⟧, the roots of the polynomial with their multiplicities. By Theorem L3.5, ⟦A=Q\Lambda Q^T⟧ and ⟦B=R\Lambda R^T⟧ with orthogonal ⟦Q,R⟧. Then ⟦B=(RQ^T)A(RQ^T)^T⟧, and ⟦RQ^T⟧ is orthogonal with inverse ⟦(RQ^T)^T⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-det-p17"><div class="label">Problem L4.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A test for a bowl)</span></div>
+<p class="uses">Skill: reading the signs of eigenvalues off the trace and the determinant. About 8 minutes.</p>
+<p>(a) Prove that a symmetric ⟦2\times2⟧ matrix has two positive eigenvalues exactly when ⟦\det A>0⟧ and ⟦\tr A>0⟧. (b) For the loss ⟦f(w)=\tfrac12w^TAw⟧, Session 3 of Module L3 showed that the curvature along a unit vector ⟦u⟧ is ⟦R_A(u)⟧. Classify the shape of ⟦f⟧ for ⟦A=\begin{pmatrix}3&1\\1&3\end{pmatrix}⟧, ⟦\begin{pmatrix}1&2\\2&1\end{pmatrix}⟧, ⟦\begin{pmatrix}-1&0\\0&-2\end{pmatrix}⟧ and ⟦\begin{pmatrix}1&1\\1&1\end{pmatrix}⟧. (c) Does the test of (a) work for ⟦3\times3⟧ matrices? Test ⟦\diag(-1,-1,4)⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) By Theorem L4.15, ⟦\det A=\lambda_1\lambda_2⟧ and ⟦\tr A=\lambda_1+\lambda_2⟧. Two positive numbers have a positive product and sum. Conversely, a positive product means equal signs, and a positive sum then means both positive.</p>
+<p>(b) Determinant and trace: ⟦8,6⟧, a bowl, curving up in every direction. ⟦-3,2⟧, eigenvalues of both signs, a saddle. ⟦2,-3⟧, both eigenvalues negative, a dome. ⟦0,2⟧, eigenvalues 2 and 0, a trough that is flat along ⟦(1,-1)⟧.</p>
+<p>(c) No. ⟦\det=4>0⟧ and ⟦\tr=2>0⟧, but two eigenvalues are negative. With three eigenvalues, a positive product also allows two negative ones. The module on semidefinite matrices gives a test that works in every size.</p>
+</div></details>
+</div>

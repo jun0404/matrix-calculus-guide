@@ -51,6 +51,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L3 | Session 2. How does a symmetric matrix act on space? | 1964 | 6 | 13 | 15 (7) | 23 (3) | 15 | **73** | 73 | yes |
 | Module L3 | Session 3. What does the spectral decomposition compute? | 1527 | 6 | 13 | 7 (3) | 29 (3) | 15 | **70** | 70 | yes |
 | Module L3 | Session 4. Which subspace forces which eigenvalue? | 2080 | 7 | 24 | 9 (4) | 15 (2) | 17 | **72** | 72 | yes |
+| Module L4 | Session 1. Which number measures how a matrix changes area and volume? | 1712 | 7 | 12 | 0 (0) | 26 (4) | 18 | **63** | 63 | yes |
+| Module L4 | Session 2. Does such a number exist, and how does it treat products? | 1404 | 4 | 13 | 0 (0) | 29 (5) | 15 | **61** | 61 | yes |
+| Module L4 | Session 3. How can a determinant be computed and used? | 1237 | 5 | 12 | 0 (0) | 28 (4) | 18 | **63** | 63 | yes |
+| Module L4 | Session 4. Which polynomial has the eigenvalues as its roots? | 1352 | 4 | 10 | 0 (0) | 38 (5) | 15 | **67** | 67 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -77,11 +81,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L1 | Linear systems | 3 | **297** | yes |
 | Module L2 | Least squares | 3 | **285** | yes |
 | Module L3 | Symmetric eigenproblems | 4 | **298** | yes |
+| Module L4 | Determinants | 3 | **255** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 45 of 54. Modules in range: 12 of 14.
+Sessions in range: 49 of 58. Modules in range: 13 of 15.
 
 ## Exceptions to review
 
