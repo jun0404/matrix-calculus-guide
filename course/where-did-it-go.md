@@ -287,10 +287,10 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 0.14 | `#m0-c3` | Group 03: remainders, P0.14 before P0.10 | planned |
 | Problem 0.15 | `#m0-c4` | Module T2, Session 4. Which parts of a matrix stand at a right angle? | placed |
 | Drill 1.1 | `#lsp-map-dr1` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
-| Drill 1.2 | `#lsp-map-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.2 | `#lsp-map-dr2` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
 | Drill 1.3 | `#lsp-map-dr3` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
 | Drill 1.4 | `#lsp-map-dr4` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
-| Drill 1.5 | `#lsp-map-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.5 | `#lsp-map-dr5` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
 | Drill 1.6 | `#lsp-map-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.7 | `#lsp-map-dr7` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Drill 1.8 | `#lsp-map-dr8` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
@@ -340,35 +340,35 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.30 | `#lsp-var-dr6` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
 | Drill 1.31 | `#lsp-var-dr7` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
 | Drill 1.32 | `#lsp-var-dr8` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
-| Theorem 1.18 | `#lsp-thm-svd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.19 | `#lsp-ex-svd2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.20 | `#lsp-thm-svdcons` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.21 | `#lsp-ex-datasvd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.22 | `#lsp-thm-ey` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.23 | `#lsp-ex-lowrank` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-svd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-svd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-svd` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.33 | `#lsp-svd-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.34 | `#lsp-svd-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.35 | `#lsp-svd-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.36 | `#lsp-svd-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.37 | `#lsp-svd-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.38 | `#lsp-svd-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.39 | `#lsp-svd-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.40 | `#lsp-svd-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.24 | `#lsp-thm-kyfan` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.25 | `#lsp-thm-fan` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Corollary 1.26 | `#lsp-cor-hw` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-trace` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-trace` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.41 | `#lsp-trace-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.42 | `#lsp-trace-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.43 | `#lsp-trace-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.44 | `#lsp-trace-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.45 | `#lsp-trace-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.46 | `#lsp-trace-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.47 | `#lsp-trace-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Theorem 1.18 | `#lsp-thm-svd` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Example 1.19 | `#lsp-ex-svd2` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Theorem 1.20 | `#lsp-thm-svdcons` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
+| Example 1.21 | `#lsp-ex-datasvd` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
+| Theorem 1.22 | `#lsp-thm-ey` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
+| Example 1.23 | `#lsp-ex-lowrank` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.33 | `#lsp-svd-dr1` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Drill 1.34 | `#lsp-svd-dr2` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Drill 1.35 | `#lsp-svd-dr3` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Drill 1.36 | `#lsp-svd-dr4` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Drill 1.37 | `#lsp-svd-dr5` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
+| Drill 1.38 | `#lsp-svd-dr6` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
+| Drill 1.39 | `#lsp-svd-dr7` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
+| Drill 1.40 | `#lsp-svd-dr8` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
+| Theorem 1.24 | `#lsp-thm-kyfan` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Theorem 1.25 | `#lsp-thm-fan` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Corollary 1.26 | `#lsp-cor-hw` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Check with numbers | `#lsp-trace` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Check with numbers | `#lsp-trace` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.41 | `#lsp-trace-dr1` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.42 | `#lsp-trace-dr2` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.43 | `#lsp-trace-dr3` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.44 | `#lsp-trace-dr4` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.45 | `#lsp-trace-dr5` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.46 | `#lsp-trace-dr6` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Drill 1.47 | `#lsp-trace-dr7` | Module L6, Session 4. How large can the trace of a product be? | placed |
 | Theorem 1.27 | `#lsp-thm-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Corollary 1.28 | `#lsp-cor-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Example 1.29 | `#lsp-ex-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -418,15 +418,15 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 1.1 | `#lsp-p-eig2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Problem 1.2 | `#lsp-p1` | Module L4, Session 4. Which polynomial has the eigenvalues as its roots? | placed |
 | Problem 1.3 | `#lsp-p-rq` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
-| Problem 1.4 | `#lsp-p-svd1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.4 | `#lsp-p-svd1` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
 | Problem 1.5 | `#lsp-p-path` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.6 | `#lsp-p-complete` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.7 | `#lsp-p-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.8 | `#lsp-p2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
-| Problem 1.9 | `#lsp-p3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.9 | `#lsp-p3` | Module L6, Session 4. How large can the trace of a product be? | placed |
 | Problem 1.10 | `#lsp-p4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.11 | `#lsp-p5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.12 | `#lsp-p6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.11 | `#lsp-p5` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
+| Problem 1.12 | `#lsp-p6` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
 | Problem 1.13 | `#lsp-p-pca2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.14 | `#lsp-p-layers` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.15 | `#lsp-p7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

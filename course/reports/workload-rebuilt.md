@@ -59,6 +59,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L5 | Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | 1396 | 6 | 10 | 15 (7) | 14 (2) | 18 | **63** | 63 | yes |
 | Module L5 | Session 3. Can every matrix be made triangular? | 1737 | 6 | 12 | 4 (2) | 26 (3) | 17 | **65** | 65 | yes |
 | Module L5 | Session 4. Which matrices have an orthonormal basis of eigenvectors? | 1186 | 5 | 6 | 5 (2) | 39 (3) | 17 | **71** | 71 | yes |
+| Module L6 | Session 1. Does every matrix only stretch, in the right coordinates? | 1139 | 4 | 6 | 13 (6) | 25 (3) | 15 | **62** | 62 | yes |
+| Module L6 | Session 2. What does the SVD say about a matrix? | 1054 | 3 | 7 | 4 (2) | 35 (3) | 17 | **66** | 66 | yes |
+| Module L6 | Session 3. Which matrix of lower rank is closest? | 1408 | 6 | 17 | 4 (2) | 28 (2) | 15 | **69** | 69 | yes |
+| Module L6 | Session 4. How large can the trace of a product be? | 1187 | 6 | 15 | 15 (7) | 20 (1) | 17 | **73** | 73 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -87,11 +91,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L3 | Symmetric eigenproblems | 4 | **298** | yes |
 | Module L4 | Determinants | 3 | **255** | yes |
 | Module L5 | Complex eigenvalues and Schur | 3 | **265** | yes |
+| Module L6 | SVD and trace inequalities | 3 | **274** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 53 of 62. Modules in range: 14 of 16.
+Sessions in range: 57 of 66. Modules in range: 15 of 17.
 
 ## Exceptions to review
 

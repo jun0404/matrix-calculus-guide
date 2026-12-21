@@ -146,6 +146,13 @@
    ]
   },
   {
+   "id": "la-svd",
+   "label": "Module L6",
+   "title": "The Singular Value Decomposition: Norms, Least Squares, Best Low-Rank Approximation and Trace Inequalities",
+   "short": "SVD and trace inequalities",
+   "group": "02"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

@@ -1,0 +1,199 @@
+@@id la-svd
+@@src New module of the revised course, group 02. It places the sections of old Module 1 on the singular value decomposition and on trace inequalities, with their examples, checks, drills and study notes, map Drills 1.2 and 1.5, and Problems 1.4, 1.9, 1.11 and 1.12. New text connects them to Modules L2 to L5, adds a figure and five problems, and defines positive semidefinite matrices where the drills first need them.
+@@block
+<p class="lead">The spectral theorem says that a symmetric matrix only stretches, along perpendicular directions. Every matrix does the same once the input and the output get their own perpendicular directions: that is the singular value decomposition. It gives the rank, the size of a matrix, the shortest least squares solution and the best approximation of lower rank, all from one factorization. Principal components, compression of weight matrices and the analysis of least squares rest on it. The last session uses the same eigenvalues to bound traces of products, which measure how well two symmetric matrices align.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Prove the singular value decomposition from the spectral theorem for ⟦A^TA⟧, and compute it by hand.</li>
+<li>Read rank, range, null space, the spectral and Frobenius norms and the pseudoinverse off the SVD.</li>
+<li>Use the SVD of a centered data table for principal directions and for least squares, and see how small singular values amplify noise.</li>
+<li>Prove that the truncated SVD is the best approximation of lower rank, and use it to compress a linear layer.</li>
+<li>Prove Ky Fan's maximum principle, Fan's trace inequality and the Hoffman-Wielandt inequality.</li>
+</ul>
+</div>
+<div class="box note" id="la-svd-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the spectral theorem, Rayleigh quotients, Courant-Fischer and interlacing from <a class="ref" href="#la-sym">Module L3</a>, the pseudoinverse and ridge regression from <a class="ref" href="#la-ls">Module L2</a>, orthonormal bases from <a class="ref" href="#br-proj">Module B3</a> and <a class="ref" href="#la-schur">Module L5</a>, and the trace and the Frobenius norm from <a class="ref" href="#tk-trace">Module T2</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>Does every matrix only stretch, in the right coordinates?</td><td>The opening of the section, Theorem 1.18, Example 1.19, Drills 1.33 to 1.37, 1.5, Problem 1.4</td><td>63 minutes</td></tr>
+<tr><td>2</td><td>What does the SVD say about a matrix?</td><td>Theorem 1.20, the symmetric case, the quick check, Example 1.21, Drills 1.38, 1.39, Problem 1.11</td><td>66 minutes</td></tr>
+<tr><td>3</td><td>Which matrix of lower rank is closest?</td><td>Theorem 1.22, the insight, Example 1.23, master idea 4 at work, three checks with numbers, Drills 1.40, 1.2, Problem 1.12, the study notes</td><td>69 minutes</td></tr>
+<tr><td>4</td><td>How large can the trace of a product be?</td><td>The section on trace inequalities: Theorems 1.24, 1.25, Corollary 1.26 with the text between them, the quick check, master idea 3 at work, two checks with numbers, Drills 1.41 to 1.47, the study notes, Problem 1.9</td><td>73 minutes</td></tr>
+</table></div>
+<p><strong>What waits.</strong> The remaining sections of old Module 1, on perturbation of eigenvectors, majorization, graphs and Markov chains, come in the next spectral module. Problems 1.10, 1.15, 1.23 and 1.27 come in the practice of the spectral modules. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-svd-s1
+@@title Session 1. Does every matrix only stretch, in the right coordinates?
+<h3 id="la-svd-s1">Session 1. Does every matrix only stretch, in the right coordinates?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 6, practice 40, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the real spectral theorem L3.5. Then recall Problem L4.15: why is every eigenvalue of ⟦A^TA⟧ at least 0? And how does an orthonormal list of ⟦\R^m⟧ extend to an orthonormal basis (part 5 of Lemma L5.7, read with real vectors)?</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}⟧ has no real eigenvalue: its characteristic polynomial ⟦t^2-3t+4⟧ has a negative discriminant. Predict the image of the unit circle under ⟦A⟧. Is it an ellipse? If so, along which axes, and how long?</p>
+<p>It is an ellipse, with half-axes ⟦2\sqrt2⟧ along the first coordinate axis and ⟦\sqrt2⟧ along the second. The image of ⟦(\cos t,\sin t)⟧ is ⟦(x,y)=(2\cos t+2\sin t,\ \sin t-\cos t)⟧, and ⟦\tfrac{x^2}8+\tfrac{y^2}2=\tfrac12(\cos t+\sin t)^2+\tfrac12(\sin t-\cos t)^2=1⟧. The longest half-axis is the image of ⟦v_1=\tfrac1{\sqrt2}(1,1)⟧ and the shortest that of ⟦v_2=\tfrac1{\sqrt2}(1,-1)⟧, two perpendicular inputs. So ⟦A⟧ also just stretches, but it uses one pair of perpendicular directions for the input and another pair for the output.</p>
+<figure class="fig" style="max-width:380px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 300 230" role="img" aria-label="The unit circle and its image under the matrix with rows (2,2) and (-1,1): an ellipse with half-axes 2.83 along the horizontal axis and 1.41 along the vertical axis. The input directions v1 = (1,1) over root 2 and v2 = (1,-1) over root 2 on the circle are sent to the ends of the two half-axes">
+<line x1="20" y1="120" x2="285" y2="120" class="ln-muted" stroke-width="1"></line>
+<line x1="150" y1="215" x2="150" y2="25" class="ln-muted" stroke-width="1"></line>
+<circle cx="150" cy="120" r="35" class="ln-a" stroke-width="1.8"></circle>
+<ellipse cx="150" cy="120" rx="99" ry="49.5" class="ln-b" stroke-width="2"></ellipse>
+<line x1="150" y1="120" x2="174.7" y2="95.3" class="ln-a" stroke-width="1.4"></line>
+<line x1="150" y1="120" x2="174.7" y2="144.7" class="ln-a" stroke-width="1.4" stroke-dasharray="3 2"></line>
+<line x1="150" y1="120" x2="249" y2="120" class="ln-b" stroke-width="1.6"></line>
+<line x1="150" y1="120" x2="150" y2="169.5" class="ln-b" stroke-width="1.6" stroke-dasharray="3 2"></line>
+<circle cx="174.7" cy="95.3" r="3" class="fill-a"></circle>
+<circle cx="174.7" cy="144.7" r="3" class="fill-a"></circle>
+<circle cx="249" cy="120" r="3.5" class="fill-b"></circle>
+<circle cx="150" cy="169.5" r="3.5" class="fill-b"></circle>
+<text x="178" y="90" font-size="10.5" class="ta">v<tspan dy="3" font-size="8">1</tspan></text>
+<text x="180" y="156" font-size="10.5" class="ta">v<tspan dy="3" font-size="8">2</tspan></text>
+<text x="252" y="112" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">Av<tspan dy="3" font-size="8">1</tspan></text>
+<text x="156" y="186" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">Av<tspan dy="3" font-size="8">2</tspan></text>
+</svg>
+<figcaption>The unit circle (blue) and its image under ⟦A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}⟧ (orange). The perpendicular inputs ⟦v_1,v_2⟧ go to the ends of the half-axes, of lengths about 2.83 and 1.41. These are the singular values, the square roots of the eigenvalues 8 and 2 of ⟦A^TA⟧.</figcaption>
+</figure>
+<p><strong>The decisive idea.</strong> The lengths ⟦\norm{Ax}^2=x^TA^TAx⟧ are the Rayleigh quotients of the symmetric matrix ⟦A^TA⟧, times ⟦\norm x^2⟧. So its eigenvectors are the inputs that are stretched most and least, and the spectral theorem for ⟦A^TA⟧ hands over the whole decomposition. The section of old Module 1 follows this idea.</p>
+{{UNIT:lsp-svd~prose1}}
+{{UNIT:lsp-thm-svd+proof}}
+<p><strong>Two steps of the proof, in the terms of this course.</strong> The spectral theorem for ⟦A^TA⟧ is Theorem L3.5, and its eigenvalues are at least 0 by Problem L4.15. The extension of ⟦u_1,\dots,u_r⟧ to an orthonormal basis of ⟦\R^m⟧ is part 5 of Lemma L5.7 with real vectors, where every inner product is a dot product.</p>
+{{UNIT:lsp-ex-svd2}}
+<div class="qc"><p><strong>Retrieval question.</strong> For an ⟦m\times n⟧ matrix ⟦A⟧, how are the singular values connected to the eigenvalues of ⟦A^TA⟧ and of ⟦AA^T⟧? Which of the two matrices is smaller when ⟦m\ll n⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\sigma_i^2=\lambda_i(A^TA)⟧, and the positive eigenvalues of ⟦AA^T⟧ are the same numbers, since ⟦AA^T=U\Sigma\Sigma^TU^T⟧. For ⟦m\ll n⟧ the ⟦m\times m⟧ matrix ⟦AA^T⟧ is the smaller one, as Example 1.23 below uses.</p></div></details></div>
+<h4 class="drillh" id="la-svd-s1-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: five drills and map Drill 1.5 of old Module 1, Problem 1.4, an SVD of a tall matrix, then what keeps the singular values.</p>
+{{UNIT:lsp-svd-dr1}}
+{{UNIT:lsp-svd-dr2}}
+{{UNIT:lsp-svd-dr3}}
+{{UNIT:lsp-svd-dr4}}
+{{UNIT:lsp-svd-dr5}}
+{{UNIT:lsp-map-dr5}}
+{{UNIT:lsp-p-svd1}}
+<div class="box exer" id="la-svd-p1"><div class="label">Problem L6.1 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(An SVD of a tall matrix)</span></div>
+<p class="uses">Skill: the steps of the proof of Theorem 1.18 for a ⟦3\times2⟧ matrix, including the extension to a basis. About 9 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}1&1\\1&0\\0&1\end{pmatrix}⟧, a data table with two features. (a) Find the singular values and ⟦v_1,v_2⟧. (b) Find ⟦u_1,u_2⟧ and complete them to an orthonormal basis of ⟦\R^3⟧. (c) Write ⟦A=\sigma_1u_1v_1^T+\sigma_2u_2v_2^T⟧ and check one entry.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦A^TA=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The eigenvalues of ⟦A^TA⟧ are 3 and 1, so ⟦\sigma_1=\sqrt3⟧, ⟦\sigma_2=1⟧, with ⟦v_1=\tfrac1{\sqrt2}(1,1)⟧ and ⟦v_2=\tfrac1{\sqrt2}(1,-1)⟧.</p>
+<p>(b) ⟦u_1=Av_1/\sqrt3=\tfrac1{\sqrt6}(2,1,1)⟧ and ⟦u_2=Av_2/1=\tfrac1{\sqrt2}(0,1,-1)⟧. A third unit vector orthogonal to both is ⟦u_3=\tfrac1{\sqrt3}(1,-1,-1)⟧: check ⟦2-1-1=0⟧ and ⟦0-1+1=0⟧.</p>
+<p>(c) Entry ⟦(1,1)⟧: ⟦\sqrt3\cdot\tfrac2{\sqrt6}\cdot\tfrac1{\sqrt2}+1\cdot0=\tfrac{2\sqrt3}{\sqrt{12}}=1⟧.</p>
+<p><strong>Check.</strong> ⟦\sigma_1^2+\sigma_2^2=4⟧, the sum of the squared entries. The vector ⟦u_3⟧ spans ⟦\mathcal N(A^T)⟧, the part of ⟦\R^3⟧ that no output reaches.</p>
+</div></details>
+</div>
+
+<div class="box exer" id="la-svd-p2"><div class="label">Problem L6.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What keeps the singular values)</span></div>
+<p class="uses">Skill: short proofs from the form ⟦A=U\Sigma V^T⟧, and a counterexample. About 6 minutes.</p>
+<p>(a) Show that ⟦A^T⟧ has the same singular values as ⟦A⟧. (b) Show that ⟦QAR⟧ has the same singular values as ⟦A⟧ for orthogonal ⟦Q⟧ and ⟦R⟧ of the right sizes. (c) Is ⟦\sigma_1(AB)=\sigma_1(A)\,\sigma_1(B)⟧ for all square ⟦A,B⟧? Test ⟦A=\diag(1,0)⟧ and ⟦B=\diag(0,1)⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦A^T=V\Sigma^TU^T⟧ is a decomposition of the form of Theorem 1.18, with the roles of ⟦U⟧ and ⟦V⟧ exchanged and the same diagonal entries.</p>
+<p>(b) ⟦QAR=(QU)\Sigma(R^TV)^T⟧, and ⟦QU⟧ and ⟦R^TV⟧ are orthogonal as products of orthogonal matrices (Definition L3.4).</p>
+<p>(c) No. ⟦AB=0⟧, so ⟦\sigma_1(AB)=0⟧, while ⟦\sigma_1(A)\sigma_1(B)=1⟧. Problem L6.3 proves the inequality ⟦\sigma_1(AB)\le\sigma_1(A)\sigma_1(B)⟧, which is all that holds in general.</p>
+</div></details>
+</div>
+
+@@block i=la-svd-s2
+@@title Session 2. What does the SVD say about a matrix?
+<h3 id="la-svd-s2">Session 2. What does the SVD say about a matrix?</h3>
+<p class="uses">Session plan, 66 minutes: recall 5, one prediction 3, reading 3, worked examples and proofs 7, practice 43, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem 1.18. Then recall Theorem L2.8: what is the shortest least squares solution, and how is the pseudoinverse defined there?</p>
+<p><strong>A question to answer first.</strong> How much can ⟦A=\begin{pmatrix}3&0\\4&5\end{pmatrix}⟧ stretch a vector of length 1? Choose among the largest entry 5, the length ⟦\sqrt{41}\approx6.40⟧ of the longest row, and the square root ⟦\sqrt{50}\approx7.07⟧ of the sum of the squared entries.</p>
+<p>None of them. The largest stretch is ⟦\sigma_1=3\sqrt5\approx6.71⟧, as Drill 1.35 computes. The length of a row or of a column is the stretch of one basis vector by ⟦A^T⟧ or by ⟦A⟧, so it is only a lower bound, and ⟦\sqrt{50}⟧ is the Frobenius norm, which adds the squares of both singular values. Theorem 1.20 sorts out which number measures what.</p>
+{{UNIT:lsp-thm-svdcons+proof}}
+<p>Part 3 is Theorem L2.8 of Module L2 written in the coordinates of the SVD, and the two definitions of the pseudoinverse agree, because both give the shortest least squares solution for every ⟦b⟧.</p>
+{{UNIT:lsp-svd~prose2}}
+{{UNIT:lsp-svd~qc1}}
+{{UNIT:lsp-ex-datasvd}}
+<p>Example 1.21 compares with Example 1.12, which waits for the modules on probability. Here no probability is needed: ⟦S=X^TX/4⟧ is a property of the four data points.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A square matrix has the singular values 10, 1 and 0.01. What are its rank, ⟦\norm A_2⟧ and ⟦\norm A_F⟧, and by how much can an error in ⟦b⟧ be amplified in the solution of ⟦Ax=b⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>Rank 3, ⟦\norm A_2=10⟧ and ⟦\norm A_F=\sqrt{100+1+0.0001}\approx10.05⟧. An error along ⟦u_3⟧ is divided by ⟦\sigma_3=0.01⟧, that is, multiplied by 100 (part 3 of Theorem 1.20).</p></div></details></div>
+<h4 class="drillh" id="la-svd-s2-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: two drills from old Module 1, a short proof on the size of products, ridge regression in the coordinates of the SVD, then Problem 1.11.</p>
+{{UNIT:lsp-svd-dr6}}
+{{UNIT:lsp-svd-dr7}}
+<div class="box exer" id="la-svd-p3"><div class="label">Problem L6.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The spectral norm of a product)</span></div>
+<p class="uses">Skill: the definition ⟦\norm A_2=\max_{\norm x=1}\norm{Ax}⟧ in short proofs, and a counterexample. About 6 minutes.</p>
+<p>(a) Prove that ⟦\norm{Ax}\le\norm A_2\norm x⟧ for every ⟦x⟧, and that ⟦\norm{AB}_2\le\norm A_2\norm B_2⟧. (b) For a square ⟦A⟧ prove that ⟦\norm{Ax}\ge\sigma_n\norm x⟧. (c) Find a ⟦2\times2⟧ matrix whose spectral norm is larger than its largest entry and larger than the length of every column.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) For ⟦x\ne0⟧, ⟦x/\norm x⟧ has length 1, so ⟦\norm{Ax}/\norm x\le\norm A_2⟧. Then ⟦\norm{ABx}\le\norm A_2\norm{Bx}\le\norm A_2\norm B_2\norm x⟧, and taking the maximum over unit ⟦x⟧ gives the claim.</p>
+<p>(b) With ⟦y=V^Tx⟧, ⟦\norm{Ax}^2=\sum_i\sigma_i^2y_i^2\ge\sigma_n^2\norm y^2=\sigma_n^2\norm x^2⟧, as in the proof of Theorem 1.20.</p>
+<p>(c) ⟦\begin{pmatrix}1&1\\1&1\end{pmatrix}⟧ has ⟦\norm A_2=2⟧, while its entries are 1 and its columns have length ⟦\sqrt2⟧. The input ⟦\tfrac1{\sqrt2}(1,1)⟧ uses both columns at once.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-svd-p4"><div class="label">Problem L6.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Ridge regression in the coordinates of the SVD)</span></div>
+<p class="uses">Skill: rewriting a formula of Module L2 with the SVD, and reading off what ridge does to small singular values. About 9 minutes.</p>
+<p>Let ⟦X=\sum_{i\le r}\sigma_iu_iv_i^T⟧ and ⟦\alpha>0⟧. (a) Show that the ridge solution ⟦w_\alpha=(X^TX+\alpha I)^{-1}X^Ty⟧ of Theorem L2.10 (with the parameter called ⟦\alpha⟧ here) equals ⟦\sum_{i\le r}\frac{\sigma_i}{\sigma_i^2+\alpha}(u_i^Ty)\,v_i⟧. (b) Compare the factor ⟦\frac{\sigma_i}{\sigma_i^2+\alpha}⟧ with ⟦\frac1{\sigma_i}⟧ of the pseudoinverse for large and for small ⟦\sigma_i⟧. (c) Compute ⟦w_\alpha⟧ for the data of Example 1.21 with ⟦\alpha=4⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦X^TX+\alpha I=V(\Sigma^T\Sigma+\alpha I)V^T⟧ with an orthogonal ⟦n\times n⟧ matrix ⟦V⟧, and ⟦X^Ty=\sum_{i\le r}\sigma_i(u_i^Ty)\,v_i⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦X^TX+\alpha I⟧ has the eigenvectors ⟦v_i⟧ with the eigenvalues ⟦\sigma_i^2+\alpha⟧ (and ⟦\alpha⟧ for ⟦i>r⟧), so its inverse has the eigenvalues ⟦1/(\sigma_i^2+\alpha)⟧ (Proposition L3.8). Applied to ⟦X^Ty=\sum_{i\le r}\sigma_i(u_i^Ty)v_i⟧, it multiplies each term by ⟦1/(\sigma_i^2+\alpha)⟧.</p>
+<p>(b) For ⟦\sigma_i^2\gg\alpha⟧ the factor is close to ⟦1/\sigma_i⟧. For ⟦\sigma_i^2\ll\alpha⟧ it is about ⟦\sigma_i/\alpha⟧, small, where the pseudoinverse would divide by the small ⟦\sigma_i⟧. Ridge keeps the well determined directions and damps the poorly determined ones.</p>
+<p>(c) ⟦\sigma=(4,2)⟧ and ⟦u_1^Ty=2\sqrt2⟧, ⟦u_2^Ty=\sqrt2⟧ as in Example 1.21. The factors are ⟦\tfrac4{20}=\tfrac15⟧ and ⟦\tfrac28=\tfrac14⟧, so ⟦w_4=\tfrac{2\sqrt2}5v_1+\tfrac{\sqrt2}4v_2=(\tfrac25+\tfrac14,\ \tfrac25-\tfrac14)=(0.65,\ 0.15)⟧, shorter than the least squares solution ⟦(1,0)⟧.</p>
+</div></details>
+</div>
+{{UNIT:lsp-p5}}
+
+@@block i=la-svd-s3
+@@title Session 3. Which matrix of lower rank is closest?
+<h3 id="la-svd-s3">Session 3. Which matrix of lower rank is closest?</h3>
+<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 17, practice 33, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem 1.20 and the Courant-Fischer theorem 1.13. Why do a subspace of dimension ⟦n-k⟧ and a subspace of dimension ⟦k+1⟧ of ⟦\R^n⟧ share a vector other than 0?</p>
+<p><strong>A question to answer first.</strong> The layer ⟦W=\begin{pmatrix}3&1&2\\1&3&2\end{pmatrix}⟧ is to be replaced by a matrix of rank one, a column times a row, as close to ⟦W⟧ as possible. Guess the best choice. Will it keep the large entries 3?</p>
+<p>It will not. The best matrix of rank one is ⟦\begin{pmatrix}2&2&2\\2&2&2\end{pmatrix}⟧, computed in Example 1.23 below. It averages the pattern of ⟦W⟧ instead of copying its largest entries, and it is the truncated SVD. Eckart-Young-Mirsky proves that no matrix of the same rank does better, in either norm.</p>
+{{UNIT:lsp-thm-ey+proof}}
+{{UNIT:lsp-svd~rmk1}}
+<p>The insight mentions condition numbers in old Module 2, whose sections come after this module. <a class="ref" href="#la-svd-p5">Problem L6.5</a> proves the statement about the nearest singular matrix.</p>
+{{UNIT:lsp-ex-lowrank}}
+<p>Example 1.23 points to old Modules 50 and 52, which come with the modules on deep learning.</p>
+{{UNIT:lsp-svd~rmk2}}
+{{UNIT:lsp-svd~ex4}}
+{{UNIT:lsp-svd~ex5}}
+{{UNIT:lsp-svd~ex6}}
+<div class="qc"><p><strong>Retrieval question.</strong> A matrix has the singular values 5, 3, 1 and 0.5. What are the errors of its best approximation of rank 2, in the spectral and in the Frobenius norm? And of rank 0?</p>
+<details class="ans"><summary>Answer</summary><div><p>Rank 2: ⟦\sigma_3=1⟧ and ⟦\sqrt{1+0.25}\approx1.118⟧. Rank 0 is the zero matrix: ⟦\sigma_1=5⟧ and ⟦\sqrt{25+9+1+0.25}\approx5.94⟧, the norms of the matrix itself.</p></div></details></div>
+<h4 class="drillh" id="la-svd-s3-practice">Independent practice, about 32 minutes</h4>
+<p class="uses">Order: Drill 1.40, map Drill 1.2, Problem 1.12 of old Module 1, then the distance to the nearest singular matrix. The study notes of the section close the session.</p>
+{{UNIT:lsp-svd-dr8}}
+{{UNIT:lsp-map-dr2}}
+{{UNIT:lsp-p6}}
+<div class="box exer" id="la-svd-p5"><div class="label">Problem L6.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The distance to the nearest singular matrix)</span></div>
+<p class="uses">Skill: Theorem 1.22 for a square matrix, with numbers and a comparison with the determinant. About 8 minutes.</p>
+<p>Let ⟦A\in\R^{n\times n}⟧ have the singular values ⟦\sigma_1\ge\dots\ge\sigma_n⟧. (a) Prove that every matrix ⟦B⟧ without an inverse has ⟦\norm{A-B}_2\ge\sigma_n⟧, and find a ⟦B⟧ without an inverse at distance exactly ⟦\sigma_n⟧. (b) For ⟦A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}⟧ of Example 1.19, find that ⟦B⟧ and the distance. (c) For ⟦A_\varepsilon=\diag(1,\varepsilon)⟧ and ⟦B_\varepsilon=\varepsilon I_2⟧, compare the determinants with the distances to the nearest singular matrix.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A matrix without an inverse has rank at most ⟦n-1⟧. Use Theorem 1.22 with ⟦k=n-1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If ⟦B⟧ has no inverse, ⟦\rank B\le n-1⟧ (Theorem B2.13), so ⟦\norm{A-B}_2\ge\sigma_n⟧ by Theorem 1.22 with ⟦k=n-1⟧. The truncated SVD ⟦A_{n-1}=A-\sigma_nu_nv_n^T⟧ has rank at most ⟦n-1⟧ and ⟦\norm{A-A_{n-1}}_2=\sigma_n⟧.</p>
+<p>(b) ⟦B=A_1=\begin{pmatrix}2&2\\0&0\end{pmatrix}⟧, at the distance ⟦\sigma_2=\sqrt2⟧, as the second check with numbers above shows.</p>
+<p>(c) ⟦\det A_\varepsilon=\varepsilon⟧ and the distance is ⟦\varepsilon⟧. ⟦\det B_\varepsilon=\varepsilon^2⟧, much smaller, but the distance is also ⟦\varepsilon⟧. The determinant multiplies all singular values, so it mixes the size of the matrix into the answer. Only ⟦\sigma_n⟧, or the ratio ⟦\sigma_n/\sigma_1⟧ for a matrix of any size, measures how close a matrix is to having no inverse, as Problem L4.8 warned.</p>
+</div></details>
+</div>
+{{UNIT:lsp-svd~study1}}
+
+@@block i=la-svd-s4
+@@title Session 4. How large can the trace of a product be?
+<h3 id="la-svd-s4">Session 4. How large can the trace of a product be?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 15, practice 39, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Cauchy interlacing, Theorem 1.16, and the cyclic property of the trace. What is ⟦\tr(V^TAV)⟧ when the columns of ⟦V⟧ are orthonormal eigenvectors of ⟦A⟧?</p>
+<p><strong>A question to answer first.</strong> Let ⟦A=\diag(4,1)⟧ and ⟦B=\diag(1,3)⟧. Turning ⟦B⟧ by an orthogonal ⟦Q⟧ gives ⟦QBQ^T⟧, with the same eigenvalues. How large can ⟦\tr(A\,QBQ^T)⟧ become, and how small? Predict before computing.</p>
+<p>The trace is ⟦4\cdot1+1\cdot3=7⟧ for ⟦Q=I⟧. Exchanging the coordinates puts the eigenvalue 3 of ⟦B⟧ on the eigenvector of the eigenvalue 4 of ⟦A⟧, and gives ⟦4\cdot3+1\cdot1=13⟧. No rotation does better or worse: the largest value pairs large with large, the smallest pairs large with small. This session proves it, as Fan's trace inequality, and draws two consequences.</p>
+{{UNIT:lsp-trace~prose1}}
+{{UNIT:lsp-thm-kyfan+proof}}
+{{UNIT:lsp-trace~prose2}}
+{{UNIT:lsp-thm-fan+proof}}
+{{UNIT:lsp-trace~prose3}}
+{{UNIT:lsp-cor-hw+proof}}
+{{UNIT:lsp-trace~prose4}}
+{{UNIT:lsp-trace~qc1}}
+{{UNIT:lsp-trace~rmk1}}
+{{UNIT:lsp-trace~ex1}}
+{{UNIT:lsp-trace~ex2}}
+<p>The second check names Lidskii's theorem and majorization, which the next spectral module proves.</p>
+<p><strong>Positive semidefinite matrices.</strong> A symmetric matrix whose eigenvalues are all at least 0 is called <strong>positive semidefinite</strong>, written ⟦B\succeq0⟧. Gram matrices ⟦X^TX⟧ are examples (Problem L4.15). The modules on semidefinite matrices study them in depth. Two drills below need one consequence of Fan's inequality: if ⟦B\succeq0⟧, then ⟦\tr(AB)\le\sum_i\lambda_i(A)\lambda_i(B)\le\lambda_{\max}(A)\sum_i\lambda_i(B)=\lambda_{\max}(A)\tr B⟧, because every ⟦\lambda_i(B)\ge0⟧.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> For ⟦A=\diag(5,3,1)⟧, what is the largest value of ⟦\tr(V^TAV)⟧ over ⟦V\in\R^{3\times2}⟧ with orthonormal columns, and what is the smallest?</p>
+<details class="ans"><summary>Answer</summary><div><p>The largest is ⟦5+3=8⟧ by Ky Fan. The smallest is ⟦3+1=4⟧, by Ky Fan applied to ⟦-A⟧, whose top two eigenvalues are ⟦-1⟧ and ⟦-3⟧.</p></div></details></div>
+<h4 class="drillh" id="la-svd-s4-practice">Independent practice, about 35 minutes</h4>
+<p class="uses">Order: seven drills on trace inequalities and Problem 1.9 from old Module 1. The study notes of the section close the session.</p>
+{{UNIT:lsp-trace-dr1}}
+{{UNIT:lsp-trace-dr2}}
+{{UNIT:lsp-trace-dr3}}
+{{UNIT:lsp-trace-dr4}}
+{{UNIT:lsp-trace-dr5}}
+{{UNIT:lsp-trace-dr6}}
+{{UNIT:lsp-trace-dr7}}
+{{UNIT:lsp-p3}}
+{{UNIT:lsp-trace~study1}}

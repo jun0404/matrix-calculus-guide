@@ -1476,6 +1476,330 @@
 "session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
 "group": "02"
 },
+"lsp-svd~prose1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svd": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svd~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-ex-svd2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-map-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-p-svd1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svdcons": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-thm-svdcons~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd~prose2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd~qc1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-ex-datasvd": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd-dr6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd-dr7": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-p5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-thm-ey": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-thm-ey~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~rmk1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-ex-lowrank": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~rmk2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~ex4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd~ex5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd~ex6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd-dr8": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-map-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-p6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~study1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-kyfan": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-kyfan~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-fan": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-fan~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-cor-hw": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-cor-hw~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~qc1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~rmk1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~ex1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~ex2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr7": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-p3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~study1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",
