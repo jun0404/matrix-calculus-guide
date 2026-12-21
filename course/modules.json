@@ -127,6 +127,25 @@
    "group": "02"
   },
   {
+   "id": "la-schur",
+   "label": "Module L5",
+   "title": "Complex Eigenvalues: Complex Numbers, the Fundamental Theorem of Algebra, Schur's Triangular Form and Normal Matrices",
+   "short": "Complex eigenvalues and Schur",
+   "group": "02",
+   "edits": [
+    {
+     "unit": "lsp-eig~study1",
+     "replace": "<li>**The pattern ",
+     "with": "<li><strong>The pattern "
+    },
+    {
+     "unit": "lsp-eig~study1",
+     "replace": "** Eigenvalues",
+     "with": "</strong> Eigenvalues"
+    }
+   ]
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

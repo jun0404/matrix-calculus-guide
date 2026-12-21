@@ -88,6 +88,10 @@ def main():
                         piece, rest = raw[a0:b0], raw[:a0] + raw[b0:]
                         k0 = rest.index(e['insert_before'])
                         raw = rest[:k0] + e['before'] + piece + e['after'] + rest[k0:]
+                    if e['unit'] == uid and 'replace' in e:         # a recorded correction of a typo or a formatting error
+                        if raw.count(e['replace']) != 1:
+                            errors.append('%s: replacement in %s does not apply exactly once' % (mod['id'], uid)); continue
+                        raw = raw.replace(e['replace'], e['with'])
                     if e['unit'] == uid and 'insert' in e:          # add a note (a visit, a correction), remove nothing
                         k0 = raw.find(e['insert_before'])
                         if k0 < 0:

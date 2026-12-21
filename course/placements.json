@@ -1296,6 +1296,186 @@
 "session": "Session 4. Which polynomial has the eigenvalues as its roots?",
 "group": "02"
 },
+"lsp-def-eig": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-ex-eig2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-sim": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-sim~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr3": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr4": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr6": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr8": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-map-dr8": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-schur": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-thm-schur~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-ex-schur2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-cor-poly": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-cor-poly~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-ex-nil": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig~qc1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig-dr5": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig-dr7": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig~study1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-def-normal": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-thm-spectral": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-thm-spectral~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal~qc1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal-dr2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal-dr6": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-p-eig2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-p2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal~study1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
 "thm-dct": {
 "module": "mp-limits",
 "module_label": "Module M4",

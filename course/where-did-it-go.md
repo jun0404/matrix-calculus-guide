@@ -293,33 +293,33 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.5 | `#lsp-map-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.6 | `#lsp-map-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.7 | `#lsp-map-dr7` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
-| Drill 1.8 | `#lsp-map-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Definition 1.1 | `#lsp-def-eig` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.2 | `#lsp-ex-eig2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.3 | `#lsp-thm-sim` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.4 | `#lsp-thm-schur` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.5 | `#lsp-ex-schur2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Corollary 1.6 | `#lsp-cor-poly` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.7 | `#lsp-ex-nil` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.9 | `#lsp-eig-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.10 | `#lsp-eig-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.11 | `#lsp-eig-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.12 | `#lsp-eig-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.13 | `#lsp-eig-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.14 | `#lsp-eig-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.15 | `#lsp-eig-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.16 | `#lsp-eig-dr8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Definition 1.8 | `#lsp-def-normal` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.9 | `#lsp-thm-spectral` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.8 | `#lsp-map-dr8` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Definition 1.1 | `#lsp-def-eig` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Example 1.2 | `#lsp-ex-eig2` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Theorem 1.3 | `#lsp-thm-sim` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Theorem 1.4 | `#lsp-thm-schur` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Example 1.5 | `#lsp-ex-schur2` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Corollary 1.6 | `#lsp-cor-poly` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Example 1.7 | `#lsp-ex-nil` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Drill 1.9 | `#lsp-eig-dr1` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Drill 1.10 | `#lsp-eig-dr2` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Drill 1.11 | `#lsp-eig-dr3` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Drill 1.12 | `#lsp-eig-dr4` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Drill 1.13 | `#lsp-eig-dr5` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Drill 1.14 | `#lsp-eig-dr6` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Drill 1.15 | `#lsp-eig-dr7` | Module L5, Session 3. Can every matrix be made triangular? | placed |
+| Drill 1.16 | `#lsp-eig-dr8` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
+| Definition 1.8 | `#lsp-def-normal` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
+| Theorem 1.9 | `#lsp-thm-spectral` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Example 1.10 | `#lsp-ex-spec2` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
 | Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
 | Drill 1.17 | `#lsp-normal-dr1` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
-| Drill 1.18 | `#lsp-normal-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.18 | `#lsp-normal-dr2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Drill 1.19 | `#lsp-normal-dr3` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.20 | `#lsp-normal-dr4` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.21 | `#lsp-normal-dr5` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
-| Drill 1.22 | `#lsp-normal-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.22 | `#lsp-normal-dr6` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Drill 1.23 | `#lsp-normal-dr7` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.24 | `#lsp-normal-dr8` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Theorem 1.11 | `#lsp-thm-rayleigh` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
@@ -415,14 +415,14 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.73 | `#lsp-mc-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.74 | `#lsp-mc-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Drill 1.75 | `#lsp-mc-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.1 | `#lsp-p-eig2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.1 | `#lsp-p-eig2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Problem 1.2 | `#lsp-p1` | Module L4, Session 4. Which polynomial has the eigenvalues as its roots? | placed |
 | Problem 1.3 | `#lsp-p-rq` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Problem 1.4 | `#lsp-p-svd1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.5 | `#lsp-p-path` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.6 | `#lsp-p-complete` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.7 | `#lsp-p-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.8 | `#lsp-p2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.8 | `#lsp-p2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Problem 1.9 | `#lsp-p3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.10 | `#lsp-p4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.11 | `#lsp-p5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

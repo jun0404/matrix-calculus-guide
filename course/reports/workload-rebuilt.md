@@ -55,6 +55,10 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L4 | Session 2. Does such a number exist, and how does it treat products? | 1404 | 4 | 13 | 0 (0) | 29 (5) | 15 | **61** | 61 | yes |
 | Module L4 | Session 3. How can a determinant be computed and used? | 1237 | 5 | 12 | 0 (0) | 28 (4) | 18 | **63** | 63 | yes |
 | Module L4 | Session 4. Which polynomial has the eigenvalues as its roots? | 1352 | 4 | 10 | 0 (0) | 38 (5) | 15 | **67** | 67 | yes |
+| Module L5 | Session 1. Which numbers make every polynomial factor? | 1386 | 5 | 17 | 0 (0) | 25 (4) | 15 | **63** | 63 | yes |
+| Module L5 | Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | 1396 | 6 | 10 | 15 (7) | 14 (2) | 18 | **63** | 63 | yes |
+| Module L5 | Session 3. Can every matrix be made triangular? | 1737 | 6 | 12 | 4 (2) | 26 (3) | 17 | **65** | 65 | yes |
+| Module L5 | Session 4. Which matrices have an orthonormal basis of eigenvectors? | 1186 | 5 | 6 | 5 (2) | 39 (3) | 17 | **71** | 71 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -82,11 +86,12 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L2 | Least squares | 3 | **285** | yes |
 | Module L3 | Symmetric eigenproblems | 4 | **298** | yes |
 | Module L4 | Determinants | 3 | **255** | yes |
+| Module L5 | Complex eigenvalues and Schur | 3 | **265** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 49 of 58. Modules in range: 13 of 15.
+Sessions in range: 53 of 62. Modules in range: 14 of 16.
 
 ## Exceptions to review
 
