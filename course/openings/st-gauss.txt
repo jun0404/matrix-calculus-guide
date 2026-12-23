@@ -14,7 +14,7 @@ The density depends only on $\norm z$, and $\norm{Q^Tz}=\norm z$, $|\det Q|=1$. 
 :prop indep | Uncorrelated parts of a Gaussian vector are independent
 Let $X=\mu+AZ$ and split $X=(X_1,X_2)$. If $\Cov(X_1,X_2)=0$, then $X_1$ and $X_2$ are independent.
 :proof
-$t^TX=t^T\mu+(A^Tt)^TZ$, so $\E e^{t^TX}=e^{t^T\mu+\frac12t^T\Sigma t}$ with $\Sigma=AA^T=\Cov(X)$. When $\Sigma$ is block diagonal the exponent is a sum of a function of $t_1$ and a function of $t_2$. So $X$ has the same moment generating function as a pair of independent vectors with the laws of $X_1$ and $X_2$, and the moment generating function determines the law ([[st-gauss-def-gauss]]).
+$t^TX=t^T\mu+(A^Tt)^TZ$, so $\E e^{t^TX}=e^{t^T\mu+\frac12t^T\Sigma t}$ with $\Sigma=AA^T=\Cov(X)$. When $\Sigma$ is block diagonal the exponent is a sum of a function of $t_1$ and a function of $t_2$. So $X$ has the same moment generating function as a pair of independent vectors with the laws of $X_1$ and $X_2$, and the moment generating function determines the law ([[mp-lln-mgf]]).
 :ex trap | Gaussian entries are not enough
 Let $Z\sim N(0,1)$, let $S=\pm1$ be an independent fair sign, and $Y=SZ$. Then $Y\sim N(0,1)$ and $\Cov(Z,Y)=\E S\,\E Z^2=0$, but $|Y|=|Z|$, so they are not independent. The pair $(Z,Y)$ is not a Gaussian vector: $Z+Y$ is 0 with probability $\tfrac12$.
 :check Let $X=AZ$ with $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. Are $X_1=Z_1+Z_2$ and $X_2=Z_1-Z_2$ independent?

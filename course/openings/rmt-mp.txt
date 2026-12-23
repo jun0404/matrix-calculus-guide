@@ -8,7 +8,7 @@ For a law $\mu$ on $[0,\infty)$ the function $g_\mu(\lambda)=\int\frac{\mu(dx)}{
 :prop stprop | What the transform knows
 $g_\mu$ is decreasing, $0<g_\mu(\lambda)\le\tfrac1\lambda$, and $\lambda g_\mu(\lambda)\to\mu(\{0\})$ as $\lambda\to0$, and $\lambda g_\mu(\lambda)\to1$ as $\lambda\to\infty$. If $g_\mu=g_\nu$ on $(0,\infty)$ then $\mu=\nu$.
 :proof
-The first claims follow from the integrand. $\frac\lambda{x+\lambda}$ lies in $[0,1]$ and tends to $\mathbf 1_{\{x=0\}}$ as $\lambda\to0$ and to 1 as $\lambda\to\infty$. Use dominated convergence. For uniqueness let $X\sim\mu$, $X'\sim\nu$ and $Y=\frac1{X+1}$, $Y'=\frac1{X'+1}$, with values in $(0,1]$. Differentiating $k$ times at $\lambda=1$ gives $\E Y^{k+1}=\E Y'^{k+1}$ for all $k\ge0$. So $\E p(Y)=\E p(Y')$ for all polynomials, and by the approximation theorem of Weierstrass for all continuous functions on $[0,1]$. Hence $Y$ and $Y'$ have the same law, and so have $X$ and $X'$.
+The first claims follow from the integrand. $\frac\lambda{x+\lambda}$ lies in $[0,1]$ and tends to $\mathbf 1_{\{x=0\}}$ as $\lambda\to0$ and to 1 as $\lambda\to\infty$. Use dominated convergence. For uniqueness let $X\sim\mu$, $X'\sim\nu$ and $Y=\frac1{X+1}$, $Y'=\frac1{X'+1}$, with values in $(0,1]$. Differentiating $k$ times at $\lambda=1$ gives $\E Y^{k+1}=\E Y'^{k+1}$ for all $k\ge0$. Moments determine a law on $[0,1]$ ([[mp-lln-moments]]), so $Y$ and $Y'$ have the same law, and so have $X$ and $X'$.
 :lem rank1 | One more data point
 Let $A\succ0$ and $x\in\R^d$. Then
 $$(A+xx^T)^{-1}x=\frac{A^{-1}x}{1+x^TA^{-1}x},\qquad 0\le\tr A^{-1}-\tr(A+xx^T)^{-1}\le\frac1{\lambda_{\min}(A)}.$$

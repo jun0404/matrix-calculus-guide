@@ -7,8 +7,18 @@ A sequence $e_1,e_2,\dots$ in a Hilbert space $H$ is an **orthonormal basis** if
 For $u\in H$ let $u_k=\ip u{e_k}$. Then $\sum_ku_k^2=\norm u^2$ and $\sum_{k\le n}u_ke_k\to u$. Conversely, if $\sum_kc_k^2<\infty$, then $\sum_kc_ke_k$ converges in $H$.
 :proof
 Let $s_n=\sum_{k\le n}u_ke_k$. $u-s_n$ is orthogonal to $s_n$, so $\norm u^2=\norm{s_n}^2+\norm{u-s_n}^2$ and $\sum_{k\le n}u_k^2\le\norm u^2$. So $\norm{s_n-s_m}^2=\sum_{m<k\le n}u_k^2$ is small, the sequence is Cauchy, and it converges to some $s$. $u-s$ is orthogonal to every $e_k$, so $u=s$. The converse uses the same Cauchy argument.
-:ex sine | Sine functions
-In $L^2(0,\pi)$ the functions $e_k(x)=\sqrt{2/\pi}\sin(kx)$ are orthonormal, because $\int_0^\pi\sin(jx)\sin(kx)dx=\tfrac\pi2\mathbf 1_{\{j=k\}}$. They form a basis (Fourier's theorem, quoted). They vanish at both ends, and $e_k''=-k^2e_k$.
+:thm sine | The sine functions are a basis
+The functions $e_k(x)=\sqrt{2/\pi}\sin(kx)$, $k=1,2,\dots$, form an orthonormal basis of $L^2(0,\pi)$. They vanish at both ends, and $e_k''=-k^2e_k$.
+:proof
+$2\sin(jx)\sin(kx)=\cos((j-k)x)-\cos((j+k)x)$ gives $\int_0^\pi\sin(jx)\sin(kx)\,dx=\tfrac\pi2\mathbf 1_{\{j=k\}}$, so they are orthonormal. Let $f\in L^2(0,\pi)$ be orthogonal to all of them. We must show $f=0$.
+
+**Pass to cosines.** Let $F(x)=\int_0^xf(y)\,dy$, a continuous function with $F(0)=0$. Write $\sin(kx)=k\int_0^x\cos(ky)\,dy$ and use Fubini:
+$$0=\int_0^\pi f(x)\sin(kx)\,dx=k\int_0^\pi\cos(ky)\,\big(F(\pi)-F(y)\big)\,dy=-k\int_0^\pi F(y)\cos(ky)\,dy .$$
+Let $c=\tfrac1\pi\int_0^\pi F$ and $G=F-c$. Then $G$ is orthogonal to $\cos(ky)$ for every $k\ge0$.
+
+**Pass to polynomials.** The rule $\cos((k+1)y)=2\cos y\cos(ky)-\cos((k-1)y)$ shows by induction that $\cos(ky)$ is a polynomial in $\cos y$ of degree exactly $k$. So every power $\cos^ny$ is a combination of $1,\cos y,\dots,\cos(ny)$, and $G$ is orthogonal to $q(\cos y)$ for every polynomial $q$. The function $u\mapsto G(\arccos u)$ is continuous on $[-1,1]$. By [[mp-lln-weier]], after the change of scale $u=2p-1$, there are polynomials $q_n$ with $\sup_y|G(y)-q_n(\cos y)|\to0$. Hence
+$$\int_0^\pi G^2\,dy=\int_0^\pi G(y)\big(G(y)-q_n(\cos y)\big)\,dy\le\sup_y|G(y)-q_n(\cos y)|\int_0^\pi|G|\,dy\to0 .$$
+So $G=0$, $F$ is constant, and $F=F(0)=0$. Then $\int_a^bf=0$ on every interval, so the measures with densities $f^+$ and $f^-$ agree on intervals, hence on all Borel sets by [[mp-measures-unique]], and $f=0$ almost everywhere.
 :def tr | Trace class
 A symmetric operator with $Qe_k=q_ke_k$, $q_k\ge0$, is of **trace class** if $\tr Q=\sum_kq_k<\infty$.
 :prop rand | When a random series is an element of the space

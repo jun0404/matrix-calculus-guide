@@ -89,9 +89,9 @@ $\Cov(X,Y)=\E[XY]-\E X\,\E Y$. For a constant vector $a$ and matrix $A$, $\Cov(A
 :proof
 Expand the product and use linearity. $AX+a-\E(AX+a)=A(X-\E X)$ and linearity pulls $A$ out on both sides. $u^T\Cov(X)u=\Var(u^TX)\ge0$. Finally $\E(X-c)^2=\Var X+(\E X-c)^2$, because the cross term $2(\E X-c)\E(X-\E X)$ is 0.
 :thm jensen | Jensen's inequality
-Let $\varphi:\R\to\R$ be convex and let $X$ and $\varphi(X)$ be integrable. Then $\varphi(\E X)\le\E\varphi(X)$. If $\varphi$ is strictly convex, equality holds only when $X$ is almost surely constant.
+Let $\varphi$ be convex on an interval $J$, let $X$ take values in $J$, and let $X$ and $\varphi(X)$ be integrable. Then $\varphi(\E X)\le\E\varphi(X)$. If $\varphi$ is strictly convex, equality holds only when $X$ is almost surely constant.
 :proof
-Let $m=\E X$. A convex function has a supporting line at $m$: there is a slope $a$ with $\varphi(x)\ge\varphi(m)+a(x-m)$ for all $x$. (For $u<m<v$ convexity gives $\frac{\varphi(m)-\varphi(u)}{m-u}\le\frac{\varphi(v)-\varphi(m)}{v-m}$, and $a$ is the supremum of the left side over $u$.) Put $x=X$ and take expectations: $\E\varphi(X)\ge\varphi(m)+a(\E X-m)=\varphi(m)$. If $\varphi$ is strictly convex, the inequality is strict for $x\ne m$, and by [[.zero]] equality of the expectations forces $X=m$ almost surely.
+Let $m=\E X$, a point of $J$ or one of its ends. If it is an end, then $X=m$ almost surely by [[.zero]], and both sides are equal. Otherwise a convex function has a supporting line at $m$: there is a slope $a$ with $\varphi(x)\ge\varphi(m)+a(x-m)$ for all $x\in J$. (For $u<m<v$ convexity gives $\frac{\varphi(m)-\varphi(u)}{m-u}\le\frac{\varphi(v)-\varphi(m)}{v-m}$, and $a$ is the supremum of the left side over $u$.) Put $x=X$ and take expectations: $\E\varphi(X)\ge\varphi(m)+a(\E X-m)=\varphi(m)$. If $\varphi$ is strictly convex, the inequality is strict for $x\ne m$, and by [[.zero]] equality of the expectations forces $X=m$ almost surely.
 :check Which inequality between $\E\log X$ and $\log\E X$ holds for $X>0$?
 :answer $-\log$ is convex, so $-\log\E X\le\E[-\log X]$, that is $\E\log X\le\log\E X$. This one line gives the evidence lower bound of [[dl-gen]] and the sign of the KL divergence in [[mp-change]].
 :memo
