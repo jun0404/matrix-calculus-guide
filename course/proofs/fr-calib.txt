@@ -1,0 +1,11 @@
+# fr-calib
+:for fr-calib-t4 | part: A precise version, with proof
+Let $y\in\{0,1\}$, let $p$ take $m$ values, let the functions $c\in\mathcal C$ have values in $[0,1]$, and let $\mathcal C$ contain the constant 1. Let $\ell(a,y)$ be convex in $a$ with Lipschitz constant $\Lambda$, and let $|\ell(a,1)-\ell(a,0)|\le B$. For a value $v$ let $k_\ell(v)$ be a minimizer of $a\mapsto(1-v)\,\ell(a,0)+v\,\ell(a,1)$, the best action if $y=1$ has probability $v$. **If $p$ is $(\mathcal C,\alpha)$-multicalibrated, then for every $c\in\mathcal C$**
+$$\E\,\ell\big(k_\ell(p(x)),y\big)\le\E\,\ell(c(x),y)+(4\Lambda+2B)\,m\,\alpha .$$
+Fix a value $v$ and work on the event $\{p(x)=v\}$, which has probability $\pi_v$. Conditional expectations given this event are written $\E_v$. Let $\hat v=\E_vy$, $\mu=\E_vc$ and $\kappa=|\Cov_v(c,y)|$.
+
+**A competitor cannot use more than its mean.** Let $\mu_j=\E_v[c\mid y=j]$. Then $\Cov_v(c,y)=\hat v(\mu_1-\mu)=-(1-\hat v)(\mu_0-\mu)$. Jensen's inequality for each value of $y$, and then the Lipschitz condition, give
+$$\begin{aligned}\E_v\,\ell(c,y)&\ge(1-\hat v)\,\ell(\mu_0,0)+\hat v\,\ell(\mu_1,1)\\&\ge(1-\hat v)\,\ell(\mu,0)+\hat v\,\ell(\mu,1)-2\Lambda\kappa .\end{aligned}$$
+**The post-processing.** The action $k_\ell(v)$ is best for the probability $v$, and changing $v$ to $\hat v$ changes the expected loss of any action by at most $B|\hat v-v|$. So
+$$\E_v\,\ell(k_\ell(v),y)\le(1-\hat v)\,\ell(\mu,0)+\hat v\,\ell(\mu,1)+2B|\hat v-v| .$$
+**The errors.** Multicalibration for $c=1$ gives $\pi_v|\hat v-v|\le\alpha$. And $\pi_v\Cov_v(c,y)=\E[c\,(y-v)\mathbf 1_{\{p=v\}}]-(\hat v-v)\,\E[c\,\mathbf 1_{\{p=v\}}]$, so $\pi_v\kappa\le2\alpha$. Multiply by $\pi_v$ and add over the $m$ values.

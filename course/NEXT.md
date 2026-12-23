@@ -18,16 +18,31 @@ What the owner asked for: "much more constructive, starting from definitions, pr
 New checks: `python3 tools/labels.py` (every printed label matches its target), `tools/render_test.py` (all chapters, two widths),
 `tools/numcheck/openings.py`.
 
+| Openings for every module, also `lsp`, `m0`, `fr-map`, `fr-bayes`, `fr-ai`, `fr-synth`. New introductions for `lsp` and `m0` | `course/openings`, `course/intros` | `tools/numcheck/openings.py`, `research_openings.py` |
+| Pages of moved material: links to items that moved are folded into one closed list per section, sections without content are collected at the end | `tools/fold.py` | site test |
+| About 119 drills for the eight probability modules | `course/core/*.drills` | `tools/numcheck/drills_m.py` |
+| 70 proofs for statements that were quoted or only sketched | `course/proofs/*.txt` (`:for <id> \| label`, a label that starts with `part:` marks a partial proof) | `tools/numcheck/proofs.py`, `residual.py`, `research_proofs.py` |
+| Corrections of false statements | `course/fixes/*.txt`, `course/reports/corrections.md` | each must apply exactly once |
+
+State of the proofs (badges on the site, 1001 statements): in Parts I to XIII every theorem, proposition, lemma and corollary has a
+complete proof, except Theorem 70.13 (Hairer), which is cited on purpose. In Part XIV these are cited: 73.4, 74.3 (a conjecture), 75.2, 76.3,
+77.3, 84.3, 86.1 and R1.1. Partial, with the missing part named in the box: 79.3 (the minimizer is computed, convergence of the training is
+cited), 80.4, 80.5 and 83.4 (informal statements, a precise version is proved).
+
+Who checked: the proofs were written and reread by the same author, with numerical tests of the identities and inequalities. No second
+reader has checked them.
+
 Still open from this batch:
 
-- The new measure modules have their full theory and 6 problems each, but fewer drills than the four sessions of 60 to 75 minutes that the
-  brief asks for. They are not in the workload table yet.
-- Modules S1 to S3, S5 to S15 of the brief are not separate modules. Module 65 now constructs Brownian motion, and Modules 65 to 71
-  have openings, but their practice has not been split into sessions.
-- `fr-map`, `fr-bayes`, `fr-ai` and `fr-synth` have no opening. Modules 1 to 3 and the rebuilt lessons start with definitions already.
+- The eight probability modules fill 2.6 to 3.4 sessions each (`course/reports/workload-rebuilt.md`). They are divided into sections, not into timed
+  sessions with a plan.
+- Modules S1 to S3, S5 to S15 of the brief are not separate modules. Modules 65 to 71 now have openings and complete proofs, but their
+  practice has not been split into sessions.
+- Module 62 follows the effective theory of Roberts and Yaida for the optimal depth (equation A.71 of the book, with the cubic
+  term). That equation is quoted, not derived, and its use for residual rectifier networks beyond leading order is an extrapolation.
 - Final renumbering is not planned any more: numbers are names, the list gives the order.
-- Quoted, not proved: the general strong law (M9), Fourier's theorem for the sine basis (70.0), Weierstrass approximation (37.0),
-  "a moment generating function determines the law" (29.2).
+
+**Next unit:** Module L7 below, then S1 (filtrations and martingales) as a module of four sessions from the openings and proofs of Module 65.
 
 ## Done and tested before
 
@@ -188,8 +203,8 @@ proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.1
 - Skills taught are so far the titles of the items. Item-level skill tags exist only for the new problems.
 - Study plans for 3, 5 and 10 hours a week and the before and after workload table do not exist yet. The list of
   corrections (`course/reports/corrections.md`) has three entries so far: a wrong reference in Drill 40.7, restated
-  data in Drill 40.8, and asterisks shown instead of bold type in the study notes of old Module 1. No theorem or proof
-  of the original has needed a correction so far.
+  data in Drill 40.8, and asterisks shown instead of bold type in the study notes of old Module 1. Since then Theorem 62.9 and three
+  more statements needed corrections, listed in the same file.
 - The rebuilt modules are listed in a provisional part at the end of the contents. Final order and numbering
   are generated when all groups are rebuilt. Moved items keep their old labels until then.
 - Module-level completion is not migrated. A reader who finished old Module 0 does not get T2 marked finished.

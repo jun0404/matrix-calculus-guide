@@ -11,3 +11,17 @@ Let the collection be $L_1,L_2,\dots$, let the target be $K=L_z$, and let $S_t$ 
 **(3) The algorithm.** At step $t$ let $n(t)$ be the largest $n\le t$ for which $L_n$ is critical, and output a string of $L_{n(t)}$ that has not been listed. (If no language is critical, output any string.) For $t$ as in (2), $n(t)\ge z$, and by (1) $L_{n(t)}\subset L_z=K$. So the output is a new string of $K$ from this step on.
 
 The definition of critical compares infinite sets, so this proof gives a rule and not a program. The paper shows how to carry it out with the question "is the string $s$ in $L_i$?" only.
+:for fr-lang-t4 | part: A precise version, with proof
+Say that a generator has *exact breadth* for $K$ if from some step on the set of strings that it can output at step $t$ is exactly $K\setminus S_t$. This is validity and breadth together. **If a generator has exact breadth for every language of a countable collection $L_1,L_2,\dots$, then the collection can be identified in the limit.**
+
+Let $x_1,x_2,\dots$ be a list of all strings and $R_t$ the union of $S_t$ and the set of possible outputs at step $t$. Answer with the smallest $i\le t$ for which $L_i$ and $R_t$ contain the same strings among $x_1,\dots,x_t$ (and with 1 if there is none). Let $z$ be the smallest index with $L_z=K$. From some step on $R_t=K$, so $z$ passes the test. Each $i<z$ has $L_i\ne K$, so it fails as soon as $t$ is larger than the index of a string on which $L_i$ and $K$ differ. From then on the answer is $z$.
+
+So collections that cannot be identified, such as those of [[fr-lang-t2]] and [[fr-lang-o-gold]], have no generator with exact breadth, although every countable collection has a valid generator ([[fr-lang-t3]]). The cited paper needs less: for its class of generators the set of outputs need not be given, only the answer to the question whether a string is a possible output.
+:for fr-lang-t5 | part: A precise version, with proof
+**Model.** Facts are pairs $(x,y(x))$. For each $x$ the value $y(x)$ is uniform among $k$ possible values, independently of everything else. This is what "arbitrary" means. The training data are $n$ independent draws $x_1,\dots,x_n$ from a law $P$ on a countable set, with their values. The model, which may depend on the data and on random numbers, outputs a pair $(X,Y)$. Let $M_n$ be the missing mass, the $P$-probability of the $x$ that do not occur in the data. The model is *calibrated on unseen facts* if it outputs an unseen $x$ with probability $M_n$, given the data. Let $N_1$ be the number of $x$ that occur exactly once in the data. **Then**
+$$\Prob\big(Y\ne y(X)\big)\ge\Big(1-\frac1k\Big)\Big(\E\frac{N_1}n-\frac1n\Big).$$
+**A false value.** Given the data and the output, $y(X)$ for an unseen $X$ is still uniform. So the output is false with probability $1-\tfrac1k$ on this event, and $\Prob(Y\ne y(X))\ge(1-\tfrac1k)\,\E M_n$.
+
+**The missing mass (Good and Turing).** Let $p_x=P(x)$. Then $\E M_n=\sum_xp_x(1-p_x)^n$ and $\E N_1=\sum_xn\,p_x(1-p_x)^{n-1}$. So
+$$0\le\E\frac{N_1}n-\E M_n=\sum_xp_x\cdot p_x(1-p_x)^{n-1}\le\max_{0\le p\le1}p(1-p)^{n-1}\le\frac1n .$$
+Combine the two. In the same model nothing forces errors on facts that occur in the data. A model that repeats them correctly and answers an unseen $x$ with a uniform guess has exactly the error probability $(1-\tfrac1k)\,\E M_n$, so the bound is sharp up to $\tfrac1n$.

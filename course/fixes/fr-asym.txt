@@ -1,0 +1,10 @@
+<<<<
+have independent entries with mean 0 and variance 1, and let
+====
+have independent, identically distributed entries with mean 0 and variance 1, and let
+>>>>
+<<<<
+<p>Let the rows of ⟦X⟧ have covariance ⟦I + \theta vv^\top⟧ with ⟦\|v\| = 1⟧.
+====
+<p>Let the rows of ⟦X⟧ be independent Gaussian vectors with mean 0 and covariance ⟦I + \theta vv^\top⟧ with ⟦\|v\| = 1⟧.
+>>>>

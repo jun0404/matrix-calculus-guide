@@ -98,6 +98,26 @@ def sync(ids):
         print('synced', mid, [int(round(x['total'])) for x in ses])
 
 
+def core_table():
+    """Modules M1 to M9 written as one text (course/core): minutes by section, and how many sessions of 60 to 75 minutes that is."""
+    out = ['## Probability modules in one text (`course/core`)', '',
+           'These modules are divided into sections and not yet into timed sessions. The last column says how many sessions of about 68 minutes the estimate fills.', '',
+           '| Module | Section | Reading | Examples and proofs | Drills | Problems | Total |', '|---|---|---|---|---|---|---|']
+    D = json.loads(re.search(r'<script id="guide-data" type="application/json">(.*?)</script>', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1))
+    tot = []
+    for c in D['ch']:
+        if not os.path.exists(os.path.join(C, 'core', c['id'] + '.txt')):
+            continue
+        t = 0.0
+        for b in json.load(open(os.path.join(CH, c['id'] + '.json'), encoding='utf-8'))['blocks']:
+            if 'i' not in b:
+                continue
+            s = session_minutes(to_text(b['c']), c['id'], b['i']); m = s['total'] - s['correction']; t += m
+            out.append('| %s | %s | %.0f | %.0f | %.0f (%d) | %.0f (%d) | %.0f |' % (c['l'], b['t'], s['reading'], s['derivation'], s['drills'], s['n_drills'], s['problems'], s['n_problems'], m))
+        tot.append((c['l'], c['t'], t))
+    return out + ['', '| Module | Title | Total minutes | Sessions |', '|---|---|---|---|'] + ['| %s | %s | **%.0f** | %.1f |' % (a, b, t, t / 68) for a, b, t in tot] + ['']
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == '--sync':
         sync(sys.argv[2:]); return 0
@@ -139,6 +159,7 @@ def main():
     lines += ['', '## Modules', '', '| Module | Title | Opening page | Total minutes | In range |', '|---|---|---|---|---|']
     lines += ['| %s | %s | %.0f | **%.0f** | %s |' % (a, b, c, d, 'yes' if e else 'no') for a, b, c, d, e in summary]
     lines += ['', 'Sessions in range: %d of %d. Modules in range: %d of %d.' % (n_in, ns, sum(1 for x in summary if x[4]), len(summary)), '']
+    lines += core_table()
     lines += ['## Exceptions to review', ''] + (['- ' + f for f in flags] if flags else ['None.']) + ['']
     os.makedirs(os.path.join(C, 'reports'), exist_ok=True)
     open(os.path.join(C, 'reports', 'workload-rebuilt.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))

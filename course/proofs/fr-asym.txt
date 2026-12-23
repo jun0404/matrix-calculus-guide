@@ -1,5 +1,37 @@
 # fr-asym
-:for fr-asym-t1 | part: Where the proof is
-[[rmt-mp-thm-eq]] is this theorem with the additional condition of bounded fourth moments, and its complete proof is given there. With $z=-\lambda$ and $\gamma=c$ the transform is $m(-\lambda)=g(\lambda)$, and the quadratic equation there is the one stated here. The condition can be removed by cutting off large entries, for which see Couillet and Liao, Section 2.2.
-:for fr-asym-t3 | part: Proof for Gaussian rows
-[[rmt-mp-thm-bbp]] with $\ell=\theta$ and $c=\gamma$. Its proof needs only the limit law, the norm of a Gaussian matrix, and one scalar equation.
+:for fr-asym-t1 | Proof
+We take $X$ as the upper left corner of a fixed infinite array of independent variables with the law of $x$, with $d$ a nondecreasing function of $n$. If $x$ has a finite fourth moment, this is [[rmt-mp-thm-eq]] with $c=\gamma$. With $z=-\lambda$ the transform is $m(-\lambda)=g(\lambda)$, and the quadratic equation there is the one stated here.
+
+In general, cut off the large entries. For $K>0$ let $y=(x\mathbf 1_{\{|x|\le K\}}-m_K)/s_K$, where $m_K$ and $s_K$ are the mean and the standard deviation of $x\mathbf 1_{\{|x|\le K\}}$. Then $y$ is bounded, has mean 0 and variance 1, and $\delta_K=\E(x-y)^2\to0$ as $K\to\infty$. Let $Y$ be the matrix with the entries $y_{ij}$. Its limit law is $\mu_\gamma$ by the first case. The singular values satisfy $\sum_i(\sigma_i(X)-\sigma_i(Y))^2\le\norm{X-Y}_F^2$ ([[lnm-cor-mirsky]]). So for a function $f$ with Lipschitz constant 1
+$$\Big|\frac1d\sum_{i\le d}f\Big(\frac{\sigma_i(X)}{\sqrt n}\Big)-\frac1d\sum_{i\le d}f\Big(\frac{\sigma_i(Y)}{\sqrt n}\Big)\Big|\le\Big(\frac1{nd}\norm{X-Y}_F^2\Big)^{1/2}\longrightarrow\sqrt{\delta_K}$$
+by the law of large numbers. The eigenvalues of $S$ are $\sigma_i(X)^2/n$. So for bounded $f$ the first average differs from $\int f(\sqrt x)\,\mu_\gamma(dx)$ by at most $\sqrt{\delta_K}$ in the limit. Let $K\to\infty$ along the integers.
+
+A fixed law of the entries is needed. If the entries are $\pm n$ with probability $\frac1{2n^2}$ each and 0 otherwise, they have mean 0 and variance 1, but most rows and columns of $X$ are 0 for large $n$ and the limit law has a large mass at 0.
+:for fr-asym-t3 | Proof
+This is [[rmt-mp-thm-bbp]] with $\ell=\theta$ and $c=\gamma$. That proof needs only the limit law, the norm of a Gaussian matrix, and one scalar equation. The same limits hold for rows $\Sigma^{1/2}z$ if the entries of $z$ are independent copies of one variable with mean 0, variance 1 and a finite fourth moment (Baik and Silverstein 2006).
+:for fr-asym-t5 | Proof
+**Step 1, Gordon's inequality for finite sets.** Let $(X_{ij})$ and $(Y_{ij})$ be finite families of centered Gaussian variables with
+$$\E X_{ij}X_{il}=\E Y_{ij}Y_{il},\qquad\E X_{ij}X_{kl}\ge\E Y_{ij}Y_{kl}\ \text{ for }i\ne k.$$
+Then for all numbers $c_{ij}$: $\ \Pr(\text{for every }i\text{ there is }j\text{ with }X_{ij}\ge c_{ij})\ge\Pr(\text{for every }i\text{ there is }j\text{ with }Y_{ij}\ge c_{ij})$.
+
+*Proof.* Let $q$ be smooth and nonincreasing with $q=1$ on $(-\infty,-1]$ and $q=0$ on $[0,\infty)$, and let
+$$f(x)=\prod_i\Big(1-\prod_jq_{ij}(x_{ij})\Big),\qquad q_{ij}(x)=q\big(M(x-c_{ij})\big).$$
+Let the families be independent of each other and $Z_t=\sqrt t\,X+\sqrt{1-t}\,Y$. Differentiation and integration by parts for Gaussian vectors ([[st-gauss-thm-stein]]) give
+$$\frac d{dt}\E f(Z_t)=\frac12\sum_{(ij),(kl)}\big(\E X_{ij}X_{kl}-\E Y_{ij}Y_{kl}\big)\,\E\frac{\partial^2f}{\partial x_{ij}\partial x_{kl}}(Z_t).$$
+The terms with $i=k$ vanish. For $i\ne k$ the second derivative is a product of two factors $-q'\prod q\ge0$ and of factors in $[0,1]$, so it is not negative. Hence $\E f(X)\ge\E f(Y)$. As $M\to\infty$, $f$ tends to the indicator function of the event.
+
+**Step 2, the two processes.** Let $\eta$ be one more independent standard Gaussian variable, and
+$$X_{w,u}=u^\top Gw+\norm w\norm u\,\eta,\qquad Y_{w,u}=\norm w\,g^\top u+\norm u\,h^\top w .$$
+Then $\E X_{w,u}X_{w',u'}-\E Y_{w,u}Y_{w',u'}=\big(\norm w\norm{w'}-w^\top w'\big)\big(\norm u\norm{u'}-u^\top u'\big)\ge0$, and this is 0 for $w=w'$. So step 1 with $c_{w,u}=c-\psi(w,u)$ gives, for finite subsets of $S_w$ and $S_u$,
+$$\Pr\big(\min_w\max_u(X_{w,u}+\psi)<c\big)\le\Pr\big(\min_w\max_u(Y_{w,u}+\psi)<c\big).$$
+All functions are continuous on compact sets. For finer and finer finite subsets the values of min max converge to those over $S_w$ and $S_u$. So $\Pr(\min\max(X+\psi)<c)\le\Pr(\phi(g,h)\le c)$.
+
+If $\eta\le0$, then $\min\max(X+\psi)\le\Phi(G)$. Since $\eta$ is independent of $G$,
+$$\tfrac12\Pr(\Phi(G)<c)=\Pr(\Phi(G)<c,\ \eta\le0)\le\Pr(\phi(g,h)\le c).$$
+**Step 3, min and max can be exchanged.** Let $F(w,u)$ be continuous on compact convex sets, convex in $w$ and concave in $u$. Then $\min_w\max_uF=\max_u\min_wF$. The inequality $\ge$ always holds. For the other one add $\eps\norm w^2$ to $F$. Then $F(\cdot,u)$ has exactly one minimizer $w(u)$, and it depends continuously on $u$. Let $v(u)=\min_wF(w,u)$ have its maximum at $u_*$. For $u\in S_u$ let $u_t=(1-t)u_*+tu$ and $w_t=w(u_t)$. Concavity gives
+$$v(u_*)\ge v(u_t)=F(w_t,u_t)\ge(1-t)F(w_t,u_*)+tF(w_t,u)\ge(1-t)v(u_*)+tF(w_t,u),$$
+so $F(w_t,u)\le v(u_*)$. For $t\to0$, $F(w(u_*),u)\le v(u_*)$ for all $u$, so $\min_w\max_uF\le\max_u\min_wF$. Let $\eps\to0$.
+
+**Step 4, the convex case.** By step 3 $-\Phi(G)=\min_u\max_w\{-u^\top Gw-\psi(w,u)\}$. The matrix $-G^\top$ is again standard Gaussian. So step 2, with the roles of $u$ and $w$ exchanged, gives $\Pr(-\Phi(G)<-c)\le2\Pr(\phi'\le-c)$ with
+$$-\phi'=\max_u\min_w\big\{-\norm u\,h^\top w-\norm w\,g^\top u+\psi\big\}\le\min_w\max_u\big\{-\norm u\,h^\top w-\norm w\,g^\top u+\psi\big\}.$$
+The right side has the law of $\phi(g,h)$, because $(-g,-h)$ has the law of $(g,h)$. Hence $\Pr(\Phi(G)>c)\le2\Pr(\phi(g,h)\ge c)$.

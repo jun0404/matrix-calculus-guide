@@ -23,6 +23,10 @@ example or check with an answer. A definition uses only words defined earlier in
 the older numbers never move. Openings and new modules are written in the compact form of `tools/fnd.py` (`course/openings`, `course/core`).
 The study order is `course/order.json`.
 
+Added proofs are in `course/proofs/<module>.txt`, one block `:for <statement id> | label` each. A label that starts with `part:` marks a
+partial proof, and the badge on the site says so. A false statement is corrected in `course/fixes/<module>.txt` with the old and the new
+text, and recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`.
+
 ## How the revised course is built
 
 ```
@@ -31,6 +35,8 @@ python3 tools/course.py build             # builds course/lessons/*.src.html, mo
 python3 tools/preserve.py                 # every original unit must still be present (0 lost)
 python3 tools/labels.py                   # every printed label matches its target
 python3 tools/numcheck/openings.py        # numerical tests of the new statements
+python3 tools/numcheck/proofs.py          # the added proofs. Also drills_m.py, research_openings.py, research_proofs.py, residual.py
+python3 tools/workload.py                 # estimated study times
 python3 tools/audit.py                    # course/map.json, where-did-it-go.md, reports/audit.md
 node tools/katex-check.js                 # every formula must render
 KATEX_JS=.../katex.min.js python3 tools/render_test.py   # every chapter at two widths

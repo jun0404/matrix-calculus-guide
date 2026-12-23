@@ -1,5 +1,19 @@
 # fr-eval
 :for fr-eval-t2 | Proof
 The first claim is [[fr-eval-o-mark]], applied to each $P\in\mathcal P$. For the second, an e-process is bounded, for each $P\in\mathcal P$, by a process $M^P$ that is a test supermartingale under $P$. So $P(\exists t:E_t\ge\tfrac1\alpha)\le P(\sup_tM^P_t\ge\tfrac1\alpha)\le\alpha$ by [[fr-eval-o-ville]]. If one rejects at a stopping time $\tau$ with $E_\tau\ge\tfrac1\alpha$, this event is contained in the one just bounded.
-:for fr-eval-t3 | part: Proof for a simple null hypothesis
-This is [[fr-eval-o-lr]]. For the composite case we rely on the cited papers. One part is short: if $E^*$ satisfies $\E_Q[E/E^*]\le1$ for every e-variable $E$, then it is log-optimal, because Jensen's inequality gives $\E_Q\log\tfrac E{E^*}\le\log\E_Q\tfrac E{E^*}\le0$. It is unique: if $E$ has the same property, then $R=E/E^*$ satisfies $\E_QR\le1$ and $\E_Q\tfrac1R\le1$. Since $R+\tfrac1R\ge2$ with equality only for $R=1$, $R=1$ almost surely.
+:for fr-eval-t3 | Proof
+**Simple hypotheses.** This is [[fr-eval-o-lr]].
+
+**Composite null hypotheses.** An e-variable may take the value $\infty$, which then has probability 0 under every $P\in\mathcal P$. We read $\frac\infty\infty$ as 1. If $E_j$ are e-variables, so are their convex combinations, and by Fatou's lemma so is $\liminf_jE_j$.
+
+*A lemma.* Let $Y_1,Y_2,\dots\ge0$ be random variables. There are convex combinations $\tilde Y_j$ of finitely many of $Y_j,Y_{j+1},\dots$ that converge $Q$-almost surely to a limit in $[0,\infty]$, along a subsequence. For the proof let $J_j$ be the infimum of $\E_Qe^{-Y}$ over the convex combinations $Y$ of $Y_j,Y_{j+1},\dots$. These numbers increase to some $J\le1$. Choose $\tilde Y_j$ with $\E_Qe^{-\tilde Y_j}\le J_j+\tfrac1j$. For $i,j\ge N$ the mean of $\tilde Y_i$ and $\tilde Y_j$ is a convex combination of $Y_N,Y_{N+1},\dots$, so
+$$\tfrac12\,\E_Q\big(e^{-\tilde Y_i/2}-e^{-\tilde Y_j/2}\big)^2=\tfrac12\E_Q\big(e^{-\tilde Y_i}+e^{-\tilde Y_j}\big)-\E_Qe^{-(\tilde Y_i+\tilde Y_j)/2}\le J+\tfrac1N-J_N\longrightarrow0 .$$
+So $e^{-\tilde Y_j/2}$ is a Cauchy sequence in $L^2(Q)$, and a subsequence converges almost surely.
+
+*Bounded e-variables.* Let $\mathcal E_n$ be the set of e-variables with values in $[0,n]$. It contains 1. So the supremum of $\E_Q\log E$ over $\mathcal E_n$ lies between 0 and $\log n$. Apply the lemma to a sequence that approaches it. The logarithm is concave, so the convex combinations approach it as well, and Fatou's lemma for $\log n-\log\tilde Y_j$ shows that the limit $X_n$ is a maximizer. For $E\in\mathcal E_n$ and $0<t\le\tfrac12$ the point $(1-t)X_n+tE$ is in $\mathcal E_n$, so $\E_Q\tfrac1t\log\big(1+t(\tfrac E{X_n}-1)\big)\le0$. As $t\downarrow0$ the integrand increases to $\tfrac E{X_n}-1$, and it is at least $-2\log2$. Therefore
+$$\E_Q\big[E/X_n\big]\le1\qquad(E\in\mathcal E_n).$$
+*All e-variables.* Apply the lemma to $X_1,X_2,\dots$ and let $E^\ast=\liminf_j\tilde X_j$. This is an e-variable. The set $A=\{E^\ast=\infty\}$ has probability 0 under every $P\in\mathcal P$. Let $E$ be an e-variable with $E\le k$. For $n\ge k$ the variable that equals $E$ outside $A$ and $n$ on $A$ is in $\mathcal E_n$, so with $X_n\le n$
+$$\E_Q\big[\tfrac E{X_n}\mathbf 1_{A^c}\big]+Q(A)\le1 .$$
+The function $x\mapsto\tfrac1x$ is convex, so the same inequality holds with a convex combination $\tilde X_j$ of $X_j,X_{j+1},\dots$, $j\ge k$, in the place of $X_n$. Fatou's lemma gives $\E_Q[\tfrac E{E^\ast}\mathbf 1_{A^c}]\le Q(A^c)$. For a general $E$ use $\min(E,k)$ and let $k\to\infty$. On $A$ the ratio $\tfrac E{E^\ast}$ is at most 1. So $\E_Q[E/E^\ast]\le1$ for every e-variable $E$.
+
+*Consequences.* $E^\ast$ is log-optimal, because Jensen's inequality gives $\E_Q\log\tfrac E{E^\ast}\le\log\E_Q\tfrac E{E^\ast}\le0$. It is unique. Let $E'$ have the same property. The inequality for $E'$ with $E=\min(E^\ast,k)$ and $k\to\infty$ shows $E'=\infty$ on $A$, $Q$-almost surely, and the reverse holds by symmetry. So outside $A$ both are finite, both are positive (compare with $E=1$), and $R=\tfrac{E'}{E^\ast}$ satisfies $\E_Q[R\mathbf 1_{A^c}]\le Q(A^c)$ and $\E_Q[\tfrac1R\mathbf 1_{A^c}]\le Q(A^c)$. Since $R+\tfrac1R\ge2$ with equality only for $R=1$, $R=1$ almost surely on $A^c$.

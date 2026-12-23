@@ -1,12 +1,12 @@
 <<<<
-4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2.⟫
+⟪V^{(\ell+1)}=C_W^2h(K^{(\ell)})+\chi_\parallel^2V^{(\ell)}+4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2.⟫
 <p>At criticality the normalized vertex grows like ⟦\nu(\gamma)\,\ell/n⟧, with ⟦\nu(\gamma)=(1-\gamma^2)\big((1-\gamma^2)\big(\tfrac{3A_4}{A_2^2}-1\big)+4\gamma^2\big)⟧ for scale-invariant activations.</p>
 ====
-4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2+2C_W\chi_\parallel\sum_{k\ne0,2}t_k^{(\ell)}B_k^{(\ell)}.⟫
+⟪\begin{aligned}V^{(\ell+1)}=\ &C_W^2h(K^{(\ell)})+\chi_\parallel^2V^{(\ell)}\\&+4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2\\&+2C_W\chi_\parallel\sum_{k\ne0,2}t_k^{(\ell)}B_k^{(\ell)}.\end{aligned}⟫
 <p>Here ⟦h_k⟧ is the normalized Hermite polynomial of degree ⟦k⟧ (⟦\E h_k(u)^2=1⟧ for a standard normal ⟦u⟧), ⟦t_k^{(\ell)}=\langle\sigma(z)^2\,h_k(z/\sqrt{K^{(\ell)}})\rangle_{K^{(\ell)}}⟧, and the numbers ⟦B_k⟧ follow</p>
-⟪B_k^{(1)}=0,\qquad B_k^{(\ell+1)}=\rho_\ell^k\big(\chi_\parallel B_k^{(\ell)}+C_Wt_k^{(\ell)}\big),\qquad\rho_\ell=\gamma\sqrt{K^{(\ell)}/K^{(\ell+1)}}.⟫
+⟪\begin{aligned}B_k^{(1)}&=0,\\B_k^{(\ell+1)}&=\rho_\ell^k\big(\chi_\parallel B_k^{(\ell)}+C_Wt_k^{(\ell)}\big),\\\rho_\ell&=\gamma\sqrt{K^{(\ell)}/K^{(\ell+1)}}.\end{aligned}⟫
 <p>The last term vanishes for ⟦\gamma=0⟧ and for linear networks. At criticality with a scale-invariant activation the normalized vertex grows like ⟦\nu(\gamma)\,\ell/n⟧, with</p>
-⟪\nu(\gamma)=\underbrace{(1-\gamma^2)\Big((1-\gamma^2)\Big(\frac{3A_4}{A_2^2}-1\Big)+4\gamma^2\Big)}_{\nu_{\rm e}(\gamma)}+\underbrace{2(1-\gamma^2)^2\Big(\frac{a_+^2-a_-^2}{A_2}\Big)^2\sum_{m\ge1}q(\gamma^m)}_{\nu_{\rm o}(\gamma)},⟫
+⟪\begin{aligned}\nu(\gamma)&=\nu_{\rm e}(\gamma)+\nu_{\rm o}(\gamma),\\\nu_{\rm e}&=(1-\gamma^2)\Big((1-\gamma^2)\Big(\frac{3A_4}{A_2^2}-1\Big)+4\gamma^2\Big),\\\nu_{\rm o}&=2(1-\gamma^2)^2\Big(\frac{a_+^2-a_-^2}{A_2}\Big)^2\sum_{m\ge1}q(\gamma^m),\end{aligned}⟫
 ⟪q(\rho)=\frac1{2\pi}\Big((1+2\rho^2)\arcsin\rho+3\rho\sqrt{1-\rho^2}\Big).⟫
 <p class="uses">Correction: an earlier version of this theorem had only the part ⟦\nu_{\rm e}⟧ and left out the last term of the recursion. For a rectifier that term is as large as the others, and it changes the numbers of Example 62.10, Drills 62.31 and 62.32 and Problem 62.5. Simulations of the exact network law agree with the corrected formula.</p>
 >>>>

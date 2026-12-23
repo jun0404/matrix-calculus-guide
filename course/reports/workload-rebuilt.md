@@ -46,33 +46,33 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L2 | Session 2. What does the hat matrix do? | 1407 | 4 | 9 | 4 (2) | 35 (5) | 15 | **67** | 67 | yes |
 | Module L2 | Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | 1696 | 4 | 15 | 8 (4) | 31 (5) | 15 | **74** | 74 | yes |
 | Module L2 | Session 4. What does a penalty change? | 1634 | 4 | 10 | 4 (2) | 36 (5) | 15 | **69** | 69 | yes |
-| Module L3 | Orientation. A map of the spectral modules | 862 | 7 | 0 | 0 (0) | 0 (0) | 0 | **7** | | orientation |
-| Module L3 | Session 1. Does every symmetric matrix have an eigenvector? | 1681 | 6 | 11 | 7 (3) | 34 (5) | 15 | **72** | 72 | yes |
-| Module L3 | Session 2. How does a symmetric matrix act on space? | 1964 | 6 | 13 | 15 (7) | 23 (3) | 15 | **73** | 73 | yes |
-| Module L3 | Session 3. What does the spectral decomposition compute? | 1527 | 6 | 13 | 7 (3) | 29 (3) | 15 | **70** | 70 | yes |
-| Module L3 | Session 4. Which subspace forces which eigenvalue? | 2080 | 7 | 24 | 9 (4) | 15 (2) | 17 | **72** | 72 | yes |
+| Module L3 | Orientation. A map of the spectral modules | 860 | 7 | 0 | 0 (0) | 0 (0) | 0 | **7** | | orientation |
+| Module L3 | Session 1. Does every symmetric matrix have an eigenvector? | 1680 | 6 | 11 | 7 (3) | 34 (5) | 15 | **72** | 72 | yes |
+| Module L3 | Session 2. How does a symmetric matrix act on space? | 1962 | 6 | 13 | 15 (7) | 23 (3) | 15 | **73** | 73 | yes |
+| Module L3 | Session 3. What does the spectral decomposition compute? | 1524 | 6 | 13 | 7 (3) | 29 (3) | 15 | **70** | 70 | yes |
+| Module L3 | Session 4. Which subspace forces which eigenvalue? | 2078 | 7 | 24 | 9 (4) | 15 (2) | 17 | **72** | 72 | yes |
 | Module L4 | Session 1. Which number measures how a matrix changes area and volume? | 1712 | 7 | 12 | 0 (0) | 26 (4) | 18 | **63** | 63 | yes |
 | Module L4 | Session 2. Does such a number exist, and how does it treat products? | 1404 | 4 | 13 | 0 (0) | 29 (5) | 15 | **61** | 61 | yes |
 | Module L4 | Session 3. How can a determinant be computed and used? | 1237 | 5 | 12 | 0 (0) | 28 (4) | 18 | **63** | 63 | yes |
-| Module L4 | Session 4. Which polynomial has the eigenvalues as its roots? | 1352 | 4 | 10 | 0 (0) | 38 (5) | 15 | **67** | 67 | yes |
+| Module L4 | Session 4. Which polynomial has the eigenvalues as its roots? | 1351 | 4 | 10 | 0 (0) | 38 (5) | 15 | **67** | 67 | yes |
 | Module L5 | Session 1. Which numbers make every polynomial factor? | 1386 | 5 | 17 | 0 (0) | 25 (4) | 15 | **63** | 63 | yes |
-| Module L5 | Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | 1396 | 6 | 10 | 15 (7) | 14 (2) | 18 | **63** | 63 | yes |
-| Module L5 | Session 3. Can every matrix be made triangular? | 1737 | 6 | 12 | 4 (2) | 26 (3) | 17 | **65** | 65 | yes |
-| Module L5 | Session 4. Which matrices have an orthonormal basis of eigenvectors? | 1186 | 5 | 6 | 5 (2) | 39 (3) | 17 | **71** | 71 | yes |
-| Module L6 | Session 1. Does every matrix only stretch, in the right coordinates? | 1139 | 4 | 6 | 13 (6) | 25 (3) | 15 | **62** | 62 | yes |
-| Module L6 | Session 2. What does the SVD say about a matrix? | 1054 | 3 | 7 | 4 (2) | 35 (3) | 17 | **66** | 66 | yes |
-| Module L6 | Session 3. Which matrix of lower rank is closest? | 1408 | 6 | 17 | 4 (2) | 28 (2) | 15 | **69** | 69 | yes |
-| Module L6 | Session 4. How large can the trace of a product be? | 1187 | 6 | 15 | 15 (7) | 20 (1) | 17 | **73** | 73 | yes |
+| Module L5 | Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | 1394 | 6 | 10 | 15 (7) | 14 (2) | 18 | **63** | 63 | yes |
+| Module L5 | Session 3. Can every matrix be made triangular? | 1736 | 6 | 12 | 4 (2) | 26 (3) | 17 | **65** | 65 | yes |
+| Module L5 | Session 4. Which matrices have an orthonormal basis of eigenvectors? | 1185 | 5 | 6 | 5 (2) | 39 (3) | 17 | **71** | 71 | yes |
+| Module L6 | Session 1. Does every matrix only stretch, in the right coordinates? | 1152 | 4 | 6 | 13 (6) | 25 (3) | 15 | **63** | 63 | yes |
+| Module L6 | Session 2. What does the SVD say about a matrix? | 1053 | 3 | 7 | 4 (2) | 35 (3) | 17 | **66** | 66 | yes |
+| Module L6 | Session 3. Which matrix of lower rank is closest? | 1405 | 6 | 17 | 4 (2) | 28 (2) | 15 | **69** | 69 | yes |
+| Module L6 | Session 4. How large can the trace of a product be? | 1186 | 6 | 15 | 15 (7) | 20 (1) | 17 | **73** | 73 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
-| Module M4 | Session 4. When may a derivative go inside an expectation? | 1163 | 6 | 6 | 0 (0) | 60 (3) | 15 | **87** | 70 | no |
+| Module M4 | Session 4. When may a derivative go inside an expectation? | 1161 | 6 | 6 | 0 (0) | 60 (3) | 15 | **87** | 70 | no |
 | Module S4 | Session 1. Which endpoint may we use? | 1201 | 5 | 3 | 4 (2) | 22 (2) | 10 | **45** | 65 | no |
 | Module S4 | Session 2. Why is the isometry true? | 914 | 4 | 4 | 4 (2) | 25 (2) | 15 | **52** | 65 | no |
 | Module S4 | Session 3. Why does the choice of approximation disappear? | 1940 | 7 | 15 | 10 (5) | 40 (2) | 17 | **89** | 75 | no |
 | Module S4 | Session 4. Where does the correction come from? | 1341 | 6 | 9 | 12 (6) | 15 (1) | 15 | **57** | 70 | no |
 | Module S4 | Extra session. Does a computer agree? | 392 | 0 | 0 | 0 (0) | 45 (1) | 5 | **50** |  | no |
-| Module R1 | Research lesson. Step sizes that must work at every stopping time | 1736 | 7 | 3 | 0 (0) | 53 (4) | 7 | **70** | 70 | yes |
+| Module R1 | Research lesson. Step sizes that must work at every stopping time | 1735 | 7 | 3 | 0 (0) | 53 (4) | 7 | **70** | 70 | yes |
 
 ## Modules
 
@@ -97,6 +97,65 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
 Sessions in range: 57 of 66. Modules in range: 15 of 17.
+
+## Probability modules in one text (`course/core`)
+
+These modules are divided into sections and not yet into timed sessions. The last column says how many sessions of about 68 minutes the estimate fills.
+
+| Module | Section | Reading | Examples and proofs | Drills | Problems | Total |
+|---|---|---|---|---|---|---|
+| Module M1 | Countable sets | 1 | 6 | 8 (3) | 0 (0) | 16 |
+| Module M1 | Sigma-algebras: which collections of events we allow | 3 | 9 | 9 (4) | 0 (0) | 23 |
+| Module M1 | Generated sigma-algebras and the Borel sets | 2 | 6 | 7 (3) | 0 (0) | 16 |
+| Module M1 | Measurable maps and random variables | 2 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M1 | Information is a sigma-algebra | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M1 | Practice problems | 0 | 0 | 0 (0) | 123 (6) | 123 |
+| Module M2 | Measures and their first properties | 2 | 6 | 9 (4) | 0 (0) | 19 |
+| Module M2 | When two measures are equal | 1 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M2 | Construction of length | 2 | 9 | 7 (3) | 0 (0) | 18 |
+| Module M2 | Distribution functions and laws on the line | 3 | 9 | 9 (4) | 0 (0) | 21 |
+| Module M2 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
+| Module M3 | Simple functions | 1 | 9 | 7 (3) | 0 (0) | 17 |
+| Module M3 | Nonnegative functions and monotone convergence | 2 | 9 | 9 (4) | 0 (0) | 19 |
+| Module M3 | Functions of both signs, and expectation | 2 | 15 | 8 (4) | 0 (0) | 26 |
+| Module M3 | Variance and two inequalities | 2 | 6 | 9 (4) | 0 (0) | 18 |
+| Module M3 | Practice problems | 0 | 0 | 0 (0) | 125 (6) | 125 |
+| Module M5 | Product measures and Tonelli's theorem | 2 | 15 | 9 (4) | 0 (0) | 25 |
+| Module M5 | Independence | 1 | 9 | 9 (4) | 0 (0) | 21 |
+| Module M5 | Joint densities | 1 | 3 | 7 (3) | 0 (0) | 10 |
+| Module M5 | Changes of variables | 1 | 11 | 9 (4) | 0 (0) | 21 |
+| Module M5 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
+| Module M6 | Almost surely and in probability | 1 | 12 | 9 (4) | 0 (0) | 22 |
+| Module M6 | Convergence in mean and completeness | 2 | 12 | 9 (4) | 0 (0) | 23 |
+| Module M6 | Convergence in law | 3 | 9 | 9 (4) | 0 (0) | 23 |
+| Module M6 | Practice problems | 0 | 0 | 0 (0) | 125 (6) | 125 |
+| Module M7 | Projection in Hilbert space | 1 | 6 | 6 (3) | 0 (0) | 14 |
+| Module M7 | Absolute continuity and the Radon-Nikodym theorem | 2 | 11 | 9 (4) | 0 (0) | 21 |
+| Module M7 | Likelihood ratios and the KL divergence | 1 | 6 | 7 (3) | 0 (0) | 16 |
+| Module M7 | Importance sampling | 2 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M7 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
+| Module M8 | Finite information | 1 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M8 | Definition, uniqueness, existence | 1 | 6 | 4 (2) | 0 (0) | 12 |
+| Module M8 | The rules | 1 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M8 | The best prediction | 1 | 6 | 4 (2) | 0 (0) | 12 |
+| Module M8 | Conditional laws and Bayes' rule | 2 | 9 | 8 (4) | 0 (0) | 21 |
+| Module M8 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
+| Module M9 | Laws of large numbers | 2 | 24 | 11 (5) | 0 (0) | 39 |
+| Module M9 | Characteristic functions | 2 | 13 | 7 (3) | 0 (0) | 21 |
+| Module M9 | The central limit theorem | 1 | 8 | 6 (3) | 0 (0) | 15 |
+| Module M9 | Continuous mapping, Slutsky, delta method | 1 | 9 | 6 (3) | 0 (0) | 17 |
+| Module M9 | Practice problems | 0 | 0 | 0 (0) | 140 (6) | 140 |
+
+| Module | Title | Total minutes | Sessions |
+|---|---|---|---|
+| Module M1 | Events and Information: Sigma-Algebras and Measurable Maps | **208** | 3.1 |
+| Module M2 | Measures and Densities: Countable Additivity, the Construction of Length, and Laws on the Line | **187** | 2.7 |
+| Module M3 | Lebesgue Integration: Simple Functions, Monotone Convergence and Expectation | **205** | 3.0 |
+| Module M5 | Joint Laws: Product Measures, Tonelli, Fubini, Independence and Changes of Variables | **193** | 2.8 |
+| Module M6 | Modes of Convergence: Almost Sure, in Probability, in Mean and in Law | **193** | 2.8 |
+| Module M7 | Changing Measure: Projection in Hilbert Space, Radon-Nikodym, KL Divergence and Importance Sampling | **180** | 2.6 |
+| Module M8 | Conditioning: Conditional Expectation, Best Prediction and Conditional Laws | **187** | 2.7 |
+| Module M9 | From Samples to Limits: Laws of Large Numbers, Characteristic Functions, the Central Limit Theorem and the Delta Method | **232** | 3.4 |
 
 ## Exceptions to review
 
