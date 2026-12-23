@@ -1,0 +1,101 @@
+# fr-other 88
+items: 88.1
+=== more | Three more first results: replicability, combining data, quantum states
+The opening of this module treats robustness, privacy, causal effects and designs. This section adds first results for the remaining topics.
+:def repl | Replicable algorithm
+A randomized algorithm $A(S;r)$ uses the data $S$ and a random string $r$. It is **$\rho$-replicable** if for two independent samples $S,S'$ from the same law, and the same string $r$, $P\big(A(S;r)=A(S';r)\big)\ge1-\rho$.
+:prop grid | Rounding to a random grid
+Let $\hat m(S)$ be a real estimate with $\E|\hat m(S)-\hat m(S')|\le\eta$ for independent samples. Round $\hat m$ to the center of its cell in the grid with cells of length $w$ and a uniformly random offset that is contained in $r$. The result is $\tfrac\eta w$-replicable and differs from $\hat m$ by at most $\tfrac w2$.
+:proof
+For two fixed numbers $x$ and $y$ the grid has a boundary between them with probability $\min\big(\tfrac{|x-y|}w,1\big)$, because the position of the offset is uniform on an interval of length $w$. The offset is independent of the samples, so the probability of different cells is at most $\tfrac1w\E|\hat m(S)-\hat m(S')|\le\tfrac\eta w$. The center of a cell has a distance of at most $\tfrac w2$ from its points.
+:prop pool | Combining a small unbiased and a large biased study
+Let $\hat\theta_1$ be unbiased for $\theta$ with variance $v_1$, and let $\hat\theta_2$, independent of it, have the mean $\theta+b$ and the variance $v_2$. Among the combinations $w\hat\theta_1+(1-w)\hat\theta_2$ the smallest mean squared error is $\dfrac{v_1(v_2+b^2)}{v_1+v_2+b^2}$, reached for $w=\dfrac{v_2+b^2}{v_1+v_2+b^2}$.
+:proof
+The mean squared error is $w^2v_1+(1-w)^2(v_2+b^2)$, because the bias of the combination is $(1-w)b$. This is a quadratic function of $w$. Its derivative vanishes at the stated $w$, and inserting it gives the stated value.
+:def quant | Quantum state and measurement
+A **state** is a symmetric matrix $\rho\succeq0$ with $\tr\rho=1$. (Complex Hermitian matrices are used in general, and nothing below changes.) A **measurement** is a list of matrices $E_i\succeq0$ with $\sum_iE_i=I$. The outcome $i$ has the probability $\tr(E_i\rho)$. Diagonal states and measurements are ordinary probability vectors and randomized decisions.
+:thm helstrom | How well two states can be told apart
+One of the states $\rho_0,\rho_1$ is prepared, each with probability $\tfrac12$. The largest probability of naming it correctly after one measurement is $\tfrac12+\tfrac14\norm{\rho_0-\rho_1}_*$, with the nuclear norm of [[lnm-def-schatten]].
+:proof
+Let $E$ be the matrix of the outcome "0". The probability of a correct answer is $\tfrac12\tr(E\rho_0)+\tfrac12\tr((I-E)\rho_1)=\tfrac12+\tfrac12\tr(E\Delta)$ with $\Delta=\rho_0-\rho_1$, and the constraint is $0\preceq E\preceq I$.
+
+Write $\Delta=\sum_i\delta_iq_iq_i^T$. Then $\tr(E\Delta)=\sum_i\delta_i\,q_i^TEq_i$ with $0\le q_i^TEq_i\le1$, so it is at most the sum of the positive $\delta_i$. The projection onto the eigenvectors with $\delta_i\gt0$ reaches this value. As $\tr\Delta=0$, the positive and the negative eigenvalues have the same total, so their sum is $\tfrac12\sum_i|\delta_i|=\tfrac12\norm\Delta_*$.
+=== problems | Problems with solutions
+One problem for each line of this module: robustness, privacy, replicability, causal effects, combined data, designs and quantum states.
+:problem set1 | Mean and median under contamination | 1
+Skill: computing the effect of a fixed fraction of bad data. About 10 minutes.
+
+The data come from $Q=0.9\,N(0,1)+0.1\,\delta_{10}$. (a) To which values do the mean and the median converge? (b) What happens if the bad points move from 10 to 1000? (c) By [[fr-other-o-robust]] an error of about $1.25\,\eps$ cannot be avoided. How close is the median to this?
+:sol
+(a) The mean converges to 1. The median solves $0.9\,\Phi(m)=0.5$, so $\Phi(m)=0.556$ and $m=0.140$.
+
+(b) The mean goes to 100, the median stays at $0.140$.
+
+(c) For $\eps=0.1$ the bound is about $0.125$, so the median is nearly optimal in one dimension. In dimension $d$ the median of each coordinate has an error of the order $\eps\sqrt d$, and removing this factor with a fast algorithm is the achievement of recent work.
+:problem set2 | When does privacy cost accuracy? | 1
+Skill: comparing two sources of error. About 12 minutes.
+
+You publish the mean of $n$ numbers in $[0,1]$ with the Laplace mechanism of [[fr-other-o-lap]]. (a) What is $\Delta$, and what is the standard deviation of the added noise? (b) The sampling error has a standard deviation of at most $\tfrac1{2\sqrt n}$. For $n=1000$ compare the two for $\eps=1$ and $\eps=0.01$. (c) At which $\eps$ are they equal?
+:sol
+(a) $\Delta=\tfrac1n$, and the noise has the standard deviation $\tfrac{\sqrt2}{n\eps}$.
+
+(b) The sampling error is $0.0158$. The noise is $0.0014$ for $\eps=1$ and $0.141$ for $\eps=0.01$. In the first case privacy is almost free, in the second it dominates.
+
+(c) $\tfrac{\sqrt2}{n\eps}=\tfrac1{2\sqrt n}$ gives $\eps=\tfrac{2\sqrt2}{\sqrt n}\approx0.089$. The noise falls like $\tfrac1n$, the sampling error only like $\tfrac1{\sqrt n}$, so large samples pay less for the same protection.
+:problem set3 | Two laboratories, one answer | 2
+Skill: choosing the width of the grid. About 14 minutes.
+
+Two laboratories estimate a probability from $n$ tosses each. They share a random string and round as in [[fr-other-grid]]. (a) Show that $\eta\le\tfrac1{\sqrt{2n}}$ for the frequency. (b) They want the same answer with probability $0.99$ and an error of the rounding of at most $0.01$. Which $n$ is enough? (c) Without rounding, how many tosses would give a typical error of $0.01$? (d) What happens if they do not share the string?
+:hint $\E|\hat p-\hat p'|\le\sqrt{\Var(\hat p-\hat p')}$.
+:sol
+(a) $\Var(\hat p-\hat p')=\tfrac{2p(1-p)}n\le\tfrac1{2n}$.
+
+(b) $w=0.02$ and $\tfrac\eta w\le0.01$ give $\eta\le0.0002$, so $n\ge\tfrac1{2\cdot(0.0002)^2}=1.25\cdot10^7$.
+
+(c) $\tfrac1{2\sqrt n}=0.01$ gives $n=2500$. Agreement to the last digit costs a factor of 5000, namely $\tfrac1{2\rho^2}$.
+
+(d) Then the grids differ, and the two answers are almost never equal. Replicability in this sense is a property of the algorithm together with its shared randomness.
+:problem set4 | The wrong comparison | 2
+Skill: adjusting for a common cause. About 15 minutes.
+
+Half of the patients are severe cases, $X=1$. Severe cases are treated with probability $0.8$, the others with $0.2$. The recovery score has the mean $0.3+0.4X+0.1A$. (a) Compute $\E[Y\mid A=1]-\E[Y\mid A=0]$. (b) Compute the effect with the first formula of [[fr-other-o-ident]]. (c) Check the second formula. (d) Suppose $X$ was not recorded. Can any method find $0.1$ from $A$ and $Y$?
+:sol
+(a) $P(X=1\mid A=1)=0.8$ and $P(X=1\mid A=0)=0.2$. The means are $0.3+0.32+0.1=0.72$ and $0.3+0.08=0.38$, with the difference $0.34$, more than three times the effect.
+
+(b) In both groups the difference is $0.1$, so $\tau=0.1$.
+
+(c) $\E\tfrac{AY}{e(X)}=\tfrac12\cdot0.4+\tfrac12\cdot0.8=0.6$ and $\E\tfrac{(1-A)Y}{1-e(X)}=\tfrac12\cdot0.3+\tfrac12\cdot0.7=0.5$. The difference is $0.1$.
+
+(d) No. The joint law of $A$ and $Y$ is also produced by a world without any $X$ in which the effect is $0.34$. Two worlds with different effects and the same data cannot be told apart by any method or sample size. The assumption that all common causes are recorded is not testable from these data.
+:problem set5 | A large biased study | 2
+Skill: seeing what a combination needs to know. About 14 minutes.
+
+A randomized trial with 100 patients and a data base with 10000 patients estimate the same effect, with variances $0.01$ and $0.0001$. (a) Use [[fr-other-pool]] for $b=0$ and for $b=0.1$. (b) What is the error of simple pooling by sample size for $b=0.1$? (c) The bias can be estimated by $\hat\theta_2-\hat\theta_1$. How accurate is this, and what follows?
+:sol
+(a) For $b=0$ the error is $\tfrac{0.01\cdot0.0001}{0.0101}=0.000099$, a hundred times better than the trial alone. For $b=0.1$ it is $\tfrac{0.01\cdot0.0101}{0.0201}=0.00502$, half of the error of the trial.
+
+(b) Pooling uses $w=\tfrac{100}{10100}\approx0.0099$, with the error about $0.0099^2\cdot0.01+0.9901^2\cdot0.0101\approx0.0099$, almost all of it bias. It is no better than the trial alone, while its reported variance is a hundred times too small.
+
+(c) The difference has the variance $0.0101$, so a standard deviation of $0.1$. The data cannot tell $b=0$ from $b=0.1$. This is the core difficulty of data integration: one can be protected against a bias or profit from its absence, but not both without additional knowledge.
+:problem set6 | Three possible questions | 2
+Skill: checking optimality with the equivalence of Proposition 88.0.8. About 14 minutes.
+
+In $\R^2$ you may measure along $a_1=(1,0)$, $a_2=(0,1)$ and $a_3=(1,1)$. (a) Compute $\det M(p)$. (b) Find the D-optimal design. (c) Verify that $\max_ia_i^TM(p)^{-1}a_i=2$. (d) What is the largest prediction variance if one uses only $a_1$ and $a_2$ in equal parts?
+:sol
+(a) $M=\begin{pmatrix}p_1+p_3&p_3\\p_3&p_2+p_3\end{pmatrix}$ has the determinant $p_1p_2+p_1p_3+p_2p_3$.
+
+(b) By symmetry and concavity of the logarithm of the determinant the best design is $p_i=\tfrac13$, with the determinant $\tfrac13$.
+
+(c) $M^{-1}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, and all three variances are 2, the dimension. By [[fr-other-o-kw]] no design has a smaller maximum.
+
+(d) $M=\tfrac12I$, and the variances are $2,\ 2,\ 4$. The direction that was never measured is predicted twice as badly.
+:problem set7 | Two states of one quantum bit | 2
+Skill: using the nuclear norm as a distance. About 14 minutes.
+
+Let $\rho_0=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $\rho_1=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$. (a) Verify that both are states, and find the best probability of telling them apart. (b) Measure with $E_0=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $E_1=I-E_0$, and answer "0" for the outcome 0. How good is this? (c) What does the theorem say for diagonal states?
+:sol
+(a) Both are positive semidefinite with trace 1. The difference $\begin{pmatrix}\frac12&-\frac12\\-\frac12&-\frac12\end{pmatrix}$ has the eigenvalues $\pm\tfrac1{\sqrt2}$, so the nuclear norm is $\sqrt2$ and the best probability is $\tfrac12+\tfrac{\sqrt2}4\approx0.854$.
+
+(b) $\rho_0$ always gives the outcome 0, and $\rho_1$ gives it with probability $\tfrac12$. The success probability is $\tfrac12+\tfrac12\cdot\tfrac12=0.75$. The best measurement uses eigenvectors that lie between the two states.
+
+(c) The nuclear norm is $\sum_i|p_i-q_i|=2\,\mathrm{TV}$, and the best probability is $\tfrac12+\tfrac12\mathrm{TV}(p,q)$. This is the classical result behind [[fr-map-o-twopoint]]. Learning many properties of a state from few copies, as in the papers of this module, starts from the same formula.

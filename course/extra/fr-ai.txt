@@ -1,0 +1,75 @@
+# fr-ai 87
+=== problems | Problems with solutions
+Auditing formal statements, adding up the risk of cited facts, what numerical tests can show, finding the wrong step in a proof, and testing a proposed inequality in small cases.
+:problem set1 | Three formal statements | 1
+Skill: reading a statement as a checker would. About 12 minutes.
+
+A program has produced checked proofs of the following sentences. For each say what is wrong with it as a formalization of the claim in brackets. (a) "For all $n\ge1$ there is $C$ with $\mathrm{err}(n)\le\tfrac Cn$." (The error is of the order $\tfrac1n$.) (b) "For all real $x$, $x\cdot\tfrac1x\le1$, with the convention $\tfrac10=0$." (Division behaves as usual.) (c) "Let $f:\R\to\R$ be convex and bounded with $f(0)\lt f(1)$. Then gradient descent converges." (Convergence for convex functions.)
+:sol
+(a) $C$ may depend on $n$, and $C=n\,\mathrm{err}(n)$ always works. The sentence has no content. The order must be "there is $C$ such that for all $n$".
+
+(b) The sentence is true, but it hides that $x\cdot\tfrac1x=0$ at $x=0$. The honest claim $x\cdot\tfrac1x=1$ needs the hypothesis $x\ne0$. The convention does no harm as long as the reader knows it.
+
+(c) A convex function on the line that is bounded above is constant, so $f(0)\lt f(1)$ is impossible. The hypotheses contradict each other, and by [[fr-ai-o-vacuous]] every conclusion follows.
+
+**The routine.** Check the order of the quantifiers, the values at excluded points, and whether at least one interesting object satisfies all hypotheses.
+:problem set2 | Adding up the open nodes | 1
+Skill: using the bound for a dependency graph. About 10 minutes.
+
+A theorem rests on three cited lemmas that are wrong with probabilities of at most $0.01$, $0.02$ and $0.05$. All steps in between are checked. (a) Bound the probability that the theorem is wrong. (b) What changes if the errors of the lemmas are independent? (c) You have time to verify one lemma completely. Which one, and what is the new bound? (d) The third lemma is used in two places. Does this change (a)?
+:sol
+(a) At most $0.08$ by [[fr-ai-o-anc]].
+
+(b) The probability that at least one lemma is wrong is $1-0.99\cdot0.98\cdot0.95=0.0783$, hardly different. For small probabilities the union bound is nearly exact.
+
+(c) The third. The bound falls to $0.03$.
+
+(d) No. A lemma is right or wrong once. What counts is the set of open ancestors, not the number of paths.
+:problem set3 | A thousand successful tests | 2
+Skill: quantifying what a test can exclude. About 14 minutes.
+
+(a) The numbers $n^2+n+41$ are prime for $n=0,1,\dots,39$. Prove that $n=40$ breaks the pattern. (b) A claimed inequality is tested on 300 random inputs and holds every time. If it fails on a fraction $p$ of the inputs, what is the probability of missing this? For which $p$ is it $5$ percent? (c) Name a kind of false claim that random tests will practically never detect. (d) What should a report say?
+:sol
+(a) $40^2+40+41=40\cdot41+41=41^2$.
+
+(b) $(1-p)^{300}$. It equals $0.05$ for $p\approx0.01$, since $300p\approx3$. So 300 successes exclude, with this confidence, a failure rate above one percent, and nothing below.
+
+(c) Claims that fail on a set of probability 0 or a very thin set, such as at equality cases, for singular matrices, or only for very large dimensions. Tests should therefore also include special cases that are chosen by hand.
+
+(d) "No violation in 300 random inputs drawn from this law", with the law stated. Not "verified".
+:problem set4 | Find the step | 2
+Skill: locating an exchange of limits. About 14 minutes.
+
+An assistant offers this proof that a pointwise limit $f$ of continuous functions $f_n$ on $[0,1]$ is continuous. "Let $x_k\to x$. Then $\lim_kf(x_k)=\lim_k\lim_nf_n(x_k)=\lim_n\lim_kf_n(x_k)=\lim_nf_n(x)=f(x)$." (a) Which equality is not justified? (b) Give a counterexample. (c) Which additional assumption repairs the proof, and where is it used?
+:sol
+(a) The second, the exchange of the two limits. The others use the definition of $f$ and the continuity of $f_n$.
+
+(b) $f_n(x)=x^n$ has the limit 0 for $x\lt1$ and 1 for $x=1$. With $x_k=1-\tfrac1k$ the two orders give 0 and 1.
+
+(c) Uniform convergence. For $\eps\gt0$ choose one $n$ with $|f_n-f|\le\eps$ everywhere, and then $k$ so large that $|f_n(x_k)-f_n(x)|\le\eps$. Together $|f(x_k)-f(x)|\le3\eps$. The uniform choice of $n$ for all $x_k$ is exactly what pointwise convergence does not give. A fluent chain of equalities is the place where one should slow down.
+:problem set5 | Testing inequalities cheaply | 2
+Skill: choosing small cases that can refute. About 14 minutes.
+
+For positive definite matrices $A,B$ of the same size somebody proposes: (a) $\log\det(A+B)\le\log\det A+\log\det B$. (b) $\tr(AB)\le\tr A\,\tr B$. (c) $\norm{AB}_F\le\norm A_2\norm B_F$. (d) $AB+BA\succeq0$. Decide each one. Start with $1\times1$ matrices, then diagonal ones, then $2\times2$.
+:hint For (d) try $A=\begin{pmatrix}1&0\\0&\delta\end{pmatrix}$ and $B=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ with a small $\delta$.
+:sol
+(a) False, already for numbers: $a=b=1$ gives $\log2\le0$.
+
+(b) True. In an eigenbasis of $A$, $\tr(AB)=\sum_i\lambda_ib_{ii}\le\lambda_{\max}(A)\tr B\le\tr A\,\tr B$.
+
+(c) True. Apply $\norm{Ab}\le\norm A_2\norm b$ to every column of $B$.
+
+(d) False, although it holds for all numbers and all diagonal matrices. In the hint $AB+BA=\begin{pmatrix}2&1+\delta\\1+\delta&4\delta\end{pmatrix}$, with the determinant $8\delta-(1+\delta)^2\lt0$ for small $\delta$.
+
+**The lesson.** Small cases refute most false claims within a minute. Commuting examples cannot refute a claim whose problem is noncommutativity, so the third stage is needed.
+:problem set6 | Writing down "consistent" | 2
+Skill: making hidden quantifiers visible. About 14 minutes.
+
+(a) Write "the sample mean $\bar X_n$ is a consistent estimator of the mean $\theta$" with all quantifiers. (b) Write the stronger statement that the sample size may be chosen without knowing $\theta$. (c) Decide both statements for coin tosses with $\theta\in[0,1]$, and for the exponential law with mean $\theta\gt0$.
+:hint The variance of one observation is $\theta(1-\theta)$ in the first case and $\theta^2$ in the second.
+:sol
+(a) For all $\theta$, for all $\eps\gt0$ and $\delta\gt0$ there is $N$ such that for all $n\ge N$: $P_\theta(|\bar X_n-\theta|\gt\eps)\le\delta$.
+
+(b) For all $\eps\gt0$ and $\delta\gt0$ there is $N$ such that for all $\theta$ and all $n\ge N$: the same inequality.
+
+(c) Coins: both hold, since by Chebyshev the probability is at most $\tfrac1{4n\eps^2}$ for every $\theta$. Exponential law: (a) holds with an $N$ that depends on $\theta$. (b) fails: for fixed $n$ and $\eps$, $P_\theta(|\bar X_n-\theta|\gt\eps)=P_1(|\bar X_n-1|\gt\tfrac\eps\theta)\to1$ as $\theta\to\infty$. The English sentence is the same in both cases. The formal one forces you to say which of the two you mean.

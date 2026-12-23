@@ -55,3 +55,13 @@ Consider the claims: (1) "There are weights with which a transformer performs gr
 (2) A theorem about the training dynamics for a stated model and data law. [[fr-icl-t3]] is of this kind, for one layer of linear attention. In this course the minimizer is computed and the convergence of the training is cited.
 
 (3) Measurements on trained models that compare several explanations and that could have failed. It does not follow from (1) or (2): real models are nonlinear, are trained on text, and may use other mechanisms, such as copying. The three claims are often written in one sentence, and only the first is elementary.
+:problem set6 | When does the prompt beat the prior? | 1
+Skill: comparing precisions. About 8 minutes.
+
+Tasks are $\beta\sim N(0,1)$, the prompt contains $y_i=\beta x_i+\eps_i$ with $x_i=\pm1$ and noise variance 4. (a) What is the error of the best prediction of $\beta$ after $n$ examples? (b) After how many examples has the error fallen to one half? (c) Compare with the plain average $\tfrac1n\sum x_iy_i$ for $n=1$ and $n=16$.
+:sol
+(a) The precisions add up: $\big(1+\tfrac n4\big)^{-1}$.
+
+(b) $n=4$.
+
+(c) The average has the error $\tfrac4n$. For $n=1$ this is 4 against $0.8$, for $n=16$ it is $0.25$ against $0.2$. With short prompts most of the quality comes from pretraining, with long prompts from the prompt.

@@ -130,3 +130,11 @@ Let $X$ be integrable and let $m$ satisfy $P(X\le m)\ge\tfrac12$ and $P(X\ge m)\
 :hint For $c>m$ bound $|X-c|-|X-m|$ from below separately on $\{X\le m\}$ and on $\{X>m\}$.
 :sol
 Let $c>m$. On $\{X\le m\}$, $|X-c|-|X-m|=c-m$. On $\{X>m\}$ the triangle inequality gives $|X-c|-|X-m|\ge-(c-m)$. Taking expectations, $\E|X-c|-\E|X-m|\ge(c-m)\big(P(X\le m)-P(X>m)\big)\ge0$, because $P(X\le m)\ge\tfrac12\ge P(X>m)$. The case $c<m$ is symmetric. So the median is optimal for the absolute loss, as the mean is for the squared loss.
+:problem p7 | One on the fractions | 1
+Let $f(x)=1$ if $x\in[0,1]$ is a fraction and $f(x)=0$ otherwise. (a) Compute $\int_0^1f\,d\lambda$. (b) Show that every sum $\sum_if(\xi_i)(x_{i+1}-x_i)$ over a partition of $[0,1]$ can be made 0 or 1 by the choice of the points $\xi_i\in[x_i,x_{i+1}]$. (c) Write $f$ as the limit of an increasing sequence $f_n$ of functions with an integral in the sense of calculus. What does this show about that integral?
+:sol
+(a) $f$ is a simple function, 1 on a countable set. Countable sets have length 0, so the integral is 0.
+
+(b) Every interval contains fractions and numbers that are not fractions. Choose only the former or only the latter.
+
+(c) List the fractions as $q_1,q_2,\dots$ and let $f_n$ be 1 at $q_1,\dots,q_n$ and 0 elsewhere. Each $f_n$ has the integral 0 in every sense. The limit $f$ has no integral in the sense of calculus. That integral is not closed under increasing limits, and closing this gap is what the integral of this module was made for.

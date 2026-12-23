@@ -59,3 +59,14 @@ Let $x\sim N(0,I_d)$. (a) For $y=x_1x_2$ compute $\E[y\,x]$ and the matrix $\E[y
 (b) $\E[(x_1+x_1x_2)x_j]=1$ for $j=1$ and 0 otherwise.
 
 (c) Use the new labels $y\,x_1$, which can be computed once $e_1$ is known: $\E[y\,x_1\,x]=\E[(x_1^2+x_1^2x_2)x]=e_2$. So each direction is found by a linear step after the previous one. The function $x_1x_2$ alone needs a quadratic step at the start. An extra term in the label made the problem easier.
+:problem set6 | All samples at once | 2
+Skill: a spectral method instead of one sample per step. About 12 minutes.
+
+Let $y=\mathrm{He}_2(\ip{w_\ast}x)$ with $x\sim N(0,I_d)$. (a) Show that $\E[y\,(xx^T-I)]=2\,w_\ast w_\ast^T$. (b) You average $y_i(x_ix_i^T-I)$ over $n$ samples. The error matrix has a norm of the order $\sqrt{d/n}$ for $n\ge d$, up to logarithms. How many samples does the top eigenvector need? (c) Compare with the entry for $k_\ast=2$ in [[fr-index-t2]].
+:hint Choose coordinates with $w_\ast=e_1$ and use $\E[\mathrm{He}_2(Z)Z^2]=2$.
+:sol
+(a) With $w_\ast=e_1$, $y=x_1^2-1$. The entry $(1,1)$ is $\E(x_1^2-1)^2=2$. For $j\gt1$ the entry $(j,j)$ is $\E(x_1^2-1)\,\E(x_j^2-1)=0$, and the other entries vanish because some coordinate appears with an odd power.
+
+(b) The gap is 2, so by Davis-Kahan the error must be small compared with 2: $n$ of the order $d$, up to logarithms.
+
+(c) The theorem gives $d\log d$ for online gradient descent. Here the orders agree up to logarithms. For larger exponents methods that use all samples at once can be much better than one sample per step, and comparing the two is an active topic.

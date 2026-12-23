@@ -52,3 +52,13 @@ A model has only 100 modes, with $\lambda_k=k^{-1.5}$ and $s_k=k^{-1.75}$. (a) W
 (b) The last mode is learned when $2\lambda_{100}t$ is about 1, that is for $t$ of the order $500$. After that the loss falls exponentially, like $e^{-0.002t}$, because a sum of finitely many exponentials is dominated by the slowest one.
 
 (c) The law $t^{-0.5}$ at $t=300$ needs modes with $2\lambda_kt\approx1$, so $k^{1.5}\approx600$ and $k\approx71$. A power law over a certain range is evidence for a spread of time scales over this range, and for nothing beyond it.
+:problem set6 | Seeing a floor before you reach it | 2
+Skill: using the local slope on logarithmic axes. About 14 minutes.
+
+A loss follows $r(t)=At^{-\beta}+B$ with an unknown floor $B$. (a) Show that the local exponent $-\dfrac{d\log r}{d\log t}$ equals $\beta\big(1-\tfrac Br\big)$. (b) At the loss $0.3$ the measured slope is $0.333$, at the loss $0.2$ it is $0.25$. Find $\beta$ and $B$. (c) What does a slope that slowly flattens tell you, and what else could cause it?
+:sol
+(a) $\dfrac{dr}{d\log t}=-\beta At^{-\beta}=-\beta(r-B)$. Divide by $r$.
+
+(b) $\beta(1-\tfrac B{0.3})=\tfrac13$ and $\beta(1-\tfrac B{0.2})=\tfrac14$. Multiply by $0.3$ and $0.2$: $\beta(0.3-B)=0.1$ and $\beta(0.2-B)=0.05$. Subtract: $0.1\beta=0.05$, so $\beta=0.5$ and $B=0.1$.
+
+(c) A floor makes the slope a linear function of $\tfrac1r$, and this can be tested with three or more points. But a slope also flattens when the model has run out of modes that it can represent, or when a different process with a smaller exponent takes over. A plot of the slope is more sensitive than a plot of the loss.

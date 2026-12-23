@@ -55,3 +55,23 @@ A network is trained by full gradient descent with $\eta=0.02$. The largest Hess
 (b) The first is supported: the values stay within a few percent of the threshold. The second is refuted: with a fixed quadratic the eigenvalue could not change at all, and above 100 the loss would grow without bound. The third is a prediction, not an observation. It is plausible because of similar experiments in the literature, but this run cannot show it.
 
 (c) Repeat the run with $\eta=0.01$ from the same start and measure the eigenvalue. One should also repeat it with other starts, because a single run cannot separate the effect of $\eta$ from chance.
+:problem set6 | Which minima survive? | 2
+Skill: combining a stability limit with a curve of minima. About 14 minutes.
+
+The loss $L(u,v)=\tfrac12(uv-1)^2$ has the minima $uv=1$ with the largest curvature $u^2+v^2$ ([[dl-curv-hessian|Module 54]]). Gradient descent runs with $\eta=0.4$. (a) What is the stability threshold? (b) Which minima $(u,\tfrac1u)$ with $u\gt0$ can be limits of the iteration, except by accident? (c) A run approaches the minimum $(3,\tfrac13)$. What happens?
+:sol
+(a) $\tfrac2{0.4}=5$.
+
+(b) With $t=u^2$ the condition is $t+\tfrac1t\le5$, that is $t$ between $\tfrac{5\pm\sqrt{21}}2$, so $0.209\le u^2\le4.79$ and $0.457\le u\le2.19$.
+
+(c) The curvature is $9.11$, above the threshold. The error across the valley is multiplied by $1-0.4\cdot9.11=-2.6$ in each step and grows. The swings move $u$ and $v$ closer to each other, and the run ends at a flatter minimum. All minima describe the same function $uv=1$, so here the step size chooses among equivalent solutions.
+:problem set7 | Halving the step at the edge | 1
+Skill: using the balance equation of the orbit. About 12 minutes.
+
+Gradient descent with step $\eta\gt2$ on $f(x)=\log\cosh x$ has settled on the orbit $\pm a$ with $2a=\eta\tanh a$. (a) Now the step is halved once. Where is the next iterate? (b) Does this depend on the choice of $f$? (c) Why does the loss of a network usually drop sharply, but not to its minimum, when the learning rate is reduced?
+:sol
+(a) $a-\tfrac\eta2\tanh a=a-a=0$, exactly at the minimum.
+
+(b) No. On every orbit $\pm a$ of an even function $\eta f'(a)=2a$, so half a step from $a$ leads to 0.
+
+(c) The swinging part of the error disappears at once when the step is halved. But a network has many directions. Only those at the edge of stability were swinging, and the slow directions still have their old error. In addition, the noise of minibatches falls with the step, which gives a second sharp drop.

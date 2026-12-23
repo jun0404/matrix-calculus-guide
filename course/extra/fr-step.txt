@@ -54,3 +54,13 @@ The two best steps for curvatures in $[0.1,\,1]$ are $1.152$ and $4.314$ ([[fr-s
 (b) $(1-1.382)(1-5.177)=1.596$. The error grows by 60 percent in every cycle.
 
 (c) The second one. After ten cycles the error is multiplied by about 107, while in the first case it has fallen to $0.05$. A lower bound on the curvature that is too optimistic costs time. An upper bound that is too small costs convergence. Schedules with long steps need a safe value of $L$.
+:problem set6 | Exact in finitely many steps | 1
+Skill: choosing steps from known curvatures. About 10 minutes.
+
+A quadratic function has only the curvatures 1, 10 and 100. (a) Find three steps after which gradient descent reaches the minimum from every start. (b) In which order would you use them on a computer? Compare the largest factor by which the error in the direction of curvature 100 grows on the way. (c) Why is this not a practical method?
+:sol
+(a) The steps $1$, $0.1$ and $0.01$. The error in the direction with curvature $\lambda$ is multiplied by $(1-\lambda)(1-\tfrac\lambda{10})(1-\tfrac\lambda{100})$, and one factor is 0 for each $\lambda$.
+
+(b) Short steps first: $0.01$, $0.1$, $1$. The first step sets the direction 100 to exactly 0. In the opposite order this direction is multiplied by $-99$ and then by $-9$, so by 891, before the last step removes it, and rounding errors are magnified in the same way.
+
+(c) One needs all curvatures exactly, and a large problem has millions of different ones. The best schedules for an interval of curvatures are a compromise that needs only the two ends.

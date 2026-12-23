@@ -1,0 +1,65 @@
+# fr-slt 86
+=== problems | Problems with solutions
+What a singular model costs, volumes by scaling, a product of three parameters, the role of the prior, and the moment at which a more complicated solution wins.
+:problem set1 | The bill for two parameters | 1
+Skill: comparing a regular and a singular penalty. About 10 minutes.
+
+Two models with two parameters fit the data equally well. The first is regular, the second has $K(a,b)=(ab)^2$ near the truth. Use [[fr-slt-o-evid]] without the bounded term. (a) Compute $\lambda\log n-(m-1)\log\log n$ for both and $n=1000$. (b) Which model has the larger evidence, and by which factor? (c) What would a count of parameters say?
+:sol
+(a) Regular: $\lambda=1$, $m=1$, so $\log1000=6.91$. Singular: $\lambda=\tfrac12$, $m=2$, so $3.45-1.93=1.52$.
+
+(b) The singular one, by a factor of about $e^{5.4}\approx220$, up to the bounded term that we dropped.
+
+(c) The usual criterion charges $\tfrac d2\log n$ for both and sees no difference. In the singular model a whole cross of parameters, $a=0$ or $b=0$, gives the correct function, so much more of the prior volume lies near the truth.
+:problem set2 | Volumes by scaling | 2
+Skill: a change of variables instead of an integral. About 14 minutes.
+
+(a) Find the learning coefficient of $K(a,b)=a^2+b^4$. (b) Do the same for $K(w)=\sum_{i=1}^dw_i^{2k_i}$ with integers $k_i\ge1$. (c) Which directions are cheap, those with a small or those with a large $k_i$?
+:hint Substitute $a=\eps^{1/2}a'$ and $b=\eps^{1/4}b'$.
+:sol
+(a) With the substitution $K\le\eps$ becomes $a'^2+b'^4\le1$, a fixed region with a finite volume $c$. So $V(\eps)=c\,\eps^{1/2+1/4}$ for small $\eps$, and $\lambda=\tfrac34$, $m=1$.
+
+(b) In the same way $V(\eps)=c\,\eps^{\sum1/(2k_i)}$, so $\lambda=\sum_i\tfrac1{2k_i}$. For all $k_i=1$ this is $\tfrac d2$.
+
+(c) Those with a large $k_i$. The loss is flat along them, so the parameter need not be known precisely. A parameter costs the number of digits that the data force on it.
+:problem set3 | Three factors | 2
+Skill: turning a volume into a probability. About 16 minutes.
+
+Let $K(a,b,c)=(abc)^2$ on $[-1,1]^3$ with $0\lt\eps\lt1$. (a) Let $a$ be uniform on $[-1,1]$. Show that $-\log|a|$ has an exponential law with mean 1. (b) Deduce $V(\eps)=8\sqrt\eps\,\big(1+s+\tfrac{s^2}2\big)$ with $s=\tfrac12\log\tfrac1\eps$. (c) Read off $\lambda$ and $m$, and compare with [[fr-slt-o-ab]]. What do you expect for $N$ factors?
+:hint A sum of three independent exponential variables exceeds $s$ exactly when a Poisson process has at most 2 events up to time $s$.
+:sol
+(a) $P(-\log|a|\gt u)=P(|a|\lt e^{-u})=e^{-u}$.
+
+(b) $(abc)^2\le\eps$ means that the sum of the three variables is at least $s$. By the hint its probability is $e^{-s}\big(1+s+\tfrac{s^2}2\big)$, and $e^{-s}=\sqrt\eps$. Multiply by the volume 8 of the cube.
+
+(c) $\lambda=\tfrac12$ and $m=3$. For two factors the same argument gives $4\sqrt\eps(1+s)$, the formula of the theorem. For $N$ factors $\lambda=\tfrac12$ and $m=N$. Depth does not increase the learning coefficient of this model, it only adds logarithms.
+:problem set4 | The coefficient belongs to the prior as well | 2
+Skill: changing the parameterization. About 12 minutes.
+
+The model has one parameter $a\in[-1,1]$ with $K=a^2$. (a) Find $\lambda$ for the uniform prior on $a$. (b) A programmer writes $a=u^3$ and uses the uniform prior on $u\in[-1,1]$. Find $\lambda$. (c) The set of functions is the same. Why does the answer change, and for which changes of parameters does it not?
+:sol
+(a) $V(\eps)=2\sqrt\eps$, so $\lambda=\tfrac12$.
+
+(b) $u^6\le\eps$ gives $V(\eps)=2\eps^{1/6}$, so $\lambda=\tfrac16$.
+
+(c) The uniform law of $u$ puts much more mass near $a=0$: its density in $a$ is proportional to $|a|^{-2/3}$. If the change of parameters and its inverse are smooth, the densities differ by a factor between two positive constants, and $\lambda$ stays the same. Here the inverse $u=a^{1/3}$ is not smooth at 0. The learning coefficient measures a model together with a prior.
+:problem set5 | When does the complicated solution win? | 1
+Skill: comparing two free energies. About 12 minutes.
+
+Near one region of parameters the model has the excess loss $0.02$ per data point and the learning coefficient $1$. Near another it has the excess loss 0 and the coefficient $5$. (a) Write the free energies without bounded terms. (b) For which $n$ do they agree? (c) What does Bayesian learning do as $n$ grows? What does this suggest, and what does it not prove, about the sudden changes seen during the training of networks?
+:sol
+(a) $0.02\,n+\log n$ and $5\log n$.
+
+(b) $0.02\,n=4\log n$, so $n=200\log n$, with the solution $n\approx1456$.
+
+(c) For small samples the posterior sits in the first region, for large samples in the second, and the change is abrupt on the scale of $n$. Networks trained by gradient descent also show sudden improvements. But their time variable is the number of steps, not the number of data, and gradient descent does not sample the posterior. The analogy is a hypothesis that must be tested, for example by estimating the coefficient along the training.
+:problem set6 | Measuring the coefficient by sampling | 3
+Skill: finding the law of the loss under a tempered posterior. About 18 minutes.
+
+Draw $w$ from the density proportional to $e^{-nK(w)}$ on $W$. (a) Suppose $V(\eps)=c\,\eps^\lambda$ for all $\eps\in[0,1]$ and $K\le1$ on $W$. Show that for large $n$ the variable $nK(w)$ has nearly the gamma density $\tfrac{u^{\lambda-1}e^{-u}}{\Gamma(\lambda)}$, and deduce $\E[nK(w)]\to\lambda$. (b) Check this for $K(w)=w^2$ on the line. (c) How would you use (a) to estimate $\lambda$ for a trained network, and what are two weak points of the method?
+:sol
+(a) The law of $K$ under the uniform law on $W$ has the distribution function $\eps^\lambda$ on $[0,1]$, so the density $\lambda\eps^{\lambda-1}$. With the factor $e^{-n\eps}$ and $u=n\eps$ the density of $u$ on $[0,n]$ is proportional to $u^{\lambda-1}e^{-u}$. For large $n$ the cut at $n$ does not matter. The mean of the gamma law is $\lambda$.
+
+(b) $e^{-nw^2}$ is the normal law with the variance $\tfrac1{2n}$, so $\E[nw^2]=\tfrac12=\lambda$.
+
+(c) Run a Langevin sampler near the trained parameter with the density $e^{-n\beta(L_n(w)-L_n(w_0))}$ and average $n\beta(L_n(w)-L_n(w_0))$. Weak points: the sampler must explore the set of good parameters, which can have a complicated shape. And one must hold it near $w_0$ by an extra term whose strength influences the result. With logarithmic factors in $V$ the convergence in (a) is also very slow, with an error of the order $\tfrac1{\log n}$.

@@ -1,0 +1,79 @@
+# fr-synth 90
+=== problems | Problems with solutions
+Four short exercises that train the parts of the report separately. The rubric is in the opening section.
+:note Three common ways to lose points
+A numerical check without an error bar. A counterexample that violates two conditions at once, so that nobody knows which one matters. A follow-up of the form "extend to deep networks", which no result could refute.
+:problem set1 | Two papers, two penalties | 1
+Skill: translating conventions. About 12 minutes.
+
+Paper A minimizes $\tfrac1{2n}\norm{y-X\theta}^2+\tfrac\lambda2\norm\theta^2$ and reports the best penalty $\lambda=\tfrac{\sigma^2d}{n\,r^2}$ for $\norm\theta=r$. Paper B minimizes $\norm{y-X\theta}^2+\Lambda\norm\theta^2$ and reports $\Lambda=\tfrac{\sigma^2}{\tau^2}$ for the prior $\theta\sim N(0,\tau^2I_d)$. (a) Express $\Lambda$ by $\lambda$. (b) Do the results agree? (c) A third paper reports "the best penalty is $\tfrac{\sigma^2}{r^2}$". Under which conventions could it be right?
+:sol
+(a) Multiply the first objective by $2n$: $\norm{y-X\theta}^2+n\lambda\norm\theta^2$. So $\Lambda=n\lambda$.
+
+(b) Paper A gives $\Lambda=\tfrac{\sigma^2d}{r^2}$. Under the prior of B, $r^2\approx d\tau^2$ in high dimension, so $\tfrac{\sigma^2d}{r^2}\approx\tfrac{\sigma^2}{\tau^2}$. They agree.
+
+(c) If $r^2$ denotes the mean square of one coordinate, or if the inputs are scaled by $\tfrac1{\sqrt d}$. Before two papers are said to disagree, write down the objective, the scaling of the inputs and the meaning of every norm.
+:problem set2 | How many repetitions? | 2
+Skill: planning a numerical check. About 14 minutes.
+
+You want to check $\E\norm{\hat\theta-\theta^\star}^2=\tfrac{\sigma^2d}{n-d-1}$ for $n=50$, $d=20$ and $\sigma=1$. (a) What is the predicted value? (b) A pilot run with 1000 repetitions shows a standard deviation of about $0.30$ for a single repetition. How many repetitions do you need for a standard error of one percent of the value? (c) Your average is $0.683$ with the standard error $0.007$. Is the formula refuted? (d) How would you detect that the formula is really the limit $\tfrac{\gamma}{1-\gamma}$?
+:sol
+(a) $\tfrac{20}{29}\approx0.690$.
+
+(b) The target is $0.0069$, so $\big(\tfrac{0.30}{0.0069}\big)^2\approx1900$ repetitions.
+
+(c) No. The difference is one standard error.
+
+(d) $\tfrac{0.4}{0.6}=0.667$ differs from $0.690$ by $0.023$. With a standard error of $0.007$ the two are three standard errors apart, just enough. A check should be planned so that it could distinguish the claim from its closest competitor.
+:problem set3 | Remove one condition | 2
+Skill: isolating the effect of one assumption. About 15 minutes.
+
+For $y_i=\theta x_i+\eps_i$ on the line with $x_i\sim N(0,1)$ and noise of variance 1 that is independent of $x_i$, the error of least squares is about $\tfrac1n$. (a) Now let $\eps_i=x_iz_i$ with independent standard normal $z_i$. Verify that the mean, the variance of $\eps_i$ and the uncorrelatedness of $\eps_i$ and $x_i$ are unchanged. (b) Show that $n\,\E(\hat\theta-\theta)^2$ tends to 3 instead of 1. (c) Which word in the original statement has been removed? Which standard error would a program report?
+:hint $\hat\theta-\theta=\dfrac{\sum x_i\eps_i}{\sum x_i^2}$, and $\E x^4=3$.
+:sol
+(a) $\E\eps=0$, $\Var\eps=\E x^2\,\E z^2=1$, and $\E[x\eps]=\E x^2\,\E z=0$.
+
+(b) $\hat\theta-\theta=\tfrac{\sum x_i^2z_i}{\sum x_i^2}$. Given the $x_i$ its variance is $\tfrac{\sum x_i^4}{(\sum x_i^2)^2}\approx\tfrac{3n}{n^2}$ by the law of large numbers.
+
+(c) "Independent". Being uncorrelated is not enough. The usual formula reports $\tfrac1{\sqrt n}$, too small by the factor $\sqrt3$, so a nominal 95 percent interval covers only about 74 percent. The sandwich formula of [[st-asym]] repairs it.
+:problem set4 | A follow-up that can fail | 1
+Skill: writing a hypothesis with a refuting result. About 12 minutes.
+
+Rewrite each idea so that a result could refute it. (a) "Our bound should also be useful for deep networks." (b) "The method is robust to heavy tails." (c) "The transition becomes sharper in high dimension."
+:sol
+Possible answers.
+
+(a) "For networks of width 1000 and depths 2 to 10 trained on data set D, the ratio of the measured gap to our bound stays between $0.1$ and $1$. A ratio below $0.1$ at any depth refutes the claim that the bound is useful."
+
+(b) "With $t$ distributed noise with 3 degrees of freedom the error at $n=10^4$ is at most 20 percent larger than with normal noise of the same variance. More than 20 percent in the mean of 1000 repetitions refutes it."
+
+(c) "The width of the window in which the success rate rises from 10 to 90 percent falls like $d^{-1/2}$. A fitted exponent whose confidence interval excludes $-\tfrac12$ refutes it."
+
+In each case the systems, the quantity, the threshold and the number of repetitions are fixed before the experiment.
+:problem set5 | Which hypothesis does which work? | 2
+Skill: reading a theorem backwards. About 14 minutes.
+
+The theorem $\E\norm{\hat\theta-\theta^\star}^2=\tfrac{\sigma^2d}{n-d-1}$ assumes (1) $y=X\theta^\star+\eps$, (2) $\E\eps=0$, (3) $\Cov(\eps)=\sigma^2I$, (4) $\eps$ independent of $X$, (5) independent $N(0,1)$ entries of $X$, (6) $n\gt d+1$. For each say where the proof uses it and what happens to the statement without it.
+:sol
+(1) $\hat\theta-\theta^\star=(X^TX)^{-1}X^T\eps$. Without a linear truth an additional error appears that does not vanish with $n$.
+
+(2) The estimate is unbiased given $X$. A constant shift of the noise adds a bias, unless the model has an intercept.
+
+(3) and (4) Given $X$, $\E\norm{\hat\theta-\theta^\star}^2=\sigma^2\tr(X^TX)^{-1}$. With other covariances the trace becomes a sandwich formula, as in the third problem.
+
+(5) $\E(X^TX)^{-1}=\tfrac1{n-d-1}I$ is a fact about Gaussian matrices. Without it the exact formula is lost. The limit may survive for independent entries, and it fails for the design of [[fr-synth-o-onehot]].
+
+(6) The mean of the inverse is infinite for $n=d$ and $n=d+1$, although $\hat\theta$ exists.
+
+**A useful habit.** A hypothesis that is used nowhere is a hint that the theorem can be improved, or that the proof has a gap.
+:problem set6 | An error bar for a ratio | 1
+Skill: propagating uncertainty to the number that is reported. About 12 minutes.
+
+Method A has the measured risk $0.50\pm0.01$, method B $0.40\pm0.01$ (standard errors, independent runs). A report says "A is 25 percent worse". (a) Give the standard error of the ratio. (b) Is the difference real? (c) Both methods were run on the same 100 data sets. How would you compute the standard error of the difference then, and why is it usually smaller?
+:hint For small errors the relative variances of a quotient add up.
+:sol
+(a) The relative errors are $0.02$ and $0.025$, so the ratio is $1.25\cdot(1\pm\sqrt{0.02^2+0.025^2})=1.25\pm0.04$.
+
+(b) The difference is $0.10$ with the standard error $0.014$, seven standard errors. It is real for this data law.
+
+(c) Take the 100 differences, one per data set, and compute their standard error. Hard data sets are hard for both methods, so this common variation cancels in the differences. A comparison should use the same random data for both methods.

@@ -52,3 +52,13 @@ You may treat a patient at the cost $c\in(0,1)$. An untreated patient with the d
 (b) With the forecast she treats the first group and pays $0.7$, and in the second she pays $0.4$ on average. The mean is $0.55$. With the true risks she treats nobody and pays $\tfrac12(0.6+0.4)=0.5$.
 
 (c) $\tfrac12(0.7+0.1)=0.4$. The exaggerated forecast leads to a worse decision and to a wrong expectation. A calibrated forecast gives the right expectation for every $c$, even if it is not the best possible forecast. Theorem 83.4 is a far-reaching version of this fact.
+:problem set6 | A perfect forecaster looks imperfect | 1
+Skill: separating calibration error from chance. About 12 minutes.
+
+A forecaster announces the true probability each day. She uses ten different values, each on 25 days. (a) For a value with true probability $\tfrac12$ the mean of $\big|\sum(y_t-\tfrac12)\big|$ over 25 days is about 2. Explain the size. (b) What is roughly the measured calibration error $\mathrm{Cal}_T$ after 250 days, if all ten values behave like this? (c) A competitor has $\mathrm{Cal}_T=23$. Is she worse?
+:sol
+(a) The sum has the standard deviation $\sqrt{25\cdot\tfrac14}=2.5$, and the mean of the absolute value of a normal variable is $0.8$ standard deviations.
+
+(b) About 20, or $0.08$ per day, although the forecasts are perfect.
+
+(c) Not on this evidence. The sum of ten independent absolute values has a standard deviation of about $\sqrt{10}\cdot1.5\approx4.7$, so 23 is well inside the range of chance. The measured error of a perfect forecaster grows like $\sqrt T$ for a fixed set of values. Only an error of larger order shows a lack of calibration.
