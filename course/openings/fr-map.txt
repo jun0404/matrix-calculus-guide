@@ -1,0 +1,38 @@
+# fr-map 72.0
+heading: The objects of this part: rates, quantifiers, and one problem solved completely
+A research theorem is a sentence with several quantities in it, and most misreadings come from their order. This section fixes the notation for rates, defines the best possible risk of a problem, and then solves one problem completely, so that the words "upper bound", "lower bound", "matching" and "exact constant" have an example behind them. It uses only results of earlier parts. It is a course derivation.
+:def rate | Notation for rates
+For positive sequences, $a_n\lesssim b_n$ means that there is a constant $C$ with $a_n\le Cb_n$ for all $n$, and $a_n\asymp b_n$ means $a_n\lesssim b_n$ and $b_n\lesssim a_n$. $a_n\sim b_n$ means $a_n/b_n\to1$. A constant is **universal** if it does not depend on anything in the problem, in particular not on the dimension.
+:text
+**Three questions for every rate.** What does the constant depend on? Which quantity tends to infinity, and what is held fixed? Is the statement about a mean, or does it hold with probability at least $1-\delta$? "$\norm{\hat\theta-\theta}^2\lesssim d/n$" with a constant that depends on $d$ says nothing about large $d$.
+:ex order | The order of the quantifiers
+Let $\hat\theta_n$ be an estimator. "For every $\theta$ the error tends to 0 at the rate $1/n$" allows a constant $C(\theta)$ without a bound. "The error is at most $C/n$ for all $\theta$ and $n$" does not. For $C(\theta)=e^{|\theta|}$ the first holds and the second fails.
+:def minimax | Minimax risk
+Let $\{P_\theta:\theta\in\Theta\}$ be a model and $L(\theta,a)\ge0$ a loss. The **minimax risk** is
+$$R^\star=\inf_{\hat\theta}\ \sup_{\theta\in\Theta}\ \E_\theta L(\theta,\hat\theta(X)),$$
+where the infimum is over all estimators. An **upper bound** for $R^\star$ is proved by one estimator, for all $\theta$. A **lower bound** must hold for all estimators, and it may use a few well chosen $\theta$.
+:prop twopoint | A lower bound from two parameters
+Let $\theta_0,\theta_1\in\R$ with $|\theta_1-\theta_0|=2\delta$ and $L(\theta,a)=(a-\theta)^2$. Then for every estimator
+$$\max_{j=0,1}\E_{\theta_j}(\hat\theta-\theta_j)^2\ge\frac{\delta^2}2\big(1-\mathrm{TV}(P_{\theta_0},P_{\theta_1})\big).$$
+:proof
+Turn the estimator into a test: decide for the parameter that is closer to $\hat\theta$. If the test is wrong under $\theta_j$, then $|\hat\theta-\theta_j|\ge\delta$. So the maximum is at least the average of the two risks, which is at least $\tfrac{\delta^2}2$ times the sum of the two error probabilities. That sum is at least $1-\mathrm{TV}$ by [[st-test-o-trade]].
+:thm mean | The mean of a Gaussian: the rate
+Let $X_1,\dots,X_n$ be independent with law $N(\theta,\sigma^2)$, $\theta\in\R$ unknown. The minimax risk for the squared loss satisfies $0.075\,\frac{\sigma^2}n\le R^\star\le\frac{\sigma^2}n$.
+:proof
+**Upper bound.** The average $\bar X$ has risk $\sigma^2/n$ for every $\theta$. **Lower bound.** Take $\theta=\pm\delta$. The joint law is $N(\pm\delta\mathbf 1,\sigma^2I)$. Rotate the coordinates so that the first axis is $\mathbf 1/\sqrt n$. The two laws then differ only in the first coordinate, $N(\pm\sqrt n\,\delta,\sigma^2)$. For two Gaussian laws on the line with means $2m$ apart, $\mathrm{TV}=P(|\sigma Z|\le m)\le\frac{2m}{\sigma\sqrt{2\pi}}$. With $m=\sqrt n\,\delta$ and $\delta=\frac\sigma{2\sqrt n}$ this is at most $\frac1{\sqrt{2\pi}}<0.4$. The proposition gives $R^\star\ge\frac{\sigma^2}{8n}\cdot0.6$.
+:text
+The two bounds **match in the rate**: both are of order $\sigma^2/n$. They do not match in the constant. A better lower bound closes the gap.
+:prop bayeslow | A lower bound from a prior
+For every law $\pi$ on $\Theta$, $R^\star\ge\inf_{\hat\theta}\int\E_\theta L(\theta,\hat\theta)\,\pi(d\theta)$.
+:proof
+A supremum is at least an average, for every fixed estimator. Take the infimum on both sides.
+:thm exact | The exact constant
+In the Gaussian mean problem $R^\star=\frac{\sigma^2}n$.
+:proof
+Let $\pi=N(0,\tau^2)$. Under squared loss the best estimator for the average risk is the posterior mean ([[mp-cond-best]]), and its risk is the posterior variance $\big(\tfrac1{\tau^2}+\tfrac n{\sigma^2}\big)^{-1}$, which does not depend on the data. By [[.bayeslow]] $R^\star\ge\big(\tfrac1{\tau^2}+\tfrac n{\sigma^2}\big)^{-1}$ for every $\tau$. Let $\tau\to\infty$.
+:text
+**What the example teaches about papers.** The first lower bound needs two parameters and one line of calculation, and it gives the rate. The second needs the right prior and gives the constant. A paper that reports "optimal up to constants" has done the first, one that reports a "sharp" or "exact" risk has done the second. When $\Theta$ is restricted, for example to $|\theta|\le1$, the second argument fails, because the prior must live on $\Theta$, and the minimax risk is really smaller than $\sigma^2/n$ for small $n$.
+:def evidence | Kinds of evidence
+This part separates five kinds of statement. A **theorem** has a proof that can be checked. A **conjecture** is a precise statement without a proof. A **heuristic** is a calculation with a step that is not justified. An **empirical finding** is a measurement on stated systems. A **claim read in an abstract** is none of these until the paper has been read.
+:check A paper proves $\E\norm{\hat\theta-\theta}^2\le C_d/n$ and calls the rate optimal. What must be checked before the result is used for $d=n/2$?
+:answer How $C_d$ grows with $d$. For the Gaussian mean in $\R^d$ it is $d\sigma^2$, and for $d=n/2$ the bound does not tend to 0. The statement is a theorem for fixed $d$ only.

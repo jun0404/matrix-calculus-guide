@@ -16,8 +16,8 @@ Let $\eta=M(\theta_0)-\sup_{\norm{\theta-\theta_0}\ge\eps}M(\theta)>0$. On the e
 $$M(\hat\theta_n)>M_n(\hat\theta_n)-\tfrac\eta2\ge M_n(\theta_0)-\tfrac\eta2>M(\theta_0)-\eta,$$
 so $\norm{\hat\theta_n-\theta_0}<\eps$. The probability of the event tends to 1.
 :prop ulln | A uniform law of large numbers
-Let $\Theta$ be compact, let $\theta\mapsto m(x,\theta)$ be continuous for every $x$, and let $\E\sup_\theta|m(x,\theta)|<\infty$. If the law of large numbers holds for integrable i.i.d. variables, then (a) holds.
+Let $\Theta$ be compact, let $\theta\mapsto m(x,\theta)$ be continuous for every $x$, and let $\E\sup_\theta|m(x,\theta)|<\infty$. Then (a) holds.
 :proof
-Let $w_\delta(x)=\sup_{\norm{\theta-\theta'}\le\delta}|m(x,\theta)-m(x,\theta')|$. It tends to 0 as $\delta\to0$ for every $x$, since a continuous function on a compact set is uniformly continuous, and it is dominated by $2\sup_\theta|m|$. So $\E w_\delta\to0$. Cover $\Theta$ by finitely many balls of radius $\delta$ with centers $\theta_j$. Then $\sup_\theta|M_n-M|\le\max_j|M_n(\theta_j)-M(\theta_j)|+\tfrac1n\sum_iw_\delta(x_i)+\E w_\delta$. As $n\to\infty$ the right side tends to $2\E w_\delta$ in probability.
+Let $w_\delta(x)=\sup_{\norm{\theta-\theta'}\le\delta}|m(x,\theta)-m(x,\theta')|$. It tends to 0 as $\delta\to0$ for every $x$, since a continuous function on a compact set is uniformly continuous, and it is dominated by $2\sup_\theta|m|$. So $\E w_\delta\to0$. Cover $\Theta$ by finitely many balls of radius $\delta$ with centers $\theta_j$. Then $\sup_\theta|M_n-M|\le\max_j|M_n(\theta_j)-M(\theta_j)|+\tfrac1n\sum_iw_\delta(x_i)+\E w_\delta$. By the law of large numbers for integrable variables ([[mp-lln-kolm]]) the right side tends to $2\E w_\delta$ almost surely as $n\to\infty$, and $\delta$ is arbitrary.
 :check The median of the data solves which estimating equation?
 :answer $\Psi_n(\theta)=\tfrac1n\sum_i\operatorname{sign}(x_i-\theta)=0$, up to a jump. It is the M-estimator for $m(x,\theta)=-|x-\theta|$ ([[mp-integral-p6]]).

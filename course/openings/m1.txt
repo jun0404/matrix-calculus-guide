@@ -1,6 +1,6 @@
 # m1 4.0
 heading: The objects of this module: linear maps, small remainders and the differential
-Linearization replaces a function near one point by a straight one. To say this exactly we need two objects: a linear map, and a remainder that is negligible against the size of the change. Both are defined here from scratch, and the differential is built from them.
+Linearization replaces a function near one point by a straight one. To say this exactly we need two objects: a linear map, and a remainder that is negligible against the size of the change. [[m0-o-derivative]] named both. This section studies each of them alone, collects the rules for remainders that every later computation uses, and builds the differential from them.
 :def linmap | Linear map
 A map $L:\R^n\to\R^m$ is **linear** if $L[u+v]=L[u]+L[v]$ and $L[cu]=c\,L[u]$ for all $u,v\in\R^n$ and $c\in\R$. Square brackets around the input remind us that the map is linear in it.
 :prop matrix | A linear map is a matrix

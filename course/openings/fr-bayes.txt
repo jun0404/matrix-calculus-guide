@@ -1,0 +1,33 @@
+# fr-bayes 89.0
+heading: The objects of this module: contraction, coverage, and two cases that can be computed
+The open problems below ask whether a posterior law behaves well when the data come from one fixed parameter. This section defines "behaves well" in two ways and settles both questions in simple models: finitely many parameters, and a Gaussian mean in many dimensions. The second case already shows how a credible set can fail completely. Everything here is a course derivation.
+:def contr | Contraction rate
+Let $\Pi(\cdot\mid X)$ be the posterior for a prior $\Pi$ and data $X=X^{(n)}$ with law $P_{\theta_0}$. The posterior **contracts at the rate $\eps_n$** at $\theta_0$ if $\E_{\theta_0}\Pi\big(\norm{\theta-\theta_0}>M_n\eps_n\mid X\big)\to0$ for every sequence $M_n\to\infty$. It is **consistent** at $\theta_0$ if this holds with some $\eps_n\to0$.
+:def cover | Coverage of a credible set
+Let $C(X)$ be a set with posterior probability $1-\alpha$. Its **frequentist coverage** at $\theta_0$ is $P_{\theta_0}(\theta_0\in C(X))$.
+:thm finite | Finitely many parameters
+Let $\Theta=\{\theta_0,\dots,\theta_m\}$ with prior weights $\pi_j>0$, let $X_1,X_2,\dots$ be independent with density $p_{\theta_0}$, and let the densities differ, with $\E_{\theta_0}|\log\frac{p_{\theta_j}}{p_{\theta_0}}(X_1)|<\infty$. Then almost surely the posterior probability of $\theta_0$ tends to 1, and $\tfrac1n\log\Pi(\theta_j\mid X)\to-\KL(P_{\theta_0}\|P_{\theta_j})$ for $j\ge1$.
+:proof
+By Bayes' rule $\frac{\Pi(\theta_j\mid X)}{\Pi(\theta_0\mid X)}=\frac{\pi_j}{\pi_0}\exp\Big(\sum_{i\le n}\log\frac{p_{\theta_j}(X_i)}{p_{\theta_0}(X_i)}\Big)$. By the strong law ([[mp-lln-kolm]]) the exponent divided by $n$ tends to $-\KL(P_{\theta_0}\|P_{\theta_j})$ almost surely, a negative number by [[mp-change-gibbs]]. So each ratio tends to 0 at this exponential rate. There are finitely many, and the probabilities add up to 1, so $\Pi(\theta_0\mid X)\to1$.
+:text
+The proof shows what a general theory must add. With infinitely many parameters the prior may give no mass to $\theta_0$ itself, and infinitely many small ratios can add up to something large. The first is repaired by a condition on the prior mass near $\theta_0$, the second by a condition on the size of $\Theta$.
+:prop one | One Gaussian mean
+Let $\bar X\sim N(\theta_0,\tfrac1n)$ and $\theta\sim N(0,\tau^2)$. The posterior is $N(w\bar X,\tfrac wn)$ with $w=\frac{n\tau^2}{1+n\tau^2}$. It contracts at the rate $n^{-1/2}$ at every $\theta_0$, and the credible interval $w\bar X\pm z\sqrt{w/n}$ with $P(|Z|\le z)=1-\alpha$ has coverage tending to $1-\alpha$.
+:proof
+The posterior is [[et-bayes-o-post]] with one observation of noise variance $\tfrac1n$. For the rate use Markov's inequality: $\E_{\theta_0}\int(\theta-\theta_0)^2\,d\Pi(\theta\mid X)=\tfrac wn+\E(w\bar X-\theta_0)^2=\tfrac wn+\tfrac{w^2}n+(1-w)^2\theta_0^2$, and $1-w\le\tfrac1{n\tau^2}$, so this is at most $\tfrac Cn$ with $C$ depending on $\theta_0$ and $\tau$. For the coverage, $\sqrt{\tfrac nw}(w\bar X-\theta_0)=\sqrt w\,\sqrt n(\bar X-\theta_0)-\sqrt{\tfrac nw}(1-w)\theta_0$. The first term is $\sqrt w$ times a standard normal variable, the second tends to 0, and $w\to1$.
+:text
+In one dimension the prior is forgotten. In many dimensions this is no longer true, even when every coordinate is observed equally well.
+:thm many | A credible ball can miss almost surely
+For each $d$ let $X\sim N(\theta_0,I_d)$ with the prior $\theta\sim N(0,\tau^2I_d)$, let $w=\frac{\tau^2}{1+\tau^2}$, and let $C(X)$ be the ball around the posterior mean $wX$ with posterior probability $0.95$. Suppose $\tfrac1d\norm{\theta_0}^2\to c$ as $d\to\infty$. If $c>\tau^2$, the coverage of $C(X)$ tends to 0. If $c<\tau^2$, it tends to 1.
+:proof
+**The radius.** Under the posterior $\theta-wX\sim N(0,wI_d)$, so $\norm{\theta-wX}^2=w\,\chi^2_d$ in law. A $\chi^2_d$ variable has mean $d$ and variance $2d$, so by Chebyshev the squared radius $r_d^2$ satisfies $r_d^2/d\to w$.
+
+**The distance to the truth.** Write $X=\theta_0+Z$. Then $\norm{wX-\theta_0}^2=\norm{wZ-(1-w)\theta_0}^2$ has mean $w^2d+(1-w)^2\norm{\theta_0}^2$. Its variance is of order $d$, since $\norm Z^2$ has variance $2d$ and $\ip Z{\theta_0}$ has variance $\norm{\theta_0}^2$. By Chebyshev $\tfrac1d\norm{wX-\theta_0}^2\to w^2+(1-w)^2c$ in probability.
+
+**Comparison.** Since $\tau^2=\frac w{1-w}$, $w^2+(1-w)^2\tau^2=w^2+(1-w)w=w$. So the limit is larger than $w$ exactly when $c>\tau^2$, and then $P(\norm{wX-\theta_0}\le r_d)\to0$. For $c<\tau^2$ it tends to 1.
+:text
+**How to read this.** Averaged over the prior the coverage is exactly $0.95$ ([[st-int-o-avgcov]]), and this is no contradiction: under the prior $\tfrac1d\norm\theta^2\to\tau^2$, the borderline case. In high dimension a law puts its mass on a thin shell, and a parameter off the shell is treated wrongly with probability near 1. Coverage at every $\theta_0$ needs a prior whose scale is learned from the data, and proving that this works is one of the open directions below.
+:ex numbers | How fast it fails
+Let $\tau=1$, so $w=\tfrac12$, and $c=2$. The squared radius is about $\tfrac d2$ and the squared distance about $\tfrac d4+\tfrac d2=\tfrac{3d}4$. For $d=100$ these are $50$ and $75$, with standard deviations of about $7$ and $8$. A simulation with 40,000 samples gives a coverage of about 5 percent at $d=100$, and none of the samples is covered at $d=400$.
+:check In [[.many]] let the prior variance be $\tau^2=\tfrac1d\norm{\theta_0}^2$ exactly. What does the theorem say, and what does the calculation suggest?
+:answer It says nothing, since $c=\tau^2$ is excluded. The means agree, so the coverage has a limit strictly between 0 and 1 that is decided by the fluctuations of order $\sqrt d$.

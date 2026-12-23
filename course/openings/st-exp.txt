@@ -12,7 +12,7 @@ The family is **minimal** if no nontrivial combination of the statistics is cons
 :prop strict | Minimal means strictly convex and identifiable
 For a minimal family $A$ is strictly convex on $\Theta$, and different $\theta$ give different laws.
 :proof
-Equality in Hölder's inequality holds only if $f_0$ and $f_1$ are proportional almost everywhere, that is $\ip{\theta_1-\theta_0}{T(y)}$ is constant. Minimality forces $\theta_1=\theta_0$. If $\theta_0,\theta_1$ give the same density, then again $\ip{\theta_1-\theta_0}{T}$ is constant almost everywhere where $h>0$.
+Equality in Hölder's inequality holds only if $f_0$ and $f_1$ are proportional almost everywhere ([[mp-modes-holder]]), that is $\ip{\theta_1-\theta_0}{T(y)}$ is constant. Minimality forces $\theta_1=\theta_0$. If $\theta_0,\theta_1$ give the same density, then again $\ip{\theta_1-\theta_0}{T}$ is constant almost everywhere where $h>0$.
 :ex over | A family that is not minimal
 Categorical data on $\{1,\dots,K\}$ with $T(y)=e_y\in\R^K$ has $p_\theta(y)=\softmax(\theta)_y$. Since $\sum_iT_i(y)=1$, the family is not minimal: $\theta$ and $\theta+c\mathbf 1$ give the same law. Fixing $\theta_K=0$ makes it minimal.
 :def glm | Link function and linear predictor

@@ -17,7 +17,16 @@ PLAIN = {
     'appE': [('behind Parts I and III.', 'behind Parts II and IV.'), ('go with Part XII.', 'go with Part XIII.')],
     'dl-ntk': [('the reason Part X exists', 'the reason Part XII exists')],
     'et-gauss': [('Part X follows one program', 'Part XII follows one program'), ('the plan of Part X in', 'the plan of Part XII in')],
-    'fr-map': [('modules of Parts VI to X.', 'modules of Parts VIII to XII.')],
+    'fr-map': [('modules of Parts VI to X.', 'modules of Parts VIII to XII.'),
+               # the last column of the table of core tools and three headings kept the section numbers of an older draft
+               ('<td>All sections</td></tr>', '<td>All modules of this part</td></tr>'),
+               ('<td>9, 11</td></tr>', '<td><a class="ref" href="#fr-diff">77</a>, <a class="ref" href="#fr-icl">79</a></td></tr>'),
+               ('<td>5, 6, 9, 10</td></tr>', '<td><a class="ref" href="#fr-asym">73</a>, <a class="ref" href="#fr-gaps">74</a>, <a class="ref" href="#fr-diff">77</a>, <a class="ref" href="#fr-sample">78</a></td></tr>'),
+               ('<td>13, 15</td></tr>', '<td><a class="ref" href="#fr-eval">81</a>, <a class="ref" href="#fr-calib">83</a></td></tr>'),
+               ('<td>13</td></tr>', '<td><a class="ref" href="#fr-eval">81</a></td></tr>'),
+               ('<td>9, 10</td></tr>', '<td><a class="ref" href="#fr-diff">77</a>, <a class="ref" href="#fr-sample">78</a></td></tr>'),
+               ('<h4>3.1 Themes', '<h4>Themes'), ('<h4>3.2 arXiv', '<h4>arXiv'), ('<h4>3.3 Awards', '<h4>Awards')],
+    'fr-synth': [('<h4>22.1 What', '<h4>What'), ('<h4>22.2 Relative', '<h4>Relative'), ('<h4>22.3 Which', '<h4>Which')],
     'gen': [('all of Part VIII:', 'all of Part X:')],
     'intro': [
         ('start at Module 0 and continue.', 'start at <a class="ref" href="#br-proofs">Module B1</a> and follow the contents list.'),

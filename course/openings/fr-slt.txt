@@ -16,6 +16,6 @@ With the uniform prior on $W$ and $n$ data points in the idealized form $e^{-nK(
 :proof
 $e^{-nK(w)}=\int_0^\infty e^{-u}\mathbf 1_{\{nK(w)\le u\}}du$. Exchange the integrals by Tonelli. For the asymptotics insert the form of $V$: $V(u/n)\asymp n^{-\lambda}u^\lambda(\log\tfrac nu)^{m-1}$, and $\int_0^\infty e^{-u}u^\lambda du$ is finite. The range $u>\sqrt n$ contributes at most $e^{-\sqrt n}\operatorname{vol}W$.
 :text
-So the penalty for complexity is $\lambda\log n$ in place of the classical $\tfrac d2\log n$. The model with two parameters $a,b$ is charged for one half of a parameter pair, because a whole cross $\{ab=0\}$ of parameters is optimal.
+So the penalty for complexity is $\lambda\log n$ in place of the classical $\tfrac d2\log n$. The model with the two parameters $a,b$ has $\lambda=\tfrac12$ and is charged like a regular model with one parameter, because a whole cross $\{ab=0\}$ of parameters is optimal.
 :check Compute $V(\eps)$ for $K(a,b)=a^2$ on $[-1,1]^2$ and its learning coefficient.
 :answer $V=4\sqrt\eps$, $\lambda=\tfrac12$, $m=1$. A direction that does not matter costs nothing.

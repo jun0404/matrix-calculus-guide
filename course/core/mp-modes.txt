@@ -32,9 +32,9 @@ For almost sure convergence this is continuity at each $\omega$. For convergence
 === s2 | Convergence in mean and completeness
 For $1\le p<\infty$ write $\norm X_p=(\E|X|^p)^{1/p}$.
 :thm holder | Hölder and Minkowski for expectations
-Let $p,q>1$ with $\tfrac1p+\tfrac1q=1$. Then $\E|XY|\le\norm X_p\norm Y_q$. For $p\ge1$, $\norm{X+Y}_p\le\norm X_p+\norm Y_p$. For $1\le r\le p$, $\norm X_r\le\norm X_p$.
+Let $p,q>1$ with $\tfrac1p+\tfrac1q=1$. Then $\E|XY|\le\norm X_p\norm Y_q$, and when both norms are finite, equality holds only if $|X|^p$ and $|Y|^q$ are proportional almost surely. For $p\ge1$, $\norm{X+Y}_p\le\norm X_p+\norm Y_p$. For $1\le r\le p$, $\norm X_r\le\norm X_p$.
 :proof
-**Hölder.** If one factor on the right is 0, the product $XY$ is 0 almost surely. If one is infinite there is nothing to prove. Otherwise divide by the norms, so that both are 1. Young's inequality $ab\le\tfrac{a^p}p+\tfrac{b^q}q$ (concavity of the logarithm, see [[lnm-thm-holder]]) gives $\E|XY|\le\tfrac1p+\tfrac1q=1$.
+**Hölder.** If one factor on the right is 0, the product $XY$ is 0 almost surely. If one is infinite there is nothing to prove. Otherwise divide by the norms, so that both are 1. Young's inequality $ab\le\tfrac{a^p}p+\tfrac{b^q}q$ (concavity of the logarithm, see [[lnm-thm-holder]]) gives $\E|XY|\le\tfrac1p+\tfrac1q=1$. The logarithm is strictly concave, so equality in Young's inequality holds only for $a^p=b^q$. Equality of the expectations therefore forces $|X|^p=|Y|^q$ almost surely for the normalized variables ([[mp-integral-zero]]).
 
 **Minkowski.** The case $p=1$ is the triangle inequality. For $p>1$ let both norms on the right be finite. Then $|X+Y|^p\le2^p(|X|^p+|Y|^p)$ has a finite mean. Write $|X+Y|^p\le|X||X+Y|^{p-1}+|Y||X+Y|^{p-1}$ and apply Hölder with $q=\tfrac p{p-1}$ to both terms: $\norm{X+Y}_p^p\le(\norm X_p+\norm Y_p)\,\norm{X+Y}_p^{p-1}$. Divide.
 

@@ -8,7 +8,7 @@ Let $p$ be a point of $C$ closest to $x$. It exists, because $y\mapsto\norm{x-y}
 :thm supp | Supporting hyperplane
 Let $C\subset\R^d$ be convex and $x$ a boundary point of $C$. Then there is $a\ne0$ with $\ip ay\le\ip ax$ for all $y\in C$.
 :proof
-The closure $\bar C$ is convex, and there are points $x_k\to x$ outside $\bar C$. (A boundary point of a convex set is also a boundary point of its closure.) Separate $x_k$ by $a_k$ with $\norm{a_k}=1$: $\ip{a_k}y<\ip{a_k}{x_k}$ for $y\in C$. A subsequence of $a_k$ converges to a unit vector $a$ ([[br-compact-thm-bw]]), and the inequality passes to the limit.
+The closure $\bar C$ is convex, and there are points $x_k\to x$ outside $\bar C$. (Otherwise a small ball around $x$ lies in $\bar C$. Choose a simplex in the ball with $x$ in its interior. Its corners are limits of points of $C$, and moving them slightly to points of $C$ keeps $x$ in the interior. By convexity the moved simplex lies in $C$, so $x$ is not a boundary point of $C$.) Separate $x_k$ by $a_k$ with $\norm{a_k}=1$: $\ip{a_k}y<\ip{a_k}{x_k}$ for $y\in C$. A subsequence of $a_k$ converges to a unit vector $a$ ([[br-compact-thm-bw]]), and the inequality passes to the limit.
 :prop subex | A convex function has a supporting slope everywhere
 Let $f:\R^d\to\R$ be convex and $x\in\R^d$. There is $g\in\R^d$ with $f(y)\ge f(x)+\ip g{y-x}$ for all $y$.
 :proof

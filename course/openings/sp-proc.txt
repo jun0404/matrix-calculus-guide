@@ -25,5 +25,7 @@ There is a process on $[0,1]$ with the four properties of [[sp-proc-bm]].
 **A uniform limit.** Let $B^{(n)}$ be the continuous function that agrees with these values on $D_n$ and is linear between. Then $\max_t|B^{(n+1)}_t-B^{(n)}_t|=2^{-(n+2)/2}\max_k|Z_{n,k}|$. Since $P(|Z|>u)\le2e^{-u^2/2}$, the probability that this maximum over $2^n$ variables exceeds $2\sqrt n$ is at most $2\cdot2^ne^{-2n}$, which has a finite sum over $n$. By [[mp-measures-p3]] almost surely the differences are at most $2\sqrt n\,2^{-(n+2)/2}$ for all large $n$, a convergent series. So $B^{(n)}$ converges uniformly to a continuous function $B$ ([[m9-o-cc]]).
 
 **The increments.** For times in some $D_n$ the increments of $B$ are independent Gaussian variables with the right variances. For general $t_1<\dots<t_k$ approximate by dyadic times. By continuity the increments converge almost surely, their characteristic functions converge, and the limit is a product of Gaussian characteristic functions ([[mp-lln-cfunique]]).
+:text
+On $[0,\infty)$ take independent copies $B^1,B^2,\dots$ on $[0,1]$ and put them one after the other: $B_t=B^1_1+\cdots+B^k_1+B^{k+1}_{t-k}$ for $k\le t\le k+1$. The path is continuous, and the increments are independent with the right variances.
 :check Why does the construction not need any limit theorem for random walks?
 :answer It adds independent Gaussian corrections on finer and finer grids. The central limit theorem explains why Brownian motion is natural. It is not used to show that it exists.
