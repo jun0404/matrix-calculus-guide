@@ -1,0 +1,141 @@
+# sp-proc
+=== sp-proc-what
+A walker tosses a fair coin at each step and moves by $+1$ or $-1$. After two steps you know the path $+1,-1$. Which of these can you say for certain now: the position at time 2, the position at time 3, the maximum up to time 2?
+:a The first and the third. The position at time 3 needs a coin that has not been tossed. What is known at time $n$ is a sigma-algebra, and it grows with $n$. This growing family is the filtration.
+=== sp-proc-markov
+The weather is sunny or rainy. After a sunny day it is sunny with probability $0.9$, after a rainy day with probability $0.5$. What fraction of all days is sunny in the long run?
+:a $\tfrac56$. In the long run the change from sun to rain must happen as often as the change back: $0.1\,\pi=0.5\,(1-\pi)$. The weather of today is forgotten at the rate $0.4^n$.
+:c abs(np.linalg.matrix_power(np.array([[.9,.1],[.5,.5]]),60)[1,0]-5/6)<1e-12 and abs(np.linalg.eigvals(np.array([[.9,.1],[.5,.5]])).min()-.4)<1e-12
+=== sp-proc-poisson
+Buses arrive at random, 6 per hour on average, independently of each other. You have already waited 10 minutes. How long do you still have to wait, on average?
+:a 10 minutes, the same as at the beginning. The waiting time has no memory. This one property leads to exponential waiting times and Poisson counts.
+=== sp-proc-brownian
+A random walk makes $n$ steps of size $1/\sqrt n$ in one unit of time. How far does it get, and how long is its path in total?
+:a The end point has the variance 1 for every $n$. The length of the path is $n\cdot\tfrac1{\sqrt n}=\sqrt n$, which goes to infinity. The limit is a continuous path of infinite length.
+=== sp-proc-martingales
+You play a fair game and stop as soon as you are 1 ahead. You will certainly get there. Did you find a way to win in a fair game?
+:a Only with unlimited money and time. If you must stop after at most $N$ steps, the expected gain is 0: with a small probability you are far behind. The rule that a fair game stays fair needs a condition on the stopping time.
+# sp-ito
+=== sp-ito-formula
+For a smooth path $x(t)$ with $x(0)=0$ the chain rule gives $x(t)^2=2\int x\,dx$. For Brownian motion the right side, as an Itô integral, has the mean 0. What is the mean of the left side?
+:a $\E B_t^2=t$. So the ordinary chain rule must be wrong, and exactly the term $t$ is missing. It comes from the squares of the increments, which do not vanish: their sum over $[0,t]$ is $t$.
+=== sp-ito-sdes
+A stock grows by 10 percent per year on average, with random fluctuations of 30 percent. What does a typical investor see after many years?
+:a A growth of $10-\tfrac12\cdot9=5.5$ percent. The mean grows by 10 percent because of a few extreme paths, but the logarithm grows only by $\mu-\tfrac12\sigma^2$. The correction is the second-order term of Itô's formula.
+:c abs(.10-.3**2/2-.055)<1e-12
+=== sp-ito-stratonovich
+In the sum $\sum H\,\Delta B$ one can take $H$ at the left end of each interval, or the average of both ends. For a smooth integrand it makes no difference. For $H=B$?
+:a The two sums differ by $\tfrac12\sum(\Delta B)^2\approx\tfrac12T$. The average gives $\tfrac12B_T^2$, as in ordinary calculus. The left end gives $\tfrac12B_T^2-\tfrac12T$ and a martingale. A model must say which one it means.
+=== sp-ito-num
+You simulate $dX=\mu X\,dt+\sigma X\,dB$ with a step $h$. In an ordinary equation the Euler method has an error of the order $h$. Is the same true here for a single path?
+:a No, only of the order $\sqrt h$: halving the error needs four times as many steps. For averages over many paths the order is $h$. The section measures both.
+# sp-anal
+=== sp-anal-generator
+Let $f(x)=x^2$ and let $X$ be a Brownian motion that starts at 3. How fast does the mean of $f(X_t)$ grow at time 0?
+:a With the rate 1, because $\E(3+B_t)^2=9+t$. In general the rate is $\tfrac12f''(x)$. The operator $\tfrac12f''$ describes the process as completely as its paths do, at least for averages.
+=== sp-anal-fp
+A drop of ink spreads in water. You can follow one particle, or the density of all particles. The particles move at random. Is the density random?
+:a No. With very many particles the density follows a deterministic equation. For pure noise it is the heat equation. With a drift an extra transport term appears. The equation says that probability only moves and never disappears.
+=== sp-anal-feynman
+A heat equation has a term $-Vu$ that removes heat at the rate $V(x)$. How can random walkers solve this equation?
+:a Let each walker carry a weight that decays at the rate $V$ along its path. The average of the final values times the weights is the solution at the starting point. This works in high dimension, where a grid is impossible.
+=== sp-anal-girsanov
+Can you tell from one path on $[0,1]$ whether it is a Brownian motion or a Brownian motion with the drift $0.5$?
+:a Not with certainty. Both produce paths with the same roughness. The ratio of the two probabilities is $e^{0.5B_1-0.125}$, so only the end point matters. The divergence between the two laws is $0.125$ per unit of time.
+=== sp-anal-reversal
+A film shows ink spreading in water. You run it backward and see ink gathering in one drop. Can this backward motion be described as a random motion with a drift?
+:a Yes. The drift contains the gradient of the logarithm of the density, which points to where the ink came from. This is the equation behind diffusion models: they learn this gradient and run the film backward.
+=== sp-anal-mall
+The random variable $F=B_1^2$ depends on the whole path of the noise. How does $F$ change if the noise gets a small push at time $t$?
+:a By $2B_1$ times the push, whenever it comes. The derivative with respect to the noise is again a random variable, for each time $t$. It shows how a random result can be hedged or explained step by step.
+# sp-erg
+=== sp-erg-sym
+Run a Langevin process that has reached its equilibrium, and film it. Can you tell whether the film runs forward or backward?
+:a No. The process moves from $x$ to $y$ as often as back. This symmetry makes the generator a symmetric operator, so eigenvalues and orthogonal functions are available, as for symmetric matrices.
+=== sp-erg-poinc
+A process forgets its start. Which property of the target distribution decides how fast?
+:a Its Poincaré constant, the largest ratio of the variance of a function to its mean squared slope. For the normal law with variance $s^2$ it is $s^2$, so a wide target takes longer. Two separated peaks make it huge.
+=== sp-erg-lsi
+Two ways to measure the distance to equilibrium both fall exponentially. One starts at $10^{40}$ for a bad start in dimension 100, the other at 92. Which one gives the better guarantee?
+:a The second. Chi-square is about the exponential of the divergence, so its start is enormous. An entropy inequality gives a rate for the divergence itself, and the logarithm of the starting value then costs almost nothing.
+:c abs(np.log(1e40)-92.1)<.1
+=== sp-erg-be
+Two particles move in a potential with the curvature at least $\mu$, and they feel the same random kicks. What happens to their distance?
+:a It shrinks at least like $e^{-\mu t}$, because the kicks cancel in the difference and only the potential remains. This proof by coupling needs one line. Convexity makes a sampler forget its start.
+=== sp-erg-chains
+A graph consists of two large clusters that are joined by one edge. A random walk starts in the left one. How long does it take until its position is nearly random on the whole graph?
+:a Very long, since it must find the one edge. The size of the smallest bottleneck, the conductance, gives bounds from both sides: at least about $1/\Phi$ steps, at most about $\log(\cdot)/\Phi^2$.
+# sp-samp
+=== sp-samp-oracle
+How do you compare two sampling methods fairly, if they run on different computers?
+:a Count how often each one asks for the density or its gradient, until the result is within a given distance of the target. One must state the distance, the class of targets and the start. Without these three a rate has no meaning.
+=== sp-samp-langevin
+You simulate a Langevin process with a fixed step and wait very long. Do you get the correct distribution?
+:a No. For the target $N(0,s^2)$ with step $h$ the result is normal with the variance $s^2/(1-\tfrac h{2s^2})$, which is too large. Waiting longer does not help. Only a smaller step or a correction does.
+=== sp-samp-mala
+A simple rule accepts or rejects each move so that the target is preserved exactly. What does it cost?
+:a The rejections. In dimension $d$ the step must shrink like a power of $1/d$, or almost every move is refused. The bias is gone, but the chain moves more slowly.
+=== sp-samp-hmc
+A random walk of $n$ steps gets only $\sqrt n$ far. How could a sampler travel in a straight line for a while?
+:a Give the particle a random speed and let it roll without friction in the potential. The total energy is preserved, so the end point is a good proposal, although it is far away. Then draw a new speed.
+=== sp-samp-prox
+Add noise to a sample, then remove it by drawing from the conditional law of the original. Does the target distribution stay the same?
+:a Yes. These are the two half-steps of a Gibbs sampler for the pair of clean and noisy points. The second half-step is easy, because a Gaussian factor makes the conditional law strongly log-concave.
+=== sp-samp-lower
+A method needs $\sqrt d$ evaluations. Someone asks for a method with 10 evaluations in every dimension. How could one prove that this is impossible?
+:a Show many targets that look the same through 10 evaluations but have different samples. Such a proof covers all methods, including unknown ones. For sampling much less is known here than for optimization.
+# sp-ml
+=== sp-ml-diff
+You add more and more noise to an image until only noise is left. What must a network learn in order to go back?
+:a For each noise level the average clean image given the noisy one, or equivalently the gradient of the log-density. The noise that was added is known during training, so this is an ordinary regression problem.
+=== sp-ml-flow
+Connect a noise point and a data point by a straight line, for many random pairs. The lines cross. How can a single velocity field transport the noise to the data?
+:a Take at each point and time the average velocity of all lines that pass there. The particles then follow curved paths that do not cross, but the distribution at each time is the same as that of the lines.
+=== sp-ml-sgldyn
+Langevin sampling needs the gradient over all data. You use a minibatch. The extra noise has the mean 0. Is the result still correct?
+:a Not exactly. The minibatch noise adds to the noise that the method wants, so the samples spread too much. The effect goes away as the step size goes to 0, but then the method is slow.
+=== sp-ml-sgd
+Stochastic gradient descent with a small step looks like a diffusion. What plays the role of the temperature?
+:a The step size times the variance of the gradient noise, so roughly the step size divided by the batch size. The diffusion is an approximation for small steps, and the section shows how large its error is in a case that can be computed exactly.
+=== sp-ml-neural
+A model is a differential equation with noise, and its coefficients are a network. Can you differentiate a simulated path with respect to the weights?
+:a Yes, if the same noise is used for nearby weights. Then each path is a smooth function of the weights. The derivative satisfies its own equation, driven by the same noise.
+=== sp-ml-recent
+A new paper claims a faster rate for diffusion sampling. Which three things do you look for first?
+:a What is assumed about the data and about the learned score, in which distance the error is measured, and what one step costs. The list in this section is ordered by the tool that each paper uses, so that you can prepare.
+# dl-gen
+=== dl-gen-flow
+$Z$ is standard normal and $X=3Z+1$. The density of $Z$ at $0$ is $0.399$. What is the density of $X$ at 1?
+:a $0.399/3\approx0.133$. Stretching by 3 spreads the same probability over a longer interval. For a map of vectors the factor is the absolute value of a determinant, so one builds maps whose determinant is easy.
+:c abs(st.norm.pdf(0)/3-.133)<1e-3
+=== dl-gen-cnf
+Points move with the velocity $v(x)=-x$. How does the density at a moving point change?
+:a It grows at the rate 1 in one dimension, because the points crowd together: $\tfrac{d}{dt}\log p=-v'=1$. In $d$ dimensions the determinant is replaced by the sum of the partial derivatives, which is much cheaper.
+=== dl-gen-vae
+The likelihood of a model with hidden variables is an integral that you cannot compute. Can you maximize something else that is never larger?
+:a Yes. For any guess $q$ of the hidden variables, Jensen's inequality gives a lower bound. The gap is the divergence between $q$ and the true posterior. So raising the bound improves the model or the guess.
+=== dl-gen-score
+You want the gradient of the log-density of noisy data, but you do not know the density. You do know, for each training example, which noise was added. Is this enough?
+:a Yes. Predicting the noise with squared error gives its conditional mean, and this is the unknown gradient up to a factor. The unknown density never has to be computed.
+=== dl-gen-pf
+A sampler that adds noise at each step and one without any noise can produce the same distribution at each time. How can this be?
+:a Noise spreads the points, and a stronger pull toward high density compensates it. Different paths can have the same histogram at each time. The version without noise is an ordinary differential equation and often needs fewer steps.
+# sp-spde
+=== sp-spde-noise
+Give each of infinitely many modes of a string an independent random kick of variance 1. What is the expected squared size of the total kick?
+:a Infinite, as the sum of infinitely many ones. White noise is not a function. If the variances $q_k$ have a finite sum, the noise is an ordinary random function. The difference decides what the equations of this module mean.
+=== sp-spde-heat
+A warm rod is hit by random heat at every point and at every time. Can its temperature profile settle to a statistical equilibrium?
+:a Yes. Mode $k$ loses energy at the rate $k^2$ and gains it at a constant rate, so its variance is proportional to $1/k^2$. The sum over $k$ is finite in one dimension. In two dimensions it diverges.
+=== sp-spde-mildsol
+The solution of $u'=-au+f$ is $e^{-at}u_0+\int_0^te^{-a(t-s)}f(s)\,ds$. What does the formula become when $a$ is an operator such as $-\partial_{xx}$ and $f$ is noise?
+:a The same, with the heat semigroup in place of $e^{-at}$ and a stochastic integral. The solution is defined by this formula, because the derivatives in the equation do not exist as functions.
+=== sp-spde-sing
+An equation contains the square of the slope of a rough function. The slope does not exist, and its square is infinite. Can the equation still have a meaning?
+:a Smooth the noise a little, subtract a constant that grows as the smoothing is removed, and look for a limit. For some equations the limit exists. This is renormalization, and the constant is part of the definition of the equation.
+=== sp-spde-num
+You simulate noise on a grid with 100 points and then with 200 points. Should each grid point get the same variance in both cases?
+:a No. The variance per point must be proportional to one over the spacing, so it doubles. Otherwise the total effect of the noise on a fixed interval would go to 0 when the grid is refined.
+=== sp-spde-ml
+A diffusion model is trained on images with $64\times64$ pixels and then used with $256\times256$. Which kind of noise makes this possible?
+:a Noise that belongs to a random function, with a covariance between neighboring pixels that does not depend on the grid. Independent noise in each pixel has no limit, so a model trained on one grid has no meaning on another.
