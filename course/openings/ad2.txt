@@ -1,0 +1,21 @@
+# ad2 13.0
+heading: The objects of this module: matrix-free products and random probe vectors
+A Hessian of a model with a million parameters has $10^{12}$ entries and is never written down. We work with it only through its products with vectors. This section defines that access and the random vectors that turn a few products into an estimate.
+:def mf | Matrix-free access, cost
+A matrix $A\in\R^{n\times n}$ is given **matrix-free** if a program computes $v\mapsto Av$. The cost of a method is the number of such products. A **Jacobian-vector product** is $v\mapsto Jv$ and a **vector-Jacobian product** is $w\mapsto J^Tw$, both without forming $J$.
+:prop recover | What products reveal
+$n$ products recover $A$, column by column, from $Ae_j$. The diagonal entry $a_{jj}=e_j^TAe_j$ and the trace need $n$ products in this way.
+:proof
+$Ae_j$ is column $j$, and $\tr A=\sum_je_j^TAe_j$.
+:def iso | Isotropic random vector
+A random vector $z\in\R^n$ is **isotropic** if $\E zz^T=I$. Two examples with mean 0: a standard Gaussian vector, and a **Rademacher vector**, whose entries are independent and $\pm1$ with probability $\tfrac12$.
+:prop avg | One random probe is right on average
+If $z$ is isotropic, then $\E\,z^TAz=\tr A$, $\E[(z^Tv)z]=v$ for every fixed $v$, and $\E\norm{Bz}^2=\norm B_F^2$.
+:proof
+$z^TAz=\tr(Azz^T)$, and the expectation goes inside the trace. $(z^Tv)z=zz^Tv$. $\norm{Bz}^2=z^TB^TBz$ has mean $\tr(B^TB)$.
+:ex two | A two by two trace
+$A=\begin{pmatrix}1&3\\3&5\end{pmatrix}$. For a Rademacher $z$, $z^TAz=1+5+6z_1z_2\in\{12,0\}$, each with probability $\tfrac12$. The mean is $6=\tr A$. The diagonal is reproduced exactly, and all the noise comes from the entries off the diagonal.
+:def gnfac | Composite loss
+A **composite loss** is $f(\theta)=\ell(z(\theta))$ with a model output $z:\R^n\to\R^m$ and an outer loss $\ell:\R^m\to\R$. With $J=z'(\theta)$ its gradient is $J^T\nabla\ell$, and its Hessian is $J^T\nabla^2\ell\,J+\sum_i\frac{\partial\ell}{\partial z_i}\nabla^2z_i$ ([[thm-gauss-newton]]). The first term is the **Gauss-Newton matrix**.
+:check Let $z$ be uniform on the sphere of radius $\sqrt n$. Is it isotropic?
+:answer Yes. By symmetry $\E zz^T=cI$, and $\tr\E zz^T=\E\norm z^2=n$ gives $c=1$.

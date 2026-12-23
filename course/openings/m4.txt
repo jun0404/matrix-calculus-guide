@@ -1,0 +1,23 @@
+# m4 7.0
+heading: The objects of this module: order of an approximation and rounding error
+A finite difference makes two errors of opposite character. One comes from the formula and shrinks with the step. The other comes from the computer and grows when the step shrinks. This section defines both.
+:def order | Order of accuracy, truncation error
+Let $D(h)$ be a computable approximation of a number $D$, for small $h>0$. The **truncation error** is $D(h)-D$. The approximation has **order $p$** if there are constants $C$ and $h_0$ with $|D(h)-D|\le Ch^p$ for $0<h\le h_0$, written $D(h)-D=O(h^p)$.
+:prop slope | How to see the order in numbers
+If $D(h)-D=ch^p+o(h^p)$ with $c\ne0$, then $\log_2\frac{|D(h)-D|}{|D(h/2)-D|}\to p$ as $h\to0$. On a plot of $\log|D(h)-D|$ against $\log h$ the points approach a line of slope $p$.
+:proof
+The quotient is $\frac{|c|h^p(1+o(1))}{|c|(h/2)^p(1+o(1))}=2^p(1+o(1))$. For the plot, $\log|D(h)-D|=\log|c|+p\log h+o(1)$.
+:lem taylor | Taylor's formula with a bound
+If $\varphi$ has $k+1$ continuous derivatives on an interval around 0 and $|\varphi^{(k+1)}|\le M$ there, then $\big|\varphi(h)-\sum_{j=0}^k\frac{\varphi^{(j)}(0)}{j!}h^j\big|\le\frac{M|h|^{k+1}}{(k+1)!}$.
+:proof
+By induction on $k$. For $k=0$, $|\varphi(h)-\varphi(0)|=\big|\int_0^h\varphi'\big|\le M|h|$. Suppose the claim holds for $k-1$, and apply it to $\varphi'$. The remainder $R$ of $\varphi$ satisfies $R(0)=0$, and $R'$ is the remainder of $\varphi'$, so $|R'(s)|\le\frac{M|s|^k}{k!}$. Integrate from 0 to $h$.
+:def float | Rounding model
+A computer replaces a real number $x$ by a nearby representable number $\mathrm{fl}(x)=x(1+\delta)$ with $|\delta|\le u$. The number $u$ is the **unit roundoff**, $u=2^{-53}\approx1.1\cdot10^{-16}$ in double precision. We assume that a computed function value satisfies $\hat f(x)=f(x)(1+\delta)$ with $|\delta|\le Ku$ for a moderate constant $K$.
+:prop cancel | Subtraction of nearly equal numbers
+Let $a,b$ be computed with relative errors at most $\eta$. The computed difference has absolute error at most $\eta(|a|+|b|)$ (before the last rounding), so its relative error can be as large as $\eta\frac{|a|+|b|}{|a-b|}$. For a difference quotient, the rounding part of $\frac{f(x+h)-f(x)}h$ is at most about $\frac{2Ku|f(x)|}h$.
+:proof
+$|(a(1+\delta_1)-b(1+\delta_2))-(a-b)|=|a\delta_1-b\delta_2|\le\eta(|a|+|b|)$. Divide by $|a-b|$. For the quotient take $a=f(x+h)$, $b=f(x)$, $\eta=Ku$ and divide by $h$.
+:ex lost | Digits lost
+Let $f(x)=x^2$ at $x=1$ with $h=10^{-10}$. The numbers $f(1+h)$ and $f(1)$ agree in about 10 digits, and a double has about 16. So about 6 correct digits remain in the difference quotient, although its truncation error is only $h=10^{-10}$. [[thm-optimal-h]] balances the two errors.
+:check The errors of a formula at $h=0.1,\ 0.05,\ 0.025$ are $4.1\cdot10^{-3},\ 1.0\cdot10^{-3},\ 2.6\cdot10^{-4}$. What is its order?
+:answer The quotients are about 4, and $\log_24=2$. The order is 2.

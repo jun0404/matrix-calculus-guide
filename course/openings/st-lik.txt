@@ -1,0 +1,25 @@
+# st-lik 26.0
+heading: The objects of this module: model, statistic, identifiability
+A likelihood is a function of the parameter for fixed data. Before it can be maximized we need to know what the parameter means, and why the maximum should be near the truth.
+:def model | Statistical model, statistic, estimator
+A **statistical model** is a family of laws $\{P_\theta:\theta\in\Theta\}$, $\Theta\subset\R^d$, for the data $X$. We assume that all have densities $p_\theta$ with respect to one measure $\nu$ (Lebesgue or counting measure). A **statistic** is a measurable function of the data that does not contain $\theta$. An **estimator** of $g(\theta)$ is a statistic used to guess it.
+:def ident | Identifiable
+The model is **identifiable** if $\theta\ne\theta'$ implies $P_\theta\ne P_{\theta'}$.
+:text
+Without identifiability no amount of data can find $\theta$. The model $N(a+b,1)$ with $\theta=(a,b)$ is not identifiable. A neural network is not identifiable in its weights, since permuting hidden units gives the same function.
+:prop maxkl | Why the likelihood is maximized
+Let $\theta_0$ be the true parameter and suppose $\E_{\theta_0}|\log p_{\theta}(X)|<\infty$ for the $\theta$ considered. Then $\E_{\theta_0}\log p_\theta(X)=\E_{\theta_0}\log p_{\theta_0}(X)-\KL(P_{\theta_0}\|P_\theta)$. So the expected log-likelihood is maximal at $\theta_0$, and only there if the model is identifiable.
+:proof
+The difference of the two expectations is $\E_{\theta_0}\log\frac{p_{\theta_0}}{p_\theta}$, the divergence of [[mp-change-kl]]. It is nonnegative and zero only for equal laws ([[mp-change-gibbs]]).
+:text
+The average $\tfrac1n\sum_i\log p_\theta(x_i)$ approximates this expectation by the law of large numbers. Maximum likelihood maximizes the approximation.
+:def mse | Matrix mean squared error
+For an estimator $\hat\theta\in\R^d$ with finite second moments, $\operatorname{MSE}(\theta)=\E_\theta(\hat\theta-\theta)(\hat\theta-\theta)^T$. With the bias $b(\theta)=\E_\theta\hat\theta-\theta$ it equals $\Cov_\theta(\hat\theta)+b(\theta)b(\theta)^T$.
+:prop invar | Maximum likelihood follows a change of parameter
+Let $\eta=h(\theta)$ with $h$ one-to-one. If $\hat\theta$ maximizes the likelihood in $\theta$, then $h(\hat\theta)$ maximizes it in $\eta$.
+:proof
+The law with parameter $\eta$ is $P_{h^{-1}(\eta)}$, so the likelihood at $\eta$ is $L(h^{-1}(\eta))\le L(\hat\theta)$, with equality at $\eta=h(\hat\theta)$.
+:ex exp | Exponential waiting times
+$p_\theta(x)=\theta e^{-\theta x}$ on $x>0$. $\ell_n(\theta)=n\log\theta-\theta\sum_ix_i$ is concave with maximum at $\hat\theta=1/\bar x$. In terms of the mean $\eta=1/\theta$ the estimate is $\bar x$. The second is unbiased. The first is not: by Jensen's inequality $\E(1/\bar x)>1/\E\bar x=\theta$.
+:check Is the uniform model on $(0,\theta)$ identifiable? Does its likelihood have a derivative equal to 0 at the maximum?
+:answer Identifiable, yes. $L(\theta)=\theta^{-n}$ for $\theta\ge\max x_i$ and 0 below, so the maximum is at $\max x_i$, where $L$ jumps. The score equation does not find it.

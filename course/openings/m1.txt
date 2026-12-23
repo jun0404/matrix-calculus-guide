@@ -1,0 +1,27 @@
+# m1 4.0
+heading: The objects of this module: linear maps, small remainders and the differential
+Linearization replaces a function near one point by a straight one. To say this exactly we need two objects: a linear map, and a remainder that is negligible against the size of the change. Both are defined here from scratch, and the differential is built from them.
+:def linmap | Linear map
+A map $L:\R^n\to\R^m$ is **linear** if $L[u+v]=L[u]+L[v]$ and $L[cu]=c\,L[u]$ for all $u,v\in\R^n$ and $c\in\R$. Square brackets around the input remind us that the map is linear in it.
+:prop matrix | A linear map is a matrix
+For every linear $L:\R^n\to\R^m$ there is exactly one matrix $A\in\R^{m\times n}$ with $L[u]=Au$ for all $u$. Its column number $j$ is $L[e_j]$.
+:proof
+Write $u=\sum_ju_je_j$. By linearity $L[u]=\sum_ju_jL[e_j]$, which is the combination of the columns $L[e_j]$ with weights $u_j$, that is $Au$. If also $L[u]=Bu$ for all $u$, then column $j$ of $B$ is $Be_j=L[e_j]$, the same as for $A$.
+:def littleo | Negligible remainder
+Let $r$ be defined for small $h\in\R^n$ with values in $\R^m$. We write $r(h)=o(\norm h)$ if $\frac{\norm{r(h)}}{\norm h}\to0$ as $h\to0$, $h\ne0$. In words: for every tolerance $\eps>0$ there is $\delta>0$ with $\norm{r(h)}\le\eps\norm h$ whenever $\norm h\le\delta$.
+:prop orules | Rules for negligible remainders
+1. If $r$ and $s$ are $o(\norm h)$, so are $r+s$, and $Mr$ for a fixed matrix $M$.
+2. If $\norm{r(h)}\le C\norm h^2$ near 0, then $r(h)=o(\norm h)$.
+3. A linear map $L$ with $L[h]=o(\norm h)$ is zero.
+:proof
+(1) $\norm{r+s}\le\norm r+\norm s$ and $\norm{Mr}\le\norm M\norm r$. Divide by $\norm h$. (2) $\norm{r(h)}/\norm h\le C\norm h\to0$. (3) Fix $u\ne0$ and let $h=tu$ with $t\downarrow0$. Then $\frac{\norm{L[tu]}}{\norm{tu}}=\frac{\norm{L[u]}}{\norm u}$ does not depend on $t$ and tends to 0, so it is 0.
+:def diff | Differentiable at a point, differential
+A function $f$ defined near $x\in\R^n$ with values in $\R^m$ is **differentiable at $x$** if there is a linear map $f'(x)$ with
+$$f(x+h)=f(x)+f'(x)[h]+o(\norm h).$$
+The linear map $f'(x)$ is the **derivative** at $x$, and $df=f'(x)[dx]$ is the **differential** for the change $dx$.
+:text
+By rule 3 there is at most one such map: the difference of two candidates is linear and $o(\norm h)$. [[thm-unique]] repeats this argument for maps between general vector spaces.
+:ex sq | Two derivatives from the definition
+For $f(x)=x^2$ on $\R$, $f(x+h)=x^2+2xh+h^2$, and $h^2=o(|h|)$ by rule 2, so $f'(x)[h]=2xh$. For $f(x)=x^Tx$ on $\R^n$, $f(x+h)=x^Tx+2x^Th+\norm h^2$, so $f'(x)[h]=2x^Th$. The method is the same: expand, keep the linear part, and prove that the rest is negligible.
+:check For $f(x)=|x|$ on $\R$, is there a linear map $L$ with $f(h)=f(0)+L[h]+o(|h|)$?
+:answer No. $L[h]=ah$ would need $\frac{|h|-ah}{|h|}\to0$ from both sides, which gives $a=1$ for $h>0$ and $a=-1$ for $h<0$.

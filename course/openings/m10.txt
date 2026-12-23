@@ -1,0 +1,27 @@
+# m10 18.0
+heading: The objects of this module: function spaces, functionals and variations
+Here the unknown is a function, for example a path. The space of all allowed functions has no finite basis, so we fix a norm first, and define the derivative through directions.
+:def spaces | Two function spaces
+$C[a,b]$ is the space of continuous functions with $\norm u_\infty=\max|u|$. $C^1[a,b]$ is the space of continuously differentiable functions with $\norm u_{C^1}=\norm u_\infty+\norm{u'}_\infty$. $C^1_0[a,b]$ contains the $h\in C^1[a,b]$ with $h(a)=h(b)=0$.
+:def functional | Functional, first variation
+A **functional** is a map $J$ from a set of functions to $\R$. Its **first variation** at $u$ in the direction $h$ is $\delta J(u)[h]=\frac d{dt}J(u+th)\big|_{t=0}$, if this derivative exists.
+:prop firstvar | First variation of an integral functional
+Let $J(u)=\int_a^bL(x,u,u')\,dx$ with $L$ twice continuously differentiable. Then for $u,h\in C^1[a,b]$
+$$\delta J(u)[h]=\int_a^b\big(L_u(x,u,u')\,h+L_{u'}(x,u,u')\,h'\big)\,dx,$$
+and $J(u+h)=J(u)+\delta J(u)[h]+o(\norm h_{C^1})$.
+:proof
+For fixed $x$ Taylor's formula gives $L(x,u+h,u'+h')=L+L_uh+L_{u'}h'+r(x)$ with $|r(x)|\le C(|h|^2+|h'|^2)$. The constant is the same for all $x$, because the second derivatives of $L$ are bounded on the compact set of values $(x,v,w)$ with $|v-u(x)|\le1$, $|w-u'(x)|\le1$. Integrate: the remainder is at most $C(b-a)\norm h_{C^1}^2$.
+:prop min | A minimizer has no first variation
+If $J(u)\le J(u+h)$ for all $h\in C^1_0$ with small norm, then $\delta J(u)[h]=0$ for all $h\in C^1_0$.
+:proof
+$t\mapsto J(u+th)$ has a local minimum at $t=0$ and is differentiable there.
+:lem bump | Bump functions exist
+For $a<c<d<b$ there is $h\in C^1_0[a,b]$ with $h>0$ on $(c,d)$ and $h=0$ elsewhere.
+:proof
+Take $h(x)=(x-c)^2(d-x)^2$ on $[c,d]$ and 0 elsewhere. The derivative $2(x-c)(d-x)(c+d-2x)$ vanishes at $c$ and $d$, so $h$ is continuously differentiable.
+:text
+Bump functions are the probes of the calculus of variations. If $\int gh=0$ for all of them, then $g$ cannot be positive on any interval. This is the idea of [[thm-fundlemma]].
+:ex len | The length of a curve
+$J(u)=\int_a^b\sqrt{1+u'^2}\,dx$ has $L_u=0$ and $L_{u'}=\frac{u'}{\sqrt{1+u'^2}}$, so $\delta J(u)[h]=\int_a^b\frac{u'h'}{\sqrt{1+u'^2}}\,dx$. For a straight line $u'$ is constant and the integral is a multiple of $h(b)-h(a)=0$.
+:check Why is the norm of $C^1$ used and not the maximum norm? Compare $u=0$ with $u_n(x)=\tfrac1n\sin(n^2x)$ in the length functional.
+:answer $\norm{u_n}_\infty\to0$, but $u_n'=n\cos(n^2x)$ is large, and the length tends to infinity. In the maximum norm the length is not even continuous.

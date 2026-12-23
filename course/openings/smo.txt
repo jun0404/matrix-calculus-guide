@@ -1,0 +1,27 @@
+# smo 21.0
+heading: The objects of this module: extended values, suprema of affine functions, entropy
+The conjugate of a function is a supremum over infinitely many affine functions, and it can be $+\infty$. So we first allow that value, and then prove that such suprema are always convex. The entropy, the main smoothing term, is studied next.
+:def ext | Extended-valued function, domain, closed
+A function $f:\R^d\to(-\infty,+\infty]$ has the **domain** $\operatorname{dom}f=\{x:f(x)<\infty\}$ and is **proper** if the domain is not empty. It is convex if its epigraph $\{(x,s)\in\R^{d+1}:s\ge f(x)\}$ is convex, and **closed** if the epigraph is a closed set.
+:prop supaff | Suprema of affine functions
+For any nonempty family of pairs $(a_i,b_i)\in\R^d\times\R$ the function $h(y)=\sup_i\big(\ip{a_i}y-b_i\big)$ is convex and closed.
+:proof
+The epigraph of $h$ is the intersection over $i$ of the half-spaces $\{(y,s):s\ge\ip{a_i}y-b_i\}$. Each is convex and closed, and intersections keep both properties.
+:prop fy | Fenchel-Young inequality
+Let $f$ be proper and $f^*(y)=\sup_x\big(\ip xy-f(x)\big)$, the conjugate of [[smo-def-conj]]. Then $\ip xy\le f(x)+f^*(y)$ for all $x,y$. Equality holds if and only if $x$ maximizes $\ip\cdot y-f$. If $f\le g$ then $f^*\ge g^*$.
+:proof
+The inequality is the definition of the supremum, and equality says that the supremum is reached at $x$. If $f\le g$, then $\ip xy-f(x)\ge\ip xy-g(x)$. Take suprema.
+:def simplex | Simplex, entropy
+The **simplex** is $\Delta=\{p\in\R^k:p_i\ge0,\ \sum_ip_i=1\}$. The **entropy** of $p\in\Delta$ is $H(p)=-\sum_ip_i\log p_i$ with $0\log0=0$.
+:prop ent | Properties of the entropy
+$0\le H(p)\le\log k$ on $\Delta$. $H=0$ exactly at the corners and $H=\log k$ exactly at $p=(\tfrac1k,\dots,\tfrac1k)$. $H$ is strictly concave and continuous on $\Delta$.
+:proof
+Each term $-t\log t$ is nonnegative on $[0,1]$ and zero only at 0 and 1. It is continuous, with second derivative $-\tfrac1t<0$, so it is strictly concave, and so is the sum. For the upper bound let $\varphi(t)=t\log t$, a strictly convex function. By [[gd-o-epi]](c) with equal weights, $\log k-H(p)=\tfrac1k\sum_i\varphi(kp_i)\ge\varphi\big(\tfrac1k\sum_ikp_i\big)=\varphi(1)=0$, and strict convexity allows equality only when all $kp_i$ are equal.
+:prop linsimp | A linear function on the simplex
+$\max_{p\in\Delta}\ip sp=\max_is_i$, and the maximizers are the convex combinations of the corners $e_i$ with $s_i=\max_js_j$. So the maximizer is not a continuous function of $s$.
+:proof
+$\ip sp=\sum_ip_is_i\le\max_js_j$, with equality exactly when $p_i=0$ for every $i$ with $s_i<\max_js_j$. At $s=(t,0)$ the maximizer jumps from $e_2$ to $e_1$ as $t$ passes 0.
+:text
+This jump is what the module repairs. Adding the strictly concave term $\eps H(p)$ makes the maximizer unique and, as [[smo-thm-lse]] shows, smooth in $s$.
+:check Compute $f^*$ for $f(x)=\tfrac a2x^2$ on $\R$ with $a>0$, and check the Fenchel-Young inequality.
+:answer The maximum of $xy-\tfrac a2x^2$ is at $x=y/a$ with value $\tfrac{y^2}{2a}$. The inequality $xy\le\tfrac a2x^2+\tfrac{y^2}{2a}$ is $\tfrac12\big(\sqrt a\,x-\tfrac y{\sqrt a}\big)^2\ge0$.

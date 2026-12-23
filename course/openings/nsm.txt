@@ -1,0 +1,25 @@
+# nsm 24.0
+heading: The objects of this module: separating hyperplanes, supporting slopes, indicator functions
+A function with a corner has no gradient there, but it still has lines that touch it from below. Their existence is a statement about convex sets: a point outside a closed convex set can be separated from it by a plane.
+:thm sep | Separation of a point
+Let $C\subset\R^d$ be nonempty, closed and convex, and $x\notin C$. Then there is $a\ne0$ with $\ip ax>\sup_{y\in C}\ip ay$.
+:proof
+Let $p$ be a point of $C$ closest to $x$. It exists, because $y\mapsto\norm{x-y}$ is continuous and only a closed ball matters ([[br-compact-cor-growth]]). Put $a=x-p\ne0$. For $y\in C$ and $0<\tau\le1$ the point $p+\tau(y-p)$ is in $C$, so $\norm{a}^2\le\norm{a-\tau(y-p)}^2=\norm a^2-2\tau\ip a{y-p}+\tau^2\norm{y-p}^2$. Divide by $\tau$ and let $\tau\to0$: $\ip a{y-p}\le0$. So $\ip ay\le\ip ap=\ip ax-\norm a^2$.
+:thm supp | Supporting hyperplane
+Let $C\subset\R^d$ be convex and $x$ a boundary point of $C$. Then there is $a\ne0$ with $\ip ay\le\ip ax$ for all $y\in C$.
+:proof
+The closure $\bar C$ is convex, and there are points $x_k\to x$ outside $\bar C$. (A boundary point of a convex set is also a boundary point of its closure.) Separate $x_k$ by $a_k$ with $\norm{a_k}=1$: $\ip{a_k}y<\ip{a_k}{x_k}$ for $y\in C$. A subsequence of $a_k$ converges to a unit vector $a$ ([[br-compact-thm-bw]]), and the inequality passes to the limit.
+:prop subex | A convex function has a supporting slope everywhere
+Let $f:\R^d\to\R$ be convex and $x\in\R^d$. There is $g\in\R^d$ with $f(y)\ge f(x)+\ip g{y-x}$ for all $y$.
+:proof
+The point $(x,f(x))$ is on the boundary of the convex epigraph. Let $(a,b)\ne0$ support it: $\ip ay+bs\le\ip ax+bf(x)$ for all $y$ and $s\ge f(y)$. Letting $s\to\infty$ shows $b\le0$. If $b=0$, then $\ip a{y-x}\le0$ for all $y$, so $a=0$, a contradiction. So $b<0$. Put $s=f(y)$ and divide by $-b$: $g=a/(-b)$ works.
+:text
+Such a $g$ is a subgradient in the sense of [[nsm-def-sub]]. The proposition says that the subdifferential is never empty for a finite convex function.
+:def ind | Indicator function
+For $C\subset\R^d$ the **indicator function** is $\iota_C(x)=0$ for $x\in C$ and $+\infty$ otherwise. Minimizing $f$ over $C$ is the same as minimizing $f+\iota_C$ over $\R^d$.
+:prop dirder | Directional derivatives of a convex function
+For convex $f:\R^d\to\R$ the quotient $\frac{f(x+tv)-f(x)}t$ is nondecreasing in $t>0$. So the one-sided derivative $f'(x;v)=\lim_{t\downarrow0}\frac{f(x+tv)-f(x)}t$ exists, and $x$ is a minimizer if and only if $f'(x;v)\ge0$ for all $v$.
+:proof
+For $0<s<t$, $x+sv=(1-\tfrac st)x+\tfrac st(x+tv)$, so $f(x+sv)-f(x)\le\tfrac st\big(f(x+tv)-f(x)\big)$. The quotients decrease as $t\downarrow0$ and are bounded below by $\ip gv$ from [[.subex]]. If all directional derivatives are at least 0, then the quotient at $t=1$ is at least 0, so $f(x+v)\ge f(x)$.
+:check Give all supporting slopes of $f(x)=|x|$ at 0 and the directional derivatives there.
+:answer The slopes are $[-1,1]$. $f'(0;v)=|v|$, the largest value of $gv$ over these slopes.

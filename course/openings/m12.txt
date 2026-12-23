@@ -1,0 +1,25 @@
+# m12 12.0
+heading: The objects of this module: second derivatives, quadratic forms and critical points
+The first derivative sends a direction to a number, linearly. Differentiating once more gives an object that takes two directions. This section defines it, connects it with a symmetric matrix, and states what a minimum implies about the first derivative.
+:def second | Second derivative and Hessian
+Let $f:\R^n\to\R$ be differentiable near $x$. If the map $x\mapsto f'(x)$, with values in the linear functionals, is differentiable at $x$, its derivative is the **second derivative** $f''(x)$. It takes two directions: $f''(x)[u,v]$ is the change of $f'(\cdot)[v]$ in the direction $u$. The **Hessian matrix** is $\nabla^2f(x)=\big(\frac{\partial^2f}{\partial x_i\partial x_j}(x)\big)$, and $f''(x)[u,v]=u^T\nabla^2f(x)v$. $f$ is **twice continuously differentiable** if all second partial derivatives exist and are continuous.
+:prop jacgrad | The Hessian is the Jacobian of the gradient
+If $\nabla f$ is differentiable at $x$, then $\nabla f(x+h)=\nabla f(x)+\nabla^2f(x)h+o(\norm h)$.
+:proof
+Component $i$ of $\nabla f$ is $\partial_if$, and its partial derivatives are the row $(\partial_j\partial_if)_j$. By [[thm-symmetric]] the matrix is symmetric when $f$ is twice continuously differentiable, so rows and columns may be exchanged. The expansion is the definition of the derivative of $\nabla f$ with [[m2-o-jac]].
+:def qform | Bilinear form and quadratic form
+For $A\in\R^{n\times n}$ the map $(u,v)\mapsto u^TAv$ is a **bilinear form** and $q(v)=v^TAv$ is its **quadratic form**.
+:prop qsym | Only the symmetric part counts
+$v^TAv=v^T\tfrac{A+A^T}2v$. If $A$ and $B$ are symmetric and $v^TAv=v^TBv$ for all $v$, then $A=B$. If $a\norm v^2\le v^TAv\le b\norm v^2$ for all $v$ and $A$ is symmetric, the best constants are $a=\lambda_{\min}(A)$ and $b=\lambda_{\max}(A)$.
+:proof
+$v^TAv$ is a number, so it equals its transpose $v^TA^Tv$. For the second claim let $C=A-B$. Then $0=(u+v)^TC(u+v)-u^TCu-v^TCv=2u^TCv$ for all $u,v$, so $C=0$. The last claim is [[la-sym-thm-max]] for $A$ and for $-A$.
+:def crit | Critical point, local minimizer
+A point $x$ with $\nabla f(x)=0$ is a **critical point**. $x$ is a **local minimizer** if $f(y)\ge f(x)$ for all $y$ near $x$, and a **saddle point** is a critical point that is neither a local minimizer nor a local maximizer.
+:prop first | First-order condition
+A local minimizer of a differentiable function is a critical point.
+:proof
+For any direction $v$ the function $t\mapsto f(x+tv)$ has a local minimum at $t=0$. For $t>0$ its difference quotient is at least 0, for $t<0$ at most 0. So the derivative $\ip{\nabla f(x)}v$ is 0. Take $v=\nabla f(x)$.
+:ex saddle | A saddle that every line through the first axis hides
+$f(x,y)=x^2-y^2$ has $\nabla f=(2x,-2y)$, one critical point 0, and Hessian $\diag(2,-2)$. Along the first axis 0 is a minimum, along the second a maximum. [[thm-second-test]] reads this from the signs of the eigenvalues.
+:check Find the Hessian of $f(x)=x^TAx$ for a matrix $A$ that is not symmetric.
+:answer $A+A^T$. For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $f=x_1x_2$ and the Hessian is $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, not $2A$.

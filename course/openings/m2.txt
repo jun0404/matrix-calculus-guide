@@ -1,0 +1,25 @@
+# m2 5.0
+heading: The objects of this module: operators, their norm and the Jacobian matrix
+[[def-derivative]] defines the derivative as a linear operator. This section prepares the three facts that make the definition usable: linear operators in finite dimension are bounded, their size multiplies under composition, and in coordinates the operator is the matrix of partial derivatives.
+:def op | Linear operator, operator norm
+Let $V,W$ be finite-dimensional vector spaces with norms. A linear map $L:V\to W$ is also called a **linear operator**. Its **operator norm** is $\norm L=\max\{\norm{L[v]}:\norm v=1\}$.
+:prop bounded | Operators are bounded
+The maximum exists, $\norm{L[v]}\le\norm L\,\norm v$ for all $v$, and $\norm{ML}\le\norm M\,\norm L$ for a composition. In particular $L$ is continuous.
+:proof
+Choose a basis $b_1,\dots,b_n$ of $V$ and write $v=\sum_iv_ib_i$. Every norm is a continuous function of the coordinates, because $\big|\norm v-\norm w\big|\le\norm{v-w}\le\sum_i|v_i-w_i|\,\norm{b_i}$. By [[br-compact-thm-evt]] the norm has a smallest value $c$ on the sphere $\sum_iv_i^2=1$, and $c>0$ since $v\ne0$ there. So $\norm v\ge c\,(\sum_iv_i^2)^{1/2}$, and the set $\{\norm v=1\}$ is closed and bounded in the coordinates. The continuous function $v\mapsto\norm{L[v]}$ has a maximum on it. For $v\ne0$ apply the definition to $v/\norm v$. Then $\norm{M[L[v]]}\le\norm M\norm{L[v]}\le\norm M\norm L\norm v$. Continuity: $\norm{L[v]-L[w]}\le\norm L\norm{v-w}$.
+:def partial | Partial derivative, Jacobian matrix
+For $f:\R^n\to\R^m$ the **partial derivative** $\frac{\partial f_i}{\partial x_j}(x)$ is the derivative at $t=0$ of $t\mapsto f_i(x+te_j)$. The $m\times n$ matrix $J(x)=\big(\frac{\partial f_i}{\partial x_j}(x)\big)$ is the **Jacobian matrix**.
+:prop jac | The derivative in coordinates
+If $f$ is differentiable at $x$, all partial derivatives exist and $f'(x)[h]=J(x)h$.
+:proof
+Take $h=te_j$ in the definition: $f(x+te_j)=f(x)+t\,f'(x)[e_j]+o(|t|)$. Divide by $t$ and let $t\to0$: column $j$ of $J(x)$ is $f'(x)[e_j]$. Now use [[m1-o-matrix]].
+:prop c1 | Continuous partial derivatives are enough
+If all partial derivatives exist near $x$ and are continuous at $x$, then $f$ is differentiable at $x$.
+:proof
+It is enough to treat one component, $f:\R^n\to\R$. Move from $x$ to $x+h$ one coordinate at a time: let $z_0=x$ and $z_j=z_{j-1}+h_je_j$, so $z_n=x+h$. By the mean value theorem in one variable $f(z_j)-f(z_{j-1})=h_j\,\partial_jf(\xi_j)$ with $\xi_j$ between $z_{j-1}$ and $z_j$. So
+$$f(x+h)-f(x)-\sum_jh_j\,\partial_jf(x)=\sum_jh_j\big(\partial_jf(\xi_j)-\partial_jf(x)\big).$$
+Since $\norm{\xi_j-x}\le\norm h$, the brackets tend to 0, and the sum is $o(\norm h)$.
+:ex nodiff | Partial derivatives alone are not enough
+Let $f(x,y)=\frac{xy}{x^2+y^2}$ and $f(0,0)=0$. Both partial derivatives at 0 are 0, because $f$ vanishes on the axes. But $f(t,t)=\tfrac12$ for $t\ne0$, so $f$ is not even continuous at 0, and it is not differentiable there. The definition through a linear map excludes such functions. The matrix of partial derivatives does not.
+:check Let $L:\R^{2\times2}\to\R$, $L[H]=\tr H$, with the Frobenius norm. Find $\norm L$.
+:answer $\tr H=\ip IH$, so $|L[H]|\le\norm I_F\norm H_F=\sqrt2\,\norm H_F$, with equality for $H=I/\sqrt2$. So $\norm L=\sqrt2$.

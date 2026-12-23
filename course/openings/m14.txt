@@ -1,0 +1,26 @@
+# m14 16.0
+heading: The objects of this module: the adjoint of an operator, and complex derivatives
+A reverse rule is the adjoint of a derivative. This section defines the adjoint for any inner products, proves the rules that let us assemble reverse rules from small pieces, and prepares the case of complex variables.
+:def adj | Adjoint operator
+Let $V,W$ be finite-dimensional spaces with inner products and $L:V\to W$ linear. The **adjoint** $L^*:W\to V$ is the linear map with
+$$\ip{L[v]}w_W=\ip v{L^*[w]}_V\qquad\text{for all }v\in V,\ w\in W.$$
+:prop adjrules | It exists, is unique, and reverses the order
+There is exactly one adjoint. $(L^*)^*=L$, $(aL+bM)^*=aL^*+bM^*$, $(ML)^*=L^*M^*$, and if $L$ is invertible, $(L^{-1})^*=(L^*)^{-1}$. In orthonormal coordinates the matrix of $L^*$ is the transposed matrix of $L$.
+:proof
+For fixed $w$ the map $v\mapsto\ip{L[v]}w$ is a linear functional, so by [[thm-riesz]] it is $\ip v{z}$ for exactly one $z$, and we set $L^*[w]=z$. Uniqueness shows that $L^*$ is linear. For the composition, $\ip{M[L[v]]}w=\ip{L[v]}{M^*[w]}=\ip v{L^*[M^*[w]]}$. For the inverse apply this to $L^{-1}L=I$. In orthonormal bases entry $(j,i)$ of the matrix of $L^*$ is $\ip{b_j}{L^*[c_i]}=\ip{L[b_j]}{c_i}$, entry $(i,j)$ of the matrix of $L$.
+:prop pull | The adjoint of a derivative carries gradients back
+Let $g:V\to W$ be differentiable at $x$ and $f:W\to\R$ at $g(x)$. Then $\nabla(f\circ g)(x)=g'(x)^*\big[\nabla f(g(x))\big]$.
+:proof
+$(f\circ g)'(x)[v]=f'(g(x))[g'(x)[v]]=\ip{\nabla f(g(x))}{g'(x)[v]}=\ip{g'(x)^*[\nabla f(g(x))]}v$.
+:ex list | Four adjoints to know
+With $\ip XY=\tr(X^TY)$: $L[X]=AXB$ has $L^*[Y]=A^TYB^T$. $L[X]=X^T$ is its own adjoint. $L[X]=M\odot X$ is its own adjoint. The embedding of a small matrix into a larger zero matrix has the adjoint "cut out that block". Each follows by moving factors in a trace ([[thm-move]]).
+:def holo | Complex differentiable
+A function $f:\C\to\C$ is **complex differentiable** at $z$ if $f(z+h)=f(z)+ch+o(|h|)$ for a complex number $c$ and all small complex $h$.
+:prop real | Real-valued functions are almost never complex differentiable
+If $f:\C\to\R$ is complex differentiable at $z$, then its derivative there is $c=0$.
+:proof
+For real $h\to0$ the quotient $\frac{f(z+h)-f(z)}h$ is real, so $c$ is real. For $h=it$ it is a real number divided by $it$, so $c$ is imaginary. Hence $c=0$.
+:text
+A loss is real-valued. So the complex derivative cannot describe it, and [[def-wirtinger]] replaces it by a pair of derivatives that treats $\C$ as $\R^2$.
+:check Find the adjoint of $L[x]=\sum_ix_i$ from $\R^n$ to $\R$.
+:answer $\ip{L[x]}w=w\sum_ix_i=\ip x{w\mathbf 1}$, so $L^*[w]=w\mathbf 1$. The reverse rule of a sum is "copy the adjoint to every summand".

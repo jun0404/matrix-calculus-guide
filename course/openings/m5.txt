@@ -1,0 +1,25 @@
+# m5 8.0
+heading: The objects of this module: vector spaces, norms, functionals
+Matrices, functions and random variables can be added and scaled like arrows in the plane. The axioms collect exactly the rules that such objects share, so that a theorem proved from the axioms holds for all of them. This section fixes the objects. [[def-ip]] adds the inner product.
+:def vs | Vector space
+A real **vector space** is a set $V$ with an addition and a multiplication by real numbers such that, for all $u,v,w\in V$ and $a,b\in\R$: addition is commutative and associative, there is a zero element with $v+0=v$, each $v$ has a negative with $v+(-v)=0$, and $a(bv)=(ab)v$, $1v=v$, $a(u+v)=au+av$, $(a+b)v=av+bv$.
+:text
+Examples: $\R^n$, $\R^{m\times n}$, the polynomials of degree at most $k$, the continuous functions on $[0,1]$, the space $L^2$ of a probability space. The set of positive definite matrices is not one, because $-A$ is missing.
+:def norm | Norm, normed space
+A **norm** on $V$ is a function $\norm\cdot:V\to[0,\infty)$ with $\norm v=0$ only for $v=0$, $\norm{cv}=|c|\norm v$, and $\norm{u+v}\le\norm u+\norm v$.
+:prop ipnorm | An inner product gives a norm
+Let $\ip\cdot\cdot$ be symmetric, linear in each argument, and positive: $\ip vv>0$ for $v\ne0$. Then $\norm v=\sqrt{\ip vv}$ is a norm, and it satisfies the parallelogram law $\norm{u+v}^2+\norm{u-v}^2=2\norm u^2+2\norm v^2$.
+:proof
+The first two rules are clear. For the third, $\norm{u+v}^2=\norm u^2+2\ip uv+\norm v^2\le(\norm u+\norm v)^2$ by the Cauchy-Schwarz inequality ([[thm-cs]], whose proof uses only the three properties). Expanding $\norm{u\pm v}^2$ and adding gives the last identity.
+:ex max | A norm without an inner product
+On $\R^2$ let $\norm v_\infty=\max(|v_1|,|v_2|)$, $u=e_1$, $v=e_2$. Then $\norm{u+v}^2+\norm{u-v}^2=1+1=2$ but $2\norm u^2+2\norm v^2=4$. The parallelogram law fails, so no inner product gives this norm. A function can have a derivative in this space, but a gradient needs an extra choice.
+:def dual | Linear functional, dual space
+A **linear functional** on $V$ is a linear map $\ell:V\to\R$. The set of all of them is a vector space $V^*$, the **dual space**. The derivative of a scalar function $f:V\to\R$ at a point is an element of $V^*$, not of $V$.
+:prop dualdim | The dual has the same dimension
+Let $b_1,\dots,b_n$ be a basis of $V$. The functionals $\beta_i\big(\sum_jv_jb_j\big)=v_i$ form a basis of $V^*$. So $\dim V^*=\dim V$.
+:proof
+If $\sum_ic_i\beta_i=0$, evaluate at $b_j$ to get $c_j=0$. For any $\ell\in V^*$, $\ell(v)=\sum_jv_j\ell(b_j)=\sum_j\ell(b_j)\beta_j(v)$.
+:text
+So $V$ and $V^*$ have the same size, but the map $b_i\mapsto\beta_i$ depends on the basis. An inner product gives a way to identify them that does not: this is [[thm-riesz]], and the vector it assigns to a derivative is the gradient.
+:check On polynomials of degree at most 1 let $\ell(p)=\int_0^1p(t)\,dt$. Write $\ell$ in the basis dual to $1,t$.
+:answer For $p=a+bt$, $\ell(p)=a+\tfrac b2$, so $\ell=\beta_1+\tfrac12\beta_2$.

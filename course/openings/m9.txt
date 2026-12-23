@@ -1,0 +1,33 @@
+# m9 17.0
+heading: The objects of this module: initial value problems, uniform convergence, existence and uniqueness
+Before asking how the solution of a differential equation depends on a parameter, we need to know that the solution exists and is unique. The proof turns the equation into a fixed point problem for functions.
+:def ivp | Initial value problem
+Let $F:[0,T]\times\R^n\to\R^n$ be continuous. A **solution** of $\dot u=F(t,u)$, $u(0)=u_0$ on $[0,T]$ is a continuously differentiable $u:[0,T]\to\R^n$ that satisfies both equations. $F$ is **Lipschitz in $u$** with constant $K$ if $\norm{F(t,v)-F(t,w)}\le K\norm{v-w}$ for all $t,v,w$.
+:prop int | The equation as an integral equation
+A continuous $u$ solves the initial value problem if and only if $u(t)=u_0+\int_0^tF(s,u(s))\,ds$ for all $t\in[0,T]$.
+:proof
+Integrate the equation, or differentiate the integral with the fundamental theorem of calculus. The integrand is continuous.
+:def unif | Uniform convergence, the space of continuous functions
+$C[0,T]$ is the space of continuous $u:[0,T]\to\R^n$ with $\norm u_\infty=\max_t\norm{u(t)}$. $u_k\to u$ **uniformly** if $\norm{u_k-u}_\infty\to0$.
+:prop cc | The space is complete
+If $(u_k)$ is a Cauchy sequence for $\norm\cdot_\infty$, it converges uniformly to a function in $C[0,T]$.
+:proof
+For each $t$ the vectors $u_k(t)$ form a Cauchy sequence, with a limit $u(t)$. Given $\eps$ choose $N$ with $\norm{u_k(t)-u_m(t)}\le\eps$ for all $t$ and $k,m\ge N$, and let $m\to\infty$: $\norm{u_k(t)-u(t)}\le\eps$ for all $t$. So the convergence is uniform. Continuity: $\norm{u(t)-u(s)}\le2\eps+\norm{u_N(t)-u_N(s)}$, and $u_N$ is continuous.
+:thm picard | Existence and uniqueness
+If $F$ is continuous and Lipschitz in $u$, the initial value problem has exactly one solution on $[0,T]$, for every $T$.
+:proof
+Let $\Phi(u)(t)=u_0+\int_0^tF(s,u(s))\,ds$, a map from $C[0,T]$ to itself. By induction
+$$\norm{\Phi^k(u)(t)-\Phi^k(v)(t)}\le\frac{(Kt)^k}{k!}\norm{u-v}_\infty,$$
+because integrating $K\cdot\frac{(Ks)^{k-1}}{(k-1)!}$ from 0 to $t$ gives $\frac{(Kt)^k}{k!}$. Start with $v_0=u_0$ and let $v_{k+1}=\Phi(v_k)$. Then $\norm{v_{k+1}-v_k}_\infty\le\frac{(KT)^k}{k!}\norm{v_1-v_0}_\infty$, and these bounds have a finite sum, so $(v_k)$ is Cauchy. Its limit $u$ satisfies $u=\Phi(u)$, since $\norm{\Phi(v_k)-\Phi(u)}_\infty\le KT\norm{v_k-u}_\infty\to0$. If $u,v$ are two solutions, $\norm{u-v}_\infty=\norm{\Phi^k(u)-\Phi^k(v)}_\infty\le\frac{(KT)^k}{k!}\norm{u-v}_\infty\to0$.
+:lem gron | Grönwall
+Let $g$ be continuous with $0\le g(t)\le a+K\int_0^tg(s)\,ds$ on $[0,T]$, $a,K\ge0$. Then $g(t)\le ae^{Kt}$.
+:proof
+Let $G(t)=a+K\int_0^tg$. Then $G'=Kg\le KG$, so $\big(e^{-Kt}G(t)\big)'\le0$ and $g(t)\le G(t)\le G(0)e^{Kt}=ae^{Kt}$.
+:cor cont | The solution depends continuously on the start
+Two solutions satisfy $\norm{u(t)-v(t)}\le e^{Kt}\norm{u_0-v_0}$.
+:proof
+Subtract the integral equations and apply Grönwall to $g(t)=\norm{u(t)-v(t)}$ with $a=\norm{u_0-v_0}$.
+:ex blow | Both assumptions matter
+$\dot u=u^2$, $u(0)=1$ has the solution $\frac1{1-t}$, which leaves every bound at $t=1$. The function $u^2$ is not Lipschitz on all of $\R$. $\dot u=2\sqrt{|u|}$, $u(0)=0$ has the two solutions $u=0$ and $u=t^2$. The function is continuous but not Lipschitz near 0.
+:check Solve $\dot u=Au$, $u(0)=u_0$ with the iteration of the proof.
+:answer $v_k(t)=\sum_{j=0}^k\frac{(tA)^j}{j!}u_0$, the partial sums of $e^{tA}u_0$.
