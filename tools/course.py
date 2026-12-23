@@ -118,6 +118,7 @@ def main():
                 used.append(uid); out.append(raw)
             return '\n'.join(out)
         text = re.sub(r'\{\{UNIT:([^}]+)\}\}', fill, src)
+        text = arrange.relink(text)
         obj = build_chapter(text)
         if obj['id'] != mod['id']:
             errors.append('%s: @@id mismatch' % mod['id'])
@@ -132,7 +133,8 @@ def main():
                 errors.append('%s: %d pieces of %s are missing after the move, first: %r' % (mod['id'], len(miss), uid, miss[0][:80]))
             sec = None
             for b in obj['blocks']:
-                if U[uid]['_raw'][:60] in to_text(b['c']):
+                t = to_text(b['c'])                              # the whole unit, or its first words if an edit changed it
+                if arrange.relink(U[uid]['_raw']) in t or (sec is None and U[uid]['_raw'][:60] in t):
                     sec = b.get('t'); anchors[uid] = b.get('i')
             placements[uid] = {'module': mod['id'], 'module_label': mod['label'], 'session': sec or '', 'group': mod['group']}
             if uid in splits:
@@ -271,6 +273,12 @@ def main():
             moved_map.setdefault(mod['id'], [])
             if U[uid]['chapter'] not in moved_map[mod['id']]:
                 moved_map[mod['id']].append(U[uid]['chapter'])
+    for cid, obj in new_objs.items():                    # an item of an earlier opening that moved into a lesson keeps its address
+        ci = [k for k, c in enumerate(D['ch']) if c['id'] == cid][0]
+        for b in obj['blocks']:
+            for i in re.findall(r'<div class="box [^"]*" id="([^"]+)"', to_text(b['c'])):
+                if not i.startswith(cid + '-') and i not in D['ids']:
+                    D['ids'][i] = ci
     place = dict((c['id'], k) for k, c in enumerate(D['ch']))
     for cid, (sid, title, html) in opened.items():
         c = D['ch'][place[cid]]; c['secs'].insert(0, [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])

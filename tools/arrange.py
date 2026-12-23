@@ -53,7 +53,20 @@ PLAIN = {
 }
 
 
+# sections of old Module 1 whose content is now in a lesson: links go to the lesson. The old addresses stay valid.
+SECTION = {'lsp-map': ('la-sym-map', 'L3'), 'lsp-eig': ('la-schur-s2', 'L5'), 'lsp-normal': ('la-sym-s2', 'L3'), 'lsp-var': ('la-sym-s4', 'L3'), 'lsp-svd': ('la-svd-s1', 'L6'),
+           'lsp-trace': ('la-svd-s4', 'L6'), 'lsp-dk': ('la-pert-s2', 'L7'), 'lsp-maj': ('la-pert-s3', 'L7'), 'lsp-graph': ('la-graph-s1', 'L8'), 'lsp-mc': ('la-graph-s3', 'L8')}
+
+
+def relink(text):
+    def one(m):
+        new, lab = SECTION[m.group(2)]
+        return m.group(1) + new + m.group(3) + ('Module ' + lab if m.group(4) == 'Module 1' else m.group(4)) + '</a>'
+    return re.sub(r'(<a class=\\?"ref\\?" href=\\?"#)(%s)(\\?">)([^<]*)</a>' % '|'.join(SECTION), one, text)
+
+
 def relabel(text, cid):
+    text = relink(text)
     text = re.sub(r'(<a class=\\?"ref\\?" href=\\?"#part-(\w+)\\?">)((?:Part )?)[IVX]+(</a>)', lambda m: m.group(1) + m.group(3) + NEWNUM[m.group(2)] + m.group(4) if m.group(2) in NEWNUM else m.group(0), text)
     for a, b in PLAIN.get(cid, []):
         text = text.replace(a, b)

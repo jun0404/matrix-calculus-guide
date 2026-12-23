@@ -20,7 +20,7 @@
 <tr><td>3</td><td>Which matrix of lower rank is closest?</td><td>Theorem 1.22, the insight, Example 1.23, master idea 4 at work, three checks with numbers, Drills 1.40, 1.2, Problem 1.12, the study notes</td><td>69 minutes</td></tr>
 <tr><td>4</td><td>How large can the trace of a product be?</td><td>The section on trace inequalities: Theorems 1.24, 1.25, Corollary 1.26 with the text between them, the quick check, master idea 3 at work, two checks with numbers, Drills 1.41 to 1.47, the study notes, Problem 1.9</td><td>73 minutes</td></tr>
 </table></div>
-<p><strong>What waits.</strong> The remaining sections of Module 1, on perturbation of eigenvectors, majorization, graphs and Markov chains, come in the next spectral module. Problems 1.10, 1.15, 1.23 and 1.27 come in the practice of the spectral modules. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+<p><strong>What waits.</strong> The remaining sections of old Module 1, on perturbation of eigenvectors and majorization, are in <a class="ref" href="#la-pert">Module L7</a>, those on graphs and Markov chains in <a class="ref" href="#la-graph">Module L8</a>. Problems 1.10, 1.15, 1.23 and 1.27 are in the spectral practice, <a class="ref" href="#lsp">Module 1</a>. The times are editorial estimates from the length and kind of each item, not measurements.</p>
 </div>
 
 @@block i=la-svd-s1
@@ -182,7 +182,7 @@
 {{UNIT:lsp-trace~rmk1}}
 {{UNIT:lsp-trace~ex1}}
 {{UNIT:lsp-trace~ex2}}
-<p>The second check names Lidskii's theorem and majorization, which the next spectral module proves.</p>
+<p>The second check names Lidskii's theorem and majorization, which <a class="ref" href="#la-pert">Module L7</a> proves.</p>
 <p><strong>Positive semidefinite matrices.</strong> A symmetric matrix whose eigenvalues are all at least 0 is called <strong>positive semidefinite</strong>, written ⟦B\succeq0⟧. Gram matrices ⟦X^TX⟧ are examples (Problem L4.15). The modules on semidefinite matrices study them in depth. Two drills below need one consequence of Fan's inequality: if ⟦B\succeq0⟧, then ⟦\tr(AB)\le\sum_i\lambda_i(A)\lambda_i(B)\le\lambda_{\max}(A)\sum_i\lambda_i(B)=\lambda_{\max}(A)\tr B⟧, because every ⟦\lambda_i(B)\ge0⟧.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> For ⟦A=\diag(5,3,1)⟧, what is the largest value of ⟦\tr(V^TAV)⟧ over ⟦V\in\R^{3\times2}⟧ with orthonormal columns, and what is the smallest?</p>
 <details class="ans"><summary>Answer</summary><div><p>The largest is ⟦5+3=8⟧ by Ky Fan. The smallest is ⟦3+1=4⟧, by Ky Fan applied to ⟦-A⟧, whose top two eigenvalues are ⟦-1⟧ and ⟦-3⟧.</p></div></details></div>

@@ -1,0 +1,272 @@
+@@id la-pert
+@@src New module of the revised course, group 02. It places the sections of Module 1 on the perturbation of eigenvectors and on majorization, with their examples, checks, drills and study notes, map Drill 1.6, Problems 1.7, 1.17 and 1.19 and book Problems 1.30 and 1.31. New are the principal angles, the theorem that majorization is averaging, Horn's theorem, Jensen's inequality for finite sums, Lidskii's theorem, two figures and four problems.
+@@block
+<p class="lead">Data give a matrix with noise in it. Weyl's inequality says that its eigenvalues are almost right. This module asks two harder questions. How far can the noise turn an eigenvector? The answer is a ratio, noise over gap, and it decides whether principal components can be trusted. And what do the eigenvalues say about the entries that we can see, the diagonal? The answer is that the diagonal is an average of the eigenvalues. This one sentence gives determinant and entropy inequalities, and it also bounds how all eigenvalues together react to noise.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Measure the angles between two subspaces with a singular value decomposition, and compare the subspaces through their projections.</li>
+<li>Prove the Davis-Kahan theorem and use it in the short form "noise over gap".</li>
+<li>Recognize majorization, and prove that a vector is majorized by another exactly when it is an average of it.</li>
+<li>Prove that the diagonal of a symmetric matrix is majorized by its eigenvalues, and that every majorized vector occurs as a diagonal.</li>
+<li>Derive Hadamard's inequality from a concave function, and prove Lidskii's theorem on the eigenvalues of a sum.</li>
+</ul>
+</div>
+<div class="box note" id="la-pert-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need Weyl's inequality and Rayleigh quotients from <a class="ref" href="#la-sym">Module L3</a>, the singular value decomposition, the spectral norm and Ky Fan's principle from <a class="ref" href="#la-svd">Module L6</a>, and projection matrices from <a class="ref" href="#br-proj">Module B3</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>How do you measure the angle between two subspaces?</td><td>The opening of the section on Davis-Kahan, Problems 1.31 and 1.30</td><td>73 minutes</td></tr>
+<tr><td>2</td><td>How far can noise turn an eigenvector?</td><td>Theorem 1.27, Corollary 1.28, Example 1.29, the pattern, the check with numbers, Drills 1.6 and 1.48 to 1.54, Problem 1.17, the insight on PCA, the study notes</td><td>72 minutes</td></tr>
+<tr><td>3</td><td>Which numbers can stand on the diagonal?</td><td>Definition 1.30, Theorem 1.31, the text between them, Drills 1.55 to 1.58 and 1.61, Problem 1.7</td><td>68 minutes</td></tr>
+<tr><td>4</td><td>What does an average do to a sum of concave functions?</td><td>Theorem 1.32, Example 1.33, master idea 3 at work, the check with numbers, the insight on entropy, Drills 1.59 and 1.60, Problem 1.19, the study notes</td><td>73 minutes</td></tr>
+</table></div>
+<p><strong>What waits.</strong> Graphs and Markov chains are <a class="ref" href="#la-graph">Module L8</a>. Problems that mix several spectral modules, and those that need random vectors, are in <a class="ref" href="#lsp">Module 1</a>. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-pert-s1
+@@title Session 1. How do you measure the angle between two subspaces?
+<h3 id="la-pert-s1">Session 1. How do you measure the angle between two subspaces?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 6, practice 49, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> What is the projection matrix of a subspace with the orthonormal basis ⟦V⟧ (Definition B3.9)? Which operations keep the singular values of a matrix (Problem L6.2)? How large can ⟦\norm{Ax}⟧ be for a unit vector ⟦x⟧ (Theorem 1.20)?</p>
+<p><strong>A question to answer first.</strong> Two planes through the origin of ⟦\R^3⟧ always share a line. One plane contains ⟦e_1⟧ and ⟦e_2⟧, the other ⟦e_1⟧ and ⟦\cos\phi\,e_2+\sin\phi\,e_3⟧. How many angles do you need to describe their position, and what are they?</p>
+<p>Two: ⟦0⟧, because there is a common direction, and ⟦\phi⟧, the angle at which the planes open. A subspace of dimension ⟦k⟧ has ⟦k⟧ angles with another one. They cannot be read off the angles between the basis vectors, because a plane has many bases. The singular value decomposition finds the right pairs of directions.</p>
+<figure class="fig" style="max-width:360px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 320 225" role="img" aria-label="Two planes in space that share a line, like an open book. The angle phi between them is marked at the shared line, whose own angle is 0">
+<polygon points="40,150 160,205 295,160 175,105" class="fill-a" style="fill-opacity:.14"></polygon>
+<polygon points="40,150 160,205 252,88 132,33" class="fill-b" style="fill-opacity:.14"></polygon>
+<line x1="160" y1="205" x2="295" y2="160" class="ln-a" stroke-width="1.8"></line>
+<line x1="295" y1="160" x2="175" y2="105" class="ln-a" stroke-width="1.2"></line>
+<line x1="160" y1="205" x2="252" y2="88" class="ln-b" stroke-width="1.8"></line>
+<line x1="252" y1="88" x2="132" y2="33" class="ln-b" stroke-width="1.2"></line>
+<line x1="132" y1="33" x2="40" y2="150" class="ln-b" stroke-width="1.2"></line>
+<line x1="40" y1="150" x2="160" y2="205" class="ln-muted" stroke-width="2.4"></line>
+<path d="M 197.9 192.4 A 40 40 0 0 0 184.7 173.6" fill="none" class="ln-muted" stroke-width="1.4"></path>
+<text x="201" y="180" font-size="12" class="ta">φ</text>
+<text x="14" y="203" font-size="10.5" fill="currentColor">shared line, angle 0</text>
+</svg>
+<figcaption>Two planes in space (blue and orange) share a line. Their principal angles are 0, for the common direction, and ⟦\phi⟧, for the two directions that are perpendicular to it.</figcaption>
+</figure>
+{{UNIT:lsp-dk~prose1}}
+<p><strong>The angles themselves.</strong> The text used the word "principal angles". Here is the definition, and the proof that it does not depend on the bases.</p>
+<div class="box def" id="lsp-o-angles"><div class="label">Definition L7.1 <span class="bname">(Principal angles)</span></div>
+<p>Let ⟦\mathcal V,\hat{\mathcal V}\subset\R^n⟧ be subspaces of dimension ⟦k⟧ with orthonormal bases in the columns of ⟦V⟧ and ⟦\hat V⟧. Let ⟦c_1\ge\cdots\ge c_k\ge0⟧ be the singular values of ⟦\hat V^TV\in\R^{k\times k}⟧. The <strong>principal angles</strong> are ⟦\theta_i=\arccos c_i\in[0,\tfrac\pi2]⟧.</p>
+</div>
+<div class="box thm" id="lsp-o-anglesok"><div class="label">Proposition L7.2 <span class="bname">(The angles belong to the subspaces)</span></div>
+<p>The numbers ⟦c_i⟧ lie in ⟦[0,1]⟧ and do not depend on the chosen bases. If ⟦(\hat V\ \hat V_\perp)⟧ is orthogonal, then ⟦\norm{\hat V_\perp^TV}_F^2=\sum_{i=1}^k\sin^2\theta_i⟧, and the nonzero singular values of ⟦\hat V_\perp^TV⟧ are the nonzero numbers among ⟦\sin\theta_1,\dots,\sin\theta_k⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>For unit vectors ⟦x,y\in\R^k⟧ the vectors ⟦Vx⟧ and ⟦\hat Vy⟧ have length 1, so ⟦|y^T\hat V^TVx|\le1⟧ by Cauchy-Schwarz, and the largest singular value is at most 1. Another orthonormal basis of ⟦\mathcal V⟧ has the form ⟦VR⟧ with ⟦R\in\R^{k\times k}⟧ orthogonal, because each basis vector is a combination of the columns of ⟦V⟧ and ⟦I=(VR)^TVR=R^TR⟧. Multiplication by orthogonal matrices does not change singular values, so ⟦\hat R^T\hat V^TVR⟧ has the same ⟦c_i⟧.</p>
+<p>Since ⟦\hat V\hat V^T+\hat V_\perp\hat V_\perp^T=I⟧, we get ⟦(\hat V_\perp^TV)^T(\hat V_\perp^TV)=V^TV-(\hat V^TV)^T(\hat V^TV)=I-(\hat V^TV)^T(\hat V^TV)⟧. The eigenvalues of the right side are ⟦1-c_i^2=\sin^2\theta_i⟧. They are the squared singular values of ⟦\hat V_\perp^TV⟧, up to zeros, and their sum is the trace, which is ⟦\norm{\hat V_\perp^TV}_F^2⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="lsp-o-planes"><div class="label">Worked example <span class="bname">(Two planes in space)</span></div>
+<p>Let ⟦\mathcal V⟧ be spanned by ⟦e_1,e_2⟧ and ⟦\hat{\mathcal V}⟧ by ⟦e_1⟧ and ⟦\cos\phi\,e_2+\sin\phi\,e_3⟧ with ⟦0\le\phi\le\tfrac\pi2⟧. Then ⟦\hat V^TV=\diag(1,\cos\phi)⟧, so the principal angles are ⟦0⟧ and ⟦\phi⟧: the planes share a line, and ⟦\phi⟧ is the angle at which they open. With ⟦\hat V_\perp=(0,-\sin\phi,\cos\phi)^T⟧ we get ⟦\hat V_\perp^TV=(0,-\sin\phi)⟧, of norm ⟦\sin\phi⟧.</p>
+</div>
+<p>The proposition proves the claim of the text: ⟦\norm{\hat V_\perp^TV}_F⟧ is the length of the list of sines. For ⟦k=1⟧ the only angle has the cosine ⟦|\hat v^Tv|⟧, so it lies between ⟦0⟧ and ⟦\tfrac\pi2⟧ and does not see the sign of an eigenvector.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> In ⟦\R^4⟧ let ⟦V=(e_1\ e_2)⟧ and ⟦\hat V=(e_2\ e_3)⟧. What are ⟦\hat V^TV⟧, the principal angles, and ⟦\norm{\hat P-P}_F⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\hat V^TV=\begin{pmatrix}0&1\\0&0\end{pmatrix}⟧ with the singular values 1 and 0. The angles are ⟦0⟧, for the shared direction ⟦e_2⟧, and ⟦\tfrac\pi2⟧. Then ⟦\norm{\sin\Theta}_F=1⟧ and ⟦\norm{\hat P-P}_F=\sqrt2⟧. Check: ⟦\hat P-P=\diag(-1,0,1,0)⟧.</p></div></details></div>
+<h4 class="drillh" id="la-pert-s1-practice">Independent practice, about 47 minutes</h4>
+<p class="uses">Order: from angles to distances for one vector, principal angles by hand, the projections of two subspaces, then bases that are aligned.</p>
+{{UNIT:lsp-bk-p2}}
+<div class="box exer" id="la-pert-p1"><div class="label">Problem L7.1 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Two principal angles by hand)</span></div>
+<p class="uses">Skill: computing principal angles from bases that do not show them. About 8 minutes.</p>
+<p>In ⟦\R^4⟧ let ⟦\mathcal V⟧ be spanned by ⟦e_1,e_2⟧, and ⟦\hat{\mathcal V}⟧ by the orthonormal vectors</p>
+⟪\begin{aligned}w_1&=\tfrac1{2\sqrt2}\big(\sqrt3,\,1,\,1,\,\sqrt3\big),\\w_2&=\tfrac1{2\sqrt2}\big(\sqrt3,\,-1,\,1,\,-\sqrt3\big).\end{aligned}⟫
+<p>(a) Compute ⟦M=\hat V^TV⟧ and ⟦M^TM⟧. (b) Find the principal angles. (c) Find ⟦\norm{\sin\Theta}_F⟧ and ⟦\norm{\hat P-P}_F⟧. (d) The angle between ⟦e_1⟧ and ⟦w_1⟧ is about 52 degrees. Why is it not one of the principal angles?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The rows of ⟦M⟧ are the first two entries of ⟦w_1⟧ and of ⟦w_2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦M=\tfrac1{2\sqrt2}\begin{pmatrix}\sqrt3&1\\\sqrt3&-1\end{pmatrix}⟧ and ⟦M^TM=\tfrac18\begin{pmatrix}6&0\\0&2\end{pmatrix}=\diag(\tfrac34,\tfrac14)⟧.</p>
+<p>(b) The singular values are ⟦\tfrac{\sqrt3}2⟧ and ⟦\tfrac12⟧, so the angles are 30 and 60 degrees.</p>
+<p>(c) ⟦\norm{\sin\Theta}_F^2=\tfrac14+\tfrac34=1⟧, so ⟦\norm{\sin\Theta}_F=1⟧ and ⟦\norm{\hat P-P}_F=\sqrt2⟧.</p>
+<p>(d) ⟦\cos⟧ of that angle is ⟦\tfrac{\sqrt3}{2\sqrt2}=0.612⟧, an entry of ⟦M⟧. Entries depend on the basis. The vector of ⟦\hat{\mathcal V}⟧ closest to ⟦e_1⟧ is ⟦\tfrac1{\sqrt2}(w_1+w_2)=(\tfrac{\sqrt3}2,0,\tfrac12,0)⟧, at 30 degrees.</p>
+</div></details>
+</div>
+{{UNIT:lsp-bk-p1}}
+<div class="box exer" id="la-pert-p2"><div class="label">Problem L7.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The spectral distance is the largest sine)</span></div>
+<p class="uses">Skill: turning the splitting of Problem 1.30 into an exact formula. About 9 minutes.</p>
+<p>Let ⟦P=VV^T⟧ and ⟦Q=\hat V\hat V^T⟧ project onto subspaces of the same dimension ⟦k⟧ with the largest principal angle ⟦\theta_k⟧. (a) Use the splitting ⟦P-Q=P(I-Q)-(I-P)Q⟧ to show that ⟦\norm{P-Q}_2⟧ is the larger of ⟦\norm{P(I-Q)}_2⟧ and ⟦\norm{(I-P)Q}_2⟧. (b) Show that both are equal to ⟦\sin\theta_k⟧. (c) What is ⟦\norm{P-Q}_2⟧ if the dimensions are different?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In (a) write ⟦P(I-Q)x=P(I-Q)y⟧ with ⟦y=(I-Q)x⟧, and ⟦\norm x^2=\norm{Qx}^2+\norm{(I-Q)x}^2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦a=\norm{P(I-Q)}_2⟧ and ⟦b=\norm{(I-P)Q}_2⟧. The two parts of ⟦(P-Q)x⟧ are orthogonal, and since ⟦I-Q⟧ and ⟦Q⟧ are projections,</p>
+⟪\begin{aligned}\norm{(P-Q)x}^2&=\norm{P(I-Q)(I-Q)x}^2+\norm{(I-P)QQx}^2\\&\le a^2\norm{(I-Q)x}^2+b^2\norm{Qx}^2\le\max(a,b)^2\norm x^2.\end{aligned}⟫
+<p>For ⟦x⟧ in the range of ⟦I-Q⟧ the left side is ⟦\norm{P(I-Q)x}^2⟧, and for ⟦x⟧ in the range of ⟦Q⟧ it is ⟦\norm{(I-P)Qx}^2⟧. So both ⟦a⟧ and ⟦b⟧ are reached.</p>
+<p>(b) ⟦P(I-Q)=V(V^T\hat V_\perp)\hat V_\perp^T⟧ has the same nonzero singular values as ⟦V^T\hat V_\perp⟧, because ⟦V⟧ and ⟦\hat V_\perp⟧ have orthonormal columns. By Proposition L7.2 the largest one is ⟦\sin\theta_k⟧. For ⟦(I-P)Q⟧ exchange the two subspaces. The numbers ⟦c_i⟧ are the singular values of ⟦\hat V^TV⟧ and of its transpose, so the angles are the same.</p>
+<p>(c) It is 1. If ⟦\mathcal V⟧ has the larger dimension, the conditions ⟦\hat V^TVx=0⟧ are fewer equations than unknowns, so some unit vector ⟦v\in\mathcal V⟧ is orthogonal to ⟦\hat{\mathcal V}⟧, and ⟦(P-Q)v=v⟧. Problem 1.30 says that the norm is never larger than 1.</p>
+</div></details>
+</div>
+
+@@block i=la-pert-s2
+@@title Session 2. How far can noise turn an eigenvector?
+<h3 id="la-pert-s2">Session 2. How far can noise turn an eigenvector?</h3>
+<p class="uses">Session plan, 72 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 12, practice 40, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Weyl's inequality, Theorem 1.15. What does ⟦\norm{\hat V_\perp^TV}_F⟧ measure? For ⟦\begin{pmatrix}a&b\\b&d\end{pmatrix}⟧, which rotation makes the matrix diagonal?</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦\diag(1,\ 1.01)⟧ gets the noise ⟦0.01⟧ in both off-diagonal places. Its eigenvalues move by less than ⟦0.01⟧. How far does the top eigenvector turn: by less than 1 degree, by about 6 degrees, or by more than 30?</p>
+<p>By ⟦31.7⟧ degrees, as the check with numbers below computes. The noise is small compared with the eigenvalues, but it is as large as the gap between them, and only the gap counts. The next theorem says this for every size, and for a group of eigenvectors at once.</p>
+{{UNIT:lsp-thm-dk+proof}}
+<p><strong>What the proof does.</strong> It never solves for an eigenvector. It writes the two eigenvalue equations next to each other, subtracts them, and finds that each entry of ⟦X=\hat V_\perp^TV⟧ is an entry of the noise divided by a difference of eigenvalues, one from inside the group and one from outside. All these differences are at least ⟦\delta⟧. So the bound "noise over gap" is one division.</p>
+{{UNIT:lsp-dk~prose2}}
+{{UNIT:lsp-cor-dk+proof}}
+{{UNIT:lsp-ex-dk}}
+{{UNIT:lsp-dk~rmk2}}
+{{UNIT:lsp-dk~ex2}}
+{{UNIT:lsp-dk~rmk1}}
+<p>This insight looks ahead: the covariance matrix of a random vector and the size of ⟦\norm{S-\Sigma}_2⟧ belong to later modules. What it needs from here is only Corollary 1.28.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> ⟦A⟧ has the eigenvalues ⟦9,\ 8.9,\ 2,\ 1⟧ and the noise has ⟦\norm E_2=0.5⟧. What can you say about the first eigenvector, and what about the span of the first two?</p>
+<details class="ans"><summary>Answer</summary><div><p>About the first eigenvector nothing: the gap ⟦0.1⟧ is smaller than the noise. For the span of the first two, ⟦g=8.9-2=6.9⟧ and ⟦0.5\le g/2⟧, so ⟦\norm{\sin\Theta}_F\le2\sqrt2\cdot0.5/6.9=0.205⟧.</p></div></details></div>
+<h4 class="drillh" id="la-pert-s2-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: eight drills from Module 1, then Problem 1.17, which shows that the bound cannot be improved. The study notes close the session.</p>
+{{UNIT:lsp-map-dr6}}
+{{UNIT:lsp-dk-dr1}}
+{{UNIT:lsp-dk-dr2}}
+{{UNIT:lsp-dk-dr3}}
+{{UNIT:lsp-dk-dr4}}
+{{UNIT:lsp-dk-dr5}}
+{{UNIT:lsp-dk-dr6}}
+{{UNIT:lsp-dk-dr7}}
+{{UNIT:lsp-p-dktight}}
+{{UNIT:lsp-dk~study1}}
+
+@@block i=la-pert-s3
+@@title Session 3. Which numbers can stand on the diagonal?
+<h3 id="la-pert-s3">Session 3. Which numbers can stand on the diagonal?</h3>
+<p class="uses">Session plan, 68 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 15, practice 35, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Ky Fan's maximum principle, Theorem 1.24. Why is the sum of the eigenvalues of a symmetric matrix the sum of its diagonal entries?</p>
+<p><strong>A question to answer first.</strong> A symmetric ⟦2\times2⟧ matrix has the eigenvalues 3 and 1. Which of ⟦(2,2)⟧, ⟦(2.5,1.5)⟧ and ⟦(3.5,0.5)⟧ can be its diagonal? All three have the right sum.</p>
+<p>The first two. Every such matrix is ⟦\diag(3,1)⟧ rotated by some angle ⟦\phi⟧, and its diagonal is ⟦(3c^2+s^2,\ 3s^2+c^2)=(2+\cos2\phi,\ 2-\cos2\phi)⟧ with ⟦c=\cos\phi⟧ and ⟦s=\sin\phi⟧. So the first entry runs through the interval from 1 to 3 and never leaves it. The diagonal is an average of the eigenvalues. In higher dimensions the right word for "is an average of" is majorization.</p>
+{{UNIT:lsp-maj~prose1}}
+{{UNIT:lsp-def-maj}}
+{{UNIT:lsp-maj~prose2}}
+<figure class="fig" style="max-width:360px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 320 225" role="img" aria-label="Partial sums of three sorted vectors with sum 6. For (6,0,0) the line jumps to 6 at once, for (3,2,1) it goes through 3 and 5, and for (2,2,2) it is straight. The lines do not cross and end at the same point">
+<line x1="45" y1="190" x2="300" y2="190" class="ln-muted" stroke-width="1"></line>
+<line x1="45" y1="190" x2="45" y2="20" class="ln-muted" stroke-width="1"></line>
+<polyline points="45,190 125,40 205,40 285,40" fill="none" class="ln-b" stroke-width="2"></polyline>
+<polyline points="45,190 125,115 205,65 285,40" fill="none" class="ln-a" stroke-width="2"></polyline>
+<polyline points="45,190 125,140 205,90 285,40" fill="none" class="ln-muted" stroke-width="2" stroke-dasharray="5 3"></polyline>
+<text x="50" y="205" font-size="10" fill="currentColor">k = 0</text>
+<text x="122" y="205" font-size="10" fill="currentColor">1</text>
+<text x="202" y="205" font-size="10" fill="currentColor">2</text>
+<text x="282" y="205" font-size="10" fill="currentColor">3</text>
+<text x="30" y="194" font-size="10" fill="currentColor">0</text>
+<text x="30" y="119" font-size="10" fill="currentColor">3</text>
+<text x="30" y="44" font-size="10" fill="currentColor">6</text>
+<text x="130" y="33" font-size="10.5" fill="currentColor">(6,0,0)</text>
+<text x="132" y="70" font-size="10.5" class="ta">(3,2,1)</text>
+<text x="150" y="142" font-size="10.5" fill="currentColor">(2,2,2)</text>
+</svg>
+<figcaption>Majorization in a picture: the sums of the ⟦k⟧ largest entries. ⟦x\prec y⟧ means that the line of ⟦x⟧ nowhere lies above the line of ⟦y⟧ and that both end at the same height. The straight line belongs to the constant vector.</figcaption>
+</figure>
+{{UNIT:lsp-thm-schurmaj+proof}}
+<p><strong>Why "averaging".</strong> The definition compares sums of large entries. The next theorem says what it means: a vector is majorized by ⟦y⟧ exactly when it can be made from ⟦y⟧ by moving mass from larger to smaller entries, or by averaging with weights.</p>
+<div class="box def" id="lsp-o-ds"><div class="label">Definition L7.3 <span class="bname">(Doubly stochastic matrix, transfer)</span></div>
+<p>A square matrix ⟦D⟧ with nonnegative entries is <strong>doubly stochastic</strong> if every row and every column adds up to 1. A <strong>transfer</strong> is a matrix ⟦T=(1-t)I+tP⟧ with ⟦0\le t\le1⟧, where ⟦P⟧ exchanges two coordinates. It replaces two entries ⟦a,b⟧ by ⟦(1-t)a+tb⟧ and ⟦ta+(1-t)b⟧ and leaves the others alone.</p>
+</div>
+<div class="box thm" id="lsp-o-hlp"><div class="label">Theorem L7.4 <span class="bname">(Majorization is averaging)</span></div>
+<p>For ⟦x,y\in\R^n⟧ the following are equivalent.</p>
+<ol>
+<li>⟦x\prec y⟧.</li>
+<li>⟦x⟧ is obtained from ⟦y⟧ by finitely many transfers and a reordering of the entries.</li>
+<li>⟦x=Dy⟧ for a doubly stochastic matrix ⟦D⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>(1) implies (2).</strong> Reordering is allowed, so let both vectors be sorted decreasingly. We use induction on the number of indices with ⟦x_i\ne y_i⟧. If it is 0 there is nothing to do. Otherwise the first difference ⟦x_i\ne y_i⟧ satisfies ⟦x_i\lt y_i⟧, because the partial sums of ⟦x⟧ are not larger. Since the total sums agree, there is a later index with ⟦x_j\gt y_j⟧. Take ⟦j⟧ to be the first index with ⟦x_j\gt y_j⟧ and ⟦i\lt j⟧ the last index before ⟦j⟧ with ⟦x_i\lt y_i⟧. Between them ⟦x_l=y_l⟧. Then</p>
+⟪y_i\gt x_i\ge x_j\gt y_j .⟫
+<p>Let ⟦\delta=\min(y_i-x_i,\ x_j-y_j)\gt 0⟧ and let ⟦y'⟧ be ⟦y⟧ with ⟦y_i⟧ replaced by ⟦y_i-\delta⟧ and ⟦y_j⟧ by ⟦y_j+\delta⟧. This is a transfer with ⟦t=\delta/(y_i-y_j)\lt 1⟧. At least one more index now agrees with ⟦x⟧. The vector ⟦y'⟧ is still sorted: ⟦y_i-\delta\ge x_i\ge x_{i+1}⟧ and ⟦y_j+\delta\le x_j\le x_{j-1}⟧, and the entries strictly between ⟦i⟧ and ⟦j⟧ are equal to those of ⟦x⟧. The partial sums of ⟦y'⟧ differ from those of ⟦y⟧ only for ⟦i\le k\lt j⟧, where they are smaller by ⟦\delta⟧. For these ⟦k⟧,</p>
+⟪\sum_{l\le k}(y_l-x_l)=\sum_{l\lt i}(y_l-x_l)+(y_i-x_i)\ge\delta ,⟫
+<p>because ⟦y_l\ge x_l⟧ for every ⟦l\lt j⟧ by the choice of ⟦j⟧. So ⟦x\prec y'⟧, and the induction hypothesis applies.</p>
+<p><strong>(2) implies (3).</strong> Transfers and permutation matrices are doubly stochastic, and so is a product of doubly stochastic matrices: with ⟦\mathbf 1⟧ the vector of ones, ⟦D_1D_2\mathbf 1=D_1\mathbf 1=\mathbf 1⟧ and ⟦\mathbf 1^TD_1D_2=\mathbf 1^TD_2=\mathbf 1^T⟧.</p>
+<p><strong>(3) implies (1).</strong> Let ⟦x=Dy⟧ and let ⟦I⟧ be the set of positions of the ⟦k⟧ largest entries of ⟦x⟧. Then ⟦\sum_{i\in I}x_i=\sum_jw_jy_j⟧ with ⟦w_j=\sum_{i\in I}D_{ij}\in[0,1]⟧ and ⟦\sum_jw_j=k⟧. A sum with weights between 0 and 1 of total ⟦k⟧ is largest when the full weight sits on the ⟦k⟧ largest entries of ⟦y⟧. For ⟦k=n⟧ all weights are 1 and the sums agree. <span class="qed">∎</span></p>
+</div>
+{{UNIT:lsp-maj~prose3}}
+<p><strong>The converse, proved.</strong> The averaging theorem makes a short proof possible. Each transfer is one rotation.</p>
+<div class="box thm" id="lsp-o-horn"><div class="label">Theorem L7.5 <span class="bname">(Horn's theorem)</span></div>
+<p>Let ⟦d,\lambda\in\R^n⟧ with ⟦d\prec\lambda⟧. Then there is a real symmetric matrix with diagonal ⟦d⟧ and eigenvalues ⟦\lambda_1,\dots,\lambda_n⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Start with ⟦\diag(\lambda)⟧. By <a class="ref" href="#lsp-o-hlp">Theorem L7.4</a> it is enough to show: if ⟦A⟧ is symmetric with diagonal ⟦y⟧ and ⟦T⟧ is a transfer, then some orthogonal ⟦Q⟧ makes the diagonal of ⟦QAQ^T⟧ equal to ⟦Ty⟧. The eigenvalues do not change, and a reordering of the diagonal is a permutation matrix ⟦Q⟧.</p>
+<p>Let the transfer act on the coordinates ⟦1,2⟧, and let ⟦Q⟧ rotate this plane by the angle ⟦\phi⟧ and fix the other coordinates. The first two diagonal entries of ⟦QAQ^T⟧ are</p>
+⟪c^2y_1+s^2y_2-2cs\,a_{12},\qquad s^2y_1+c^2y_2+2cs\,a_{12},\qquad c=\cos\phi,\ s=\sin\phi .⟫
+<p>The first is a continuous function of ⟦\phi⟧ with value ⟦y_1⟧ at ⟦\phi=0⟧ and ⟦y_2⟧ at ⟦\phi=\tfrac\pi2⟧. By the intermediate value theorem it takes the value ⟦(1-t)y_1+ty_2⟧. The sum of the two entries is always ⟦y_1+y_2⟧, so the second one is ⟦ty_1+(1-t)y_2⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="lsp-o-horn2"><div class="label">Worked example <span class="bname">(A matrix with a given diagonal and spectrum)</span></div>
+<p>Let ⟦d=(2,2)⟧ and ⟦\lambda=(3,1)⟧. Rotate ⟦\diag(3,1)⟧ by ⟦\phi=\tfrac\pi4⟧: the result is ⟦\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧. For ⟦d=(4,0)⟧ there is no such matrix, because ⟦4\gt 3⟧.</p>
+</div>
+<p>Together, Theorems 1.31 and L7.5 answer the question of the session completely: the possible diagonals of a symmetric matrix with the eigenvalues ⟦\lambda⟧ are exactly the vectors ⟦d\prec\lambda⟧.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Can a symmetric matrix with the eigenvalues ⟦5,0,0⟧ have the diagonal ⟦(\tfrac53,\tfrac53,\tfrac53)⟧? Can one with the eigenvalues ⟦2,2,1⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>Yes in both cases, because the constant vector is majorized by every vector with the same sum. For ⟦5,0,0⟧ the matrix ⟦\tfrac53\mathbf 1\mathbf 1^T⟧ is an example.</p></div></details></div>
+<h4 class="drillh" id="la-pert-s3-practice">Independent practice, about 34 minutes</h4>
+<p class="uses">Order: five drills and Problem 1.7 from Module 1, then transfers by hand.</p>
+{{UNIT:lsp-maj-dr1}}
+{{UNIT:lsp-maj-dr2}}
+{{UNIT:lsp-maj-dr3}}
+{{UNIT:lsp-maj-dr4}}
+{{UNIT:lsp-maj-dr7}}
+{{UNIT:lsp-p-maj}}
+<div class="box exer" id="la-pert-p3"><div class="label">Problem L7.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(From one vector to another by transfers)</span></div>
+<p class="uses">Skill: carrying out the proof of Theorem L7.4 with numbers. About 9 minutes.</p>
+<p>Let ⟦y=(6,0,0)⟧ and ⟦x=(3,2,1)⟧. (a) Follow the proof: which entries does the first transfer change, by how much, and what is ⟦t⟧? (b) Do the second transfer. (c) Multiply the two transfer matrices to get a doubly stochastic ⟦D⟧ with ⟦x=Dy⟧, and check the first column.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The first index with ⟦x_j>y_j⟧ is ⟦j=2⟧, and ⟦i=1⟧. Then ⟦\delta=\min(6-3,\,2-0)=2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\delta=2⟧ and ⟦t=\delta/(y_1-y_2)=\tfrac13⟧. The transfer on the coordinates 1 and 2 gives ⟦y'=(4,2,0)⟧. The second entry is now right.</p>
+<p>(b) Now ⟦i=1⟧ and ⟦j=3⟧, ⟦\delta=\min(4-3,\,1-0)=1⟧ and ⟦t=\tfrac14⟧. The transfer on the coordinates 1 and 3 gives ⟦(3,2,1)⟧.</p>
+<p>(c) ⟦T_1=\begin{pmatrix}\frac23&\frac13&0\\\frac13&\frac23&0\\0&0&1\end{pmatrix}⟧ and ⟦T_2=\begin{pmatrix}\frac34&0&\frac14\\0&1&0\\\frac14&0&\frac34\end{pmatrix}⟧, so</p>
+⟪D=T_2T_1=\begin{pmatrix}\frac12&\frac14&\frac14\\\frac13&\frac23&0\\\frac16&\frac1{12}&\frac34\end{pmatrix}.⟫
+<p>The first column times 6 is ⟦(3,2,1)⟧. All rows and columns add up to 1.</p>
+</div></details>
+</div>
+
+@@block i=la-pert-s4
+@@title Session 4. What does an average do to a sum of concave functions?
+<h3 id="la-pert-s4">Session 4. What does an average do to a sum of concave functions?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 15, practice 38, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> What are the three equivalent descriptions of ⟦x\prec y⟧ in Theorem L7.4? Which matrix of weights turns the eigenvalues of ⟦A=Q\Lambda Q^T⟧ into its diagonal?</p>
+<p><strong>A question to answer first.</strong> A positive definite ⟦2\times2⟧ matrix has the diagonal ⟦(3,2)⟧. What is the largest possible value of its determinant, and which off-diagonal entry gives it?</p>
+<p>The determinant is ⟦6-b^2⟧ for the off-diagonal entry ⟦b⟧, so the largest value is 6, at ⟦b=0⟧. In every dimension the product of the diagonal entries is an upper bound for the determinant. Nothing in that sentence mentions averages, but the proof does: the logarithm is concave, and the diagonal is an average of the eigenvalues.</p>
+<div class="box thm" id="la-pert-lem-jensen"><div class="label">Lemma L7.6 <span class="bname">(Jensen's inequality for finite sums)</span></div>
+<p>A function ⟦\varphi⟧ on an interval ⟦J⟧ is <strong>concave</strong> if ⟦\varphi((1-t)a+tb)\ge(1-t)\varphi(a)+t\varphi(b)⟧ for all ⟦a,b\in J⟧ and ⟦0\le t\le1⟧, and <strong>convex</strong> if ⟦-\varphi⟧ is concave. Let ⟦\varphi⟧ be concave, ⟦a_1,\dots,a_n\in J⟧, and let ⟦p_1,\dots,p_n\ge0⟧ add up to 1. Then</p>
+⟪\varphi\Big(\sum_{j=1}^np_ja_j\Big)\ \ge\ \sum_{j=1}^np_j\varphi(a_j).⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on ⟦n⟧. For ⟦n=1⟧ both sides are ⟦\varphi(a_1)⟧. Let the claim hold for ⟦n-1⟧ numbers. If ⟦p_n=1⟧, all other weights are 0 and both sides are ⟦\varphi(a_n)⟧. Otherwise let ⟦b=\sum_{j\lt n}\tfrac{p_j}{1-p_n}a_j⟧. The weights ⟦\tfrac{p_j}{1-p_n}⟧ add up to 1, so ⟦b⟧ lies between the smallest and the largest ⟦a_j⟧, hence in ⟦J⟧, and ⟦\varphi(b)\ge\sum_{j\lt n}\tfrac{p_j}{1-p_n}\varphi(a_j)⟧ by the induction hypothesis. Concavity for the two points ⟦b⟧ and ⟦a_n⟧ gives</p>
+⟪\begin{aligned}\varphi\Big(\sum_jp_ja_j\Big)&=\varphi\big((1-p_n)b+p_na_n\big)\\&\ge(1-p_n)\varphi(b)+p_n\varphi(a_n)\\&\ge\sum_jp_j\varphi(a_j).\end{aligned}⟫
+<p><span class="qed">∎</span></p>
+</div>
+<p>The logarithm, the square root and ⟦-t\log t⟧ are concave, and ⟦t^2⟧ is convex, because their second derivatives have one sign. This test comes from school calculus, and the modules on convexity prove it.</p>
+{{UNIT:lsp-thm-concave+proof}}
+<p><strong>The proof gives more.</strong> It used only that the matrix of weights is doubly stochastic. By Theorem L7.4 it therefore holds for every pair ⟦x\prec y⟧ in ⟦J^n⟧:</p>
+⟪\begin{aligned}\sum_i\varphi(x_i)&\ge\sum_i\varphi(y_i)&&(\varphi\text{ concave}),\\\sum_i\varphi(x_i)&\le\sum_i\varphi(y_i)&&(\varphi\text{ convex}).\end{aligned}\quad(\ast)⟫
+{{UNIT:lsp-ex-maj}}
+{{UNIT:lsp-maj~rmk2}}
+{{UNIT:lsp-maj~ex2}}
+<p><strong>The eigenvalues of a sum.</strong> Weyl's inequality bounds each eigenvalue of ⟦A+E⟧ alone. Majorization bounds all the changes together.</p>
+<div class="box thm" id="la-pert-thm-lidskii"><div class="label">Theorem L7.7 <span class="bname">(Lidskii)</span></div>
+<p>Let ⟦A⟧ and ⟦E⟧ be symmetric ⟦n\times n⟧ matrices and ⟦\Delta_i=\lambda_i(A+E)-\lambda_i(A)⟧. Then</p>
+⟪(\Delta_1,\dots,\Delta_n)\ \prec\ \big(\lambda_1(E),\dots,\lambda_n(E)\big).⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The sums agree: ⟦\sum_i\Delta_i=\tr(A+E)-\tr A=\tr E⟧. Now fix ⟦k\lt n⟧ and a set ⟦I⟧ of ⟦k⟧ indices. We show ⟦\sum_{i\in I}\Delta_i\le\sum_{j\le k}\lambda_j(E)⟧.</p>
+<p>Replacing ⟦E⟧ by ⟦E-cI⟧ lowers every ⟦\Delta_i⟧ and every ⟦\lambda_j(E)⟧ by ⟦c⟧, so both sides fall by ⟦kc⟧. We may therefore assume ⟦\lambda_k(E)=0⟧. Write ⟦E=\sum_j\lambda_j(E)q_jq_j^T⟧ and let ⟦E_+=\sum_{j\le k}\lambda_j(E)q_jq_j^T⟧ keep the eigenvalues that are not negative. Then ⟦E_+-E\succeq0⟧ and ⟦E_+\succeq0⟧. Adding a positive semidefinite matrix lowers no eigenvalue, by Weyl's inequality (Theorem 1.15). So ⟦\lambda_i(A+E)\le\lambda_i(A+E_+)⟧, and each difference ⟦\lambda_i(A+E_+)-\lambda_i(A)⟧ is at least 0. Hence</p>
+⟪\begin{aligned}\sum_{i\in I}\Delta_i&\le\sum_{i\in I}\big(\lambda_i(A+E_+)-\lambda_i(A)\big)\\&\le\sum_{i=1}^n\big(\lambda_i(A+E_+)-\lambda_i(A)\big)=\tr E_+=\sum_{j\le k}\lambda_j(E).\end{aligned}⟫
+<p><span class="qed">∎</span></p>
+</div>
+<p>With the convex function ⟦t^2⟧, the statement ⟦(\ast)⟧ turns Lidskii's theorem into ⟦\sum_i\Delta_i^2\le\sum_i\lambda_i(E)^2=\norm E_F^2⟧, a second proof of the Hoffman-Wielandt inequality (Corollary 1.26). This is the theorem that the last check of <a class="ref" href="#la-svd">Module L6</a> named.</p>
+{{UNIT:lsp-maj~rmk1}}
+<p>This insight looks ahead: Gaussian vectors and their entropy are defined in the parts on probability and statistics. Take the two formulas for the entropies as given here.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Which sum is larger, ⟦\sum_i\sqrt{A_{ii}}⟧ or ⟦\sum_i\sqrt{\lambda_i(A)}⟧? And ⟦\sum_iA_{ii}^2⟧ or ⟦\sum_i\lambda_i(A)^2⟧? Which entries of ⟦A⟧ explain the difference in the second case?</p>
+<details class="ans"><summary>Answer</summary><div><p>The square root is concave, so the diagonal wins. The square is convex, so the eigenvalues win. Since ⟦\sum_i\lambda_i^2=\norm A_F^2⟧ is the sum of all squared entries, the difference is the sum of the squared off-diagonal entries.</p></div></details></div>
+<h4 class="drillh" id="la-pert-s4-practice">Independent practice, about 36 minutes</h4>
+<p class="uses">Order: two drills from Module 1, Lidskii's theorem with numbers, then Problem 1.19. The study notes close the module.</p>
+{{UNIT:lsp-maj-dr5}}
+{{UNIT:lsp-maj-dr6}}
+<div class="box exer" id="la-pert-p4"><div class="label">Problem L7.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(All eigenvalue changes at once)</span></div>
+<p class="uses">Skill: using Lidskii's theorem where Weyl's inequality says too little. About 8 minutes.</p>
+<p>Let ⟦A=\diag(4,2,0)⟧ and ⟦E=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}⟧. (a) Compute the ⟦\Delta_i⟧ and the eigenvalues of ⟦E⟧, and check Theorem L7.7. (b) Someone claims that a perturbation with the eigenvalues ⟦1,0,-1⟧ raised two eigenvalues of some matrix by ⟦0.6⟧ each. Weyl's inequality allows this. Does Lidskii's theorem? (c) Prove that ⟦\sum_i|\Delta_i|\le\sum_i|\lambda_i(E)|⟧ for all symmetric ⟦A⟧ and ⟦E⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c), is ⟦|t|⟧ concave or convex?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The upper block ⟦\begin{pmatrix}4&1\\1&2\end{pmatrix}⟧ has the eigenvalues ⟦3\pm\sqrt2⟧, so ⟦\Delta=(\sqrt2-1,\ 1-\sqrt2,\ 0)⟧, about ⟦(0.414,\,-0.414,\,0)⟧. The eigenvalues of ⟦E⟧ are ⟦1,0,-1⟧. The partial sums of the sorted ⟦\Delta⟧ are ⟦0.414,\ 0.414,\ 0⟧, those of ⟦E⟧ are ⟦1,\ 1,\ 0⟧.</p>
+<p>(b) No. The two largest changes add up to ⟦1.2⟧, which is more than ⟦\lambda_1(E)+\lambda_2(E)=1⟧.</p>
+<p>(c) ⟦|t|⟧ is convex, by the triangle inequality. Apply ⟦(\ast)⟧ to ⟦\Delta\prec\lambda(E)⟧.</p>
+</div></details>
+</div>
+{{UNIT:lsp-p-entropy}}
+{{UNIT:lsp-maj~study1}}

@@ -1,0 +1,35 @@
+<<<<
+<p>The notes of <a class="ref" href="#lsp">Module 1</a> (eigenvalues and singular values)
+====
+<p>The notes of <a class="ref" href="#la-sym">Module L3</a> and <a class="ref" href="#la-svd">Module L6</a> (eigenvalues and singular values)
+>>>>
+<<<<
+along perpendicular directions.</td><td><a class="ref" href="#lsp">Module 1</a>
+====
+along perpendicular directions.</td><td><a class="ref" href="#la-sym">Module L3</a>
+>>>>
+<<<<
+gives the best simple copy of it.</td><td><a class="ref" href="#lsp">Module 1</a>
+====
+gives the best simple copy of it.</td><td><a class="ref" href="#la-svd">Module L6</a>
+>>>>
+<<<<
+<em>If this was hard:</em> <a class="ref" href="#lsp">Module 1</a> builds eigenvalues up from the start
+====
+<em>If this was hard:</em> <a class="ref" href="#la-sym">Module L3</a> builds eigenvalues up from the start
+>>>>
+<<<<
+<td>Statistical learning theory</td><td><a class="ref" href="#lsp">1</a>, 
+====
+<td>Statistical learning theory</td><td><a class="ref" href="#la-sym">L3</a>, <a class="ref" href="#la-svd">L6</a>, <a class="ref" href="#la-pert">L7</a>, 
+>>>>
+<<<<
+<td>Randomized numerical linear algebra</td><td><a class="ref" href="#lsp">1</a>, 
+====
+<td>Randomized numerical linear algebra</td><td><a class="ref" href="#la-sym">L3</a>, <a class="ref" href="#la-svd">L6</a>, 
+>>>>
+<<<<
+<td>Matrix analysis and the mathematics itself</td><td><a class="ref" href="#lsp">1</a>, 
+====
+<td>Matrix analysis and the mathematics itself</td><td><a class="ref" href="#la-sym">L3</a>, <a class="ref" href="#la-schur">L5</a>, <a class="ref" href="#la-svd">L6</a>, <a class="ref" href="#la-pert">L7</a>, <a class="ref" href="#la-graph">L8</a>, 
+>>>>

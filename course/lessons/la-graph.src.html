@@ -1,0 +1,235 @@
+@@id la-graph
+@@src New module of the revised course, group 02. It places the sections of Module 1 on graph Laplacians and on reversible Markov chains, with their examples, checks, drills, study notes and the key takeaways of that module, Problems 1.5, 1.6, 1.16 and 1.22, book Example 1.41 and book Problem 1.32. New are the factorization of the Laplacian, the theorem on filling in missing labels, existence and uniqueness of stationary distributions, two figures, two worked examples and four problems.
+@@block
+<p class="lead">Two objects that do not look like linear algebra are governed by the eigenvalues of a symmetric matrix. A network of similar data points falls into clusters, and the small eigenvalues of its Laplacian count them and show where to cut. A process that jumps at random between states forgets where it started, and its second eigenvalue says how fast. Both rest on the same step: find the symmetric matrix behind the problem and read its spectrum.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Write the Laplacian of a weighted graph as a sum of squares over the edges, and prove that its null space counts the connected components.</li>
+<li>Fill in missing labels on a graph by solving a linear system, and explain why the answer is an average of the neighbors.</li>
+<li>Prove that the second eigenvalue is a lower bound for every ratio cut, and split a graph by the signs of the Fiedler vector.</li>
+<li>Prove that every stochastic matrix has a stationary distribution, decide when it is unique, and use detailed balance.</li>
+<li>Prove that a reversible chain approaches its stationary distribution at a geometric rate given by its second eigenvalue.</li>
+</ul>
+</div>
+<div class="box note" id="la-graph-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the spectral theorem and Rayleigh quotients from <a class="ref" href="#la-sym">Module L3</a>, rank and null spaces from <a class="ref" href="#la-sys">Module L1</a>, Ky Fan's principle and positive semidefinite matrices from <a class="ref" href="#la-svd">Module L6</a>, and, for the last two sessions, compactness from <a class="ref" href="#br-compact">Module B5</a>. No probability theory is needed. A probability here is a number between 0 and 1, and a distribution is a list of such numbers with sum 1.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>What does a Laplacian know about its graph?</td><td>Definition 1.34, Theorem 1.35, the application pattern, the check with numbers, Drills 1.62 to 1.66 and 1.68</td><td>64 minutes</td></tr>
+<tr><td>2</td><td>Where should a graph be cut?</td><td>Theorem 1.36 with the text around it, Example 1.37, the insight on smoothness, Example 1.41, Drill 1.67, Problems 1.5 and 1.6, the study notes</td><td>69 minutes</td></tr>
+<tr><td>3</td><td>Where does a Markov chain settle?</td><td>The opening of the section, Definition 1.38, Drill 1.71, Problems 1.32 and 1.16</td><td>70 minutes</td></tr>
+<tr><td>4</td><td>How fast does a chain forget its start?</td><td>Theorem 1.39, Example 1.40, the check with numbers, the pattern, two insights, Drills 1.69, 1.70 and 1.72 to 1.75, Problem 1.22, the study notes, the key takeaways of Module 1</td><td>73 minutes</td></tr>
+</table></div>
+<p><strong>What waits.</strong> The clustering of a random graph (Problem 1.24) and the efficiency of correlated samples (Problem 1.25) are in <a class="ref" href="#lsp">Module 1</a> with the other mixed problems. Chains on continuous spaces are in <a class="ref" href="#sp-erg">Module 68</a>. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-graph-s1
+@@title Session 1. What does a Laplacian know about its graph?
+<h3 id="la-graph-s1">Session 1. What does a Laplacian know about its graph?</h3>
+<p class="uses">Session plan, 64 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 16, practice 30, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> What does the theorem on rank and nullity say (Theorem L1.10)? When is a symmetric matrix positive semidefinite, and why is ⟦B^TB⟧ always an example?</p>
+<p><strong>A question to answer first.</strong> A graph has the vertices 1 to 5 and the edges ⟦\{1,2\}⟧, ⟦\{2,3\}⟧ and ⟦\{4,5\}⟧. Consider the sum of ⟦(x_i-x_j)^2⟧ over the edges. For which ⟦x\in\R^5⟧ is it 0, and what is the dimension of the set of these ⟦x⟧?</p>
+<p>It is 0 exactly when ⟦x_1=x_2=x_3⟧ and ⟦x_4=x_5⟧. These ⟦x⟧ form a subspace of dimension 2, one dimension for each piece of the graph. So a sum of squares counts the pieces. The matrix of this quadratic form is the Laplacian.</p>
+{{UNIT:lsp-graph~prose1}}
+{{UNIT:lsp-def-lap}}
+{{UNIT:lsp-thm-lap+proof}}
+<div class="box thm" id="la-graph-prop-inc"><div class="label">Proposition L8.1 <span class="bname">(The Laplacian as a Gram matrix)</span></div>
+<p>Let ⟦B⟧ have one row for each edge ⟦\{i,j\}⟧ with ⟦w_{ij}>0⟧, namely ⟦\sqrt{w_{ij}}\,(e_i-e_j)^T⟧. Then ⟦L=B^TB⟧. If the graph has ⟦n⟧ vertices and ⟦c⟧ components, then ⟦\operatorname{rank}L=\operatorname{rank}B=n-c⟧. In particular it has at least ⟦n-c⟧ edges.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>⟦x^TB^TBx=\norm{Bx}^2=\sum w_{ij}(x_i-x_j)^2=x^TLx⟧ for every ⟦x⟧, by part (a) of Theorem 1.35. The matrix ⟦M=B^TB-L⟧ is symmetric with ⟦x^TMx=0⟧ for all ⟦x⟧. So all its eigenvalues are 0, and ⟦M=0⟧ by the spectral theorem.</p>
+<p>By part (c) the null space of ⟦L⟧ has dimension ⟦c⟧, so ⟦\operatorname{rank}L=n-c⟧ (Theorem L1.10), and ⟦\operatorname{rank}B^TB=\operatorname{rank}B⟧ (Proposition L1.12). The rank is at most the number of rows of ⟦B⟧. <span class="qed">∎</span></p>
+</div>
+{{UNIT:lsp-graph~ex2}}
+{{UNIT:lsp-graph~rmk2}}
+<p><strong>A first use: labels for a few points.</strong> Suppose the vertices are images, similar images are joined by strong edges, and only a few images have a label. A natural guess for the others is the assignment that changes as little as possible across strong edges. This is a quadratic problem with exactly one solution.</p>
+<div class="box thm" id="la-graph-thm-fill"><div class="label">Theorem L8.2 <span class="bname">(Filling in missing labels)</span></div>
+<p>Let ⟦K⟧ be a set of vertices with given real labels ⟦y_k⟧, and let ⟦F⟧ be the set of the other vertices. Suppose every connected component contains a vertex of ⟦K⟧. Among all ⟦x⟧ with ⟦x_k=y_k⟧ on ⟦K⟧, exactly one minimizes ⟦x^TLx⟧. It is the solution of ⟦L_{FF}x_F=-L_{FK}y⟧, and it satisfies</p>
+⟪x_i=\frac1{d_i}\sum_jw_{ij}x_j\qquad(i\in F).⟫
+<p>All its values lie between the smallest and the largest label.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>One minimizer.</strong> Order the vertices so that ⟦F⟧ comes first. As a function of ⟦u=x_F⟧,</p>
+⟪x^TLx=u^TL_{FF}u+2u^TL_{FK}y+y^TL_{KK}y .⟫
+<p>For ⟦u\ne0⟧ the number ⟦u^TL_{FF}u⟧ is ⟦z^TLz⟧ for the vector ⟦z⟧ that equals ⟦u⟧ on ⟦F⟧ and 0 on ⟦K⟧. It is not 0: otherwise ⟦z⟧ would be constant on every component, and since each component meets ⟦K⟧, ⟦z⟧ would be 0. So ⟦L_{FF}⟧ has only positive eigenvalues and is invertible. Let ⟦u^\star=-L_{FF}^{-1}L_{FK}y⟧. Completing the square, the right side equals ⟦(u-u^\star)^TL_{FF}(u-u^\star)⟧ plus a constant, so ⟦u^\star⟧ is the only minimizer.</p>
+<p><strong>The average.</strong> Row ⟦i\in F⟧ of ⟦L_{FF}x_F+L_{FK}y=0⟧ says ⟦d_ix_i-\sum_jw_{ij}x_j=0⟧. Here ⟦d_i>0⟧, because the component of ⟦i⟧ contains another vertex, one of ⟦K⟧.</p>
+<p><strong>The range.</strong> Let ⟦m⟧ be the largest value of ⟦x⟧, and suppose it is larger than every label. It is taken at some ⟦i\in F⟧. There ⟦x_i=m⟧ is a weighted average of values that are at most ⟦m⟧, so all neighbors of ⟦i⟧ have the value ⟦m⟧. They are not in ⟦K⟧, so the same argument applies to them. Following a path from ⟦i⟧ to a vertex of ⟦K⟧, its label would be ⟦m⟧, a contradiction. Apply this to ⟦-x⟧ for the smallest value. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="la-graph-ex-fill"><div class="label">Worked example <span class="bname">(two labels, four guesses)</span></div>
+<p>Two triangles ⟦1,2,3⟧ and ⟦4,5,6⟧ are joined by the edge ⟦\{3,4\}⟧, all weights 1. Vertex 1 has the label 0 and vertex 6 the label 1. The graph and the labels are symmetric under ⟦i\to7-i⟧, ⟦x\to1-x⟧, so ⟦x_4=1-x_3⟧ and ⟦x_5=1-x_2⟧. The averages at the vertices 2 and 3 are</p>
+⟪x_2=\tfrac12(0+x_3),\qquad x_3=\tfrac13(0+x_2+1-x_3).⟫
+<p>The first gives ⟦x_2=\tfrac12x_3⟧, the second ⟦4x_3=x_2+1⟧, so ⟦x_3=\tfrac27⟧ and ⟦x_2=\tfrac17⟧. All six values are ⟦(0,\tfrac17,\tfrac27,\tfrac57,\tfrac67,1)⟧. Rounded to the nearer label, each triangle gets the label of its one labeled vertex.</p>
+</div>
+<div class="qc"><p><strong>Retrieval question.</strong> A graph with 10 vertices has 7 edges. What is the smallest possible number of components? What is the multiplicity of the eigenvalue 0 if there are 4 components?</p>
+<details class="ans"><summary>Answer</summary><div><p>At least 3, because the number of edges is at least ⟦n-c⟧. With 4 components the multiplicity is 4.</p></div></details></div>
+<h4 class="drillh" id="la-graph-s1-practice">Independent practice, about 29 minutes</h4>
+<p class="uses">Order: six drills from Module 1, then labels on a weighted path, then what one more edge does.</p>
+{{UNIT:lsp-graph-dr1}}
+{{UNIT:lsp-graph-dr2}}
+{{UNIT:lsp-graph-dr3}}
+{{UNIT:lsp-graph-dr4}}
+{{UNIT:lsp-graph-dr5}}
+{{UNIT:lsp-graph-dr7}}
+<div class="box exer" id="la-graph-p1"><div class="label">Problem L8.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Labels on a weighted path)</span></div>
+<p class="uses">Skill: solving the averaging equations, and reading the smallest energy. About 8 minutes.</p>
+<p>The path ⟦1-2-3-4⟧ has the weights ⟦w_{12}=1⟧, ⟦w_{23}=2⟧ and ⟦w_{34}=1⟧. The labels are ⟦x_1=0⟧ and ⟦x_4=1⟧. (a) Find ⟦x_2⟧ and ⟦x_3⟧. (b) Compute ⟦x^TLx⟧. (c) Compare the jumps ⟦x_{i+1}-x_i⟧ with the weights. Where does the assignment change most?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦3x_2=2x_3⟧ and ⟦3x_3=2x_2+1⟧ give ⟦x_3=\tfrac35⟧ and ⟦x_2=\tfrac25⟧.</p>
+<p>(b) ⟦(\tfrac25)^2+2(\tfrac15)^2+(\tfrac25)^2=\tfrac{10}{25}=0.4⟧.</p>
+<p>(c) The jumps are ⟦\tfrac25,\tfrac15,\tfrac25⟧. Weight times jump is ⟦\tfrac25⟧ on every edge. So the change is largest across the weak edges, which is where a boundary between two classes should be.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-graph-p2"><div class="label">Problem L8.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(One more edge)</span></div>
+<p class="uses">Skill: writing a change of the graph as a matrix of rank one, and using Weyl's inequality. About 8 minutes.</p>
+<p>Add weight ⟦w>0⟧ to the edge ⟦\{a,b\}⟧ of a graph. (a) Write the new Laplacian as ⟦L+w\,bb^T⟧ with a vector ⟦b⟧. (b) Show that no eigenvalue ⟦\mu_i⟧ gets smaller. (c) Show that the sum of all eigenvalues grows by ⟦2w⟧. (d) Check (b) and (c) for the path ⟦1-2-3⟧ and the triangle.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦b=e_a-e_b⟧, one more row in the matrix ⟦B⟧ of Proposition L8.1.</p>
+<p>(b) ⟦w\,bb^T\succeq0⟧, and by Theorem 1.15 adding a positive semidefinite matrix lowers no eigenvalue.</p>
+<p>(c) The sum is the trace, and ⟦\tr(w\,bb^T)=w\norm b^2=2w⟧.</p>
+<p>(d) The path has ⟦0,1,3⟧ with sum 4, the triangle ⟦0,3,3⟧ with sum 6. No eigenvalue fell.</p>
+</div></details>
+</div>
+
+@@block i=la-graph-s2
+@@title Session 2. Where should a graph be cut?
+<h3 id="la-graph-s2">Session 2. Where should a graph be cut?</h3>
+<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 9, practice 41, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the three parts of Theorem 1.35. What is the smallest value of ⟦x^TAx/x^Tx⟧ over all ⟦x\ne0⟧, and over all ⟦x⟧ orthogonal to an eigenvector for the smallest eigenvalue?</p>
+<p><strong>A question to answer first.</strong> The path ⟦1-2-3-4⟧ can be cut into two parts by removing one edge. Every such cut costs the same. Which one is best if small parts should be avoided, and how could a formula express that?</p>
+<p>The middle one, because it leaves two parts of the same size. The formula below multiplies the cost by ⟦\tfrac1{|S|}+\tfrac1{|S^c|}⟧. For the middle cut this gives ⟦1\cdot(\tfrac12+\tfrac12)=1⟧, and for cutting off one end ⟦1\cdot(1+\tfrac13)=\tfrac43⟧.</p>
+{{UNIT:lsp-graph~prose2}}
+{{UNIT:lsp-thm-ratiocut+proof}}
+{{UNIT:lsp-graph~prose3}}
+{{UNIT:lsp-ex-lap}}
+<figure class="fig" style="max-width:380px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 340 190" role="img" aria-label="Two triangles joined by one edge. The entries of the Fiedler vector are 1, 1 and 0.56 on the left triangle and -0.56, -1 and -1 on the right one. A dashed line between the triangles marks the cut">
+<g class="ln-muted" stroke-width="1.6"><line x1="50" y1="45" x2="50" y2="145"></line><line x1="50" y1="45" x2="125" y2="95"></line><line x1="50" y1="145" x2="125" y2="95"></line>
+<line x1="125" y1="95" x2="215" y2="95"></line>
+<line x1="215" y1="95" x2="290" y2="45"></line><line x1="215" y1="95" x2="290" y2="145"></line><line x1="290" y1="45" x2="290" y2="145"></line></g>
+<line x1="170" y1="25" x2="170" y2="165" class="ln-muted" stroke-width="1.4" stroke-dasharray="5 4"></line>
+<circle cx="50" cy="45" r="7" class="fill-a"></circle><circle cx="50" cy="145" r="7" class="fill-a"></circle><circle cx="125" cy="95" r="5" class="fill-a"></circle>
+<circle cx="215" cy="95" r="5" class="fill-b"></circle><circle cx="290" cy="45" r="7" class="fill-b"></circle><circle cx="290" cy="145" r="7" class="fill-b"></circle>
+<text x="44" y="30" font-size="11" class="ta">1</text><text x="44" y="170" font-size="11" class="ta">1</text><text x="108" y="80" font-size="11" class="ta">0.56</text>
+<text x="203" y="80" font-size="11" fill="currentColor">−0.56</text><text x="281" y="30" font-size="11" fill="currentColor">−1</text><text x="281" y="170" font-size="11" fill="currentColor">−1</text>
+</svg>
+<figcaption>The Fiedler vector of Example 1.37, written at the vertices. Its sign separates the triangles, and the entries at the bridge are closest to 0. The dashed line is the cut with ratio cut 0.667, and ⟦\mu_2=0.438⟧ is a lower bound for every cut.</figcaption>
+</figure>
+{{UNIT:lsp-graph~rmk1}}
+<p>The insight applies the Davis-Kahan theorem of <a class="ref" href="#la-pert">Module L7</a>. The methods it names, ⟦k⟧-means and graph neural networks, come in later modules.</p>
+{{UNIT:lsp-bk-ex1}}
+<div class="qc"><p><strong>Retrieval question.</strong> A graph has ⟦\mu_2=0.3⟧. Someone proposes a cut with ratio cut ⟦0.25⟧. What do you conclude? And if the proposed value is ⟦0.31⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦0.25⟧ is impossible, since ⟦\mu_2⟧ is a lower bound for every ratio cut. ⟦0.31⟧ is close to the best possible: no cut has a value below ⟦0.3⟧.</p></div></details></div>
+<h4 class="drillh" id="la-graph-s2-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: a drill and Problems 1.5 and 1.6 from Module 1, then cuts into more than two parts. The study notes close the first half of the module.</p>
+{{UNIT:lsp-graph-dr6}}
+{{UNIT:lsp-p-path}}
+{{UNIT:lsp-p-complete}}
+<div class="box exer" id="la-graph-p3"><div class="label">Problem L8.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Cutting into several parts)</span></div>
+<p class="uses">Skill: Ky Fan's principle with indicator vectors. About 9 minutes.</p>
+<p>Split the vertices into nonempty parts ⟦S_1,\dots,S_k⟧. (a) Let ⟦v_a⟧ be the vector that is ⟦1/\sqrt{|S_a|}⟧ on ⟦S_a⟧ and 0 elsewhere. Show that ⟦v_1,\dots,v_k⟧ are orthonormal and that ⟦v_a^TLv_a=\mathrm{cut}(S_a)/|S_a|⟧. (b) Deduce</p>
+⟪\mu_1+\cdots+\mu_k\ \le\ \sum_{a=1}^k\frac{\mathrm{cut}(S_a)}{|S_a|}.⟫
+<p>(c) What does (b) say for ⟦k=2⟧? (d) Check it for the two triangles of Example 1.37.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Apply Theorem 1.24 to ⟦-L⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The supports are disjoint, and each vector has length 1. In ⟦\sum w_{ij}(x_i-x_j)^2⟧ with ⟦x=v_a⟧ only the edges that leave ⟦S_a⟧ count, each with ⟦w_{ij}/|S_a|⟧.</p>
+<p>(b) The ⟦k⟧ largest eigenvalues of ⟦-L⟧ are ⟦-\mu_1,\dots,-\mu_k⟧. By Ky Fan ⟦\tr(V^T(-L)V)\le-\sum_{i\le k}\mu_i⟧ for ⟦V=(v_1\ \cdots\ v_k)⟧, that is ⟦\sum_{i\le k}\mu_i\le\sum_av_a^TLv_a⟧.</p>
+<p>(c) ⟦\mu_1=0⟧ and ⟦\mathrm{cut}(S)=\mathrm{cut}(S^c)⟧, so it is the bound ⟦\mu_2\le\mathrm{RatioCut}(S)⟧ of Theorem 1.36.</p>
+<p>(d) ⟦0+0.438\le\tfrac13+\tfrac13=0.667⟧.</p>
+</div></details>
+</div>
+{{UNIT:lsp-graph~study1}}
+
+@@block i=la-graph-s3
+@@title Session 3. Where does a Markov chain settle?
+<h3 id="la-graph-s3">Session 3. Where does a Markov chain settle?</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 9, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> What does the theorem of Bolzano and Weierstrass say about a bounded sequence of vectors (Theorem B5.9)? If a row vector ⟦\mu⟧ is multiplied by a matrix ⟦P⟧, what is entry ⟦j⟧ of ⟦\mu P⟧?</p>
+<p><strong>A question to answer first.</strong> A machine is running or broken. A running machine breaks in the next hour with probability ⟦0.1⟧, and a broken one is repaired in the next hour with probability ⟦0.3⟧. In the long run, what fraction of the time is it running? Does the answer depend on its state now?</p>
+<p>Let ⟦p⟧ be the fraction. As many breakdowns as repairs must happen in the long run, so ⟦0.1\,p=0.3\,(1-p)⟧ and ⟦p=0.75⟧. Starting from a running machine the probability that it runs after ⟦1,2,3,\dots⟧ hours is ⟦0.9,\ 0.84,\ 0.804,\dots⟧, and from a broken one ⟦0.3,\ 0.48,\ 0.588,\dots⟧. Both approach ⟦0.75⟧. This session finds the limit, and the next one the speed.</p>
+{{UNIT:lsp-mc~prose1}}
+<div class="box def" id="lsp-o-stoch"><div class="label">Definition L8.3 <span class="bname">(Stochastic matrix, stationary distribution)</span></div>
+<p>A square matrix ⟦P⟧ with nonnegative entries is <strong>stochastic</strong> if every row adds up to 1. A <strong>distribution</strong> is a row vector with nonnegative entries of sum 1. A distribution ⟦\pi⟧ is <strong>stationary</strong> for ⟦P⟧ if ⟦\pi P=\pi⟧.</p>
+</div>
+<div class="box thm" id="lsp-o-exist"><div class="label">Proposition L8.4 <span class="bname">(A stationary distribution always exists)</span></div>
+<p>Every stochastic matrix has a stationary distribution.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦\mu⟧ be any distribution and ⟦\pi_T=\tfrac1T\sum_{t=0}^{T-1}\mu P^t⟧. Each ⟦\mu P^t⟧ is a distribution, since ⟦\mu P^t\mathbf 1=\mu\mathbf 1=1⟧, and so is the average ⟦\pi_T⟧. The set of distributions is closed and bounded, so a subsequence ⟦\pi_{T_k}⟧ converges to a distribution ⟦\pi⟧ by <a class="ref" href="#br-compact-thm-bw">Theorem B5.9</a>. Moreover ⟦\pi_TP-\pi_T=\tfrac1T(\mu P^T-\mu)⟧ has entries at most ⟦\tfrac1T⟧ in absolute value. Let ⟦T=T_k\to\infty⟧: ⟦\pi P=\pi⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="lsp-o-unique"><div class="label">Proposition L8.5 <span class="bname">(When it is unique)</span></div>
+<p>If some power ⟦P^m⟧ has only positive entries, the stationary distribution is unique and all its entries are positive.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦\pi⟧ be stationary. Then ⟦\pi=\pi P^m⟧, and entry ⟦j⟧ is ⟦\sum_i\pi_i(P^m)_{ij}\gt 0⟧. Suppose ⟦\pi\ne\rho⟧ are both stationary and let ⟦z=\pi-\rho⟧, so that ⟦z=zP^m⟧ and ⟦\sum_iz_i=0⟧. The entries of ⟦z⟧ have both signs, and all weights ⟦(P^m)_{ij}⟧ are positive, so ⟦|\sum_iz_i(P^m)_{ij}|\lt \sum_i|z_i|(P^m)_{ij}⟧ for every ⟦j⟧. Adding over ⟦j⟧ gives ⟦\sum_j|z_j|\lt \sum_i|z_i|⟧, a contradiction. <span class="qed">∎</span></p>
+</div>
+<div class="qc"><p><strong>Quick check.</strong> Is the stationary distribution of the identity matrix unique?</p>
+<details class="ans"><summary>Answer</summary><div><p>No. Every distribution ⟦\pi⟧ satisfies ⟦\pi I=\pi⟧. The chain never moves, and no power of ⟦I⟧ has only positive entries.</p></div></details></div>
+<p><strong>Balance in every pair.</strong> The equation ⟦\pi P=\pi⟧ balances the total flow into a state with the total flow out of it. Many chains satisfy the stronger condition that we used for the machine, a balance between every two states.</p>
+{{UNIT:lsp-def-rev}}
+{{UNIT:lsp-mc~prose2}}
+<div class="box ex" id="la-graph-ex-walk"><div class="label">Worked example <span class="bname">(a walk on the two triangles)</span></div>
+<p>A walker on the graph of Example 1.37 moves in each step to a neighbor, all neighbors with the same probability. The degrees are ⟦(2,2,3,3,2,2)⟧ with sum 14, so</p>
+⟪\pi=\tfrac1{14}(2,2,3,3,2,2).⟫
+<p>Detailed balance: along every edge ⟦\pi_iP_{ij}=\tfrac{d_i}{14}\cdot\tfrac1{d_i}=\tfrac1{14}⟧, the same in both directions. In matrices ⟦P=D^{-1}W=I-D^{-1}L⟧, so the walk and the Laplacian carry the same information about the graph. The walker is most often at the ends of the bridge, although the bridge itself is crossed only rarely: ⟦\tfrac2{14}⟧ of all steps use it, as often as any other edge.</p>
+</div>
+<h4 class="drillh" id="la-graph-s3-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: a drill from Module 1, a chain that has a stationary distribution and no limit, all powers of a two-state chain, then the ranking of web pages.</p>
+{{UNIT:lsp-mc-dr3}}
+{{UNIT:lsp-bk-p3}}
+{{UNIT:lsp-p-twostate}}
+<div class="box exer" id="la-graph-p4"><div class="label">Problem L8.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Ranking pages by a random surfer)</span></div>
+<p class="uses">Skill: a stationary distribution without detailed balance, and convergence by contraction. About 10 minutes.</p>
+<p>Page 1 links to the pages 2 and 3, page 2 to page 3, and page 3 to page 1. A surfer follows a random link of the present page with probability ⟦\tfrac12⟧ and otherwise jumps to one of the three pages, each with the same probability. So ⟦G=\tfrac12P+\tfrac12\cdot\tfrac13\mathbf 1\mathbf 1^T⟧.</p>
+<p>(a) Why is there exactly one stationary distribution? (b) Compute it. Which page ranks first? (c) Show that ⟦\sum_j|(zG)_j|\le\tfrac12\sum_i|z_i|⟧ for every row vector ⟦z⟧ with ⟦\sum_iz_i=0⟧. (d) Deduce that after ⟦t⟧ steps from any start, ⟦\sum_j|\mu_t(j)-\pi_j|\le2^{1-t}⟧. (e) Is ⟦G⟧ reversible with respect to ⟦\pi⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For a distribution, ⟦\pi\mathbf 1\mathbf 1^T=\mathbf 1^T⟧, so ⟦\pi=\tfrac12\pi P+\tfrac16\mathbf 1^T⟧. For (c), ⟦z\mathbf 1=0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) All entries of ⟦G⟧ are at least ⟦\tfrac16⟧. Use Propositions L8.4 and L8.5.</p>
+<p>(b) ⟦\pi_1=\tfrac12\pi_3+\tfrac16⟧, ⟦\pi_2=\tfrac14\pi_1+\tfrac16⟧ and ⟦\pi_3=\tfrac14\pi_1+\tfrac12\pi_2+\tfrac16⟧. The second and third give ⟦\pi_3=\tfrac38\pi_1+\tfrac14⟧, and then ⟦\tfrac{13}{16}\pi_1=\tfrac7{24}⟧. So ⟦\pi=\tfrac1{39}(14,10,15)⟧, and page 3 ranks first. It has two incoming links.</p>
+<p>(c) ⟦zG=\tfrac12zP⟧, because ⟦z\mathbf 1=0⟧. And ⟦\sum_j|\sum_iz_iP_{ij}|\le\sum_i|z_i|\sum_jP_{ij}=\sum_i|z_i|⟧.</p>
+<p>(d) ⟦\mu_t-\pi=(\mu_0-\pi)G^t⟧ and ⟦\sum_i|\mu_0(i)-\pi_i|\le2⟧. Apply (c) ⟦t⟧ times.</p>
+<p>(e) No. ⟦\pi_1G_{12}=\tfrac{14}{39}\cdot\tfrac5{12}⟧ and ⟦\pi_2G_{21}=\tfrac{10}{39}\cdot\tfrac16⟧ are different. More visitors go from page 1 to page 2 than back. The spectral theorem does not apply to this chain, but (c) gives a rate without it.</p>
+</div></details>
+</div>
+
+@@block i=la-graph-s4
+@@title Session 4. How fast does a chain forget its start?
+<h3 id="la-graph-s4">Session 4. How fast does a chain forget its start?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 10, practice 43, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> What does detailed balance say? If ⟦S⟧ is symmetric with the eigenvalues ⟦1,\ 0.6,\ -0.2⟧, how much can ⟦S⟧ stretch a vector that is orthogonal to the first eigenvector?</p>
+<p><strong>A question to answer first.</strong> The machine of the last session runs with probability ⟦0.9,\ 0.84,\ 0.804,\ 0.7824⟧ after 1, 2, 3 and 4 hours, and the limit is ⟦0.75⟧. By what factor does the distance to the limit shrink in each hour?</p>
+<p>The distances are ⟦0.15,\ 0.09,\ 0.054,\ 0.0324⟧. Each is ⟦0.6⟧ times the one before, and ⟦0.6⟧ is the second eigenvalue of ⟦P⟧. For a reversible chain with any number of states the second largest absolute value of an eigenvalue plays this role. The proof changes the coordinates so that ⟦P⟧ becomes symmetric.</p>
+{{UNIT:lsp-thm-mix+proof}}
+{{UNIT:lsp-ex-mc}}
+{{UNIT:lsp-mc~ex2}}
+{{UNIT:lsp-mc~rmk2}}
+{{UNIT:lsp-mc~rmk1}}
+{{UNIT:lsp-mc~rmk3}}
+<p>Both insights look ahead. The variance of an average of correlated samples is Problem 1.25 in <a class="ref" href="#lsp">Module 1</a>, and samplers come in <a class="ref" href="#sp-samp">Module 69</a>.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> A reversible chain has the eigenvalues ⟦1,\ 0.5,\ -0.8⟧. Which number sets the speed? What happens to it if the chain is made lazy, ⟦\tfrac12(I+P)⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\lambda_\ast=0.8⟧, from the negative eigenvalue. The lazy chain has the eigenvalues ⟦1,\ 0.75,\ 0.1⟧, so ⟦\lambda_\ast=0.75⟧. Here laziness helps a little, because it removes the oscillation.</p></div></details></div>
+<h4 class="drillh" id="la-graph-s4-practice">Independent practice, about 41 minutes</h4>
+<p class="uses">Order: six drills and Problem 1.22 from Module 1. The study notes and the key takeaways of Module 1 close the spectral modules.</p>
+{{UNIT:lsp-mc-dr1}}
+{{UNIT:lsp-mc-dr2}}
+{{UNIT:lsp-mc-dr4}}
+{{UNIT:lsp-mc-dr5}}
+{{UNIT:lsp-mc-dr6}}
+{{UNIT:lsp-mc-dr7}}
+{{UNIT:lsp-p-cycle}}
+<figure class="fig" style="max-width:380px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 225" role="img" aria-label="Distance to the stationary distribution against the number of steps for the lazy walk on a cycle with 10 vertices, on a logarithmic scale. The exact distance falls from 3 to 0.0034 after 60 steps. The bound of the theorem is a parallel straight line above it and reaches 0.01 at step 57">
+<line x1="50" y1="185" x2="300" y2="185" class="ln-muted" stroke-width="1"></line>
+<line x1="50" y1="185" x2="50" y2="15" class="ln-muted" stroke-width="1"></line>
+<line x1="50" y1="157.5" x2="300" y2="157.5" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<polyline points="50,21.3 90,45.2 130,69.2 170,93.2 210,117.2 250,141.1 290,165.1" fill="none" class="ln-b" stroke-width="1.8" stroke-dasharray="6 3"></polyline>
+<polyline points="50,21.3 54,35.4 58,40.9 62,44.8 66,47.9 74,53.4 82,58.3 90,63.2 110,75.2 130,87.2 170,111.1 210,135.1 250,159.1 290,183.1" fill="none" class="ln-a" stroke-width="2"></polyline>
+<text x="30" y="51" font-size="10" fill="currentColor">1</text><text x="22" y="106" font-size="10" fill="currentColor">0.1</text><text x="17" y="161" font-size="10" fill="currentColor">0.01</text>
+<text x="47" y="200" font-size="10" fill="currentColor">0</text><text x="124" y="200" font-size="10" fill="currentColor">20</text><text x="204" y="200" font-size="10" fill="currentColor">40</text><text x="284" y="200" font-size="10" fill="currentColor">60</text>
+<text x="150" y="216" font-size="10.5" fill="currentColor">steps t</text>
+<text x="176" y="80" font-size="10.5" fill="currentColor">bound of the theorem</text>
+<text x="92" y="120" font-size="10.5" class="ta">exact distance</text>
+</svg>
+<figcaption>The lazy walk of Problem 1.22 on a cycle with 10 vertices, on a logarithmic scale. After a few steps the exact distance (solid) runs parallel to the bound ⟦3\cdot0.9045^t⟧ (dashed). The theorem has the right rate, and only the constant is too large.</figcaption>
+</figure>
+{{UNIT:lsp-mc~study1}}
+{{UNIT:lsp-mc~take1}}

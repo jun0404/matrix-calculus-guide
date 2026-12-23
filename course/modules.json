@@ -153,6 +153,20 @@
    "group": "02"
   },
   {
+   "id": "la-pert",
+   "label": "Module L7",
+   "title": "Perturbation and Majorization: Angles between Subspaces, Davis-Kahan, Averages and the Diagonal",
+   "short": "Perturbation and majorization",
+   "group": "02"
+  },
+  {
+   "id": "la-graph",
+   "label": "Module L8",
+   "title": "Graphs and Markov Chains: Laplacians, Cuts, Stationary Distributions and the Spectral Gap",
+   "short": "Graphs and Markov chains",
+   "group": "02"
+  },
+  {
    "id": "mp-limits",
    "label": "Module M4",
    "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",

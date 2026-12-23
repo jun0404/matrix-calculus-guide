@@ -45,7 +45,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.29 | `#m0-algebra-dr9` | Group 01: trace, Frobenius and Hadamard identities with the operations they justify | planned |
 | Drill 0.30 | `#m0-algebra-dr10` | Module T2, Session 3. What does multiplying entry by entry do? | placed |
 | Drill 0.31 | `#m0-algebra-dr11` | Module T3, Session 1. What do the two products of a data table contain? | placed |
-| Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Check with numbers | `#m0-product` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Check with numbers | `#m0-product` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Check with numbers | `#m0-product` | Module T3, Session 2. What do the products with a vector say about a fit? | placed |
 | Drill 0.32 | `#m0-product-dr1` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
@@ -61,15 +61,15 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 0.42 | `#m0-product-dr11` | Module T2, Session 1. When may factors change places? | placed |
 | Rule 1 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Rule 2 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
-| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Rule 3 | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
-| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 1. What does a vector next to a matrix do? | placed |
 | Rule 4 | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
-| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
 | Rule 5 | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
-| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 2. Where do the columns and rows of a product come from? | placed |
 | Rule 6 | `#m0-colrow` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
-| Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
+| Worked example | `#m0-colrow` | Module T1, Session 3. Can a product be taken apart into simple pieces? | placed |
 | Rule 7 | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
 | Worked example | `#m0-colrow` | Module T1, Session 4. How do you read one entry of a long product? | placed |
@@ -291,7 +291,7 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.3 | `#lsp-map-dr3` | Module L3, Session 1. Does every symmetric matrix have an eigenvector? | placed |
 | Drill 1.4 | `#lsp-map-dr4` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.5 | `#lsp-map-dr5` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
-| Drill 1.6 | `#lsp-map-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Drill 1.6 | `#lsp-map-dr6` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
 | Drill 1.7 | `#lsp-map-dr7` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Drill 1.8 | `#lsp-map-dr8` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
 | Definition 1.1 | `#lsp-def-eig` | Module L5, Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | placed |
@@ -312,8 +312,8 @@ Old label, old address and the destination of every exercise and every numbered 
 | Definition 1.8 | `#lsp-def-normal` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Theorem 1.9 | `#lsp-thm-spectral` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Example 1.10 | `#lsp-ex-spec2` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
-| Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
-| Check with numbers | `#lsp-normal` | Module L3, Session 4. Which subspace forces which eigenvalue? | placed |
+| Check with numbers | `#lsp-normal` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
+| Check with numbers | `#lsp-normal` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Drill 1.17 | `#lsp-normal-dr1` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
 | Drill 1.18 | `#lsp-normal-dr2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Drill 1.19 | `#lsp-normal-dr3` | Module L3, Session 2. How does a symmetric matrix act on space? | placed |
@@ -346,9 +346,9 @@ Old label, old address and the destination of every exercise and every numbered 
 | Example 1.21 | `#lsp-ex-datasvd` | Module L6, Session 2. What does the SVD say about a matrix? | placed |
 | Theorem 1.22 | `#lsp-thm-ey` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
 | Example 1.23 | `#lsp-ex-lowrank` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
-| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
-| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
-| Check with numbers | `#lsp-svd` | Module L6, Session 4. How large can the trace of a product be? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
+| Check with numbers | `#lsp-svd` | Module L6, Session 3. Which matrix of lower rank is closest? | placed |
 | Drill 1.33 | `#lsp-svd-dr1` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
 | Drill 1.34 | `#lsp-svd-dr2` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
 | Drill 1.35 | `#lsp-svd-dr3` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
@@ -369,59 +369,59 @@ Old label, old address and the destination of every exercise and every numbered 
 | Drill 1.45 | `#lsp-trace-dr5` | Module L6, Session 4. How large can the trace of a product be? | placed |
 | Drill 1.46 | `#lsp-trace-dr6` | Module L6, Session 4. How large can the trace of a product be? | placed |
 | Drill 1.47 | `#lsp-trace-dr7` | Module L6, Session 4. How large can the trace of a product be? | placed |
-| Theorem 1.27 | `#lsp-thm-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Corollary 1.28 | `#lsp-cor-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.29 | `#lsp-ex-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-dk` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.48 | `#lsp-dk-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.49 | `#lsp-dk-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.50 | `#lsp-dk-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.51 | `#lsp-dk-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.52 | `#lsp-dk-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.53 | `#lsp-dk-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.54 | `#lsp-dk-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Definition 1.30 | `#lsp-def-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.31 | `#lsp-thm-schurmaj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.32 | `#lsp-thm-concave` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.33 | `#lsp-ex-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.55 | `#lsp-maj-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.56 | `#lsp-maj-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.57 | `#lsp-maj-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.58 | `#lsp-maj-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.59 | `#lsp-maj-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.60 | `#lsp-maj-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.61 | `#lsp-maj-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Definition 1.34 | `#lsp-def-lap` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.35 | `#lsp-thm-lap` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.36 | `#lsp-thm-ratiocut` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.37 | `#lsp-ex-lap` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-graph` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.62 | `#lsp-graph-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.63 | `#lsp-graph-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.64 | `#lsp-graph-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.65 | `#lsp-graph-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.66 | `#lsp-graph-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.67 | `#lsp-graph-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.68 | `#lsp-graph-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Definition 1.38 | `#lsp-def-rev` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Theorem 1.39 | `#lsp-thm-mix` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.40 | `#lsp-ex-mc` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Check with numbers | `#lsp-mc` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.69 | `#lsp-mc-dr1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.70 | `#lsp-mc-dr2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.71 | `#lsp-mc-dr3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.72 | `#lsp-mc-dr4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.73 | `#lsp-mc-dr5` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.74 | `#lsp-mc-dr6` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Drill 1.75 | `#lsp-mc-dr7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Theorem 1.27 | `#lsp-thm-dk` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Corollary 1.28 | `#lsp-cor-dk` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Example 1.29 | `#lsp-ex-dk` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Check with numbers | `#lsp-dk` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.48 | `#lsp-dk-dr1` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.49 | `#lsp-dk-dr2` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.50 | `#lsp-dk-dr3` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.51 | `#lsp-dk-dr4` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.52 | `#lsp-dk-dr5` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.53 | `#lsp-dk-dr6` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Drill 1.54 | `#lsp-dk-dr7` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
+| Definition 1.30 | `#lsp-def-maj` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Theorem 1.31 | `#lsp-thm-schurmaj` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Theorem 1.32 | `#lsp-thm-concave` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
+| Example 1.33 | `#lsp-ex-maj` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
+| Check with numbers | `#lsp-maj` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
+| Drill 1.55 | `#lsp-maj-dr1` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Drill 1.56 | `#lsp-maj-dr2` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Drill 1.57 | `#lsp-maj-dr3` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Drill 1.58 | `#lsp-maj-dr4` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Drill 1.59 | `#lsp-maj-dr5` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
+| Drill 1.60 | `#lsp-maj-dr6` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
+| Drill 1.61 | `#lsp-maj-dr7` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
+| Definition 1.34 | `#lsp-def-lap` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Theorem 1.35 | `#lsp-thm-lap` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Theorem 1.36 | `#lsp-thm-ratiocut` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Example 1.37 | `#lsp-ex-lap` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Check with numbers | `#lsp-graph` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.62 | `#lsp-graph-dr1` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.63 | `#lsp-graph-dr2` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.64 | `#lsp-graph-dr3` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.65 | `#lsp-graph-dr4` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.66 | `#lsp-graph-dr5` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Drill 1.67 | `#lsp-graph-dr6` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Drill 1.68 | `#lsp-graph-dr7` | Module L8, Session 1. What does a Laplacian know about its graph? | placed |
+| Definition 1.38 | `#lsp-def-rev` | Module L8, Session 3. Where does a Markov chain settle? | placed |
+| Theorem 1.39 | `#lsp-thm-mix` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Example 1.40 | `#lsp-ex-mc` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Check with numbers | `#lsp-mc` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.69 | `#lsp-mc-dr1` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.70 | `#lsp-mc-dr2` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.71 | `#lsp-mc-dr3` | Module L8, Session 3. Where does a Markov chain settle? | placed |
+| Drill 1.72 | `#lsp-mc-dr4` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.73 | `#lsp-mc-dr5` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.74 | `#lsp-mc-dr6` | Module L8, Session 4. How fast does a chain forget its start? | placed |
+| Drill 1.75 | `#lsp-mc-dr7` | Module L8, Session 4. How fast does a chain forget its start? | placed |
 | Problem 1.1 | `#lsp-p-eig2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Problem 1.2 | `#lsp-p1` | Module L4, Session 4. Which polynomial has the eigenvalues as its roots? | placed |
 | Problem 1.3 | `#lsp-p-rq` | Module L3, Session 3. What does the spectral decomposition compute? | placed |
 | Problem 1.4 | `#lsp-p-svd1` | Module L6, Session 1. Does every matrix only stretch, in the right coordinates? | placed |
-| Problem 1.5 | `#lsp-p-path` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.6 | `#lsp-p-complete` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.7 | `#lsp-p-maj` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.5 | `#lsp-p-path` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Problem 1.6 | `#lsp-p-complete` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Problem 1.7 | `#lsp-p-maj` | Module L7, Session 3. Which numbers can stand on the diagonal? | placed |
 | Problem 1.8 | `#lsp-p2` | Module L5, Session 4. Which matrices have an orthonormal basis of eigenvectors? | placed |
 | Problem 1.9 | `#lsp-p3` | Module L6, Session 4. How large can the trace of a product be? | placed |
 | Problem 1.10 | `#lsp-p4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -430,13 +430,13 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 1.13 | `#lsp-p-pca2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.14 | `#lsp-p-layers` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.15 | `#lsp-p7` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.16 | `#lsp-p-twostate` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.17 | `#lsp-p-dktight` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.16 | `#lsp-p-twostate` | Module L8, Session 3. Where does a Markov chain settle? | placed |
+| Problem 1.17 | `#lsp-p-dktight` | Module L7, Session 2. How far can noise turn an eigenvector? | placed |
 | Problem 1.18 | `#lsp-p-dkspike` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.19 | `#lsp-p-entropy` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.19 | `#lsp-p-entropy` | Module L7, Session 4. What does an average do to a sum of concave functions? | placed |
 | Problem 1.20 | `#lsp-p-procrustes` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.21 | `#lsp-p-bias` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.22 | `#lsp-p-cycle` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Problem 1.22 | `#lsp-p-cycle` | Module L8, Session 4. How fast does a chain forget its start? | placed |
 | Problem 1.23 | `#lsp-p8` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.24 | `#lsp-p-sbm` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.25 | `#lsp-p-ess` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
@@ -444,10 +444,10 @@ Old label, old address and the destination of every exercise and every numbered 
 | Problem 1.27 | `#lsp-c2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.28 | `#lsp-c3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Problem 1.29 | `#lsp-c4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Example 1.41 | `#lsp-bk-ex1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.30 | `#lsp-bk-p1` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.31 | `#lsp-bk-p2` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
-| Problem 1.32 | `#lsp-bk-p3` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
+| Example 1.41 | `#lsp-bk-ex1` | Module L8, Session 2. Where should a graph be cut? | placed |
+| Problem 1.30 | `#lsp-bk-p1` | Module L7, Session 1. How do you measure the angle between two subspaces? | placed |
+| Problem 1.31 | `#lsp-bk-p2` | Module L7, Session 1. How do you measure the angle between two subspaces? | placed |
+| Problem 1.32 | `#lsp-bk-p3` | Module L8, Session 3. Where does a Markov chain settle? | placed |
 | Problem 1.33 | `#lsp-bk-p4` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Definition 2.1 | `#lnm-def-norm` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |
 | Theorem 2.2 | `#lnm-thm-holder` | Group 02: Linear systems, least squares, spectra, norms, PSD | planned |

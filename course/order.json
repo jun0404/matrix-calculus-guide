@@ -28,7 +28,7 @@
    "t": "Linear Algebra: Systems, Spectra, Norms and Positive Matrices",
    "s": "Linear algebra",
    "intro": [
-    "Every derivative in this course is a linear map, and most of the objects we differentiate are matrices. This part builds linear systems, least squares as a projection, the spectral theorem from compactness, determinants, the singular value decomposition, then norms and condition numbers, and finally semidefinite matrices, Schur complements and the Loewner order. Each result is proved, because the proofs are themselves the techniques used later."
+    "Every derivative in this course is a linear map, and most of the objects we differentiate are matrices. This part builds linear systems, least squares as a projection, the spectral theorem from compactness, determinants, the singular value decomposition, the effect of noise on eigenvectors, the spectra of graphs and Markov chains, then norms and condition numbers, and finally semidefinite matrices, Schur complements and the Loewner order. Each result is proved, because the proofs are themselves the techniques used later."
    ],
    "modules": [
     "la-sys",
@@ -37,6 +37,8 @@
     "la-det",
     "la-schur",
     "la-svd",
+    "la-pert",
+    "la-graph",
     "lsp",
     "lnm",
     "lpd"
@@ -281,8 +283,8 @@
  ],
  "titles": {
   "lsp": [
-   "Spectral Theory at Work: Perturbation, Majorization, Graphs and Markov Chains",
-   "Spectral theory at work"
+   "Spectral Practice: Mixed Problems, and First Uses in Statistics",
+   "Spectral practice"
   ]
  }
 }
