@@ -26,6 +26,7 @@ PLAIN = {
                ('<td>13</td></tr>', '<td><a class="ref" href="#fr-eval">81</a></td></tr>'),
                ('<td>9, 10</td></tr>', '<td><a class="ref" href="#fr-diff">77</a>, <a class="ref" href="#fr-sample">78</a></td></tr>'),
                ('<h4>3.1 Themes', '<h4>Themes'), ('<h4>3.2 arXiv', '<h4>arXiv'), ('<h4>3.3 Awards', '<h4>Awards')],
+    'fr-gaps': [('Heuristic principle 66.3', 'Heuristic principle 74.3')],
     'fr-synth': [('<h4>22.1 What', '<h4>What'), ('<h4>22.2 Relative', '<h4>Relative'), ('<h4>22.3 Which', '<h4>Which')],
     'gen': [('all of Part VIII:', 'all of Part X:')],
     'intro': [

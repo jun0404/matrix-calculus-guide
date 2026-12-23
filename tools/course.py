@@ -167,13 +167,20 @@ def main():
         at = next(k for k, b in enumerate(obj['blocks']) if 'i' in b)
         obj['blocks'].insert(at, {'i': sid, 't': title, 'c': to_tokens(html)})
         old_objs[f.ch] = obj; opened[f.ch] = (sid, title, html)
+    # complete proofs for statements that had none
+    proof_ids, proofs = {}, fnd.load_proofs()
+    for f in proofs:
+        obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
+        for i in fnd.place_proofs(f, obj['blocks'], LAB, to_text, to_tokens):
+            proof_ids[i] = f.ch
+        old_objs[f.ch] = obj
     # one closed list per section for the lines that moved items leave behind
     folded = {}
     for cid in moved_by_old:
         old_objs[cid]['blocks'], gone, last = fold.fold(cid, old_objs[cid]['blocks'])
         folded[cid] = (gone, last)
     # checks on the new chapters
-    new_ids = {}
+    new_ids = dict(proof_ids)
     for cid, (gone, last) in folded.items():
         if last:
             new_ids[last[0]] = cid
@@ -187,6 +194,12 @@ def main():
         for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
             if ch in p:
                 k = p.find(ch); errors.append('%s opening: %s near %r' % (cid, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
+    for f in proofs:
+        for i, lab, html in f.html(LAB):
+            parse(html, errors, i + ' proof'); p = prose(html)
+            for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
+                if ch in p:
+                    k = p.find(ch); errors.append('%s proof: %s near %r' % (i, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
     for cid, obj in new_objs.items():
         for bi, b in enumerate(obj['blocks']):
             t = to_text(b['c'])
@@ -302,6 +315,7 @@ def main():
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
     open(os.path.join(ROOT, 'search.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s1, ensure_ascii=False, separators=(',', ':')))
     open(os.path.join(ROOT, 'search2.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s2, ensure_ascii=False, separators=(',', ':')))
+    print('%d proof(s) added to statements that had none' % len(proof_ids))
     print('course build: %d new module(s), %d unit(s) moved out of %d old chapter(s), %d search entries added' % (len(new_objs), len(placements), len(old_objs), len(search)))
     return 0
 

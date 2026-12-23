@@ -1,0 +1,31 @@
+# sp-spde
+:for sp-spde-dim
+**One dimension, the second moments.** Let $u(t,x)=\sum_ku_k(t)e_k(x)$ be the stationary solution, with independent $u_k$, $\E u_k(t)u_k(s)=\frac1{2k^2}e^{-k^2|t-s|}$ and $e_k(x)=\sqrt{2/\pi}\sin(kx)$. The variance is at most $\tfrac2\pi\sum_k\frac1{2k^2}$, which is finite, and $\sum_k\tfrac1{2k^2}=\tfrac{\pi^2}{12}$. For increments use $|\sin(kx)-\sin(ky)|\le\min(2,k|x-y|)$ and $1-e^{-k^2\tau}\le\min(1,k^2\tau)$:
+$$\E|u(t,x)-u(t,y)|^2\le\frac1\pi\sum_k\frac{\min(4,k^2|x-y|^2)}{k^2}\le C|x-y|,\qquad\E|u(t,x)-u(s,x)|^2\le\frac2\pi\sum_k\frac{\min(1,k^2|t-s|)}{k^2}\le C|t-s|^{1/2}.$$
+In both sums cut at the $k$ where the two terms of the minimum are equal: the sum up to that $k$ has equal terms, and the tail $\sum_{k>K}k^{-2}$ is at most $\tfrac1K$.
+
+**From moments to paths.** Let $(X_p)$ be a Gaussian family with mean 0, indexed by $p\in[0,1]^m$, with $\E|X_p-X_q|^2\le C|p-q|^{2\eta}$. We show that on the dyadic points it is Hölder continuous of every order $\beta<\eta$, so it extends to a Hölder continuous function. Let $D_n$ be the grid with spacing $2^{-n}$. It has at most $m(2^n+1)^m$ pairs of neighbors. For one pair, $P(|X_p-X_q|>2^{-\beta n})\le2\exp\big(-\tfrac1{2C}2^{2(\eta-\beta)n}\big)$. The sum over the pairs and over $n$ is finite, so almost surely all neighbors in $D_n$ differ by at most $C'2^{-\beta n}$, for all $n$. Two dyadic points with $|p-q|\le2^{-j}$ are joined by a chain that uses a bounded number of neighbor pairs of each $D_n$, $n\ge j$. So $|X_p-X_q|\le C''\sum_{n\ge j}2^{-\beta n}\le C'''2^{-\beta j}$.
+
+Apply this to $p=(t,x)$ with $\eta=\tfrac14$: $u$ is a continuous function of $(t,x)$. For fixed $t$ apply it to $x$ with $\eta=\tfrac12$, and for fixed $x$ to $t$ with $\eta=\tfrac14$.
+
+**Two and more dimensions.** Take the box $(0,\pi)^d$ with $e_k(x)=(2/\pi)^{d/2}\prod_i\sin(k_ix_i)$, $k\in\{1,2,\dots\}^d$. The partial sum over $|k|\le K$ has at the point $x$ the variance $\sum_{|k|\le K}\frac{e_k(x)^2}{2|k|^2}$. The number of $k$ with $2^j\le|k|<2^{j+1}$ is at least $c\,2^{jd}$, and each contributes at least $2^{-2j-3}$ to $\sum\frac1{2|k|^2}$, so each such block adds at least $c'2^{j(d-2)}\ge c'$, and the sum diverges. The variance at a point diverges as well. For $x$ in the interior and each $k$, $\sin^2(k_ix_i)+\sin^2((k_i+1)x_i)\ge c(x)>0$, because consecutive angles differ by $x_i\in(0,\pi)$. So in each group of $2^d$ neighboring values of $k$ the squares $e_k(x)^2$ add up to a positive constant.
+
+For a smooth $\varphi$ that vanishes near the boundary, the coefficients $\varphi_k=\ip\varphi{e_k}$ decrease faster than any power of $|k|$. So $\sum_ku_k(t)\varphi_k$ converges in mean square, with variance $\sum_k\frac{\varphi_k^2}{2|k|^2}<\infty$. This defines the average of the solution against $\varphi$.
+:for sp-spde-iso | Proof
+By definition $\int_0^t\Phi\,dW=\sum_k\int_0^t\Phi(s)e_k\,d\beta_k(s)$ with independent Brownian motions $\beta_k$. The coordinate along $e_j$ is $\sum_k\int_0^t\ip{\Phi(s)e_k}{e_j}\,d\beta_k(s)$. Integrals against different $\beta_k$ are uncorrelated, and each satisfies the scalar isometry. So
+$$\E\Big\|\int_0^t\Phi\,dW\Big\|^2=\sum_j\sum_k\E\int_0^t\ip{\Phi(s)e_k}{e_j}^2ds=\E\int_0^t\sum_k\norm{\Phi(s)e_k}^2ds$$
+by Parseval ([[sp-spde-o-pars]]) and Tonelli. The same calculation for a block $m<k\le n$ shows that the series over $k$ is a Cauchy sequence when the right side is finite, so it converges.
+:for sp-spde-ex | Proof
+Let $K$ be the Lipschitz constant of $F$, and let $\mathcal X$ be the space of adapted processes $u$ with values in $H$, continuous in mean square, with $\norm u_{\mathcal X}^2=\sup_{t\le T}\E\norm{u(t)}^2<\infty$. It is complete, as in [[mp-modes-complete]] and [[m9-o-cc]]. Let
+$$(\Gamma u)(t)=S(t)u_0+\int_0^tS(t-s)F(u(s))\,ds+\int_0^tS(t-s)G\,dW(s).$$
+**$\Gamma$ maps $\mathcal X$ into itself.** The first term is continuous with norm at most $\norm{u_0}$. The second is bounded by Cauchy-Schwarz, since $\norm{S(t)}\le1$ and $\norm{F(u)}\le\norm{F(0)}+K\norm u$. By [[sp-spde-iso]] the third has second moment $\int_0^t\norm{S(r)G}_{HS}^2dr$, which is finite by assumption. Its increments are small in mean square: for $t<t'$ the difference consists of $\int_t^{t'}S(t'-s)G\,dW$, with second moment $\int_0^{t'-t}\norm{S(r)G}_{HS}^2dr$, and of $\int_0^t(S(t'-t)-I)S(t-s)G\,dW$, with second moment $\int_0^t\norm{(S(t'-t)-I)S(r)G}_{HS}^2dr$. Both tend to 0 by dominated convergence, coordinate by coordinate.
+
+**Fixed point.** The noise term is the same for all $u$, so
+$$\E\norm{\Gamma u(t)-\Gamma v(t)}^2\le T K^2\int_0^t\E\norm{u(s)-v(s)}^2ds .$$
+As in [[m9-o-picard]], $\norm{\Gamma^ku-\Gamma^kv}_{\mathcal X}^2\le\frac{(TK^2)^kT^k}{k!}\norm{u-v}_{\mathcal X}^2$. For large $k$ the factor is less than 1, so $\Gamma^k$ is a contraction and $\Gamma$ has exactly one fixed point, the mild solution.
+:for sp-spde-fd
+**The noise.** Space-time white noise gives a set $A$ of area $|A|$ a variable $\xi(A)\sim N(0,|A|)$, and disjoint sets give independent variables. Let $C_j$ be the cell of width $\Delta x$ around the grid point $j$ and $\bar u_j=\frac1{\Delta x}\int_{C_j}u\,dx$. Integrating the equation over $C_j\times[t,t+h]$ and dividing by $\Delta x$, the noise contributes $\frac1{\Delta x}\xi\big(C_j\times[t,t+h]\big)$, a normal variable with variance $\frac{h\Delta x}{\Delta x^2}=\frac h{\Delta x}$. Different cells and time steps give independent variables. The second derivative integrated over the cell is the difference of the slopes at its two ends, which the scheme replaces by difference quotients.
+
+**Stability.** Let there be $N$ interior points with zero boundary values and $r=\frac h{\Delta x^2}$. The vectors $\big(\sin\tfrac{\pi mj}{N+1}\big)_j$, $m=1,\dots,N$, are eigenvectors of the scheme without noise, with eigenvalues
+$$g_m=1-2r\Big(1-\cos\frac{\pi m}{N+1}\Big)=1-4r\sin^2\frac{\pi m}{2(N+1)}.$$
+The component along such a vector follows $c^{n+1}=g_mc^n+\text{noise}$, and its variance stays bounded for all times if and only if $|g_m|<1$. Always $g_m<1$. For $r\le\tfrac12$, $g_m>1-4r\ge-1$ for all $m$. For $r>\tfrac12$ and a fine grid $g_N$ is close to $1-4r<-1$, and the component grows without bound.

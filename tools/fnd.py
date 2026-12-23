@@ -243,3 +243,70 @@ class Src:
 def load(kind):
     d = os.path.join(ROOT, 'course', kind)
     return [Src(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith('.txt')] if os.path.isdir(d) else []
+
+
+class Proofs:
+    """course/proofs/<chapter id>.txt: complete proofs for statements of an existing module that had none.
+
+    The first line is "# <chapter id>". Then, for every proof,
+
+        :for <id of the statement> | optional label (default "Proof", "Complete proof" after an idea of proof)
+
+    followed by the text in the format above. The proof is placed after the statement, or after the box with the idea
+    of the proof or the source that already follows it.
+    """
+    def __init__(self, path):
+        raw = open(path, encoding='utf-8').read()
+        head, body = raw.split('\n', 1)
+        self.ch, self.path, self.items = head.split()[1], path, []
+        for part in re.split(r'^(?=:for )', body, flags=re.M):
+            if not part.strip():
+                continue
+            m = re.match(r':for ([\w-]+)(?: \| (.*))?\n(.*)$', part, re.S)
+            assert m, (path, part[:80])
+            self.items.append((m.group(1), m.group(2), m.group(3).strip()))
+
+    iid = lambda self, slug: self.ch + '-' + slug
+    inline, body = Src.inline, Src.body
+
+    def html(self, L):
+        for i, lab, t in self.items:
+            b = self.body(t, L); q = ' <span class="qed">\u220e</span>'
+            b = b[:-4] + q + '</p>' if b.endswith('</p>') else b + '\n<p>%s</p>' % q.strip()
+            yield i, lab, b
+
+
+def box_end(t, start):
+    """Position after the </div> that closes the box starting at start."""
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', t[start:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            return start + m.end()
+    raise SystemExit('box not closed')
+
+
+def place_proofs(p, blocks, L, to_text, to_tokens):
+    ids = []
+    for i, lab, b in p.html(L):
+        for bl in blocks:
+            t = to_text(bl['c'])
+            m = re.search(r'<div class="box thm[^"]*"[^>]*\bid="%s"' % re.escape(i), t)
+            if not m:
+                continue
+            at = box_end(t, m.start()); idea = False
+            while True:                                                       # skip a box with an idea or a source
+                n = re.match(r'\s*<div class="box prf"[^>]*><div class="label">(.*?)</div>', t[at:], re.S)
+                if not n:
+                    break
+                idea = True; at = box_end(t, at + n.group(0).index('<div'))
+            t = t[:at] + '\n<div class="box prf" id="%s-proof"><div class="label">%s</div>\n%s\n</div>' % (i, lab or ('Complete proof' if idea else 'Proof'), b) + t[at:]
+            bl['c'] = to_tokens(t); ids.append(i + '-proof'); break
+        else:
+            raise SystemExit('%s: no statement %s' % (p.path, i))
+    return ids
+
+
+def load_proofs():
+    d = os.path.join(ROOT, 'course', 'proofs')
+    return [Proofs(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith('.txt')] if os.path.isdir(d) else []

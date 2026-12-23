@@ -1,0 +1,47 @@
+# sp-proc
+:for sp-proc-conv
+**Step 1, a power with positive entries.** Fix a state $i$ and let $S=\{n\ge1:(P^n)_{ii}>0\}$. This set is closed under addition, since $(P^{m+n})_{ii}\ge(P^m)_{ii}(P^n)_{ii}$, and aperiodic means that the greatest common divisor of $S$ is 1. Such a set contains all large integers. (Some integer combination of elements of $S$ equals 1, so $S$ contains two consecutive numbers $u,u+1$. Every $n\ge u^2$ can be written $n=qu+r$ with $0\le r<u\le q$, and $n=(q-r)u+r(u+1)\in S$.) For another state $j$ choose $a$ with $(P^a)_{ij}>0$. Then $(P^{n+a})_{ij}\ge(P^n)_{ii}(P^a)_{ij}>0$ for all large $n$. There are finitely many pairs, so some power $P^m$ has only positive entries.
+
+**Step 2, existence and uniqueness.** A stationary $\pi$ exists by [[lsp-o-exist]], and by [[lsp-o-unique]] it is unique with positive entries.
+
+**Step 3, contraction.** Let $z$ be a row vector with $\sum_iz_i=0$, for example $z=\mu_0-\pi$, and let $\delta>0$ be the smallest entry of $P^m$. For every $j$, $(zP^m)_j=\sum_iz_i\big((P^m)_{ij}-\delta\big)$, because the entries of $z$ add up to 0. So
+$$\sum_j|(zP^m)_j|\le\sum_i|z_i|\sum_j\big((P^m)_{ij}-\delta\big)=(1-N\delta)\sum_i|z_i| ,$$
+where $N$ is the number of states. Between multiples of $m$ the sum does not increase, since $\sum_j|(zP)_j|\le\sum_i|z_i|$. So $\mu_0P^n-\pi=(\mu_0-\pi)P^n\to0$ geometrically.
+
+**Step 4, the rate.** By step 3 every eigenvalue of $P$ on the space $\{z:\sum_iz_i=0\}$, which $P$ maps into itself, has absolute value less than 1. The eigenvalue 1 belongs to $\pi$. Let $r$ be the largest absolute value of the other eigenvalues, and let $R$ be $P$ restricted to that space. By Schur's theorem ([[lsp-thm-schur]]) $R$ is unitarily similar to $D+E$ with $D$ diagonal and $E$ strictly upper triangular. After the change of basis by $\diag(1,\eps,\eps^2,\dots)$ the entries of $E$ are multiplied by positive powers of $\eps$. So for every $\rho>r$ there is a basis in which the norm of $R$ is at most $\rho$, and $\norm{zR^n}\le C\rho^n\norm z$ in the original norm.
+:for sp-proc-ctmc | Proof
+Let $q\ge\max_i(-Q_{ii})$, $q>0$, and $P=I+\tfrac1qQ$. The entries of $P$ are nonnegative and the rows add up to 1, so $P$ is a transition matrix. Let $Y_0,Y_1,\dots$ be a chain with this matrix, let $N$ be an independent Poisson process with rate $q$, and put $X_t=Y_{N_t}$: the process looks for a move at the events of a clock with rate $q$.
+
+**Transition probabilities.** Condition on the number of events up to time $t$:
+$$P(t)=\sum_{k\ge0}e^{-qt}\frac{(qt)^k}{k!}P^k=e^{-qt}e^{qtP}=e^{qt(P-I)}=e^{tQ},$$
+because $-qtI$ commutes with $qtP$. The increments of $N$ after time $s$ are independent of the past, and $Y$ is a Markov chain. So given $X_s=i$ the process after $s$ is a new copy started at $i$, and $X$ is a Markov process. Differentiating, $\frac d{dt}\mu_0e^{tQ}=\mu_0e^{tQ}Q$.
+
+**Rates and jumps.** In state $i$ each event of the clock changes the state with probability $1-P_{ii}=\tfrac{-Q_{ii}}q$. By the thinning rule of [[sp-proc-ppprop]] the events that change the state form a Poisson process with rate $q\cdot\tfrac{-Q_{ii}}q=-Q_{ii}$. So the waiting time in $i$ is exponential with this rate. At the change the new state is $j$ with probability $\frac{P_{ij}}{1-P_{ii}}=\frac{Q_{ij}}{-Q_{ii}}$.
+:for sp-proc-rough
+Take the time interval $[0,1]$. Other intervals follow by scaling, and countably many null sets form a null set. Let $\Delta_{n,k}=B_{(k+1)2^{-n}}-B_{k2^{-n}}$, which has the law of $2^{-n/2}Z$ with $Z\sim N(0,1)$.
+
+**Infinite variation** is [[sp-ito-o-rough]], whose proof uses only [[sp-proc-qv]].
+
+**Hölder of every order $\beta<\tfrac12$.** By the tail bound $P(|Z|>u)\le2e^{-u^2/2}$,
+$$P\big(\max_k|\Delta_{n,k}|>2^{-\beta n}\big)\le2^n\cdot2\exp\big(-\tfrac12\,2^{(1-2\beta)n}\big),$$
+which has a finite sum over $n$. By [[mp-measures-p3]] almost surely there is a number $C$ with $\max_k|\Delta_{n,k}|\le C2^{-\beta n}$ for all $n$. Let $s<t$ be dyadic numbers with $2^{-m-1}<t-s\le2^{-m}$. The interval $[s,t]$ is a union of dyadic intervals of lengths $2^{-n}$, $n\ge m$, with at most two of each length. So $|B_t-B_s|\le2C\sum_{n\ge m}2^{-\beta n}=C'2^{-\beta m}\le C''|t-s|^\beta$. By continuity this holds for all $s,t$.
+
+**Not of order $\tfrac12$.** If $|B_t-B_s|\le K|t-s|^{1/2}$ for all $s,t$, then $|\Delta_{n,k}|\le K2^{-n/2}$ for all $k<2^n$. The increments are independent, so this has probability $P(|Z|\le K)^{2^n}\to0$ as $n\to\infty$. Take the union over $K=1,2,\dots$.
+
+**Nowhere differentiable.** Suppose the path has a derivative at some $s\in[0,1)$. Then there are integers $K,m$ with $|B_t-B_s|\le K|t-s|$ for $s\le t\le s+\tfrac4m$. (The path continues beyond time 1.) Let $n\ge m$ and let $k$ be the integer with $\tfrac{k-1}n\le s<\tfrac kn$. For $j=1,2,3$ the points $\tfrac{k+j-1}n,\tfrac{k+j}n$ lie within $\tfrac4n$ of $s$, so
+$$\big|B_{(k+j)/n}-B_{(k+j-1)/n}\big|\le\frac{8K}n ,\qquad j=1,2,3 .$$
+Each increment has the law of $n^{-1/2}Z$, and $P(|Z|\le u)\le u$. So for fixed $k$ the three independent events have probability at most $\big(8Kn^{-1/2}\big)^3$, and the event that this happens for some $k\le n$ has probability at most $n\cdot(8K)^3n^{-3/2}\to0$. The event for given $K,m$ is contained in all of these for $n\ge m$, so it has probability 0. Take the union over the countably many $K,m$. (Three increments are needed. With one the bound would be $n\cdot n^{-1/2}$.)
+:for sp-proc-ost
+**The stopped process keeps its mean.** Fix $t$ and let $\tau_n$ be $\tau\wedge t$ rounded up to the next point of the grid $\{\tfrac{kt}{2^n}:0\le k\le2^n\}$. The event $\{\tau_n=t_k\}=\{t_{k-1}<\tau\wedge t\le t_k\}$ belongs to $\mathcal F_{t_k}$. By the martingale property $\E[M_t\mathbf 1_{\{\tau_n=t_k\}}]=\E[M_{t_k}\mathbf 1_{\{\tau_n=t_k\}}]$. Add over $k$: $\E M_{\tau_n}=\E M_t=\E M_0$.
+
+**Let $n\to\infty$.** $\tau_n\downarrow\tau\wedge t$ and the paths are continuous, so $M_{\tau_n}\to M_{\tau\wedge t}$. The family $(M_{\tau_n})_n$ is uniformly integrable: the calculation above with $|M|$ and conditional Jensen gives $\E|M_{\tau_n}|\mathbf 1_{\{|M_{\tau_n}|>K\}}\le\E|M_t|\mathbf 1_{\{|M_{\tau_n}|>K\}}$, and $P(|M_{\tau_n}|>K)\le\tfrac1K\E|M_t|$ is small for large $K$, uniformly in $n$. By [[mp-limits-vitali]] $\E M_{\tau\wedge t}=\E M_0$.
+
+**The two cases.** If $\tau\le T$, take $t=T$. If $\tau<\infty$ almost surely and $|M_{t\wedge\tau}|\le K$, then $M_{t\wedge\tau}\to M_\tau$ almost surely as $t\to\infty$, and dominated convergence gives $\E M_\tau=\E M_0$.
+:for sp-proc-doob | Proof
+**One grid.** Let $0=t_0<\cdots<t_n=T$ and let $S=\max_i|M_{t_i}|$. For $c>0$ let $A_i$ be the event that $|M_{t_i}|\ge c$ and $|M_{t_j}|<c$ for $j<i$. The $A_i$ are disjoint with union $\{S\ge c\}$, and $A_i\in\mathcal F_{t_i}$. By conditional Jensen ([[mp-cond-rules]]) $\E[M_T^2\mid\mathcal F_{t_i}]\ge M_{t_i}^2$ and $\E[|M_T|\mid\mathcal F_{t_i}]\ge|M_{t_i}|$. So
+$$c^2P(S\ge c)\le\sum_i\E\big[M_{t_i}^2\mathbf 1_{A_i}\big]\le\sum_i\E\big[M_T^2\mathbf 1_{A_i}\big]\le\E M_T^2,\qquad c\,P(S\ge c)\le\E\big[|M_T|\mathbf 1_{\{S\ge c\}}\big].$$
+**The second bound.** Let $K>0$ and $S_K=\min(S,K)$. By [[mp-joint-p2]] and Tonelli
+$$\E S_K^2=\int_0^K2c\,P(S\ge c)\,dc\le\int_0^K2\,\E\big[|M_T|\mathbf 1_{\{S\ge c\}}\big]\,dc=2\,\E\big[|M_T|S_K\big]\le2\,(\E M_T^2)^{1/2}(\E S_K^2)^{1/2}.$$
+Divide by $(\E S_K^2)^{1/2}$, which is finite, and square: $\E S_K^2\le4\,\E M_T^2$. Let $K\to\infty$.
+
+**All times.** Take the grids $\{kT2^{-n}\}$. Their maxima increase to $\max_{t\le T}|M_t|$ by continuity of the paths. Monotone convergence gives the second bound, and continuity from below gives the first one for the event $\{\max_t|M_t|>c'\}$ with every $c'<c$. Let $c'\uparrow c$.
