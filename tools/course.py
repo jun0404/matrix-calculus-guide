@@ -30,7 +30,7 @@ import arrange
 import fold
 
 C = os.path.join(ROOT, 'course')
-BASE = 'main'
+BASE = 'c41a604d52b45d4794bc3262bc7c21df94cd8e14'      # the course before the revision (merged on 2026-12-24). Not 'main', which now holds the result
 TAGS = {'Theorem': 'T', 'Definition': 'D', 'Example': 'E', 'Problem': 'P', 'Drill': 'P', 'Exercise': 'P', 'Lemma': 'L', 'Corollary': 'C', 'Proposition': 'R'}
 
 

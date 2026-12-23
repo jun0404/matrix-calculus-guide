@@ -16,7 +16,7 @@ from course import atoms
 import arrange
 
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
-_, units = inventory.build('main', keep_raw=True)
+_, units = inventory.build('c41a604d52b45d4794bc3262bc7c21df94cd8e14', keep_raw=True)
 pl = json.load(open(os.path.join(ROOT, 'course', 'placements.json'), encoding='utf-8'))
 cache = {}
 

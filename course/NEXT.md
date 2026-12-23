@@ -1,6 +1,6 @@
 # State of the revision and the exact next unit
 
-Branch `course-revision`, built on `main` at `c41a604`. Nothing here is published. Update this file at the end of
+Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull request 27 (`f13cf69`). Update this file at the end of
 every batch.
 
 ## Batch of 2026-12-24: order of the whole course, openings from definitions, measure theory
