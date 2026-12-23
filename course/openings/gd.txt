@@ -1,0 +1,30 @@
+# gd 22.0
+heading: The objects of this module: convex sets, convex functions and Lipschitz gradients
+Gradient descent uses three properties of a function: how it lies above its tangents, how fast its gradient can change, and whether it has a lowest point. Here are the objects behind these properties and the first facts about them, each proved from its definition. [[gd-def-classes]] then adds the quantitative versions with constants $\mu$ and $L$.
+:def set | Convex set, convex combination
+A set $C\subset\R^d$ is **convex** if $\tau x+(1-\tau)y\in C$ for all $x,y\in C$ and $\tau\in[0,1]$. A **convex combination** of $x_1,\dots,x_k$ is $\sum_i\tau_ix_i$ with $\tau_i\ge0$ and $\sum_i\tau_i=1$.
+:def fun | Convex function, epigraph
+A function $f:C\to\R$ on a convex set is **convex** if $f(\tau x+(1-\tau)y)\le\tau f(x)+(1-\tau)f(y)$ for all $x,y\in C$ and $\tau\in[0,1]$, and **strictly convex** if the inequality is strict for $x\ne y$ and $0<\tau<1$. Its **epigraph** is $\{(x,s):x\in C,\ s\ge f(x)\}\subset\R^{d+1}$.
+:prop epi | Three ways to say convex
+For $f:C\to\R$ on a convex set the following are equivalent: (a) $f$ is convex. (b) The epigraph is a convex set. (c) $f\big(\sum_i\tau_ix_i\big)\le\sum_i\tau_if(x_i)$ for every convex combination of points of $C$.
+:proof
+(a) implies (b): if $s\ge f(x)$ and $t\ge f(y)$, then $\tau s+(1-\tau)t\ge\tau f(x)+(1-\tau)f(y)\ge f(\tau x+(1-\tau)y)$. (b) implies (c): the points $(x_i,f(x_i))$ lie in the epigraph. A convex set contains the convex combinations of any number of its points, by induction: for $\tau_k<1$ write $\sum_i\tau_iz_i=(1-\tau_k)\sum_{i<k}\frac{\tau_i}{1-\tau_k}z_i+\tau_kz_k$. So $\big(\sum\tau_ix_i,\sum\tau_if(x_i)\big)$ lies in the epigraph, which is (c). (c) with two points is (a).
+:prop rules | How convex functions are built
+Let $f,g$ be convex on $\R^d$. Then $f+g$, $cf$ with $c\ge0$, $\max(f,g)$ and $x\mapsto f(Ax+b)$ are convex. Every norm is convex. For symmetric $A\succeq0$ the function $\tfrac12x^TAx-b^Tx$ is convex.
+:proof
+For the sum and the multiple add the inequalities. For the maximum, the epigraph is the intersection of the two epigraphs, and an intersection of convex sets is convex. For the composition, $A(\tau x+(1-\tau)y)+b=\tau(Ax+b)+(1-\tau)(Ay+b)$. For a norm use the triangle inequality and $\norm{\tau x}=\tau\norm x$. For the quadratic, expanding gives
+$$\tau q(x)+(1-\tau)q(y)-q(\tau x+(1-\tau)y)=\tfrac12\tau(1-\tau)(x-y)^TA(x-y)\ge0 .$$
+:prop min | Local is global
+Let $f$ be convex on a convex set $C$. Every local minimizer is a global minimizer, and the set of minimizers is convex. A strictly convex function has at most one minimizer. If $f$ is differentiable on $\R^d$, then $x$ is a minimizer if and only if $\nabla f(x)=0$.
+:proof
+Let $x$ be a local minimizer and $y\in C$. For small $\tau>0$, $f(x)\le f(x+\tau(y-x))\le(1-\tau)f(x)+\tau f(y)$, so $f(x)\le f(y)$. If $x,y$ are minimizers with value $f^\star$, then $f(\tau x+(1-\tau)y)\le f^\star$, with strict inequality for $x\ne y$ when $f$ is strictly convex, which is impossible. If $\nabla f(x)=0$, dividing $f(x+\tau(y-x))-f(x)\le\tau(f(y)-f(x))$ by $\tau$ and letting $\tau\to0$ gives $0=\ip{\nabla f(x)}{y-x}\le f(y)-f(x)$. The converse holds for every differentiable function.
+:def lip | Lipschitz gradient
+The gradient of a differentiable $f:\R^d\to\R$ is **Lipschitz with constant $L$** if $\norm{\nabla f(x)-\nabla f(y)}\le L\norm{x-y}$ for all $x,y$.
+:prop hess | The constant is a bound on curvature
+If $f$ is twice continuously differentiable, then $\nabla f$ is Lipschitz with constant $L$ if and only if $\norm{\nabla^2f(x)}_2\le L$ for all $x$.
+:proof
+If the Hessian is bounded, $\nabla f(x)-\nabla f(y)=\int_0^1\nabla^2f(y+t(x-y))(x-y)\,dt$ has norm at most $L\norm{x-y}$. Conversely divide $\norm{\nabla f(x+tv)-\nabla f(x)}\le Lt\norm v$ by $t$ and let $t\to0$: $\norm{\nabla^2f(x)v}\le L\norm v$.
+:ex least | Least squares
+$f(w)=\tfrac12\norm{Xw-y}^2$ has Hessian $X^TX\succeq0$. So $f$ is convex, its gradient $X^T(Xw-y)$ is Lipschitz with constant $\sigma_{\max}(X)^2$, and $w$ is a minimizer exactly when $X^TXw=X^Ty$, the normal equations of [[la-ls-thm-normal]]. The minimizer is unique when $X$ has full column rank, because then $f$ is strictly convex.
+:check Is $f(x)=x^4$ strictly convex on $\R$? Is its gradient Lipschitz on $\R$?
+:answer Strictly convex, yes. Its derivative $4x^3$ is not Lipschitz on $\R$, because the second derivative $12x^2$ is unbounded. On a bounded interval $[-R,R]$ it is, with $L=12R^2$.

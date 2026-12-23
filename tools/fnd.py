@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Compact source for mathematical text, compiled to the editable chapter form of tools/chsrc.py.
+
+Two kinds of files use it:
+
+    course/openings/<chapter id>.txt    the opening section of an existing module: definitions first, then lemmas and
+                                        propositions with full proofs. It is inserted before the first section.
+    course/core/<module id>.txt         a complete new module.
+
+Format. The first line is "# <chapter id> <number>". A blank line separates paragraphs. A line that starts with
+"- " or "1. " makes a list. $...$ is an inline formula, $$...$$ a displayed one. **...** is a key term.
+[[id]] links to an item and prints its label, looked up in the course, so a reference can never name the wrong
+number. [[.slug]] is an item of the same file, [[id|text]] prints the given text. Commands, each on its own line:
+
+    === slug | Section title        a new section (new modules only, the opening has one section)
+    :def slug | Name                also :prop :lem :thm :cor :axiom :ex
+    :proof                          the end sign is added
+    :check question                 followed by :answer
+    :problem slug | Name | stars    followed by the statement, :hint (any number), :sol
+    :goal  :note Title  :memo       boxes: goals, a note, what to memorize
+    :text                           back to ordinary text
+"""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chsrc import ROOT
+
+KIND = {'def': ('def', 'Definition'), 'axiom': ('def', 'Axiom'), 'prop': ('thm', 'Proposition'), 'lem': ('thm', 'Lemma'), 'thm': ('thm', 'Theorem'),
+        'cor': ('thm', 'Corollary'), 'ex': ('ex', 'Example')}
+CMD = re.compile(r'^(?::(\w+)[ \t]*(.*)|===[ \t]*(.*))$')
+
+
+class Src:
+    def __init__(self, path):
+        raw = open(path, encoding='utf-8').read()
+        head, body = raw.split('\n', 1)
+        _, self.ch, self.num = head.split()
+        self.path, self.meta = path, {}
+        lines = body.split('\n')
+        while lines and re.match(r'^(src|title|short|label|heading): ', lines[0]):
+            k, v = lines.pop(0).split(': ', 1); self.meta[k] = v
+        self.opening = '/openings/' in path.replace(os.sep, '/')
+        self.items = []          # [cmd, arg, text]
+        cur = ['text', '', []]
+        for ln in lines:
+            m = CMD.match(ln)
+            if m:
+                self.items.append(cur)
+                cur = ['===', m.group(3), []] if m.group(3) is not None else [m.group(1), m.group(2).strip(), []]
+            else:
+                cur[2].append(ln)
+        self.items.append(cur)
+        self.items = [(a, b, '\n'.join(c).strip()) for a, b, c in self.items]
+        self.labels, n, p = {}, 0, 0
+        for c, a, _ in self.items:
+            if c in KIND:
+                n += 1; self.labels[self.iid(a.split('|')[0].strip())] = '%s %s.%d' % (KIND[c][1], self.num, n)
+            elif c == 'problem':
+                p += 1; self.labels[self.iid(a.split('|')[0].strip())] = 'Problem %s.%d' % (self.num, p)
+
+    def iid(self, slug):
+        return '%s-%s%s' % (self.ch, 'o-' if self.opening else '', slug)
+
+    # ---- inline text ----
+    def inline(self, s, L):
+        out = []
+        for k, seg in enumerate(re.split(r'(\$\$.+?\$\$|\$[^$]+?\$)', s, flags=re.S)):
+            if k % 2:
+                disp = seg.startswith('$$'); tex = seg[2:-2] if disp else seg[1:-1]
+                tex = re.sub(r'\s*<\s*', r'\\lt ', tex); tex = re.sub(r'\s*>\s*', r'\\gt ', tex)
+                out.append(('\u27ea%s\u27eb' if disp else '\u27e6%s\u27e7') % tex.strip())
+            else:
+                seg = seg.replace('&', '&amp;') if '&' in seg and not re.search(r'&\w+;', seg) else seg
+
+                def link(m):
+                    i, _, t = m.group(1).partition('|')
+                    if i.startswith('.'):
+                        i = self.iid(i[1:])
+                    if not t:
+                        if i not in L:
+                            raise SystemExit('%s: no label for [[%s]]' % (self.path, i))
+                        t = L[i]
+                    return '<a class="ref" href="#%s">%s</a>' % (i, t)
+                seg = re.sub(r'\[\[([^\]]+)\]\]', link, seg)
+                seg = seg.replace(' < ', ' &lt; ')
+                out.append(re.sub(r'\*\*', '\u0001', seg))
+        t = ''.join(out)
+        while '\u0001' in t:
+            t = t.replace('\u0001', '<strong>', 1)
+            if '\u0001' not in t:
+                raise SystemExit('%s: unbalanced ** near %r' % (self.path, t[-80:]))
+            t = t.replace('\u0001', '</strong>', 1)
+        return t
+
+    def body(self, s, L):
+        out = []
+        for para in re.split(r'\n[ \t]*\n', s.strip()):
+            if not para.strip():
+                continue
+            chunks, cur, mode = [], [], None
+            for ln in para.split('\n'):
+                m = re.match(r'^(- |\d+\. )(.*)$', ln)
+                if m:
+                    md = 'ul' if m.group(1) == '- ' else 'ol'
+                    if mode != md:
+                        chunks.append((mode, cur)); cur, mode = [], md
+                    cur.append(m.group(2))
+                elif mode in ('ul', 'ol') and ln.startswith('  '):
+                    cur[-1] += '\n' + ln.strip()
+                elif mode in ('ul', 'ol'):
+                    chunks.append((mode, cur)); cur, mode = [ln], None
+                else:
+                    cur.append(ln)
+            chunks.append((mode, cur))
+            for md, c in chunks:
+                if not c:
+                    continue
+                if md:
+                    out.append('<%s>\n%s\n</%s>' % (md, '\n'.join('<li>%s</li>' % self.inline(x, L) for x in c), md))
+                else:
+                    # displayed formulas stand between paragraphs, as in the rest of the site
+                    for k, seg in enumerate(re.split(r'(\$\$.+?\$\$)', '\n'.join(c), flags=re.S)):
+                        if k % 2:
+                            out.append(self.inline(seg, L))
+                        elif seg.strip():
+                            if re.match(r'^[.,:?]\s*$', seg.strip()):
+                                out[-1] += seg.strip(); continue
+                            m2 = re.match(r'^([.,:?])\s+(.*)$', seg, re.S) if k else None
+                            if m2:
+                                out[-1] += m2.group(1); seg = m2.group(2)
+                            out.append('<p>%s</p>' % self.inline(seg.strip(), L))
+        return '\n'.join(out)
+
+    def blocks(self, L):
+        """List of (section id, title, html)."""
+        secs, cur, i, n = [], None, 0, 0
+        if self.opening:
+            sid = self.ch + '-o'
+            title = self.meta.get('heading', 'The objects of this module: definitions and first results')
+            cur = [sid, title, ['<h3 id="%s">%s</h3>' % (sid, title)]]
+        else:
+            cur = [None, None, []]
+        it = self.items
+        while i < len(it):
+            c, a, t = it[i]
+            parts = [x.strip() for x in a.split('|')] if a else ['']
+            if c == '===':
+                secs.append(cur); sid = self.ch + '-' + parts[0]
+                cur = [sid, parts[1], ['<h3 id="%s">%s</h3>' % (sid, parts[1])]]
+                if t:
+                    cur[2].append(self.body(t, L))
+            elif c == 'text':
+                if t:
+                    b = self.body(t, L)
+                    if i == 0 and not self.opening:
+                        b = b.replace('<p>', '<p class="lead">', 1)
+                    cur[2].append(b)
+            elif c in KIND:
+                iid = self.iid(parts[0])
+                cur[2].append('<div class="box %s" id="%s"><div class="label">%s%s</div>\n%s\n</div>' % (
+                    KIND[c][0], iid, self.labels[iid], ' <span class="bname">(%s)</span>' % parts[1] if len(parts) > 1 else '', self.body(t, L)))
+            elif c == 'proof':
+                b = self.body(t, L); q = ' <span class="qed">\u220e</span>'
+                b = b[:-4] + q + '</p>' if b.endswith('</p>') else (b[:-11] + q + '</li>\n</ol>' if b.endswith('</li>\n</ol>') else b + '\n<p><span class="qed">\u220e</span></p>')
+                cur[2].append('<div class="box prf"><div class="label">Proof</div>\n%s\n</div>' % b)
+            elif c == 'check':
+                ans = it[i + 1]; assert ans[0] == 'answer', (self.path, 'check without answer', a)
+                q = (a + '\n' + t).strip()
+                cur[2].append('<div class="qc"><p><strong>Quick check.</strong> %s</p>\n<details class="ans"><summary>Answer</summary><div>%s</div></details></div>' % (
+                    self.inline(q, L), self.body((ans[1] + '\n' + ans[2]).strip(), L)))
+                i += 1
+            elif c == 'problem':
+                iid = self.iid(parts[0]); st = int(parts[2]) if len(parts) > 2 else 1
+                h = ['<div class="box exer" id="%s"><div class="label">%s <span class="stars" title="difficulty %d of 3">%s</span> <span class="bname">(%s)</span></div>' % (
+                    iid, self.labels[iid], st, '\u2605' * st + '\u2606' * (3 - st), parts[1]), self.body(t, L)]
+                k = 0
+                while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):
+                    i += 1; cc, aa, tt = it[i]; bb = self.body((aa + '\n' + tt).strip(), L)
+                    if cc == 'hint':
+                        k += 1; h.append('<details class="hint"><summary>Hint %d</summary><div>%s</div></details>' % (k, bb))
+                    else:
+                        h.append('<details class="sol"><summary>Show solution</summary><div>\n%s\n</div></details>' % bb)
+                assert 'class="sol"' in h[-1], (self.path, 'problem without solution', iid)
+                cur[2].append('\n'.join(h) + '\n</div>')
+            elif c == 'goal':
+                cur[2].append('<div class="box goal"><div class="label">In this module</div>\n%s\n</div>' % self.body(t, L))
+            elif c == 'note':
+                cur[2].append('<div class="box note"><div class="label">%s</div>\n%s\n</div>' % (self.inline(a, L), self.body(t, L)))
+            elif c == 'memo':
+                cur[2].append('<div class="box study"><div class="label">Study notes</div>\n<p><strong>Memorize.</strong></p>\n%s\n</div>' % self.body(t, L))
+            elif c == 'practice':
+                cur[2].append('<h4 class="drillh">%s</h4>' % (a or 'Practice'))
+            else:
+                raise SystemExit('%s: unknown command :%s' % (self.path, c))
+            i += 1
+        secs.append(cur)
+        return [(a, b, '\n'.join(c) + '\n') for a, b, c in secs if c]
+
+    def chapter(self, L):
+        out = ['@@id ' + self.ch, '@@src ' + self.meta.get('src', '')]
+        for sid, title, html in self.blocks(L):
+            out.append('@@block' + (' i=%s\n@@title %s' % (sid, title) if sid else ''))
+            out.append(html)
+        return '\n'.join(out)
+
+
+def load(kind):
+    d = os.path.join(ROOT, 'course', kind)
+    return [Src(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith('.txt')] if os.path.isdir(d) else []

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""The order of the course: parts, modules, contents, home page, search indexes, counts.
+
+course/order.json lists the parts and the modules of each part in study order. The number of a module is a permanent
+name (links, drills, notes and marks refer to it). The place in the list is what changed. This file also renames the
+parts inside the text (relabel), so that "Part VII" in an old sentence names the same subject under its new numeral.
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chsrc import ROOT, CH, to_text, to_tokens
+
+ORDER = os.path.join(ROOT, 'course', 'order.json')
+NEWNUM = {'found': 'II', 'deriv': 'III', 'curv': 'IV', 'opt': 'V', 'prog': 'VI', 'stat': 'VIII', 'prob': 'IX', 'learn': 'X', 'deep': 'XI', 'eff': 'XII',
+          'mixed': 'VIII', 'stoch': 'XIII', 'front': 'XIV'}
+# mentions of a part without a link, chapter by chapter
+PLAIN = {
+    'appE': [('behind Parts I and III.', 'behind Parts II and IV.'), ('go with Part XII.', 'go with Part XIII.')],
+    'dl-ntk': [('the reason Part X exists', 'the reason Part XII exists')],
+    'et-gauss': [('Part X follows one program', 'Part XII follows one program'), ('the plan of Part X in', 'the plan of Part XII in')],
+    'fr-map': [('modules of Parts VI to X.', 'modules of Parts VIII to XII.')],
+    'gen': [('all of Part VIII:', 'all of Part X:')],
+    'intro': [('Research Frontiers (Part XIII)', 'Research Frontiers (Part XIV)'), ('Parts I to V need very little probability.', 'Parts I to VI need very little probability, and Part VII teaches it from the start.')],
+    'mf': [('throughout Part VII.', 'throughout Part IX.')],
+    'st-lik': [('in Part VI starts with it', 'in Part VIII starts with it')],
+    'next': [('Part VIII</a> returned to statistics with models', 'Part VIII</a> also covered models')],
+    'ov': [('inequalities of Part VII (Module 39)', 'inequalities of Part IX (Module 39)'), ('networks (Part IX).', 'networks (Part XI).'), ('Role in Part X.</strong> Part X describes', 'Role in Part XII.</strong> Part XII describes'),
+           ('<p>Part XIII, Research', '<p>Part XIV, Research'), ('<strong>Part XIII was added', '<strong>Part XIV was added'), ('sections of Parts I to XI now', 'sections of Parts II to XII now')],
+}
+
+
+def relabel(text, cid):
+    text = re.sub(r'(<a class=\\?"ref\\?" href=\\?"#part-(\w+)\\?">)((?:Part )?)[IVX]+(</a>)', lambda m: m.group(1) + m.group(3) + NEWNUM[m.group(2)] + m.group(4) if m.group(2) in NEWNUM else m.group(0), text)
+    for a, b in PLAIN.get(cid, []):
+        text = text.replace(a, b)
+    return text
+
+
+def num(c):
+    return '\u2022' if c['id'] == 'intro' else ('E' if c['id'] == 'next' else c['l'].split()[-1])
+
+
+def boxes(cid):
+    obj = json.load(open(os.path.join(CH, cid + '.json'), encoding='utf-8'))
+    for b in obj['blocks']:
+        t = to_text(b['c'])
+        for m in re.finditer(r'<div class="box (thm|def|ex|exer)\b[^"]*"([^>]*)><div class="label">(.*?)</div>', t, re.S):
+            i = re.search(r'\bid="([^"]+)"', m.group(2))
+            nm = re.search(r'<span class="bname">\((.*?)\)</span>', m.group(3), re.S)
+            lab = re.sub(r'\s+', ' ', re.sub(r'<span class="(?:chip[^"]*|stars|bname|mkpill)"[^>]*>.*?</span>|<[^>]+>', '', m.group(3), flags=re.S)).strip()
+            yield {'kind': m.group(1), 'id': i.group(1) if i else '', 'label': lab, 'name': nm.group(1).strip() if nm else '', 'must': 'mkpill' in m.group(3), 'sec': b.get('i', ''), 'sect': b.get('t', '')}
+
+
+def counts(ids):
+    c = dict(results=0, examples=0, definitions=0, problems=0, drills=0, workbook=0)
+    for cid in ids:
+        for b in boxes(cid):
+            k = b['label'].split(' ')[0]
+            if k in ('Theorem', 'Proposition', 'Lemma', 'Corollary'): c['results'] += 1
+            elif k in ('Definition', 'Axiom'): c['definitions'] += 1
+            elif k == 'Example': c['examples'] += 1
+            elif k == 'Drill': c['drills'] += 1
+            elif cid == 'appE' and b['kind'] == 'exer': c['workbook'] += 1
+            elif b['kind'] == 'exer': c['problems'] += 1
+    c['numbered'] = c['results'] + c['definitions']
+    return c
+
+
+def spine(D, order):
+    """Appendix F: every definition and every result of the course, in study order."""
+    by = dict((c['id'], c) for c in D['ch'])
+    out = ['@@id appF', '@@src Generated from the chapters by tools/arrange.py. It is rebuilt with every change of the course.', '@@block']
+    head, body, nd, nr = [], [], 0, 0
+    for p in order['parts']:
+        sid = 'appF-' + p['id'][5:]
+        body.append('@@block i=%s\n@@title Part %s. %s' % (sid, p['r'], p['s']))
+        body.append('<h3 id="%s">Part %s. %s</h3>' % (sid, p['r'], p['t']))
+        for m in p['modules']:
+            its = [b for b in boxes(m) if b['kind'] in ('thm', 'def') and b['id']]
+            if not its:
+                continue
+            body.append('<h4><a class="ref" href="#%s">%s</a>. %s</h4>\n<ul class="spine">' % (m, by[m]['l'], by[m]['s']))
+            for b in its:
+                d = b['label'].split(' ')[0] in ('Definition', 'Axiom'); nd += d; nr += not d
+                a = '<a class="ref" href="#%s">%s</a>' % (b['id'], b['label'] or b['name'])
+                body.append('<li%s>%s%s</li>' % (' class="d"' if d else '', a, ' ' + b['name'] if b['name'] and b['label'] else ''))
+            body.append('</ul>')
+    head.append('<p class="lead">This page is the skeleton of the course: %d definitions and axioms and %d lemmas, propositions, theorems and corollaries, in the order in which the course builds them. Definitions are printed in bold. Tap a label to read the statement in a panel.</p>' % (nd, nr))
+    head.append('<p><strong>How to use it.</strong> Before a module, read its lines here and say what each defined word means. After the module, cover the names and rebuild the chain: which definition does each result need, and which result comes next? A gap in the chain is the place to read again.</p>')
+    head.append('<style>.spine{list-style:none;padding-left:0;margin:0.2rem 0 1rem}.spine li{padding:0.12rem 0 0.12rem 0.9rem;border-left:2px solid var(--border)}.spine li.d{border-left-color:var(--accent);font-weight:600}</style>')
+    return '\n'.join(out + head + body) + '\n'
+
+
+def arrange(page, D, searches):
+    """Reorder everything that depends on the position of a module. Returns the new page."""
+    order = json.load(open(ORDER, encoding='utf-8'))
+    old = [c['id'] for c in D['ch']]
+    by = dict((c['id'], c) for c in D['ch'])
+    placed = [m for p in order['parts'] for m in p['modules']]
+    front, back = ['intro'], ['next', 'appA', 'appB', 'appC', 'appD', 'appE', 'appF']
+    new = front + placed + [b for b in back if b in by]
+    assert len(set(new)) == len(new) and set(new) == set(old), ('order.json and the chapters differ', set(old) ^ set(new))
+    pos = dict((m, i) for i, m in enumerate(new))
+    D['parts'] = [{'id': p['id'], 'r': p['r'], 't': p['t'], 's': p['s']} for p in order['parts']]
+    for pi, p in enumerate(order['parts']):
+        for m in p['modules']:
+            by[m]['p'] = pi
+    D['ch'] = [by[m] for m in new]
+    D['ids'] = dict((k, pos[old[v]]) for k, v in D['ids'].items())
+    for s in searches:
+        for e in s:
+            e[1] = pos[old[e[1]]]
+        s.sort(key=lambda e: e[1])                                   # stable: the order inside a module stays
+    D['counts'] = dict(D['counts'], **counts(new))
+    link = lambda c, t, pad: '<a %sdata-ch="%s" href="#%s"><span class="n">%s</span><span class="s">%s</span><span class="ok">\u2713</span></a>' % (pad, c['id'], c['id'], num(c), t)
+    toc = [link(by['intro'], by['intro']['s'], 'class="ch" ')]
+    cards = []
+    for p in order['parts']:
+        toc.append('<div class="toc-part"><span class="r">%s</span>%s</div>' % (p['r'], p['s']))
+        toc += [link(by[m], by[m]['s'], 'class="ch" ') for m in p['modules']]
+        alias = ''.join('<span id="%s"></span>' % a for a in p.get('alias', []))
+        cards.append('<details class="partcard" open id="%s"><summary><span class="pn">Part %s</span><span class="pt">%s</span><span class="pc" data-n="%d"></span></summary><div class="pbody">%s%s<ol class="modlist">%s</ol></div></details>' % (
+            p['id'], p['r'], p['t'], len(p['modules']), alias, ''.join('<p>%s</p>' % x for x in p['intro']), ''.join('<li>%s</li>' % link(by[m], by[m]['t'], '') for m in p['modules'])))
+    ends = [m for m in new if m in back]
+    toc.append('<div class="toc-part"><span class="r"></span>Epilogue and appendices</div>')
+    toc += [link(by[m], by[m]['s'], 'class="ch" ') for m in ends]
+    cards.append('<details class="partcard" open><summary><span class="pn">After</span><span class="pt">Epilogue and appendices</span><span class="pc"></span></summary><div class="pbody"><ol class="modlist">%s</ol></div></details>' % ''.join('<li>%s</li>' % link(by[m], by[m]['t'], '') for m in ends))
+    a = page.index('<a class="ch" data-ch="intro"'); b = page.index('  </div>\n</nav>', a)
+    page = page[:a] + '\n'.join(toc) + '\n' + page[b:]
+    a = page.index('<details class="partcard"'); b = page.rindex('</details>', 0, page.index('<nav class="tabbar"')) + len('</details>')
+    note = '<p class="keylegend">%s</p>\n' % order['note']
+    page = page[:a] + note + '\n'.join(cards) + page[b:]
+    page = page.replace('numbered modules in 13 parts', 'modules in %d parts' % len(order['parts']))
+    n = len(placed)
+    page = re.sub(r'(<b data-count="modules">)\d+', r'\g<1>%d' % n, page)
+    for k, v in D['counts'].items():
+        page = re.sub(r'(data-count="%s">)\d+' % k, r'\g<1>%d' % v, page)
+    return page

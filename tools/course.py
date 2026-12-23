@@ -25,6 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
 from check import parse, MATH, prose
 import inventory
+import fnd
+import arrange
 
 C = os.path.join(ROOT, 'course')
 BASE = 'main'
@@ -55,12 +57,27 @@ def atoms(raw):
 
 def main():
     cfg = json.load(open(os.path.join(C, 'modules.json'), encoding='utf-8'))
+    core, openings = fnd.load('core'), fnd.load('openings')
+    for f in core:                                    # modules written in the compact form of tools/fnd.py
+        cfg['modules'].append({'id': f.ch, 'label': f.meta['label'], 'title': f.meta['title'], 'short': f.meta['short'], 'group': '05', 'core': f})
     data, units = inventory.build(BASE, keep_raw=True)
+    # labels for [[references]], collected from the baseline, the lessons and the compact files
+    LAB = dict((c['id'], c['l']) for c in data['ch'])
+    LAB.update((m['id'], m['label']) for m in cfg['modules'])
+    grab = lambda t: LAB.update((i, re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', l)).strip()) for i, l in re.findall(r'<div class="box (?:thm|def|ex|exer)\b[^"]*"[^>]*?\bid="([^"]+)"[^>]*><div class="label">([^<]*(?:<(?!/div|span)[^>]*>[^<]*)*)', t))
+    for u in units:
+        if u.get('label') and u['old_url'][1:] not in LAB:
+            LAB[u['old_url'][1:]] = u['label']
+    for m in cfg['modules']:
+        if 'core' not in m:
+            grab(open(os.path.join(C, 'lessons', m['id'] + '.src.html'), encoding='utf-8').read())
+    for f in core + openings:
+        LAB.update(f.labels)
     U = dict((u['id'], u) for u in units)
     base_ids = set(i for u in units for i in u['ids']) | set(c['id'] for c in data['ch']) | set(s[0] for c in data['ch'] for s in c['secs']) | set(p['id'] for p in data['parts'])
     errors, placements, moved_by_old, new_objs, splits, anchors = [], {}, {}, {}, {}, {}
     for mod in cfg['modules']:
-        src = open(os.path.join(C, 'lessons', mod['id'] + '.src.html'), encoding='utf-8').read()
+        src = mod['core'].chapter(LAB) if 'core' in mod else open(os.path.join(C, 'lessons', mod['id'] + '.src.html'), encoding='utf-8').read()
         used = []
 
         def fill(m):
@@ -141,8 +158,26 @@ def main():
             if not done:
                 errors.append('%s: could not find unit %s exactly once in its old chapter' % (old, uid))
         old_objs[old] = obj
+    # openings: definitions first, then the first results, before the first section of an existing module
+    opened = {}
+    for f in openings:
+        obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
+        (sid, title, html), = f.blocks(LAB)
+        at = next(k for k, b in enumerate(obj['blocks']) if 'i' in b)
+        obj['blocks'].insert(at, {'i': sid, 't': title, 'c': to_tokens(html)})
+        old_objs[f.ch] = obj; opened[f.ch] = (sid, title, html)
     # checks on the new chapters
     new_ids = {}
+    for cid, (sid, title, html) in opened.items():
+        parse(html, errors, cid + ' opening')
+        for i in re.findall(r'\bid="([^"]+)"', MATH.sub('', html)):
+            if i in base_ids or i in new_ids:
+                errors.append('%s: id %s is not new' % (cid, i))
+            new_ids[i] = cid
+        p = prose(html)
+        for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
+            if ch in p:
+                k = p.find(ch); errors.append('%s opening: %s near %r' % (cid, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
     for cid, obj in new_objs.items():
         for bi, b in enumerate(obj['blocks']):
             t = to_text(b['c'])
@@ -166,27 +201,33 @@ def main():
                     errors.append('%s: link to #%s has no target' % (cid, t))
     if errors:
         print('\n'.join('  FAIL ' + e for e in errors)); print('course build: %d problem(s), nothing written' % len(errors)); return 1
+    for c in data['ch']:
+        if c['id'] not in old_objs:
+            old_objs[c['id']] = json.loads(inventory.git_show(BASE, 'ch/%s.json' % c['id']))
+    intro_new = open(os.path.join(C, 'intro-parts.src.html'), encoding='utf-8').read()
+    for b in old_objs['intro']['blocks']:
+        if b.get('i') == 'parts-overview':
+            b['t'] = re.search(r'<h3 id="parts-overview">(.*?)</h3>', intro_new).group(1); b['c'] = to_tokens(intro_new)
     for cid, obj in list(new_objs.items()) + list(old_objs.items()):
+        if cid in old_objs:
+            for b in obj['blocks']:
+                t = to_text(b['c']); r = arrange.relabel(t, cid) if b.get('i') != 'parts-overview' else t
+                if r != t:
+                    b['c'] = to_tokens(r)
         open(os.path.join(CH, cid + '.json'), 'w', encoding='utf-8', newline='\n').write(dumps(obj))
+    open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))
     json.dump(placements, open(os.path.join(C, 'placements.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # ---- register in index.html ----
     page = inventory.git_show(BASE, 'index.html')
     m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
     D = json.loads(m.group(2))
-    part = cfg['part']
-    D['parts'].append(part); pi = len(D['parts']) - 1
-    toc = ['<div class="toc-part"><span class="r">%s</span>%s</div>' % (part['r'], part['s'])]
-    card = ['<details class="partcard" open id="%s"><summary><span class="pn">Part %s</span><span class="pt">%s</span><span class="pc" data-n="%d"></span></summary><div class="pbody"><p>%s</p><ol class="modlist">' % (
-        part['id'], part['r'], part['t'], len(cfg['modules']), part['intro'])]
+    part = cfg['part']; D['parts'].append(part); pi = len(D['parts']) - 1
     search, moved_map = [], {}
     for mod in cfg['modules']:
         obj = new_objs[mod['id']]; ci = len(D['ch'])
         full = ''.join(to_text(b['c']) for b in obj['blocks'])
         D['ch'].append({'id': mod['id'], 'k': 'm', 'l': mod['label'], 't': mod['title'], 's': mod['short'], 'p': pi,
                         'secs': [[b['i'], b['t']] for b in obj['blocks'] if 'i' in b], 'np': full.count('class="box exer"')})
-        n = mod['label'].split()[-1]
-        toc.append('<a class="ch" data-ch="%s" href="#%s"><span class="n">%s</span><span class="s">%s</span><span class="ok">\u2713</span></a>' % (mod['id'], mod['id'], n, mod['short']))
-        card.append('<li><a data-ch="%s" href="#%s"><span class="n">%s</span><span class="s">%s</span><span class="ok">\u2713</span></a></li>' % (mod['id'], mod['id'], n, mod['title']))
         search.append(['M', ci, mod['id'], mod['label'], mod['title'], ''])
         for b in obj['blocks']:
             if 'i' in b:
@@ -203,14 +244,17 @@ def main():
             moved_map.setdefault(mod['id'], [])
             if U[uid]['chapter'] not in moved_map[mod['id']]:
                 moved_map[mod['id']].append(U[uid]['chapter'])
-    card.append('</ol></div></details>')
+    place = dict((c['id'], k) for k, c in enumerate(D['ch']))
+    for cid, (sid, title, html) in opened.items():
+        c = D['ch'][place[cid]]; c['secs'].insert(0, [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])
+        for bx in re.finditer(r'<div class="box (?:thm|def|ex)" id="([^"]+)"><div class="label">(\w+ [\w.]+)(?: <span class="bname">\((.*?)\)</span>)?</div>', html, re.S):
+            search.append([TAGS[bx.group(2).split(' ')[0]] if bx.group(2).split(' ')[0] in TAGS else 'D', place[cid], bx.group(1), bx.group(2), re.sub(r'<[^>]+>|[\u27e6\u27e7]', '', bx.group(3) or ''), ''])
+    for c in D['ch']:
+        if c['id'] == 'intro':
+            for sec in c['secs']:
+                if sec[0] == 'parts-overview':
+                    sec[1] = 'The fourteen parts'
     D['moved'] = moved_map
-    page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]
-    k = page.index('<div class="toc-part"><span class="r"></span>Epilogue and appendices</div>')
-    k = page.index('  </div>\n</nav>', k)
-    page = page[:k] + '\n'.join(toc) + '\n' + page[k:]
-    k = page.rindex('</details>', 0, page.index('<nav class="tabbar"')) + len('</details>')
-    page = page[:k] + '\n' + ''.join(card) + page[k:]
     hook = "    function paintLate() {\n      var ch = chId(); if (!ch || !all[ch]) return;"
     if hook not in page:
         print('  FAIL the highlight hook was not found in index.html'); return 1
@@ -226,13 +270,21 @@ def main():
            "          log.moved.push({ id: h.id, from: old, to: ch }); n++;\n        });\n      });\n"
            "      if (n) { store.set('hlmig', log); save(); }\n    }\n")
     page = page.replace(hook, mig + "    function paintLate() {\n      var ch0 = chId(); if (ch0) migrateInto(ch0);\n      var ch = chId(); if (!ch || !all[ch]) return;")
-    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
     s1 = json.loads(inventory.git_show(BASE, 'search.json'))
     for e in s1:
         if e[2] in D['ids'] and e[2] in moved_ids:
             e[1] = D['ids'][e[2]]
+    # Appendix F, the list of all definitions and results, needs every chapter in its final form
+    order = json.load(open(arrange.ORDER, encoding='utf-8'))
+    app = build_chapter(arrange.spine(D, order))
+    open(os.path.join(CH, 'appF.json'), 'w', encoding='utf-8', newline='\n').write(dumps(app))
+    D['ch'].append({'id': 'appF', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix F', 't': 'Every Definition and Result, in Logical Order', 's': 'Definitions and results', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
+    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 1, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', '']]
+    page = arrange.arrange(page, D, [s1, s2])
+    m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
+    page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
     open(os.path.join(ROOT, 'search.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s1, ensure_ascii=False, separators=(',', ':')))
-    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search
     open(os.path.join(ROOT, 'search2.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(s2, ensure_ascii=False, separators=(',', ':')))
     print('course build: %d new module(s), %d unit(s) moved out of %d old chapter(s), %d search entries added' % (len(new_objs), len(placements), len(old_objs), len(search)))
     return 0

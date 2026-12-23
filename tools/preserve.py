@@ -13,6 +13,7 @@ from chsrc import ROOT, CH, to_text
 from check import MATH
 import inventory
 from course import atoms
+import arrange
 
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 _, units = inventory.build('main', keep_raw=True)
@@ -31,7 +32,11 @@ def chapter(cid):
 
 count = {'in place, unchanged': 0, 'moved, unchanged': 0, 'restructured, every piece present': 0, 'LOST': 0}
 lost = []
+REPLACED = {'parts-overview': 'rewritten for the new order of the parts (course/intro-parts.src.html)'}
 for u in units:
+    if u['section'] in REPLACED:
+        count['replaced on purpose'] = count.get('replaced on purpose', 0) + 1; continue
+    u['_raw'] = arrange.relabel(u['_raw'], u['chapter'])          # part numerals follow the new order
     raw = norm(u['_raw'])
     if raw in chapter(u['chapter'])[0]:
         count['in place, unchanged'] += 1

@@ -1,0 +1,143 @@
+# mp-measures M2
+label: Module M2
+title: Measures and Densities: Countable Additivity, the Construction of Length, and Laws on the Line
+short: Measures and densities
+src: New module of the measure and probability sequence (M2), built from definitions.
+A measure assigns a size to every event: a probability, a length, a number of points. One axiom does almost all the work, additivity over countable lists of disjoint events. This module derives the calculus of measures from that axiom, proves when two measures that agree on simple events must agree everywhere, constructs the length of a Borel set from the length of an interval, and uses it to build a random variable with any prescribed distribution function.
+:goal
+- Compute probabilities with countable additivity, continuity and the union bound, and name the rule used in each step.
+- Prove that a law on the line is determined by its distribution function, and construct a random variable from a distribution function.
+- Decide whether a law is discrete, has a density, or is a mixture of both.
+:note What you need and how the module is built
+**From earlier modules.** Sigma-algebras, generators and Borel sets ([[mp-events]]), series of nonnegative terms ([[br-compact-def-series]]) and the convergence of bounded monotone sequences ([[br-seq-thm-mono]]).
+
+**The chain.** Measure, continuity, uniqueness from a class closed under intersections, outer measure, Lebesgue measure, distribution functions, densities.
+=== s1 | Measures and their first properties
+:def measure | Measure, probability
+Let $(\Omega,\mathcal F)$ be a measurable space. A **measure** is a function $\mu:\mathcal F\to[0,\infty]$ with $\mu(\emptyset)=0$ and
+$$\mu\Big(\bigcup_{n=1}^\infty A_n\Big)=\sum_{n=1}^\infty\mu(A_n)\qquad\text{for pairwise disjoint }A_1,A_2,\dots\in\mathcal F.$$
+This property is **countable additivity**. If $\mu(\Omega)=1$ the measure is a **probability**, written $P$, and $(\Omega,\mathcal F,P)$ is a **probability space**. The measure is **sigma-finite** if $\Omega$ is a countable union of events of finite measure.
+:ex first | Three measures
+**Counting measure** $\#(A)$ is the number of points of $A$. The **unit point mass** at $a$ is $\delta_a(A)=1$ if $a\in A$ and 0 otherwise. If $p_1,p_2,\dots\ge0$ add up to 1, then $P=\sum_kp_k\delta_{a_k}$ is a probability, called **discrete**. Countable additivity for $P$ says that a double sum of nonnegative terms can be added in either order.
+:prop rules | Rules that follow from additivity
+Let $A,B,A_1,A_2,\dots$ be events.
+1. If $A\subset B$ then $\mu(A)\le\mu(B)$, and $\mu(B\setminus A)=\mu(B)-\mu(A)$ when $\mu(A)<\infty$.
+2. **Union bound.** $\mu\big(\bigcup_nA_n\big)\le\sum_n\mu(A_n)$.
+3. **Continuity from below.** If $A_1\subset A_2\subset\cdots$ then $\mu\big(\bigcup_nA_n\big)=\lim_n\mu(A_n)$.
+4. **Continuity from above.** If $A_1\supset A_2\supset\cdots$ and $\mu(A_1)<\infty$ then $\mu\big(\bigcap_nA_n\big)=\lim_n\mu(A_n)$.
+:proof
+(1) $B$ is the disjoint union of $A$ and $B\setminus A$, so $\mu(B)=\mu(A)+\mu(B\setminus A)$.
+
+(2) Put $B_1=A_1$ and $B_n=A_n\setminus(A_1\cup\cdots\cup A_{n-1})$. The $B_n$ are disjoint, $B_n\subset A_n$, and they have the same union as the $A_n$. So the measure of the union is $\sum_n\mu(B_n)\le\sum_n\mu(A_n)$.
+
+(3) With the same $B_n$, $A_n=B_1\cup\cdots\cup B_n$. So $\mu(\bigcup_nA_n)=\sum_{k=1}^\infty\mu(B_k)=\lim_n\sum_{k=1}^n\mu(B_k)=\lim_n\mu(A_n)$.
+
+(4) Apply (3) to the increasing events $A_1\setminus A_n$, whose union is $A_1\setminus\bigcap_nA_n$, and subtract from $\mu(A_1)$, which is finite.
+:check Why does rule 4 need $\mu(A_1)<\infty$? Test $A_n=\{n,n+1,\dots\}$ with counting measure.
+:answer Every $A_n$ has infinitely many points, so $\mu(A_n)=\infty$ for all $n$, but the intersection is empty and has measure 0.
+:def null | Null sets, almost everywhere
+An event $N$ with $\mu(N)=0$ is a **null set**. A property holds **almost everywhere** if it holds outside a null set. For a probability we say **almost surely**.
+:text
+By the union bound a countable union of null sets is a null set. So countably many properties that each hold almost surely hold almost surely together. For uncountably many properties this can fail: if $U$ is uniform on $[0,1]$, then for each fixed $u$ the event $U\ne u$ has probability 1, but the event "$U\ne u$ for all $u$" is empty.
+=== s2 | When two measures are equal
+Two laws that agree on all half-lines should be the same law. To prove it we need a tool that transports an equality from simple events to all events.
+:def pi | Pi-system and Dynkin system
+A collection $\mathcal C$ of subsets of $\Omega$ is a **pi-system** if $A,B\in\mathcal C$ implies $A\cap B\in\mathcal C$. A collection $\mathcal D$ is a **Dynkin system** if $\Omega\in\mathcal D$, if $A\in\mathcal D$ implies $A^c\in\mathcal D$, and if $\bigcup_nA_n\in\mathcal D$ for pairwise disjoint $A_1,A_2,\dots\in\mathcal D$.
+:thm dynkin | Pi-lambda theorem
+If a Dynkin system $\mathcal D$ contains a pi-system $\mathcal C$, then it contains $\sigma(\mathcal C)$.
+:proof
+Let $\mathcal L$ be the intersection of all Dynkin systems that contain $\mathcal C$. As in [[mp-events-inter]], $\mathcal L$ is a Dynkin system, the smallest that contains $\mathcal C$, and $\mathcal L\subset\mathcal D$. We show that $\mathcal L$ is a sigma-algebra. Then $\sigma(\mathcal C)\subset\mathcal L\subset\mathcal D$.
+
+**$\mathcal L$ is closed under intersections.** Fix $A\in\mathcal L$ and let $\mathcal L_A=\{B\in\mathcal L:A\cap B\in\mathcal L\}$. It is a Dynkin system: $\Omega\in\mathcal L_A$. If $B\in\mathcal L_A$ then $A\cap B^c=\big(A^c\cup(A\cap B)\big)^c$ is the complement of a disjoint union of members of $\mathcal L$, so $B^c\in\mathcal L_A$. Disjoint unions are clear. If $A\in\mathcal C$, then $\mathcal C\subset\mathcal L_A$ because $\mathcal C$ is a pi-system, so $\mathcal L_A=\mathcal L$ by minimality. In words: $A\cap B\in\mathcal L$ for $A\in\mathcal C$ and $B\in\mathcal L$. Now let $A\in\mathcal L$ be arbitrary. By what we just proved, $\mathcal C\subset\mathcal L_A$, so again $\mathcal L_A=\mathcal L$.
+
+**$\mathcal L$ is a sigma-algebra.** It is closed under complements and finite intersections, so under finite unions. For any $A_n\in\mathcal L$ the sets $B_n=A_n\setminus(A_1\cup\cdots\cup A_{n-1})$ are in $\mathcal L$, are disjoint, and have union $\bigcup_nA_n$.
+:cor unique | Uniqueness of a measure
+Let $\mu,\nu$ be measures that agree on a pi-system $\mathcal C$ with $\sigma(\mathcal C)=\mathcal F$. If $\mu(\Omega)=\nu(\Omega)<\infty$, or if there are $C_1\subset C_2\subset\cdots$ in $\mathcal C$ with union $\Omega$ and $\mu(C_n)=\nu(C_n)<\infty$, then $\mu=\nu$.
+:proof
+In the finite case let $\mathcal D=\{A\in\mathcal F:\mu(A)=\nu(A)\}$. It contains $\Omega$, complements by subtraction from the finite total mass, and countable disjoint unions by countable additivity. So it is a Dynkin system that contains $\mathcal C$, and [[.dynkin]] gives $\mathcal D=\mathcal F$. In the second case apply this to $A\mapsto\mu(A\cap C_n)$ and $A\mapsto\nu(A\cap C_n)$, and let $n\to\infty$ with continuity from below.
+=== s3 | Construction of length
+We know the length $b-a$ of an interval $(a,b]$. Does a measure on all Borel sets with these values exist? The construction covers a set by intervals as tightly as possible and then finds the sets on which this covering number is additive.
+:def outer | Outer measure
+An **outer measure** on $\Omega$ is a function $\mu^*$ from all subsets of $\Omega$ to $[0,\infty]$ with $\mu^*(\emptyset)=0$, $\mu^*(A)\le\mu^*(B)$ for $A\subset B$, and $\mu^*(\bigcup_nA_n)\le\sum_n\mu^*(A_n)$. A set $E$ is **measurable for $\mu^*$** if it splits every set without loss:
+$$\mu^*(T)=\mu^*(T\cap E)+\mu^*(T\cap E^c)\qquad\text{for all }T\subset\Omega.$$
+:thm carath | Carathéodory
+The sets that are measurable for an outer measure $\mu^*$ form a sigma-algebra $\mathcal M$, and $\mu^*$ restricted to $\mathcal M$ is a measure.
+:proof
+Only "$\ge$" in the splitting condition needs a proof, because "$\le$" is the third rule of an outer measure. The condition is symmetric in $E$ and $E^c$, and $\Omega\in\mathcal M$.
+
+**Two sets.** Let $E,F\in\mathcal M$ and let $T$ be any set. Split $T$ by $E$, and then $T\cap E^c$ by $F$:
+$$\mu^*(T)=\mu^*(T\cap E)+\mu^*(T\cap E^c\cap F)+\mu^*(T\cap E^c\cap F^c).$$
+The first two sets have union $T\cap(E\cup F)$, so the right side is at least $\mu^*(T\cap(E\cup F))+\mu^*(T\cap(E\cup F)^c)$. Hence $E\cup F\in\mathcal M$. If $E,F$ are disjoint, splitting $T\cap(E\cup F)$ by $E$ gives $\mu^*(T\cap(E\cup F))=\mu^*(T\cap E)+\mu^*(T\cap F)$, and by induction the same holds for finitely many disjoint sets.
+
+**Countably many.** Let $E_1,E_2,\dots\in\mathcal M$ be disjoint with union $E$, and $F_n=E_1\cup\cdots\cup E_n\in\mathcal M$. Then
+$$\mu^*(T)=\mu^*(T\cap F_n)+\mu^*(T\cap F_n^c)\ge\sum_{k=1}^n\mu^*(T\cap E_k)+\mu^*(T\cap E^c).$$
+Let $n\to\infty$ and use the third rule: $\mu^*(T)\ge\sum_{k=1}^\infty\mu^*(T\cap E_k)+\mu^*(T\cap E^c)\ge\mu^*(T\cap E)+\mu^*(T\cap E^c)$. So $E\in\mathcal M$, and all these quantities are equal. Taking $T=E$ gives $\mu^*(E)=\sum_k\mu^*(E_k)$. A union of sets that are not disjoint is a union of disjoint sets of $\mathcal M$, as in [[.rules]](2).
+:thm leb | Lebesgue measure
+There is exactly one measure $\lambda$ on $\mathcal B(\R)$ with $\lambda((a,b])=b-a$ for all $a\le b$. It is unchanged by shifts: $\lambda(A+c)=\lambda(A)$.
+:proof
+For any set $A\subset\R$ let $\lambda^*(A)$ be the infimum of $\sum_n(b_n-a_n)$ over all sequences of intervals $(a_n,b_n]$ whose union contains $A$.
+
+**It is an outer measure.** The first two rules are clear. For the third, if the right side is finite, cover $A_n$ by intervals of total length at most $\lambda^*(A_n)+\eps2^{-n}$. All these intervals together are a countable cover of $\bigcup_nA_n$ of total length at most $\sum_n\lambda^*(A_n)+\eps$. Let $\eps\to0$.
+
+**It gives intervals their length.** One interval covers itself, so $\lambda^*((a,b])\le b-a$. For the other inequality let $(a,b]\subset\bigcup_n(a_n,b_n]$ and let $0<\eps<b-a$. The closed interval $[a+\eps,b]$ is covered by the open intervals $(a_n,b_n+\eps2^{-n})$. Finitely many of them already cover it. (Otherwise for every $N$ there is $x_N\in[a+\eps,b]$ outside the first $N$ intervals. A subsequence converges to some $x\in[a+\eps,b]$ by [[br-seq-thm-bw]]. The point $x$ lies in one of the open intervals, so $x_N$ lies in it for infinitely many $N$, a contradiction.) Finitely many open intervals that cover $[a+\eps,b]$ have total length at least $b-a-\eps$: start with one that contains $a+\eps$, move to one that contains its right end, and so on until $b$ is passed. The lengths telescope. So $\sum_n(b_n-a_n)+\eps\ge b-a-\eps$, and $\eps\to0$ gives $\lambda^*((a,b])\ge b-a$.
+
+**Half-lines are measurable.** Let $E=(-\infty,t]$. Given a cover of $T$ by intervals $(a_n,b_n]$, each interval is cut by $t$ into two half-open intervals whose lengths add up to $b_n-a_n$. The left pieces cover $T\cap E$ and the right pieces cover $T\cap E^c$, so $\sum_n(b_n-a_n)\ge\lambda^*(T\cap E)+\lambda^*(T\cap E^c)$. Take the infimum over the covers.
+
+By [[.carath]] the measurable sets form a sigma-algebra, it contains the half-lines, and so it contains $\mathcal B(\R)$ by [[mp-events-half]]. Uniqueness is [[.unique]] with the pi-system of intervals $(a,b]$ and $C_n=(-n,n]$. The shifted measure $A\mapsto\lambda(A+c)$ gives intervals the same values, so it is $\lambda$.
+:text
+Lebesgue measure on $\R^d$ is built in the same way from boxes, or as a product in [[mp-joint]]. A single point has length 0, because $\{x\}\subset(x-\eps,x]$, so every countable set has length 0. In particular the fractions in $[0,1]$ have total length 0 although they are dense.
+=== s4 | Distribution functions and laws on the line
+:def cdf | Distribution function
+The **distribution function** of a random variable $X$, or of its law, is $F(t)=P(X\le t)$, $t\in\R$.
+:prop cdfprop | What a distribution function looks like
+$F$ is nondecreasing, continuous from the right, tends to 0 at $-\infty$ and to 1 at $+\infty$. The jump of $F$ at $t$ is $P(X=t)$. Two laws with the same distribution function are equal.
+:proof
+Monotone: $\{X\le s\}\subset\{X\le t\}$ for $s\le t$. If $t_n$ decreases to $t$, then $\{X\le t_n\}$ decreases to $\{X\le t\}$, and continuity from above gives $F(t_n)\to F(t)$. The limits at $\pm\infty$ follow in the same way. If $t_n$ increases to $t$ with $t_n<t$, then $\{X\le t_n\}$ increases to $\{X<t\}$, so $F(t)-\lim_nF(t_n)=P(X\le t)-P(X<t)=P(X=t)$. The half-lines form a pi-system that generates the Borel sets, so [[.unique]] gives the last claim.
+:thm quantile | Every distribution function has a random variable
+Let $F$ be nondecreasing and continuous from the right with limits 0 and 1. Let $U$ have the law $\lambda$ on $(0,1)$ and put $Q(u)=\inf\{t:F(t)\ge u\}$. Then $X=Q(U)$ has distribution function $F$.
+:proof
+For $u\in(0,1)$ the set $\{t:F(t)\ge u\}$ is not empty and is bounded below, because of the limits of $F$. It is an interval that is unbounded above, and it contains its left end by continuity from the right. So $F(t)\ge u$ if and only if $t\ge Q(u)$. Therefore $P(Q(U)\le t)=P(U\le F(t))=F(t)$.
+:text
+This is the construction behind simulation: one uniform random number produces any law on the line. [[thm-inversion]] uses it to differentiate a simulation.
+:def dens | Discrete laws, densities
+A law $P$ on $\R$ is **discrete** if $P(A)=1$ for some countable set $A$. It has a **density** $p\ge0$ if $P((a,b])=\int_a^bp(x)\,dx$ for all $a<b$. For now the integral is the one of calculus. [[mp-integral]] extends it to every measurable $p$.
+:ex mixed | A law that is neither
+Let $P=\tfrac12\delta_0+\tfrac12\,U(0,1)$, where $U(0,1)$ is Lebesgue measure on $(0,1)$. It models a measurement that is exactly 0 half of the time, such as the output of a rectifier. Then $P(\{0\})=\tfrac12$, $P((0,\tfrac12])=\tfrac14$, and
+$$F(t)=\begin{cases}0,&t<0\\ \tfrac12+\tfrac t2,&0\le t<1\\ 1,&t\ge1.\end{cases}$$
+The jump at 0 rules out a density, because with a density $P(\{0\})\le\int_{-\eps}^0p\,dx\to0$. It is not discrete, because every countable set has probability at most $\tfrac12$.
+:memo
+- Countable additivity gives the union bound and continuity along monotone sequences. Continuity from above needs finite measure.
+- Two finite measures with the same total mass that agree on a pi-system agree on the sigma-algebra it generates.
+- Lebesgue measure is the only measure on $\mathcal B(\R)$ with $\lambda((a,b])=b-a$.
+- $X=Q(U)$ has distribution function $F$, because $Q(u)\le t$ if and only if $u\le F(t)$.
+=== practice | Practice problems
+:problem p1 | Probabilities of a mixed law | 1
+For $P=\tfrac12\delta_0+\tfrac12U(0,1)$ compute $P([0,\tfrac14])$, $P((-1,0))$, $P(\mathbb Q)$ and $P(\{x:x^2>\tfrac14\})$.
+:hint Compute each part of the mixture separately.
+:sol
+$P([0,\tfrac14])=\tfrac12+\tfrac12\cdot\tfrac14=\tfrac58$. $P((-1,0))=0$. The fractions contain 0 and have length 0, so $P(\mathbb Q)=\tfrac12$. The last event meets $(0,1)$ in $(\tfrac12,1)$ and does not contain 0, so its probability is $\tfrac12\cdot\tfrac12=\tfrac14$.
+:problem p2 | A union bound for many tests | 1
+A thousand hypotheses are tested, each with false alarm probability at most $10^{-5}$. Bound the probability of at least one false alarm. Which assumption on the dependence between the tests did you use?
+:hint Rule 2 of the first proposition.
+:sol
+By the union bound the probability is at most $1000\cdot10^{-5}=0.01$. No assumption on the dependence was used. That is why the bound is the first tool for a finite class of predictors in [[gen]].
+:problem p3 | First Borel-Cantelli lemma | 2
+Let $\sum_nP(A_n)<\infty$. Show that $P(\limsup_nA_n)=0$, that is, almost surely only finitely many of the $A_n$ happen.
+:hint $\limsup_nA_n\subset\bigcup_{n\ge m}A_n$ for every $m$.
+:sol
+For every $m$, $P(\limsup_nA_n)\le P(\bigcup_{n\ge m}A_n)\le\sum_{n\ge m}P(A_n)$ by monotonicity and the union bound. The right side is the tail of a convergent series and tends to 0 as $m\to\infty$. The left side does not depend on $m$, so it is 0.
+:problem p4 | Quantiles by hand | 2
+Find $Q(u)$ for the mixed law of [[.mixed]] and check that $Q(U)$ equals 0 with probability $\tfrac12$.
+:hint Solve $F(t)\ge u$ separately for $u\le\tfrac12$ and $u>\tfrac12$.
+:sol
+For $0<u\le\tfrac12$ the smallest $t$ with $F(t)\ge u$ is $0$. For $\tfrac12<u<1$ solve $\tfrac12+\tfrac t2=u$: $t=2u-1$. So $Q(u)=\max(0,2u-1)$, and $Q(U)=0$ exactly when $U\le\tfrac12$, an event of probability $\tfrac12$. Notice that $Q$ is a rectifier.
+:problem p5 | Agreement on a generator is not enough | 2
+On $\Omega=\{1,2,3,4\}$ let $\mathcal C=\{\{1,2\},\{2,3\}\}$. Find two different probabilities that agree on $\mathcal C$, and check that $\sigma(\mathcal C)$ contains all subsets. Which hypothesis of [[.unique]] fails?
+:hint Move mass between $\{1,3\}$ and $\{2,4\}$.
+:sol
+Let $P$ give mass $\tfrac14$ to each point and $P'$ give mass $\tfrac12$ to 1 and to 3. Then $P(\{1,2\})=P'(\{1,2\})=\tfrac12$ and $P(\{2,3\})=P'(\{2,3\})=\tfrac12$, but $P\ne P'$. The intersections $\{1,2\}\cap\{2,3\}=\{2\}$, then $\{1\}$, $\{3\}$ and $\{4\}$ are in $\sigma(\mathcal C)$, so it contains all subsets. $\mathcal C$ is not a pi-system: $\{2\}\notin\mathcal C$, and indeed the two laws differ there.
+:problem p6 | A set of length zero that is uncountable | 3
+Remove from $[0,1]$ the open middle third $(\tfrac13,\tfrac23)$, then the open middle thirds of the two remaining intervals, and so on. Let $C$ be what remains. Show that $\lambda(C)=0$ and that $C$ is uncountable.
+:hint After $n$ steps $2^n$ closed intervals of length $3^{-n}$ remain. For the second claim adapt the proof that $[0,1]$ is uncountable.
+:sol
+$C$ is contained in the union of $2^n$ intervals of length $3^{-n}$, so $\lambda(C)\le(2/3)^n\to0$. Given a sequence $x_1,x_2,\dots$ in $C$, choose one of the two intervals of step 1 that does not contain $x_1$, inside it one of the two intervals of step 2 that does not contain $x_2$, and so on. The nested closed intervals have a common point $x$, which is in $C$ because it is never removed, and $x\ne x_n$ for all $n$. So no sequence lists $C$. Length 0 and "few points" are different notions.

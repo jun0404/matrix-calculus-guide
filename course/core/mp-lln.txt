@@ -1,0 +1,126 @@
+# mp-lln M9
+label: Module M9
+title: From Samples to Limits: Laws of Large Numbers, Characteristic Functions, the Central Limit Theorem and the Delta Method
+short: Laws of large numbers, CLT
+src: New module of the measure and probability sequence (M9), built from definitions.
+Every use of data replaces an expectation by an average over a sample. This module proves that the average converges, in probability and almost surely, finds the size and the shape of the error, and carries the error through a smooth function. The central limit theorem is proved in full by a replacement argument that uses only Taylor's formula and independence.
+:goal
+- Bound a Monte Carlo error, and name the convergence statement used in each step.
+- Prove the central limit theorem by replacing one summand at a time.
+- Compute a standard error with the delta method.
+:note What you need and how the module is built
+**From earlier modules.** Independence and variances ([[mp-joint-indmean]]), modes of convergence, above all [[mp-modes-smooth]], dominated convergence ([[mp-limits-dct]]), Taylor's formula for one variable.
+=== s1 | Laws of large numbers
+:thm markov | Markov and Chebyshev
+If $Y\ge0$ and $a>0$, then $P(Y\ge a)\le\frac{\E Y}a$. If $X\in L^2$, then $P(|X-\E X|\ge a)\le\frac{\Var X}{a^2}$.
+:proof
+$a\mathbf 1_{\{Y\ge a\}}\le Y$. Take expectations. For the second apply the first to $Y=(X-\E X)^2$ and $a^2$.
+:thm wlln | Weak law of large numbers
+Let $X_1,X_2,\dots\in L^2$ be independent with mean $m$ and variance at most $\sigma^2$, and $\bar X_n=\tfrac1n\sum_{i\le n}X_i$. Then $\E(\bar X_n-m)^2\le\tfrac{\sigma^2}n$, so $\bar X_n\to m$ in $L^2$ and in probability, with $P(|\bar X_n-m|\ge\eps)\le\tfrac{\sigma^2}{n\eps^2}$.
+:proof
+$\Var\bar X_n=\tfrac1{n^2}\sum_i\Var X_i\le\tfrac{\sigma^2}n$. Use Chebyshev.
+:text
+Only the vanishing of the covariances was used, so the law holds for uncorrelated variables. The bound does not depend on the dimension of the space on which $X_i=f(U_i)$ is computed. That is the reason for Monte Carlo methods in high dimension.
+:thm slln | Strong law of large numbers
+Let $X_1,X_2,\dots$ be i.i.d. with $\E X_1^4<\infty$. Then $\bar X_n\to\E X_1$ almost surely.
+:proof
+Subtract the mean, so $\E X_i=0$. Expand $\E(X_1+\cdots+X_n)^4$. By independence a term vanishes if some index appears exactly once. The remaining terms are $X_i^4$, $n$ of them, and $X_i^2X_j^2$ with $i\ne j$, which appear $3n(n-1)$ times (choose the partner of the first factor in 3 ways, then an ordered pair of different indices). With $\E X_i^2X_j^2=(\E X_1^2)^2\le\E X_1^4$ the sum is at most $3n^2\,\E X_1^4$. So
+$$\sum_{n\ge1}\E\bar X_n^4\le\sum_{n\ge1}\frac{3\,\E X_1^4}{n^2}<\infty .$$
+By monotone convergence $\sum_n\bar X_n^4$ has a finite mean, so it is finite almost surely, and its terms tend to 0.
+:note The general strong law (cited)
+Kolmogorov's theorem says that the conclusion holds for i.i.d. variables as soon as $\E|X_1|<\infty$, and that it fails if $\E|X_1|=\infty$. A short proof is due to Etemadi (1981) and is given in Durrett, <em>Probability: Theory and Examples</em>, in the chapter on laws of large numbers. The course uses the general form only where it says so.
+:check For i.i.d. $X_i$ with finite fourth moment, does $\tfrac1n\sum_iX_i^2$ converge almost surely by the theorem above?
+:answer The theorem needs $\E X_1^8<\infty$ when it is applied to $X_i^2$. With only fourth moments use the general strong law, since $\E X_1^2<\infty$.
+=== s2 | Characteristic functions
+:def cf | Characteristic function
+The **characteristic function** of a real random variable $X$ is $\varphi_X(t)=\E e^{itX}=\E\cos(tX)+i\,\E\sin(tX)$, $t\in\R$.
+:prop cfrules | Rules
+1. $|\varphi_X(t)|\le1=\varphi_X(0)$, and $\varphi_X$ is continuous. $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$.
+2. If $X,Y$ are independent, $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+3. If $\E|X|<\infty$, then $\varphi_X'(t)=\E[iXe^{itX}]$. If $\E X^2<\infty$, $\varphi_X(t)=1+it\,\E X-\tfrac{t^2}2\E X^2+o(t^2)$.
+4. For $Z\sim N(0,1)$, $\varphi_Z(t)=e^{-t^2/2}$.
+:proof
+(1) $|e^{itX}|=1$, and dominated convergence with dominator 1 gives continuity. (2) [[mp-joint-indchar]] for real and imaginary parts. (3) $\big|\tfrac{e^{ihX}-1}h\big|\le|X|$, so dominated convergence allows the derivative inside. Repeat for the second derivative and use Taylor's formula. (4) By (3) and integration by parts with $\phi'(x)=-x\phi(x)$,
+$$\varphi_Z'(t)=\int ixe^{itx}\phi(x)\,dx=\int i\,(it)e^{itx}\phi(x)\,dx=-t\,\varphi_Z(t).$$
+So $\big(e^{t^2/2}\varphi_Z(t)\big)'=0$, and the value at 0 is 1.
+:thm cfunique | The characteristic function determines the law, also in the limit
+(a) If $\varphi_X=\varphi_Y$ then $X$ and $Y$ have the same law. (b) If $\varphi_{X_n}(t)\to\varphi_X(t)$ for every $t$, then $X_n\Rightarrow X$.
+:proof
+**A smoothed variable has an explicit density.** Let $Z\sim N(0,1)$ be independent of $X$ and $\sigma>0$. Rule 4, read with the roles of $t$ and $x$ exchanged, gives the Gaussian density of $\sigma Z$ as $g_\sigma(u)=\tfrac1{2\pi}\int e^{-itu}e^{-\sigma^2t^2/2}\,dt$. The density of $X+\sigma Z$ is $z\mapsto\E g_\sigma(z-X)$, and Fubini gives
+$$p_{X,\sigma}(z)=\frac1{2\pi}\int e^{-itz}\,\varphi_X(t)\,e^{-\sigma^2t^2/2}\,dt .$$
+**(b)** By dominated convergence, with dominator $e^{-\sigma^2t^2/2}$, $p_{X_n,\sigma}(z)\to p_{X,\sigma}(z)$ for every $z$. Since both functions have integral 1, $\int|p_{X_n,\sigma}-p_{X,\sigma}|=2\int(p_{X,\sigma}-p_{X_n,\sigma})^+$, and the last integrand is at most $p_{X,\sigma}$ and tends to 0. So the integral tends to 0, and $\E f(X_n+\sigma Z)\to\E f(X+\sigma Z)$ for bounded $f$. If $|f'|\le K$, then $|\E f(X_n+\sigma Z)-\E f(X_n)|\le K\sigma\,\E|Z|\le K\sigma$, and the same for $X$. So $\limsup_n|\E f(X_n)-\E f(X)|\le2K\sigma$ for every $\sigma>0$. By [[mp-modes-smooth]] $X_n\Rightarrow X$.
+
+**(a)** Use (b) with $X_n=Y$ for all $n$: $\E f(Y)=\E f(X)$ for all bounded continuous $f$, and by [[mp-modes-cdf]] the distribution functions agree at all points of continuity, hence everywhere, since both are continuous from the right.
+=== s3 | The central limit theorem
+:thm clt | Central limit theorem
+Let $X_1,X_2,\dots\in\R^d$ be i.i.d. with mean $m$ and covariance matrix $\Sigma$. Then $\sqrt n(\bar X_n-m)\Rightarrow N(0,\Sigma)$.
+:proof
+Subtract $m$, so the mean is 0. Here $N(0,\Sigma)$ is the law of $\Sigma^{1/2}G$, where $G$ has independent $N(0,1)$ entries. Let $Y_i=\Sigma^{1/2}G_i$ be independent copies, also independent of the $X_i$, and $T_n=\tfrac1{\sqrt n}\sum_iY_i=\Sigma^{1/2}\big(\tfrac1{\sqrt n}\sum_iG_i\big)$. The entries of $\tfrac1{\sqrt n}\sum_iG_i$ are independent, and by rules 2 and 4 of [[.cfrules]] each has the characteristic function $\big(e^{-t^2/2n}\big)^n=e^{-t^2/2}$. So $T_n$ has the law $N(0,\Sigma)$ for every $n$. Let $S_n=\tfrac1{\sqrt n}\sum_iX_i$ and let $f$ be bounded with bounded derivatives up to order 3. By [[mp-modes-smooth]] it is enough to show $\E f(S_n)-\E f(T_n)\to0$.
+
+**Replace one summand at a time.** Let $W_k=\tfrac1{\sqrt n}(X_1+\cdots+X_{k-1}+Y_{k+1}+\cdots+Y_n)$. Then
+$$f(S_n)-f(T_n)=\sum_{k=1}^n\Big[f\big(W_k+\tfrac{X_k}{\sqrt n}\big)-f\big(W_k+\tfrac{Y_k}{\sqrt n}\big)\Big],$$
+because the sum telescopes.
+
+**Taylor to order 2.** Write $f(w+h)=f(w)+\ip{\nabla f(w)}h+\tfrac12h^T\nabla^2f(w)h+R(w,h)$. With $K$ a bound for the second and third derivatives, $|R(w,h)|\le K\min(|h|^2,|h|^3)$. (The cubic bound is Taylor's formula. The quadratic one bounds the second-order term and the remainder of the first-order formula separately.) Since $W_k$ is independent of $X_k$ and of $Y_k$, the freezing lemma ([[mp-cond-freeze]]) shows that the first-order terms have mean 0, and that the second-order terms have mean $\tfrac1{2n}\E\tr(\nabla^2f(W_k)\Sigma)$ for both $X_k$ and $Y_k$. They cancel.
+
+**The remainders.** What is left is at most
+$$\sum_{k=1}^n\E\big|R(W_k,\tfrac{X_k}{\sqrt n})\big|+\E\big|R(W_k,\tfrac{Y_k}{\sqrt n})\big|\le K\,\E\Big[|X_1|^2\min\big(1,\tfrac{|X_1|}{\sqrt n}\big)\Big]+K\,\E\Big[|Y_1|^2\min\big(1,\tfrac{|Y_1|}{\sqrt n}\big)\Big].$$
+The random variables inside tend to 0 and are dominated by $|X_1|^2$ and $|Y_1|^2$, which are integrable. By dominated convergence both terms tend to 0.
+:text
+The proof explains the theorem. The limit depends on $X_i$ only through the first two moments, because replacing $X_k$ by a Gaussian with the same first two moments costs $o(1/n)$, and there are $n$ replacements. If $\E|X_1|^3<\infty$, the remainder is at most $\tfrac{K}{\sqrt n}(\E|X_1|^3+\E|Y_1|^3)$, which gives a rate.
+:ex coin | A coin tossed 100 times
+Let $X_i$ be fair coin tosses. $\bar X_n$ has mean $\tfrac12$ and standard deviation $\tfrac1{2\sqrt n}=0.05$ for $n=100$. The central limit theorem gives $P(|\bar X_n-\tfrac12|\ge0.1)\approx P(|Z|\ge2)\approx0.0455$. Chebyshev gives the bound $0.25$. The exact binomial value is $0.0569$. The gap to the approximation comes from the discreteness of the sum.
+=== s4 | Continuous mapping, Slutsky, delta method
+:thm slutsky | Continuous mapping and Slutsky
+Let $X_n\Rightarrow X$ in $\R^d$.
+1. If $g$ is continuous, $g(X_n)\Rightarrow g(X)$.
+2. If $|X_n-Y_n|\to0$ in probability, then $Y_n\Rightarrow X$.
+3. If $A_n\to a$ in probability for a constant $a$, then $(X_n,A_n)\Rightarrow(X,a)$. So $X_n+A_n\Rightarrow X+a$ and $A_nX_n\Rightarrow aX$ (for numbers $A_n$).
+:proof
+(1) $f\circ g$ is bounded and continuous when $f$ is. (2) Let $f$ be bounded by $M$ with $|\nabla f|\le K$. Then $|\E f(X_n)-\E f(Y_n)|\le K\eps+2M\,P(|X_n-Y_n|>\eps)$. Let $n\to\infty$, then $\eps\to0$, and use [[mp-modes-smooth]]. (3) $(X_n,a)\Rightarrow(X,a)$ because $x\mapsto f(x,a)$ is bounded and continuous, and $|(X_n,A_n)-(X_n,a)|=|A_n-a|\to0$ in probability. Use (2), then (1).
+:thm delta | Delta method
+Let $\sqrt n(T_n-\theta)\Rightarrow V$ in $\R^d$ and let $g:\R^d\to\R^k$ be differentiable at $\theta$. Then $\sqrt n\big(g(T_n)-g(\theta)\big)\Rightarrow Dg(\theta)V$. If $V\sim N(0,\Sigma)$, the limit is $N\big(0,\,Dg(\theta)\Sigma Dg(\theta)^T\big)$.
+:proof
+$T_n-\theta=\tfrac1{\sqrt n}\cdot\sqrt n(T_n-\theta)\to0$ in probability by Slutsky. Differentiability says $g(\theta+h)-g(\theta)-Dg(\theta)h=|h|\,r(h)$ with $r(h)\to0=r(0)$ as $h\to0$, so $r$ is continuous at 0 and $r(T_n-\theta)\to0$ in probability. Then
+$$\sqrt n\big(g(T_n)-g(\theta)\big)=Dg(\theta)\,\sqrt n(T_n-\theta)+\big|\sqrt n(T_n-\theta)\big|\,r(T_n-\theta).$$
+The first term converges in law to $Dg(\theta)V$ by continuous mapping. The second is a product of a sequence that converges in law and one that tends to 0 in probability, so it tends to 0. Slutsky finishes the proof.
+:ex logodds | Standard error of a log-odds
+A classifier is right in $\hat p=0.8$ of $n=400$ independent test cases. For $g(p)=\log\tfrac p{1-p}$, $g'(p)=\tfrac1{p(1-p)}$, so the asymptotic variance of $\sqrt n(g(\hat p)-g(p))$ is $\tfrac{p(1-p)}{p^2(1-p)^2}=\tfrac1{p(1-p)}$. The standard error is about $\sqrt{\tfrac1{400\cdot0.16}}=0.125$, around the value $\log4=1.386$. The steps used are: the central limit theorem for $\hat p$, the delta method for $g$, and Slutsky to replace $p$ by $\hat p$ in the variance.
+:text
+**Where this goes.** [[st-asym]] applies these tools to maximum likelihood and to estimating equations. [[conc]] replaces limits by bounds that hold for every $n$.
+:memo
+- $\E(\bar X_n-m)^2=\sigma^2/n$. Weak law: in probability. Strong law: almost surely.
+- $\varphi_{X+Y}=\varphi_X\varphi_Y$ for independent variables, and $\varphi_X$ determines the law.
+- $\sqrt n(\bar X_n-m)\Rightarrow N(0,\Sigma)$. Proof: replace the summands one by one.
+- Delta method: $\sqrt n(g(T_n)-g(\theta))\Rightarrow Dg(\theta)V$.
+=== practice | Practice problems
+:problem p1 | Sample size for a Monte Carlo estimate | 1
+Estimate $I=\int_0^1e^x\,dx$ by $\tfrac1n\sum e^{U_i}$ with $U_i$ uniform. Find the variance of one term, and the $n$ for which the standard error is $0.001$.
+:hint $\E e^{2U}=\tfrac{e^2-1}2$.
+:sol
+$I=e-1\approx1.7183$. $\Var e^U=\tfrac{e^2-1}2-(e-1)^2\approx3.1945-2.9525=0.2420$. We need $0.2420/n=10^{-6}$, so $n\approx242{,}000$. Ten times the accuracy costs a hundred times the work.
+:problem p2 | The square of an average | 2
+Let $X_i$ be i.i.d. with mean $m\ne0$ and variance $\sigma^2$. Find the limit law of $\sqrt n(\bar X_n^2-m^2)$. What happens for $m=0$?
+:hint $g(x)=x^2$. For $m=0$ use $n\bar X_n^2$.
+:sol
+$g'(m)=2m$, so the limit is $N(0,4m^2\sigma^2)$. For $m=0$ this limit is the constant 0, so the scaling is too weak. Continuous mapping gives $n\bar X_n^2=(\sqrt n\bar X_n)^2\Rightarrow\sigma^2Z^2$, a multiple of a chi-square variable with one degree of freedom.
+:problem p3 | Studentized mean | 2
+Let $X_i$ be i.i.d. with variance $\sigma^2>0$ and $S_n^2=\tfrac1n\sum(X_i-\bar X_n)^2$. Show $\tfrac{\sqrt n(\bar X_n-m)}{S_n}\Rightarrow N(0,1)$, and name the result used in each step. Assume $\E X_1^4<\infty$.
+:hint $S_n^2=\tfrac1n\sum X_i^2-\bar X_n^2$.
+:sol
+By the weak law $\tfrac1n\sum X_i^2\to\E X_1^2$ in probability (its terms have finite variance because of the fourth moment) and $\bar X_n\to m$, so $S_n^2\to\sigma^2$ in probability by [[mp-modes-cmp]], and $\sigma/S_n\to1$. The central limit theorem gives $\sqrt n(\bar X_n-m)/\sigma\Rightarrow N(0,1)$, and Slutsky multiplies by $\sigma/S_n$.
+:problem p4 | Poisson limit by characteristic functions | 2
+Let $X_n$ be binomial with parameters $n$ and $\lambda/n$. Show $X_n\Rightarrow\mathrm{Poisson}(\lambda)$.
+:hint The characteristic function of one toss is $1+p(e^{it}-1)$, and $(1+\tfrac{z_n}n)^n\to e^z$ if $z_n\to z$.
+:sol
+$\varphi_{X_n}(t)=\big(1+\tfrac\lambda n(e^{it}-1)\big)^n\to\exp(\lambda(e^{it}-1))$. For a Poisson variable $\E e^{itN}=\sum_ke^{-\lambda}\tfrac{(\lambda e^{it})^k}{k!}=\exp(\lambda e^{it}-\lambda)$, the same function. Apply [[.cfunique]](b). The central limit theorem does not apply, because the law of the summands changes with $n$.
+:problem p5 | Cauchy averages do not converge | 3
+A Cauchy variable has density $\tfrac1{\pi(1+x^2)}$ and characteristic function $e^{-|t|}$ (accept this). Show that $\bar X_n$ has the same law as $X_1$ for every $n$. Which hypothesis of the laws of large numbers fails?
+:hint $\varphi_{\bar X_n}(t)=\varphi_X(t/n)^n$.
+:sol
+$\big(e^{-|t|/n}\big)^n=e^{-|t|}$, so by uniqueness $\bar X_n$ has the Cauchy law. Averaging does not help at all. $\E|X|=\int\tfrac{|x|}{\pi(1+x^2)}dx=\infty$, so there is no mean to converge to.
+:problem p6 | A rate from the replacement proof | 3
+Let $X_i=\pm1$ with probability $\tfrac12$ and let $f:\R\to\R$ have $|f'''|\le K$ and $|f''''|\le K$ and be bounded with bounded lower derivatives. Show $|\E f(S_n)-\E f(Z)|\le\tfrac Kn$ with $S_n=\tfrac1{\sqrt n}\sum X_i$.
+:hint The third moments of $X_i$ and of $Z$ agree, both are 0. Expand to order 4.
+:sol
+Expand each replacement to third order with a remainder at most $\tfrac K{24}h^4$. Terms of orders 0 to 3 cancel, because $X_k$ and $Y_k\sim N(0,1)$ have the same first three moments $0,1,0$. The remainder of one replacement is at most $\tfrac K{24n^2}(\E X_k^4+\E Y_k^4)=\tfrac K{24n^2}(1+3)=\tfrac K{6n^2}$. Adding $n$ of them gives $\tfrac K{6n}\le\tfrac Kn$. Matching one more moment improves the rate from $n^{-1/2}$ to $n^{-1}$ for smooth functions.
