@@ -1,0 +1,5 @@
+# fr-asym
+:for fr-asym-t1 | part: Where the proof is
+[[rmt-mp-thm-eq]] is this theorem with the additional condition of bounded fourth moments, and its complete proof is given there. With $z=-\lambda$ and $\gamma=c$ the transform is $m(-\lambda)=g(\lambda)$, and the quadratic equation there is the one stated here. The condition can be removed by cutting off large entries, for which see Couillet and Liao, Section 2.2.
+:for fr-asym-t3 | part: Proof for Gaussian rows
+[[rmt-mp-thm-bbp]] with $\ell=\theta$ and $c=\gamma$. Its proof needs only the limit law, the norm of a Gaussian matrix, and one scalar equation.

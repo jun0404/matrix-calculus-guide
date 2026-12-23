@@ -239,6 +239,9 @@ def main():
                 if r != t:
                     b['c'] = to_tokens(r)
         open(os.path.join(CH, cid + '.json'), 'w', encoding='utf-8', newline='\n').write(dumps(obj))
+    bad = arrange.check_fixes()
+    if bad:
+        print('\n'.join('  FAIL ' + e for e in bad)); return 1
     open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))
     json.dump(placements, open(os.path.join(C, 'placements.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # ---- register in index.html ----

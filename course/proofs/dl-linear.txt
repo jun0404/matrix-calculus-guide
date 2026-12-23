@@ -1,6 +1,6 @@
 # dl-linear
-:for dl-linear-thm-soudry | part: Proof of the direction and of the leading term
-We prove $w_k=\hat w\log k+o(\log k)$, which contains the last sentence of the theorem. The sharper remainder $O(\log\log k)$ is in the source. As there, $\phi'<0$ everywhere. Let $\hat u$ be the unit vector of largest margin $\rho^\star=\min_iz_i^T\hat u>0$, $R=\max_i\norm{z_i}$, $L_k=L(w_k)$, $g_k=\norm{\nabla L(w_k)}$ and $G_k=\sum_i-\phi'(z_i^Tw_k)$. Since $-\nabla L(w_k)=\sum_i-\phi'(z_i^Tw_k)z_i$,
+:for dl-linear-thm-soudry | Proof
+Steps 1 to 4 prove $w_k=\hat w\log k+o(\log k)$, which contains the last sentence of the theorem. Steps 5 and 6 improve the remainder. As in the source, $\phi'<0$ everywhere. Let $\hat u$ be the unit vector of largest margin $\rho^\star=\min_iz_i^T\hat u>0$, $R=\max_i\norm{z_i}$, $L_k=L(w_k)$, $g_k=\norm{\nabla L(w_k)}$ and $G_k=\sum_i-\phi'(z_i^Tw_k)$. Since $-\nabla L(w_k)=\sum_i-\phi'(z_i^Tw_k)z_i$,
 $$\rho^\star G_k\le\ip{-\nabla L(w_k)}{\hat u}\le g_k\le R\,G_k .$$
 **Step 1, all margins tend to infinity.** $\nabla L$ is Lipschitz with constant $\beta\norm Z^2$. By the descent lemma ([[gd-thm-smooth]]) $L_{k+1}\le L_k-\gamma\big(1-\tfrac{\gamma\beta\norm Z^2}2\big)g_k^2$, so $\sum_kg_k^2<\infty$, $g_k\to0$ and $G_k\to0$. So $\phi'(z_i^Tw_k)\to0$ for every $i$. On bounded sets $\phi'$ stays away from 0 by continuity, and near $-\infty$ by assumption. Hence $z_i^Tw_k\to\infty$, $L_k\to0$ and $\norm{w_k}\to\infty$.
 
@@ -11,3 +11,53 @@ $$-\log L_k\ge(1-o(1))\,\rho^\star S_k\ge(1-o(1))\,\rho^\star\norm{w_k}.$$
 On the other hand $L_k\ge\phi\big(\min_iz_i^Tw_k\big)$, so $\min_iz_i^Tw_k\ge-\log L_k-o(1)$. Together $\liminf_k\min_i\frac{z_i^Tw_k}{\norm{w_k}}\ge\rho^\star$. No unit vector has a margin above $\rho^\star$, and only $\hat u$ reaches it. By compactness every convergent subsequence of $w_k/\norm{w_k}$ tends to $\hat u$, so the whole sequence does.
 
 **Step 4, the length.** By step 2 and $\rho^\star G_k\le g_k\le RG_k$ there are $0<c<C$ with $L_k-CL_k^2\le L_{k+1}\le L_k-cL_k^2$ for large $k$. So $\frac1{L_{k+1}}-\frac1{L_k}$ stays between two positive constants, $\frac1{L_k}$ grows like $k$, and $-\log L_k=\log k+O(1)$. Since $\phi(\min_iz_i^Tw_k)\le L_k\le n\,\phi(\min_iz_i^Tw_k)$, the smallest margin is $\log k+O(1)$. By step 3 it is also $(1+o(1))\rho^\star\norm{w_k}$. So $\norm{w_k}=(1+o(1))\frac{\log k}{\rho^\star}$ and $w_k=\frac{\hat u}{\rho^\star}\log k+o(\log k)=\hat w\log k+o(\log k)$.
+
+**Step 5, the comparison path.** Let $S=\{i:z_i^T\hat w=1\}$. The vector $\hat w$ is a combination $\sum_{i\in S}\alpha_iz_i$ with $\alpha_i\ge0$ ([[lt-margin-thm-svm]]). Let $A\subseteq S$ be the set of all $i$ for which some such combination has $\alpha_i>0$. The mean of these combinations has $\alpha_i>0$ for all $i\in A$. We need two vectors.
+
+*The vector $\tilde w$.* The function $\sum_{i\in A}\big(\gamma e^{-z_i^Tw}+\alpha_iz_i^Tw\big)$ tends to infinity on the span of $(z_i)_{i\in A}$, so it has a minimizer $\tilde w$ there. Its gradient vanishes, which says $\hat w=\sum_{i\in A}a_iz_i$ with $a_i=\gamma e^{-z_i^T\tilde w}>0$.
+
+*The vector $v$*, with $z_i^Tv=0$ for $i\in A$ and $z_i^Tv\ge1$ for $i\in S\setminus A$. If $S=A$ take $v=0$. Otherwise let $P$ be the orthogonal projection onto the complement of the span of $(z_i)_{i\in A}$, and let $K$ be the convex hull of the points $Pz_j$, $j\in S\setminus A$. If $0\in K$, then $\sum_j\beta_jz_j$ lies in that span for some $\beta_j\ge0$ that are not all 0. Adding a small multiple of this relation to $\hat w=\sum_{i\in A}a_iz_i$ gives a combination with a positive coefficient outside $A$, against the definition of $A$. So $0\notin K$, and [[nsm-o-sep]] gives $v$, which may be replaced by $Pv$ and scaled.
+
+Now let $q_k=\hat w\log k+v\log\log k+\tilde w$ and $r_k'=w_k-q_k$ for $k\ge3$. We show $\norm{r_k'}=O(\log\log k)$, and $\norm{r_k'}=O(1)$ if $S=A$.
+
+**Step 6, one step of the remainder.** Write $s_i=z_i^Tr_k'$ and $m_i=z_i^Tw_k$. By step 4 $m_i\ge\log k-c$ for all $i$. We write $C$ for constants. Then
+$$\begin{aligned}\ip{r_k'}{r_{k+1}'-r_k'}=\ &\sum_{i\in A}\Big(-\gamma\phi'(m_i)-\frac{a_i}k\Big)s_i+\sum_{i\notin A}-\gamma\phi'(m_i)\,s_i\\&+\Big(\frac1k-\log\frac{k+1}k\Big)\ip{\hat w}{r_k'}-\log\frac{\log(k+1)}{\log k}\,\ip v{r_k'} .\end{aligned}$$
+*For $i\in A$*, $m_i=\log k+z_i^T\tilde w+s_i$, so $\gamma e^{-m_i}=\frac{a_i}ke^{-s_i}$, and $\frac{a_i}k(e^{-s_i}-1)s_i\le0$. The tail condition replaces $e^{-m_i}$ by $-\phi'(m_i)$ with an error of at most $e^{-(1+\mu)m_i}$, $\mu=\min(\mu_+,\mu_-)$. Since $m_i-\log k\ge-c$, this error times $|s_i|$ is at most $Ck^{-1-\mu}$.
+
+*For $i\notin A$* only $s_i>0$ gives a positive term, and then $-\phi'(m_i)s_i\le2e^{-z_i^Tq_k}e^{-s_i}s_i\le2e^{-z_i^Tq_k}$. For $i\in S\setminus A$ this is at most $\frac C{k\log k}$, because $z_i^Tv\ge1$. For $i\notin S$ it is at most $Ck^{-1-\theta}$ for some $\theta>0$, because $z_i^T\hat w>1$.
+
+*The last two terms* are at most $\frac C{k^2}\norm{r_k'}$ and $\frac{C\norm v}{k\log k}\norm{r_k'}$. Finally $\norm{r_{k+1}'-r_k'}^2\le\frac C{k^2}$, because $g_k\le RG_k=O(L_k)=O(\frac1k)$ by step 4. Together
+$$\norm{r_{k+1}'}^2\le\norm{r_k'}^2+\eta_k\,(1+\norm{r_k'}),\qquad\sum_{j\le k}\eta_j=\begin{cases}O(1)&S=A,\\O(\log\log k)&\text{otherwise.}\end{cases}$$
+Let $M_k=\max(1,\max_{3\le j\le k}\norm{r_j'})$. Adding up gives $M_k^2\le M_3^2+2M_k\sum_{j<k}\eta_j$, and division by $M_k\ge M_3$ gives $M_k\le M_3+2\sum_{j<k}\eta_j$. Since $r_k=r_k'+v\log\log k+\tilde w$, this is the claim for $r_k$.
+
+**Almost every data set has $S=A$.** Among the combinations $\hat w=\sum\alpha_iz_i$ with $\alpha_i\ge0$ take one with the fewest positive coefficients, on a set $A_0$. The vectors $(z_i)_{i\in A_0}$ are linearly independent, since a linear relation would allow us to remove one of them. So $\hat w$ is the only vector in their span with $z_i^T\hat w=1$ for $i\in A_0$, and it depends on $(z_i)_{i\in A_0}$ alone. For $j\notin A_0$ the condition $z_j^T\hat w=1$ puts $z_j$ on a hyperplane, a set of measure 0. By Fubini's theorem, and because there are finitely many sets $A_0$, almost every separable data set has $S=A_0\subseteq A\subseteq S$.
+:for dl-linear-thm-general | Proof
+**Normal form.** Let $M=Y^TX(X^TX)^{-1/2}$, an $m\times d$ matrix. Completing the square gives $L=\tfrac12\norm{W(X^TX)^{1/2}-M}_F^2+\text{const}$. Replace $W_1$ by $W_1(X^TX)^{1/2}$, an invertible linear change of variables, and drop the constant:
+$$L=\tfrac12\norm{E}_F^2,\qquad E=W-M,\qquad W=W_N\cdots W_1 .$$
+The matrix $M$ has rank $m$, and $MM^T=Y^TX(X^TX)^{-1}X^TY$. Let $\sigma_1\ge\dots\ge\sigma_m>0$ be its singular values. Let $W_i$ have the size $n_i\times n_{i-1}$ with $n_0=d$, $n_N=m$, and let $p=\min(n_1,\dots,n_N)$. Write $C_i=W_N\cdots W_{i+1}$, $C_N=I$, and $B_i=W_i\cdots W_1$, $B_0=I$. So $W=C_iB_i$, and the point is critical if and only if
+$$C_i^T\,E\,B_{i-1}^T=0\qquad(i=1,\dots,N).$$
+**Step 1, a local minimum has a product of rank $p$.** Suppose that $W$ has rank $r<p$ at a local minimum. Let $i\ge1$ be the smallest index for which $C_i$ is injective (such an index exists, since $C_N=I$). For $1\le j<i$ choose $k_j\ne0$ with $C_jk_j=0$, let $k_0\in\R^d$ be arbitrary, and replace
+$$W_j\ \text{ by }\ W_j+\delta\,k_jk_{j-1}^T\qquad(1\le j<i).$$
+Since $C_jk_j=0$, these changes do not change any product $C_{j-1}$, so $W$ and $L$ stay the same. For small $\delta$ the new point is as close to the old one as we like and has the same value of $L$, so it is a local minimum as well, hence critical. Its $i$-th equation is $C_i^TE\,B_{i-1}(\delta)^T=0$ with
+$$B_{i-1}(\delta)=(W_{i-1}+\delta k_{i-1}k_{i-2}^T)\cdots(W_1+\delta k_1k_0^T).$$
+This polynomial in $\delta$ vanishes for all small $\delta$, so its coefficient of $\delta^{i-1}$ vanishes: $\norm{k_{i-2}}^2\cdots\norm{k_1}^2\;C_i^TE\,k_0k_{i-1}^T=0$. Hence $C_i^TEk_0=0$ for every $k_0$, that is $C_i^TE=0$. (For $i=1$ this is the equation itself.) So $C_i^TM=C_i^TW$. The left side has the rank of $C_i$, because $M$ has rank $m$, and this is $n_i\ge p$. The right side has rank at most $r<p$. This is a contradiction.
+
+**Step 2, a critical point of rank $p$.** Write $W=UV$ with $U\in\R^{m\times p}$ and $V\in\R^{p\times d}$ of rank $p$. A matrix $W'=U'V'$ with $U'$ near $U$ and $V'$ near $V$ is a product of factors near $W_1,\dots,W_N$: with $G=I+(U'-U)U^+$ and $H=I+V^+(V'-V)$ we have $U'=GU$, $V'=VH$ and $W'=(GW_N)W_{N-1}\cdots(W_1H)$. So at a critical point the derivatives of $\tfrac12\norm{UV-M}_F^2$ in $U$ and $V$ vanish: $EV^T=0$ and $U^TE=0$. Therefore $EW^T=0$, $W^TE=0$ and $M=W-E$ gives
+$$MM^T=WW^T+EE^T,\qquad MM^TW=WW^TW .$$
+So the column space of $W$ is invariant under $MM^T$, and with the orthogonal projection $\Pi$ onto it, $\Pi E=0$ and $W=\Pi M$. An invariant subspace is spanned by eigenvectors $u_i$ of $MM^T$, $i\in I$, $|I|=p$, with eigenvalues $\sigma_i^2$. So $L=\tfrac12\sum_{i\notin I}\sigma_i^2$. If these are the $m-p$ smallest eigenvalues, the point is a global minimum by the Eckart-Young theorem ([[lsp-thm-ey]]).
+
+Otherwise there are $i\in I$ and $j\notin I$ with $\sigma_j>\sigma_i$. Let $R_t$ be the rotation by the angle $t$ in the plane of $u_i$ and $u_j$. The path $U(t)=R_tU$, $V(t)=U^+R_t^TM$ starts at $U$ and $U^+M=U^+W=V$, and its product is $R_t\Pi R_t^TM$. So along it
+$$L(t)=\tfrac12\norm M_F^2-\tfrac12\tr(R_t\Pi R_t^TMM^T)=L(0)-\tfrac12(\sigma_j^2-\sigma_i^2)\sin^2t ,$$
+and the point is not a local minimum. With step 1, **every local minimum is a global minimum**. This did not use that the eigenvalues are distinct.
+
+**Step 3, saddles.** With the other factors fixed, $L$ is a convex quadratic function of each $W_i$. So the sum of its second derivatives is nowhere negative, and its mean over a ball is at least its value at the center. At a local maximum $L$ would be constant near the point, hence constant, since it is a polynomial. But $L=\tfrac12\norm M_F^2$ at the origin, and the global minimum is smaller. So there are no local maxima, and a critical point that is not a global minimum is a saddle.
+
+$L$ is not concave, since it is convex and not constant along $W_N$. It is not convex: at a global minimum change the signs of $W_1$ and $W_N$. The product and the value stay the same. At the midpoint the product is 0 and the value is larger.
+
+**Step 4, the Hessian for $N=2$.** For a direction $(D_1,D_2)$ the second derivative of $L$ is $\norm{D_2W_1+W_2D_1}_F^2+2\ip E{D_2D_1}$. Consider a critical point that is not a global minimum.
+
+*Rank $r<p$.* If $W_2$ were injective, step 1 with $i=1$ (which uses only that the point is critical) would give a contradiction. So there is a unit vector $k$ with $W_2k=0$. The matrix $E$ is not 0, because $W$ has smaller rank than $M$. Choose $u,z$ with $u^TEz\ne0$ and let $D_1=kz^T$, $D_2=\eta\,uk^T$. The second derivative is $\eta^2\norm u^2\norm{W_1^Tk}^2+2\eta\,u^TEz$, which is negative for small $\eta$ of the right sign.
+
+*Rank $p$.* If $p=m$, then $U$ is invertible, $U^TE=0$ gives $E=0$, and the point is a global minimum. So $p=n_1<m$, and we may take $U=W_2$, $V=W_1$. The path of step 2 goes through the point and has $L''(0)=-(\sigma_j^2-\sigma_i^2)<0$. At a critical point this is the value of the Hessian in the direction of the path. So the Hessian has a negative eigenvalue.
+
+**Step 5, $N\ge3$.** At the origin $L=\tfrac12\norm M_F^2-\ip MW+\tfrac12\norm W_F^2$, and $W$ is a product of $N\ge3$ small factors. So the first and second derivatives vanish: the origin is critical with Hessian 0, and it is not a global minimum.

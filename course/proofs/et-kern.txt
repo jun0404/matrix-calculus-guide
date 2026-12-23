@@ -1,0 +1,5 @@
+# et-kern
+:for et-kern-quarter | Proof that the ratio converges
+The derivation assumes that $r_\ell$ has a limit. This follows from the fact about averages in the proof of [[et-ntk-equivtanh]]. Let $a_\ell$ be the additive term in the recursion of $\Theta_{+-}$, so $a_\ell\to a$, and $r_\ell=\frac{\Theta^{(\ell)}_{+-}}{a\ell}$. Then
+$$r_{\ell+1}=(1-b_\ell)\,r_\ell+b_\ell s_\ell,\qquad1-b_\ell=\frac\ell{\ell+1}\Big(1-\frac{\psi_\ell}\pi\Big),\qquad s_\ell=\frac{a_\ell}{a(\ell+1)\,b_\ell}.$$
+Since $\ell\psi_\ell\to3\pi$, $\ell\,b_\ell\to1+3=4$. So $\sum b_\ell=\infty$ and $s_\ell\to\tfrac14$, hence $r_\ell\to\tfrac14$. And $\Theta^{(\ell)}_{++}=a\ell+O(1)$, so $\Theta_{+-}/\Theta_{++}\to\tfrac14$ as well. The formula for $\Sigma_{--}$ is a continuous function of this ratio and of the correlation $c_\ell\to1$.

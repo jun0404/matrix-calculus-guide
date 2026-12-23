@@ -44,6 +44,89 @@ for c in (.3, 1.0, 2.5):
 n, d = 1500, 900; X = rng.choice([-1., 1.], size=(n, d)); g = lambda la, c: (-(1 + la - c) + sqrt((1 + la - c)**2 + 4 * c * la)) / (2 * c * la)
 ev = np.linalg.eigvalsh(X.T @ X / n)
 for la in (.1, 1.): ok('mp simulation', abs((1 / (ev + la)).mean() - g(la, d / n)) < 5e-3)
+# rmt-mp: one spike, the scalar equation and a simulation above and below the threshold
+for c, l in ((.25, 1.), (1.5, 2.)):
+    t = 1 / (1 + l); lam = 1 / t + c / (1 - t); ok('bbp value', abs(lam - (1 + l) * (1 + c / l)) < 1e-12)
+    ok('bbp t', abs((lam + 1 - c - sqrt((lam - 1 - c)**2 - 4 * c)) / (2 * lam) - t) < 1e-12)
+    dl = -1 / t**2 + c / (1 - t)**2; ok('bbp vector', abs(-dl / (lam * (1 + l)) - (1 - c / l**2) / (1 + c / l)) < 1e-12)
+    m = integrate.quad(lambda th: 4 * c * sin(th)**2 / (2 * pi * c * (1 + c + 2 * sqrt(c) * cos(th)) * (lam - 1 - c - 2 * sqrt(c) * cos(th))), 0, pi)[0] + max(0, 1 - 1 / c) / lam
+    ok('bbp companion', abs(c * m + (1 - c) / lam - t) < 1e-8)
+for l, want, wu in ((1., 2.5, .6), (.3, 2.25, 0.)):
+    X = rng.normal(size=(6000, 1500)); X[:, 0] *= sqrt(1 + l); w, V = np.linalg.eigh(X.T @ X / 6000); ok('bbp simulation %.3f %.3f' % (w[-1], V[0, -1]**2), abs(w[-1] - want) < .08 and abs(V[0, -1]**2 - wu) < .06)
+# sp-erg: Cheeger for random reversible lazy chains on five states
+for _ in range(100):
+    Wt = rng.random((5, 5))**6; Wt = Wt + Wt.T; dg = Wt.sum(1); Pm = .5 * np.eye(5) + .5 * Wt / dg[:, None]; pi_ = dg / dg.sum(); Qm = pi_[:, None] * Pm
+    gap = 1 - np.sort(np.linalg.eigvals(Pm).real)[-2]; cond = min(Qm[np.ix_(S, [j for j in range(5) if j not in S])].sum() / pi_[S].sum() for b in range(1, 31) for S in [[j for j in range(5) if b >> j & 1]] if pi_[S].sum() <= .5)
+    ok('cheeger', cond**2 / 2 <= gap + 1e-12 and gap <= 2 * cond + 1e-12)
+# dl-linear: direction and length of gradient descent on separable data
+# (the error in the slope decays like k**-e, e = least eigenvalue of sum alpha_i z_i z_i^T, so the support vectors are chosen nearly orthogonal)
+Zd = np.array([[1., .2], [-.1, 1.5], [2., 1.]]); w = np.zeros(2); ks = {}
+for k in range(1, 400001):
+    w = w + .5 * (Zd / (1 + np.exp(Zd @ w))[:, None]).sum(0)
+    if k in (4000, 400000): ks[k] = w.copy()
+from scipy.optimize import minimize
+hw = minimize(lambda v: v @ v, [1, 1], constraints=[{'type': 'ineq', 'fun': lambda v: Zd @ v - 1}]).x
+ok('max margin', np.linalg.norm((ks[400000] - ks[4000]) / log(100) - hw) < .02 and np.linalg.norm(ks[400000] / np.linalg.norm(ks[400000]) - hw / np.linalg.norm(hw)) < .05)
+# dl-linear: a data set with a support vector that has coefficient 0, where the remainder grows like log log k
+w1 = w2 = 0.; rec = {}
+for k in range(1, 2000001):
+    a1 = 1 / (1 + exp(w1)); a2 = 1 / (1 + exp(w1 + w2)); w1 += .5 * (a1 + a2); w2 += .5 * a2                      # z_1 = (1,0), z_2 = (1,1), limit direction (1,0), v = (0,1)
+    if k in (2000, 2000000): rec[k] = (w1, w2)
+ok('degenerate slope', abs((rec[2000000][0] - rec[2000][0]) / log(1000) - 1) < .02)
+ok('degenerate log log', abs((rec[2000000][1] - rec[2000][1]) / (log(log(2e6)) - log(log(2000))) - 1) < .15)
+# dl-linear: deep linear networks, the claims of the proof
+def prod(Ws):
+    P = Ws[0]
+    for A in Ws[1:]: P = A @ P
+    return P
+for trial in range(20):
+    m_, d_ = 3, 4; wid = [(2,), (4,), (2, 3), (3, 2), (5, 2, 4)][trial % 5]; dims = [d_, *wid, m_]; Mm = rng.normal(size=(m_, d_)); Um, sm, Vm = np.linalg.svd(Mm, full_matrices=False); pp = min(dims[1:])
+    best = .5 * (sm[pp:]**2).sum()
+    # step 1: the perturbation with kernel vectors keeps the product, and the top coefficient is as stated
+    Ws = [rng.normal(size=(dims[i + 1], dims[i])) for i in range(len(dims) - 1)]; r_ = 1; Ws[-1] = rng.normal(size=(m_, r_)) @ rng.normal(size=(r_, dims[-2]))
+    N_ = len(Ws); Cs = [None] * (N_ + 1); Cs[N_] = np.eye(m_)
+    for i in range(N_ - 1, -1, -1): Cs[i] = Cs[i + 1] @ Ws[i]
+    i0 = next(i for i in range(1, N_ + 1) if np.linalg.matrix_rank(Cs[i], tol=1e-9) == dims[i]); kv = [rng.normal(size=d_)] + [np.linalg.svd(Cs[j])[2][-1] for j in range(1, i0)]
+    ok('kernel index', i0 == N_)
+    W2 = [A + .3 * np.outer(kv[j + 1], kv[j]) if j + 1 < i0 else A for j, A in enumerate(Ws)]; ok('product kept', np.allclose(prod(W2), prod(Ws)))
+    lead = prod([np.outer(kv[j + 1], kv[j]) for j in range(i0 - 1)]) if i0 > 1 else np.eye(d_); want = np.outer(kv[i0 - 1], kv[0]) * np.prod([kv[j] @ kv[j] for j in range(1, i0 - 1)]); ok('leading coefficient', np.allclose(lead, want))
+    # step 2: the path through a critical point of rank p with the wrong singular vectors
+    if pp < m_:
+        Ii = [0, 2][:pp]; Uu = Um[:, Ii]; Vv = np.diag(sm[Ii]) @ Vm[Ii]; Ee = Uu @ Vv - Mm; ok('critical', np.allclose(Uu.T @ Ee, 0) and np.allclose(Ee @ Vv.T, 0))
+        for t_ in (.1, .5):
+            Rt = np.eye(m_); e_i, e_j = Um[:, 2], Um[:, 1]; Rt = Rt + (cos(t_) - 1) * (np.outer(e_i, e_i) + np.outer(e_j, e_j)) + sin(t_) * (np.outer(e_j, e_i) - np.outer(e_i, e_j))
+            Lt = .5 * np.linalg.norm(Rt @ Uu @ np.linalg.pinv(Uu) @ Rt.T @ Mm - Mm)**2; ok('path loss', abs(Lt - (.5 * np.linalg.norm(Ee)**2 - .5 * (sm[1]**2 - sm[2]**2) * sin(t_)**2)) < 1e-10)
+    # gradient descent from a random start reaches the global value
+    Ws = [rng.normal(size=(dims[i + 1], dims[i])) * .5 for i in range(N_)]
+    def f_(x):
+        A = []; o = 0
+        for i in range(N_): n_ = dims[i + 1] * dims[i]; A.append(x[o:o + n_].reshape(dims[i + 1], dims[i])); o += n_
+        E_ = prod(A) - Mm; g_ = []
+        for i in range(N_):
+            C_ = np.eye(m_)
+            for B_ in reversed(A[i + 1:]): C_ = C_ @ B_
+            g_.append((C_.T @ E_ @ (prod(A[:i]).T if i else np.eye(d_))).ravel())
+        return .5 * (E_**2).sum(), np.concatenate(g_)
+    res = minimize(f_, np.concatenate([A.ravel() for A in Ws]), jac=True, method='L-BFGS-B', options={'maxiter': 20000, 'ftol': 1e-15, 'gtol': 1e-10}); ok('global value %s %.6f %.6f' % (wid, res.fun, best), abs(res.fun - best) < 1e-6)
+# lc: the quantity in the proof of the transport inequality does not increase (Gaussian measure, C = 1), and finite duality through the function f
+gx = np.linspace(-7, 7, 2801); gw = np.exp(-gx**2 / 2); gw /= gw.sum()
+for _ in range(5):
+    cf = rng.normal(size=4); ff = cf[0] * np.sin(gx) + cf[1] * np.cos(2 * gx) + cf[2] * np.abs(np.sin(gx * 1.3)) + cf[3] * np.tanh(3 * gx); last = gw @ ff
+    for t_ in (.05, .1, .2, .4, .6, .8, 1.):
+        Qf = np.min(ff[None, :] + (gx[:, None] - gx[None, :])**2 / (2 * t_), axis=1); val = log(gw @ np.exp(t_ * Qf)) / t_; ok('transport quantity', val <= last + 1e-6); last = val
+from scipy.optimize import linprog
+for _ in range(5):
+    xs, ys = rng.normal(size=(5, 2)), rng.normal(size=(6, 2)); nu_, pi2 = rng.dirichlet(np.ones(5)), rng.dirichlet(np.ones(6)); cc = .5 * ((xs[:, None] - ys[None])**2).sum(-1)
+    Aeq = np.zeros((11, 30)); [Aeq.__setitem__((i, slice(i * 6, i * 6 + 6)), 1) for i in range(5)]; [Aeq.__setitem__((5 + j, slice(j, 30, 6)), 1) for j in range(6)]
+    lp = linprog(cc.ravel(), A_eq=Aeq, b_eq=np.concatenate([nu_, pi2]), method='highs-ds'); Gam = [(q // 6, q % 6) for q in range(30) if lp.x[q] > 1e-12]
+    ph = np.full(5, np.inf); ph[0] = 0.
+    for _r in range(40):
+        for (i, j) in Gam: ph = np.minimum(ph, ph[i] + cc[:, j] - cc[i, j])
+    ps = (cc - ph[:, None]).min(0); ok('potentials', abs(nu_ @ ph + pi2 @ ps - lp.fun) < 1e-9)
+    Rr = max(np.linalg.norm(xs, axis=1).max(), np.linalg.norm(ys, axis=1).max()); pr = lambda y: y * np.minimum(1, Rr / np.maximum(np.linalg.norm(y, axis=-1, keepdims=True), 1e-12)); fd = lambda y: np.max(ph - .5 * ((xs[None] - pr(y)[:, None])**2).sum(-1), axis=1)
+    Y = rng.normal(size=(20000, 2)) * 2; fy = fd(Y); ok('dual function', all((fy + .5 * ((xs[i] - Y)**2).sum(1)).min() >= ph[i] - 1e-9 for i in range(5)) and (fd(ys) <= -ps + 1e-9).all())
+# sp-anal: the algebra in the Novikov argument
+for a_ in (.2, .7, .95): ok('novikov exponents', abs(a_**2 + (1 - a_**2) * a_ / (1 + a_) - a_) < 1e-12 and abs((1 - a_**2) * 2 * a_ / (1 + a_) - 2 * a_ * (1 - a_)) < 1e-12)
 # lc: Gaussian log-Sobolev, Bobkov, both on the line by quadrature
 phi = stats.norm.pdf; I = lambda p: phi(stats.norm.ppf(p)); E = lambda f: integrate.quad(lambda z: f(z) * phi(z), -9, 9, limit=300)[0]
 for A, w, s in ((.9, 1., .3), (.5, 3., -1.), (1.5, .4, .1)):

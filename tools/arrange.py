@@ -34,8 +34,9 @@ PLAIN = {
     'st-suff': [('<div class="label">Stated without proof</div>', '<div class="label">Source</div>'),
                 ('For densities the same statement holds, and the proof needs conditional distributions in their measure-theoretic form. We use that case without proof (', 'For densities the same statement holds. That proof needs conditional distributions in their measure-theoretic form and follows below (see also ')],
     'lnm': [('Part (c) is stated without proof)', 'Part (c) is proved below)')],
+    'dl-linear': [('<div class="label">Stated without proof</div>', '<div class="label">Source</div>')],
     'dl-approx': [('One direction proved, the other cited', 'One direction')],
-    'rmt-mp': [('Derivation of the equation, and what is not proved', 'Derivation of the equation'), ('takes more work, which we do not reproduce (', 'takes more work. The complete proof follows below (see also ')],
+    'rmt-mp': [('Derivation of the equation, and what is not proved', 'Derivation of the equation'), ('takes more work, which we do not reproduce (', 'takes more work. The complete proof follows below (see also '), ('<div class="label">Stated without proof</div>', '<div class="label">Source</div>')],
     'fr-gaps': [('Heuristic principle 66.3', 'Heuristic principle 74.3')],
     'fr-synth': [('<h4>22.1 What', '<h4>What'), ('<h4>22.2 Relative', '<h4>Relative'), ('<h4>22.3 Which', '<h4>Which')],
     'gen': [('all of Part VIII:', 'all of Part X:')],
@@ -56,7 +57,27 @@ def relabel(text, cid):
     text = re.sub(r'(<a class=\\?"ref\\?" href=\\?"#part-(\w+)\\?">)((?:Part )?)[IVX]+(</a>)', lambda m: m.group(1) + m.group(3) + NEWNUM[m.group(2)] + m.group(4) if m.group(2) in NEWNUM else m.group(0), text)
     for a, b in PLAIN.get(cid, []):
         text = text.replace(a, b)
+    for a, b in fixes(cid):
+        if a in text:
+            FIXED[(cid, a)] = FIXED.get((cid, a), 0) + text.count(a); text = text.replace(a, b)
     return text
+
+
+FIXED, _FIX = {}, {}
+
+
+def fixes(cid):
+    """course/fixes/<module>.txt: corrections of mathematical mistakes in original text, as pairs old and new."""
+    if cid not in _FIX:
+        p = os.path.join(ROOT, 'course', 'fixes', cid + '.txt'); src = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+        _FIX[cid] = re.findall(r'<<<<\n(.*?)\n====\n(.*?)\n>>>>', src, re.S)
+    return _FIX[cid]
+
+
+def check_fixes():
+    """Each correction must apply exactly once."""
+    return ['fixes/%s.txt: applied %d times: %s' % (cid, FIXED.get((cid, a), 0), a[:70]) for cid in (f[:-4] for f in sorted(os.listdir(os.path.join(ROOT, 'course', 'fixes'))) if f.endswith('.txt'))
+            for a, _ in fixes(cid) if FIXED.get((cid, a), 0) != 1]
 
 
 def num(c):
@@ -165,6 +186,9 @@ def arrange(page, D, searches):
         else if (/^(Stated without proof|Source)/i.test(pl)) { kind = 'cited'; txt = 'Cited'; }"""
     assert page.count(old) == 1
     page = page.replace(old, new)
+    old = "var nx = b.nextElementSibling, kind = 'cited', txt = 'Cited';"
+    assert page.count(old) == 1                                       # a remark may stand between a statement and its proof
+    page = page.replace(old, old + "\n      while (nx && !nx.classList.contains('box') && !/^H[1-6]$/.test(nx.tagName)) nx = nx.nextElementSibling;")
     n = len(placed)
     for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
                  ('and every section ends with study notes.', 'and most sections end with study notes.'),

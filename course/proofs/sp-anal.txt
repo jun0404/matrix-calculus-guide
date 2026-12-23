@@ -9,8 +9,8 @@ $$\frac{u(t,x)-u(t+h,x)}h=\frac1h\int_t^{t+h}\E\big[(\mathcal Lu(t+h,\cdot))(X^{
 So $-\partial_tu=\mathcal Lu$.
 
 **Forward equation.** Dynkin's formula ([[sp-anal-dynkin]]) says that $\frac d{dt}\E f(X_t)=\E(\mathcal Lf)(X_t)$ for test functions $f$. By [[sp-anal-o-weak]] a smooth density satisfies $\partial_tp=\mathcal L^*p$, and $\mathcal L^*$ is computed with [[sp-anal-o-ibp]]: one integration by parts for each first derivative and two for each second derivative.
-:for sp-anal-gir | part: Proof for bounded integrands
-Let $\norm{\theta_t}\le K$. (Under Novikov's condition one more limit argument is needed, for which see Revuz and Yor, <em>Continuous Martingales and Brownian Motion</em>, Chapter VIII.)
+:for sp-anal-gir | Proof
+First let $\norm{\theta_t}\le K$. The last two paragraphs remove this condition.
 
 **$Z$ is a martingale with mean 1.** By Itô's formula for the exponential, $dZ_t=Z_t\theta_t^TdB_t$, up to a stopping time that keeps $Z$ bounded. So $\E Z_{t\wedge\tau}=1$. The process $Z_t^2=\exp\big(\int2\theta^TdB-\tfrac12\int\norm{2\theta}^2dt\big)\,e^{\int\norm\theta^2dt}$ is of the same form up to a factor of at most $e^{K^2T}$, so $\E Z_{t\wedge\tau}^2\le e^{K^2T}$ for all these stopping times. Hence the stopped variables are uniformly integrable, the stopping can be removed, and $\E\int_0^TZ_t^2\norm{\theta_t}^2dt<\infty$. So $Z$ is a true martingale by [[sp-ito-itoprop]], and $Q$ is a probability.
 
@@ -19,6 +19,18 @@ $$Y_t=Z_t\,e^{i\lambda^T\tilde B_t+\frac12\norm\lambda^2t}.$$
 The exponent is $\int_0^t(\theta+i\lambda)^TdB-\tfrac12\int_0^t(\theta+i\lambda)^T(\theta+i\lambda)\,ds$, because $(\theta+i\lambda)^T(\theta+i\lambda)=\norm\theta^2+2i\lambda^T\theta-\norm\lambda^2$. So $dY_t=Y_t(\theta_t+i\lambda)^TdB_t$, and since $|Y_t|=Z_te^{\norm\lambda^2t/2}$ is square integrable, $Y$ is a complex martingale by the same argument. For $s<t$ and $A\in\mathcal F_s$ this gives
 $$\E_Q\big[\mathbf 1_Ae^{i\lambda^T(\tilde B_t-\tilde B_s)}\big]=\E\big[\mathbf 1_Ae^{-i\lambda^T\tilde B_s}\,Z_te^{i\lambda^T\tilde B_t}\big]=e^{-\frac12\norm\lambda^2(t-s)}\,\E[\mathbf 1_AZ_s]=e^{-\frac12\norm\lambda^2(t-s)}\,Q(A).$$
 With $A=\Omega$ the increment has the characteristic function of $N(0,(t-s)I)$. The formula for general $A$ says that it is independent of $\mathcal F_s$ ([[mp-lln-cfunique]] under the law $Q(\cdot\mid A)$). The paths of $\tilde B$ are continuous and $\tilde B_0=0$. So $\tilde B$ is a Brownian motion under $Q$.
+
+**Novikov's condition gives $\E Z_T=1$.** Let $\theta^n_t=\theta_t\mathbf 1_{\{\norm{\theta_t}\le n\}}$, $M^n=\int_0^T(\theta^n)^TdB$ and $V^n=\int_0^T\norm{\theta^n}^2dt\le V=\int_0^T\norm\theta^2dt$. Novikov's condition gives $\E V<\infty$, so $M^n\to M=\int_0^T\theta^TdB$ in $L^2$, and almost surely along a subsequence, to which we pass. For $0<a\le1$ let $Z^{n,a}=e^{aM^n-\frac12a^2V^n}$ and $Z^a=e^{aM-\frac12a^2V}$. By the bounded case $\E Z^{n,a}=1$. For every event $F$ the Cauchy-Schwarz inequality gives
+$$\E[\mathbf 1_Fe^{\frac12M^n}]=\E\big[(Z^{n,1})^{1/2}\,\mathbf 1_Fe^{\frac14V^n}\big]\le\E\big[\mathbf 1_Fe^{\frac12V}\big]^{1/2}.$$
+For $a<1$ write $aM^n-\tfrac12a^2V^n=a^2\big(M^n-\tfrac12V^n\big)+(1-a^2)\cdot\tfrac{2a}{1+a}\cdot\tfrac12M^n$. Hölder's inequality with the exponents $\tfrac1{a^2}$ and $\tfrac1{1-a^2}$, and then Jensen's inequality for the power $\tfrac{2a}{1+a}<1$, give
+$$\E[\mathbf 1_FZ^{n,a}]\le\E[Z^{n,1}]^{a^2}\,\E\big[\mathbf 1_Fe^{\frac12M^n}\big]^{2a(1-a)}\le\E\big[\mathbf 1_Fe^{\frac12V}\big]^{a(1-a)} .$$
+The right side is small when $\Prob(F)$ is small, uniformly in $n$. So $(Z^{n,a})_n$ is uniformly integrable, and $\E Z^a=\lim_n\E Z^{n,a}=1$ ([[mp-limits-vitali]]). By Fatou's lemma $\E e^{\frac12M}\le\E[e^{\frac12V}]^{1/2}<\infty$ and $\E Z_T\le\liminf_n\E Z^{n,1}=1$. Hölder's inequality, now for the limits, gives
+$$1=\E Z^a\le\E[Z_T]^{a^2}\,\E\big[e^{\frac12M}\big]^{2a(1-a)}\longrightarrow\E Z_T\qquad(a\to1).$$
+So $\E Z_T=1$ and $Q$ is a probability.
+
+**The increments, in general.** Now $Z^{n,1}\to Z_T$ almost surely, and all means are 1. So $\E|Z^{n,1}-Z_T|=2\,\E(Z_T-Z^{n,1})^+\to0$ by dominated convergence. The bounded case for $\theta^n$, with $\tilde B^n_t=B_t-\int_0^t\theta^n_s\,ds$, says
+$$\E\big[Z^{n,1}\,\mathbf 1_A\,e^{i\lambda^T(\tilde B^n_t-\tilde B^n_s)}\big]=e^{-\frac12\norm\lambda^2(t-s)}\,\E[Z^{n,1}\mathbf 1_A]\qquad(A\in\mathcal F_s).$$
+Since $\tilde B^n_t\to\tilde B_t$ almost surely and the exponentials have absolute value 1, the limit $n\to\infty$ gives the same formula for $\theta$, and the conclusion is as before.
 :for sp-anal-klpath
 Let $\theta(x,t)=\tfrac1\sigma(a(x,t)-b(x,t))$ be bounded and let $a,b$ be Lipschitz in $x$. Let $X$ solve the equation with drift $b$ under a probability $P$ with Brownian motion $B$, so that $X$ has the law $P^b$. Put $\theta_t=\theta(X_t,t)$ and let $Z_T$, $Q$, $\tilde B$ be as in [[sp-anal-gir]]. Under $Q$ the process $\tilde B$ is a Brownian motion and
 $$dX=b\,dt+\sigma\,dB=b\,dt+\sigma(\theta_t\,dt+d\tilde B)=a\,dt+\sigma\,d\tilde B .$$

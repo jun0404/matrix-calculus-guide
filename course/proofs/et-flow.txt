@@ -1,0 +1,15 @@
+# et-flow
+:for et-flow-recur | Proof, with the assumption on the moments
+Let $|\sigma(z)|\le C(1+|z|)$, let all widths be of the order $n$, and let $K^{(\ell)}>0$. We prove by induction that the assumption holds in every layer, together with the two recursions. In layer 1 the metric is deterministic. Let $\hat G=\hat G^{(\ell)}$ satisfy the assumption, $G=\E\hat G$ and $\Delta=\hat G-G$.
+
+**Smooth functions of the metric.** The functions $g$ and $h$ are smooth on $(0,\infty)$, because the Gaussian density is a smooth function of its variance there. And $g(x)\le C(1+x)$, $h(x)\le C(1+x^2)$. For $f=g$ and $f=h$
+$$\E f(\hat G)=f(G)+\tfrac12f''(G)\,\E\Delta^2+O(n^{-2}),\qquad\Var f(\hat G)=f'(G)^2\,\E\Delta^2+O(n^{-2})\ \text{ for }f=g .$$
+For $|\Delta|\le\eps$ this is Taylor's formula with $\E\Delta^3=O(n^{-2})$ and $\E\Delta^4=O(n^{-2})$. For $|\Delta|>\eps$ all terms are at most $C(1+\Delta^2)\le C'\Delta^4$, and $g(\hat G)^2$ satisfies the same bound. In particular $\E f(\hat G)=f(K^{(\ell)})+O(\tfrac1n)$. Insert this in [[et-flow-exact]]:
+$$\E\hat G^{(\ell+1)}=C_b+C_Wg(K^{(\ell)})+O(\tfrac1n),\qquad\Var\hat G^{(\ell+1)}=\frac{C_W^2}{n_\ell}h(K^{(\ell)})+C_W^2g'(K^{(\ell)})^2\frac{V^{(\ell)}}{n_{\ell-1}}+O(n^{-2}).$$
+Multiplication by $n_\ell$ gives the recursion for $V$.
+
+**The third and fourth moments of the next layer.** Write $\hat G^{(\ell+1)}-\E\hat G^{(\ell+1)}=C_W(A+B)$ with
+$$A=\frac1{n_\ell}\sum_j\sigma(z_j)^2-g(\hat G),\qquad B=g(\hat G)-\E g(\hat G).$$
+Given $\hat G$, $A$ is an average of $n_\ell$ independent variables with mean 0. So $\E[A\mid\hat G]=0$, $\E[A^2\mid\hat G]=\frac{h(\hat G)}{n_\ell}$, and the third and fourth conditional moments are at most $\frac C{n^2}(1+\hat G^4)$. For $B$ we have $|g(\hat G)-g(G)|\le C(|\Delta|+\Delta^2)$, and more precisely $\E\big(g(\hat G)-g(G)\big)^3=g'(G)^3\,\E\Delta^3+O(\E\Delta^4)=O(n^{-2})$, so $\E B^3=O(n^{-2})$. Also $\E B^4=O(n^{-2})$, because $|g(\hat G)-g(G)|\le C|\Delta|$ (for $|\Delta|>\eps$ by the growth of $g$). Therefore
+$$\E(A+B)^3=\E A^3+3\,\E[A^2B]+3\,\E[AB^2]+\E B^3=O(n^{-2}),$$
+since $\E[AB^2]=0$ and $\E[A^2B]=\frac1{n_\ell}\Cov(h(\hat G),g(\hat G))=O(n^{-2})$ by the Cauchy-Schwarz inequality. And $\E(A+B)^4\le8(\E A^4+\E B^4)=O(n^{-2})$. This is the assumption in layer $\ell+1$.

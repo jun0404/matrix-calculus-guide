@@ -1,0 +1,50 @@
+# et-rep
+:for et-rep-mi | Proof
+Let $u_i=z_i/\sqrt G$, $m=m_1+m_2$, $\norm u^2=\sum_iu_i^2$, and let $\varphi$ be the density of $m$ independent $N(0,G)$ variables. The density of the neurons, relative to $\varphi$ and given $\delta$, is
+$$W_\delta=\prod_iw_\delta(z_i),\qquad w_\delta(z)=(1+\delta)^{-1/2}\exp\Big(\frac{\delta\,u^2}{2(1+\delta)}\Big).$$
+**Expansion with a bound.** For $|\delta|\le\tfrac18$ the exponent lies between $-\tfrac{u^2}{14}$ and $\tfrac{u^2}{18}$. So the first four derivatives of $W_\delta$ in $\delta$ are at most $CD$ with $D=e^{\norm u^2/16}$. Since $\E\delta=0$, $\E\delta^2=v$ and $\E\delta^3,\E\delta^4=O(v^2)$, Taylor's formula gives $\E_\delta W_\delta=1+vA+O(v^2D)$ with $A=\sum_ib_i+\sum_{i<j}a_ia_j$. The same holds for each group alone, with $A_1$ and $A_2$, and $A-A_1-A_2=S_1S_2$. Let $p$ be the joint density and $p_1,p_2$ the densities of the groups. Then
+$$\frac{p-p_1p_2}\varphi=v\,S_1S_2+O(v^2D),\qquad c\,e^{-\norm u^2/14}\le\frac{p_1p_2}\varphi,\qquad\frac\varphi{p_1p_2}=1+O\big(v\,e^{\norm u^2/4}\big).$$
+**The information.** Let $h=\frac{p-p_1p_2}{p_1p_2}$. It has mean 0 under $p_1p_2$, so $I=\E_{p_1p_2}\big[(1+h)\log(1+h)-h\big]$. For all $h\ge-1$ the function in the bracket differs from $\tfrac12h^2$ by at most $C|h|^3$: near 0 by Taylor's formula, and for $|h|\ge\tfrac12$ because it lies between 0 and $h^2$. Now
+$$\E_{p_1p_2}h^2=\E_\varphi\Big[\big(vS_1S_2+O(v^2D)\big)^2\,\frac\varphi{p_1p_2}\Big]=v^2\,\E_\varphi[S_1^2S_2^2]+O(v^3)=v^2\,\frac{m_1m_2}4+O(v^3),$$
+$$\E_{p_1p_2}|h|^3=\E_\varphi\Big[\big|vS_1S_2+O(v^2D)\big|^3\Big(\frac\varphi{p_1p_2}\Big)^2\Big]=O(v^3).$$
+All these integrals are finite, because the exponents in $\norm u^2$ that occur, at most $\tfrac18+\tfrac1{4}$ and $\tfrac3{16}+\tfrac17$, are smaller than $\tfrac12$. So $I=\tfrac{m_1m_2}8v^2+O(v^3)$.
+
+In a network $\delta$ is not bounded. The probability of $|\delta|>\tfrac18$ is smaller than every power of $\tfrac1n$, by the bound on the moments of $\Delta$ in step 1 of the proof of [[et-rep-resvertex]] with $\gamma=0$. The theorem describes the neurons on the complement of this event.
+:for et-rep-resvertex | Proof
+Let the activation satisfy $|\sigma(z)|\le C(1+|z|)$, and let $C_b+C_Wg(K^{(\ell)})>0$ in every layer. We write $z_1,\dots,z_n$ for the neurons of layer $\ell$, $z_i'$ for those of layer $\ell+1$, $K=K^{(\ell)}$ and $K'=K^{(\ell+1)}$. Given layer $\ell$,
+$$z_i'=\gamma z_i+\sqrt{\hat G}\,\xi_i,\qquad\hat G=C_b+\frac{C_W}n\sum_k\sigma(z_k)^2,$$
+with independent standard normal $\xi_i$. All functions below grow at most like a power of $|z|$. The constants depend on the layer and on this growth, not on $n$. A factor is called *centered* if its mean is 0.
+
+**Step 1, the hierarchy.** *Claim: for distinct neurons $1,\dots,r$ and centered functions $f_a(z_a)$, $\E\prod_{a=1}^rf_a(z_a)=O(n^{-\lceil r/2\rceil})$.* In layer 1 the neurons are independent and the left side is 0. Let the claim hold in layer $\ell$.
+
+*Counting rule.* Take a product of $N$ centered factors. Some of them sit at different fixed neurons. The others are summed over all neurons, each with the weight $\tfrac1n$. Then the expectation is $O(n^{-N/2})$, also if there are other, not centered factors at fixed neurons. To see this, split the sums according to which indices coincide. A factor that is alone at its neuron stays centered, and by the claim $q$ such factors give $O(n^{-\lceil q/2\rceil})$. A group of $b\ge2$ centered factors at one neuron has at least $b-1$ weights $\tfrac1n$ that no sum compensates, which gives $n^{-(b-1)}\le n^{-b/2}$. And $b\ge1$ summed factors at the neuron of a factor that is not centered give $n^{-b}$.
+
+*The variance.* Let $\Delta=\hat G-\E\hat G=\frac{C_W}n\sum_k\big(\sigma(z_k)^2-\E\sigma(z_k)^2\big)$. The rule gives $\E|\Delta|^m=O(n^{-m/2})$ for every $m$.
+
+*The next layer.* Let $\bar G=\E\hat G$ and $H_a(z,G)=\E f_a(\gamma z+\sqrt G\,\xi)$, where $f_a(z_a')$ is centered. Given layer $\ell$ the $z_a'$ are independent, so $\E\prod_af_a(z_a')=\E\prod_aH_a(z_a,\hat G)$. For $G$ near $\bar G$ the functions $H_a$ are smooth in $G$, and their derivatives grow at most like a power of $|z|$. Expand the product in $\Delta$ up to the order $r$. The remainder is $O(n^{-(r+1)/2})$. (Where $|\Delta|$ is not small, use $1\le|\Delta|^m/\eps^m$ with a large $m$.) A term of the expansion contains $\Delta^m$ and derivatives of the $H_a$ of the orders $m_a$ with $\sum_am_a=m$. A factor with $m_a\ge1$ need not be centered, but it comes with a factor $\Delta$. A factor with $m_a=0$ is $H_a(z_a,\bar G)$, and its mean is $\E[H_a(z_a,\bar G)-H_a(z_a,\hat G)]=O(\tfrac1n)$, by one more expansion and the rule. So up to terms that are smaller by $\tfrac1n$ there are at least $r$ centered factors, and the rule gives $O(n^{-r/2})$. The powers of $n$ in the expansion are integers, so this is $O(n^{-\lceil r/2\rceil})$. This proves the claim.
+
+**Step 2, one neuron and two neurons.** For a function $f$ let $F(z)=\E f(\gamma z+\sqrt G\,\xi)$ with $G=C_b+C_Wg(K)$, and let $\partial F$ be its derivative in $G$. Expansion and induction give $\E f(z_1')=\langle f\rangle_{K'}+O(\tfrac1n)$, because $\langle F\rangle_K=\langle f\rangle_{\gamma^2K+G}$. For two neurons $i\ne j$ expand to the second order in $\Delta$. Terms with three centered factors are $O(n^{-2})$, so up to $O(n^{-2})$
+$$\begin{aligned}\Cov\big(f_1(z_i'),f_2(z_j')\big)=\ &\Cov\big(F_1(z_i),F_2(z_j)\big)+\langle\partial F_1\rangle_K\Cov\big(\hat G,F_2(z_j)\big)\\&+\langle\partial F_2\rangle_K\Cov\big(\hat G,F_1(z_i)\big)+\langle\partial F_1\rangle_K\langle\partial F_2\rangle_K\Var\hat G .\end{aligned}$$
+Let $c(f_1,f_2)=\lim_nn\,\Cov(f_1(z_i),f_2(z_j))$ in layer $\ell$, and $c'$ the same in layer $\ell+1$. In $\hat G$ the neuron $k=j$ and the others contribute separately:
+$$n\,\Cov\big(\hat G,F(z_j)\big)\to C_W\big(c(\sigma^2,F)+\Cov_K(\sigma^2,F)\big),\qquad n\Var\hat G\to C_W^2\big(h(K)+c(\sigma^2,\sigma^2)\big).$$
+Starting from $c=0$ in layer 1, this gives $c'(f_1,f_2)$ as a finite sum of products of Gaussian integrals. So $c$ is a bounded bilinear form on $L^2(N(0,K))$, and we may insert orthogonal series.
+
+**Step 3, Hermite functions.** Let $H_k(z)=h_k(z/\sqrt K)$ and $H_k'(z)=h_k(z/\sqrt{K'})$. The generating function $e^{su-s^2/2}=\sum_k\frac{s^k}{\sqrt{k!}}h_k(u)$ gives $\E h_k(\rho u+\sqrt{1-\rho^2}\,\xi)=\rho^kh_k(u)$. So for $f=H_k'$ we have $F=\rho_\ell^kH_k$. And $\langle\partial F\rangle_K$ is the derivative of $\langle H_k'\rangle_x$ at $x=K'$, that is $\tfrac1{2K'}\E h_k''(u)$, which is 0 for $k\ne0,2$, since $h_k''$ is a multiple of $h_{k-2}$. Two consequences:
+
+(a) For $j,k\notin\{0,2\}$ the recursion of step 2 is $c'(H_j',H_k')=\rho_\ell^{j+k}c(H_j,H_k)$. So these numbers are 0 in every layer.
+
+(b) Let $B_k=c(z^2,H_k)$ for $k\ne0,2$. For $f=z^2$ we have $F=\gamma^2z^2+G$ and $\partial F=1$, so
+$$B_k'=\rho_\ell^k\big(\gamma^2B_k+C_W\,c(\sigma^2,H_k)+C_Wt_k\big).$$
+In $L^2(N(0,K))$, $\sigma^2=g(K)+g'(K)(z^2-K)+\sum_{m\ne0,2}t_mH_m$, because $\Cov_K(\sigma^2,z^2)=2K^2g'(K)$ ([[et-flow-c2]]) and $\Var_K(z^2)=2K^2$. By (a) $c(\sigma^2,H_k)=g'(K)B_k$. Since $\gamma^2+C_Wg'=\chi_\parallel$, this is the recursion of the theorem.
+
+**Step 4, the vertex.** $V^{(\ell)}=c(z^2,z^2)$ up to $O(\tfrac1n)$. The series for $\sigma^2$ and (a) give
+$$c(z^2,\sigma^2)=g'V^{(\ell)}+\sum t_kB_k,\qquad c(\sigma^2,\sigma^2)=g'^2V^{(\ell)}+2g'\sum t_kB_k ,$$
+with sums over $k\ne0,2$. Insert this in step 2 with $f_1=f_2=z^2$:
+$$V^{(\ell+1)}=\gamma^4V^{(\ell)}+2\gamma^2C_W\big(c(z^2,\sigma^2)+2K^2g'\big)+C_W^2\big(h(K)+c(\sigma^2,\sigma^2)\big).$$
+The terms with $V^{(\ell)}$ add up to $(\gamma^2+C_Wg')^2V^{(\ell)}=\chi_\parallel^2V^{(\ell)}$, and those with $\sum t_kB_k$ to $2C_W(\gamma^2+C_Wg')=2C_W\chi_\parallel$ times this sum. With $C_Wg'=\chi_\parallel-\gamma^2$ this is the recursion of the theorem.
+
+**Step 5, scale-invariant activations at criticality.** Now $K$ is constant, $\chi_\parallel=1$, $\rho_\ell=\gamma$ and $C_W=\frac{1-\gamma^2}{A_2}$. Write $\sigma(z)^2=A_2z^2+(a_+^2-a_-^2)\cdot\tfrac12z|z|$. The second part is odd, so $t_k=0$ for even $k\ne0,2$, and $t_k=K(a_+^2-a_-^2)s_k$ with $s_k=\E[\tfrac12u|u|h_k(u)]$ for odd $k$. The recursion gives $B_k^{(\ell)}=C_Wt_k(\gamma^k+\gamma^{2k}+\dots+\gamma^{(\ell-1)k})$. So the last term of the theorem is
+$$2C_W^2K^2(a_+^2-a_-^2)^2\sum_{m=1}^{\ell-1}\sum_{k\text{ odd}}s_k^2\gamma^{mk}=2C_W^2K^2(a_+^2-a_-^2)^2\sum_{m=1}^{\ell-1}q(\gamma^m),$$
+where $q(\rho)=\sum_ks_k^2\rho^k=\E\big[\tfrac12u|u|\cdot\tfrac12v|v|\big]$ for standard normal $u,v$ with correlation $\rho$. It tends to $\nu_{\rm o}(\gamma)K^2$, and the other new terms add $\nu_{\rm e}(\gamma)K^2$ per layer. So $V^{(\ell)}/K^2=\nu(\gamma)\,\ell\,(1+o(1))$.
+
+*The function $q$.* By Price's theorem ([[et-crit-price]]) $q''(\rho)=\E[\operatorname{sign}(u)\operatorname{sign}(v)]=\tfrac2\pi\arcsin\rho$, and $q(0)=0$, $q'(0)=(\E|u|)^2=\tfrac2\pi$. The function in the theorem has these values and this second derivative.

@@ -1229,6 +1229,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     $$('.box.thm', scope).forEach(function (b) {
       var lab = $('.label', b); if (!lab || $('.ptype', lab)) return;
       var nx = b.nextElementSibling, kind = 'cited', txt = 'Cited';
+      while (nx && !nx.classList.contains('box') && !/^H[1-6]$/.test(nx.tagName)) nx = nx.nextElementSibling;
       if (nx && nx.classList.contains('prf')) {
         var pl = ($('.label', nx) || nx).textContent.replace(/\s+/g, ' ').trim();
         for (var q = nx, best = ''; q && q.classList.contains('prf'); q = q.nextElementSibling) { var dk = q.getAttribute('data-kind'); if (dk === 'full') { best = 'full'; break; } if (dk) best = dk; }

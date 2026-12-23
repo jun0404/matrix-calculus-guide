@@ -1,0 +1,5 @@
+<<<<
+and ⟦\nu(\gamma)=(1-\gamma^2)\big((1-\gamma^2)\nu+4\gamma^2\big)⟧ (
+====
+and ⟦\nu(\gamma)=(1-\gamma^2)\big((1-\gamma^2)\nu+4\gamma^2\big)+\nu_{\rm o}(\gamma)⟧, where ⟦\nu_{\rm o}=2(1-\gamma^2)^2\big(\frac{a_+^2-a_-^2}{A_2}\big)^2\sum_{m\ge1}q(\gamma^m)⟧ (
+>>>>

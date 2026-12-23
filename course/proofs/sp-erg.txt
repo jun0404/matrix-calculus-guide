@@ -1,0 +1,12 @@
+# sp-erg
+:for sp-erg-thm-chain | Proof of the lower bound in 2, and of 3
+**Cheeger's lower bound.** Let $Q(dx,dy)=\pi(dx)P(x,dy)$, a symmetric measure, and $\mathcal E(f,f)=\tfrac12\iint(f(x)-f(y))^2Q(dx,dy)$.
+
+*Functions on a small set.* Let $h\ge0$ be bounded with $\pi(h>0)\le\tfrac12$. The number $|h(x)^2-h(y)^2|$ is the length of the set of levels $s$ that separate $h(x)^2$ and $h(y)^2$. By Tonelli and the definition of $\Phi$,
+$$\tfrac12\iint|h(x)^2-h(y)^2|\,Q(dx,dy)=\int_0^\infty Q\big(\{h^2>s\},\{h^2\le s\}\big)ds\ge\Phi\int_0^\infty\pi(h^2>s)\,ds=\Phi\,\E_\pi h^2 .$$
+By Cauchy-Schwarz the left side is at most $\mathcal E(h,h)^{1/2}\big(\tfrac12\iint(h(x)+h(y))^2dQ\big)^{1/2}$, and $\tfrac12\iint(h(x)+h(y))^2dQ=2\,\E_\pi h^2-\mathcal E(h,h)\le2\,\E_\pi h^2$. So $\mathcal E(h,h)\ge\tfrac{\Phi^2}2\,\E_\pi h^2$.
+
+*All functions.* Let $m$ be a median of $f$ under $\pi$, $h_+=\max(f-m,0)$ and $h_-=\max(m-f,0)$. Both vanish outside sets of measure at most $\tfrac12$. Since $|a-b|^2\ge|a^+-b^+|^2+|a^--b^-|^2$, $\mathcal E(f,f)\ge\mathcal E(h_+,h_+)+\mathcal E(h_-,h_-)\ge\tfrac{\Phi^2}2\,\E_\pi(f-m)^2\ge\tfrac{\Phi^2}2\Var_\pi f$. So $\gamma\ge\tfrac{\Phi^2}2$. Unbounded $f$ follow by truncation.
+
+**A warm start.** If $h_0=\frac{d\mu_0}{d\pi}\le M$, then $\chi^2(\mu_0\|\pi)=\E_\pi h_0^2-1\le M\,\E_\pi h_0-1<M$. By [[sp-erg-o-comp]], part 1 and part 2,
+$$\mathrm{TV}(\mu_0P^n,\pi)\le\tfrac12\sqrt{\chi^2(\mu_0P^n\|\pi)}\le\tfrac12(1-\gamma)^n\sqrt M\le\sqrt M\Big(1-\frac{\Phi^2}2\Big)^n .$$
