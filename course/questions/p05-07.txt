@@ -1,0 +1,267 @@
+# m6
+=== m6-newton
+Newton's method for $\sqrt2$ starts at $1.5$ and gives $1.41667$, then $1.4142157$. How many correct digits do you expect after the next step?
+:a About 11 to 12. The error went from $0.09$ to $0.0025$ to $0.000002$. Each new error is roughly the square of the old one times a constant, so the number of correct digits doubles.
+:c (lambda f:abs(f(f(f(1.5)))-2**.5)<3e-12)(lambda x:x/2+1/x)
+=== m6-newton-nd
+Solve $x^2+y^2=2$ and $x=y$ near $(2,1)$. The tangent of a curve is easy to draw. What replaces the slope when there are two equations and two unknowns?
+:a The Jacobian. Both equations are replaced by linear ones, $4\,\delta x+2\,\delta y=-3$ and $\delta x-\delta y=-1$, and one step solves this $2\times2$ system. Dividing by the slope becomes solving a linear system.
+:c np.allclose(np.linalg.solve([[4,2],[1,-1]],[-3,-1]),[-5/6,1/6])
+=== m6-opt
+You minimize $\tfrac12(x_1^2+10x_2^2)$ by gradient steps, and each step length is chosen as well as possible. Is the path a straight line to the minimum?
+:a Usually not. After the best step the new gradient is perpendicular to the old one, since otherwise a longer or shorter step would be better. So the path turns by 90 degrees in every step and zig-zags along a narrow valley.
+=== m6-adjoint
+A loss depends on the solution of $Ax=b$, and $A$ depends on 1000 parameters. How many linear systems do you need for the gradient: 1000, or fewer?
+:a Two: one for $x$, and one with $A^T$ for a vector $v$. Each partial derivative is then a cheap expression with $v$ and $x$. The order of multiplication makes the difference, exactly as in reverse mode.
+=== m6-implicit
+The number $x$ solves $x^3+x=p$. At $p=2$ the solution is $x=1$. How fast does $x$ change with $p$? Do you need the formula for the roots of a cubic?
+:a No. Differentiate the equation: $(3x^2+1)\,dx=dp$, so $dx/dp=\tfrac14$. The equation itself contains the derivative. The only condition is that the factor $3x^2+1$ is not 0.
+# gd
+=== gd-classes
+Which of $x^2$, $x^4$ and $|x|$ is convex? Which of them can be minimized by gradient descent with one fixed step size from every starting point?
+:a All three are convex. Only $x^2$ works. For $x^4$ the slope grows so fast that a fixed step overshoots from far away, and for $|x|$ the slope stays 1 near the minimum, so the steps never settle. Smoothness and strong convexity measure these two defects.
+=== gd-lemmas
+The slope of $f$ changes by at most 2 per unit length, and at the present point it is 4. How much can you decrease $f$ for certain?
+:a By 4. In the worst case the slope rises at the rate 2, so $f$ falls like $-4t+t^2$, and the best step $t=2$ gives $-4$. In general the guaranteed decrease is $\norm{\nabla f}^2/(2L)=16/4$.
+=== gd-rates
+One method reduces the error by 10 percent in every step. Another has the error $1/t$ after $t$ steps. Which one is better after 10 steps, and which one after 100?
+:a After 10 steps the second: $0.1$ against $0.9^{10}\approx0.35$. After 100 steps the first: $0.9^{100}\approx0.00003$ against $0.01$. Strong convexity gives the first kind of rate, plain convexity the second.
+:c abs(.9**10-.3487)<1e-3 and 2e-5<.9**100<3e-5
+=== gd-quad
+Run gradient descent on $\tfrac12(x_1^2+100x_2^2)$ with the step $0.019$. By which factor is each coordinate multiplied in one step? What happens with the step $0.021$?
+:a With $0.019$ the factors are $1-0.019=0.981$ and $1-1.9=-0.9$: both shrink, the second one with changing sign. With $0.021$ the second factor is $-1.1$, and the iteration explodes. The largest curvature sets the limit $2/100$ for the step.
+# smo
+=== smo-conj
+A line with the slope 3 is pushed up from below until it touches the graph of $f(x)=x^2$. At which height does it cross the vertical axis?
+:a At $-\tfrac94$. The largest value of $3x-x^2$ is $\tfrac94$, at $x=\tfrac32$. The conjugate $f^*(3)=\tfrac94$ is this number without the minus sign. Knowing it for every slope is the same as knowing all tangent lines of $f$.
+=== smo-max
+The scores of three classes are $2$, $1$ and $0$. A hard choice puts all weight on the first. Which small change of the maximization makes the weights change smoothly with the scores?
+:a Reward spread out weights a little. With the entropy as the reward the best weights are the softmax, about $(0.67,0.24,0.09)$. With a quadratic reward they are sparse, here $(1,0,0)$. Both are maxima of a strictly concave function, so they are unique.
+:c np.allclose(sp.softmax([2,1,0]),[.665,.245,.090],atol=1e-3)
+=== smo-random
+Add independent noise to the scores $x_1=1$ and $x_2=0$ and pick the larger one. Can the noise be chosen so that class 1 wins with the softmax probability $e/(1+e)$?
+:a Yes, with Gumbel noise, whose distribution function is $\exp(-e^{-g})$. The difference of two such variables has a logistic law, and $P(G_2-G_1\le1)=1/(1+e^{-1})$. So sampling from a softmax is the same as adding noise and taking the maximum.
+=== smo-fy
+The logistic loss, the squared loss and the cross-entropy look unrelated. In each case the gradient in the score is prediction minus target. Is this a coincidence?
+:a No. Each loss is $\Omega^*(\theta)+\Omega(y)-\ip\theta y$ for some convex $\Omega$, and the gradient is $\nabla\Omega^*(\theta)-y$. The first term is the prediction that belongs to the scores. One theorem covers all three.
+# nsm
+=== nsm-sub
+Which slopes can a line through the lowest point of the graph of $|x|$ have, if the line must stay below the graph?
+:a Every slope from $-1$ to 1. At a kink the derivative is replaced by a whole set of slopes. The slope 0 belongs to the set, and this is how one recognizes the minimum.
+=== nsm-subgrad
+Minimize $|x|$ from $x=0.5$ with the steps $x\leftarrow x-0.3\operatorname{sign}(x)$. Where does the iteration end?
+:a It does not end. It goes $0.5,\ 0.2,\ -0.1,\ 0.2,\ -0.1,\dots$ and jumps around 0 forever. The slope does not get smaller near the minimum, so the step size must shrink, or one must average the iterates.
+=== nsm-prox
+You are at $x=3$. Moving to $y$ costs $\tfrac12(y-3)^2$, and being at $y$ costs $|y|$. Where do you go? What if you start at $x=0.7$?
+:a To $y=2$, one unit toward 0. From $0.7$ you go exactly to 0, because the pull 1 of the kink is stronger than the cost of moving. This map, move toward 0 by 1 and stop there, is soft thresholding.
+=== nsm-pgd
+The lasso objective is a smooth function plus $\lambda\norm x_1$. The subgradient method is slow. Can the smooth part be treated by a gradient step and the kinks exactly?
+:a Yes. Take a gradient step for the smooth part and then apply soft thresholding. The kink causes no zig-zag any more, exact zeros appear, and the rate is that of gradient descent on a smooth function.
+=== nsm-md
+The weights $(0.5,0.5)$ must stay positive and add up to 1. The loss has the gradient $(1,0)$. Compare a subtraction of $0.6$ times the gradient with a multiplication by $e^{-0.6}$ and a rescaling.
+:a Subtraction gives $(-0.1,0.5)$, which must be projected back, and the projection can set weights to 0 for good. Multiplication gives $(0.274,0.5)$ and after rescaling $(0.354,0.646)$. It never leaves the simplex. This is a gradient step in another geometry.
+:c abs(.5*np.exp(-.6)/(.5*np.exp(-.6)+.5)-.354)<1e-3
+# acc
+=== acc-lower
+Let $f$ depend on 100 variables, and let the gradient at a point only reveal one new coordinate in each step, as in a chain. Can any method that only adds up gradients find the minimum in 10 steps?
+:a No. After 10 steps at most 10 coordinates have been touched, and the other 90 are still at the starting value. This picture is the whole proof that no such method can be faster than $1/t^2$ on all smooth convex functions.
+=== acc-nesterov
+Gradient descent needs about $1/\varepsilon$ steps for the accuracy $\varepsilon$ on a smooth convex function. If a method had the error $1/t^2$, how many steps would it need for $\varepsilon=10^{-6}$?
+:a About 1000 instead of a million. Such a method exists, and it uses only gradients. It looks ahead along its last move before it computes the next gradient.
+=== acc-hb
+A ball rolls down a long narrow valley. Without inertia it creeps along the bottom. With inertia it speeds up there. For the condition number 100, how much can momentum gain?
+:a The number of steps falls from the order of $\kappa=100$ to the order of $\sqrt\kappa=10$. Momentum adds up the small steps that point the same way and cancels the ones that change sign.
+=== acc-newton
+Rescale the variables of a function, for example from meters to millimeters. Does gradient descent take the same path? Does Newton's method?
+:a Gradient descent does not, because the gradient changes with the units while the steps should change the other way. Newton's method does. Its step solves a linear system in which the change of units cancels.
+# m9
+=== m9-odes
+Is $u'=u^2$ with $u(0)=1$ solvable for all times? Try $u(t)=1/(1-t)$.
+:a The formula satisfies the equation, and it blows up at $t=1$. A smooth right side guarantees a solution only for a short time. This matters when a program integrates a learned equation for a long time.
+=== m9-sens
+The parameter $p$ enters $u'=-pu$, and you observe $u$ at time 1. If you change $p$ by a little, the whole curve changes. Which quantity do you want in the end: the change of the curve, or the change of one number?
+:a For fitting a model only the change of one number, the loss. The change of the whole curve is much more information and costs more. The two methods of this module differ exactly here.
+=== m9-forward
+For $u'=-pu$, $u(0)=1$, guess the equation that $s=\partial u/\partial p$ satisfies. Differentiate the equation for $u$ by $p$.
+:a $s'=-u-ps$ with $s(0)=0$. The solution is $s=-te^{-pt}$, the derivative of $e^{-pt}$ by $p$. The sensitivity satisfies a linear equation that runs next to the original one.
+=== m9-adjoint
+A model has 1000 parameters, a state with 3 entries and one loss at the end. Forward sensitivities solve an equation with 3000 entries. Which equation has only 3 entries and gives the same gradient?
+:a An equation that runs backward in time. It carries the sensitivity of the loss to the state at time $t$, which has 3 entries, from the end to the beginning. This is backpropagation for a continuous network.
+=== m9-discrete
+You can derive the adjoint equation and then discretize it, or discretize first and then apply the chain rule. Do you get the same gradient?
+:a Not exactly. The second way gives the exact gradient of the number that your program computes. The first way gives an approximation of the exact derivative of the exact problem. They agree only in the limit of small steps.
+=== m9-apps
+The state $x$ is random with the covariance $\Sigma_0$ and moves by $x'=Ax$. How does the covariance move? Think of one step $x\mapsto(I+hA)x$.
+:a One step gives $(I+hA)\Sigma(I+hA)^T=\Sigma+h(A\Sigma+\Sigma A^T)+O(h^2)$, so $\Sigma'=A\Sigma+\Sigma A^T$. The uncertainty obeys its own matrix equation, and no samples are needed.
+# m10
+=== m10-functionals
+Let $f(u)=\int_0^1u(x)^2dx$. The input is a whole function. Change $u$ by a small function $du$. What is the linear part of the change of $f$?
+:a $\int_0^12u\,du\,dx$, because $(u+du)^2-u^2=2u\,du+du^2$. The definition of the derivative as the linear part of a change needs no coordinates, so it works for functions as it did for matrices.
+=== m10-gradients
+The change of $f$ is $\int_0^12u(x)\,du(x)\,dx$. Which object plays the role of the gradient, and what is its shape?
+:a The function $2u$. The gradient has the shape of the input, as always. The sum over coordinates in $df=\nabla f\cdot dx$ has become an integral.
+=== m10-arclength
+Everybody knows that the shortest path between two points is a straight line. Which equation could prove it? What is the derivative of the length when the curve is bent a little?
+:a The length is $\int\sqrt{1+u'^2}\,dx$, and its derivative in the direction $du$ is $\int\frac{u'}{\sqrt{1+u'^2}}\,du'\,dx$. After an integration by parts the gradient is minus the curvature. It vanishes only if the curve is straight.
+=== m10-el
+A function $g$ is continuous, and $\int_0^1g(x)\eta(x)\,dx=0$ for every smooth bump $\eta$. Can $g$ be positive at some point?
+:a No. If $g(x_0)\gt0$, then $g\gt0$ near $x_0$, and a bump that lives only there gives a positive integral. This small argument turns an equation between integrals into an equation at every point.
+=== m10-examples
+A soap film, a hanging chain and a planet have in common that they solve a minimum or a stationary problem. If $E(u)=\tfrac12\int u'^2dx$ is the energy, what does moving against the gradient of $E$ look like?
+:a The gradient is $-u''$, so moving against it means $\partial_tu=u''$. This is the heat equation. Heat flow is gradient descent on the energy.
+# dopt
+=== dopt-envelope
+Let $V(\lambda)=\min_w\big((w-3)^2+\lambda w^2\big)$. When $\lambda$ changes, the best $w$ changes too. Do you need the derivative of the best $w$ to find $V'(\lambda)$?
+:a No. At the best $w$ a small change of $w$ has no first-order effect. Only the direct dependence on $\lambda$ counts: $V'(\lambda)=w_\star^2$ with $w_\star=\tfrac3{1+\lambda}$.
+:c (lambda V:abs((V(1.001)-V(.999))/.002-2.25)<1e-4)(lambda l:9*l/(1+l))
+=== dopt-argmin
+Keep the example $w_\star(\lambda)=\tfrac3{1+\lambda}$, but suppose that you did not know the formula. You only know that $2(w-3)+2\lambda w=0$ at the solution. What is $dw_\star/d\lambda$ at $\lambda=1$?
+:a Differentiate the condition: $2\,dw+2\lambda\,dw+2w\,d\lambda=0$, so $dw=-\tfrac w{1+\lambda}d\lambda=-\tfrac{1.5}2d\lambda$. The formula agrees, $-\tfrac3{(1+\lambda)^2}=-\tfrac34$. The curvature $2+2\lambda$ stands in the denominator.
+=== dopt-qp
+You minimize a cost subject to $x_1+x_2=b$. The budget $b$ grows by a small amount. Which number tells you how much the minimal cost changes?
+:a The Lagrange multiplier of the constraint. It is the price of one unit of the budget. This is the envelope theorem applied to the Lagrange function.
+=== dopt-unroll
+A training loop runs 1000 steps. You want the derivative of the result by the learning rate or a penalty. You can backpropagate through all 1000 steps, or differentiate the equation that the limit satisfies. When do the two answers agree?
+:a When the loop has converged. The unrolled derivative approaches the implicit one at the same linear rate as the iteration. Before that, unrolling answers the question for the stopped loop, and the implicit formula answers it for a limit that was not reached.
+# mp-events
+=== mp-events-s1
+There are infinitely many fractions between 0 and 1, and infinitely many real numbers. Can you put all fractions in one list? Can you put all real numbers in one list?
+:a The fractions can be listed: first those with the denominator 1, then 2, and so on. The real numbers cannot. For every list one can build a number that differs from the $n$th entry in the $n$th digit. Probabilities can be added only along lists, so this difference matters.
+=== mp-events-s2
+You roll a die, but you only learn whether the result is even. Which questions about the result can you answer with certainty?
+:a Only four: "is it in the empty set, in $\{2,4,6\}$, in $\{1,3,5\}$, or in the whole set?". This collection is closed under complements and unions. Such a collection is a sigma-algebra, and it describes what can be known.
+=== mp-events-s3
+You can answer every question of the form "is $X\le t$?". Can you then answer "is $X=2$?"
+:a Yes. $X=2$ holds exactly when $X\le2$ is true and $X\le2-\tfrac1n$ is false for every $n$. Countably many answers are combined. This is why a sigma-algebra allows countable operations, not only finite ones.
+=== mp-events-s4
+A thermometer shows a number that depends on the state of the world. When does it make sense to ask for the probability that it shows at most 20?
+:a When the set of states with a reading of at most 20 is an event, a set that has a probability. A map with this property for all bounds is a random variable. Without it the question has no answer.
+=== mp-events-s5
+A sensor reports only the sign of $X$. Which of the quantities $|X|$, $\mathbf 1\{X\gt0\}$ and $X^2$ can be computed from the report?
+:a Only the second. For $X=1$ and $X=2$ the sensor says the same, but $|X|$ and $X^2$ differ. A quantity is known from the report exactly when it is a function of the report.
+# mp-measures
+=== mp-measures-s1
+The intervals $(0,\tfrac1n]$ get smaller and smaller, and no point lies in all of them. What is the limit of their lengths? Is the same true for the intervals $[n,\infty)$?
+:a The lengths $\tfrac1n$ go to 0, the length of the empty intersection. The intervals $[n,\infty)$ also have an empty intersection, but each has infinite length. The limit rule for decreasing sets needs a finite measure to start with.
+=== mp-measures-s2
+Two loaded dice agree on the probabilities of $\{1,2\}$ and of $\{2,3\}$. Must they agree on $\{2\}$?
+:a No. The laws $(0.5,0,0.5)$ and $(0,0.5,0)$ on the numbers 1, 2, 3, with the remaining $0$ and $0.5$ on 4, give $0.5$ to both sets, but they differ on $\{2\}$. One must also check the intersections. A collection that contains its intersections is enough to identify a law.
+=== mp-measures-s3
+What is the length of the set of all fractions between 0 and 1? They are everywhere, in every small interval.
+:a Zero. List them as $q_1,q_2,\dots$ and cover $q_n$ by an interval of length $\varepsilon/2^n$. The total length of the cover is $\varepsilon$, as small as you like. Being everywhere and being large are different things.
+=== mp-measures-s4
+Rainfall on a day is 0 with probability $0.7$, and otherwise some positive amount spread over a continuum. Does it have a density? Is it a discrete variable?
+:a Neither. The jump of $0.7$ at 0 rules out a density, and the rest is not concentrated on a list of points. The distribution function $P(X\le t)$ describes all cases: jumps, slopes and mixtures.
+# mp-integral
+=== mp-integral-s1
+You want the average of $x^2$ on $[0,1]$ but may only add up finitely many products of a height and a length. Round $x^2$ down to multiples of $\tfrac14$. What do you get?
+:a The values $0,\tfrac14,\tfrac12,\tfrac34$ are taken from $0,\ 0.5,\ 0.707,\ 0.866$ on. The sum is $\tfrac14(0.207)+\tfrac12(0.159)+\tfrac34(0.134)\approx0.232$, below $\tfrac13$. Finer rounding brings it closer. The range is divided here, not the domain.
+:c abs(.25*(.5**.5-.5)+.5*(.75**.5-.5**.5)+.75*(1-.75**.5)-.232)<1e-3
+=== mp-integral-s2
+The functions $f_n$ grow with $n$ to $f$ at every point. Do their integrals grow to the integral of $f$? What about functions $f_n$ that converge to $0$ but do not grow, such as $n$ on $(0,\tfrac1n)$ and 0 elsewhere?
+:a For growing nonnegative functions yes, and this is the monotone convergence theorem. The second family has the integral 1 for every $n$, while the limit has the integral 0. Growing from below is what prevents mass from escaping.
+=== mp-integral-s3
+You win $2^n$ with probability $2^{-n}$ for $n=1,2,\dots$. What is the mean? If every second prize is a loss of the same size, is the mean 0?
+:a Each prize contributes 1, so the mean is infinite. With alternating signs the sum is $1-1+1-\cdots$, and its value depends on the order of the terms. A mean of a variable with both signs is defined only if the mean of its absolute value is finite.
+=== mp-integral-s4
+A fund gains 50 percent or loses 40 percent, each with probability $\tfrac12$. The average gain is $+5$ percent. Do you get rich in the long run?
+:a No. The logarithm of the factor has the mean $\tfrac12(\log1.5+\log0.6)=\tfrac12\log0.9\lt0$, so a typical path shrinks. The mean of a concave function is at most the function of the mean, and this is Jensen's inequality.
+# mp-joint
+=== mp-joint-s1
+Write $+1$ in the cells $(n,n)$ and $-1$ in the cells $(n,n+1)$ of an infinite table. Add up every row first. Then add up every column first. Do you get the same total?
+:a No. Every row has the sum 0, so the first total is 0. The first column has the sum 1 and all other columns 0, so the second total is 1. The order may be exchanged for nonnegative tables, or if the absolute values have a finite sum. Here neither holds.
+=== mp-joint-s2
+Toss two fair coins. Let $A$ be "first coin heads", $B$ "second coin heads" and $C$ "both coins equal". Is $A$ independent of $C$? Are all three independent?
+:a Every pair is independent: $P(A\cap C)=\tfrac14=\tfrac12\cdot\tfrac12$. But $P(A\cap B\cap C)=\tfrac14$, not $\tfrac18$. Knowing two of them determines the third. Independence of a family is more than independence of pairs.
+=== mp-joint-s3
+A point is uniform on the disk of radius 1. Are its coordinates $X$ and $Y$ independent?
+:a No. If $X=0.99$, then $|Y|$ is at most $0.14$, while $Y$ alone can be anything up to 1. A joint density that is constant on a region gives independent coordinates only if the region is a product, such as a square.
+=== mp-joint-s4
+$U$ is uniform on $(0,1)$, so its density is 1. What is the density of $V=U^2$ near 0: small, 1, or large?
+:a Large. $P(V\le v)=\sqrt v$, so the density is $\tfrac1{2\sqrt v}$. Squaring squeezes a long interval near 0 into a short one, and the density rises by the factor by which lengths shrink.
+# mp-modes
+=== mp-modes-s1
+On day $n$ an alarm rings with probability $\tfrac1n$, independently of the other days. Does the probability of an alarm go to 0? Do the alarms stop at some day?
+:a The probability goes to 0. But the sum $\sum\tfrac1n$ is infinite, and with probability 1 infinitely many alarms ring. The first statement is about each late day by itself, the second about all late days together.
+=== mp-modes-s2
+A variable is $n$ with probability $\tfrac1n$ and 0 otherwise. It goes to 0 in probability. Does its mean go to 0?
+:a No. The mean is 1 for every $n$. Rare large values can carry the whole mean. Convergence in probability does not see them, convergence in $L^1$ does.
+=== mp-modes-s3
+Let $X_n=\tfrac1n$, a constant, and $X=0$. Does $P(X_n\le0)$ go to $P(X\le0)$? Should we still say that the laws converge?
+:a $P(X_n\le0)=0$ and $P(X\le0)=1$. Still the laws should converge, because $\tfrac1n\to0$. The definition therefore ignores the points where the limit has a jump, or tests with continuous functions.
+# mp-change
+=== mp-change-s1
+In the plane, the closest point to $(1,2)$ on a line exists. In an infinite-dimensional space a sequence of better and better points could wander off. Which identity forbids it?
+:a The parallelogram identity. If two points $v,w$ of the subspace are both almost closest to $x$, then their midpoint is closer still, unless $v$ and $w$ are near each other. So the sequence is a Cauchy sequence, and completeness gives the closest point.
+=== mp-change-s2
+Law $P$ is uniform on $[0,1]$, and law $Q$ is uniform on $[0,2]$. Can you get samples of $P$ by giving weights to samples of $Q$? And samples of $Q$ by giving weights to samples of $P$?
+:a The first works: weight 2 on $[0,1]$ and 0 elsewhere. The second does not, because no weight brings back the points above 1 that $P$ never produces. The condition is that $Q$ gives probability 0 only to sets that $P$ also ignores.
+=== mp-change-s3
+A coin is either fair or shows heads with probability $0.6$. Each toss adds to the logarithm of the likelihood ratio. If the coin is biased, how much does it grow per toss on average?
+:a By $0.6\log1.2+0.4\log0.8\approx0.0201$. So it takes about $4.6/0.0201\approx230$ tosses until the ratio is typically 100. The average growth is the divergence of the two laws, and it says how fast they can be told apart.
+:c abs(.6*np.log(1.2)+.4*np.log(.8)-.0201)<1e-4
+=== mp-change-s4
+You want $P(Z\gt5)\approx3\cdot10^{-7}$ for a standard normal $Z$. How many samples do you need before you see one success? What if you sample from a normal law with mean 5 and correct by weights?
+:a About 3.5 million for one success, and many more for an accurate answer. With the shifted law half of the samples exceed 5, and the weights $e^{-5x+12.5}$ correct the result. About 60000 samples are enough for a typical error of one percent.
+:c abs(st.norm.sf(5)-2.87e-7)<1e-9 and 55000<(np.exp(25)*st.norm.sf(10)/st.norm.sf(5)**2-1)*1e4<60000
+# mp-cond
+=== mp-cond-s1
+A die shows an even number. What is your best guess of the result if you are punished by the squared error? And if it shows an odd number?
+:a The average over the cell: $(2+4+6)/3=4$, and $(1+3+5)/3=3$. The guess is a random variable that takes the values 4 and 3. It depends only on what you know, the parity.
+=== mp-cond-s2
+You observe a continuous variable $X$, and it shows $0.3$. Every single value has probability 0. How can one condition on it, when the formula $P(A\cap B)/P(B)$ divides by 0?
+:a Not value by value. One asks for a function $m(X)$ whose averages agree with those of $Y$ on every event that $X$ can describe. Such a function exists, and it is unique up to a set of probability 0. A single value has no meaning by itself.
+=== mp-cond-s3
+A test has three rounds. After round 1 you predict the final score. After round 2 you predict again. What is, seen from round 1, the average of your later prediction?
+:a Your present prediction. $\E[\E[Y\mid\text{two rounds}]\mid\text{one round}]=\E[Y\mid\text{one round}]$. If you expected your forecast to rise tomorrow, you should raise it today.
+=== mp-cond-s4
+Let $Y=X^2+\text{noise}$ with $\E[\text{noise}\mid X]=0$ and noise variance 1. Can any function of $X$ predict $Y$ with a mean squared error below 1?
+:a No. The best function is $X^2$, and its error is the noise. Every other function $g$ adds $\E(g(X)-X^2)^2$. The error splits into a part that you can influence and a part that you cannot.
+=== mp-cond-s5
+A signal is $+1$ or $-1$ with equal chances. You receive the signal plus standard normal noise and read $y=0.5$. What is the best guess in squared error: $1$, $0.5$, or something else?
+:a $\tanh(0.5)\approx0.46$. By Bayes' rule $+1$ has the probability $e^{0.5}/(e^{0.5}+e^{-0.5})\approx0.73$, and the best guess is the mean of the conditional law, $0.73-0.27$. It is never exactly $\pm1$.
+:c abs(np.tanh(.5)-.462)<1e-3 and abs(np.exp(.5)/(np.exp(.5)+np.exp(-.5))-.731)<1e-3
+# mp-lln
+=== mp-lln-s1
+You average 100 independent measurements with the variance 1. What is the variance of the average? How likely is an error above $0.5$, at most?
+:a The variance is $0.01$. By Chebyshev's inequality the probability is at most $0.01/0.25=0.04$. For $n$ measurements the bound is $4/n$, so it goes to 0. The proof of the law of large numbers is this one line.
+=== mp-lln-s2
+The law of a sum of independent variables is a complicated integral. Is there a transform that turns sums into products, as $e^{a+b}=e^ae^b$ does for numbers?
+:a Yes, $\varphi_X(t)=\E e^{itX}$. For independent variables $\varphi_{X+Y}=\varphi_X\varphi_Y$. The function always exists, because $|e^{itx}|=1$, and it determines the law. A sum of many variables becomes a power of one function.
+=== mp-lln-s3
+Roll a die 100 times and add up. The result is near 350. How far off is it typically: by 1, by 17, or by 100? Does the shape of the law depend on the die?
+:a By about 17, since the variance of one roll is $\tfrac{35}{12}$ and $\sqrt{100\cdot35/12}\approx17.1$. The shape is nearly a normal curve, and it would be for any other die. Only the mean and the variance of a single roll survive.
+:c abs((100*35/12)**.5-17.08)<.01
+=== mp-lln-s4
+An estimate of a probability is $\hat p=0.8$ with the standard error $0.04$. What is the standard error of the odds $\hat p/(1-\hat p)$?
+:a The slope of $p/(1-p)$ at $0.8$ is $1/(1-p)^2=25$, so the standard error is about $25\cdot0.04=1$. The odds are $4$ with an uncertainty of 1. A small error is multiplied by the slope of the function.
+# m11
+=== m11-setting
+You play a game with a win probability $p$ that you can influence. You see only wins and losses. Can you get an unbiased estimate of $\tfrac{d}{dp}$ of the expected win from random plays?
+:a Yes, although each single play is a jump between two values. This section states exactly what is wanted: a random number whose mean is the derivative, and whose variance is not too large.
+=== m11-naive
+Estimate the derivative of $\E X(p)$ by $\dfrac{X(p+h)-X(p)}h$ with two independent simulations of variance 1. What is the variance of the estimate for $h=0.01$?
+:a $\tfrac{1+1}{0.0001}=20000$. A small $h$ makes the bias small and the variance enormous. The two simulations must share their randomness, so that the noise cancels in the difference.
+=== m11-pathwise
+Let $X=\mu+\sigma Z$ with $Z$ standard normal. What is the derivative of $\E X^2$ by $\sigma$? Find it by differentiating inside the expectation.
+:a $\E[2XZ]=\E[2\mu Z+2\sigma Z^2]=2\sigma$. This agrees with $\E X^2=\mu^2+\sigma^2$. The randomness $Z$ does not depend on the parameter, so each sample can be differentiated by itself.
+=== m11-score
+The random variable is a coin with $P(1)=p$. Its value jumps, so it cannot be differentiated by $p$. What can be differentiated instead?
+:a The probabilities. $\tfrac{d}{dp}\E f(X)=\sum_xf(x)\,p'(x)=\E\big[f(X)\,\tfrac{d}{dp}\log p(X)\big]$. The values stay fixed and the weights change. This works for every model whose probabilities are known.
+=== m11-discrete
+Let $X=1$ if $U\ge1-p$ and 0 otherwise, with $U$ uniform. For a fixed $U$, what is the derivative of $X$ by $p$? What is the derivative of $\E X$?
+:a For almost every $U$ the derivative is 0, but $\E X=p$ has the derivative 1. The change comes from the rare values of $U$ that lie just at the threshold: a jump of height 1 with a probability proportional to the step. The pathwise method misses it.
+# sgd
+=== sgd-noise
+Two data points pull a parameter in opposite directions, with the gradients $+1$ and $-1$ at the minimum of the average loss. Does stochastic gradient descent stay at the minimum when it starts there?
+:a No. The full gradient is 0, but each single gradient has size 1, so every step kicks the parameter away. The variance of the gradients at the minimum decides how accurate the method can be with a fixed step.
+=== sgd-rates
+With a fixed step size the error first falls quickly and then stays at a certain level. What happens to the level if you halve the step size, and what is the price?
+:a The level is about halved, and the fast phase takes about twice as long. A decreasing step gets rid of the level, but then the error falls only like $1/t$.
+=== sgd-minibatch
+A batch of 4 examples costs four times as much as one example. By which factor does it reduce the standard deviation of the gradient?
+:a By 2. The variance falls by 4, the standard deviation by $\sqrt4$. In terms of computing time the noise does not become cheaper. Larger batches pay off because of parallel hardware, or when drawn without replacement from a small data set.
+=== sgd-kaczmarz
+Solve $x+y=2$ and $x-y=0$ by jumping back and forth: project the current point onto the first line, then onto the second. How many jumps do you need from $(3,0)$?
+:a Two. The first projection gives $(2.5,-0.5)$, the second $(1,1)$, because the lines are perpendicular. For nearly parallel lines each jump gains only little. Each jump uses a single row of the system, so this is a stochastic gradient method.
+:c np.allclose(np.array([3,0])-np.array([1,1])*(3-2)/2,[2.5,-.5])
