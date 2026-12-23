@@ -1,0 +1,19 @@
+# fr-lang 80.0
+heading: Build it from definitions: learning a language against generating from it
+Two tasks sound alike: name the language behind a list of examples, or produce new correct examples. The first is impossible in a simple case, while the second can be easy. Both facts have short proofs.
+:def coll | Enumeration, identification, generation
+Let $\mathcal C$ be a collection of infinite sets of strings (**languages**). An adversary picks $K\in\mathcal C$ and lists its elements, each at least once. After each new string an algorithm answers. It **identifies in the limit** if from some time on its answer is always $K$. It **generates in the limit** if from some time on it always outputs an element of $K$ that has not been listed.
+:thm gold | Identification can be impossible
+Let $L_n=\{-n,-n+1,-n+2,\dots\}\subset\mathbb Z$ for $n\ge0$ and $\mathcal C=\{\mathbb Z,L_0,L_1,\dots\}$. No algorithm identifies every $K\in\mathcal C$ in the limit.
+:proof
+Suppose one does. The adversary starts listing $L_0$ in the order $0,1,2,\dots$. The algorithm must answer $L_0$ at some time, since this could be a full listing of $L_0$. Then the adversary lists $-1$ and continues with the elements of $L_1$ not yet listed. At some later time the answer must be $L_1$. Continue with $-2$ and $L_2$, and so on, listing at least one new positive number in each stage. The result is a listing of all of $\mathbb Z$ on which the answer changes infinitely often. So the algorithm does not identify $\mathbb Z$.
+:thm fin | Generation from a finite collection
+Let $\mathcal C$ be finite. There is a number $m$ and an algorithm that generates correctly as soon as $m$ different strings have been listed, whatever $K$ is.
+:proof
+Let $m-1$ be the largest size of a finite intersection of languages of $\mathcal C$ (and $m=1$ if no intersection is finite). After the set $S$ of listed strings, let $I(S)$ be the intersection of all $L\in\mathcal C$ with $S\subset L$. The true $K$ is one of them, so $I(S)\subset K$. If $|S|\ge m$, then $I(S)\supset S$ has at least $m$ elements, so it cannot be one of the finite intersections. It is infinite, and the algorithm outputs an element of $I(S)$ outside $S$.
+:text
+The algorithm never decides which language is the true one. It outputs what all remaining candidates have in common. [[fr-lang-setup|The next section]] extends generation to countable collections, where the argument needs a new idea.
+:ex evens | Both tasks on a small collection
+$\mathcal C=\{\text{even numbers},\ \text{multiples of }4\}$. After $4,8,12$ the algorithm outputs 16, correct in both cases. It cannot yet name the language, and if the truth is "even numbers" listed with multiples of 4 first, it may stay undecided for as long as the adversary likes.
+:check In the collection of the first theorem, can one generate in the limit?
+:answer Yes. Always output a new positive number: it belongs to every language of the collection.

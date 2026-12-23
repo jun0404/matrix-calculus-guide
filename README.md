@@ -15,4 +15,4 @@ Finished modules, solved problems and the last reading spot are kept in the brow
 
 ## Revising the content
 
-The chapters are being rewritten so that a reader can follow every step. The rules, the checks and the progress table are in [`docs/revision-standard.md`](docs/revision-standard.md) and [`docs/revision-progress.md`](docs/revision-progress.md). `tools/` holds the scripts that convert a chapter to editable text and verify a revised chapter before it is published. Neither folder is deployed.
+The course is built in study order: every module starts from its definitions, proves its first propositions, and builds its theorems on them. The order is in [`course/order.json`](course/order.json), the rules and all checks in [`docs/revision-standard.md`](docs/revision-standard.md), and the state of the work in [`course/NEXT.md`](course/NEXT.md). `python3 tools/course.py build` writes the chapters, contents, search and Appendix F. The folders `course`, `docs` and `tools` are not deployed.

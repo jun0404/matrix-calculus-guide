@@ -1,0 +1,9 @@
+# fr-gaps
+:for fr-gaps-r4
+**The likelihood ratio.** As in [[fr-gaps-o-add]], $L(Y)=\E_X\,e^{\ip XY-\norm X^2/2}$. The products $\mathrm{He}_\alpha(Y)=\prod_i\mathrm{He}_{\alpha_i}(Y_i)$ are orthogonal under $\mathbb Q$ with $\E_{\mathbb Q}\mathrm{He}_\alpha^2=\alpha!=\prod_i\alpha_i!$ ([[fr-index-o-orth]]), and those with $|\alpha|\le D$ span the polynomials of degree at most $D$.
+
+**The coefficients.** $\E_{\mathbb Q}[L\,\mathrm{He}_\alpha]=\E_{\mathbb P}\mathrm{He}_\alpha(Y)=\E_X\E_Z\,\mathrm{He}_\alpha(X+Z)=\E X^\alpha$. The last step is the generating function of [[fr-index-o-corr]]: in one variable $\sum_k\frac{s^k}{k!}\E_Z\mathrm{He}_k(x+Z)=\E_Ze^{s(x+Z)-s^2/2}=e^{sx}$, so $\E_Z\mathrm{He}_k(x+Z)=x^k$.
+
+**The norm.** Therefore
+$$\norm{L^{\le D}}^2=\sum_{|\alpha|\le D}\frac{(\E X^\alpha)^2}{\alpha!}=\E\sum_{k=0}^D\frac1{k!}\sum_{|\alpha|=k}\frac{k!}{\alpha!}X^\alpha X'^\alpha=\E\sum_{k=0}^D\frac{\ip X{X'}^k}{k!},$$
+by the multinomial formula. For $D\to\infty$ this is the exponential $\E\,e^{\ip X{X'}}$.

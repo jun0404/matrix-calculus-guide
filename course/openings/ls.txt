@@ -1,0 +1,26 @@
+# ls 40.0
+heading: The objects of this module: noise model, estimator, risk
+Module L2 solved least squares as geometry. Here the observations are random, so the fitted weights are random too, and we ask how far they are from the truth. This section defines the model and the error, and proves that among linear unbiased estimators least squares is the best.
+:def model | Linear model with noise
+The **linear model with fixed design** is $y=X\theta^\star+\eps$ with a known matrix $X\in\R^{n\times d}$, an unknown $\theta^\star\in\R^d$, and a random $\eps\in\R^n$ with $\E\eps=0$ and $\Cov(\eps)=\sigma^2I$. The noise need not be Gaussian.
+:def linest | Linear estimator, bias, risk
+A **linear estimator** is $\hat\theta=By$ with a fixed matrix $B\in\R^{d\times n}$. It is **unbiased** if $\E\hat\theta=\theta^\star$ for every $\theta^\star$. For $M\succeq0$ its **risk** is $\E\norm{\hat\theta-\theta^\star}_M^2$ with $\norm v_M^2=v^TMv$.
+:lem quad | Mean of a quadratic form
+If $\E\eps=0$ and $\Cov(\eps)=\Sigma$, then $\E\,\eps^TA\eps=\tr(A\Sigma)$ and $\E\norm{B\eps}_M^2=\tr(MB\Sigma B^T)$.
+:proof
+$\eps^TA\eps=\tr(A\eps\eps^T)$ by the cyclic rule. The trace is linear, so the expectation goes inside, and $\E\eps\eps^T=\Sigma$. For the second take $A=B^TMB$.
+:prop biasvar | Bias and variance of a linear estimator
+$\hat\theta=By$ is unbiased if and only if $BX=I$. In general
+$$\E\norm{\hat\theta-\theta^\star}_M^2=\norm{(BX-I)\theta^\star}_M^2+\sigma^2\tr(MBB^T).$$
+:proof
+$By-\theta^\star=(BX-I)\theta^\star+B\eps$. The first part is fixed and the second has mean 0, so the cross term vanishes, and the lemma gives the second term. $\E\hat\theta=\theta^\star$ for all $\theta^\star$ means $BX=I$.
+:thm gm | Gauss-Markov
+Let $X$ have full column rank and $\hat\theta=B_0y$ with $B_0=(X^TX)^{-1}X^T$. For every linear unbiased estimator $By$, $\Cov(By)\succeq\Cov(\hat\theta)=\sigma^2(X^TX)^{-1}$. So least squares has the smallest risk among them for every $M\succeq0$.
+:proof
+Let $D=B-B_0$. Since $BX=B_0X=I$, $DX=0$, so $DB_0^T=DX(X^TX)^{-1}=0$. Then $BB^T=(B_0+D)(B_0+D)^T=B_0B_0^T+DD^T\succeq B_0B_0^T=(X^TX)^{-1}$. Multiply by $\sigma^2$. The risk is $\tr(M\Cov(By))$, and $\tr(M\sigma^2DD^T)\ge0$.
+:text
+The theorem compares unbiased estimators only. [[ls-thm-ridge]] shows that a biased estimator can have a smaller risk.
+:ex mean | The average is the simplest case
+For $X=\mathbf 1\in\R^n$, $\hat\theta=\bar y$ with variance $\sigma^2/n$. The estimator that uses only $y_1$ is also linear and unbiased, with variance $\sigma^2$.
+:check Let $n=2$, $X=(1,2)^T$, $\sigma=1$. Compare the variances of least squares and of $\tfrac12y_2$.
+:answer Least squares: $1/(1+4)=0.2$. $\tfrac12y_2$ is unbiased with variance $0.25$.

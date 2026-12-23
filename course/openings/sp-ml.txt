@@ -1,0 +1,22 @@
+# sp-ml 71.0
+heading: The objects of this module: noise schedule, score, signal-to-noise ratio
+Diffusion models use one simple fact in both directions: adding Gaussian noise is easy, and removing it needs only the score. This section defines the noising map and computes with it.
+:def sched | Noise schedule
+A **noise schedule** is a pair of functions $\alpha_t\ge0$, $\sigma_t\ge0$ of $t\in[0,T]$. The noised variable is $X_t=\alpha_tX_0+\sigma_tZ$ with $Z\sim N(0,I)$ independent of $X_0$. The **signal-to-noise ratio** is $\mathrm{snr}(t)=\alpha_t^2/\sigma_t^2$.
+:prop comp | Noise added in two stages
+If $Y=aX_0+bZ_1$ and $X=cY+dZ_2$ with independent standard Gaussian $Z_1,Z_2$, then $X$ has the law of $ac\,X_0+\sqrt{b^2c^2+d^2}\,Z$.
+:proof
+$X=acX_0+(bcZ_1+dZ_2)$, and the bracket is Gaussian with covariance $(b^2c^2+d^2)I$, independent of $X_0$.
+:text
+So a sample at any time can be drawn in one step from the data. That is why training does not simulate the forward process.
+:def score | Score of a density
+The **score** of a positive differentiable density $p$ on $\R^d$ is $s(x)=\nabla\log p(x)$.
+:prop smooth | The noised law has a score, and it is a denoiser
+For $\sigma_t>0$ and any law of $X_0$ the law of $X_t$ has a smooth positive density $p_t$, and
+$$\nabla\log p_t(x)=\frac{\alpha_t\,\E[X_0\mid X_t=x]-x}{\sigma_t^2}.$$
+:proof
+$p_t(x)=\E\,\varphi_\sigma(x-\alpha X_0)$ with the Gaussian density $\varphi_\sigma$, which may be differentiated under the expectation, since its derivatives are bounded. $\nabla p_t(x)=\E\big[\tfrac{\alpha X_0-x}{\sigma^2}\varphi_\sigma(x-\alpha X_0)\big]$. Dividing by $p_t(x)$ gives the average under the conditional law of $X_0$ given $X_t=x$, by Bayes' rule.
+:ex pair | Data at two points
+For $X_0=\pm1$ with probability $\tfrac12$, [[mp-cond-sign]] gives $\E[X_0\mid X_t=x]=\tanh(\alpha_tx/\sigma_t^2)$, so the score is $\frac{\alpha_t\tanh(\alpha_tx/\sigma_t^2)-x}{\sigma_t^2}$. For large noise it is close to $-x/\sigma_t^2$. For small noise it points to the nearer data point.
+:check For $X_0\sim N(0,4)$, $\alpha_t=0.6$, $\sigma_t=0.8$ find the law of $X_t$ and its score.
+:answer Variance $0.36\cdot4+0.64=2.08$, so the score is $-x/2.08$.

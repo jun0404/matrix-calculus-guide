@@ -1,0 +1,25 @@
+# fr-sample 78.0
+heading: Build it from definitions: Gaussian tilts
+Several recent proofs about log-concave laws multiply the density by a Gaussian factor that grows in time. This section proves the property that makes the trick work.
+:def tilt | Gaussian tilt
+For a probability $\mu$ on $\R^d$, $t\ge0$ and $c\in\R^d$ the **Gaussian tilt** is $\mu_{t,c}(dx)=\frac1Ze^{\ip cx-\frac t2\norm x^2}\mu(dx)$.
+:prop post | A tilt is a posterior law
+Let $X\sim\mu$ and $Y=tX+\sqrt t\,Z$ with $Z\sim N(0,I)$ independent and $t>0$. The conditional law of $X$ given $Y=c$ is $\mu_{t,c}$.
+:proof
+By Bayes' rule it is proportional to $e^{-\norm{c-tx}^2/(2t)}\mu(dx)$, and $-\tfrac{\norm{c-tx}^2}{2t}=-\tfrac{\norm c^2}{2t}+\ip cx-\tfrac t2\norm x^2$.
+:text
+So increasing $t$ means observing $X$ with more and more precision, and the tilted law concentrates.
+:prop slc | Tilting a log-concave law makes it strongly log-concave
+If $\mu$ has a log-concave density, then $\mu_{t,c}$ is $t$-strongly log-concave. So its Poincaré constant is at most $\tfrac1t$, and $\norm{\Cov(\mu_{t,c})}\le\tfrac1t$.
+:proof
+The potential is $U(x)-\ip cx+\tfrac t2\norm x^2$ with $U$ convex. The bound is [[lc-cor-lich]], and linear functions give the covariance bound ([[lc-o-linear]]).
+:prop avg | The average of the tilts is the original law
+With $c=Y$ as above, $\E\,\mu_{t,Y}(A)=\mu(A)$ for every $A$. So $\Var_\mu(f)=\E\,\Var_{\mu_{t,Y}}(f)+\Var\big(\E_{\mu_{t,Y}}f\big)$.
+:proof
+The tower rule and the law of total variance.
+:text
+**The strategy.** The first term is easy for every $t>0$: each tilted law is strongly log-concave, so $\Var_{\mu_{t,Y}}(f)\le\tfrac1t\E_{\mu_{t,Y}}\norm{\nabla f}^2$, and the average gives $\tfrac1t\E_\mu\norm{\nabla f}^2$. The second term is small for small $t$. The art is to reach a constant $t$ before the second term becomes large, and that needs control of the covariance of $\mu_{t,Y}$ along the way.
+:ex gauss | A Gaussian
+For $\mu=N(0,s^2)$ on $\R$, $\mu_{t,c}$ is Gaussian with variance $\big(\tfrac1{s^2}+t\big)^{-1}$, which is below both $s^2$ and $\tfrac1t$.
+:check For $f$ with $\norm{\nabla f}\le1$ and $t=2$ bound the first term.
+:answer $\tfrac12$.

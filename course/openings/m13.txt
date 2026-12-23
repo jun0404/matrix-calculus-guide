@@ -1,0 +1,23 @@
+# m13 14.0
+heading: The objects of this module: constraint sets, tangent directions and simple eigenvalues
+An eigenvector lives on a sphere and an orthonormal frame on the set of orthogonal matrices. Derivatives of such objects can only move inside these sets. This section defines the allowed directions and the condition, simplicity, under which an eigenvalue can be followed.
+:def tangent | Curve, tangent vector
+Let $M\subset\R^N$. A **curve in $M$** through $x\in M$ is a differentiable $c:(-\eps,\eps)\to\R^N$ with $c(t)\in M$ and $c(0)=x$. Its velocity $c'(0)$ is a **tangent vector** to $M$ at $x$, and $T_xM$ is the set of all tangent vectors.
+:prop sphere | Tangent space of the sphere
+For $M=\{x\in\R^n:\norm x=1\}$, $T_xM=\{v:\ip xv=0\}$, and the orthogonal projection onto it is $P_x=I-xx^T$.
+:proof
+Differentiate $\ip{c(t)}{c(t)}=1$ at $t=0$: $2\ip x{c'(0)}=0$. Conversely let $\ip xv=0$, $v\ne0$, and put $c(t)=\cos(\norm vt)\,x+\sin(\norm vt)\,\frac v{\norm v}$. This curve stays on the sphere and $c'(0)=v$. The projection onto the complement of the unit vector $x$ is [[br-proj-thm-line]].
+:def simple | Simple eigenvalue, gap
+An eigenvalue $\lambda$ of a symmetric matrix $A$ is **simple** if its eigenspace has dimension 1. Its **gap** is the distance from $\lambda$ to the other eigenvalues.
+:prop simple2 | Simple eigenvalues stay simple
+Let $A$ be symmetric with a simple eigenvalue $\lambda_k$ of gap $g$, and let $H$ be symmetric with $\norm H_2<g/2$. Then exactly one eigenvalue of $A+H$ lies within $\norm H_2$ of $\lambda_k$, it is simple, and its unit eigenvector is unique up to sign.
+:proof
+By [[lsp-thm-weyl]] $|\lambda_j(A+H)-\lambda_j(A)|\le\norm H_2$ for every $j$ in the ordered list. For $j\ne k$ the eigenvalue $\lambda_j(A+H)$ is at distance at least $g-\norm H_2>\norm H_2$ from $\lambda_k$. So $\lambda_k(A+H)$ is the only one within $\norm H_2$, and it differs from all others.
+:prop pinv | The equation for a perturbed eigenvector
+Let $Aq=\lambda q$ with $A$ symmetric, $\norm q=1$ and $\lambda$ simple. The equation $(A-\lambda I)x=b$ has a solution if and only if $q^Tb=0$. The solution with $q^Tx=0$ is unique and equals $\sum_{j:\lambda_j\ne\lambda}\frac{q_j^Tb}{\lambda_j-\lambda}q_j$.
+:proof
+Expand $x=\sum_jx_jq_j$ and $b=\sum_jb_jq_j$ in an orthonormal eigenbasis. The equation reads $(\lambda_j-\lambda)x_j=b_j$ for every $j$. For the index of $q$ the left side is 0, so $b$ must have no component along $q$. The other components are determined, and $x_q$ is free.
+:ex crossing | What goes wrong at a double eigenvalue
+$A(t)=\diag(t,-t)$ has the ordered eigenvalues $\lambda_1=|t|$ and $\lambda_2=-|t|$, which are not differentiable at $t=0$, where the eigenvalue 0 is double. The unordered pair $\{t,-t\}$ is smooth. The kink comes from the crossing.
+:check Which matrices are tangent at $I$ to the orthogonal matrices?
+:answer Differentiate $Q(t)^TQ(t)=I$ at $Q(0)=I$: $Q'(0)^T+Q'(0)=0$. The antisymmetric matrices ([[thm-QdQ]]).

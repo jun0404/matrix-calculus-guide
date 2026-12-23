@@ -1,0 +1,21 @@
+# dl-curv 54.0
+heading: The objects of this module: iterations near a fixed point
+Whether gradient descent can settle at a minimum depends on the curvature there, compared with the step size. The general tool is the linear stability of an iteration.
+:def stab | Stable fixed point
+Let $T:\R^p\to\R^p$ have the fixed point $x^\star$. It is **stable** if for every $\eps>0$ there is $\delta>0$ such that $\norm{x_0-x^\star}\le\delta$ implies $\norm{x_t-x^\star}\le\eps$ for all $t$. It is **attracting** if in addition $x_t\to x^\star$ for all $x_0$ near $x^\star$.
+:prop linstab | Linear stability
+Let $T$ be continuously differentiable near $x^\star$ with symmetric $T'(x^\star)=A$. If $\norm A_2<1$, then $x^\star$ is attracting. If $A$ has an eigenvalue $\lambda$ with $|\lambda|>1$, then the linear iteration $e_{t+1}=Ae_t$ grows without bound from every start that has a component along its eigenvector.
+:proof
+Choose $q$ with $\norm A_2<q<1$ and a ball around $x^\star$ on which $\norm{T'(x)}_2\le q$. For $x$ in the ball $\norm{T(x)-x^\star}=\norm{T(x)-T(x^\star)}\le q\norm{x-x^\star}$. So the iterates stay in the ball and converge at the rate $q^t$. For the second claim the component along the eigenvector is multiplied by $\lambda$ in every step.
+:cor gd | The stability limit of gradient descent
+Let $f$ be twice continuously differentiable with a minimum at $x^\star$ and Hessian $H\succ0$ there. For $T(x)=x-\gamma\nabla f(x)$, $A=I-\gamma H$. The minimum is attracting if $\gamma<\frac2{\lambda_{\max}(H)}$, and linearly unstable if $\gamma>\frac2{\lambda_{\max}(H)}$.
+:proof
+The eigenvalues of $A$ are $1-\gamma\lambda_i(H)<1$. The condition $1-\gamma\lambda_{\max}>-1$ is $\gamma\lambda_{\max}<2$.
+:def precond | Preconditioned step
+For a symmetric $P\succ0$ the **preconditioned gradient step** is $x-\gamma P^{-1}\nabla f(x)$.
+:prop pre | A preconditioner changes the relevant curvature
+With $u=P^{1/2}x$ the preconditioned step on $f$ is a plain gradient step on $g(u)=f(P^{-1/2}u)$, whose Hessian is $P^{-1/2}HP^{-1/2}$. So the stability limit is $\gamma<\frac2{\lambda_{\max}(P^{-1/2}HP^{-1/2})}$, and $P=H$ makes all curvatures equal to 1.
+:proof
+$\nabla g(u)=P^{-1/2}\nabla f(x)$, so $u-\gamma\nabla g(u)=P^{1/2}\big(x-\gamma P^{-1}\nabla f(x)\big)$.
+:check $f$ has the Hessian eigenvalues 100 and 1 at its minimum. Which steps are stable, and what is the rate for the best one?
+:answer $\gamma<0.02$. The best step $\tfrac2{101}$ has the rate $\tfrac{99}{101}\approx0.98$.

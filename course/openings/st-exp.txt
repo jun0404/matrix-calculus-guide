@@ -1,0 +1,23 @@
+# st-exp 27.0
+heading: The objects of this module: natural parameters, minimal families, links
+[[st-exp-def-family]] defines an exponential family through one function $A$. This section proves the convexity of $A$ from an inequality, and names the two conditions under which the parameter is determined by the law.
+:lem conv | Hölder makes the log-partition function convex
+Let $T:\mathcal Y\to\R^k$ and $h\ge0$ be as in [[st-exp-def-family]]. The set $\Theta=\{\theta:A(\theta)<\infty\}$ is convex and $A$ is convex on it.
+:proof
+Let $\theta_0,\theta_1\in\Theta$ and $0<\tau<1$. With $f_i=h\,e^{\ip{\theta_i}T}$ the integrand at $(1-\tau)\theta_0+\tau\theta_1$ is $f_0^{1-\tau}f_1^\tau$. Hölder's inequality ([[mp-modes-holder]]) with exponents $\tfrac1{1-\tau},\tfrac1\tau$ gives $\int f_0^{1-\tau}f_1^\tau d\nu\le\big(\int f_0d\nu\big)^{1-\tau}\big(\int f_1d\nu\big)^\tau$. Take logarithms.
+:text
+This proof needs no derivative. [[st-exp-thm-logpartition]] gives a second reason: the Hessian of $A$ is a covariance matrix.
+:def min | Minimal family
+The family is **minimal** if no nontrivial combination of the statistics is constant: $\ip u{T(y)}=c$ for $h\,d\nu$-almost every $y$ only when $u=0$.
+:prop strict | Minimal means strictly convex and identifiable
+For a minimal family $A$ is strictly convex on $\Theta$, and different $\theta$ give different laws.
+:proof
+Equality in Hölder's inequality holds only if $f_0$ and $f_1$ are proportional almost everywhere ([[mp-modes-holder]]), that is $\ip{\theta_1-\theta_0}{T(y)}$ is constant. Minimality forces $\theta_1=\theta_0$. If $\theta_0,\theta_1$ give the same density, then again $\ip{\theta_1-\theta_0}{T}$ is constant almost everywhere where $h>0$.
+:ex over | A family that is not minimal
+Categorical data on $\{1,\dots,K\}$ with $T(y)=e_y\in\R^K$ has $p_\theta(y)=\softmax(\theta)_y$. Since $\sum_iT_i(y)=1$, the family is not minimal: $\theta$ and $\theta+c\mathbf 1$ give the same law. Fixing $\theta_K=0$ makes it minimal.
+:def glm | Link function and linear predictor
+A **generalized linear model** describes $y_i$ given features $x_i$ by an exponential family whose mean is $\mu_i=g^{-1}(x_i^Tw)$. The number $x_i^Tw$ is the **linear predictor** and $g$ is the **link function**. The link is **canonical** if the linear predictor is the natural parameter itself, so that $g^{-1}=A'$.
+:ex three | Three canonical links
+Gaussian with variance 1: $A(\theta)=\tfrac12\theta^2$, $\mu=\theta$, the identity link. Bernoulli: $A(\theta)=\log(1+e^\theta)$, $\mu=\frac1{1+e^{-\theta}}$, the log-odds link. Poisson: $A(\theta)=e^\theta$, $\mu=e^\theta$, the logarithmic link.
+:check For the Bernoulli family compute $A''(\theta)$ and compare it with the variance.
+:answer $A'=\mu$ and $A''=\mu(1-\mu)$, the variance of a Bernoulli variable with mean $\mu$.

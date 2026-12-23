@@ -1,0 +1,36 @@
+# fr-synth 90.0
+heading: A complete small research exercise, with a model solution
+The best way to learn how research is done is to do a small piece of it to the end. This section sets an exercise with four tasks, solves it completely, and gives the rubric by which such a report is judged. The subject is the exact risk of least squares from [[fr-asym]], because its proof is short enough to take apart.
+:def task | The exercise
+Choose a theorem of this part with a proof that you can follow. Write a report of four parts. (1) **Reproduce** a simplified result, with a proof and a numerical check. (2) **Find a condition that cannot be removed**, by a counterexample. (3) **Compare two papers** on the same question after translating both into one set of conventions. (4) **Design a follow-up** that could turn out to be false, and say in advance which result would refute it.
+:text
+What follows is a model solution. It is a course derivation, written at the length that is expected.
+:prop repro | Part 1, the result to reproduce
+Let $X\in\R^{n\times d}$ have independent $N(0,1)$ entries, $y=X\theta^\star+\eps$ with noise of variance $\sigma^2$, and $d/n\to\gamma<1$. The least squares estimate has $\E\norm{\hat\theta-\theta^\star}^2\to\frac{\sigma^2\gamma}{1-\gamma}$.
+:proof
+This is [[fr-asym-o-ols]]. The risk is exactly $\frac{\sigma^2d}{n-d-1}$, from the mean of an inverse Wishart matrix. **Check.** For $n=200$, $d=100$, $\sigma=1$ the formula gives $\tfrac{100}{99}=1.010$, and the limit is 1. The average over $2000$ simulated data sets is within one percent of it.
+:text
+**Part 2.** The proof uses the Gaussian law only through $\E(X^TX)^{-1}$. Is the limit the same for every design with $\E xx^T=I$? The answer is no.
+:thm onehot | Part 2, the condition that cannot be removed
+Let the rows of $X$ be independent copies of $x=\sqrt d\,e_J$ with $J$ uniform on $\{1,\dots,d\}$. Then $\E x=\tfrac1{\sqrt d}\mathbf 1$ and $\E xx^T=I$. Let $\hat\theta$ be the least squares solution of smallest norm, and let $\tfrac dn\to\gamma\in(0,\infty)$ and $\norm{\theta^\star}^2=\rho^2$. If $N$ is a Poisson variable with mean $\tfrac1\gamma$, then
+$$\E\norm{\hat\theta-\theta^\star}^2\to\sigma^2\,\E\Big[\frac{\mathbf 1_{\{N\ge1\}}}N\Big]+\rho^2e^{-1/\gamma}.$$
+:proof
+$\E xx^T=\tfrac1d\sum_jd\,e_je_j^T=I$. Let $N_j$ be the number of rows with $J=j$. The matrix $X^TX=d\,\diag(N_1,\dots,N_d)$ is diagonal, so the coordinates separate. If $N_j\ge1$, then $\hat\theta_j=\theta_j^\star+\frac1{\sqrt d}\cdot(\text{average of }N_j\text{ noise terms})$, with mean squared error $\frac{\sigma^2}{dN_j}$. If $N_j=0$, the solution of smallest norm has $\hat\theta_j=0$, with squared error $(\theta^\star_j)^2$. All $N_j$ have the same binomial law with parameters $n$ and $\tfrac1d$, so
+$$\E\norm{\hat\theta-\theta^\star}^2=\sigma^2\,\E\Big[\frac{\mathbf 1_{\{N_1\ge1\}}}{N_1}\Big]+\rho^2\,P(N_1=0).$$
+The mean of the binomial law tends to $\tfrac1\gamma$, so it converges to the Poisson law, as in [[mp-lln-p4]], and the function $k\mapsto\tfrac1k\mathbf 1_{\{k\ge1\}}$ is bounded.
+:ex numbers | The two limits side by side
+For $\gamma=\tfrac12$, $\sigma=1$ and $\theta^\star=0$ the Gaussian design gives $1$. The design above gives $e^{-2}\sum_{k\ge1}\frac{2^k}{k\cdot k!}\approx0.499$. The second moments of the inputs are the same. For $\theta^\star\ne0$ there is in addition an error $0.135\,\rho^2$ that more careful estimation cannot remove, because about 13.5 percent of the coordinates were never observed.
+:text
+So "isotropic inputs" is not enough. The theorems of this area assume independent entries with some moments, or a similar condition that makes $\ip x{Mx}$ concentrate around $\tr M$, as in [[rmt-mp-o-quadcon]]. For $x=\sqrt d\,e_J$ and a diagonal $M$, $x^TMx=dM_{JJ}$ does not concentrate at all.
+
+**Part 3, two papers under one convention.** Suppose paper A minimizes $\tfrac1n\norm{y-Xw}^2+\lambda_A\norm w^2$ with $\E xx^T=I$, and paper B minimizes $\tfrac12\norm{y-Xw}^2+\tfrac{\lambda_B}2\norm w^2$ with $\E xx^T=\tfrac1dI$. Write $X_B=X_A/\sqrt d$, so $w_B=\sqrt d\,w_A$ describes the same function. The objective of B is $\tfrac12\norm{y-X_Aw_A}^2+\tfrac{\lambda_Bd}2\norm{w_A}^2$. Dividing by $n/2$ shows that the two problems agree when $\lambda_A=\lambda_B\,\tfrac dn$. A plot in B with $\lambda_B=1$ is a plot in A with $\lambda_A=\gamma$. Also $\norm{\hat w-w^\star}^2$ in B is $d$ times the value in A, while the prediction error $\E(x^T(\hat w-w^\star))^2$ is the same number in both. Compare the prediction errors.
+
+**Part 4, a follow-up that can fail.** Claim: for independent entries with mean 0, variance 1 and a finite fourth moment, the limit is the Gaussian one. Test: entries $\pm1$, and entries with a rescaled $t$ law with 5 degrees of freedom, $\gamma=\tfrac12$, $n=200,400,800$. The claim is refuted if the average risk stays away from 1 by more than three standard errors as $n$ grows. A second claim, that the same holds for entries with infinite fourth moment, is less certain, and the plan says so before the experiment.
+:note Rubric, 20 points
+- **Correctness, 6.** The proof is complete, and each condition is used where it is named.
+- **The counterexample, 5.** It violates exactly one condition, and its behavior is computed and not only simulated.
+- **Conventions, 4.** Every symbol of both papers is translated, with one check in numbers.
+- **The follow-up, 3.** It names the result that would refute it, the sizes, and the error bars.
+- **Honesty, 2.** What was read, what was only cited, and what remains unknown is stated.
+:check In the counterexample let $\gamma\to0$ (many samples). What does the risk become, and does it agree with the Gaussian formula?
+:answer $N$ is close to its mean $\tfrac1\gamma$, so $\E\tfrac1N\approx\gamma$ and $e^{-1/\gamma}\to0$. Both designs give $\sigma^2\gamma$. The difference appears only when $d$ and $n$ are of the same order.

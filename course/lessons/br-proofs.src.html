@@ -1,0 +1,594 @@
+@@id br-proofs
+@@src New bridge module of the revised course. It replaces nothing and prepares every later proof. Examples use integers and real numbers only.
+@@block
+<p class="lead">This course proves what it uses. To follow a proof you have to read a statement exactly as it is written, and to write a proof you need a small number of standard moves. This module starts with a diagnostic of twelve short questions. Each question points to the session that repairs it. The four sessions cover statements with "for every" and "there is", sets and functions, sums with an index, and three ways to prove a statement.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Read and negate statements that contain "for every" and "there is", and tell an implication from its converse.</li>
+<li>Prove that two sets are equal, and decide whether a function is injective or surjective.</li>
+<li>Compute with a sum sign: rename the index, split a sum, exchange the order of a double sum.</li>
+<li>Prove a formula for every natural number by induction.</li>
+<li>Write a direct proof, a proof by contradiction and a counterexample, and find the flaw in a false proof.</li>
+</ul>
+</div>
+<div class="box note" id="br-proofs-plan"><div class="label">A diagnostic, four sessions, and what they need</div>
+<p><strong>Before you start</strong> you need arithmetic with integers and real numbers, and the algebra of school: brackets, squares, solving a quadratic equation. Nothing else is assumed.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Diagnostic questions</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>What exactly does a statement claim?</td><td>1, 2, 3</td><td>62 minutes</td></tr>
+<tr><td>2</td><td>When are two sets equal, and what is a function?</td><td>4, 5, 6</td><td>68 minutes</td></tr>
+<tr><td>3</td><td>How do you compute with a sum sign, and prove a formula for every n?</td><td>7, 8, 9, 10</td><td>70 minutes</td></tr>
+<tr><td>4</td><td>What counts as a proof?</td><td>11, 12</td><td>70 minutes</td></tr>
+</table></div>
+<p><strong>How to use the diagnostic.</strong> Answer all twelve questions on paper before you open any answer. It takes about 25 minutes. Then mark each question as right, wrong or unsure. If every question of a session is right and you were sure of it, do only the last two problems of that session. Otherwise study the session in full. All items of this module are new. The times are editorial estimates from the length and kind of each item, not measurements, and they are computed for a reader who studies every session in full.</p>
+<p><strong>Why this order.</strong> Statements come first, because sets, sums and proofs are all written as statements. Sets and functions come second, because the later modules describe every object as an element of a set and every model as a function. Sums are third. The module on matrix products uses double sums in its first proof, and induction is the tool that proves formulas for sums. The methods of proof come last and use examples from the three sessions before.</p>
+</div>
+
+@@block i=br-proofs-diag
+@@title Diagnostic. Which sessions do you need?
+<h3 id="br-proofs-diag">Diagnostic. Which sessions do you need?</h3>
+<p class="uses">Twelve questions, about 25 minutes. Write your answers down first. Each answer names the session that treats the question.</p>
+<div class="qc"><p><strong>Question 1.</strong> Statement A: for every real number ⟦x⟧ there is a real number ⟦y⟧ with ⟦y>x⟧. Statement B: there is a real number ⟦y⟧ such that ⟦y>x⟧ for every real number ⟦x⟧. Which of the two are true?</p>
+<details class="ans"><summary>Answer</summary><div><p>A is true: for a given ⟦x⟧ take ⟦y=x+1⟧. B is false: no single number is larger than every real number, and it is not even larger than itself. The order of the two phrases changes the meaning. Session 1.</p></div></details></div>
+<div class="qc"><p><strong>Question 2.</strong> Write the negation of the statement "every entry of the vector ⟦v⟧ is positive" without starting with "it is not true that".</p>
+<details class="ans"><summary>Answer</summary><div><p>"Some entry of ⟦v⟧ is zero or negative." The answer "every entry of ⟦v⟧ is zero or negative" is wrong: for ⟦v=(1,-1)⟧ both the statement and that sentence are false. Session 1.</p></div></details></div>
+<div class="qc"><p><strong>Question 3.</strong> The statement "if an integer ⟦n⟧ is a multiple of 4, then ⟦n⟧ is even" is true. Is its converse true? Write its contrapositive.</p>
+<details class="ans"><summary>Answer</summary><div><p>The converse is "if ⟦n⟧ is even, then ⟦n⟧ is a multiple of 4". It is false, as ⟦n=2⟧ shows. The contrapositive is "if ⟦n⟧ is odd, then ⟦n⟧ is not a multiple of 4". It is true, as every contrapositive of a true implication is. Session 1.</p></div></details></div>
+<div class="qc"><p><strong>Question 4.</strong> Let ⟦A=\{x\in\R:x^2<4\}⟧ and ⟦B=\{x\in\R:x<2\}⟧. Is ⟦A⟧ a subset of ⟦B⟧? Is ⟦B⟧ a subset of ⟦A⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦A⟧ is the set of numbers between ⟦-2⟧ and 2, so every element of ⟦A⟧ is smaller than 2 and ⟦A\subseteq B⟧. The number ⟦-3⟧ is in ⟦B⟧ and not in ⟦A⟧, so ⟦B⟧ is not a subset of ⟦A⟧. Session 2.</p></div></details></div>
+<div class="qc"><p><strong>Question 5.</strong> Let ⟦f⟧ be the function from ⟦\R⟧ to ⟦\R⟧ with ⟦f(x)=x^2⟧. Do different inputs always give different outputs? Is every real number an output? What changes when ⟦f⟧ is regarded as a function from the numbers ⟦x\ge0⟧ to the numbers ⟦y\ge0⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>No: ⟦f(-1)=f(1)⟧. No: ⟦-1⟧ is not a square. With the smaller domain and codomain both answers become yes, because every number ⟦y\ge0⟧ has exactly one square root ⟦x\ge0⟧. Domain and codomain are part of a function. Session 2.</p></div></details></div>
+<div class="qc"><p><strong>Question 6.</strong> Let ⟦f(x)=x+1⟧ and ⟦g(x)=2x⟧. Compute ⟦(f\circ g)(3)⟧ and ⟦(g\circ f)(3)⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦(f\circ g)(3)=f(g(3))=f(6)=7⟧ and ⟦(g\circ f)(3)=g(f(3))=g(4)=8⟧. The function written on the right is applied first, and the order matters. Session 2.</p></div></details></div>
+<div class="qc"><p><strong>Question 7.</strong> Compute ⟦\sum_{k=1}^4(2k-1)⟧ and ⟦\sum_{k=1}^3c⟧ for a fixed number ⟦c⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦1+3+5+7=16⟧, and ⟦c+c+c=3c⟧. A term that does not contain the index is still added once for every value of the index. Session 3.</p></div></details></div>
+<div class="qc"><p><strong>Question 8.</strong> Compute ⟦\sum_{i=1}^2\sum_{j=1}^3ij⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>For ⟦i=1⟧ the inner sum is ⟦1+2+3=6⟧, and for ⟦i=2⟧ it is ⟦2+4+6=12⟧. The total is 18. It also equals ⟦(1+2)(1+2+3)⟧. Session 3.</p></div></details></div>
+<div class="qc"><p><strong>Question 9.</strong> True or false: ⟦\sum_{k=1}^na_k=\sum_{j=0}^{n-1}a_{j+1}⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>True. Both sides are ⟦a_1+a_2+\dots+a_n⟧. The right side uses the new index ⟦j=k-1⟧. Session 3.</p></div></details></div>
+<div class="qc"><p><strong>Question 10.</strong> A statement ⟦P(n)⟧ is to be proved for every natural number ⟦n\ge1⟧ by induction. Which two things have to be shown?</p>
+<details class="ans"><summary>Answer</summary><div><p>First that ⟦P(1)⟧ is true. Second that for every ⟦n\ge1⟧, if ⟦P(n)⟧ is true then ⟦P(n+1)⟧ is true. Neither part is enough alone. Session 3.</p></div></details></div>
+<div class="qc"><p><strong>Question 11.</strong> Someone claims that ⟦xy=yx+1⟧ never holds for real numbers, and someone else claims that ⟦(x+y)^2=x^2+y^2⟧ holds for all real numbers. For which claim is one example enough to settle it, and what does the example show?</p>
+<details class="ans"><summary>Answer</summary><div><p>One example settles the second claim: ⟦x=y=1⟧ gives 4 on the left and 2 on the right, so the claim is false. A statement about all numbers is refuted by a single counterexample. The first claim is true, since ⟦xy=yx⟧ for all real numbers, but no number of examples proves it. It needs an argument that covers every pair. Session 4.</p></div></details></div>
+<div class="qc"><p><strong>Question 12.</strong> A proof begins with "Suppose that ⟦\sqrt2=p/q⟧ for integers ⟦p⟧ and ⟦q⟧ with no common factor" and ends with "so ⟦p⟧ and ⟦q⟧ are both even". What has been proved, and why?</p>
+<details class="ans"><summary>Answer</summary><div><p>It has been proved that ⟦\sqrt2⟧ is not a fraction of integers. The assumption led to a statement that contradicts it: two even numbers have the common factor 2. An assumption that leads to a contradiction is false. Session 4.</p></div></details></div>
+
+@@block i=br-proofs-s1
+@@title Session 1. What exactly does a statement claim?
+<h3 id="br-proofs-s1">Session 1. What exactly does a statement claim?</h3>
+<p class="uses">Session plan, 62 minutes: one prediction 3, reading 7, worked examples and proofs 6, practice 41, correction 5.</p>
+<p><strong>A question to answer first.</strong> Here are two sentences about the numbers ⟦1/n⟧ for ⟦n=1,2,3,\dots⟧.</p>
+<ol>
+<li>For every ⟦\eps>0⟧ there is a number ⟦N⟧ such that ⟦1/n<\eps⟧ for all ⟦n\ge N⟧.</li>
+<li>There is a number ⟦N⟧ such that for every ⟦\eps>0⟧, ⟦1/n<\eps⟧ for all ⟦n\ge N⟧.</li>
+</ol>
+<p>They use the same words in another order. Predict: are both true, both false, or only one?</p>
+<p>Only the first is true. In sentence 1 the number ⟦N⟧ is chosen after ⟦\eps⟧ is known, so it may depend on ⟦\eps⟧. For ⟦\eps=0.1⟧ take ⟦N=11⟧, for ⟦\eps=0.01⟧ take ⟦N=101⟧. In sentence 2 one single ⟦N⟧ must work for every ⟦\eps⟧ at once. Then ⟦1/N⟧ would be smaller than every positive number, also smaller than ⟦\eps=1/(2N)⟧, which is false. Sentence 1 is the statement that the numbers ⟦1/n⟧ approach 0. It returns, with a proof, in the module on real sequences.</p>
+<p><strong>The objects.</strong> A <strong>statement</strong> is a sentence that is either true or false. "7 is a prime number" and "every even number is a multiple of 4" are statements. "⟦x>2⟧" becomes a statement only when ⟦x⟧ is given, or when a phrase in front says which ⟦x⟧ are meant. Two phrases do this.</p>
+<ul>
+<li><strong>For every</strong> ⟦x⟧ in a set, ⟦P(x)⟧. This claims ⟦P(x)⟧ for each element without exception. Some texts write ⟦\forall⟧.</li>
+<li><strong>There is</strong> an ⟦x⟧ in a set with ⟦P(x)⟧. This claims that at least one element has the property. Some texts write ⟦\exists⟧.</li>
+</ul>
+<p>This course writes the words. When two such phrases follow each other, an object that is introduced later may depend on the objects introduced before it. That is the whole difference between the two sentences above.</p>
+<p><strong>Negation.</strong> The negation of a statement is the statement that is true exactly when the first one is false. Two rules cover the phrases above.</p>
+<ul>
+<li>The negation of "for every ⟦x⟧, ⟦P(x)⟧" is "there is an ⟦x⟧ for which ⟦P(x)⟧ is false".</li>
+<li>The negation of "there is an ⟦x⟧ with ⟦P(x)⟧" is "for every ⟦x⟧, ⟦P(x)⟧ is false".</li>
+</ul>
+<p>For a chain of phrases, go from left to right, exchange "for every" and "there is" at each step, and negate the last part. Two more rules are needed for the last part: the negation of "⟦P⟧ and ⟦Q⟧" is "not ⟦P⟧, or not ⟦Q⟧", and the negation of "⟦P⟧ or ⟦Q⟧" is "not ⟦P⟧, and not ⟦Q⟧". In mathematics "or" always allows both.</p>
+<div class="box ex" id="br-proofs-ex-neg"><div class="label">Worked example <span class="bname">(negating a chain)</span></div>
+<p>A list of numbers ⟦a_1,a_2,a_3,\dots⟧ is said to approach 0 when: for every ⟦\eps>0⟧ there is an ⟦N⟧ such that for all ⟦n\ge N⟧, ⟦|a_n|<\eps⟧.</p>
+<p><strong>Negation, step by step.</strong> "For every ⟦\eps>0⟧" becomes "there is an ⟦\eps>0⟧". "There is an ⟦N⟧" becomes "for every ⟦N⟧". "For all ⟦n\ge N⟧" becomes "there is an ⟦n\ge N⟧". The last part ⟦|a_n|<\eps⟧ becomes ⟦|a_n|\ge\eps⟧. The negation is: there is an ⟦\eps>0⟧ such that for every ⟦N⟧ there is an ⟦n\ge N⟧ with ⟦|a_n|\ge\eps⟧.</p>
+<p><strong>Use.</strong> The list ⟦a_n=(-1)^n⟧, which is ⟦-1,1,-1,1,\dots⟧, does not approach 0. Take ⟦\eps=\tfrac12⟧. For every ⟦N⟧ the index ⟦n=N⟧ already has ⟦|a_n|=1\ge\tfrac12⟧.</p>
+</div>
+<p><strong>Implications.</strong> The statement "if ⟦P⟧, then ⟦Q⟧" claims one thing only: whenever ⟦P⟧ is true, ⟦Q⟧ is true as well. It says nothing about the case that ⟦P⟧ is false. So it is false in exactly one situation, when ⟦P⟧ is true and ⟦Q⟧ is false. Three related statements have names.</p>
+<ul>
+<li>The <strong>converse</strong> is "if ⟦Q⟧, then ⟦P⟧". It is a different claim and may be false when the implication is true.</li>
+<li>The <strong>contrapositive</strong> is "if not ⟦Q⟧, then not ⟦P⟧".</li>
+<li>"⟦P⟧ <strong>exactly when</strong> ⟦Q⟧" claims the implication and its converse together. Other texts say "if and only if".</li>
+</ul>
+<p><strong>Two words for the two directions.</strong> When "if ⟦P⟧, then ⟦Q⟧" is true, ⟦P⟧ is called <strong>sufficient</strong> for ⟦Q⟧: knowing ⟦P⟧ is enough to conclude ⟦Q⟧. And ⟦Q⟧ is called <strong>necessary</strong> for ⟦P⟧: without ⟦Q⟧ there can be no ⟦P⟧. Being a multiple of 4 is sufficient for being even, and it is not necessary. Later modules speak of necessary conditions and of sufficient conditions for a smallest value, and the two are different theorems.</p>
+<p><strong>The decisive idea.</strong> An implication and its contrapositive forbid the same single situation. So they are true together or false together, and you may prove whichever is easier.</p>
+<div class="box thm" id="br-proofs-prop-contra"><div class="label">Proposition B1.1 <span class="bname">(An implication and its contrapositive say the same)</span></div>
+<p>For any two statements ⟦P⟧ and ⟦Q⟧, the statement "if ⟦P⟧, then ⟦Q⟧" is true exactly when the statement "if not ⟦Q⟧, then not ⟦P⟧" is true.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>"If ⟦P⟧, then ⟦Q⟧" is false in one situation only: ⟦P⟧ is true and ⟦Q⟧ is false. "If not ⟦Q⟧, then not ⟦P⟧" is false in one situation only: "not ⟦Q⟧" is true and "not ⟦P⟧" is false. That is again the situation in which ⟦Q⟧ is false and ⟦P⟧ is true. The two statements are false in the same situation, so they are true in the same situations. <span class="qed">∎</span></p>
+</div>
+<p><strong>What changes for the converse.</strong> The converse forbids another situation, ⟦Q⟧ true and ⟦P⟧ false. Take real numbers and the true statement "if ⟦x>2⟧, then ⟦x^2>4⟧". Its converse "if ⟦x^2>4⟧, then ⟦x>2⟧" is false, because ⟦x=-3⟧ has ⟦x^2=9>4⟧ and is not larger than 2. Its contrapositive "if ⟦x^2\le4⟧, then ⟦x\le2⟧" is true.</p>
+<p><strong>Where this is used.</strong> Results in this course have the form "for every step size below a certain bound, the method converges" or "there is a weight vector with loss zero". The first kind is refuted by one bad step size and is never proved by examples. The second kind is proved by showing one weight vector. Knowing which kind you face tells you what work is needed.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Negate: "for every data point there is a model that predicts it exactly". Then say which of the statement and its negation is true when there are two data points and one hundred models, none of which predicts the second data point exactly.</p>
+<details class="ans"><summary>Answer</summary><div><p>Negation: "there is a data point that no model predicts exactly". With the given facts the second data point is such a point, so the negation is true and the statement is false.</p></div></details></div>
+<h4 class="drillh" id="br-proofs-s1-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: decide four statements, negate three, form converses and contrapositives, prove an "exactly when" statement, repair a false implication, then read two claims about models.</p>
+<div class="box exer" id="br-proofs-p1"><div class="label">Problem B1.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(True or false, and why)</span></div>
+<p class="uses">Skill: reading the order of "for every" and "there is". About 5 minutes.</p>
+<p>Decide whether each statement is true, and give a reason in one sentence.</p>
+<p>(a) For every integer ⟦n⟧ there is an integer ⟦m⟧ with ⟦m+n=0⟧.</p>
+<p>(b) There is an integer ⟦m⟧ such that ⟦m+n=0⟧ for every integer ⟦n⟧.</p>
+<p>(c) There is a real number ⟦x⟧ with ⟦x^2=2⟧.</p>
+<p>(d) For every real number ⟦x⟧, ⟦x^2>0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In (a) the number ⟦m⟧ may depend on ⟦n⟧. In (b) it may not.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>A statement with "for every" is false as soon as one element fails. Try special numbers such as 0.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) True. For a given ⟦n⟧ take ⟦m=-n⟧.</p>
+<p>(b) False. If ⟦m+0=0⟧ and ⟦m+1=0⟧, then ⟦m=0⟧ and ⟦m=-1⟧ at the same time.</p>
+<p>(c) True. ⟦x=\sqrt2⟧ is such a number. One example proves a statement with "there is".</p>
+<p>(d) False. ⟦x=0⟧ gives ⟦x^2=0⟧, which is not larger than 0. One counterexample refutes a statement with "for every".</p>
+<p><strong>Typical error.</strong> Calling (d) true because it holds for almost all numbers. A statement with "for every" has no exceptions.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p2"><div class="label">Problem B1.2 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Three negations)</span></div>
+<p class="uses">Skill: negating phrase by phrase. About 5 minutes.</p>
+<p>Write the negation of each statement. Do not begin with "it is not true that".</p>
+<p>(a) Every row of the table contains a zero.</p>
+<p>(b) There is a number ⟦x⟧ with ⟦f(x)=0⟧ and ⟦x>0⟧.</p>
+<p>(c) For every number ⟦x⟧ there is a number ⟦y⟧ with ⟦f(y)>f(x)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Exchange "for every" and "there is", then negate what follows.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>In (b) the last part is an "and". Its negation is an "or".</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) There is a row of the table that contains no zero.</p>
+<p>(b) For every number ⟦x⟧: ⟦f(x)\ne0⟧ or ⟦x\le0⟧.</p>
+<p>(c) There is a number ⟦x⟧ such that ⟦f(y)\le f(x)⟧ for every number ⟦y⟧. In words: ⟦f⟧ has a largest value, and it is taken at ⟦x⟧.</p>
+<p><strong>Check.</strong> A statement and its negation can never be true together. In (c), a function that keeps growing satisfies the statement, and a function with a largest value satisfies the negation.</p>
+<p><strong>Typical error.</strong> In (a), writing "every row contains no zero". That is much stronger than the negation.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p3"><div class="label">Problem B1.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Converse and contrapositive)</span></div>
+<p class="uses">Skill: forming the two related statements and testing them, and the words necessary and sufficient. About 7 minutes.</p>
+<p>For each implication write the converse and the contrapositive, and decide which of the three statements are true. The letters stand for integers in (a) and for real numbers in (b).</p>
+<p>(a) If ⟦n⟧ is a multiple of 6, then ⟦n⟧ is a multiple of 3.</p>
+<p>(b) If ⟦ab=0⟧, then ⟦a=0⟧ or ⟦b=0⟧.</p>
+<p>(c) Fill each gap with "necessary", "sufficient" or "necessary and sufficient". Being a multiple of 6 is ... for being a multiple of 3. For real numbers, "⟦a=0⟧ or ⟦b=0⟧" is ... for ⟦ab=0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The contrapositive of (b) needs the negation of an "or".</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c): the first part of a true implication is sufficient for the second part, and the second part is necessary for the first.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The implication is true, since ⟦n=6k=3\cdot(2k)⟧. Converse: if ⟦n⟧ is a multiple of 3, then ⟦n⟧ is a multiple of 6. False, as ⟦n=3⟧ shows. Contrapositive: if ⟦n⟧ is not a multiple of 3, then ⟦n⟧ is not a multiple of 6. True, by Proposition B1.1.</p>
+<p>(b) The implication is true for real numbers: if ⟦a\ne0⟧, divide ⟦ab=0⟧ by ⟦a⟧ to get ⟦b=0⟧. Converse: if ⟦a=0⟧ or ⟦b=0⟧, then ⟦ab=0⟧. True. Contrapositive: if ⟦a\ne0⟧ and ⟦b\ne0⟧, then ⟦ab\ne0⟧. True. Here the implication and its converse both hold, so ⟦ab=0⟧ exactly when ⟦a=0⟧ or ⟦b=0⟧.</p>
+<p>(c) Being a multiple of 6 is sufficient for being a multiple of 3, by (a). It is not necessary, because the converse is false. In (b) both directions hold, so "⟦a=0⟧ or ⟦b=0⟧" is necessary and sufficient for ⟦ab=0⟧.</p>
+<p><strong>A look ahead, not needed yet.</strong> Statement (b) is false for matrices: two matrices that are not zero can have the product zero. The module on matrix products shows an example.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p4"><div class="label">Problem B1.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Even numbers and even squares)</span></div>
+<p class="uses">Skill: proving an "exactly when" statement in two directions, one of them through the contrapositive. About 9 minutes.</p>
+<p>An integer is <strong>even</strong> when it equals ⟦2k⟧ for some integer ⟦k⟧, and <strong>odd</strong> when it equals ⟦2k+1⟧ for some integer ⟦k⟧. Every integer is one or the other, and none is both. Prove: an integer ⟦n⟧ is even exactly when ⟦n^2⟧ is even.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>There are two implications to prove: "if ⟦n⟧ is even, then ⟦n^2⟧ is even" and "if ⟦n^2⟧ is even, then ⟦n⟧ is even".</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For the second, prove the contrapositive: if ⟦n⟧ is odd, then ⟦n^2⟧ is odd.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>Square ⟦2k+1⟧ and write the result as 2 times an integer, plus 1.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>First direction.</strong> Let ⟦n⟧ be even, so ⟦n=2k⟧ for an integer ⟦k⟧. Then ⟦n^2=4k^2=2\cdot(2k^2)⟧, and ⟦2k^2⟧ is an integer. So ⟦n^2⟧ is even.</p>
+<p><strong>Second direction, through the contrapositive.</strong> Let ⟦n⟧ be odd, so ⟦n=2k+1⟧. Then ⟦n^2=4k^2+4k+1=2\cdot(2k^2+2k)+1⟧, which is odd. So an odd number has an odd square. By Proposition B1.1 this is the same as: if ⟦n^2⟧ is even, then ⟦n⟧ is even.</p>
+<p><strong>Why the key move works.</strong> Starting from "⟦n^2⟧ is even" gives ⟦n^2=2m⟧, and there is no direct way to get from there to ⟦n⟧. The contrapositive starts from a formula for ⟦n⟧ itself, which can be squared.</p>
+<p><strong>Typical error.</strong> Proving only the first direction and calling the statement proved. "Exactly when" always asks for two proofs.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p5"><div class="label">Problem B1.5 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Repair a false implication)</span></div>
+<p class="uses">Skill: finding a counterexample and the assumption that was missing. About 6 minutes.</p>
+<p>(a) Show that the statement "for all real numbers ⟦x⟧ and ⟦y⟧: if ⟦x<y⟧, then ⟦x^2<y^2⟧" is false.</p>
+<p>(b) Add one assumption on ⟦x⟧ that makes the statement true, and prove it.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Try a negative ⟦x⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>⟦y^2-x^2=(y-x)(y+x)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Take ⟦x=-2⟧ and ⟦y=1⟧. Then ⟦x<y⟧, and ⟦x^2=4⟧ is not smaller than ⟦y^2=1⟧.</p>
+<p>(b) Assume in addition ⟦x\ge0⟧. If ⟦0\le x<y⟧, then ⟦y-x>0⟧ and ⟦y+x>0⟧, so ⟦y^2-x^2=(y-x)(y+x)>0⟧, which is ⟦x^2<y^2⟧.</p>
+<p><strong>Where the assumption is used.</strong> Only in ⟦y+x>0⟧. In the counterexample ⟦y+x=-1⟧ is negative, and the product changes its sign.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p6"><div class="label">Problem B1.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(One model for all points, or one model for each point)</span></div>
+<p class="uses">Skill: the order of two phrases in a claim about data. About 7 minutes.</p>
+<p>A model with one weight ⟦w⟧ predicts the value ⟦wx⟧ for the input ⟦x⟧. There are two data points: input 1 with observed value 1, and input 1 with observed value 2. Consider two claims.</p>
+<p>Claim 1: for every data point there is a weight ⟦w⟧ whose prediction equals the observed value.</p>
+<p>Claim 2: there is a weight ⟦w⟧ whose prediction equals the observed value for every data point.</p>
+<p>(a) Decide both claims for these data. (b) Which claim implies the other, whatever the data are? (c) Write the negation of Claim 2.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For Claim 1 you may choose a new ⟦w⟧ for each data point.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Claim 1 is true: ⟦w=1⟧ predicts the first point, and ⟦w=2⟧ predicts the second. Claim 2 is false: one weight would need ⟦w\cdot1=1⟧ and ⟦w\cdot1=2⟧ at once.</p>
+<p>(b) Claim 2 implies Claim 1. If one weight works for all points, then for each point that same weight is a weight that works. The data above show that Claim 1 does not imply Claim 2.</p>
+<p>(c) For every weight ⟦w⟧ there is a data point whose observed value differs from the prediction.</p>
+<p><strong>Why this matters.</strong> A model that fits a data set is a statement of the second kind. Fitting each point with its own model says nothing.</p>
+</div></details>
+</div>
+
+@@block i=br-proofs-s2
+@@title Session 2. When are two sets equal, and what is a function?
+<h3 id="br-proofs-s2">Session 2. When are two sets equal, and what is a function?</h3>
+<p class="uses">Session plan, 68 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 6, practice 42, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the negation of "for every ⟦x⟧ there is a ⟦y⟧ with ⟦P(x,y)⟧". Then write the contrapositive of "if ⟦P⟧, then ⟦Q⟧" and say why it may replace the implication in a proof.</p>
+<p><strong>A question to answer first.</strong> Let ⟦f⟧ be the rule ⟦x\mapsto x^2⟧ for all real numbers, with real numbers as possible outputs. Let ⟦g⟧ be the same rule for the numbers ⟦x\ge0⟧ only, with the numbers ⟦y\ge0⟧ as possible outputs. Predict: are ⟦f⟧ and ⟦g⟧ the same function? Can the equation "output equals 9" be solved for the input in exactly one way?</p>
+<p>They are different functions with the same formula. For ⟦f⟧ the equation ⟦f(x)=9⟧ has the two solutions 3 and ⟦-3⟧, and ⟦f(x)=-1⟧ has none. For ⟦g⟧ every allowed output comes from exactly one input, so ⟦g⟧ can be undone by the square root. Whether a function can be undone depends on the set of inputs and the set of allowed outputs, not on the formula alone. The same will be true for matrices, which are functions from vectors to vectors.</p>
+<p><strong>Sets.</strong> A <strong>set</strong> is a collection of objects, its <strong>elements</strong>. ⟦x\in A⟧ says that ⟦x⟧ is an element of ⟦A⟧. A set can be given by a list, as in ⟦\{0,1\}⟧, or by a property, as in ⟦\{x\in\R:x^2<4\}⟧, the set of all real numbers whose square is smaller than 4. The order of a list and repetitions do not matter. The empty set ⟦\emptyset⟧ has no elements. This course uses ⟦\N⟧ for the natural numbers ⟦1,2,3,\dots⟧, ⟦\Z⟧ for the integers and ⟦\R⟧ for the real numbers.</p>
+<ul>
+<li>⟦A\subseteq B⟧, "⟦A⟧ is a <strong>subset</strong> of ⟦B⟧", means: for every ⟦x⟧, if ⟦x\in A⟧ then ⟦x\in B⟧.</li>
+<li>⟦A=B⟧ means that the two sets have the same elements, that is, ⟦A\subseteq B⟧ and ⟦B\subseteq A⟧.</li>
+<li>The <strong>union</strong> ⟦A\cup B⟧ holds the objects that are in ⟦A⟧ or in ⟦B⟧. The <strong>intersection</strong> ⟦A\cap B⟧ holds those that are in ⟦A⟧ and in ⟦B⟧. The <strong>difference</strong> ⟦A\setminus B⟧ holds those that are in ⟦A⟧ and not in ⟦B⟧.</li>
+<li>An interval with a square bracket contains its end point, with a round bracket it does not: ⟦[0,3)⟧ is the set of ⟦x⟧ with ⟦0\le x<3⟧.</li>
+</ul>
+<p><strong>The decisive idea for sets: two inclusions.</strong> To prove ⟦A=B⟧, take an arbitrary element of ⟦A⟧ and show that it is in ⟦B⟧. Then take an arbitrary element of ⟦B⟧ and show that it is in ⟦A⟧. The two halves are separate proofs and often use different arguments.</p>
+<div class="box ex" id="br-proofs-ex-sets"><div class="label">Worked example <span class="bname">(two inclusions)</span></div>
+<p>Claim: ⟦\{x\in\R:x^2-3x+2=0\}=\{1,2\}⟧. Call the left set ⟦A⟧.</p>
+<p><strong>First inclusion, ⟦\{1,2\}\subseteq A⟧.</strong> Insert the two numbers: ⟦1-3+2=0⟧ and ⟦4-6+2=0⟧. Both satisfy the equation, so both are in ⟦A⟧.</p>
+<p><strong>Second inclusion, ⟦A\subseteq\{1,2\}⟧.</strong> Let ⟦x\in A⟧, so ⟦x^2-3x+2=0⟧. Since ⟦x^2-3x+2=(x-1)(x-2)⟧, the product ⟦(x-1)(x-2)⟧ is 0. A product of real numbers is 0 only when one factor is 0, so ⟦x=1⟧ or ⟦x=2⟧.</p>
+<p>The first half shows that the list contains no wrong number. The second half shows that the list is complete. Checking the two numbers alone would leave the second half open.</p>
+</div>
+<p><strong>Functions.</strong> A <strong>function</strong> ⟦f:X\to Y⟧ assigns to every element ⟦x⟧ of the set ⟦X⟧ exactly one element ⟦f(x)⟧ of the set ⟦Y⟧. The set ⟦X⟧ is the <strong>domain</strong> and ⟦Y⟧ is the <strong>codomain</strong>. The <strong>image</strong> of ⟦f⟧ is the set of values that occur, ⟦\{f(x):x\in X\}⟧. It is a subset of ⟦Y⟧ and may be smaller than ⟦Y⟧.</p>
+<ul>
+<li>⟦f⟧ is <strong>injective</strong> when different inputs have different outputs: if ⟦f(x)=f(x')⟧, then ⟦x=x'⟧.</li>
+<li>⟦f⟧ is <strong>surjective</strong> when every element of the codomain is an output: for every ⟦y\in Y⟧ there is an ⟦x\in X⟧ with ⟦f(x)=y⟧.</li>
+<li>⟦f⟧ is <strong>bijective</strong> when it is both. Then every ⟦y⟧ comes from exactly one ⟦x⟧, and the function ⟦f^{-1}:Y\to X⟧ that sends ⟦y⟧ back to this ⟦x⟧ is the <strong>inverse</strong> of ⟦f⟧.</li>
+<li>For ⟦f:X\to Y⟧ and ⟦g:Y\to Z⟧ the <strong>composition</strong> ⟦g\circ f:X\to Z⟧ is defined by ⟦(g\circ f)(x)=g(f(x))⟧. The function on the right acts first.</li>
+<li>For a subset ⟦B⟧ of ⟦Y⟧, the <strong>preimage</strong> of ⟦B⟧ is the set of inputs that land in ⟦B⟧, ⟦\{x\in X:f(x)\in B\}⟧. It exists for every function, also when there is no inverse.</li>
+</ul>
+<p>In the opening question ⟦f⟧ is neither injective nor surjective, and ⟦g⟧ is bijective.</p>
+<div class="box thm" id="br-proofs-prop-inj"><div class="label">Proposition B1.2 <span class="bname">(A composition of injective functions is injective)</span></div>
+<p>Let ⟦f:X\to Y⟧ and ⟦g:Y\to Z⟧ be injective. Then ⟦g\circ f⟧ is injective.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦x⟧ and ⟦x'⟧ be elements of ⟦X⟧ with ⟦(g\circ f)(x)=(g\circ f)(x')⟧. This means ⟦g(f(x))=g(f(x'))⟧. Because ⟦g⟧ is injective, its two inputs are equal: ⟦f(x)=f(x')⟧. Because ⟦f⟧ is injective, ⟦x=x'⟧. So equal outputs of ⟦g\circ f⟧ come from equal inputs. <span class="qed">∎</span></p>
+</div>
+<p><strong>How the proof is built.</strong> It follows the definition word for word. The definition of injective is an implication, so the proof assumes its first half, equal outputs, and derives its second half, equal inputs. Each assumption is used once, the one about ⟦g⟧ first because ⟦g⟧ is applied last.</p>
+<p><strong>What changes when an assumption is dropped.</strong> If ⟦g⟧ is not injective, the composition can fail to be injective: with ⟦f(x)=x⟧ and ⟦g(y)=y^2⟧ on all real numbers, ⟦g\circ f⟧ sends 1 and ⟦-1⟧ to the same value. Problem B1.11 asks the reverse question: what can be concluded about ⟦f⟧ and ⟦g⟧ when ⟦g\circ f⟧ is injective.</p>
+<p><strong>Where this is used.</strong> In this course a model is a function from inputs to predictions, a loss is a function from weights to real numbers, and a network is a composition of layers. A matrix ⟦A⟧ with ⟦m⟧ rows and ⟦n⟧ columns will be the function from ⟦\R^n⟧ to ⟦\R^m⟧ that sends ⟦v⟧ to ⟦Av⟧, and the product of two matrices will be the composition of their functions.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Let ⟦h:\Z\to\Z⟧ be given by ⟦h(n)=2n⟧. Is ⟦h⟧ injective? Is it surjective? What is its image?</p>
+<details class="ans"><summary>Answer</summary><div><p>Injective: if ⟦2n=2n'⟧ then ⟦n=n'⟧. Not surjective: the odd number 1 is not of the form ⟦2n⟧. The image is the set of even integers.</p></div></details></div>
+<h4 class="drillh" id="br-proofs-s2-practice">Independent practice, about 40 minutes</h4>
+<p class="uses">Order: list the elements of sets, compute with intervals, prove an equality of sets by two inclusions, compute compositions and a preimage, prove two statements about compositions with a counterexample, then read a classifier as a function.</p>
+<div class="box exer" id="br-proofs-p7"><div class="label">Problem B1.7 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Reading sets)</span></div>
+<p class="uses">Skill: set notation. About 4 minutes.</p>
+<p>(a) List the elements of ⟦\{n\in\Z:n^2<10\}⟧ and of ⟦\{x\in\R:x^2=-1\}⟧.</p>
+<p>(b) Let ⟦A=\{1,2\}⟧, ⟦B=\{1,2,3\}⟧ and ⟦C=\{2,1,1\}⟧. Which of these sets are equal, and which is a subset of which?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Negative integers have squares as well. Order and repetition do not matter in a list.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\{-3,-2,-1,0,1,2,3\}⟧, because ⟦3^2=9<10⟧ and ⟦4^2=16⟧. The second set is empty: no real number has the square ⟦-1⟧.</p>
+<p>(b) ⟦A=C⟧, since both have exactly the elements 1 and 2. Both are subsets of ⟦B⟧. ⟦B⟧ is not a subset of ⟦A⟧, because ⟦3\in B⟧ and ⟦3\notin A⟧. Every set is a subset of itself, so ⟦A\subseteq C⟧ and ⟦C\subseteq A⟧ hold too.</p>
+<p><strong>Typical error.</strong> Forgetting the negative numbers and 0 in (a).</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p8"><div class="label">Problem B1.8 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Intervals)</span></div>
+<p class="uses">Skill: union, intersection and difference. About 5 minutes.</p>
+<p>Let ⟦A=[0,3]⟧ and ⟦B=(1,5)⟧. Find ⟦A\cap B⟧, ⟦A\cup B⟧ and ⟦A\setminus B⟧ as intervals. Take care with the end points.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Draw both intervals on a line. Then test each end point: is 1 in ⟦A⟧? Is it in ⟦B⟧?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦A\cap B=(1,3]⟧: the numbers with ⟦0\le x\le3⟧ and ⟦1<x<5⟧. The number 1 is not in ⟦B⟧, and 3 is in both.</p>
+<p>⟦A\cup B=[0,5)⟧: 0 is in ⟦A⟧, and 5 is in neither.</p>
+<p>⟦A\setminus B=[0,1]⟧: the numbers of ⟦A⟧ that are not larger than 1. The number 1 is in ⟦A⟧ and not in ⟦B⟧, so it stays.</p>
+<p><strong>Check.</strong> Every number of ⟦A⟧ is in exactly one of ⟦A\cap B⟧ and ⟦A\setminus B⟧: ⟦[0,1]⟧ and ⟦(1,3]⟧ together are ⟦[0,3]⟧ and have no common number.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p9"><div class="label">Problem B1.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Intersection distributes over union)</span></div>
+<p class="uses">Skill: an equality of sets by two inclusions. About 8 minutes.</p>
+<p>Prove that ⟦A\cap(B\cup C)=(A\cap B)\cup(A\cap C)⟧ for all sets ⟦A⟧, ⟦B⟧ and ⟦C⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Start with "let ⟦x⟧ be an element of the left side" and write what this means with "and" and "or".</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>⟦x\in B\cup C⟧ gives two cases. Treat them one after the other.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>Left side in right side.</strong> Let ⟦x\in A\cap(B\cup C)⟧. Then ⟦x\in A⟧, and ⟦x\in B⟧ or ⟦x\in C⟧. In the first case ⟦x\in A\cap B⟧. In the second case ⟦x\in A\cap C⟧. In both cases ⟦x⟧ is in the union ⟦(A\cap B)\cup(A\cap C)⟧.</p>
+<p><strong>Right side in left side.</strong> Let ⟦x\in(A\cap B)\cup(A\cap C)⟧. Then ⟦x\in A\cap B⟧ or ⟦x\in A\cap C⟧. In the first case ⟦x\in A⟧ and ⟦x\in B⟧, so ⟦x\in B\cup C⟧. In the second case ⟦x\in A⟧ and ⟦x\in C⟧, so again ⟦x\in B\cup C⟧. In both cases ⟦x\in A⟧ and ⟦x\in B\cup C⟧, which is the left side.</p>
+<p><strong>Why the key move works.</strong> A statement about sets is a statement about one arbitrary element. Once the element is named, the set symbols turn into the words "and" and "or", and the proof is a short case distinction.</p>
+<p><strong>Typical error.</strong> Proving one inclusion and stopping. Or drawing a picture and calling it a proof: a picture shows three particular sets.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p10"><div class="label">Problem B1.10 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Compositions and a preimage)</span></div>
+<p class="uses">Skill: composing in the right order, and solving for inputs. About 6 minutes.</p>
+<p>Let ⟦f:\R\to\R⟧ and ⟦g:\R\to\R⟧ be given by ⟦f(x)=2x+1⟧ and ⟦g(x)=x^2⟧.</p>
+<p>(a) Find formulas for ⟦g\circ f⟧ and ⟦f\circ g⟧, and their values at ⟦x=1⟧.</p>
+<p>(b) Find the preimage of the interval ⟦[1,4]⟧ under ⟦g⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦(g\circ f)(x)=g(f(x))⟧: first compute ⟦f(x)⟧, then put the result into ⟦g⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) solve ⟦1\le x^2\le4⟧. Negative ⟦x⟧ count as well.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦(g\circ f)(x)=(2x+1)^2⟧, with value 9 at ⟦x=1⟧. ⟦(f\circ g)(x)=2x^2+1⟧, with value 3 at ⟦x=1⟧.</p>
+<p>(b) ⟦1\le x^2\le4⟧ holds exactly when ⟦1\le|x|\le2⟧. The preimage is ⟦[-2,-1]\cup[1,2]⟧.</p>
+<p><strong>Typical error.</strong> Giving only ⟦[1,2]⟧ in (b). The function ⟦g⟧ is not injective, so a set of outputs can have inputs in two separate places.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p11"><div class="label">Problem B1.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What a composition tells about its parts)</span></div>
+<p class="uses">Skill: proofs that follow a definition, and a counterexample. About 10 minutes.</p>
+<p>Let ⟦f:X\to Y⟧ and ⟦g:Y\to Z⟧.</p>
+<p>(a) Prove: if ⟦f⟧ and ⟦g⟧ are surjective, then ⟦g\circ f⟧ is surjective.</p>
+<p>(b) Prove: if ⟦g\circ f⟧ is injective, then ⟦f⟧ is injective.</p>
+<p>(c) Show by an example that in (b) the function ⟦g⟧ need not be injective.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) start with an arbitrary ⟦z\in Z⟧ and work backwards: first use ⟦g⟧, then ⟦f⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) start with ⟦f(x)=f(x')⟧ and apply ⟦g⟧ to both sides.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For (c) let the domain of ⟦f⟧ be small, so that ⟦g⟧ is tested on few values only.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦z\in Z⟧. Since ⟦g⟧ is surjective there is a ⟦y\in Y⟧ with ⟦g(y)=z⟧. Since ⟦f⟧ is surjective there is an ⟦x\in X⟧ with ⟦f(x)=y⟧. Then ⟦(g\circ f)(x)=g(f(x))=g(y)=z⟧. So every ⟦z⟧ is an output of ⟦g\circ f⟧.</p>
+<p>(b) Let ⟦f(x)=f(x')⟧. Applying ⟦g⟧ gives ⟦g(f(x))=g(f(x'))⟧, that is, ⟦(g\circ f)(x)=(g\circ f)(x')⟧. Since ⟦g\circ f⟧ is injective, ⟦x=x'⟧.</p>
+<p>(c) Let ⟦X⟧ be the set of numbers ⟦x\ge0⟧, ⟦Y=Z=\R⟧, ⟦f(x)=x⟧ and ⟦g(y)=y^2⟧. Then ⟦(g\circ f)(x)=x^2⟧ on the numbers ⟦x\ge0⟧, which is injective. But ⟦g(-1)=g(1)⟧, so ⟦g⟧ is not injective. The values on which ⟦g⟧ fails are never produced by ⟦f⟧.</p>
+<p><strong>Why the key move works.</strong> A statement with "for every ⟦z⟧ there is an ⟦x⟧" is proved by taking an arbitrary ⟦z⟧ and building the ⟦x⟧. The assumptions are statements of the same form, and each of them hands over one object.</p>
+<p><strong>Typical error.</strong> In (a), starting with an ⟦x⟧ and computing its output. That shows that some elements of ⟦Z⟧ are outputs, not that all are.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p12"><div class="label">Problem B1.12 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A classifier is a function)</span></div>
+<p class="uses">Skill: injective, surjective and preimage for a function that occurs in machine learning. About 7 minutes.</p>
+<p>A classifier ⟦c⟧ assigns to each pair of real numbers ⟦(x_1,x_2)⟧ the label 1 if ⟦x_1+x_2>1⟧ and the label 0 otherwise. So ⟦c:\R^2\to\{0,1\}⟧, where ⟦\R^2⟧ is the set of all pairs of real numbers.</p>
+<p>(a) Is ⟦c⟧ injective? Is it surjective?</p>
+<p>(b) Describe the preimage of ⟦\{1\}⟧.</p>
+<p>(c) For a number ⟦w>0⟧ let ⟦c_w⟧ be the classifier with label 1 if ⟦wx_1+wx_2>w⟧ and 0 otherwise. Show that ⟦c_w=c⟧ for every ⟦w>0⟧. What does this say about the function that sends the number ⟦w⟧ to the classifier ⟦c_w⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Two functions are equal when they have the same domain and codomain and the same value at every input.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c), an inequality may be divided by a positive number.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Not injective: ⟦c(0,0)=c(0,1)=0⟧ for two different inputs. Surjective: ⟦c(0,0)=0⟧ and ⟦c(1,1)=1⟧, so both labels occur.</p>
+<p>(b) The preimage of ⟦\{1\}⟧ is ⟦\{(x_1,x_2)\in\R^2:x_1+x_2>1\}⟧, the part of the plane on one side of the line ⟦x_1+x_2=1⟧, without the line.</p>
+<p>(c) Let ⟦w>0⟧ and let ⟦(x_1,x_2)⟧ be any input. Dividing by ⟦w⟧ shows that ⟦wx_1+wx_2>w⟧ holds exactly when ⟦x_1+x_2>1⟧. So ⟦c_w⟧ and ⟦c⟧ give the same label to every input, and ⟦c_w=c⟧. The function ⟦w\mapsto c_w⟧ sends all positive numbers to one and the same classifier. It is not injective.</p>
+<p><strong>Why this matters.</strong> Different weights can describe the same model. Then the data cannot tell these weights apart, however many data points there are.</p>
+<p><strong>Where the assumption is used.</strong> Dividing an inequality by ⟦w⟧ keeps its direction only for ⟦w>0⟧. For ⟦w<0⟧ the labels are exchanged.</p>
+</div></details>
+</div>
+
+@@block i=br-proofs-s3
+@@title Session 3. How do you compute with a sum sign, and prove a formula for every n?
+<h3 id="br-proofs-s3">Session 3. How do you compute with a sum sign, and prove a formula for every n?</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 6, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the definitions of injective and surjective. Then say how an equality of two sets is proved.</p>
+<p><strong>A question to answer first.</strong> Let ⟦a_1,a_2⟧ and ⟦b_1,b_2⟧ be four numbers. Two formulas are proposed.</p>
+⟪\text{(1)}\quad\sum_{i=1}^2\sum_{j=1}^2a_ib_j=\Big(\sum_{i=1}^2a_i\Big)\Big(\sum_{j=1}^2b_j\Big),\qquad\text{(2)}\quad\sum_{i=1}^2a_ib_i=\Big(\sum_{i=1}^2a_i\Big)\Big(\sum_{i=1}^2b_i\Big).⟫
+<p>Predict: which of them hold for all numbers?</p>
+<p>Only the first. Its left side is ⟦a_1b_1+a_1b_2+a_2b_1+a_2b_2⟧, which is what ⟦(a_1+a_2)(b_1+b_2)⟧ gives when the brackets are multiplied out. The left side of (2) contains only two of these four products, ⟦a_1b_1+a_2b_2⟧. For ⟦a_1=a_2=b_1=b_2=1⟧ it is 2 and the right side is 4. The sum in (2) will be the dot product of two vectors, and formula (1) will appear in the first proof about matrix products. Reading a sum sign exactly is the skill of this session.</p>
+<p><strong>The objects.</strong> For integers ⟦m\le n⟧ and numbers ⟦a_m,a_{m+1},\dots,a_n⟧,</p>
+⟪\sum_{k=m}^na_k=a_m+a_{m+1}+\dots+a_n.⟫
+<p>The letter ⟦k⟧ is the <strong>index</strong>. It takes each integer value from ⟦m⟧ to ⟦n⟧ once. The sum does not depend on the name of the index, and outside the sum the index has no meaning. A sum with no terms, for example from ⟦k=1⟧ to ⟦0⟧, is 0 by convention.</p>
+<p><strong>Five rules.</strong> They hold for all numbers ⟦a_k⟧, ⟦b_k⟧ and ⟦c⟧, and they say only that finitely many numbers may be added in any order and that a common factor may be taken out.</p>
+<ol>
+<li><strong>Rename the index.</strong> ⟦\sum_{k=m}^na_k=\sum_{j=m}^na_j⟧.</li>
+<li><strong>Sums and constants.</strong> ⟦\sum_{k=1}^n(a_k+b_k)=\sum_{k=1}^na_k+\sum_{k=1}^nb_k⟧, ⟦\sum_{k=1}^nc\,a_k=c\sum_{k=1}^na_k⟧ and ⟦\sum_{k=1}^nc=nc⟧.</li>
+<li><strong>Split the range.</strong> ⟦\sum_{k=1}^na_k=\sum_{k=1}^ma_k+\sum_{k=m+1}^na_k⟧ for ⟦1\le m<n⟧.</li>
+<li><strong>Shift the index.</strong> ⟦\sum_{k=1}^na_k=\sum_{j=0}^{n-1}a_{j+1}⟧. Here ⟦j=k-1⟧.</li>
+<li><strong>Telescoping.</strong> ⟦\sum_{k=1}^n(a_{k+1}-a_k)=a_{n+1}-a_1⟧.</li>
+</ol>
+<p>For three or four terms each rule can be checked by writing the sum out. A proof for every ⟦n⟧ needs a method that handles all natural numbers at once.</p>
+<div class="box def" id="br-proofs-induction"><div class="label">Principle of induction</div>
+<p>Let ⟦P(n)⟧ be a statement for every natural number ⟦n\ge1⟧. Suppose that</p>
+<ol>
+<li><strong>base:</strong> ⟦P(1)⟧ is true, and</li>
+<li><strong>step:</strong> for every ⟦n\ge1⟧, if ⟦P(n)⟧ is true, then ⟦P(n+1)⟧ is true.</li>
+</ol>
+<p>Then ⟦P(n)⟧ is true for every natural number ⟦n\ge1⟧. The same holds with another starting number in place of 1.</p>
+</div>
+<p><strong>Why the principle is believable.</strong> The base gives ⟦P(1)⟧. The step with ⟦n=1⟧ turns it into ⟦P(2)⟧, the step with ⟦n=2⟧ into ⟦P(3)⟧, and so on. Every natural number is reached after finitely many steps. The principle is a basic property of the natural numbers and is not proved here. In the step, ⟦P(n)⟧ is called the induction assumption. It is assumed for one ⟦n⟧, not for all.</p>
+<div class="box ex" id="br-proofs-ex-ind"><div class="label">Worked example <span class="bname">(the sum of the first n numbers)</span></div>
+<p>Claim: ⟦\sum_{k=1}^nk=\tfrac{n(n+1)}2⟧ for every ⟦n\ge1⟧. Call this statement ⟦P(n)⟧.</p>
+<p><strong>Base.</strong> For ⟦n=1⟧ the left side is 1 and the right side is ⟦\tfrac{1\cdot2}2=1⟧.</p>
+<p><strong>Step.</strong> Let ⟦n\ge1⟧ and assume ⟦P(n)⟧. Then</p>
+⟪\sum_{k=1}^{n+1}k=\sum_{k=1}^nk+(n+1)=\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2.⟫
+<p>The first equality is rule 3, with the last term split off. The second uses the induction assumption. The third takes out the factor ⟦n+1⟧. The result is ⟦P(n+1)⟧.</p>
+<p>By the principle of induction the formula holds for every ⟦n\ge1⟧. For ⟦n=100⟧ it gives 5050.</p>
+</div>
+<p><strong>What fails without the base.</strong> Change the claim to ⟦\sum_{k=1}^nk=\tfrac{n(n+1)}2+1⟧. The step goes through as before: adding ⟦n+1⟧ to both sides turns the formula for ⟦n⟧ into the formula for ⟦n+1⟧. But for ⟦n=1⟧ the claim says ⟦1=2⟧. It is false for every ⟦n⟧. A correct step proves nothing until one true starting case is found.</p>
+<p><strong>Double sums.</strong> Let numbers ⟦a_{ij}⟧ be given for ⟦i=1,\dots,m⟧ and ⟦j=1,\dots,n⟧. Write them in a table with ⟦m⟧ rows and ⟦n⟧ columns. In ⟦\sum_{i=1}^m\sum_{j=1}^na_{ij}⟧ the inner sum adds up row ⟦i⟧, and the outer sum adds the row sums. In the other order the inner sum adds up a column.</p>
+<figure class="fig" style="max-width:380px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 300 150" role="img" aria-label="A table with two rows and three columns of numbers, with the sum of each row on the right, the sum of each column below, and the same total in the corner">
+<g class="grid" stroke-width="1">
+<rect x="30" y="20" width="50" height="34" fill="none"></rect><rect x="80" y="20" width="50" height="34" fill="none"></rect><rect x="130" y="20" width="50" height="34" fill="none"></rect>
+<rect x="30" y="54" width="50" height="34" fill="none"></rect><rect x="80" y="54" width="50" height="34" fill="none"></rect><rect x="130" y="54" width="50" height="34" fill="none"></rect>
+</g>
+<text x="55" y="42" font-size="14" text-anchor="middle">1</text><text x="105" y="42" font-size="14" text-anchor="middle">2</text><text x="155" y="42" font-size="14" text-anchor="middle">3</text>
+<text x="55" y="76" font-size="14" text-anchor="middle">4</text><text x="105" y="76" font-size="14" text-anchor="middle">5</text><text x="155" y="76" font-size="14" text-anchor="middle">6</text>
+<text x="225" y="42" font-size="14" text-anchor="middle" class="ta">6</text><text x="225" y="76" font-size="14" text-anchor="middle" class="ta">15</text>
+<text x="55" y="118" font-size="14" text-anchor="middle" class="tb" style="font-size:14px;font-weight:400">5</text><text x="105" y="118" font-size="14" text-anchor="middle" class="tb" style="font-size:14px;font-weight:400">7</text><text x="155" y="118" font-size="14" text-anchor="middle" class="tb" style="font-size:14px;font-weight:400">9</text>
+<text x="225" y="118" font-size="14" text-anchor="middle" font-weight="700">21</text>
+<text x="225" y="13" font-size="10.5" text-anchor="middle" class="ta">row sums</text>
+<text x="105" y="140" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">column sums</text>
+<line x1="195" y1="20" x2="195" y2="124" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="30" y1="98" x2="245" y2="98" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+</svg>
+<figcaption>A double sum added in two orders. Rows first: ⟦6+15=21⟧ (blue). Columns first: ⟦5+7+9=21⟧ (orange). Both orders add the same six numbers.</figcaption>
+</figure>
+<div class="box thm" id="br-proofs-prop-double"><div class="label">Proposition B1.3 <span class="bname">(A finite double sum may be added in either order)</span></div>
+<p>For numbers ⟦a_{ij}⟧ with ⟦i=1,\dots,m⟧ and ⟦j=1,\dots,n⟧,</p>
+⟪\sum_{i=1}^m\sum_{j=1}^na_{ij}=\sum_{j=1}^n\sum_{i=1}^ma_{ij}.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By induction on the number ⟦m⟧ of rows, for a fixed ⟦n⟧.</p>
+<p><strong>Base.</strong> For ⟦m=1⟧ both sides are ⟦\sum_{j=1}^na_{1j}⟧, because a sum over ⟦i=1⟧ alone has one term.</p>
+<p><strong>Step.</strong> Assume the formula for tables with ⟦m⟧ rows. For a table with ⟦m+1⟧ rows,</p>
+⟪\sum_{i=1}^{m+1}\sum_{j=1}^na_{ij}=\sum_{i=1}^m\sum_{j=1}^na_{ij}+\sum_{j=1}^na_{m+1,j}=\sum_{j=1}^n\sum_{i=1}^ma_{ij}+\sum_{j=1}^na_{m+1,j}=\sum_{j=1}^n\Big(\sum_{i=1}^ma_{ij}+a_{m+1,j}\Big)=\sum_{j=1}^n\sum_{i=1}^{m+1}a_{ij}.⟫
+<p>The first equality splits off the last row (rule 3). The second is the induction assumption. The third joins two sums over ⟦j⟧ into one (rule 2). The fourth puts the last term back into the inner sum (rule 3). <span class="qed">∎</span></p>
+</div>
+<p><strong>The product of two sums.</strong> Formula (1) of the opening question now follows for sums of any length. By rule 2 a factor without the index may be moved into a sum, so</p>
+⟪\Big(\sum_{i=1}^ma_i\Big)\Big(\sum_{j=1}^nb_j\Big)=\sum_{i=1}^ma_i\Big(\sum_{j=1}^nb_j\Big)=\sum_{i=1}^m\sum_{j=1}^na_ib_j.⟫
+<p>The two sums on the left must have different index letters before they are combined. Writing both with ⟦i⟧ leads straight to the false formula (2).</p>
+<p><strong>Where this is used.</strong> The entry of a product of two matrices is a sum over one index, and the entry of a product of three matrices is a double sum. The proof that brackets may be moved in a matrix product is Proposition B1.3 applied to that double sum. The same exchange of order returns for expected values and, with an extra condition, for sums with infinitely many terms.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Compute ⟦\sum_{i=1}^3\sum_{j=1}^42⟧. Then say what is wrong with the expression ⟦k+\sum_{k=1}^3k^2⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>The inner sum is ⟦4\cdot2=8⟧ for each ⟦i⟧, and three times 8 is 24. In the second expression the letter ⟦k⟧ is used with two meanings: inside the sum it is the index, outside it has no meaning unless it was given before. Rename the index: ⟦k+\sum_{j=1}^3j^2=k+14⟧.</p></div></details></div>
+<h4 class="drillh" id="br-proofs-s3-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: sums and double sums with numbers, the square of a sum, a first induction, a rule proved by induction and used, an induction that must start late, then an average of averages.</p>
+<div class="box exer" id="br-proofs-p13"><div class="label">Problem B1.13 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Sums with numbers)</span></div>
+<p class="uses">Skill: reading the range and the index. About 6 minutes.</p>
+<p>Compute each sum.</p>
+<p>(a) ⟦\sum_{k=1}^5k^2⟧ (b) ⟦\sum_{k=0}^32^k⟧ (c) ⟦\sum_{k=3}^6(k-2)⟧ (d) ⟦\sum_{i=1}^3\sum_{j=1}^2(i+j)⟧, rows first and then columns first.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In (b) the index starts at 0. In (c) write out the four terms, or shift the index with ⟦j=k-2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦1+4+9+16+25=55⟧. (b) ⟦1+2+4+8=15⟧. (c) ⟦1+2+3+4=10⟧, which is ⟦\sum_{j=1}^4j⟧.</p>
+<p>(d) Rows first: for ⟦i=1,2,3⟧ the inner sums are ⟦2+3=5⟧, ⟦3+4=7⟧ and ⟦4+5=9⟧, total 21. Columns first: for ⟦j=1⟧ the sum over ⟦i⟧ is ⟦2+3+4=9⟧, for ⟦j=2⟧ it is ⟦3+4+5=12⟧, total 21.</p>
+<p><strong>Typical error.</strong> Starting (b) at ⟦k=1⟧ and getting 14.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p14"><div class="label">Problem B1.14 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The square of a sum)</span></div>
+<p class="uses">Skill: writing a product of two sums as a double sum. About 7 minutes.</p>
+<p>(a) Use the product of two sums to write ⟦\big(\sum_{i=1}^na_i\big)^2⟧ as a double sum. How many terms does it have?</p>
+<p>(b) Sort the terms into those with ⟦i=j⟧ and those with ⟦i\ne j⟧, and show that ⟦\big(\sum_{i=1}^na_i\big)^2=\sum_{i=1}^na_i^2+2\sum_{i<j}a_ia_j⟧, where the last sum runs over all pairs with ⟦1\le i<j\le n⟧.</p>
+<p>(c) Check the formula for ⟦a=(1,2,3)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Give the second copy of the sum another index letter before you multiply.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>The terms with ⟦i\ne j⟧ come in pairs: ⟦a_ia_j⟧ and ⟦a_ja_i⟧ are equal.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\big(\sum_ia_i\big)\big(\sum_ja_j\big)=\sum_{i=1}^n\sum_{j=1}^na_ia_j⟧, with ⟦n^2⟧ terms.</p>
+<p>(b) The ⟦n⟧ terms with ⟦i=j⟧ are the squares ⟦a_i^2⟧. Each of the other terms occurs twice, once as ⟦a_ia_j⟧ with ⟦i<j⟧ and once as ⟦a_ja_i⟧ with the two indices exchanged. Adding each pair gives ⟦2a_ia_j⟧, once for every pair ⟦i<j⟧.</p>
+<p>(c) The left side is ⟦6^2=36⟧. The squares add up to ⟦1+4+9=14⟧, and the mixed products are ⟦1\cdot2+1\cdot3+2\cdot3=11⟧. Indeed ⟦14+2\cdot11=36⟧.</p>
+<p><strong>Typical error.</strong> Writing ⟦\big(\sum_ia_i\big)^2=\sum_ia_i^2⟧. That drops all mixed products. In the check it would give 14 in place of 36.</p>
+<p><strong>Where this returns.</strong> The same sorting into equal and unequal indices is used for the squared length of a sum of vectors and for the variance of a sum of random numbers.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p15"><div class="label">Problem B1.15 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(The sum of the first odd numbers)</span></div>
+<p class="uses">Skill: a complete proof by induction. About 7 minutes.</p>
+<p>Prove that ⟦\sum_{k=1}^n(2k-1)=n^2⟧ for every ⟦n\ge1⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write the statement ⟦P(n)⟧, check ⟦P(1)⟧, then assume ⟦P(n)⟧ for one ⟦n⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>The sum up to ⟦n+1⟧ is the sum up to ⟦n⟧ plus the term with ⟦k=n+1⟧, which is ⟦2n+1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>Base.</strong> For ⟦n=1⟧ both sides are 1.</p>
+<p><strong>Step.</strong> Let ⟦n\ge1⟧ and assume ⟦\sum_{k=1}^n(2k-1)=n^2⟧. Then ⟦\sum_{k=1}^{n+1}(2k-1)=n^2+\big(2(n+1)-1\big)=n^2+2n+1=(n+1)^2⟧. This is the statement for ⟦n+1⟧.</p>
+<p>By the principle of induction the formula holds for every ⟦n\ge1⟧.</p>
+<p><strong>Check.</strong> ⟦1+3+5+7=16=4^2⟧, the first question on sums of the diagnostic.</p>
+<p><strong>Typical error.</strong> Assuming the formula "for all ⟦n⟧" in the step. That assumes what is to be proved. The assumption is made for one fixed ⟦n⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p16"><div class="label">Problem B1.16 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Telescoping, proved and used)</span></div>
+<p class="uses">Skill: proving a rule for sums by induction, then recognizing it. About 8 minutes.</p>
+<p>(a) Prove rule 5 by induction: ⟦\sum_{k=1}^n(a_{k+1}-a_k)=a_{n+1}-a_1⟧ for every ⟦n\ge1⟧.</p>
+<p>(b) Use it to show that ⟦\sum_{k=1}^n\frac1{k(k+1)}=1-\frac1{n+1}⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In the step, the new term is ⟦a_{n+2}-a_{n+1}⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) check that ⟦\frac1{k(k+1)}=\frac1k-\frac1{k+1}⟧, and choose ⟦a_k=-\frac1k⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Base: for ⟦n=1⟧ the sum has the single term ⟦a_2-a_1⟧. Step: assume the formula for ⟦n⟧. Then ⟦\sum_{k=1}^{n+1}(a_{k+1}-a_k)=(a_{n+1}-a_1)+(a_{n+2}-a_{n+1})=a_{n+2}-a_1⟧, the formula for ⟦n+1⟧.</p>
+<p>(b) ⟦\frac1k-\frac1{k+1}=\frac{(k+1)-k}{k(k+1)}=\frac1{k(k+1)}⟧. With ⟦a_k=-\frac1k⟧ this is ⟦a_{k+1}-a_k⟧. By part (a) the sum equals ⟦a_{n+1}-a_1=-\frac1{n+1}+1⟧.</p>
+<p><strong>Check.</strong> For ⟦n=2⟧: ⟦\frac12+\frac16=\frac23=1-\frac13⟧.</p>
+<p><strong>Why the key move works.</strong> When every term is a difference of two neighbors, all inner values cancel in pairs and only the two ends remain.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p17"><div class="label">Problem B1.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Where must an induction start?)</span></div>
+<p class="uses">Skill: separating the step from the starting case. About 8 minutes.</p>
+<p>Let ⟦P(n)⟧ be the statement ⟦2^n>n^2⟧.</p>
+<p>(a) Decide ⟦P(1)⟧, ⟦P(2)⟧, ⟦P(3)⟧, ⟦P(4)⟧ and ⟦P(5)⟧.</p>
+<p>(b) Show that for every ⟦n\ge3⟧: if ⟦P(n)⟧ is true, then ⟦P(n+1)⟧ is true.</p>
+<p>(c) For which ⟦n⟧ do parts (a) and (b) prove ⟦P(n)⟧? Why does the step not help for ⟦n=3⟧ and ⟦n=4⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦2^{n+1}=2\cdot2^n>2n^2⟧. It remains to compare ⟦2n^2⟧ with ⟦(n+1)^2⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>⟦2n^2-(n+1)^2=n^2-2n-1=(n-1)^2-2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦2>1⟧ is true. ⟦4>4⟧, ⟦8>9⟧ and ⟦16>16⟧ are false. ⟦32>25⟧ is true.</p>
+<p>(b) Let ⟦n\ge3⟧ and assume ⟦2^n>n^2⟧. Then ⟦2^{n+1}=2\cdot2^n>2n^2⟧. Also ⟦2n^2-(n+1)^2=(n-1)^2-2\ge2^2-2>0⟧ for ⟦n\ge3⟧, so ⟦2n^2>(n+1)^2⟧. Together ⟦2^{n+1}>(n+1)^2⟧.</p>
+<p>(c) They prove ⟦P(n)⟧ for every ⟦n\ge5⟧: the starting case ⟦P(5)⟧ is true, and the step holds for every ⟦n\ge5⟧. The step also holds for ⟦n=3⟧ and ⟦n=4⟧, but ⟦P(3)⟧ and ⟦P(4)⟧ are false. An implication whose first part is false claims nothing, so nothing follows from the step there.</p>
+<p><strong>Typical error.</strong> Checking ⟦P(1)⟧, proving the step for ⟦n\ge3⟧ and concluding ⟦P(n)⟧ for all ⟦n⟧. The chain from 1 breaks at once, because the step from 1 to 2 was never proved, and ⟦P(2)⟧ is false.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p18"><div class="label">Problem B1.18 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(An average of averages)</span></div>
+<p class="uses">Skill: splitting a sum, in a calculation that occurs in training on batches. About 6 minutes.</p>
+<p>A data set has ⟦n⟧ points with losses ⟦\ell_1,\dots,\ell_n⟧ and average loss ⟦L=\frac1n\sum_{i=1}^n\ell_i⟧. It is split into a first group of ⟦n_1⟧ points with average ⟦L_1⟧ and a second group of ⟦n_2=n-n_1⟧ points with average ⟦L_2⟧.</p>
+<p>(a) Show that ⟦L=\frac{n_1L_1+n_2L_2}{n}⟧.</p>
+<p>(b) The first group has the losses 1 and 3, the second has four losses equal to 5. Compute ⟦L⟧, and compare it with ⟦\tfrac12(L_1+L_2)⟧.</p>
+<p>(c) When is ⟦L=\tfrac12(L_1+L_2)⟧ for sure?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Split the sum over all points with rule 3. The sum of the losses of a group is its size times its average.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Number the points so that the first group comes first. By rule 3, ⟦\sum_{i=1}^n\ell_i=\sum_{i=1}^{n_1}\ell_i+\sum_{i=n_1+1}^n\ell_i=n_1L_1+n_2L_2⟧. Divide by ⟦n⟧.</p>
+<p>(b) ⟦L_1=2⟧ and ⟦L_2=5⟧, so ⟦L=\frac{2\cdot2+4\cdot5}6=4⟧. The plain average of the two group averages is 3.5, which is wrong.</p>
+<p>(c) When the groups have the same size, ⟦n_1=n_2⟧, because then ⟦\frac{n_1}n=\frac{n_2}n=\frac12⟧. It also holds when ⟦L_1=L_2⟧.</p>
+<p><strong>Typical error.</strong> Averaging the averages of groups of different sizes. Each group has to be weighted by its share of the points.</p>
+</div></details>
+</div>
+
+@@block i=br-proofs-s4
+@@title Session 4. What counts as a proof?
+<h3 id="br-proofs-s4">Session 4. What counts as a proof?</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 9, practice 43, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the principle of induction. Then write the negation of "for every ⟦n⟧, ⟦P(n)⟧".</p>
+<p><strong>A question to answer first.</strong> Put ⟦n=0,1,2,\dots,10⟧ into the formula ⟦n^2+n+41⟧. The results are 41, 43, 47, 53, 61, 71, 83, 97, 113, 131 and 151. All eleven are prime numbers. Predict: is ⟦n^2+n+41⟧ a prime number for every integer ⟦n\ge0⟧?</p>
+<p>It is not. The formula gives a prime for every ⟦n⟧ from 0 to 39, forty times in a row. For ⟦n=40⟧ it gives ⟦1600+40+41=1681=41\cdot41⟧. Forty confirmations did not make the statement true, and the one failure makes it false. A statement about infinitely many cases needs an argument that covers all of them.</p>
+<p><strong>What a proof is.</strong> A proof is a list of statements. Each one is an assumption of the claim, a definition, a result proved earlier, or follows from lines above it. The last line is the claim. Which lines are needed depends on the form of the claim.</p>
+<div class="tablewrap"><table>
+<tr><th>The claim</th><th>What a proof has to do</th></tr>
+<tr><td>For every ⟦x⟧ in a set, ⟦Q(x)⟧</td><td>Take an arbitrary element ⟦x⟧, about which nothing more is assumed, and derive ⟦Q(x)⟧</td></tr>
+<tr><td>There is an ⟦x⟧ with ⟦Q(x)⟧</td><td>Name one ⟦x⟧ and check ⟦Q(x)⟧</td></tr>
+<tr><td>If ⟦P⟧, then ⟦Q⟧</td><td>Assume ⟦P⟧ and derive ⟦Q⟧. Or assume "not ⟦Q⟧" and derive "not ⟦P⟧"</td></tr>
+<tr><td>⟦P⟧ exactly when ⟦Q⟧</td><td>Two proofs, one for each direction</td></tr>
+<tr><td>A statement with "for every" is false</td><td>Give one counterexample</td></tr>
+<tr><td>There is exactly one ⟦x⟧ with ⟦Q(x)⟧</td><td>Show that one exists. Then take two such objects and show that they are equal</td></tr>
+</table></div>
+<p>A proof that follows the first three rows is called a <strong>direct proof</strong>.</p>
+<div class="box ex" id="br-proofs-ex-direct"><div class="label">Worked example <span class="bname">(a direct proof)</span></div>
+<p>Claim: the sum of two even integers is even.</p>
+<p><strong>Proof.</strong> Let ⟦m⟧ and ⟦n⟧ be even integers. By the definition of even there are integers ⟦k⟧ and ⟦l⟧ with ⟦m=2k⟧ and ⟦n=2l⟧. Then ⟦m+n=2k+2l=2(k+l)⟧, and ⟦k+l⟧ is an integer. So ⟦m+n⟧ is even.</p>
+<p><strong>What to notice.</strong> The two numbers are arbitrary even integers, so the proof covers all of them. Each gets its own letter, ⟦k⟧ and ⟦l⟧. Writing ⟦m=2k⟧ and ⟦n=2k⟧ would assume ⟦m=n⟧ and prove the claim only for two equal numbers.</p>
+</div>
+<p><strong>Proof by contradiction.</strong> To prove a statement ⟦R⟧, assume that ⟦R⟧ is false and derive a statement that cannot be true: one that contradicts the assumption, a definition or a known fact. A true assumption cannot lead to a false statement by correct steps. So the assumption "⟦R⟧ is false" was wrong, and ⟦R⟧ is true. This method is most useful for claims that something does not exist, because the assumption that it exists gives an object to work with.</p>
+<div class="box thm" id="br-proofs-prop-sqrt2"><div class="label">Proposition B1.4 <span class="bname">(The square root of 2 is not a fraction)</span></div>
+<p>There are no integers ⟦p⟧ and ⟦q⟧ with ⟦q\ne0⟧ and ⟦(p/q)^2=2⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Suppose that such integers exist. Cancel common factors until ⟦p⟧ and ⟦q⟧ have no common factor larger than 1. From ⟦(p/q)^2=2⟧ follows ⟦p^2=2q^2⟧, so ⟦p^2⟧ is even. By <a class="ref" href="#br-proofs-p4">Problem B1.4</a>, ⟦p⟧ is even, say ⟦p=2k⟧. Then ⟦4k^2=2q^2⟧, so ⟦q^2=2k^2⟧ is even, and by the same problem ⟦q⟧ is even. Now 2 is a common factor of ⟦p⟧ and ⟦q⟧. This contradicts the choice of ⟦p⟧ and ⟦q⟧. So the assumption was false, and no such integers exist. <span class="qed">∎</span></p>
+</div>
+<p><strong>Uniqueness.</strong> A claim of the form "there is exactly one" has two halves, and the second is proved by taking two objects with the property and showing that they are the same object.</p>
+<div class="box thm" id="br-proofs-prop-inv"><div class="label">Proposition B1.5 <span class="bname">(A function has at most one inverse)</span></div>
+<p>Let ⟦f:X\to Y⟧. Suppose ⟦g:Y\to X⟧ and ⟦h:Y\to X⟧ both undo ⟦f⟧ from both sides: ⟦g(f(x))=x⟧ and ⟦h(f(x))=x⟧ for every ⟦x\in X⟧, and ⟦f(g(y))=y⟧ and ⟦f(h(y))=y⟧ for every ⟦y\in Y⟧. Then ⟦g=h⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Two functions with the same domain and codomain are equal when they agree at every input. Let ⟦y\in Y⟧ be arbitrary. Since ⟦f(h(y))=y⟧,</p>
+⟪g(y)=g\big(f(h(y))\big)=h(y).⟫
+<p>The second equality is the assumption ⟦g(f(x))=x⟧, used for the element ⟦x=h(y)⟧. So ⟦g⟧ and ⟦h⟧ agree at every ⟦y⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Which assumptions were used.</strong> The proof uses that ⟦h⟧ undoes ⟦f⟧ from one side and that ⟦g⟧ undoes it from the other. The two remaining assumptions were not needed. The same three lines prove later that a matrix has at most one inverse.</p>
+<p><strong>What changes when a direct proof is possible.</strong> Many proofs that begin with "suppose not" never use the contradiction and are direct proofs of the contrapositive in disguise. Prefer the direct form when you find one: every line of it is a true statement, while the lines of a proof by contradiction are statements inside a false assumption.</p>
+<p><strong>Checking a proof you wrote.</strong> Was every letter introduced before it was used? Does every line follow from lines above it? Was each assumption of the claim used somewhere? If one was not, either the claim holds more generally or the proof has a gap. Is the last line the claim, and not its converse? Test the claim on one small example before you start, and test each step on that example when you are unsure.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Name the pattern you would use for each claim. (a) There is no largest natural number. (b) The equation ⟦2x+3=11⟧ has exactly one real solution.</p>
+<details class="ans"><summary>Answer</summary><div><p>(a) Contradiction: if ⟦N⟧ were the largest natural number, ⟦N+1⟧ would be a larger one. (b) Existence and uniqueness: ⟦x=4⟧ is a solution, and if ⟦2x+3=11⟧ then ⟦2x=8⟧ and ⟦x=4⟧, so there is no other.</p></div></details></div>
+<h4 class="drillh" id="br-proofs-s4-practice">Independent practice, about 41 minutes</h4>
+<p class="uses">Order: choose the pattern for four claims, two direct proofs, two proofs by contradiction, a longer proof by contradiction with a lemma, two false proofs to repair, then a smallest value that exists and is unique.</p>
+<div class="box exer" id="br-proofs-p19"><div class="label">Problem B1.19 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Prove or refute)</span></div>
+<p class="uses">Skill: matching the form of a claim with the work it needs. About 6 minutes.</p>
+<p>Decide each claim about integers and give a complete argument.</p>
+<p>(a) Every multiple of 6 is a multiple of 3. (b) Every multiple of 3 is a multiple of 6. (c) There is an integer ⟦n⟧ with ⟦n^2=n+6⟧. (d) There is an integer ⟦n⟧ with ⟦n^2=2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Two of the claims are settled by naming one number.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d) split into the cases ⟦|n|\le1⟧ and ⟦|n|\ge2⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) True. Let ⟦n=6k⟧ for an integer ⟦k⟧. Then ⟦n=3\cdot(2k)⟧.</p>
+<p>(b) False. The number 3 is a multiple of 3 and not of 6.</p>
+<p>(c) True. ⟦n=3⟧ gives ⟦9=3+6⟧.</p>
+<p>(d) False. Let ⟦n⟧ be any integer. If ⟦|n|\le1⟧, then ⟦n^2⟧ is 0 or 1. If ⟦|n|\ge2⟧, then ⟦n^2\ge4⟧. In both cases ⟦n^2\ne2⟧.</p>
+<p><strong>What to notice.</strong> (b) and (c) need one number each. (a) and (d) are statements about all integers and need an argument for an arbitrary one. In (d) the argument goes through two cases that together cover every integer.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p20"><div class="label">Problem B1.20 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two direct proofs)</span></div>
+<p class="uses">Skill: starting from the definitions with separate letters. About 5 minutes.</p>
+<p>Prove: (a) the product of two odd integers is odd. (b) The sum of an even and an odd integer is odd.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write the two numbers as ⟦2k+1⟧ and ⟦2l+1⟧, and bring the product into the form 2 times an integer, plus 1.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦m=2k+1⟧ and ⟦n=2l+1⟧ with integers ⟦k⟧ and ⟦l⟧. Then ⟦mn=4kl+2k+2l+1=2(2kl+k+l)+1⟧, which is odd.</p>
+<p>(b) Let ⟦m=2k⟧ and ⟦n=2l+1⟧. Then ⟦m+n=2(k+l)+1⟧, which is odd.</p>
+<p><strong>Typical error.</strong> Checking ⟦3\cdot5=15⟧ and ⟦7\cdot9=63⟧ and stopping. Examples show what to prove. They are not the proof.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p21"><div class="label">Problem B1.21 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Nothing largest, nothing smallest)</span></div>
+<p class="uses">Skill: a short proof by contradiction. About 7 minutes.</p>
+<p>Prove by contradiction: (a) there is no largest even integer. (b) There is no smallest positive real number.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Assume that such a number exists and give it a name. Then build a number that beats it.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b), halve it.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Suppose ⟦M⟧ is the largest even integer. Then ⟦M+2⟧ is an even integer, by the worked example of this session, and ⟦M+2>M⟧. This contradicts the choice of ⟦M⟧.</p>
+<p>(b) Suppose ⟦s⟧ is the smallest positive real number. Then ⟦s/2⟧ is a real number with ⟦0<s/2<s⟧. It is positive and smaller than ⟦s⟧, which contradicts the choice of ⟦s⟧.</p>
+<p><strong>Why the key move works.</strong> The assumption hands over an object, ⟦M⟧ or ⟦s⟧, and the object can be used to build a better one. Without the assumption there would be nothing to compute with.</p>
+<p><strong>What changes in (b) for integers.</strong> There is a smallest positive integer, the number 1. The proof breaks at the step ⟦s/2⟧, which need not be an integer.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p22"><div class="label">Problem B1.22 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The square root of 3)</span></div>
+<p class="uses">Skill: a proof by contradiction that needs its own lemma. About 10 minutes.</p>
+<p>(a) Prove: if an integer ⟦n⟧ is not a multiple of 3, then ⟦n^2⟧ is not a multiple of 3. You may use that every integer has one of the forms ⟦3k⟧, ⟦3k+1⟧ or ⟦3k+2⟧.</p>
+<p>(b) Prove that there are no integers ⟦p⟧ and ⟦q⟧ with ⟦q\ne0⟧ and ⟦(p/q)^2=3⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) square ⟦3k+1⟧ and ⟦3k+2⟧ and write each result as 3 times an integer, plus 1.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) follow the proof of Proposition B1.4 line by line. Part (a) takes the place of Problem B1.4. In which form do you need it?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If ⟦n⟧ is not a multiple of 3, then ⟦n=3k+1⟧ or ⟦n=3k+2⟧. In the first case ⟦n^2=9k^2+6k+1=3(3k^2+2k)+1⟧. In the second case ⟦n^2=9k^2+12k+4=3(3k^2+4k+1)+1⟧. In both cases ⟦n^2⟧ leaves the remainder 1 when divided by 3, so it is not a multiple of 3.</p>
+<p>(b) The contrapositive of (a) says: if ⟦n^2⟧ is a multiple of 3, then ⟦n⟧ is a multiple of 3. Suppose now that integers ⟦p⟧ and ⟦q\ne0⟧ with ⟦(p/q)^2=3⟧ exist, and cancel all common factors. Then ⟦p^2=3q^2⟧ is a multiple of 3, so ⟦p=3k⟧. Then ⟦9k^2=3q^2⟧, so ⟦q^2=3k^2⟧ is a multiple of 3, and ⟦q⟧ is a multiple of 3. Now 3 is a common factor of ⟦p⟧ and ⟦q⟧, a contradiction.</p>
+<p><strong>Why the key move works.</strong> The proof for 2 used one fact about the number 2 only: a square is even only when the number is even. Part (a) supplies the same fact for 3.</p>
+<p><strong>What fails for 4.</strong> The same argument does not show that the square root of 4 is not a fraction, and it must not, since that root is 2. The lemma fails: ⟦2^2⟧ is a multiple of 4 and 2 is not.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p23"><div class="label">Problem B1.23 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Find the flaw)</span></div>
+<p class="uses">Skill: checking every line of an argument against a rule. About 5 minutes.</p>
+<p>(a) Let ⟦a=b⟧. Then ⟦a^2=ab⟧, so ⟦a^2-b^2=ab-b^2⟧, so ⟦(a-b)(a+b)=b(a-b)⟧, so ⟦a+b=b⟧, so ⟦2b=b⟧, so ⟦2=1⟧. Which step is not allowed?</p>
+<p>(b) "If ⟦x^2=y^2⟧, then ⟦x=y⟧, because one may take the square root on both sides." Refute the claim and say what taking the square root really gives.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>In (a), put ⟦a=b=1⟧ into every line and find the first line that is false.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) With ⟦a=b=1⟧ the lines read ⟦1=1⟧, ⟦0=0⟧, ⟦0\cdot2=1\cdot0⟧, and then ⟦2=1⟧. The step from the third line to the fourth divides both sides by ⟦a-b⟧, which is 0. Division by 0 is not allowed. The last step, from ⟦2b=b⟧ to ⟦2=1⟧, divides by ⟦b⟧ and is wrong as well when ⟦b=0⟧.</p>
+<p>(b) ⟦x=1⟧ and ⟦y=-1⟧ have equal squares and are different. Taking square roots gives ⟦|x|=|y|⟧, that is, ⟦x=y⟧ or ⟦x=-y⟧.</p>
+<p><strong>Why the key move works.</strong> A chain of correct steps keeps true statements true. So the first false line of a chain, tested on a concrete example, points at the faulty step.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-proofs-p24"><div class="label">Problem B1.24 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A smallest value that exists and is unique)</span></div>
+<p class="uses">Skill: existence and uniqueness for the kind of statement that every later module on optimization makes. About 8 minutes.</p>
+<p>(a) Let ⟦f(w)=(w-3)^2+1⟧ for real ⟦w⟧. Prove that ⟦f(w)\ge1⟧ for every ⟦w⟧ and that the value 1 is taken.</p>
+<p>(b) Prove that ⟦w=3⟧ is the only number with ⟦f(w)=1⟧.</p>
+<p>(c) Let ⟦g(w)=(w^2-1)^2⟧. Find its smallest value and all numbers at which it is taken. Which half of "there is exactly one" fails?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A square of a real number is never negative, and it is 0 only when the number is 0.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦w⟧ be any real number. Then ⟦(w-3)^2\ge0⟧, so ⟦f(w)\ge1⟧. And ⟦f(3)=0+1=1⟧, so the value 1 is taken, at ⟦w=3⟧.</p>
+<p>(b) Let ⟦w⟧ be a number with ⟦f(w)=1⟧. Then ⟦(w-3)^2=0⟧, so ⟦w-3=0⟧ and ⟦w=3⟧.</p>
+<p>(c) ⟦g(w)\ge0⟧ for every ⟦w⟧, and ⟦g(w)=0⟧ exactly when ⟦w^2=1⟧, that is, for ⟦w=1⟧ and ⟦w=-1⟧. The smallest value is 0. It exists, but it is taken at two numbers, so uniqueness fails.</p>
+<p><strong>What to notice.</strong> "The smallest value of ⟦f⟧ is 1" contains a statement with "for every" and a statement with "there is". Part (a) proves both. Uniqueness is a third statement and needs its own proof.</p>
+<p><strong>Where this returns.</strong> A loss function has the role of ⟦f⟧ or ⟦g⟧. Whether a smallest value exists, and whether the weights that reach it are unique, are separate questions in every module on fitting models.</p>
+</div></details>
+</div>

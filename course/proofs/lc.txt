@@ -1,0 +1,86 @@
+# lc
+:for lc-thm-pl | Proof in every dimension
+**Dimension one, without the simplifying assumptions.** If $f$ or $g$ has integral 0 there is nothing to prove. First let $f,g$ be bounded and vanish outside a bounded set. Dividing by the suprema (and $h$ by the matching product) we may take $\sup f=\sup g=1$. For $0<s<1$ the sets $A_s=\{f>s\}$ and $B_s=\{g>s\}$ are not empty, and $tA_s+(1-t)B_s\subset\{h>s\}$. For nonempty bounded Borel sets on the line $\lambda(A+B)\ge\lambda(A)+\lambda(B)$: replace them by compact subsets of almost the same length, and shift them so that the largest point of $A$ and the smallest point of $B$ are 0. Then $A+B$ contains $A\cup B$, and these overlap in one point. So
+$$\int h\ge\int_0^1\lambda(h>s)\,ds\ge\int_0^1\big(t\,\lambda(A_s)+(1-t)\lambda(B_s)\big)ds=t\int f+(1-t)\int g\ge\Big(\int f\Big)^t\Big(\int g\Big)^{1-t}.$$
+General $f,g$ are increasing limits of bounded functions that vanish outside bounded sets, and monotone convergence applies.
+
+**Induction on the dimension.** Suppose the inequality holds in dimension $d-1$. Write points of $\R^d$ as $(x',r)$ with $r\in\R$, and let $f_r(x')=f(x',r)$, $F(r)=\int f_r\,dx'$, and in the same way $G$ and $H$. Let $r=tr_1+(1-t)r_2$. The hypothesis for $f,g,h$ says
+$$h_r\big(tx'+(1-t)y'\big)\ge f_{r_1}(x')^t\,g_{r_2}(y')^{1-t}\qquad\text{for all }x',y'\in\R^{d-1}.$$
+By the induction hypothesis $H(r)\ge F(r_1)^tG(r_2)^{1-t}$. So $F,G,H$ satisfy the hypothesis in dimension one, and with Tonelli
+$$\int h=\int H\ge\Big(\int F\Big)^t\Big(\int G\Big)^{1-t}=\Big(\int f\Big)^t\Big(\int g\Big)^{1-t}.$$
+:for lc-thm-gross | Direct proof
+**Reduction.** If $X=m+\Sigma^{1/2}Z$ and $\tilde f(z)=f(m+\Sigma^{1/2}z)$, then $\norm{\nabla\tilde f}^2=\nabla f^T\Sigma\nabla f\le\lambda_{\max}(\Sigma)\norm{\nabla f}^2$. So it is enough to prove the inequality with $C=1$ for the standard Gaussian law $\gamma$ on $\R^d$. That the constant cannot be smaller than $\lambda_{\max}(\Sigma)$ follows from [[lc-thm-lsip]] and linear functions ([[lc-o-linear]]).
+
+**An interpolation.** For smooth $g$ with bounded derivatives let
+$$P_tg(x)=\E\,g\big(e^{-t}x+\sqrt{1-e^{-2t}}\,Z\big),\qquad Z\sim\gamma .$$
+Then $P_0g=g$, $P_tg\to\E_\gamma g$ as $t\to\infty$, and $\E_\gamma P_tg=\E_\gamma g$, because $e^{-t}X+\sqrt{1-e^{-2t}}Z\sim\gamma$ for $X\sim\gamma$. Two formulas follow by differentiating under the expectation. First $\nabla P_tg=e^{-t}P_t(\nabla g)$. Second, with $\alpha=e^{-t}$ and $\beta=\sqrt{1-\alpha^2}$, so that $\dot\alpha=-\alpha$ and $\dot\beta=\alpha^2/\beta$,
+$$\partial_tP_tg(x)=\E\ip{\nabla g(\alpha x+\beta Z)}{-\alpha x+\tfrac{\alpha^2}\beta Z}=-\ip x{\nabla P_tg(x)}+\Delta P_tg(x),$$
+where Stein's lemma $\E\ip{\nabla g(\alpha x+\beta Z)}Z=\beta\,\E\Delta g(\alpha x+\beta Z)$ was used. Write $\mathcal Lu=\Delta u-\ip x{\nabla u}$. Integration by parts against the Gaussian density gives $\E_\gamma[v\,\mathcal Lu]=-\E_\gamma\ip{\nabla v}{\nabla u}$.
+
+**The derivative of the entropy.** Let $g\ge\eps>0$ be smooth with bounded derivatives, $u=P_tg$ and $\Lambda(t)=\E_\gamma[u\log u]$. Since $\E_\gamma\mathcal Lu=0$,
+$$\Lambda'(t)=\E_\gamma[(\log u+1)\,\mathcal Lu]=-\E_\gamma\frac{\norm{\nabla u}^2}u .$$
+By Cauchy-Schwarz for the average $P_t$, $\norm{\nabla u}=e^{-t}\norm{P_t\nabla g}\le e^{-t}P_t\Big(\frac{\norm{\nabla g}}{\sqrt g}\sqrt g\Big)\le e^{-t}\Big(P_t\frac{\norm{\nabla g}^2}g\Big)^{1/2}u^{1/2}$. So
+$$-\Lambda'(t)\le e^{-2t}\,\E_\gamma P_t\frac{\norm{\nabla g}^2}g=e^{-2t}\,\E_\gamma\frac{\norm{\nabla g}^2}g,\qquad \mathrm{Ent}_\gamma(g)=\Lambda(0)-\Lambda(\infty)\le\tfrac12\,\E_\gamma\frac{\norm{\nabla g}^2}g .$$
+**Conclusion.** For $f$ smooth and bounded with bounded derivatives take $g=f^2+\eps$. Then $\frac{\norm{\nabla g}^2}g=\frac{4f^2\norm{\nabla f}^2}{f^2+\eps}\le4\norm{\nabla f}^2$, so $\mathrm{Ent}_\gamma(f^2+\eps)\le2\,\E_\gamma\norm{\nabla f}^2$. Let $\eps\to0$. A general $f$ is approximated by $f_n=f\chi(\cdot/n)$ with a smooth cutoff $\chi$ and by truncating large values.
+:for lc-cor-gconc | Proof
+By [[lc-thm-gross]] the constant is $C=1$. Apply [[lc-thm-herbst]] to $F$ and to $-F$ and add the two probabilities. For the variance, a function with Lipschitz constant 1 is a uniform limit of smooth functions with $\norm{\nabla F}\le1$ (average it over small Gaussian shifts), and [[lc-thm-gpoinc]] gives $\Var F(g)\le1$ for these.
+:for lc-thm-tal | Proof
+This is the proof of Bobkov, Gentil and Ledoux (2001). We prove the two facts that it needs, in the form in which they are used. For a bounded function $f$ with Lipschitz constant $\Lambda$ and $t>0$ let
+$$Q_tf(x)=\inf_y\Big(f(y)+\tfrac1{2t}\norm{x-y}^2\Big).$$
+**Properties of $Q_t$.**
+
+(a) $\inf f\le Q_tf\le f$ and $Q_tf\ge f-\tfrac12\Lambda^2t$, because $f(y)+\tfrac1{2t}\norm{x-y}^2\ge f(x)-\Lambda\norm{x-y}+\tfrac1{2t}\norm{x-y}^2$. And $Q_tf(x)=\inf_z\big(f(x-z)+\tfrac1{2t}\norm z^2\big)$ has the Lipschitz constant $\Lambda$.
+
+(b) $Q_tf(x)-\tfrac1{2t}\norm x^2$ is an infimum of affine functions of $x$, so it is concave.
+
+(c) $Q_{t+h}f(x)\le Q_tf(y)+\tfrac1{2h}\norm{x-y}^2$ for all $x,y$, because $\tfrac1{t+h}\norm{a+b}^2\le\tfrac1t\norm a^2+\tfrac1h\norm b^2$.
+
+**A quantity that does not increase.** Let $\Phi(\lambda,w)=\tfrac1\lambda\log\E_\pi e^{\lambda w}$. We show that $\Phi(t/C,Q_tf)$ does not increase for $0<t\le1$. Fix $t$, let $g=Q_tf$, $\lambda=t/C$, and let $g_\eps(x)=\E\,g(x+\eps G)$ with a standard Gaussian vector $G$. This function is smooth, $|g_\eps-g|\le\Lambda\eps\sqrt d$, $\norm{\nabla g_\eps}\le\Lambda$, and $g_\eps-\tfrac1{2t}\norm x^2$ is concave by (b). So $g_\eps(x+z)\le g_\eps(x)+\nabla g_\eps(x)^Tz+\tfrac1{2t}\norm z^2$. With (c) at $y=x-h\nabla g_\eps(x)$,
+$$Q_{t+h}f\le g_\eps(y)+\Lambda\eps\sqrt d+\tfrac h2\norm{\nabla g_\eps}^2\le g_\eps-\tfrac h2\norm{\nabla g_\eps}^2+\tfrac{h^2}{2t}\Lambda^2+\Lambda\eps\sqrt d .$$
+Let $F(h)=\Phi\big(\lambda+\tfrac hC,\ g_\eps-\tfrac h2\norm{\nabla g_\eps}^2\big)$ and $u=\lambda g_\eps$. The log-Sobolev inequality for the smooth function $e^{u/2}$ says $\mathrm{Ent}_\pi(e^u)\le\tfrac C2\lambda^2\,\E_\pi\norm{\nabla g_\eps}^2e^u$. So
+$$\lambda^2\,\E_\pi[e^u]\,F'(0)=\tfrac1C\,\mathrm{Ent}_\pi(e^u)-\tfrac{\lambda^2}2\,\E_\pi\norm{\nabla g_\eps}^2e^u\le0 .$$
+The second derivative of $F$ involves only $g_\eps$ and $\norm{\nabla g_\eps}^2$, which are bounded independently of $\eps$. So $F(h)\le F(0)+Kh^2$, where $K$ does not depend on $\eps$, or on $t$ as long as $t\ge t_0>0$. Since $\Phi$ is monotone in $w$ and $\Phi(\lambda,w+c)=\Phi(\lambda,w)+c$, we can let $\eps\to0$:
+$$\Phi\big(\tfrac{t+h}C,Q_{t+h}f\big)\le\Phi\big(\tfrac tC,Q_tf\big)+K'h^2 .$$
+Go from $t_0$ to 1 in $n$ equal steps. The errors add up to at most $K'/n$, so $\Phi(\tfrac1C,Q_1f)\le\Phi(\tfrac{t_0}C,Q_{t_0}f)\le\Phi(\tfrac{t_0}C,f)$. For $t_0\to0$ the right side tends to $\int f\,d\pi$. This proves
+$$C\log\E_\pi e^{Q_1f/C}\le\int f\,d\pi .$$
+**From exponentials to the divergence.** Let $\KL(\nu\|\pi)<\infty$. For bounded $w$, Jensen's inequality gives $\int w\,d\nu-\KL(\nu\|\pi)=\int\log\big(e^w\tfrac{d\pi}{d\nu}\big)d\nu\le\log\E_\pi e^w$. With $w=Q_1f/C$,
+$$\int Q_1f\,d\nu-\int f\,d\pi\le C\,\KL(\nu\|\pi)\qquad\text{for all bounded Lipschitz }f.\tag{1}$$
+The same inequality for $w=\delta\min(\norm x^2,k)$, with a small $\delta>0$ and $k\to\infty$, shows that $\nu$ has a finite second moment, because $\E_\pi e^{\delta\norm x^2}<\infty$ by [[lc-thm-herbst]].
+
+**Duality for finite sets.** Let $\nu'$ and $\pi'$ have the finite supports $\{x_i\}$ and $\{y_j\}$, and let $c_{ij}=\tfrac12\norm{x_i-y_j}^2$. We find numbers with
+$$\varphi_i+\psi_j\le c_{ij},\qquad\sum_i\varphi_i\nu'(x_i)+\sum_j\psi_j\pi'(y_j)=\tfrac12W_2(\nu',\pi')^2 .$$
+The couplings form a compact set, so there is an optimal one. Let $\Gamma$ be the set of pairs $(i,j)$ to which it gives positive mass. For $(i_1,j_1),\dots,(i_k,j_k)\in\Gamma$ and $i_{k+1}=i_1$ we have $\sum_ac_{i_{a+1}j_a}\ge\sum_ac_{i_aj_a}$. Otherwise moving a small mass from the pairs $(i_a,j_a)$ to the pairs $(i_{a+1},j_a)$ would lower the cost. Fix one index $i_\ast$ and let
+$$\varphi_i=\min\sum_{a=1}^k\big(c_{i_{a+1}j_a}-c_{i_aj_a}\big)$$
+over all chains in $\Gamma$ with $i_1=i_\ast$ and $i_{k+1}=i$. By the inequality for cycles, repeated indices can be removed from a chain without raising its sum, so the minimum exists. Let $\psi_j=\min_i(c_{ij}-\varphi_i)$. For $(i,j)\in\Gamma$ a chain to $i$ can be continued by this pair to any $i'$, so $\varphi_{i'}\le\varphi_i+c_{i'j}-c_{ij}$, that is $c_{i'j}-\varphi_{i'}\ge c_{ij}-\varphi_i$. Hence $\varphi_i+\psi_j=c_{ij}$ on $\Gamma$. Integrate over the optimal coupling.
+
+**The function that belongs to the numbers.** Let both supports lie in the ball $B_R$ of radius $R$, and let $P$ be the projection onto it. Let $f(y)=\max_i\big(\varphi_i-\tfrac12\norm{x_i-Py}^2\big)$. It has the Lipschitz constant $2R$, and its values differ by at most $4R^2$. We have $f(y_j)\le-\psi_j$. And $Q_1f(x_i)\ge\varphi_i$, because $\norm{x_i-Py}\le\norm{x_i-y}$. So
+$$\tfrac12W_2(\nu',\pi')^2\le\int Q_1f\,d\nu'-\int f\,d\pi' .\tag{2}$$
+**Conclusion.** For $R,\eps>0$ divide $B_R$ into finitely many pieces of diameter at most $\eps$. Let $T$ map each piece to one of its points and the complement of $B_R$ to a point of $B_R$ of norm at most $\eps$. Let $\nu'$ and $\pi'$ be the images of $\nu$ and $\pi$ under $T$. By (a) $Q_1f$ also has the Lipschitz constant $2R$ and values that differ by at most $4R^2$. So replacing $\nu',\pi'$ by $\nu,\pi$ in (2) costs at most $4R\eps+4R^2\big(\nu(B_R^c)+\pi(B_R^c)\big)$, and with (1)
+$$\tfrac12W_2(\nu',\pi')^2\le C\,\KL(\nu\|\pi)+4R\eps+4R^2\big(\nu(B_R^c)+\pi(B_R^c)\big).$$
+On the other hand, take an optimal pair for $(\nu',\pi')$, and given its value $(a,b)$ draw $X$ from $\nu(\,\cdot\mid T=a)$ and $Y$ from $\pi(\,\cdot\mid T=b)$. This is a coupling of $\nu$ and $\pi$, so by Minkowski's inequality
+$$W_2(\nu,\pi)\le W_2(\nu',\pi')+\big(\E_\nu\norm{X-TX}^2\big)^{1/2}+\big(\E_\pi\norm{Y-TY}^2\big)^{1/2}.$$
+Let first $\eps\to0$ and then $R\to\infty$. All errors vanish, because $R^2\nu(B_R^c)\le\E_\nu\norm X^2\mathbf 1_{\{\norm X>R\}}\to0$, and the same holds for $\pi$. So $\tfrac12W_2(\nu,\pi)^2\le C\,\KL(\nu\|\pi)$.
+:for lc-thm-gauss-iso | Proof
+We prove a stronger inequality for functions, due to Bobkov, by the interpolation $P_t$ from the proof of [[lc-thm-gross]]. The argument is that of Bakry and Ledoux (1996).
+
+**The function $I$.** Let $I(p)=\varphi(\Phi^{-1}(p))$ for $0<p<1$, $I(0)=I(1)=0$. Since $\varphi'(s)=-s\varphi(s)$, $I'(p)=-\Phi^{-1}(p)$ and $I''(p)=-\frac1{I(p)}$. So $I\,I''=-1$.
+
+**Claim.** For smooth $f:\R^d\to[\delta,1-\delta]$ with bounded derivatives, $I(\E_\gamma f)\le\E_\gamma\sqrt{I(f)^2+\norm{\nabla f}^2}$.
+
+Let $u=P_tf$, $v=\sqrt{I(u)^2+\norm{\nabla u}^2}$ and $J(t)=\E_\gamma v$. We show $J'\le0$. Then $J(0)\ge J(\infty)=I(\E_\gamma f)$, because $\nabla P_tf\to0$. Write $I$ for $I(u)$ and so on, and recall $\partial_tu=\mathcal Lu$. Bochner's identity for $\mathcal L=\Delta-\ip x\nabla$ is $\ip{\nabla u}{\nabla\mathcal Lu}=\tfrac12\mathcal L\norm{\nabla u}^2-\norm{\nabla^2u}_F^2-\norm{\nabla u}^2$. So
+$$J'=\E_\gamma\frac1v\Big[I\,I'\,\mathcal Lu+\tfrac12\mathcal L\norm{\nabla u}^2-\norm{\nabla^2u}_F^2-\norm{\nabla u}^2\Big].$$
+Integrate the terms with $\mathcal L$ by parts, using $(I\,I')'=I'^2-1$ and $v\nabla v=I\,I'\nabla u+\nabla^2u\nabla u$:
+$$\E_\gamma\frac{I\,I'}v\mathcal Lu+\E_\gamma\frac1{2v}\mathcal L\norm{\nabla u}^2=-\E_\gamma\frac{(I'^2-1)\norm{\nabla u}^2}v+\E_\gamma\frac{\ip{\nabla v}{I\,I'\nabla u+\nabla^2u\nabla u}}{v^2}=-\E_\gamma\frac{(I'^2-1)\norm{\nabla u}^2}v+\E_\gamma\frac{\norm{\nabla v}^2}v .$$
+Together
+$$J'=\E_\gamma\frac1v\Big[\norm{\nabla v}^2-I'^2\norm{\nabla u}^2-\norm{\nabla^2u}_F^2\Big].$$
+By Cauchy-Schwarz $v\norm{\nabla v}=\norm{I\cdot I'\nabla u+\nabla^2u\nabla u}\le\sqrt{I^2+\norm{\nabla u}^2}\sqrt{I'^2\norm{\nabla u}^2+\norm{\nabla^2u}_F^2}$, and the first root is $v$. So the bracket is at most 0.
+
+**From functions to sets.** Let $A$ be closed, $A_r=\{x:\mathrm{dist}(x,A)\le r\}$, and let the boundary measure be $\liminf_{r\to0}\tfrac1r(\gamma(A_r)-\gamma(A))$. Let $f_r(x)=\max\big(0,1-\tfrac1r\mathrm{dist}(x,A)\big)$, a function with Lipschitz constant $\tfrac1r$. By approximation the claim holds for it, and $I(f_r)=0$ except on $A_r\setminus A$. Since $\sqrt{a^2+b^2}\le a+b$ and $I\le\varphi(0)$,
+$$I(\E_\gamma f_r)\le\Big(\varphi(0)+\frac1r\Big)\gamma(A_r\setminus A).$$
+Let $r\to0$ along a sequence that attains the lower limit. If the boundary measure is finite, $\gamma(A_r\setminus A)\to0$ and $\E_\gamma f_r\to\gamma(A)$. So the boundary measure is at least $I(\gamma(A))$. For a half-space $\{x_1\le s\}$ it equals $\varphi(s)=I(\Phi(s))$, so half-spaces are optimal.
+
+**The Cheeger constant.** $\psi$ is the largest value of $\min(p,1-p)/I(p)$. The function $p/I(p)$ increases on $(0,\tfrac12]$, because $I$ is concave with $I(0)=0$. So the maximum is at $p=\tfrac12$ and equals $\frac{1/2}{\varphi(0)}=\sqrt{\pi/2}$.
+:for lc-cor-lich | Proof
+$\nabla^2U\succeq\mu I$ gives $(\nabla^2U)^{-1}\preceq\tfrac1\mu I$ ([[lpd-thm-loewner]]), so the right side of [[lc-thm-bl]] is at most $\tfrac1\mu\E_\pi\norm{\nabla f}^2$. For $N(0,\mu^{-1}I)$ a linear function gives equality ([[lc-o-linear]]).
+:for lc-thm-be | Where the proof is
+The inequality is proved in [[sp-erg-thm-be]] by the method of the direct proof of [[lc-thm-gross]], with the Langevin diffusion for $\pi$ in the place of the Gaussian interpolation. The bound on tails is [[lc-thm-herbst]] with $C=\tfrac1\mu$, and the transport inequality is [[lc-thm-tal]] with the same constant.

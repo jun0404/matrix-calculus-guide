@@ -1,0 +1,11 @@
+# lt-stab
+:for lt-stab-thm-nonconvex | Proof
+Let $S,S'$ differ in one example, and let $w_t,w_t'$ be the iterates with the same random choices, $\delta_t=\norm{w_t-w_t'}$. Count the steps from $t=1$, so $\gamma_t\le c/t$. In every step the index is uniform on $\{1,\dots,n\}$.
+
+**A burn-in.** Let $t_0\ge1$ be an integer. Let $A$ be the event that the differing example is not used in the first $t_0$ steps. By the union bound $P(A)\ge1-\tfrac{t_0}n$, and on $A$ we have $\delta_{t_0}=0$. The later indices are independent of $A$. Since the losses lie in $[0,1]$ and are $G$-Lipschitz,
+$$\E|\ell(w_T,z)-\ell(w_T',z)|\le\frac{t_0}n+G\,\E[\delta_T\mid A].$$
+**One step.** With probability $1-\tfrac1n$ both runs use the same example. The map $w\mapsto w-\gamma_t\nabla\ell(w,z)$ is Lipschitz with constant $1+\gamma_tL$. With probability $\tfrac1n$ they use different examples, and $\delta_t\le\delta_{t-1}+2\gamma_tG$. So $\Delta_t=\E[\delta_t\mid A]$ satisfies, with $a=\big(1-\tfrac1n\big)Lc$,
+$$\Delta_t\le\Big(1+\frac at\Big)\Delta_{t-1}+\frac{2cG}{nt}\le e^{a/t}\Delta_{t-1}+\frac{2cG}{nt}.$$
+**Unroll** from $\Delta_{t_0}=0$ and use $\sum_{k=t+1}^T\tfrac1k\le\log\tfrac Tt$:
+$$\Delta_T\le\sum_{t=t_0+1}^T\frac{2cG}{nt}\Big(\frac Tt\Big)^a\le\frac{2cG}n\,T^a\int_{t_0}^\infty x^{-a-1}dx=\frac{2cG}{na}\Big(\frac T{t_0}\Big)^a\le\frac{2G}{L(n-1)}\Big(\frac T{t_0}\Big)^{Lc}\qquad(t_0\le T).$$
+**Choose the burn-in.** So $\beta\le\frac{t_0}n+\frac{2G^2}{L(n-1)}\big(\tfrac T{t_0}\big)^{Lc}$. At $t_0=(2cG^2)^{\frac1{Lc+1}}T^{\frac{Lc}{Lc+1}}$ the second term equals $\frac{t_0}{Lc\,(n-1)}$, and the sum is at most $\frac{1+1/(Lc)}{n-1}t_0$, the stated bound. (As in the source, $t_0$ is treated as if it were an integer between 1 and $T$. If $t_0>T$ the claim is trivial when the bound exceeds 1, and rounding $t_0$ changes the bound by a factor that tends to 1 as $t_0$ grows.)

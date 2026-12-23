@@ -1,0 +1,54 @@
+# lsp 1.0
+heading: The objects of this module: angles between subspaces, averaging matrices, stationary laws
+Three constructions carry the rest of this module. Two subspaces have angles, which are read off a singular value decomposition. A matrix of averaging weights makes a vector more even, which is the content of majorization. A matrix of transition probabilities always has a law that it leaves unchanged. Each is built here from the results of [[la-sym]] and [[la-svd]].
+:def angles | Principal angles, sine matrix
+Let $\mathcal V,\hat{\mathcal V}\subset\R^n$ be subspaces of dimension $k$ with orthonormal bases in the columns of $V$ and $\hat V$. Let $c_1\ge\cdots\ge c_k\ge0$ be the singular values of $\hat V^TV\in\R^{k\times k}$. The **principal angles** are $\theta_i=\arccos c_i\in[0,\tfrac\pi2]$.
+:prop anglesok | The angles belong to the subspaces
+The numbers $c_i$ lie in $[0,1]$ and do not depend on the chosen bases. If $(\hat V\ \hat V_\perp)$ is orthogonal, then $\norm{\hat V_\perp^TV}_F^2=\sum_{i=1}^k\sin^2\theta_i$, and the nonzero singular values of $\hat V_\perp^TV$ are the nonzero numbers among $\sin\theta_1,\dots,\sin\theta_k$.
+:proof
+For unit vectors $x,y\in\R^k$ the vectors $Vx$ and $\hat Vy$ have length 1, so $|y^T\hat V^TVx|\le1$ by Cauchy-Schwarz, and the largest singular value is at most 1. Another orthonormal basis of $\mathcal V$ has the form $VR$ with $R\in\R^{k\times k}$ orthogonal, because each basis vector is a combination of the columns of $V$ and $I=(VR)^TVR=R^TR$. Multiplication by orthogonal matrices does not change singular values, so $\hat R^T\hat V^TVR$ has the same $c_i$.
+
+Since $\hat V\hat V^T+\hat V_\perp\hat V_\perp^T=I$, we get $(\hat V_\perp^TV)^T(\hat V_\perp^TV)=V^TV-(\hat V^TV)^T(\hat V^TV)=I-(\hat V^TV)^T(\hat V^TV)$. The eigenvalues of the right side are $1-c_i^2=\sin^2\theta_i$. They are the squared singular values of $\hat V_\perp^TV$, up to zeros, and their sum is the trace, which is $\norm{\hat V_\perp^TV}_F^2$.
+:ex planes | Two planes in space
+Let $\mathcal V$ be spanned by $e_1,e_2$ and $\hat{\mathcal V}$ by $e_1$ and $\cos\phi\,e_2+\sin\phi\,e_3$ with $0\le\phi\le\tfrac\pi2$. Then $\hat V^TV=\diag(1,\cos\phi)$, so the principal angles are $0$ and $\phi$: the planes share a line, and $\phi$ is the angle at which they open. With $\hat V_\perp=(0,-\sin\phi,\cos\phi)^T$ we get $\hat V_\perp^TV=(0,-\sin\phi)$, of norm $\sin\phi$.
+:def ds | Doubly stochastic matrix, transfer
+A square matrix $D$ with nonnegative entries is **doubly stochastic** if every row and every column adds up to 1. A **transfer** is a matrix $T=(1-t)I+tP$ with $0\le t\le1$, where $P$ exchanges two coordinates. It replaces two entries $a,b$ by $(1-t)a+tb$ and $ta+(1-t)b$ and leaves the others alone.
+:text
+Recall the relation of [[lsp-def-maj]]: $x\prec y$ means that the $k$ largest entries of $x$ add up to at most the $k$ largest entries of $y$ for $k<n$, and that the total sums are equal.
+:thm hlp | Majorization is averaging
+For $x,y\in\R^n$ the following are equivalent.
+1. $x\prec y$.
+2. $x$ is obtained from $y$ by finitely many transfers and a reordering of the entries.
+3. $x=Dy$ for a doubly stochastic matrix $D$.
+:proof
+**(1) implies (2).** Reordering is allowed, so let both vectors be sorted decreasingly. We use induction on the number of indices with $x_i\ne y_i$. If it is 0 there is nothing to do. Otherwise the first difference $x_i\ne y_i$ satisfies $x_i<y_i$, because the partial sums of $x$ are not larger. Since the total sums agree, there is a later index with $x_j>y_j$. Take $j$ to be the first index with $x_j>y_j$ and $i<j$ the last index before $j$ with $x_i<y_i$. Between them $x_l=y_l$. Then
+$$y_i>x_i\ge x_j>y_j .$$
+Let $\delta=\min(y_i-x_i,\ x_j-y_j)>0$ and let $y'$ be $y$ with $y_i$ replaced by $y_i-\delta$ and $y_j$ by $y_j+\delta$. This is a transfer with $t=\delta/(y_i-y_j)<1$. At least one more index now agrees with $x$. The vector $y'$ is still sorted: $y_i-\delta\ge x_i\ge x_{i+1}$ and $y_j+\delta\le x_j\le x_{j-1}$, and the entries strictly between $i$ and $j$ are equal to those of $x$. The partial sums of $y'$ differ from those of $y$ only for $i\le k<j$, where they are smaller by $\delta$. For these $k$,
+$$\sum_{l\le k}(y_l-x_l)=\sum_{l<i}(y_l-x_l)+(y_i-x_i)\ge\delta ,$$
+because $y_l\ge x_l$ for every $l<j$ by the choice of $j$. So $x\prec y'$, and the induction hypothesis applies.
+
+**(2) implies (3).** Transfers and permutation matrices are doubly stochastic, and so is a product of doubly stochastic matrices: with $\mathbf 1$ the vector of ones, $D_1D_2\mathbf 1=D_1\mathbf 1=\mathbf 1$ and $\mathbf 1^TD_1D_2=\mathbf 1^TD_2=\mathbf 1^T$.
+
+**(3) implies (1).** Let $x=Dy$ and let $I$ be the set of positions of the $k$ largest entries of $x$. Then $\sum_{i\in I}x_i=\sum_jw_jy_j$ with $w_j=\sum_{i\in I}D_{ij}\in[0,1]$ and $\sum_jw_j=k$. A sum with weights between 0 and 1 of total $k$ is largest when the full weight sits on the $k$ largest entries of $y$. For $k=n$ all weights are 1 and the sums agree.
+:thm horn | Horn's theorem
+Let $d,\lambda\in\R^n$ with $d\prec\lambda$. Then there is a real symmetric matrix with diagonal $d$ and eigenvalues $\lambda_1,\dots,\lambda_n$.
+:proof
+Start with $\diag(\lambda)$. By [[.hlp]] it is enough to show: if $A$ is symmetric with diagonal $y$ and $T$ is a transfer, then some orthogonal $Q$ makes the diagonal of $QAQ^T$ equal to $Ty$. The eigenvalues do not change, and a reordering of the diagonal is a permutation matrix $Q$.
+
+Let the transfer act on the coordinates $1,2$, and let $Q$ rotate this plane by the angle $\phi$ and fix the other coordinates. The first two diagonal entries of $QAQ^T$ are
+$$c^2y_1+s^2y_2-2cs\,a_{12},\qquad s^2y_1+c^2y_2+2cs\,a_{12},\qquad c=\cos\phi,\ s=\sin\phi .$$
+The first is a continuous function of $\phi$ with value $y_1$ at $\phi=0$ and $y_2$ at $\phi=\tfrac\pi2$. By the intermediate value theorem it takes the value $(1-t)y_1+ty_2$. The sum of the two entries is always $y_1+y_2$, so the second one is $ty_1+(1-t)y_2$.
+:ex horn2 | A matrix with a given diagonal and spectrum
+Let $d=(2,2)$ and $\lambda=(3,1)$. Rotate $\diag(3,1)$ by $\phi=\tfrac\pi4$: the result is $\begin{pmatrix}2&1\\1&2\end{pmatrix}$. For $d=(4,0)$ there is no such matrix, because $4>3$.
+:def stoch | Stochastic matrix, stationary distribution
+A square matrix $P$ with nonnegative entries is **stochastic** if every row adds up to 1. A **distribution** is a row vector with nonnegative entries of sum 1. A distribution $\pi$ is **stationary** for $P$ if $\pi P=\pi$.
+:prop exist | A stationary distribution always exists
+Every stochastic matrix has a stationary distribution.
+:proof
+Let $\mu$ be any distribution and $\pi_T=\tfrac1T\sum_{t=0}^{T-1}\mu P^t$. Each $\mu P^t$ is a distribution, since $\mu P^t\mathbf 1=\mu\mathbf 1=1$, and so is the average $\pi_T$. The set of distributions is closed and bounded, so a subsequence $\pi_{T_k}$ converges to a distribution $\pi$ by [[br-compact-thm-bw]]. Moreover $\pi_TP-\pi_T=\tfrac1T(\mu P^T-\mu)$ has entries at most $\tfrac1T$ in absolute value. Let $T=T_k\to\infty$: $\pi P=\pi$.
+:prop unique | When it is unique
+If some power $P^m$ has only positive entries, the stationary distribution is unique and all its entries are positive.
+:proof
+Let $\pi$ be stationary. Then $\pi=\pi P^m$, and entry $j$ is $\sum_i\pi_i(P^m)_{ij}>0$. Suppose $\pi\ne\rho$ are both stationary and let $z=\pi-\rho$, so that $z=zP^m$ and $\sum_iz_i=0$. The entries of $z$ have both signs, and all weights $(P^m)_{ij}$ are positive, so $|\sum_iz_i(P^m)_{ij}|<\sum_i|z_i|(P^m)_{ij}$ for every $j$. Adding over $j$ gives $\sum_j|z_j|<\sum_i|z_i|$, a contradiction.
+:check Is the stationary distribution of the identity matrix unique?
+:answer No. Every distribution $\pi$ satisfies $\pi I=\pi$. The chain never moves, and no power of $I$ has only positive entries.

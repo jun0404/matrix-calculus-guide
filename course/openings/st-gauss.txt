@@ -1,0 +1,21 @@
+# st-gauss 29.0
+heading: The objects of this module: the standard Gaussian vector and its linear images
+Every Gaussian law in this course is a linear image of one object, a vector with independent standard normal entries. The general definition [[st-gauss-def-gauss]] is written with the moment generating function, so that singular covariance matrices are included.
+:def std | Standard Gaussian vector
+$Z=(Z_1,\dots,Z_d)$ is a **standard Gaussian vector** if its entries are independent with density $\phi(z)=\tfrac1{\sqrt{2\pi}}e^{-z^2/2}$. Its density is $(2\pi)^{-d/2}e^{-\norm z^2/2}$. (The constant is [[mp-joint-p6]].)
+:prop stdmom | Moments and moment generating function
+$\E Z=0$, $\Cov(Z)=I$, $\E Z_i^4=3$, and $\E e^{t^TZ}=e^{\norm t^2/2}$ for $t\in\R^d$.
+:proof
+$\phi$ is even, so odd moments vanish. From $\phi'(z)=-z\phi(z)$, integration by parts gives $\E Z_1^{k+1}=\E[kZ_1^{k-1}]$, so $\E Z_1^2=1$ and $\E Z_1^4=3$. In one dimension $\int e^{tz-z^2/2}dz=e^{t^2/2}\int e^{-(z-t)^2/2}dz$. In $d$ dimensions multiply over the independent entries.
+:prop rot | No direction is special
+If $Q$ is orthogonal, $QZ$ is again a standard Gaussian vector. For a unit vector $u$, $u^TZ\sim N(0,1)$.
+:proof
+The density depends only on $\norm z$, and $\norm{Q^Tz}=\norm z$, $|\det Q|=1$. Use [[mp-joint-cov]]. For the second claim let $u^T$ be the first row of $Q$.
+:prop indep | Uncorrelated parts of a Gaussian vector are independent
+Let $X=\mu+AZ$ and split $X=(X_1,X_2)$. If $\Cov(X_1,X_2)=0$, then $X_1$ and $X_2$ are independent.
+:proof
+$t^TX=t^T\mu+(A^Tt)^TZ$, so $\E e^{t^TX}=e^{t^T\mu+\frac12t^T\Sigma t}$ with $\Sigma=AA^T=\Cov(X)$. When $\Sigma$ is block diagonal the exponent is a sum of a function of $t_1$ and a function of $t_2$. So $X$ has the same moment generating function as a pair of independent vectors with the laws of $X_1$ and $X_2$, and the moment generating function determines the law ([[mp-lln-mgf]]).
+:ex trap | Gaussian entries are not enough
+Let $Z\sim N(0,1)$, let $S=\pm1$ be an independent fair sign, and $Y=SZ$. Then $Y\sim N(0,1)$ and $\Cov(Z,Y)=\E S\,\E Z^2=0$, but $|Y|=|Z|$, so they are not independent. The pair $(Z,Y)$ is not a Gaussian vector: $Z+Y$ is 0 with probability $\tfrac12$.
+:check Let $X=AZ$ with $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. Are $X_1=Z_1+Z_2$ and $X_2=Z_1-Z_2$ independent?
+:answer $AA^T=2I$, so the covariance is 0 and they are independent.

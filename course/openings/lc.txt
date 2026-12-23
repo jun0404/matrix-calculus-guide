@@ -1,0 +1,23 @@
+# lc 36.0
+heading: The objects of this module: variance and entropy of a function
+A measure can be studied through the functions on it. How much a function fluctuates is measured by its variance or its entropy. How fast it changes in space is measured by its gradient. This module compares the two. Here are the two measures of fluctuation.
+:def ent | Variance and entropy of a function
+Let $\pi$ be a probability on $\R^d$. $\Var_\pi(f)=\E_\pi f^2-(\E_\pi f)^2$ for $f\in L^2(\pi)$, and $\mathrm{Ent}_\pi(g)=\E_\pi[g\log g]-\E_\pi g\,\log\E_\pi g$ for $g\ge0$ with $\E_\pi[g\log^+g]<\infty$.
+:prop entprop | First properties
+$\mathrm{Ent}_\pi(g)\ge0$, with equality only for constant $g$. $\mathrm{Ent}_\pi(cg)=c\,\mathrm{Ent}_\pi(g)$ for $c>0$. If $g=\frac{d\nu}{d\pi}$ is a density, $\mathrm{Ent}_\pi(g)=\KL(\nu\|\pi)$. For bounded $f$, $\mathrm{Ent}_\pi\big((1+\eps f)^2\big)=2\eps^2\,\Var_\pi(f)+O(\eps^3)$.
+:proof
+Jensen's inequality for the strictly convex $t\log t$ gives the first claim. For the second, the terms $cg\log c$ cancel. For a density $\E_\pi g=1$. For the last, with $\phi(t)=t\log t$ and $g=(1+\eps f)^2$, $\phi(1+u)=u+\tfrac{u^2}2+O(u^3)$ with $u=2\eps f+\eps^2f^2$. So $\E\phi(g)=\E u+\tfrac12\E u^2+O(\eps^3)$ and $\phi(\E g)=\E u+\tfrac12(\E u)^2+O(\eps^3)$. The difference is $\tfrac12\Var(u)+O(\eps^3)=2\eps^2\Var(f)+O(\eps^3)$.
+:text
+The last formula is the reason why a log-Sobolev inequality, which bounds the entropy, implies a Poincaré inequality, which bounds the variance ([[lc-thm-lsip]]).
+:prop var | Two other formulas for the variance
+$\Var_\pi(f)=\min_c\E_\pi(f-c)^2=\tfrac12\E(f(X)-f(X'))^2$ with $X,X'$ independent with law $\pi$. If $|f(x)-f(y)|\le K\norm{x-y}$ for all $x,y$, then $\Var_\pi(f)\le K^2\tr\Cov(\pi)$.
+:proof
+The first is [[mp-integral-varrules]]. $\E(f(X)-f(X'))^2=2\E f^2-2(\E f)^2$. For the last, $\tfrac12\E\norm{X-X'}^2=\tr\Cov(\pi)$.
+:text
+This last bound grows with the dimension, since the trace is a sum of $d$ variances. The results of this module replace $\tr\Cov$ by the variance in a single direction, or nearly so. That gain is the whole point.
+:def dform | Dirichlet energy
+For a smooth $f$ the **Dirichlet energy** is $\E_\pi\norm{\nabla f}^2$.
+:ex linear | Linear functions set the scale
+For $f(x)=\ip ux$, $\Var_\pi(f)=u^T\Cov(\pi)u$ and the energy is $\norm u^2$. So no inequality $\Var_\pi(f)\le C\,\E_\pi\norm{\nabla f}^2$ can hold with $C<\norm{\Cov(\pi)}$. The conjecture of Kannan, Lovász and Simonovits says that for log-concave $\pi$ linear functions are the worst case up to a universal factor.
+:check For $\pi=N(0,I_d)$ and $f(x)=\norm x$ compare the bound $K^2\tr\Cov$ with $\Var f$ for large $d$.
+:answer The bound is $d$. The true variance stays below 1, by [[lc-thm-gpoinc]] with $\norm{\nabla f}=1$.

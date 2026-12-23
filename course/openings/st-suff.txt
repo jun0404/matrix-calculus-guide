@@ -1,0 +1,25 @@
+# st-suff 28.0
+heading: The objects of this module: conditional laws free of the parameter, and convex losses
+A sufficient statistic keeps everything that the data say about the parameter. This section makes that sentence precise through conditional laws, and defines the risk by which estimators are compared.
+:def kernel | Conditional law given a statistic
+Let $T=T(X)$ be a statistic with countably many values, or let $(X,T)$ have a conditional density as in [[mp-cond-dens]]. The **conditional law** of $X$ given $T=t$ under $\theta$ is denoted $P_\theta(\cdot\mid T=t)$. A statistic is **free of $\theta$** in law if its law is the same for all $\theta$. Such a statistic is called **ancillary**.
+:prop recon | What a sufficient statistic allows
+Suppose $P_\theta(\cdot\mid T=t)=Q_t$ does not depend on $\theta$. Given only $T$, draw $X'$ from $Q_T$. Then $X'$ has the same law as $X$, for every $\theta$.
+:proof
+$P_\theta(X'\in B)=\E_\theta Q_T(B)=\E_\theta P_\theta(X\in B\mid T)=P_\theta(X\in B)$ by the average of averages.
+:text
+So a person who has kept only $T$ can produce data that are as good as the original for every question about $\theta$. This is the meaning of [[st-suff-def-suff]].
+:prop inj | What keeps and what loses information
+If $T$ is sufficient and $T=h(S)$ for a statistic $S$, then $S$ is sufficient. In particular one-to-one functions of a sufficient statistic are sufficient.
+:proof
+By the factorization criterion [[st-suff-thm-fact]] $p_\theta(x)=g_\theta(T(x))h_0(x)=g_\theta(h(S(x)))h_0(x)$, which is a factorization through $S$.
+:def risk | Loss and risk of an estimator
+For a **loss** $L(\theta,a)\ge0$ the **risk** of an estimator $\delta$ is $R(\theta,\delta)=\E_\theta L(\theta,\delta(X))$. The loss is **convex** if $a\mapsto L(\theta,a)$ is convex. An estimator $\delta$ **dominates** $\delta'$ if $R(\theta,\delta)\le R(\theta,\delta')$ for all $\theta$, with strict inequality for some $\theta$.
+:prop nodet | Randomization does not help for convex losses
+Let $L$ be convex in $a$ and let $\delta(X,U)$ use extra randomness $U$ independent of $X$. Then $\bar\delta(X)=\E[\delta(X,U)\mid X]$ has $R(\theta,\bar\delta)\le R(\theta,\delta)$ for all $\theta$.
+:proof
+Conditional Jensen ([[mp-cond-rules]], rule 5): $L(\theta,\bar\delta(X))\le\E[L(\theta,\delta(X,U))\mid X]$. Take expectations. $\bar\delta$ does not depend on $\theta$, because the law of $U$ does not.
+:ex coin | Three tosses
+Let $X_1,X_2,X_3$ be tosses with success probability $\theta$ and $T=X_1+X_2+X_3$. Given $T=1$, the sequences 100, 010, 001 each have conditional probability $\frac{\theta(1-\theta)^2}{3\theta(1-\theta)^2}=\tfrac13$. No $\theta$ is left. The order of the results is noise.
+:check Is $X_1$ sufficient in this example? Is $(X_1,T)$?
+:answer $X_1$ is not: given $X_1$, the law of $X_2$ depends on $\theta$. $(X_1,T)$ is, because $T$ is a function of it, but it keeps more than necessary.

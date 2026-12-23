@@ -1,0 +1,23 @@
+# et-ntk 60.0
+heading: The objects of this module: learning-rate matrix, one step in the space of outputs
+Gradient descent may use a different learning rate for each group of parameters. In a wide network this is necessary, because the number of parameters differs between layers. This section defines the general step and what it does to the outputs.
+:def lr | Gradient step with a learning-rate matrix
+For a loss $\mathcal L(\theta)$ and a symmetric $\Lambda\succeq0$ the step is $\theta^+=\theta-\eta\Lambda\nabla\mathcal L(\theta)$. A diagonal $\Lambda$ gives each parameter its own rate $\eta\lambda_\mu$.
+:prop geom | It is steepest descent for another inner product
+For $\Lambda\succ0$, $\Lambda\nabla\mathcal L$ is the gradient of $\mathcal L$ for the inner product $\ip uv_\Lambda=u^T\Lambda^{-1}v$.
+:proof
+$\mathcal L'(\theta)[v]=\nabla\mathcal L^Tv=\ip{\Lambda\nabla\mathcal L}v_\Lambda$. See [[thm-weighted]].
+:def kern | Tangent kernel with learning rates
+For outputs $z(\theta)\in\R^m$ with Jacobian $J$ the **tangent kernel** is $H=J\Lambda J^T\in\R^{m\times m}$. If the loss depends on $\theta$ only through $z$, $\mathcal L=L(z(\theta))$, let $\epsilon=\nabla_zL$.
+:prop step | First-order change of outputs and loss
+$z(\theta^+)-z(\theta)=-\eta H\epsilon+O(\eta^2)$ and $\mathcal L(\theta^+)-\mathcal L(\theta)=-\eta\,\epsilon^TH\epsilon+O(\eta^2)$, with $H\succeq0$.
+:proof
+$\nabla\mathcal L=J^T\epsilon$. Taylor's formula gives $z(\theta^+)-z(\theta)=J(\theta^+-\theta)+O(\eta^2)=-\eta J\Lambda J^T\epsilon+O(\eta^2)$. Multiply by $\epsilon^T$ for the loss.
+:prop addl | The kernel is a sum over layers
+If $\theta=(\theta_1,\dots,\theta_L)$ and $\Lambda$ is block diagonal, $H=\sum_lJ_l\Lambda_lJ_l^T$. The contribution of a weight matrix $W$ in $h=Wx$ with rate $\lambda$ is $\lambda\ip x{x'}\,B(x)B(x')^T$, where $B$ is the Jacobian of the output with respect to $h$.
+:proof
+Block multiplication. A change $dW$ gives $dz=B\,dW\,x$, so $\partial z_a/\partial W_{ij}=B_{ai}x_j$, and $\sum_{ij}B_{ai}x_jB'_{bi}x'_j=\ip x{x'}(BB'^T)_{ab}$.
+:text
+For a layer with $n$ inputs $\ip x{x'}$ is a sum of $n$ terms. A rate $\lambda=\tfrac{\lambda_W}n$ keeps its contribution finite as $n$ grows. This is the scaling used in [[et-ntk-ntk]].
+:check A model has two parameters with rates 1 and 4 and $\nabla_\theta z=(3,1)$. Find $H$ and the change of $z$ for $\epsilon=2$, $\eta=0.01$.
+:answer $H=9+4=13$ and $\Delta z\approx-0.26$.

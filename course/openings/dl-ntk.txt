@@ -1,0 +1,23 @@
+# dl-ntk 53.0
+heading: The objects of this module: predictions as a function of the parameters
+Training moves parameters, but what we observe are predictions. This section writes the motion of the predictions as an equation of its own. The tangent kernel is the matrix in that equation.
+:def pred | Prediction vector, residual, tangent kernel matrix
+For a model $f(x,\theta)$, $\theta\in\R^p$, and training data $(x_i,y_i)$, $i\le n$, let $F(\theta)=(f(x_i,\theta))_i\in\R^n$ and $r(\theta)=F(\theta)-y$. With the Jacobian $J(\theta)=F'(\theta)\in\R^{n\times p}$ the **tangent kernel matrix** is $K(\theta)=J(\theta)J(\theta)^T\succeq0$, with entries $\ip{\nabla_\theta f(x_i,\theta)}{\nabla_\theta f(x_j,\theta)}$.
+:prop fs | Dynamics in the space of predictions
+Under the gradient flow of $L(\theta)=\tfrac12\norm{r(\theta)}^2$, $\dot\theta=-J^Tr$, $\dot r=-K(\theta)r$ and $\dot L=-r^TK(\theta)r$.
+:proof
+$\nabla L=J^Tr$ by the chain rule. $\dot r=J\dot\theta=-JJ^Tr$. $\dot L=r^T\dot r$.
+:text
+The parameters have disappeared except through $K(\theta)$. If $K$ does not move, the equation for $r$ is linear and can be solved.
+:prop const | Constant kernel
+If $K(\theta(t))=K$ for all $t$, then $r(t)=e^{-Kt}r(0)$. In an orthonormal eigenbasis $Kq_i=\lambda_iq_i$ each component decays by itself: $q_i^Tr(t)=e^{-\lambda_it}q_i^Tr(0)$.
+:proof
+Both sides solve the same initial value problem, which has one solution ([[m9-o-picard]]).
+:def lin | Linearized model
+The **linearization** at $\theta_0$ is $f_{\mathrm{lin}}(x,\theta)=f(x,\theta_0)+\ip{\nabla_\theta f(x,\theta_0)}{\theta-\theta_0}$. Its tangent kernel is constant, $K(\theta_0)$. Training is called **lazy** if the model stays close to its linearization.
+:prop full | When the training loss can reach zero
+If $K(\theta)\succ0$ then $J(\theta)$ has rank $n$, so $p\ge n$, and $\tfrac12\norm{\nabla L(\theta)}^2\ge\lambda_{\min}(K(\theta))\,L(\theta)$. So a critical point of $L$ with $K(\theta)\succ0$ has $L=0$.
+:proof
+$\rank JJ^T=\rank J\le p$. $\norm{\nabla L}^2=r^TJJ^Tr\ge\lambda_{\min}(K)\norm r^2=2\lambda_{\min}(K)L$.
+:check For the linear model $f(x,\theta)=\theta^Tx$ what is $K$, and does it depend on $\theta$?
+:answer $K=XX^T$, the Gram matrix of the inputs. It is constant, and the linearization is exact.

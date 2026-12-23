@@ -1,0 +1,27 @@
+# lnm
+:for lnm-thm-gauss | Proof of part (c), for a second reading (uses Module 29)
+**A comparison lemma (Gordon).** Let $X=(X_{ij})$ and $Y=(Y_{ij})$, $i\le p$, $j\le q$, be Gaussian vectors with mean 0 and, for all indices with $i\ne l$,
+$$\E(X_{ij}-X_{ik})^2\le\E(Y_{ij}-Y_{ik})^2,\qquad\E(X_{ij}-X_{lk})^2\ge\E(Y_{ij}-Y_{lk})^2 .$$
+Then $\E\min_i\max_jX_{ij}\le\E\min_i\max_jY_{ij}$. With only one value of $i$ the second condition is empty, and the lemma compares two maxima.
+
+*Proof.* For $\beta>0$ let $F(x)=-\tfrac1\beta\log\sum_i\big(\sum_je^{\beta x_{ij}}\big)^{-1}$. Then $|F(x)-\min_i\max_jx_{ij}|\le\tfrac1\beta\log(pq)$, so it is enough to prove $\E F(X)\le\E F(Y)$ for every $\beta$. Take $X,Y$ independent, let $Z(t)=\sqrt{1-t}\,X+\sqrt t\,Y$ and let $D=\Cov(Y)-\Cov(X)$, a matrix indexed by pairs $a=(i,j)$. Differentiate and use Gaussian integration by parts ([[st-gauss-thm-stein]]):
+$$\frac d{dt}\E F(Z(t))=\tfrac12\sum_{a,b}D_{ab}\,\E\,\partial_a\partial_bF(Z(t)).$$
+Let $r_{j|i}=e^{\beta x_{ij}}/\sum_ke^{\beta x_{ik}}$ and let $q_i$ be proportional to $\big(\sum_je^{\beta x_{ij}}\big)^{-1}$ with $\sum_iq_i=1$. Then $\partial_{ij}F=p_{ij}:=q_ir_{j|i}$, and one more derivative gives
+$$\tfrac1\beta\,\partial_{ij}\partial_{lk}F=p_{ij}\mathbf 1_{\{(i,j)=(l,k)\}}-2\cdot\mathbf 1_{\{i=l\}}\,q_i\,r_{j|i}r_{k|i}+p_{ij}\,p_{lk}.$$
+Write $D_{ab}=\tfrac12(D_{aa}+D_{bb}-\Delta_{ab})$ with $\Delta_{ab}=\E(Y_a-Y_b)^2-\E(X_a-X_b)^2$. The terms with $D_{aa}$ cancel, since $1-2+1=0$, and what remains is
+$$\tfrac1\beta\sum_{a,b}D_{ab}\,\partial_a\partial_bF=\sum_iq_i\Big(1-\frac{q_i}2\Big)\sum_{j,k}r_{j|i}r_{k|i}\,\Delta_{ij,ik}-\tfrac12\sum_{i\ne l}\sum_{j,k}p_{ij}\,p_{lk}\,\Delta_{ij,lk}\ge0 .$$
+**The two processes.** For unit vectors $u\in\R^m$, $v\in\R^n$ let $G_{v,u}=u^TGv$ and $L_{v,u}=\ip gu+\ip hv$ with independent standard Gaussian vectors $g\in\R^m$, $h\in\R^n$. Then
+$$\E(L_{v,u}-L_{v',u'})^2-\E(G_{v,u}-G_{v',u'})^2=\norm{u-u'}^2+\norm{v-v'}^2-\norm{uv^T-u'v'^T}_F^2=2(1-\ip u{u'})(1-\ip v{v'})\ge0,$$
+with equality for $v=v'$. Suprema over the spheres are limits of maxima over finite sets, by continuity.
+
+*Upper bound.* Use the lemma with one index $i$, $X=G$ and $Y=L$: $\E\norm G_2=\E\max_{u,v}G_{v,u}\le\E\max_{u,v}L_{v,u}=\E\norm g+\E\norm h\le\sqrt m+\sqrt n$, by Jensen's inequality.
+
+*Lower bound.* Let $i$ stand for $v$ and $j$ for $u$, $X=L$ and $Y=G$. The conditions hold, with equality in the first. So
+$$\E\sigma_n(G)=\E\min_v\max_uG_{v,u}\ge\E\min_v\max_uL_{v,u}=\E\norm g-\E\norm h=:\alpha_m-\alpha_n ,$$
+where $\alpha_k$ is the mean length of a standard Gaussian vector in $\R^k$.
+
+**$\sqrt k-\alpha_k$ decreases in $k$.** This gives $\alpha_m-\alpha_n\ge\sqrt m-\sqrt n$ for $m\ge n$. Polar coordinates give $\alpha_k\alpha_{k+1}=k$. (Both are quotients of integrals $\int r^{k}e^{-r^2/2}dr$, and one integration by parts connects them.) So the claim $\alpha_{k+1}-\alpha_k\ge\delta:=\sqrt{k+1}-\sqrt k$ says $\alpha_k^2+\delta\alpha_k\le k$. For $k=1$ it reads $0.637+0.331\le1$. For $k\ge2$ let $\eta_k^2=k-\tfrac12+\tfrac3{16k}$.
+
+(i) $\alpha_k\le\eta_k$. By the product formula $\alpha_{k+2}=\tfrac{k+1}k\alpha_k$. The inequality $\eta_{k+2}\le\tfrac{k+1}k\eta_k$ is, after squaring and expanding, $\tfrac12\le\tfrac34+\tfrac3{16k}-\tfrac3{4(k+2)}$, which holds for $k\ge1$. So $\eta_k/\alpha_k$ does not increase along steps of 2. Since it tends to 1, it is at least 1.
+
+(ii) $\eta_k^2+\delta\eta_k\le k$. This says $\eta_k\le\big(\tfrac12-\tfrac3{16k}\big)\big(\sqrt{k+1}+\sqrt k\big)$. Square it and use $\sqrt{k(k+1)}\ge k+\tfrac12-\tfrac1{8k}$: the right side is at least $k-\tfrac14-\tfrac{19}{64k}$, and this is at least $\eta_k^2$ when $\tfrac14\ge\tfrac{31}{64k}$, that is for $k\ge2$.

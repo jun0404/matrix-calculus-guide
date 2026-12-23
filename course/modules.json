@@ -1,0 +1,177 @@
+{
+ "part": {
+  "id": "part-rev",
+  "r": "R",
+  "t": "Revised course: modules rebuilt so far",
+  "s": "Revised modules",
+  "intro": "These modules belong to the revised order of the course. Each one is complete: study sessions of about an hour with their original items, new connecting lessons, and solved practice. They are listed here until the whole course has been rebuilt and renumbered. An original item that moved into one of them keeps its old address, its solved mark and its memo page."
+ },
+ "modules": [
+  {
+   "id": "br-proofs",
+   "label": "Module B1",
+   "title": "Statements, Sets, Sums and Proofs: A Diagnostic with Repair Lessons",
+   "short": "Statements and proofs",
+   "group": "01"
+  },
+  {
+   "id": "tk-products",
+   "label": "Module T1",
+   "title": "Matrix Products by Hand: Columns, Rows, Outer Products and Long Products",
+   "short": "Matrix products by hand",
+   "group": "01"
+  },
+  {
+   "id": "tk-trace",
+   "label": "Module T2",
+   "title": "Trace and Inner Products of Matrices: Cyclic Rule, Frobenius Inner Product, Elementwise Products and Orthogonal Parts",
+   "short": "Trace and inner products",
+   "group": "01"
+  },
+  {
+   "id": "tk-data",
+   "label": "Module T3",
+   "title": "Data Tables: Gram Matrices, Sums over Data Points, a First Fit and Centering",
+   "short": "Data tables",
+   "group": "01",
+   "splits": [
+    {
+     "unit": "m0-ex-moment",
+     "at": "<p>The same step works for a random vector",
+     "why": "which comes after expectation and covariance have been taught",
+     "label": "Example 0.8, second part <span class=\"bname\">(The expected quadratic form)</span>"
+    }
+   ],
+   "edits": [
+    {
+     "unit": "m0-p-center",
+     "cut_from": "<p>The three points",
+     "cut_to": "</table></div>",
+     "insert_before": "<details class=\"sol\"",
+     "before": "<details class=\"hint\"><summary>Check each operation (open after your first attempt)</summary><div>\n",
+     "after": "\n</div></details>\n"
+    }
+   ]
+  },
+  {
+   "id": "br-rank",
+   "label": "Module B2",
+   "title": "Combinations, Span, Independence and Rank",
+   "short": "Span, independence, rank",
+   "group": "01"
+  },
+  {
+   "id": "br-proj",
+   "label": "Module B3",
+   "title": "Lengths, Angles and Projections: Inner Products, Orthogonality and the Closest Point",
+   "short": "Lengths and projections",
+   "group": "01"
+  },
+  {
+   "id": "br-seq",
+   "label": "Module B4",
+   "title": "Real Sequences and Completeness: Limits, Suprema, Subsequences and the Cauchy Criterion",
+   "short": "Sequences and completeness",
+   "group": "01"
+  },
+  {
+   "id": "br-compact",
+   "label": "Module B5",
+   "title": "Series, Continuity and Compactness: When a Largest Value Exists",
+   "short": "Continuity and compactness",
+   "group": "01"
+  },
+  {
+   "id": "la-sys",
+   "label": "Module L1",
+   "title": "Linear Systems and Null Spaces: Elimination, Solution Sets, Inverses and the Four Subspaces",
+   "short": "Linear systems",
+   "group": "02"
+  },
+  {
+   "id": "la-ls",
+   "label": "Module L2",
+   "title": "Least Squares as Projection: Normal Equations, the Hat Matrix, QR, the Pseudoinverse and Ridge",
+   "short": "Least squares",
+   "group": "02",
+   "edits": [
+    {
+     "unit": "m0-p-risk",
+     "insert_before": "<p>A linear predictor",
+     "insert": "<p class=\"uses\">First visit, in Module L2: parts (a) to (c). About 12 minutes. Part (d) needs the expectation of a random vector. The module on finite second moments sends you back here for it, and your memo and solved mark stay with this problem.</p>\n"
+    },
+    {
+     "unit": "ls-ols-dr7",
+     "insert_before": "<details class=\"hint\">",
+     "insert": "<p class=\"uses\">Correction: \"the first drill\" in this statement is <a class=\"ref\" href=\"#ls-ols-dr3\">Drill 40.3</a>, the line ⟦y=a+bx⟧ fitted to ⟦x=(0,1,2)⟧ and ⟦y=(1,3,4)⟧, as the hint and the solution show. Drill 40.1 fits a line through the origin to other data.</p>\n"
+    },
+    {
+     "unit": "ls-ridge-dr1",
+     "insert_before": "<details class=\"hint\">",
+     "insert": "<p class=\"uses\">The same data are those of <a class=\"ref\" href=\"#ls-ols-dr1\">Drill 40.1</a>: the line ⟦y=\\beta x⟧ through the origin, fitted to ⟦x=(1,2,3)⟧ and ⟦y=(1,2,4)⟧.</p>\n"
+    }
+   ]
+  },
+  {
+   "id": "la-sym",
+   "label": "Module L3",
+   "title": "Symmetric Matrices and the Spectral Theorem: Rayleigh Quotients, Functions of a Matrix, Courant-Fischer, Weyl and Interlacing",
+   "short": "Symmetric eigenproblems",
+   "group": "02"
+  },
+  {
+   "id": "la-det",
+   "label": "Module L4",
+   "title": "Determinants: Volume, the Product Rule, Cofactors and the Characteristic Polynomial",
+   "short": "Determinants",
+   "group": "02"
+  },
+  {
+   "id": "la-schur",
+   "label": "Module L5",
+   "title": "Complex Eigenvalues: Complex Numbers, the Fundamental Theorem of Algebra, Schur's Triangular Form and Normal Matrices",
+   "short": "Complex eigenvalues and Schur",
+   "group": "02",
+   "edits": [
+    {
+     "unit": "lsp-eig~study1",
+     "replace": "<li>**The pattern ",
+     "with": "<li><strong>The pattern "
+    },
+    {
+     "unit": "lsp-eig~study1",
+     "replace": "** Eigenvalues",
+     "with": "</strong> Eigenvalues"
+    }
+   ]
+  },
+  {
+   "id": "la-svd",
+   "label": "Module L6",
+   "title": "The Singular Value Decomposition: Norms, Least Squares, Best Low-Rank Approximation and Trace Inequalities",
+   "short": "SVD and trace inequalities",
+   "group": "02"
+  },
+  {
+   "id": "mp-limits",
+   "label": "Module M4",
+   "title": "Interchanging Limits: Fatou, Dominated Convergence, Uniform Integrability and Derivatives of Expectations",
+   "short": "Interchanging limits",
+   "group": "05"
+  },
+  {
+   "id": "sc-integral",
+   "label": "Module S4",
+   "title": "The Stochastic Integral: Predictable Sums, the Itô Isometry and the Itô Correction",
+   "short": "The stochastic integral",
+   "group": "09"
+  },
+  {
+   "id": "rs-anytime",
+   "label": "Module R1",
+   "title": "Research Lesson: Step Sizes That Must Work at Every Stopping Time",
+   "short": "Anytime step sizes",
+   "group": "10"
+  }
+ ]
+}

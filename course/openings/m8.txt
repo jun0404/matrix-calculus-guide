@@ -1,0 +1,24 @@
+# m8 11.0
+heading: The objects of this module: programs, intermediate values and local derivatives
+Automatic differentiation differentiates a program, not a formula. So the first object is a program, written as a list of elementary steps. Everything in this module follows from the chain rule applied to that list.
+:def slp | Straight-line program
+A **straight-line program** with inputs $x_1,\dots,x_n$ computes numbers $v_1,\dots,v_N$ in order. The first $n$ are the inputs, $v_i=x_i$. Each later value is $v_k=\varphi_k(v_j:\ j\in P_k)$, where $P_k\subset\{1,\dots,k-1\}$ is the set of **parents** of $k$ and $\varphi_k$ is an **elementary operation**: a sum, a product, or a known function of one variable. The output is $y=v_N$.
+:def graph | Computational graph, local derivative
+The **computational graph** has a node for every $v_k$ and an arrow $j\to k$ for every $j\in P_k$. The number on the arrow is the **local derivative** $d_{kj}=\frac{\partial\varphi_k}{\partial v_j}$, evaluated at the current values.
+:prop paths | The derivative is a sum over paths
+Where all elementary operations are differentiable,
+$$\frac{\partial v_N}{\partial x_i}=\sum_{\text{paths }i=k_0\to k_1\to\cdots\to k_r=N}d_{k_1k_0}\,d_{k_2k_1}\cdots d_{k_rk_{r-1}} .$$
+:proof
+Let $D_{ki}$ be the derivative of $v_k$ with respect to $x_i$. The chain rule gives $D_{ki}=\sum_{j\in P_k}d_{kj}D_{ji}$ for $k>n$, and $D_{ki}=1$ if $k=i\le n$, $0$ for other inputs. By induction on $k$ the sum over paths from $i$ to $k$ satisfies the same equations: every path to $k$ ends with an arrow from some parent $j$.
+:text
+The number of paths can grow exponentially with the length of the program. The two sweeps below compute the same sum with a number of operations proportional to the number of arrows.
+:def tanadj | Tangent and adjoint of a value
+For a direction $\dot x\in\R^n$ the **tangent** of $v_k$ is $\dot v_k=\sum_iD_{ki}\dot x_i$. The **adjoint** of $v_k$ is $\bar v_k=\frac{\partial y}{\partial v_k}$, the derivative of the output when $v_k$ is perturbed and all later steps are recomputed.
+:prop sweeps | Two recursions
+$\dot v_k=\sum_{j\in P_k}d_{kj}\dot v_j$ for $k=n+1,\dots,N$, and $\bar v_j=\sum_{k:\,j\in P_k}\bar v_k\,d_{kj}$ for $j=N-1,\dots,1$, with $\bar v_N=1$. Each uses one multiplication per arrow. The gradient of $y$ is $(\bar v_1,\dots,\bar v_n)$.
+:proof
+The first is the chain rule of the previous proof multiplied by $\dot x_i$ and added over $i$. For the second, a perturbation of $v_j$ reaches the output through its children $k$, each of which changes by $d_{kj}$ times the perturbation to first order. So $\bar v_j$ is the sum over paths from $j$ to $N$, grouped by the first arrow.
+:ex small | One program, both sweeps
+$y=(x_1+x_2)x_2$ is $v_3=v_1+v_2$, $v_4=v_3v_2$. At $x=(1,2)$: $v_3=3$, $v_4=6$. Local derivatives: $d_{31}=d_{32}=1$, $d_{43}=v_2=2$, $d_{42}=v_3=3$. Backward: $\bar v_4=1$, $\bar v_3=2$, $\bar v_2=1\cdot3+2\cdot1=5$, $\bar v_1=2\cdot1=2$. Check: $\nabla y=(x_2,\ x_1+2x_2)=(2,5)$. One forward sweep with $\dot x=(1,0)$ gives only the first number.
+:check A program has $n=10^6$ inputs and one output. How many forward sweeps, and how many backward sweeps, give the full gradient?
+:answer A million forward sweeps, one for each unit direction, or one backward sweep.

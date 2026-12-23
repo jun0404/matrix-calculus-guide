@@ -1,0 +1,21 @@
+# dopt 20.0
+heading: The objects of this module: parametrized problems, value function and solution map
+An optimization problem with a parameter defines two functions of the parameter: the best value and the best point. The first is almost always well behaved. The second needs more.
+:def par | Value function, solution map
+Let $f:\R^d\times\R^p\to\R$ be continuous. The **value function** is $v(\theta)=\inf_xf(x,\theta)$ and the **solution set** is $X(\theta)=\{x:f(x,\theta)=v(\theta)\}$. If $X(\theta)$ has exactly one point, it is written $x^\star(\theta)=\argmin_xf(x,\theta)$.
+:prop cont | Continuity of the value and of a unique solution
+Let $C\subset\R^d$ be compact and minimize over $x\in C$. Then $v$ is continuous. If the solution $x^\star(\theta_0)$ is unique, and $x_k\in X(\theta_k)$ with $\theta_k\to\theta_0$, then $x_k\to x^\star(\theta_0)$.
+:proof
+Let $\theta_k\to\theta_0$ and $x_k\in X(\theta_k)$. Take any subsequence. By compactness a further subsequence has $x_k\to\bar x\in C$. For every $x\in C$, $f(x_k,\theta_k)\le f(x,\theta_k)$, and in the limit $f(\bar x,\theta_0)\le f(x,\theta_0)$. So $\bar x\in X(\theta_0)$ and $v(\theta_k)=f(x_k,\theta_k)\to f(\bar x,\theta_0)=v(\theta_0)$ along it. Since every subsequence has such a further subsequence with the same limit, $v(\theta_k)\to v(\theta_0)$. If $X(\theta_0)$ is a single point, $\bar x$ is always this point, so $x_k$ converges to it.
+:ex jump | The value is smooth where the solution jumps
+$f(x,\theta)=-\theta x$ on $C=[-1,1]$. $v(\theta)=-|\theta|$ is continuous, and $x^\star(\theta)=\operatorname{sign}(\theta)$ jumps at 0, where every $x$ is a solution.
+:def lag | Constrained problem, Lagrangian
+For the problem "minimize $f(x)$ subject to $c(x)=0$" with $c:\R^d\to\R^m$, the **Lagrangian** is $\mathcal L(x,\nu)=f(x)+\nu^Tc(x)$. A point $x$ with $c(x)=0$ is **regular** if the $m\times d$ Jacobian $c'(x)$ has rank $m$.
+:thm mult | Lagrange multipliers
+Let $x^\star$ be a regular local minimizer of the constrained problem, with $f,c$ continuously differentiable. Then there is exactly one $\nu\in\R^m$ with $\nabla f(x^\star)+c'(x^\star)^T\nu=0$.
+:proof
+**Tangent directions come from curves.** Let $J=c'(x^\star)$ and $Jv=0$. The equation $c(x^\star+tv+J^Tw)=0$ holds at $t=0,w=0$, and its derivative in $w$ there is $JJ^T$, which is invertible because $J$ has rank $m$. By the implicit function theorem ([[m6-thm-ift]]) there is a differentiable $w(t)$ with $w(0)=0$ that solves it. Differentiating at $t=0$: $Jv+JJ^Tw'(0)=0$, so $w'(0)=0$. The feasible curve $x(t)=x^\star+tv+J^Tw(t)$ has $x'(0)=v$.
+
+**The gradient is orthogonal to them.** $t\mapsto f(x(t))$ has a local minimum at 0, so $\ip{\nabla f(x^\star)}v=0$ for every $v$ in the null space of $J$. The orthogonal complement of the null space is the row space ([[la-sys-thm-four]]), so $\nabla f(x^\star)=-J^T\nu$ for some $\nu$, unique because the rows of $J$ are independent.
+:check Minimize $x_1^2+x_2^2$ subject to $x_1+2x_2=\theta$. Find $x^\star(\theta)$, $\nu$ and $v'(\theta)$.
+:answer $2x+\nu(1,2)^T=0$ gives $x=-\tfrac\nu2(1,2)$, and the constraint gives $-\tfrac{5\nu}2=\theta$. So $x^\star=\tfrac\theta5(1,2)$, $\nu=-\tfrac{2\theta}5$, $v=\tfrac{\theta^2}5$ and $v'=\tfrac{2\theta}5=-\nu$. The multiplier is the sensitivity of the value.

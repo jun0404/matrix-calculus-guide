@@ -1,0 +1,129 @@
+# mp-change M7
+label: Module M7
+title: Changing Measure: Projection in Hilbert Space, Radon-Nikodym, KL Divergence and Importance Sampling
+short: Changing measure
+src: New module of the measure and probability sequence (M7), built from definitions.
+A likelihood ratio compares two probability laws point by point. This module constructs it. The construction starts from geometry: in a complete inner product space every point has a closest point in a closed subspace, exactly as in the plane. From this one fact follow the Riesz representation of linear functionals, the Radon-Nikodym theorem, and in the next module conditional expectation. The likelihood ratio then gives the KL divergence and the method of importance sampling, with its main danger.
+:goal
+- Prove the projection theorem in Hilbert space and use it to represent a linear functional.
+- Find the density of one measure with respect to another, or prove that there is none.
+- Decide when importance sampling is unbiased and when its variance is finite.
+:note What you need and how the module is built
+**From earlier modules.** Completeness of $L^2$ ([[mp-modes-complete]]), projections in $\R^n$ ([[br-proj-thm-sub]]) as the model, integrals against a density ([[mp-integral-density]]), Jensen's inequality ([[mp-integral-jensen]]).
+=== s1 | Projection in Hilbert space
+:def hilbert | Hilbert space
+An **inner product space** is a real vector space with an inner product $\ip xy$ and the norm $\norm x=\sqrt{\ip xx}$. It is a **Hilbert space** if it is complete: every Cauchy sequence converges. A subspace $V$ is **closed** if limits of sequences in $V$ lie in $V$.
+:text
+The main example is $L^2(\mu)$ with $\ip fg=\int fg\,d\mu$, where functions that are equal almost everywhere are identified. It is complete by [[mp-modes-complete]].
+:thm proj | Projection theorem
+Let $V$ be a closed subspace of a Hilbert space $H$ and $x\in H$. There is exactly one $v\in V$ with $\norm{x-v}=\inf_{w\in V}\norm{x-w}$. It is also the only element of $V$ for which $\ip{x-v}w=0$ for all $w\in V$. We write $v=\Pi_Vx$.
+:proof
+**Existence.** Let $d$ be the infimum and $v_n\in V$ with $\norm{x-v_n}\to d$. The parallelogram law $\norm{a+b}^2+\norm{a-b}^2=2\norm a^2+2\norm b^2$ with $a=x-v_n$, $b=x-v_m$ gives
+$$\norm{v_n-v_m}^2=2\norm{x-v_n}^2+2\norm{x-v_m}^2-4\Big\lVert x-\tfrac{v_n+v_m}2\Big\rVert^2\le2\norm{x-v_n}^2+2\norm{x-v_m}^2-4d^2\to0,$$
+because the midpoint lies in $V$. So $(v_n)$ is Cauchy. Its limit $v$ exists since $H$ is complete, lies in $V$ since $V$ is closed, and has distance $d$ to $x$.
+
+**Orthogonality.** For $w\in V$ and real $t$, $d^2\le\norm{x-v-tw}^2=d^2-2t\ip{x-v}w+t^2\norm w^2$. So $2t\ip{x-v}w\le t^2\norm w^2$ for all $t$, which forces $\ip{x-v}w=0$. (Divide by $t>0$ and by $t<0$ and let $t\to0$.)
+
+**Uniqueness.** If $v,v'\in V$ both satisfy the orthogonality, then $v-v'\in V$ and $\norm{v-v'}^2=\ip{x-v'}{v-v'}-\ip{x-v}{v-v'}=0$. A closest point satisfies the orthogonality, so it is unique too.
+:thm riesz | Riesz representation
+Let $\ell:H\to\R$ be linear with $|\ell(x)|\le C\norm x$ for all $x$. Then there is exactly one $h\in H$ with $\ell(x)=\ip xh$ for all $x$.
+:proof
+Let $V=\{x:\ell(x)=0\}$. It is a subspace, and closed because $\ell$ is continuous. If $V=H$ take $h=0$. Otherwise pick $x_0\notin V$ and let $u=x_0-\Pi_Vx_0\ne0$, which is orthogonal to $V$ and has $\ell(u)=\ell(x_0)\ne0$. For any $x$ the vector $x-\tfrac{\ell(x)}{\ell(u)}u$ lies in $V$, so $\ip xu=\tfrac{\ell(x)}{\ell(u)}\norm u^2$. So $h=\tfrac{\ell(u)}{\norm u^2}u$ works. If $h,h'$ both work, $\norm{h-h'}^2=\ell(h-h')-\ell(h-h')=0$.
+=== s2 | Absolute continuity and the Radon-Nikodym theorem
+:def ac | Absolutely continuous, singular
+Let $\mu,\nu$ be measures on $(\Omega,\mathcal F)$. $\nu$ is **absolutely continuous** with respect to $\mu$, written $\nu\ll\mu$, if $\mu(A)=0$ implies $\nu(A)=0$. They are **singular**, $\nu\perp\mu$, if there is an event $N$ with $\mu(N)=0$ and $\nu(N^c)=0$. If $\nu(A)=\int_Ap\,d\mu$ for all events $A$, then $p\ge0$ is the **density** of $\nu$ with respect to $\mu$, written $p=\frac{d\nu}{d\mu}$.
+:thm rn | Radon-Nikodym theorem with Lebesgue decomposition
+Let $\mu,\nu$ be sigma-finite. There are a measurable $p\ge0$ and a $\mu$-null set $N$ with
+$$\nu(A)=\int_Ap\,d\mu+\nu(A\cap N)\qquad\text{for all events }A.$$
+The function $p$ is unique up to $\mu$-null sets. In particular $\nu\ll\mu$ if and only if $\nu$ has a density with respect to $\mu$.
+:proof
+Assume first that both measures are finite, and let $\rho=\mu+\nu$. The map $\ell(f)=\int f\,d\nu$ is linear on $L^2(\rho)$, and by Cauchy-Schwarz $|\ell(f)|\le\nu(\Omega)^{1/2}\big(\int f^2d\nu\big)^{1/2}\le\nu(\Omega)^{1/2}\norm f_{L^2(\rho)}$. By [[.riesz]] there is $h\in L^2(\rho)$ with
+$$\int f\,d\nu=\int fh\,d\mu+\int fh\,d\nu\qquad(f\in L^2(\rho)),$$
+that is
+$$\int f(1-h)\,d\nu=\int fh\,d\mu .$$
+**$0\le h\le1$.** With $f=\mathbf 1_{\{h<0\}}$ the first form gives $0\le\nu(h<0)=\int_{\{h<0\}}h\,d\rho\le0$, so $\rho(h<0)=0$. With $f=\mathbf 1_{\{h>1\}}$, $\nu(h>1)=\int_{\{h>1\}}h\,d\rho\ge\rho(h>1)\ge\nu(h>1)$, so equality holds and $\rho(h>1)=0$.
+
+**The null set.** Let $N=\{h=1\}$. With $f=\mathbf 1_N$ the second form gives $0=\mu(N)$.
+
+**The density.** Put $f=\mathbf 1_{A\setminus N}(1+h+\cdots+h^n)$ in the second form:
+$$\int_{A\setminus N}(1-h^{n+1})\,d\nu=\int_{A\setminus N}(h+h^2+\cdots+h^{n+1})\,d\mu .$$
+On $N^c$ we have $h<1$, so $h^{n+1}\downarrow0$, and monotone convergence on both sides gives $\nu(A\setminus N)=\int_{A\setminus N}\tfrac h{1-h}\,d\mu$. Put $p=\tfrac h{1-h}$ outside $N$ and $p=0$ on $N$.
+
+**Sigma-finite measures.** Cut $\Omega$ into countably many disjoint events on which both are finite and add.
+
+**Uniqueness.** Let $p,p'$ with null sets $N,N'$ both work, and let $A=\{p>p'\}\setminus(N\cup N')$, restricted to a piece where the integrals are finite. Then $\int_A(p-p')\,d\mu=0$, so $\mu(A)=0$ by [[mp-integral-zero]].
+
+If $\nu\ll\mu$, then $\nu(N)=0$ and $p$ is a density. The converse is clear.
+:ex mixed | The mixed law has a density after all
+The law $\nu=\tfrac12\delta_0+\tfrac12U(0,1)$ has no density with respect to Lebesgue measure $\lambda$. Its decomposition is $p=\tfrac12\mathbf 1_{(0,1)}$ and $N=\{0\}$. With respect to $\rho=\delta_0+\lambda|_{[0,1]}$ it does have a density: $\frac{d\nu}{d\rho}(0)=\tfrac12$ and $\frac{d\nu}{d\rho}(x)=\tfrac12$ for $0<x<1$. A likelihood for data with exact zeros must be written with such a measure.
+:prop chain | Rules for densities
+If $\nu\ll\mu$ and $\mu\ll\rho$, then $\frac{d\nu}{d\rho}=\frac{d\nu}{d\mu}\frac{d\mu}{d\rho}$. If also $\mu\ll\nu$, then $\frac{d\mu}{d\nu}=\big(\frac{d\nu}{d\mu}\big)^{-1}$. For products of probabilities, $\frac{d(\nu_1\otimes\nu_2)}{d(\mu_1\otimes\mu_2)}(x,y)=\frac{d\nu_1}{d\mu_1}(x)\,\frac{d\nu_2}{d\mu_2}(y)$.
+:proof
+$\nu(A)=\int_A\frac{d\nu}{d\mu}\,d\mu=\int_A\frac{d\nu}{d\mu}\frac{d\mu}{d\rho}\,d\rho$ by [[mp-integral-density]]. Take $\rho=\nu$ for the second. For the third, both sides define measures that agree on rectangles by Tonelli, so [[mp-measures-unique]] applies.
+=== s3 | Likelihood ratios and the KL divergence
+:def kl | Kullback-Leibler divergence
+For probabilities $Q\ll P$ with likelihood ratio $L=\frac{dQ}{dP}$,
+$$\KL(Q\,\|\,P)=\int\log L\,dQ=\E_P[L\log L].$$
+If $Q$ is not absolutely continuous with respect to $P$, put $\KL(Q\|P)=\infty$.
+:text
+The integral makes sense, with values in $[0,\infty]$, because $L\log L\ge-e^{-1}$. If $P$ and $Q$ have densities $p$ and $q$ with respect to a common measure, then $\KL(Q\|P)=\int q\log\tfrac qp$.
+:thm gibbs | The divergence separates laws
+$\KL(Q\|P)\ge0$, with equality if and only if $Q=P$. For product laws, $\KL(Q_1\otimes Q_2\,\|\,P_1\otimes P_2)=\KL(Q_1\|P_1)+\KL(Q_2\|P_2)$.
+:proof
+$\varphi(u)=u\log u$, with $\varphi(0)=0$, is strictly convex on $[0,\infty)$. Jensen's inequality gives $\E_P\varphi(L)\ge\varphi(\E_PL)=\varphi(1)=0$, with equality only if $L$ is constant, that is $L=1$ and $Q=P$. For products $\log L(x,y)=\log L_1(x)+\log L_2(y)$. Integrate against $Q_1\otimes Q_2$.
+:ex gauss | Two Gaussians with the same variance
+For $Q=N(m,\sigma^2)$ and $P=N(0,\sigma^2)$, $\log L(x)=\tfrac{mx}{\sigma^2}-\tfrac{m^2}{2\sigma^2}$. Its mean under $Q$ is $\tfrac{m^2}{\sigma^2}-\tfrac{m^2}{2\sigma^2}=\tfrac{m^2}{2\sigma^2}$. So the divergence is the squared distance of the means in units of the noise, divided by 2. [[sp-anal-klpath]] is the same formula along a path.
+:check Is $\KL(Q\|P)=\KL(P\|Q)$? Test $P=(\tfrac12,\tfrac12)$ and $Q=(1,0)$.
+:answer $\KL(Q\|P)=\log2$, but $\KL(P\|Q)=\infty$, because $P$ gives mass to a point that $Q$ misses. The divergence is not symmetric.
+=== s4 | Importance sampling
+We want $\E_Q f$ but can only sample from $P$. The likelihood ratio corrects each sample.
+:prop is | Unbiased, with this variance
+Let $Q\ll P$, $L=\frac{dQ}{dP}$ and $\int|f|\,dQ<\infty$. If $X_1,\dots,X_n$ are i.i.d. with law $P$, then $\hat I_n=\tfrac1n\sum_if(X_i)L(X_i)$ satisfies
+$$\E\hat I_n=\E_Qf,\qquad\Var\hat I_n=\frac1n\Big(\E_Q[f^2L]-(\E_Qf)^2\Big).$$
+The variance is finite if and only if $\E_Q[f^2L]<\infty$.
+:proof
+$\E_P[fL]=\int f\,dQ$ by [[mp-integral-density]]. $\E_P[(fL)^2]=\E_P[f^2L\cdot L]=\E_Q[f^2L]$. Variances of independent variables add.
+:ex infvar | Unbiased with infinite variance
+Let $P=N(0,1)$, $Q=N(0,\tau^2)$ and $f=1$. Then $L(x)=\tfrac1\tau\exp\big(\tfrac{x^2}2(1-\tau^{-2})\big)$ and
+$$\E_QL=\frac1{\tau^2\sqrt{2\pi}}\int\exp\Big(-\frac{x^2}2\big(2\tau^{-2}-1\big)\Big)dx=\begin{cases}\dfrac1{\tau\sqrt{2-\tau^2}},&\tau^2<2\\ \infty,&\tau^2\ge2.\end{cases}$$
+For $\tau^2=2$ the weights $L(X_i)$ have mean 1, so the estimate of the number 1 is unbiased, but no sample size gives it a finite variance. The proposal has lighter tails than the target, and rare samples carry enormous weights.
+:def ess | Effective sample size
+For weights $w_i=L(X_i)$ the **effective sample size** is $n_{\mathrm{eff}}=\frac{(\sum_iw_i)^2}{\sum_iw_i^2}$. It lies between 1 and $n$, and equals $n$ only when all weights are equal.
+:text
+The bounds are Cauchy-Schwarz and $\sum w_i^2\le(\sum w_i)^2$. A large $n_{\mathrm{eff}}$ does not prove that the variance is finite: the rare large weights may not have been seen yet.
+:memo
+- Projection theorem: $x-\Pi_Vx\perp V$. Riesz: a bounded linear functional is an inner product.
+- $\nu\ll\mu$ (sigma-finite) if and only if $\nu(A)=\int_Ap\,d\mu$.
+- $\KL(Q\|P)=\E_Q\log\frac{dQ}{dP}\ge0$, zero only for $Q=P$.
+- Importance sampling is unbiased when $Q\ll P$, with finite variance when $\E_Q[f^2\,dQ/dP]<\infty$.
+=== practice | Practice problems
+:problem p1 | Densities between discrete laws | 1
+On $\{1,2,3\}$ let $\mu=(\tfrac12,\tfrac12,0)$ and $\nu=(\tfrac14,\tfrac14,\tfrac12)$. Is $\nu\ll\mu$? Is $\mu\ll\nu$? Find the Lebesgue decomposition of $\nu$ and the density $\frac{d\mu}{d\nu}$.
+:hint Look at the point 3.
+:sol
+$\mu(\{3\})=0$ but $\nu(\{3\})=\tfrac12$, so $\nu\not\ll\mu$. The decomposition is $p=\tfrac12$ on $\{1,2\}$ and $N=\{3\}$. $\mu\ll\nu$, with density $2$ at 1 and 2 and 0 at 3. Check: $2\cdot\tfrac14=\tfrac12$.
+:problem p2 | KL between coins | 1
+Compute $\KL(\mathrm{Ber}(q)\|\mathrm{Ber}(p))$ for $q=\tfrac12$, $p=\tfrac14$, and for ten independent tosses.
+:hint Add over the two outcomes.
+:sol
+$\tfrac12\log\tfrac{1/2}{1/4}+\tfrac12\log\tfrac{1/2}{3/4}=\tfrac12\log2+\tfrac12\log\tfrac23=\tfrac12\log\tfrac43\approx0.1438$. For ten tosses the divergence is ten times as large, $1.438$, because it adds over products.
+:problem p3 | Which proposal? | 2
+In [[.infvar]] with $f=1$ find $\Var(L)$ for $\tau^2=\tfrac12$ and $\tau^2=\tfrac32$ and explain which proposals are safe.
+:hint $\Var L=\E_QL-1$.
+:sol
+$\tau^2=\tfrac12$: $\E_QL=\tfrac1{\sqrt{0.5\cdot1.5}}=\tfrac1{\sqrt{0.75}}\approx1.1547$, variance $0.1547$. $\tau^2=\tfrac32$: $\tfrac1{\sqrt{1.5\cdot0.5}}$, the same value. In general the value depends on $\tau^2(2-\tau^2)$, symmetric around $\tau^2=1$. A target narrower than the proposal ($\tau<1$) always has finite variance. A wider target is safe only up to $\tau^2<2$.
+:problem p4 | The best proposal | 2
+For $f\ge0$ with $0<\E_Qf<\infty$ let $P^*$ have the density $\tfrac{f}{\E_Qf}$ with respect to $Q$. Show that importance sampling from $P^*$ has variance 0, and explain why this does not solve the problem.
+:hint On $\{f>0\}$, $\frac{dQ}{dP^*}=\frac{\E_Qf}{f}$.
+:sol
+Every sample from $P^*$ has $f>0$, and there $f\cdot\tfrac{dQ}{dP^*}=\E_Qf$, a constant. So one sample gives the exact answer. (Only the part of $Q$ on $\{f>0\}$ matters for the integral, so $Q\ll P^*$ is not needed off that set.) But the weight contains $\E_Qf$, the unknown number. The result is a guide: sample where $f\,dQ$ is large.
+:problem p5 | Data processing | 3
+Let $Q\ll P$ on $\Omega$ and let $T:\Omega\to S$ be measurable with finitely many values $s_1,\dots,s_k$, $P(T=s_i)>0$. Show $\KL(Q_T\|P_T)\le\KL(Q\|P)$.
+:hint On the cell $A_i=\{T=s_i\}$ apply Jensen's inequality to $L$ under $P(\cdot\mid A_i)$.
+:sol
+Let $\varphi(u)=u\log u$ and $L=\tfrac{dQ}{dP}$. The average of $L$ on $A_i$ is $\tfrac1{P(A_i)}\int_{A_i}L\,dP=\tfrac{Q(A_i)}{P(A_i)}$. Jensen gives $\tfrac1{P(A_i)}\int_{A_i}\varphi(L)\,dP\ge\varphi\big(\tfrac{Q(A_i)}{P(A_i)}\big)$. Multiply by $P(A_i)$ and add: $\KL(Q\|P)\ge\sum_iQ(A_i)\log\tfrac{Q(A_i)}{P(A_i)}=\KL(Q_T\|P_T)$. Processing the data cannot make two laws easier to tell apart.
+:problem p6 | Projection onto constants | 2
+In $L^2(P)$ let $V$ be the set of constant random variables. Show that $V$ is closed and find $\Pi_VX$. Which earlier result is this?
+:hint Use the orthogonality with $w=1$.
+:sol
+If constants $c_n\to Y$ in $L^2$, then $|c_n-c_m|=\norm{c_n-c_m}_2\to0$, so $c_n\to c$ and $Y=c$ almost surely. The orthogonality $\E[(X-v)\cdot1]=0$ gives $v=\E X$. This is the statement of [[mp-integral-varrules]] that the mean minimizes $\E(X-c)^2$.

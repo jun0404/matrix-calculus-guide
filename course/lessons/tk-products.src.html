@@ -1,0 +1,361 @@
+@@id tk-products
+@@src Rebuilt from the Toolkit (Module 0, sections "Four ways to read a matrix product" and "Columns, rows and sums: a workshop on matrix products", Rules 1 to 7, Drills 0.32 to 0.38 and 0.43 to 0.76). Notation follows the MIT notes.
+@@block
+<p class="lead">This module teaches matrix multiplication as a tool for thinking. You multiply rectangular matrices by hand, and then you learn to see a product without computing all of it: one column, one row, one entry, or the whole product as a sum of simple pieces. Seven short rules do the work. Each is proved here from the entry formula, and each is practiced with small numbers right after its proof.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Predict the shape of a product before computing it, and multiply two rectangular matrices by hand.</li>
+<li>Use a basis vector to pick out a column, a row or an entry.</li>
+<li>Read a column of a product as a combination of columns of the left factor, and a row as a combination of rows of the right factor.</li>
+<li>Write a product as a sum of column times row pieces, and know the four readings of one product.</li>
+<li>Compute one entry, one column or one row of a product of three matrices without the whole product, and handle diagonal factors and transposes.</li>
+<li>Read ⟦X^TX⟧ and ⟦XX^T⟧ for a table of data.</li>
+</ul>
+</div>
+<div class="box note" id="tk-products-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you should be able to add two vectors, multiply a vector by a number, and compute a dot product such as ⟦(1,2)\cdot(3,4)=3+8=11⟧. Multiplying two matrices is recalled at the start of Session 1. The proofs use sums with an index, double sums and the proof patterns of <a class="ref" href="#br-proofs">Module B1</a>.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>What does a vector next to a matrix do?</td><td>Rule 1, Rule 2 and its worked example, Rule 3 and its worked example, Drills 0.43, 0.44, 0.45, 0.46, 0.47, 0.48</td><td>66 minutes</td></tr>
+<tr><td>2</td><td>Where do the columns and rows of a product come from?</td><td>Rule 4 and its worked example, Rule 5 and its worked example, the pitfall, Drill 0.34, Drills 0.49 to 0.54, Drill 0.35, Drills 0.55 to 0.59</td><td>74 minutes</td></tr>
+<tr><td>3</td><td>Can a product be taken apart into simple pieces?</td><td>Rule 6 and its worked example, the four readings and their check with numbers, Drills 0.32, 0.62, 0.60, 0.36, 0.61, 0.74, 0.63, 0.75, 0.64</td><td>72 minutes</td></tr>
+<tr><td>4</td><td>How do you read one entry of a long product?</td><td>Rule 7 and its two worked examples, the routine, Drill 0.33, the data matrix and its check with numbers, the table of later uses, Drills 0.65, 0.66, 0.67, 0.70, 0.68, 0.69, 0.71, 0.72, 0.73, 0.37, 0.38, 0.76, study notes</td><td>67 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> In the Toolkit all eight rules came first and all drills after them. Here every rule is followed at once by its own round of drills. Three new problems are added: a product in both orders at the start, a first proof at the end of Session 2, and a proof about outer products at the end of Session 3 that prepares the centering of Module T3. The drills of the section on four readings are placed where their rule is taught: Drill 0.34 opens the round on columns, Drill 0.35 the round on rows, and Drills 0.32 and 0.36 belong to the outer products of Session 3. Drills 0.74 and 0.75 move forward from the round on transposes to Session 3, because Drill 0.63 already uses the fact that the rows of ⟦A⟧ are the columns of ⟦A^T⟧, and Drill 0.75 is a second proof of Rule 5. In Session 4, Drill 0.70 comes before Drills 0.68 and 0.69. It is the general formula behind the three calculations before it, and the other two are applications. Drill 0.33 stands before the remark that it illustrates, so that you compute first and read the general statement second.</p>
+<p><strong>What waits.</strong> Drill 0.40 asks for a rank and is placed in <a class="ref" href="#br-rank">Module B2</a> on rank. Drill 0.42 is solved with the cyclic rule for the trace, so it is placed in the next module, after that rule. Drills 0.39 and 0.41, the remark on three consequences and Rule 8 with Rounds 7 to 10 belong to <a class="ref" href="#tk-data">Module T3</a> on data tables, which needs the trace of the next module. The captions of the rounds stay in the Toolkit, which remains the complete ordered list of the workshop. The study notes of the workshop and its question generator close Module T3. A copy of the generator stands at the end of Session 4. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=tk-products-s1
+@@title Session 1. What does a vector next to a matrix do?
+<h3 id="tk-products-s1">Session 1. What does a vector next to a matrix do?</h3>
+<p class="uses">Session plan, 66 minutes: two predictions 6, reading 13, worked examples and proofs 19, practice 23, correction 5.</p>
+<p><strong>Conventions.</strong> A matrix with ⟦m⟧ rows and ⟦n⟧ columns is called an ⟦m\times n⟧ matrix, and ⟦M\in\R^{m\times n}⟧ says that ⟦M⟧ is such a matrix with real entries. The entry in row ⟦i⟧ and column ⟦j⟧ is ⟦M_{ij}⟧. The row index always comes first. A vector ⟦v\in\R^n⟧ is a column, that is, an ⟦n\times1⟧ matrix. To save space a column is also written on one line with commas, as in ⟦v=(4,-1)⟧. The <strong>transpose</strong> ⟦M^T⟧ is the ⟦n\times m⟧ matrix with entries ⟦(M^T)_{ij}=M_{ji}⟧. Its rows are the columns of ⟦M⟧ and its columns are the rows of ⟦M⟧. So ⟦v^T⟧ is a row. The <strong>dot product</strong> of two vectors of the same length is ⟦a\cdot b=a_1b_1+\dots+a_pb_p⟧.</p>
+<div class="box def" id="tk-products-def-prod"><div class="label">Definition T1.1 <span class="bname">(Product of two matrices)</span></div>
+<p>Let ⟦A\in\R^{m\times p}⟧ and ⟦B\in\R^{p\times n}⟧. The product ⟦AB⟧ is the ⟦m\times n⟧ matrix with entries</p>
+⟪(AB)_{ij}=\sum_{k=1}^pA_{ik}B_{kj}=A_{i1}B_{1j}+A_{i2}B_{2j}+\dots+A_{ip}B_{pj}.⟫
+<p>In words: entry ⟦(i,j)⟧ is the dot product of row ⟦i⟧ of ⟦A⟧ with column ⟦j⟧ of ⟦B⟧. The product is defined only when ⟦A⟧ has as many columns as ⟦B⟧ has rows. The shapes follow the pattern ⟦(m\times p)(p\times n)=m\times n⟧. The two inner sizes must agree, and the two outer sizes give the shape of the result.</p>
+</div>
+<p><strong>A question to answer first.</strong> Take</p>
+⟪A=\begin{pmatrix}1&2\\0&1\\3&-1\end{pmatrix},\qquad B=\begin{pmatrix}2&1&0\\1&3&-1\end{pmatrix}.⟫
+<p>Before computing anything, predict the shapes of ⟦AB⟧ and of ⟦BA⟧. Then decide: could ⟦AB⟧ and ⟦BA⟧ be the same matrix?</p>
+<p>By the shape pattern, ⟦AB⟧ is ⟦(3\times2)(2\times3)=3\times3⟧ and ⟦BA⟧ is ⟦(2\times3)(3\times2)=2\times2⟧. They cannot be equal, because they do not even have the same shape. Now the entries. For ⟦AB⟧, entry ⟦(1,1)⟧ is row 1 of ⟦A⟧ times column 1 of ⟦B⟧, which is ⟦(1,2)\cdot(2,1)=2+2=4⟧. Entry ⟦(3,2)⟧ is row 3 of ⟦A⟧ times column 2 of ⟦B⟧, which is ⟦(3,-1)\cdot(1,3)=3-3=0⟧. Compute the other seven entries yourself, then compare.</p>
+⟪AB=\begin{pmatrix}4&7&-2\\1&3&-1\\5&0&1\end{pmatrix},\qquad BA=\begin{pmatrix}2&5\\-2&6\end{pmatrix}.⟫
+<p>For ⟦BA⟧ the rows come from ⟦B⟧ and the columns from ⟦A⟧. For example its entry ⟦(2,1)⟧ is ⟦(1,3,-1)\cdot(1,0,3)=1+0-3=-2⟧. The order of the factors is part of a product. This pair ⟦A⟧, ⟦B⟧ is used in every session of the module.</p>
+<p><strong>Why the product is defined this way.</strong> A matrix is used by letting it act on a vector: ⟦Bv⟧ is a new vector. The entry formula is exactly the rule that makes ⟦(AB)v=A(Bv)⟧ for every ⟦v⟧. Multiplying by ⟦AB⟧ in one step gives the same result as multiplying by ⟦B⟧ and then by ⟦A⟧. That is the first part of the lemma below, with a vector as the third factor. Everything else in this module follows from the lemma and from Rule 1.</p>
+<div class="box thm" id="tk-products-lem-facts"><div class="label">Lemma T1.2 <span class="bname">(Three facts about products)</span></div>
+<p>Let ⟦A\in\R^{m\times p}⟧, let ⟦B⟧ and ⟦B'⟧ be in ⟦\R^{p\times q}⟧, let ⟦C\in\R^{q\times n}⟧, and let ⟦c⟧ be a number.</p>
+<ol>
+<li><strong>Brackets can be moved.</strong> ⟦(AB)C=A(BC)⟧.</li>
+<li><strong>Sums and numbers pass through.</strong> ⟦A(B+B')=AB+AB'⟧, ⟦(B+B')C=BC+B'C⟧ and ⟦A(cB)=c\,(AB)⟧.</li>
+<li><strong>A transpose reverses the order.</strong> ⟦(AB)^T=B^TA^T⟧.</li>
+</ol>
+<p>The order of the factors themselves cannot be changed, as the opening example shows.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Use the definition twice. Entry ⟦(i,j)⟧ of ⟦(AB)C⟧ is</p>
+⟪\sum_{l=1}^q(AB)_{il}C_{lj}=\sum_{l=1}^q\Big(\sum_{k=1}^pA_{ik}B_{kl}\Big)C_{lj}=\sum_{l=1}^q\sum_{k=1}^pA_{ik}B_{kl}C_{lj}.⟫
+<p>The last step multiplies each term of the inner sum by the number ⟦C_{lj}⟧. In the same way entry ⟦(i,j)⟧ of ⟦A(BC)⟧ is</p>
+⟪\sum_{k=1}^pA_{ik}(BC)_{kj}=\sum_{k=1}^pA_{ik}\Big(\sum_{l=1}^qB_{kl}C_{lj}\Big)=\sum_{k=1}^p\sum_{l=1}^qA_{ik}B_{kl}C_{lj}.⟫
+<p>Both results add up the same ⟦pq⟧ numbers ⟦A_{ik}B_{kl}C_{lj}⟧, one for each pair ⟦(k,l)⟧. A finite double sum does not depend on the order in which it is added (<a class="ref" href="#br-proofs-prop-double">Proposition B1.3</a>). So the two entries agree for all ⟦i⟧ and ⟦j⟧.</p>
+<p><strong>Part 2.</strong> Entry ⟦(i,j)⟧ of ⟦A(B+B')⟧ is ⟦\sum_kA_{ik}(B_{kj}+B'_{kj})=\sum_kA_{ik}B_{kj}+\sum_kA_{ik}B'_{kj}⟧, which is entry ⟦(i,j)⟧ of ⟦AB+AB'⟧. The second identity is proved in the same way. For the third, ⟦\sum_kA_{ik}(cB_{kj})=c\sum_kA_{ik}B_{kj}⟧.</p>
+<p><strong>Part 3.</strong> First the shapes. ⟦AB⟧ is ⟦m\times q⟧, so ⟦(AB)^T⟧ is ⟦q\times m⟧. Also ⟦B^T⟧ is ⟦q\times p⟧ and ⟦A^T⟧ is ⟦p\times m⟧, so ⟦B^TA^T⟧ is defined and is ⟦q\times m⟧. Now the entries. Entry ⟦(i,j)⟧ of ⟦(AB)^T⟧ is ⟦(AB)_{ji}=\sum_kA_{jk}B_{ki}⟧. Entry ⟦(i,j)⟧ of ⟦B^TA^T⟧ is ⟦\sum_k(B^T)_{ik}(A^T)_{kj}=\sum_kB_{ki}A_{jk}⟧. The two sums have the same terms. <span class="qed">∎</span></p>
+</div>
+<p><strong>What fails without the reversal.</strong> In part 3 the unreversed product ⟦A^TB^T⟧ would be ⟦(p\times m)(q\times p)⟧, which is not even defined unless ⟦m=q⟧. Check the true statement on the opening pair. The first row of ⟦(AB)^T⟧ is the first column of ⟦AB⟧, which is ⟦(4,1,5)⟧. The first row of ⟦B^T⟧ is ⟦(2,1)⟧, and the columns of ⟦A^T⟧ are ⟦(1,2)⟧, ⟦(0,1)⟧ and ⟦(3,-1)⟧. The three dot products are ⟦2+2=4⟧, ⟦0+1=1⟧ and ⟦6-1=5⟧, as they must be.</p>
+<p><strong>A second question.</strong> Let ⟦e_2⟧ be the vector with a 1 in position 2 and zeros elsewhere. For the ⟦3\times2⟧ matrix ⟦A⟧ above, predict: is ⟦Ae_2⟧ the second row of ⟦A⟧ or the second column of ⟦A⟧?</p>
+<p>A common answer is the second row, because ⟦e_2⟧ seems to point at row 2. The shape pattern decides before any arithmetic. Here ⟦e_2⟧ must have two entries, so ⟦Ae_2⟧ is ⟦(3\times2)(2\times1)=3\times1⟧, a column with three entries. The rows of ⟦A⟧ have two entries, so the answer cannot be a row. The entry formula confirms it:</p>
+⟪Ae_2=\begin{pmatrix}1\cdot0+2\cdot1\\0\cdot0+1\cdot1\\3\cdot0+(-1)\cdot1\end{pmatrix}=\begin{pmatrix}2\\1\\-1\end{pmatrix},⟫
+<p>the second column. On the left side of ⟦A⟧ a basis vector needs three entries. With ⟦e_2^T=(0,1,0)⟧ the product ⟦e_2^TA=(0,1)⟧ is the second row. The name ⟦e_2⟧ is used for vectors of every length, and the shape pattern tells you which length is meant.</p>
+{{UNIT:m0-colrow~rmk1}}
+{{UNIT:m0-colrow~thm1+proof}}
+{{UNIT:m0-colrow~prose2}}
+<p>The fact that brackets can be moved is part 1 of Lemma T1.2. It is used in this form in every proof that follows.</p>
+<p><strong>The decisive idea for the next two rules.</strong> Every vector is a combination of basis vectors: ⟦v=v_1e_1+\dots+v_pe_p⟧. Multiply by ⟦A⟧, let the sum and the numbers pass through (Lemma T1.2, part 2), and use Rule 1 on each term:</p>
+⟪Av=v_1\,Ae_1+\dots+v_p\,Ae_p=v_1a_1+\dots+v_pa_p.⟫
+<p>So a matrix times a vector is a combination of the columns of the matrix. The proof printed with the rule checks the same statement entry by entry.</p>
+{{UNIT:m0-colrow~thm2+proof}}
+{{UNIT:m0-colrow~ex1}}
+<p><strong>A picture in the plane.</strong> With two rows the combination can be drawn. Take the columns ⟦a_1=(2,1)⟧ and ⟦a_2=(-1,2)⟧ and the weights ⟦v=(2,1)⟧.</p>
+<figure class="fig" style="max-width:400px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 300 222" role="img" aria-label="The vector A v reached by two steps along the first column and one step along the second column">
+<defs>
+<marker id="tkp-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-a"></path></marker>
+<marker id="tkp-ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fill-b"></path></marker>
+<marker id="tkp-ah-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" class="ln" stroke-width="1.6"></path></marker>
+</defs>
+<g class="grid" stroke-width="1">
+<line x1="20" y1="40" x2="20" y2="200"></line><line x1="60" y1="40" x2="60" y2="200"></line><line x1="100" y1="40" x2="100" y2="200"></line><line x1="140" y1="40" x2="140" y2="200"></line><line x1="180" y1="40" x2="180" y2="200"></line><line x1="220" y1="40" x2="220" y2="200"></line><line x1="260" y1="40" x2="260" y2="200"></line>
+<line x1="20" y1="40" x2="260" y2="40"></line><line x1="20" y1="80" x2="260" y2="80"></line><line x1="20" y1="120" x2="260" y2="120"></line><line x1="20" y1="160" x2="260" y2="160"></line><line x1="20" y1="200" x2="260" y2="200"></line>
+</g>
+<line x1="60" y1="200" x2="180" y2="40" class="ln" stroke-width="2" marker-end="url(#tkp-ah-k)"></line>
+<line x1="140" y1="160" x2="220" y2="120" class="ln-a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#tkp-ah-a)"></line>
+<line x1="220" y1="120" x2="180" y2="40" class="ln-b" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#tkp-ah-b)"></line>
+<line x1="60" y1="200" x2="140" y2="160" class="ln-a" stroke-width="2.6" marker-end="url(#tkp-ah-a)"></line>
+<line x1="60" y1="200" x2="20" y2="120" class="ln-b" stroke-width="2.6" marker-end="url(#tkp-ah-b)"></line>
+<circle cx="60" cy="200" r="3" class="fill-a"></circle>
+<text x="104" y="196" font-size="12" class="ta">a₁</text>
+<text x="24" y="150" font-size="12" class="tb" text-anchor="end" style="font-size:12px;font-weight:400">a₂</text>
+<text x="190" y="152" font-size="12" class="ta">a₁ again</text>
+<text x="208" y="80" font-size="12" class="tb" style="font-size:12px;font-weight:400">then a₂</text>
+<text x="150" y="26" font-size="12" text-anchor="middle">Av = 2a₁ + a₂ = (3, 4)</text>
+<text x="60" y="216" font-size="11" class="muted" text-anchor="middle">0</text>
+</svg>
+<figcaption>The column picture of ⟦Av⟧ for ⟦a_1=(2,1)⟧, ⟦a_2=(-1,2)⟧ and ⟦v=(2,1)⟧. The weights say how far to go along each column: two steps along ⟦a_1⟧ (blue), then one step along ⟦a_2⟧ (orange). The end point is ⟦Av=(3,4)⟧. The entry formula gives the same point: ⟦(2\cdot2-1\cdot1,\ 1\cdot2+2\cdot1)=(3,4)⟧.</figcaption>
+</figure>
+<p><strong>Read as data.</strong> Suppose the three rows of the matrix ⟦A⟧ in the worked example describe three houses, and its two columns are two measured features. A linear model has one weight per feature, collected in ⟦v⟧. Then ⟦Av⟧ holds one prediction per house, and Rule 2 says that the list of predictions is a combination of the feature columns. Entry ⟦i⟧ of ⟦Av⟧, computed with the entry formula, is the prediction for house ⟦i⟧ alone. The modules on least squares use both readings all the time.</p>
+<p><strong>The same on the left.</strong> A row vector times a matrix combines the rows of the matrix. The proof below transposes, uses Rule 2 and transposes back. Its first equality is part 3 of Lemma T1.2 for the factors ⟦u^T⟧ and ⟦B⟧.</p>
+{{UNIT:m0-colrow~thm3+proof}}
+{{UNIT:m0-colrow~ex2}}
+<p><strong>What changes when the sizes do not fit.</strong> For the ⟦3\times2⟧ matrix ⟦A⟧ of this session, ⟦Av⟧ is defined only for vectors ⟦v⟧ with two entries, one weight for each column. A vector ⟦u⟧ with three entries can stand only on the left, as ⟦u^TA⟧, where it gives one weight to each row. A product in which the sizes do not fit has no meaning, and no rule of this module applies to it.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> ⟦M⟧ is a ⟦4\times3⟧ matrix. What are ⟦Me_2⟧ and ⟦e_2^TM⟧, how many entries does each have, and how many entries does the vector ⟦e_2⟧ have in each case?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦Me_2⟧ is column 2 of ⟦M⟧. It has four entries, and here ⟦e_2⟧ has three entries, because ⟦M⟧ has three columns. ⟦e_2^TM⟧ is row 2 of ⟦M⟧. It has three entries, and here ⟦e_2⟧ has four entries, because ⟦M⟧ has four rows.</p></div></details></div>
+<h4 class="drillh" id="tk-products-s1-practice">Independent practice, about 21 minutes</h4>
+<p class="uses">Order: one product in both orders, combinations of columns and of rows, selecting with basis vectors, the rule used backwards, then sums of rows and of columns. In Drills 0.43 to 0.45 write the combination first and add afterwards.</p>
+<div class="box exer" id="tk-products-n1"><div class="label">Problem T1.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(One pair, both orders)</span></div>
+<p class="uses">Skill: the shape pattern and the entry formula. About 8 minutes.</p>
+<p>Let ⟦P=\begin{pmatrix}2&0&1\\-1&3&0\end{pmatrix}⟧ and ⟦Q=\begin{pmatrix}1&2\\0&-1\\4&1\end{pmatrix}⟧.</p>
+<p>(a) Before computing, give the shapes of ⟦PQ⟧ and ⟦QP⟧.</p>
+<p>(b) Compute both products with the entry formula.</p>
+<p>(c) Without computing entries, decide which of ⟦PP⟧, ⟦PP^T⟧ and ⟦P^TQ^T⟧ are defined, and give their shapes. One of them is the transpose of a matrix from part (b). Which one, and why?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write the shapes under the factors, for example ⟦(2\times3)(3\times2)⟧. The inner sizes must agree. The outer sizes give the result.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Entry ⟦(i,j)⟧ uses row ⟦i⟧ of the left factor and column ⟦j⟧ of the right factor. For ⟦PQ⟧, entry ⟦(1,1)⟧ is ⟦(2,0,1)\cdot(1,0,4)⟧.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For part (c): a transpose swaps the two sizes of a matrix. Then read part 3 of Lemma T1.2 from right to left.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦PQ⟧ is ⟦(2\times3)(3\times2)=2\times2⟧ and ⟦QP⟧ is ⟦(3\times2)(2\times3)=3\times3⟧.</p>
+<p>(b) For ⟦PQ⟧ the four dot products are ⟦(2,0,1)\cdot(1,0,4)=6⟧, ⟦(2,0,1)\cdot(2,-1,1)=5⟧, ⟦(-1,3,0)\cdot(1,0,4)=-1⟧ and ⟦(-1,3,0)\cdot(2,-1,1)=-5⟧. For ⟦QP⟧ the rows of ⟦Q⟧ meet the columns of ⟦P⟧. For example entry ⟦(3,1)⟧ is ⟦(4,1)\cdot(2,-1)=7⟧.</p>
+⟪PQ=\begin{pmatrix}6&5\\-1&-5\end{pmatrix},\qquad QP=\begin{pmatrix}0&6&1\\1&-3&0\\7&3&4\end{pmatrix}.⟫
+<p>(c) ⟦PP⟧ would be ⟦(2\times3)(2\times3)⟧. The inner sizes 3 and 2 differ, so it is not defined. ⟦PP^T⟧ is ⟦(2\times3)(3\times2)=2\times2⟧ and is defined. ⟦P^TQ^T⟧ is ⟦(3\times2)(2\times3)=3\times3⟧ and is defined. By part 3 of Lemma T1.2 for the factors ⟦Q⟧ and ⟦P⟧, ⟦(QP)^T=P^TQ^T⟧. So ⟦P^TQ^T⟧ is the transpose of ⟦QP⟧:</p>
+⟪P^TQ^T=\begin{pmatrix}0&1&7\\6&-3&3\\1&0&4\end{pmatrix}.⟫
+<p><strong>Why shapes come first.</strong> Writing the shapes tells you whether the product exists and how many entries to expect. It catches most mistakes before any arithmetic is done.</p>
+<p><strong>Check.</strong> Compute one entry of ⟦P^TQ^T⟧ directly. Row 1 of ⟦P^T⟧ is ⟦(2,-1)⟧ and column 2 of ⟦Q^T⟧ is ⟦(0,-1)⟧, with dot product ⟦0+1=1⟧. This is entry ⟦(1,2)⟧ of the matrix above.</p>
+<p><strong>Typical error.</strong> Taking a column of the left factor with a row of the right factor. For an entry it is always a row of the left factor and a column of the right factor.</p>
+</div></details>
+</div>
+{{UNIT:m0-colrow-dr1}}
+{{UNIT:m0-colrow-dr2}}
+{{UNIT:m0-colrow-dr3}}
+{{UNIT:m0-colrow-dr4}}
+{{UNIT:m0-colrow-dr5}}
+{{UNIT:m0-colrow-dr6}}
+
+@@block i=tk-products-s2
+@@title Session 2. Where do the columns and rows of a product come from?
+<h3 id="tk-products-s2">Session 2. Where do the columns and rows of a product come from?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 8, worked examples and proofs 12, practice 41, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Without looking back, write the entry formula for ⟦AB⟧ and the shape pattern. Say what ⟦Me_j⟧ and ⟦e_i^TM⟧ are. Write ⟦Av⟧ as a combination of columns.</p>
+<p><strong>A question to answer first.</strong> Take again ⟦A=\begin{pmatrix}1&2\\0&1\\3&-1\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}2&1&0\\1&3&-1\end{pmatrix}⟧. The product ⟦AB⟧ is ⟦3\times3⟧. Its third column is a combination of some vectors. Predict which: the columns of ⟦A⟧ or the columns of ⟦B⟧? And which matrix supplies the weights?</p>
+<p>Many people answer the columns of ⟦B⟧, because the column index of ⟦AB⟧ is the column index of ⟦B⟧. Count entries before computing. A column of ⟦AB⟧ has three entries. The columns of ⟦B⟧ have two entries, so no combination of them can be a column of ⟦AB⟧. The columns of ⟦A⟧ have three entries. So column 3 of ⟦AB⟧ must be built from the columns of ⟦A⟧, and ⟦B⟧ can only supply the weights. This session shows that the weights are exactly column 3 of ⟦B⟧.</p>
+<p><strong>The decisive idea: select, then move the brackets.</strong> To get column ⟦j⟧ of a product, multiply by ⟦e_j⟧ on the right (Rule 1). Then move the brackets (Lemma T1.2, part 1) so that ⟦e_j⟧ meets ⟦B⟧ first: ⟦(AB)e_j=A(Be_j)⟧. Now ⟦Be_j⟧ is a column of ⟦B⟧, a vector, and ⟦A⟧ times a vector is a combination of the columns of ⟦A⟧ (Rule 2).</p>
+{{UNIT:m0-colrow~thm4+proof}}
+{{UNIT:m0-colrow~ex3}}
+<p><strong>What the rule says about the whole product.</strong> Every column of ⟦AB⟧ is a combination of the columns of ⟦A⟧, whatever ⟦B⟧ is. In the example all three columns of ⟦AB⟧ are combinations of the two vectors ⟦a_1⟧ and ⟦a_2⟧. This remark is the starting point of <a class="ref" href="#br-rank">Module B2</a> on rank.</p>
+<p><strong>Rows: the mirror image.</strong> To get row ⟦i⟧, multiply by ⟦e_i^T⟧ on the left and let it meet ⟦A⟧ first: ⟦e_i^T(AB)=(e_i^TA)B⟧. A row vector times ⟦B⟧ is a combination of the rows of ⟦B⟧ (Rule 3).</p>
+{{UNIT:m0-colrow~thm5+proof}}
+{{UNIT:m0-colrow~ex4}}
+<figure class="fig" style="max-width:520px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 430 134" role="img" aria-label="Left: a column of A B is built from the columns of A with weights from the same column of B. Right: a row of A B is built from the rows of B with weights from the same row of A">
+<text x="36" y="30" font-size="12" text-anchor="middle">A</text>
+<text x="96" y="30" font-size="12" text-anchor="middle">B</text>
+<text x="172" y="30" font-size="12" text-anchor="middle">AB</text>
+<rect x="20" y="40" width="16" height="48" class="ln-a" stroke-width="1.8"></rect>
+<rect x="36" y="40" width="16" height="48" class="ln-a" stroke-width="1.8"></rect>
+<rect x="104" y="48" width="16" height="32" class="fill-b" fill-opacity="0.45"></rect>
+<rect x="72" y="48" width="48" height="32" class="ln" stroke-width="1.2"></rect>
+<text x="134" y="69" font-size="14" text-anchor="middle">=</text>
+<rect x="180" y="40" width="16" height="48" class="fill-a" fill-opacity="0.45"></rect>
+<rect x="148" y="40" width="48" height="48" class="ln" stroke-width="1.2"></rect>
+<text x="108" y="108" font-size="10.5" text-anchor="middle">A column of AB combines the columns of A.</text>
+<text x="108" y="122" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">The weights are the same column of B.</text>
+<line x1="215" y1="20" x2="215" y2="126" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<text x="250" y="30" font-size="12" text-anchor="middle">A</text>
+<text x="310" y="30" font-size="12" text-anchor="middle">B</text>
+<text x="386" y="30" font-size="12" text-anchor="middle">AB</text>
+<rect x="234" y="72" width="32" height="16" class="fill-b" fill-opacity="0.45"></rect>
+<rect x="234" y="40" width="32" height="48" class="ln" stroke-width="1.2"></rect>
+<rect x="286" y="48" width="48" height="16" class="ln-a" stroke-width="1.8"></rect>
+<rect x="286" y="64" width="48" height="16" class="ln-a" stroke-width="1.8"></rect>
+<text x="348" y="69" font-size="14" text-anchor="middle">=</text>
+<rect x="362" y="72" width="48" height="16" class="fill-a" fill-opacity="0.45"></rect>
+<rect x="362" y="40" width="48" height="48" class="ln" stroke-width="1.2"></rect>
+<text x="322" y="108" font-size="10.5" text-anchor="middle">A row of AB combines the rows of B.</text>
+<text x="322" y="122" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">The weights are the same row of A.</text>
+</svg>
+<figcaption>Who supplies the vectors and who supplies the weights, for the ⟦3\times2⟧ matrix ⟦A⟧ and the ⟦2\times3⟧ matrix ⟦B⟧ of this module. Blue outlines mark the vectors that are combined. Orange marks the weights. Filled blue marks the result. Left: column 3 of ⟦AB⟧. Right: row 3 of ⟦AB⟧.</figcaption>
+</figure>
+{{UNIT:m0-colrow~warn1}}
+<p><strong>What changes when the factors are exchanged.</strong> In ⟦BA⟧ the left factor is ⟦B⟧. So a column of ⟦BA⟧ is a combination of the columns of ⟦B⟧, and the weights come from ⟦A⟧. Column 1 of ⟦A⟧ is ⟦(1,0,3)⟧, and the columns of ⟦B⟧ are ⟦(2,1)⟧, ⟦(1,3)⟧ and ⟦(0,-1)⟧. So column 1 of ⟦BA⟧ is</p>
+⟪1\begin{pmatrix}2\\1\end{pmatrix}+0\begin{pmatrix}1\\3\end{pmatrix}+3\begin{pmatrix}0\\-1\end{pmatrix}=\begin{pmatrix}2\\-2\end{pmatrix},⟫
+<p>which agrees with the matrix ⟦BA⟧ of Session 1. The two roles belong to the positions left and right, not to the letters.</p>
+<p><strong>Two things to notice before the practice.</strong> First, Rule 4 uses nothing of ⟦B⟧ except its column ⟦j⟧, and Rule 5 uses nothing of ⟦A⟧ except its row ⟦i⟧. Second, a combination responds to its weights in a simple way. Doubling every weight doubles the result, and adding two lists of weights adds the two results (Lemma T1.2, part 2). The hint of Drill 0.59 calls this second property linear.</p>
+<p><strong>An application: a matrix equation is a list of systems.</strong> Suppose ⟦A⟧ and ⟦C⟧ are known and a matrix ⟦Z⟧ with ⟦AZ=C⟧ is wanted. Take column ⟦j⟧ of both sides. By Rule 4 the equation says ⟦A\,\operatorname{col}_{j}(Z)=\operatorname{col}_{j}(C)⟧ for every ⟦j⟧. So the unknown matrix can be found one column at a time, and each column solves an ordinary system of linear equations with the same ⟦A⟧. Drill 0.69 in Session 4 uses this with ⟦C=I⟧.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> ⟦A⟧ is ⟦5\times2⟧ and ⟦B⟧ is ⟦2\times7⟧. How many entries does one row of ⟦AB⟧ have? Which vectors are combined to make it, how many of them are there, and where do the weights come from?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦AB⟧ is ⟦5\times7⟧, so a row has seven entries. It is a combination of the two rows of ⟦B⟧, each of which has seven entries. The two weights are the entries of the same row of ⟦A⟧.</p></div></details></div>
+<h4 class="drillh" id="tk-products-s2-practice">Independent practice, about 38 minutes</h4>
+<p class="uses">Order: columns first, from a ⟦2\times2⟧ product to shapes, then two questions that need no arithmetic. After that the same steps for rows, and a first proof with a counterexample. In each drill compute only the column or row that is asked for, not the whole product.</p>
+{{UNIT:m0-product-dr3}}
+{{UNIT:m0-colrow-dr7}}
+{{UNIT:m0-colrow-dr8}}
+{{UNIT:m0-colrow-dr9}}
+{{UNIT:m0-colrow-dr10}}
+{{UNIT:m0-colrow-dr11}}
+{{UNIT:m0-colrow-dr12}}
+<p class="uses">Rows. Drill 0.35 uses the matrices of <a class="ref" href="#m0-product-dr3">Drill 0.34</a>: ⟦A=\begin{pmatrix}2&0\\1&3\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}1&4\\2&1\end{pmatrix}⟧. The weights now come from the left factor.</p>
+{{UNIT:m0-product-dr4}}
+{{UNIT:m0-colrow-dr13}}
+{{UNIT:m0-colrow-dr14}}
+{{UNIT:m0-colrow-dr15}}
+{{UNIT:m0-colrow-dr16}}
+{{UNIT:m0-colrow-dr17}}
+<p class="uses">A proof to close the session. It uses Rule 1 from Session 1 and prepares a step of Session 3: two matrices with the same columns are equal.</p>
+<div class="box exer" id="tk-products-n2"><div class="label">Problem T1.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A matrix is known by what it does to vectors)</span></div>
+<p class="uses">Skill: comparing two matrices with basis vectors. A first proof and a counterexample. About 10 minutes.</p>
+<p>(a) Let ⟦A⟧ and ⟦B⟧ be ⟦m\times n⟧ matrices with ⟦Av=Bv⟧ for every ⟦v\in\R^n⟧. Prove that ⟦A=B⟧.</p>
+<p>(b) One vector is not enough. Take the data of <a class="ref" href="#m0-colrow-dr2">Drill 0.44</a>, ⟦A=\begin{pmatrix}1&0&2\\-1&3&1\end{pmatrix}⟧ and ⟦v=(2,1,-1)⟧, and let ⟦Z⟧ be the ⟦2\times3⟧ matrix of zeros. Check that ⟦Av=Zv⟧ although ⟦A\ne Z⟧.</p>
+<p>(c) How many vectors did your proof of part (a) use? State the result of part (a) in a stronger form.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Two matrices of the same shape are equal when all their columns are equal.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Which vector ⟦v⟧ makes ⟦Av⟧ equal to one single column of ⟦A⟧?</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For part (c): the proof needs the hypothesis only for ⟦n⟧ particular vectors.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦j⟧ be any of the numbers ⟦1,\dots,n⟧ and take ⟦v=e_j⟧. By Rule 1, ⟦Ae_j⟧ is column ⟦j⟧ of ⟦A⟧ and ⟦Be_j⟧ is column ⟦j⟧ of ⟦B⟧. The hypothesis gives ⟦Ae_j=Be_j⟧. So ⟦A⟧ and ⟦B⟧ have the same column ⟦j⟧, and this holds for every ⟦j⟧. Two matrices with the same columns have the same entries, so ⟦A=B⟧.</p>
+<p>(b) By Rule 2, ⟦Av=2\begin{pmatrix}1\\-1\end{pmatrix}+1\begin{pmatrix}0\\3\end{pmatrix}-1\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}⟧, and ⟦Zv=(0,0)⟧ as well. The two matrices agree on this vector and differ in five of their six entries.</p>
+<p>(c) The proof used only the ⟦n⟧ basis vectors. So the stronger statement is: if ⟦Ae_j=Be_j⟧ for ⟦j=1,\dots,n⟧, then ⟦A=B⟧. A matrix is fixed by what it does to the basis vectors.</p>
+<p><strong>Why the key move works.</strong> A basis vector isolates one column. It turns one statement about all vectors into ⟦n⟧ statements about single columns, and those can be checked one at a time.</p>
+<p><strong>Where this returns.</strong> The derivative modules use part (a) every time they read off a gradient or a Jacobian. If two matrices give the same output for every small change of the input, they are the same matrix. That is a preview. Nothing in this module depends on it.</p>
+<p><strong>Typical error.</strong> Cancelling the vector. From ⟦Av=Bv⟧ for one vector ⟦v⟧ nothing follows about ⟦A⟧ and ⟦B⟧, as part (b) shows.</p>
+</div></details>
+</div>
+
+@@block i=tk-products-s3
+@@title Session 3. Can a product be taken apart into simple pieces?
+<h3 id="tk-products-s3">Session 3. Can a product be taken apart into simple pieces?</h3>
+<p class="uses">Session plan, 72 minutes: recall 5, two predictions 6, reading 10, worked examples and proofs 9, practice 37, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Say from memory which factor gives the vectors and which gives the weights, first for a column of ⟦AB⟧ and then for a row. Then write part 3 of Lemma T1.2.</p>
+<p><strong>A question to answer first.</strong> Take the first column of ⟦A⟧, which is ⟦a_1=(1,0,3)⟧, and the first row of ⟦B⟧, which is ⟦(2,1,0)⟧. Both have three entries. Predict: is column times row a number or a matrix? And row times column?</p>
+<p>The shape pattern answers. Column times row is ⟦(3\times1)(1\times3)=3\times3⟧, a matrix. Row times column is ⟦(1\times3)(3\times1)=1\times1⟧, a number.</p>
+⟪\begin{pmatrix}1\\0\\3\end{pmatrix}(2,\,1,\,0)=\begin{pmatrix}2&1&0\\0&0&0\\6&3&0\end{pmatrix},\qquad(2,\,1,\,0)\begin{pmatrix}1\\0\\3\end{pmatrix}=2.⟫
+<p>Look at the matrix. Its entry ⟦(i,j)⟧ is entry ⟦i⟧ of the column times entry ⟦j⟧ of the row, so it is a multiplication table. Every row is a multiple of ⟦(2,1,0)⟧ and every column is a multiple of ⟦(1,0,3)⟧. Apart from the zero matrix, no matrix is simpler than this.</p>
+<div class="box def" id="tk-products-def-outer"><div class="label">Definition T1.3 <span class="bname">(Outer product. Rank at most one)</span></div>
+<p>For ⟦a\in\R^m⟧ and ⟦b\in\R^n⟧ the <strong>outer product</strong> is the ⟦m\times n⟧ matrix ⟦ab^T⟧. Its entries are ⟦(ab^T)_{ij}=a_ib_j⟧.</p>
+<p>In this module a matrix is said to have <strong>rank at most one</strong> when it can be written as a column times a row. It has <strong>rank one</strong> when in addition it is not the zero matrix. The zero matrix has rank zero. <a class="ref" href="#br-rank">Module B2</a> defines the rank of every matrix and proves that this use of the words agrees with the general definition.</p>
+<p>When ⟦m=n⟧ the two vectors also have an <strong>inner product</strong> ⟦a^Tb=a\cdot b⟧, which is a number. The outer product ⟦ab^T⟧ and the inner product ⟦a^Tb⟧ are different objects built from the same two vectors.</p>
+</div>
+<p><strong>Why this object deserves a name.</strong> A general ⟦m\times n⟧ matrix needs ⟦mn⟧ numbers. An outer product needs only ⟦m+n⟧. The main result of this session says that every product ⟦AB⟧ is a sum of a few outer products, one for each column of ⟦A⟧.</p>
+<p><strong>Predict.</strong> The matrix ⟦A⟧ of this module has two columns and ⟦B⟧ has two rows. How many outer products do you expect in ⟦AB⟧, and what shape does each one have?</p>
+<p><strong>The decisive idea: sort the terms of the entry formula by ⟦k⟧.</strong> Entry ⟦(i,j)⟧ of ⟦AB⟧ is ⟦A_{i1}B_{1j}+A_{i2}B_{2j}+\dots+A_{ip}B_{pj}⟧. Fix ⟦k⟧ and collect the term number ⟦k⟧ from all entries at once. The numbers ⟦A_{ik}B_{kj}⟧, for all ⟦i⟧ and ⟦j⟧, are the entries of one outer product: column ⟦k⟧ of ⟦A⟧, with entries ⟦A_{ik}⟧, times row ⟦k⟧ of ⟦B⟧, with entries ⟦B_{kj}⟧. So ⟦AB⟧ is the sum of ⟦p⟧ outer products. For the matrices of this module that is two pieces, each of shape ⟦3\times3⟧. The proof printed with the rule reaches the same conclusion through Rule 4.</p>
+{{UNIT:m0-colrow~thm6+proof}}
+{{UNIT:m0-colrow~ex5}}
+<figure class="fig" style="max-width:480px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 370 116" role="img" aria-label="A B equals the first column of A times the first row of B plus the second column of A times the second row of B">
+<text x="32" y="30" font-size="12" text-anchor="middle">A</text>
+<text x="86" y="30" font-size="12" text-anchor="middle">B</text>
+<rect x="16" y="40" width="16" height="48" class="fill-a" fill-opacity="0.45"></rect>
+<rect x="32" y="40" width="16" height="48" class="fill-b" fill-opacity="0.45"></rect>
+<rect x="16" y="40" width="32" height="48" class="ln" stroke-width="1.2"></rect>
+<rect x="62" y="48" width="48" height="16" class="fill-a" fill-opacity="0.45"></rect>
+<rect x="62" y="64" width="48" height="16" class="fill-b" fill-opacity="0.45"></rect>
+<rect x="62" y="48" width="48" height="32" class="ln" stroke-width="1.2"></rect>
+<text x="130" y="69" font-size="14" text-anchor="middle">=</text>
+<rect x="150" y="40" width="48" height="48" class="fill-a" fill-opacity="0.45"></rect>
+<rect x="150" y="40" width="48" height="48" class="ln" stroke-width="1.2"></rect>
+<text x="236" y="69" font-size="14" text-anchor="middle">+</text>
+<rect x="274" y="40" width="48" height="48" class="fill-b" fill-opacity="0.45"></rect>
+<rect x="274" y="40" width="48" height="48" class="ln" stroke-width="1.2"></rect>
+<text x="174" y="106" font-size="10.5" text-anchor="middle" class="ta">column 1 times row 1</text>
+<text x="298" y="106" font-size="10.5" text-anchor="middle" class="tb" style="font-size:10.5px;font-weight:400">column 2 times row 2</text>
+</svg>
+<figcaption>Rule 6 for the matrices of this module. ⟦AB⟧ is the first column of ⟦A⟧ times the first row of ⟦B⟧ (blue) plus the second column times the second row (orange). Each piece has the full shape ⟦3\times3⟧.</figcaption>
+</figure>
+<p><strong>One product, four readings.</strong> You now have four ways to look at the same product: by entries (Definition T1.1), by columns (Rule 4), by rows (Rule 5) and by pieces (Rule 6). The Toolkit collects them in one place.</p>
+{{UNIT:m0-product~prose1}}
+<p><strong>A look ahead, not needed yet.</strong> The remark below uses the word rank, which here has only the meaning of Definition T1.3. It also names Problem 0.9, which belongs to Module T3 on data tables. That sentence is a preview.</p>
+{{UNIT:m0-product~rmk1}}
+{{UNIT:m0-product~ex1}}
+<p><strong>What changes when the factors are exchanged.</strong> For ⟦BA⟧ the pieces are the columns of ⟦B⟧ times the rows of ⟦A⟧. There are three of them, because ⟦B⟧ has three columns, and each is ⟦2\times2⟧:</p>
+⟪BA=\begin{pmatrix}2\\1\end{pmatrix}(1,\,2)+\begin{pmatrix}1\\3\end{pmatrix}(0,\,1)+\begin{pmatrix}0\\-1\end{pmatrix}(3,\,-1)=\begin{pmatrix}2&4\\1&2\end{pmatrix}+\begin{pmatrix}0&1\\0&3\end{pmatrix}+\begin{pmatrix}0&0\\-3&1\end{pmatrix}=\begin{pmatrix}2&5\\-2&6\end{pmatrix}.⟫
+<p>The number of pieces is the inner size, the one that disappears in the shape pattern. Rule 6 always pairs a column of the left factor with the row of the same number of the right factor. The other pairing, a row of ⟦A⟧ with a column of ⟦B⟧, also gives matrices that can be added. Drill 0.63 asks what their sum is. Decide what you expect before you compute.</p>
+<p><strong>An application: never build the table.</strong> To multiply an outer product by a vector, move the brackets: ⟦(ab^T)v=a\,(b^Tv)⟧. The bracket on the right is a number, so the result is a multiple of ⟦a⟧. With ⟦a=(1,0,3)⟧, ⟦b=(2,1,0)⟧ and ⟦v=(1,1,1)⟧: ⟦b^Tv=3⟧, so ⟦(ab^T)v=3a=(3,0,9)⟧. The ⟦3\times3⟧ table at the start of this session gives the same vector, since its rows add up to 3, 0 and 9. For vectors with a thousand entries the table has a million entries, and the bracket trick needs two thousand multiplications.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> ⟦A⟧ is ⟦4\times3⟧ and ⟦B⟧ is ⟦3\times5⟧. How many pieces does Rule 6 give for ⟦AB⟧, and what is the shape of each piece? Answer the same two questions for ⟦B^TA^T⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>Three pieces, one for each column of ⟦A⟧, and each piece is ⟦4\times5⟧. The matrix ⟦B^TA^T=(AB)^T⟧ is ⟦5\times4⟧. Its left factor ⟦B^T⟧ has three columns, so there are again three pieces, each of shape ⟦5\times4⟧. Piece ⟦k⟧ is row ⟦k⟧ of ⟦B⟧ written as a column, times column ⟦k⟧ of ⟦A⟧ written as a row.</p></div></details></div>
+<h4 class="drillh" id="tk-products-s3-practice">Independent practice, about 35 minutes</h4>
+<p class="uses">Order: one outer product, its columns and rows, three products written as sums of pieces, two drills on transposes, the wrong pairing, a second proof of Rule 5, the identity matrix, then a proof about two outer products.</p>
+{{UNIT:m0-product-dr1}}
+{{UNIT:m0-colrow-dr20}}
+{{UNIT:m0-colrow-dr18}}
+<p class="uses">Drill 0.36 uses the matrices of <a class="ref" href="#m0-product-dr3">Drill 0.34</a>: ⟦A=\begin{pmatrix}2&0\\1&3\end{pmatrix}⟧ and ⟦B=\begin{pmatrix}1&4\\2&1\end{pmatrix}⟧.</p>
+{{UNIT:m0-product-dr5}}
+{{UNIT:m0-colrow-dr19}}
+<p class="uses">Transposes. The next three drills use only the definition of the transpose from Session 1 and part 3 of Lemma T1.2.</p>
+{{UNIT:m0-colrow-dr32}}
+{{UNIT:m0-colrow-dr21}}
+{{UNIT:m0-colrow-dr33}}
+{{UNIT:m0-colrow-dr22}}
+<div class="box exer" id="tk-products-n3"><div class="label">Problem T1.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Two outer products multiplied)</span></div>
+<p class="uses">Skill: moving brackets until a number appears. A proof, a check, a use and a counterexample. About 15 minutes.</p>
+<p>Let ⟦a\in\R^m⟧, let ⟦b⟧ and ⟦c⟧ be in ⟦\R^p⟧, and let ⟦d\in\R^n⟧.</p>
+<p>(a) Prove that ⟦(ab^T)(cd^T)=(b^Tc)\,ad^T⟧.</p>
+<p>(b) Check the identity for ⟦a=(1,2)⟧, ⟦b=(1,0,3)⟧, ⟦c=(2,1,0)⟧ and ⟦d=(1,-1)⟧ by computing both sides.</p>
+<p>(c) Let ⟦\mathbf 1⟧ be the vector of ⟦n⟧ ones and ⟦J=\mathbf 1\mathbf 1^T⟧ the ⟦n\times n⟧ matrix of ones. Use part (a) to compute ⟦J^2⟧. Then show that ⟦P=\tfrac1nJ⟧ satisfies ⟦PP=P⟧.</p>
+<p>(d) Use part (a) to find two ⟦2\times2⟧ matrices, neither of them zero, whose product is the zero matrix.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write the shapes under the four factors ⟦a⟧, ⟦b^T⟧, ⟦c⟧, ⟦d^T⟧. Which two neighbors multiply to a ⟦1\times1⟧ matrix?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Move the brackets with part 1 of Lemma T1.2 until ⟦b^T⟧ and ⟦c⟧ stand in one bracket. A number may be moved to the front by part 2.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For part (c) take all four vectors equal to ⟦\mathbf 1⟧. For part (d) choose ⟦b⟧ and ⟦c⟧ with ⟦b^Tc=0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The shapes are ⟦(m\times1)(1\times p)(p\times1)(1\times n)⟧, so every product below is defined. Move the brackets twice (Lemma T1.2, part 1):</p>
+⟪(ab^T)(cd^T)=a\,\big(b^T(cd^T)\big)=a\,\big((b^Tc)\,d^T\big).⟫
+<p>The bracket ⟦b^Tc⟧ is ⟦1\times1⟧, a number. A number passes through a product (Lemma T1.2, part 2), so the right side equals ⟦(b^Tc)\,ad^T⟧.</p>
+<p>(b) ⟦b^Tc=2+0+0=2⟧ and ⟦ad^T=\begin{pmatrix}1&-1\\2&-2\end{pmatrix}⟧, so the right side is ⟦\begin{pmatrix}2&-2\\4&-4\end{pmatrix}⟧. For the left side, ⟦ab^T=\begin{pmatrix}1&0&3\\2&0&6\end{pmatrix}⟧ and ⟦cd^T=\begin{pmatrix}2&-2\\1&-1\\0&0\end{pmatrix}⟧. Their product has the entries ⟦(1,0,3)\cdot(2,1,0)=2⟧, ⟦(1,0,3)\cdot(-2,-1,0)=-2⟧, ⟦(2,0,6)\cdot(2,1,0)=4⟧ and ⟦(2,0,6)\cdot(-2,-1,0)=-4⟧. Both sides agree.</p>
+<p>(c) With all four vectors equal to ⟦\mathbf 1⟧, part (a) gives ⟦J^2=(\mathbf 1^T\mathbf 1)\,\mathbf 1\mathbf 1^T=nJ⟧, because ⟦\mathbf 1^T\mathbf 1=n⟧. Then ⟦PP=\tfrac1{n^2}J^2=\tfrac1{n^2}\,nJ=\tfrac1nJ=P⟧.</p>
+<p>(d) Take ⟦a=b=(1,0)⟧ and ⟦c=d=(0,1)⟧. Then ⟦b^Tc=0⟧, so the product of ⟦ab^T=\begin{pmatrix}1&0\\0&0\end{pmatrix}⟧ and ⟦cd^T=\begin{pmatrix}0&0\\0&1\end{pmatrix}⟧ is the zero matrix, and neither factor is zero.</p>
+<p><strong>Why the key move works.</strong> In a chain of vectors, a row next to a column is a number. Moving the brackets so that such a pair stands together shrinks the product.</p>
+<p><strong>Where this returns.</strong> The matrix ⟦P⟧ of part (c) replaces every entry of a vector by the mean of its entries: ⟦Pv=\tfrac1n\mathbf 1\,(\mathbf 1^Tv)⟧. Doing this twice changes nothing more, which is what ⟦PP=P⟧ says. The centering of a data table in <a class="ref" href="#m0-p-center">Problem 0.9</a> of Module T3 is built on this fact.</p>
+<p><strong>Typical error.</strong> Changing the order of the vectors, for example writing ⟦(ac^T)(bd^T)⟧. Only brackets may move. Part (d) shows a second trap: from a product equal to zero it does not follow that one of the factors is zero.</p>
+</div></details>
+</div>
+
+@@block i=tk-products-s4
+@@title Session 4. How do you read one entry of a long product?
+<h3 id="tk-products-s4">Session 4. How do you read one entry of a long product?</h3>
+<p class="uses">Session plan, 67 minutes: recall 5, one prediction 3, reading 12, worked examples and proofs 12, practice 30, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write Rule 6 from memory. Then say what entry ⟦(i,j)⟧ of an outer product ⟦ab^T⟧ is, and what ⟦(ab^T)v⟧ is.</p>
+<p><strong>A question to answer first.</strong> ⟦A⟧, ⟦B⟧ and ⟦C⟧ are three matrices of shape ⟦100\times100⟧. You need one single number, the entry ⟦(2,1)⟧ of ⟦ABC⟧. Predict how many multiplications of numbers this takes: about two million, about ten thousand, or about one hundred?</p>
+<p>Computing ⟦ABC⟧ in full means two products of ⟦100\times100⟧ matrices. One such product has ⟦100^2⟧ entries, and each entry is a sum of 100 products of numbers. That is a million multiplications for one matrix product and two million for both. But the entry ⟦(2,1)⟧ needs much less. It needs row 2 of ⟦A⟧ and column 1 of ⟦C⟧ only. Multiply ⟦B⟧ by that column, which costs ⟦100^2=10000⟧ multiplications, and take the dot product with the row, which costs 100 more. The total is 10100, about two hundred times less than two million. The middle answer is right.</p>
+<p><strong>The decisive idea: an index lives in an outer factor.</strong> The row index of ⟦ABC⟧ is the row index of its first factor ⟦A⟧. The column index is the column index of its last factor ⟦C⟧. Select with ⟦e_i^T⟧ on the left and ⟦e_j⟧ on the right, and move the brackets so that each basis vector meets its own factor first:</p>
+⟪e_i^T(ABC)\,e_j=(e_i^TA)\,B\,(Ce_j).⟫
+<p>The rule below records this, and two more facts of the same kind. A diagonal matrix ⟦D=\diag(d_1,\dots,d_p)⟧ has the numbers ⟦d_k⟧ on its diagonal and zeros elsewhere, so ⟦De_k=d_ke_k⟧. A basis vector passes through ⟦D⟧ and picks up one number.</p>
+{{UNIT:m0-colrow~thm7+proof}}
+{{UNIT:m0-colrow~ex6}}
+{{UNIT:m0-colrow~ex7}}
+<p><strong>A look ahead, not needed yet.</strong> The count at the start of this session returns when programs are differentiated. There the factors are derivatives of the steps of a program, and the order in which they are multiplied decides the cost. See <a class="ref" href="#m2-cost">The order of multiplication sets the cost</a> when you reach it. Nothing in this module depends on it.</p>
+<p><strong>One routine for all seven rules.</strong> Every statement of this module was found in the same way. The Toolkit writes the steps down once.</p>
+{{UNIT:m0-colrow~rmk3}}
+<p><strong>An application: a table of data.</strong> Session 1 read the rows of a matrix as houses and its columns as features. From now on a <strong>data matrix</strong> ⟦X\in\R^{n\times d}⟧ holds one data point in each row. Its rows are written ⟦x_1^T,\dots,x_n^T⟧, so each data point ⟦x_i⟧ is a column vector in ⟦\R^d⟧. Two products can be formed from ⟦X⟧ alone: ⟦X^TX⟧, of shape ⟦d\times d⟧, and ⟦XX^T⟧, of shape ⟦n\times n⟧. What do they contain?</p>
+<p>Apply Rule 6 to the product ⟦X^T\cdot X⟧. Column ⟦k⟧ of ⟦X^T⟧ is row ⟦k⟧ of ⟦X⟧ written as a column, which is ⟦x_k⟧. Row ⟦k⟧ of ⟦X⟧ is ⟦x_k^T⟧. So the pieces of ⟦X^TX⟧ are the outer products ⟦x_kx_k^T⟧, one for each data point. Try this on two data points before you read the general statement.</p>
+{{UNIT:m0-product-dr2}}
+{{UNIT:m0-product~rmk2}}
+{{UNIT:m0-product~ex2}}
+<p>The last sentence of the remark and the last line of the check put a diagonal matrix in the middle. That is the formula ⟦ADB=\sum_kd_k\,\operatorname{col}_{k}(A)\,\operatorname{row}_{k}(B)⟧ of Rule 7 with ⟦A=X^T⟧ and ⟦B=X⟧.</p>
+<p><strong>Read as data.</strong> A diagonal factor on the right of ⟦X⟧ rescales the features. If the second feature is measured in centimeters instead of meters, the new table is ⟦XD⟧ with ⟦D=\diag(1,100)⟧. A diagonal factor on the left rescales the data points: ⟦DX⟧ gives data point ⟦i⟧ the weight ⟦d_i⟧. The matrix ⟦X^TDX⟧ is the sum of the outer products of the data points, each counted with its weight.</p>
+<p><strong>A look ahead, not needed yet.</strong> The reading by pieces returns in many later modules. The table below lists five places. Its rows name results that come much later. Read it as a map.</p>
+{{UNIT:m0-product~prose2}}
+{{UNIT:m0-product~table1}}
+<div class="qc"><p><strong>Retrieval question.</strong> A data matrix ⟦X⟧ has 50 rows and 3 columns. What are the shapes of ⟦X^TX⟧ and ⟦XX^T⟧? Which of the two is a sum of 50 outer products, and what does entry ⟦(1,2)⟧ of the other one hold?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦X^TX⟧ is ⟦3\times3⟧ and ⟦XX^T⟧ is ⟦50\times50⟧. The small matrix ⟦X^TX=\sum_ix_ix_i^T⟧ is the sum of 50 outer products, one for each data point. Entry ⟦(1,2)⟧ of ⟦XX^T⟧ is ⟦x_1^Tx_2⟧, the inner product of the first two data points.</p></div></details></div>
+<h4 class="drillh" id="tk-products-s4-practice">Independent practice, about 28 minutes</h4>
+<p class="uses">Order: an entry, a column and a row of one triple product, the general formula for an entry, two applications, three drills on diagonal factors, then three drills on data tables. Work from the side where the index lives.</p>
+{{UNIT:m0-colrow-dr23}}
+{{UNIT:m0-colrow-dr24}}
+{{UNIT:m0-colrow-dr25}}
+{{UNIT:m0-colrow-dr28}}
+{{UNIT:m0-colrow-dr26}}
+<p class="uses">Drill 0.69 uses the inverse. For a square matrix ⟦A⟧, the inverse ⟦A^{-1}⟧ is the matrix with ⟦AA^{-1}=A^{-1}A=I⟧, when such a matrix exists. For the matrix of the drill it exists. The drill applies the remark of Session 2 that a matrix equation is a list of systems.</p>
+{{UNIT:m0-colrow-dr27}}
+{{UNIT:m0-colrow-dr29}}
+{{UNIT:m0-colrow-dr30}}
+{{UNIT:m0-colrow-dr31}}
+<p class="uses">Data tables. In Drills 0.37 and 0.38 the data points are the rows of ⟦X⟧. Drill 0.76 asks the same two questions about a matrix that is not called ⟦X⟧.</p>
+{{UNIT:m0-product-dr6}}
+{{UNIT:m0-product-dr7}}
+{{UNIT:m0-colrow-dr34}}
+<p><strong>Review notes for the module.</strong> The box below is the original study guide for the four readings. Its last Memorize line contains two identities that are proved later: the sum of squares and the trace identity, both in Module T3 on data tables. Learn that line when you reach them.</p>
+{{UNIT:m0-product~study1}}
+<p><strong>Daily practice.</strong> The card below makes new questions with new numbers on every press. Seven of its kinds belong to this module: Column of AB, Row of AB, AB as a sum of column times row, One entry of ABC, Column of ABC, A diagonal factor, and XᵀX as a sum over data points. Choose one of these in the list, do five questions a day, and stop when no question needs the hint. The other four kinds belong to Module T3 on data tables.</p>
+<div class="box note mpgen" data-gen="colrow"></div>

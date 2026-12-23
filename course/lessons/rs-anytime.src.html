@@ -1,0 +1,92 @@
+@@id rs-anytime
+@@src Research lesson for Module 84. Paper: Z. Zhang, J. D. Lee, S. S. Du, Y. Chen, "Anytime Acceleration of Gradient Descent", COLT 2025 (PMLR 291, pages 5991 to 6013), arXiv 2411.17668. Checked 2026-12-21.
+@@block
+<p class="lead">This lesson studies one recent paper by doing mathematics with it. The paper asks whether gradient descent can be made faster than the textbook rate by choosing its step sizes cleverly, in a way that works no matter when the run is stopped. You will work out a special case by hand, see exactly why "no matter when" is the hard part, read the theorem, and separate what your calculation proves from what only the paper proves.</p>
+<div class="box note" id="rs-anytime-plan"><div class="label">One session, and what it needs</div>
+<p><strong>Needs:</strong> gradient descent and its rate for smooth convex functions (<a class="ref" href="#gd">Module 22</a>), and the survey of step size schedules in <a class="ref" href="#fr-step">Module 84</a>, whose items will be rebuilt around this lesson. <strong>Time:</strong> one session of 70 minutes (recall 5, new ideas 20, worked derivation 15, practice 25, correction 5), plus Problem R1.4 as extra practice of 25 minutes. The times are editorial estimates.</p>
+<p><strong>How claims are labeled here.</strong> <em>Course derivation</em> marks a calculation made in this course, with a full proof. <em>From the paper</em> marks a statement taken from the paper, with the place where it stands. <em>Not verified</em> marks a statement that was seen only as a title or an abstract.</p>
+</div>
+
+@@block i=rs-anytime-s1
+@@title Research lesson. Step sizes that must work at every stopping time
+<h3 id="rs-anytime-s1">Research lesson. Step sizes that must work at every stopping time</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, new ideas 20, worked derivation 15, independent practice 25, correction 5.</p>
+<h4 id="rs-anytime-question">The question, the baseline and the difficulty</h4>
+<p><strong>Setting.</strong> ⟦f⟧ is convex with a gradient that is 1-Lipschitz (this is called 1-smooth), and ⟦x^\ast⟧ is a minimizer. Gradient descent with step sizes ⟦\alpha_0,\alpha_1,\dots⟧ is ⟦x_{t+1}=x_t-\alpha_t\nabla f(x_t)⟧. A <strong>schedule</strong> is the whole list of step sizes, fixed before the run.</p>
+<p><strong>Baseline.</strong> With a constant step in ⟦(0,2)⟧ the error ⟦f(x_T)-f(x^\ast)⟧ is of order ⟦1/T⟧ at every time ⟦T⟧ (Module 22). The silver schedule of Altschuler and Parrilo mixes short and long steps and reaches order ⟦T^{-1.2716}⟧, but only at the special times ⟦T=2^k-1⟧ (<a class="ref" href="#fr-step-main-results">Theorem 84.3</a>).</p>
+<p><strong>The question</strong> (posed by Kornowski and Shamir as an open problem at COLT 2024). Is there one infinite schedule, built without knowing when the run will stop, with error ⟦o(1/T)⟧ at <em>every</em> stopping time ⟦T⟧?</p>
+<p><strong>A prediction to make first.</strong> Take two steps of sizes 3 and 1. You may use them in the order ⟦(3,1)⟧ or ⟦(1,3)⟧. Predict: does the order change where you are after both steps? Does it change where you are after one?</p>
+<h4 id="rs-anytime-quadratic">A special case you can compute: one curvature</h4>
+<p><span class="pill note">Course derivation</span> Let ⟦f(x)=\tfrac\lambda2x^2⟧ on the real line with ⟦0\lt\lambda\le1⟧. It is convex and 1-smooth, with minimizer 0. Its gradient is ⟦\lambda x⟧, so one step gives ⟦x_{t+1}=x_t-\alpha_t\lambda x_t=(1-\alpha_t\lambda)\,x_t⟧.</p>
+<ol>
+<li><strong>The product formula.</strong> Applying the step ⟦T⟧ times, ⟦x_T=x_0\prod_{k\lt T}(1-\alpha_k\lambda)⟧. Proof by induction: it holds for ⟦T=0⟧, and one more step multiplies by ⟦1-\alpha_T\lambda⟧.</li>
+<li><strong>The end point ignores the order.</strong> A product of numbers does not depend on the order of its factors. So for a fixed ⟦T⟧, any reordering of the first ⟦T⟧ steps ends at the same ⟦x_T⟧.</li>
+<li><strong>The path does not.</strong> Take ⟦\lambda=1⟧. Order ⟦(3,1)⟧: ⟦x_1=(1-3)x_0=-2x_0⟧, then ⟦x_2=(1-1)x_1=0⟧. Order ⟦(1,3)⟧: ⟦x_1=0⟧, then ⟦x_2=0⟧. Both finish at the minimizer. After one step the first order has doubled the distance and multiplied ⟦f⟧ by 4, while the second is already at the minimizer.</li>
+<li><strong>What a guarantee at every time needs.</strong> The error at time ⟦T⟧ is ⟦f(x_T)=\tfrac\lambda2x_0^2\prod_{k\lt T}(1-\alpha_k\lambda)^2⟧. A bound at every stopping time is a bound on every <em>prefix</em> of the schedule, that is on each of the partial products with ⟦T=1,2,3,\dots⟧, and for every curvature ⟦\lambda⟧ at once.</li>
+</ol>
+<p><strong>Why long steps are tempting, and why they are dangerous.</strong> For a small curvature ⟦\lambda⟧ the two steps give ⟦(1-3\lambda)(1-\lambda)\approx1-4\lambda⟧, twice the progress of two unit steps, ⟦(1-\lambda)^2\approx1-2\lambda⟧. For ⟦\lambda=1⟧ the long step alone multiplies the error. A schedule with long steps is fast in flat directions and relies on its other steps to repair the steep ones. At a horizon it was designed for, the repair is complete. At an earlier stopping time it may not be.</p>
+<h4 id="rs-anytime-theorem">What the paper proves</h4>
+<div class="box thm" id="rs-anytime-thm"><div class="label">Theorem R1.1 <span class="bname">(Zhang, Lee, Du and Chen: anytime acceleration)</span></div>
+<p>Let ⟦\rho=1+\sqrt2⟧ and ⟦\vartheta=\dfrac{2\log_2\rho}{1+\log_2\rho}\approx1.1195⟧. There is a step size schedule, constructed without knowledge of the stopping time, such that for every convex 1-smooth ⟦f⟧ and every ⟦T\ge1⟧ the iterates of gradient descent satisfy ⟦f(x_T)-f(x^\ast)\le C\,\norm{x_1-x^\ast}^2\,T^{-\vartheta}⟧ for a constant ⟦C⟧ that does not depend on ⟦f⟧ or ⟦T⟧.</p>
+</div>
+<div class="box prf"><div class="label">Stated without proof: source and what was checked</div>
+<p><span class="pill note">From the paper</span> Theorem 1 of the paper (Section 1, equation (4) in arXiv version 2 of 8 December 2024), where the schedule is indexed from ⟦\alpha_1⟧ and the bound is stated with the first iterate ⟦x_1⟧. The abstract of the COLT 2025 proceedings version states the same exponent. The abstract of arXiv version 1 stated the weaker exponent 1.03. For strongly convex 1-smooth functions with condition number ⟦\kappa⟧, Theorem 11 (Section 4) gives an error of order ⟦\exp(-cT/\kappa^{1/\vartheta})⟧ with ⟦1/\vartheta\approx0.893⟧, again at every ⟦T⟧. The constant ⟦C⟧ is not given explicitly in the statement. <strong>Checked on 2026-12-21</strong> against the text of arXiv version 2. The proceedings file itself could not be opened, so its page numbers and any differences from version 2 are not verified.</p>
+</div>
+<p><strong>How the schedule is built</strong> (from Sections 2 and 3.1 of the paper, in outline). The building blocks are the silver schedules of lengths ⟦2^j-1⟧. Block ⟦j⟧ is repeated about ⟦2\cdot2^{cj}⟧ times, and consecutive pieces are joined by one extra step whose size is chosen so that the joined schedule keeps a certain one-step certificate. A reading of this construction, not a statement taken from the paper: every block is short compared with the time that has already passed, so stopping inside a block loses little. The choice ⟦c=\log_2\rho⟧ balances the two effects and produces the exponent ⟦\vartheta⟧.</p>
+<p><strong>The key step, and what the scalar calculation leaves unproved.</strong></p>
+<ul>
+<li>The calculation shows, in one example, that a guarantee at every time must control every prefix. It does not show that a good schedule exists.</li>
+<li>For a quadratic the iterate is a product of factors and each curvature can be studied alone. A general convex function has no such formula. The paper works with inequalities that hold for every 1-smooth convex function along the whole path, and its certificate for a joined schedule is the part that has no counterpart in the scalar case.</li>
+<li>The worst case over all 1-smooth convex functions need not be a quadratic. A rate proved on quadratics is therefore not a rate for the theorem.</li>
+</ul>
+<p><strong>Limits and the next question.</strong> The anytime exponent 1.1195 is smaller than the exponent 1.2716 that is reachable when the horizon is known. Version 2 of the paper gives no lower bound and does not say whether the gap is necessary.</p>
+<div class="box warn" id="rs-anytime-open"><div class="label">Open question, marked as such</div>
+<p><strong>Is 1.1195 the best exponent that a predetermined schedule can reach at every stopping time?</strong> <span class="pill note">Not verified</span> Preprints of 2026 that claim matching impossibility results are listed in <a class="ref" href="#fr-step-the-anytime-question-and-its">the status table of Module 84</a>, where they are labeled as read at the level of the abstract. A search on 2026-12-21 found two more titles (arXiv 2607.02053 and arXiv 2609.11788) that were not read. This course does not state the status of the question. <strong>What would count as progress:</strong> a complete proof, for all 1-smooth convex functions and all predetermined schedules, that no exponent above some explicit value is possible at every stopping time, or a schedule with a proved larger exponent. <strong>A restricted version you can solve:</strong> Problem R1.4, where two steps and one family of quadratics give an exact answer.</p>
+</div>
+<div class="qc"><p><strong>Retrieval question.</strong> In one sentence each: what does "anytime" add to a convergence guarantee, and which feature of long steps makes it hard?</p>
+<details class="ans"><summary>Answer</summary><div><p>The bound must hold at every stopping time for one schedule fixed in advance, so every prefix of the schedule must be good. A long step increases the error in steep directions until later steps repair it, so the error is not monotone along the run.</p></div></details></div>
+<h4 class="drillh" id="rs-anytime-practice">Solved set: calculation, proof, a broken assumption, an extension</h4>
+<p class="uses">All four problems are course derivations. None of them proves a statement of the paper.</p>
+<div class="box exer" id="rs-anytime-n1"><div class="label">Problem R1.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two steps, two orders, two curvatures)</span></div>
+<p class="uses">Skill: following an iterate through a schedule. About 8 minutes.</p>
+<p>Let ⟦f(x,y)=\tfrac12x^2+\tfrac16y^2⟧, with curvatures 1 and ⟦\tfrac13⟧, and start at ⟦(1,1)⟧. Run gradient descent with the steps ⟦(3,1)⟧ and with the steps ⟦(1,3)⟧. Give the point and the value of ⟦f⟧ after one and after two steps.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Each coordinate is multiplied by ⟦1-\alpha\lambda⟧ with its own curvature ⟦\lambda⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>Start: ⟦f(1,1)=\tfrac12+\tfrac16=\tfrac23⟧.</p>
+<p><strong>Order (3,1).</strong> Step 3: ⟦x\to(1-3)\cdot1=-2⟧ and ⟦y\to(1-3\cdot\tfrac13)\cdot1=0⟧, so ⟦f=\tfrac12\cdot4=2⟧. Step 1: ⟦x\to0⟧, so ⟦f=0⟧.</p>
+<p><strong>Order (1,3).</strong> Step 1: ⟦x\to0⟧ and ⟦y\to\tfrac23⟧, so ⟦f=\tfrac16\cdot\tfrac49=\tfrac2{27}⟧. Step 3: ⟦y\to0⟧, so ⟦f=0⟧.</p>
+<p><strong>Reading.</strong> Both orders reach the exact minimizer at time 2, because the step sizes are the reciprocals of the two curvatures. At time 1 the first order has tripled the error, from ⟦\tfrac23⟧ to 2, and the second has divided it by 9. A schedule that is perfect at its horizon can be bad before it.</p>
+</div></details>
+</div>
+<div class="box exer" id="rs-anytime-n2"><div class="label">Problem R1.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The textbook rate on quadratics is exact)</span></div>
+<p class="uses">Skill: finding the worst curvature for a given stopping time. About 12 minutes.</p>
+<p>For ⟦f(x)=\tfrac\lambda2x^2⟧ and the constant step 1, show that ⟦\sup_{0\lt\lambda\le1}f(x_T)=\dfrac{x_0^2}{2(2T+1)}\Big(\dfrac{2T}{2T+1}\Big)^{2T}⟧, and conclude that the worst case over ⟦\lambda⟧ is of order ⟦1/T⟧ and no better.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦f(x_T)=\tfrac{x_0^2}2\,\lambda(1-\lambda)^{2T}⟧. Maximize ⟦\log\lambda+2T\log(1-\lambda)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>By the product formula ⟦f(x_T)=\tfrac{x_0^2}2\,\lambda(1-\lambda)^{2T}⟧. The derivative of ⟦\log\lambda+2T\log(1-\lambda)⟧ is ⟦\tfrac1\lambda-\tfrac{2T}{1-\lambda}⟧, which vanishes at ⟦\lambda^\ast=\tfrac1{2T+1}⟧ and changes sign from plus to minus there. Inserting gives the stated value.</p>
+<p>Since ⟦\big(\tfrac{2T}{2T+1}\big)^{2T}⟧ lies between ⟦e^{-1}⟧ and 1, the supremum lies between ⟦\tfrac{x_0^2}{2e(2T+1)}⟧ and ⟦\tfrac{x_0^2}{2(2T+1)}⟧. It is of order ⟦1/T⟧.</p>
+<p><strong>Why the key move matters.</strong> The worst curvature ⟦\lambda^\ast\approx\tfrac1{2T}⟧ moves with ⟦T⟧. No single quadratic is slow at every time. The rate ⟦1/T⟧ is a statement about the whole family, and this is one reason why results on a fixed quadratic say little about the worst case.</p>
+</div></details>
+</div>
+<div class="box exer" id="rs-anytime-n3"><div class="label">Problem R1.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A first step that is too long)</span></div>
+<p class="uses">Skill: testing a hypothesis by removing it. About 8 minutes.</p>
+<p>Show that if a schedule begins with a step ⟦\alpha_0\gt2⟧, then for some 1-smooth convex quadratic ⟦f(x_1)\gt f(x_0)⟧. Then explain why this does not contradict Theorem R1.1.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Use the curvature ⟦\lambda=1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For ⟦\lambda=1⟧, ⟦x_1=(1-\alpha_0)x_0⟧ with ⟦|1-\alpha_0|\gt1⟧, so ⟦f(x_1)=(1-\alpha_0)^2f(x_0)\gt f(x_0)⟧ when ⟦x_0\ne0⟧.</p>
+<p>The theorem does not claim that the error decreases at every step. It bounds the error at time ⟦T⟧ by a constant times ⟦T^{-\vartheta}⟧. A constant larger than 1 leaves room for an increase at early times. What the theorem excludes is an increase that grows with ⟦T⟧.</p>
+<p><strong>Typical error.</strong> Reading a rate as a statement of monotone decrease.</p>
+</div></details>
+</div>
+<div class="box exer" id="rs-anytime-n4"><div class="label">Problem R1.4 <span class="stars" title="difficulty 3 of 3">★★★</span> <span class="bname">(How long may the second step be?)</span></div>
+<p class="uses">Skill: turning "every prefix, every curvature" into one inequality. About 25 minutes, scheduled as extra practice.</p>
+<p>A two-step schedule ⟦(1,\beta)⟧ with ⟦\beta\gt1⟧ is used on all quadratics ⟦\tfrac\lambda2x^2⟧ with ⟦0\lt\lambda\le1⟧. Call it <em>safe</em> if neither prefix ever increases the distance to the minimizer: ⟦|1-\lambda|\le1⟧ and ⟦|(1-\lambda)(1-\beta\lambda)|\le1⟧ for all such ⟦\lambda⟧. (a) Show that the schedule is safe exactly when ⟦\beta\le3+2\sqrt2⟧. (b) Check that ⟦3+2\sqrt2=\rho^2⟧ for ⟦\rho=1+\sqrt2⟧. (c) For small ⟦\lambda⟧, compare the progress of ⟦(1,\rho^2)⟧ with that of two unit steps.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The first condition always holds. In the second, the product can only be large in size where ⟦1-\beta\lambda⟧ is negative, that is for ⟦\lambda\gt1/\beta⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Maximize ⟦(1-\lambda)(\beta\lambda-1)⟧ over ⟦\lambda⟧. It is a parabola opening downward.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> For ⟦0\lt\lambda\le1⟧ we have ⟦0\le1-\lambda\lt1⟧, so the first prefix is safe. Where ⟦\beta\lambda\le1⟧ both factors of the second product lie in ⟦[0,1)⟧. Where ⟦\beta\lambda\gt1⟧ the size of the product is ⟦q(\lambda)=(1-\lambda)(\beta\lambda-1)⟧. Its derivative ⟦\beta+1-2\beta\lambda⟧ vanishes at ⟦\lambda^\ast=\tfrac{\beta+1}{2\beta}⟧, which lies between ⟦1/\beta⟧ and 1. There ⟦q(\lambda^\ast)=\tfrac{\beta-1}{2\beta}\cdot\tfrac{\beta-1}2=\tfrac{(\beta-1)^2}{4\beta}⟧. The schedule is safe exactly when ⟦(\beta-1)^2\le4\beta⟧, that is ⟦\beta^2-6\beta+1\le0⟧, that is ⟦\beta\le3+2\sqrt2⟧ for ⟦\beta\gt1⟧.</p>
+<p><strong>(b)</strong> ⟦(1+\sqrt2)^2=1+2\sqrt2+2=3+2\sqrt2\approx5.83⟧.</p>
+<p><strong>(c)</strong> ⟦(1-\lambda)(1-\rho^2\lambda)\approx1-(1+\rho^2)\lambda\approx1-6.83\lambda⟧, against ⟦1-2\lambda⟧ for two unit steps. The safe long step more than triples the progress in flat directions.</p>
+<p><strong>How far this goes.</strong> This is a statement about two steps and one family of quadratics. It shows why the number ⟦\rho⟧ can appear in such problems. It is not taken from the paper and proves nothing about general convex functions, where safety of a prefix cannot be checked one curvature at a time.</p>
+</div></details>
+</div>

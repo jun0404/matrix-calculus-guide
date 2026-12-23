@@ -1,0 +1,307 @@
+@@id la-schur
+@@src New module of the revised course, group 02. It teaches complex numbers, proves the fundamental theorem of algebra with the extreme value theorem of Module B5, and extends inner products, orthonormal bases and determinants to complex vectors and matrices. Then it places the sections of Module 1 that need complex eigenvalues: eigenvalues and triangular forms (Schur's theorem with its corollary) and the spectral theorem for normal matrices, with their examples, checks, drills, study notes and three problems.
+@@block
+<p class="lead">The quarter turn moves every real vector off its line, so it has no real eigenvalue, and its characteristic polynomial ⟦t^2+1⟧ has no real root. Complex numbers repair this once and for all: every polynomial has roots there, every square matrix has eigenvalues, and every square matrix can be brought to triangular form by a change to an orthonormal basis. This module teaches complex numbers from the start, proves that their polynomials always have roots, and then proves Schur's theorem and the spectral theorem for normal matrices as Module 1 states them. For a real symmetric matrix this gives a second proof of the spectral theorem of Module L3.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Compute with complex numbers in Cartesian and polar form, and solve every quadratic equation.</li>
+<li>Prove the fundamental theorem of algebra with the extreme value theorem, and factor real polynomials.</li>
+<li>Use the inner product, orthonormal bases and unitary matrices of complex coordinate space.</li>
+<li>Find complex eigenvalues and eigenvectors, prove Schur's triangular form, and read trace, determinant and polynomials of a matrix off its eigenvalues.</li>
+<li>Decide which matrices have an orthonormal basis of eigenvectors, and say where the eigenvalues of symmetric, skew-symmetric and orthogonal matrices lie.</li>
+</ul>
+</div>
+<div class="box note" id="la-schur-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need determinants and characteristic polynomials from <a class="ref" href="#la-det">Module L4</a>, the real spectral theorem from <a class="ref" href="#la-sym">Module L3</a>, orthonormal bases and Gram-Schmidt from <a class="ref" href="#br-proj">Module B3</a>, and continuity with the extreme value theorem from <a class="ref" href="#br-compact">Module B5</a>. From school, the sine and cosine with their addition formulas.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>Which numbers make every polynomial factor?</td><td>None. All items are new.</td><td>63 minutes</td></tr>
+<tr><td>2</td><td>What becomes of eigenvalues, lengths and angles over the complex numbers?</td><td>Definition 1.1, Example 1.2, Theorem 1.3, Drills 1.9, 1.10, 1.11, 1.12, 1.14, 1.16, 1.8</td><td>63 minutes</td></tr>
+<tr><td>3</td><td>Can every matrix be made triangular?</td><td>Theorem 1.4, Example 1.5, Corollary 1.6, Example 1.7, the quick check, Drills 1.13, 1.15, the study notes</td><td>65 minutes</td></tr>
+<tr><td>4</td><td>Which matrices have an orthonormal basis of eigenvectors?</td><td>Definition 1.8, Theorem 1.9, the quick check, Drills 1.18, 1.22, the study notes, Problems 1.1, 1.8</td><td>71 minutes</td></tr>
+</table></div>
+<p><strong>A correction.</strong> The study notes of the section on triangular forms showed two asterisks around a phrase instead of bold type. The asterisks are replaced by bold type, and nothing else changes. The change is recorded in the list of corrections.</p>
+<p><strong>Notation.</strong> Module 1 calls the quarter turn ⟦R⟧. Module L3 called it ⟦T⟧ to keep ⟦R_A⟧ for the Rayleigh quotient. Both names appear below, for the same matrix. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=la-schur-s1
+@@title Session 1. Which numbers make every polynomial factor?
+<h3 id="la-schur-s1">Session 1. Which numbers make every polynomial factor?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 17, practice 28, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Corollary B5.16, the existence of a minimizer for a continuous function that grows at infinity. Then recall the addition formulas for ⟦\cos(\alpha+\beta)⟧ and ⟦\sin(\alpha+\beta)⟧.</p>
+<p><strong>A question to answer first.</strong> The equation ⟦t^2+1=0⟧ has no real solution. Suppose a number ⟦i⟧ with ⟦i^2=-1⟧ is added, together with all the numbers ⟦a+bi⟧. Predict: will the cubic equation ⟦t^3=i⟧ then have a solution, or will yet another new number be needed? And ⟦t^5-t+1=0⟧?</p>
+<p>No new numbers are ever needed. Every polynomial equation with complex coefficients has a complex solution: that is the fundamental theorem of algebra, proved in this session. For ⟦t^3=i⟧ the polar form below gives three solutions at once, among them ⟦-i⟧, since ⟦(-i)^3=-i^3=-(i^2)\,i=i⟧.</p>
+<div class="box def" id="la-schur-def-c"><div class="label">Definition L5.1 <span class="bname">(Complex numbers)</span></div>
+<p>A <strong>complex number</strong> is an expression ⟦z=a+bi⟧ with real numbers ⟦a=\operatorname{Re}z⟧ and ⟦b=\operatorname{Im}z⟧, the real and the imaginary part. They form the set ⟦\C⟧, and ⟦a+bi⟧ is identified with the point ⟦(a,b)⟧ of the plane. Addition and multiplication follow the usual rules of algebra together with ⟦i^2=-1⟧:</p>
+⟪\begin{aligned}(a+bi)+(c+di)&=(a+c)+(b+d)i,\\(a+bi)(c+di)&=(ac-bd)+(ad+bc)i.\end{aligned}⟫
+<p>The <strong>conjugate</strong> of ⟦z=a+bi⟧ is ⟦\bar z=a-bi⟧, and its <strong>modulus</strong> is ⟦|z|=\sqrt{a^2+b^2}⟧, the length of ⟦(a,b)⟧. Real numbers are the complex numbers with ⟦b=0⟧.</p>
+</div>
+<div class="box thm" id="la-schur-lem-conj"><div class="label">Lemma L5.2 <span class="bname">(Rules for conjugates and moduli)</span></div>
+<p>For all ⟦z,w\in\C⟧:</p>
+<ol>
+<li>⟦\overline{z+w}=\bar z+\bar w⟧ and ⟦\overline{zw}=\bar z\,\bar w⟧.</li>
+<li>⟦z\bar z=|z|^2⟧, a real number at least 0, and 0 only for ⟦z=0⟧.</li>
+<li>If ⟦z\ne0⟧, then ⟦z⟧ has the inverse ⟦1/z=\bar z/|z|^2⟧.</li>
+<li>⟦|zw|=|z|\,|w|⟧ and ⟦|z+w|\le|z|+|w|⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Write ⟦z=a+bi⟧ and ⟦w=c+di⟧. Part 1: the conjugate of ⟦zw=(ac-bd)+(ad+bc)i⟧ is ⟦(ac-bd)-(ad+bc)i⟧, which is ⟦(a-bi)(c-di)⟧ multiplied out, and sums are clear. Part 2: ⟦(a+bi)(a-bi)=a^2+b^2⟧. Part 3: ⟦z\cdot\bar z/|z|^2=1⟧ by part 2. Part 4: by parts 1 and 2, ⟦|zw|^2=zw\,\bar z\bar w=|z|^2|w|^2⟧. The modulus is the length of the point ⟦(a,b)⟧ and addition is addition of points, so the triangle inequality is Theorem B3.3. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="la-schur-prop-polar"><div class="label">Proposition L5.3 <span class="bname">(Polar form and roots)</span></div>
+<p>Write ⟦e^{i\theta}=\cos\theta+i\sin\theta⟧ for a real number ⟦\theta⟧.</p>
+<ol>
+<li>Every ⟦z\ne0⟧ can be written ⟦z=r\,e^{i\theta}⟧ with ⟦r=|z|>0⟧ and an angle ⟦\theta⟧.</li>
+<li>⟦e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}⟧: multiplying complex numbers multiplies the moduli and adds the angles. So ⟦(re^{i\theta})^k=r^ke^{ik\theta}⟧.</li>
+<li>For ⟦k\ge1⟧ every ⟦w=se^{i\varphi}\ne0⟧ has the ⟦k⟧ different ⟦k⟧-th roots ⟦z=s^{1/k}e^{i(\varphi+2\pi j)/k}⟧, ⟦j=0,\dots,k-1⟧, that is, solutions of ⟦z^k=w⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Part 1: the point ⟦(a,b)/r⟧ lies on the unit circle, so it is ⟦(\cos\theta,\sin\theta)⟧ for some angle ⟦\theta⟧. Part 2: by Definition L5.1,</p>
+⟪\begin{aligned}e^{i\alpha}e^{i\beta}&=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)\\&\quad+i(\cos\alpha\sin\beta+\sin\alpha\cos\beta)\\&=\cos(\alpha+\beta)+i\sin(\alpha+\beta),\end{aligned}⟫
+<p>by the addition formulas, and induction on ⟦k⟧ gives the powers. Part 3: by part 2, ⟦z^k=s\,e^{i(\varphi+2\pi j)}=w⟧, because sine and cosine have the period ⟦2\pi⟧. The angles ⟦(\varphi+2\pi j)/k⟧ for ⟦j=0,\dots,k-1⟧ differ by less than ⟦2\pi⟧, so they give ⟦k⟧ different points of the circle of radius ⟦s^{1/k}⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Quadratic equations.</strong> For ⟦t^2+pt+q=0⟧ with complex ⟦p,q⟧, completing the square gives ⟦(t+\tfrac p2)^2=\tfrac{p^2}4-q⟧. By part 3 the right side has a square root ⟦s⟧ (two of them, ⟦\pm s⟧, unless it is 0), and the roots are ⟦-\tfrac p2\pm s⟧. With real coefficients and a negative discriminant ⟦\Delta=p^2-4q⟧, the roots are ⟦-\tfrac p2\pm\tfrac i2\sqrt{-\Delta}⟧, a pair of conjugates. For ⟦t^2+1⟧ they are ⟦\pm i⟧.</p>
+<p><strong>The decisive idea for every degree.</strong> The function ⟦z\mapsto|p(z)|⟧ grows at infinity, so it has a smallest value somewhere (Corollary B5.16). At a point where ⟦p⟧ is not 0, the polar form always finds a direction in which ⟦|p|⟧ gets smaller. So at the smallest value, ⟦p⟧ must be 0.</p>
+<div class="box thm" id="la-schur-thm-fta"><div class="label">Theorem L5.4 <span class="bname">(Fundamental theorem of algebra)</span></div>
+<p>Every polynomial ⟦p(t)=c_nt^n+\dots+c_1t+c_0⟧ with complex coefficients, degree ⟦n\ge1⟧ and ⟦c_n\ne0⟧ has a complex root. Consequently it factors as</p>
+⟪p(t)=c_n(t-z_1)(t-z_2)\cdots(t-z_n)⟫
+<p>with complex numbers ⟦z_1,\dots,z_n⟧, its roots listed with multiplicity, and this list is unique up to order.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>A smallest value exists.</strong> Identify ⟦z=x+iy⟧ with ⟦(x,y)\in\R^2⟧. The real and imaginary parts of ⟦p(x+iy)⟧ are polynomials in ⟦x⟧ and ⟦y⟧, so ⟦f(x,y)=|p(x+iy)|⟧, the square root of the sum of their squares, is continuous (Propositions B5.12 and B5.13). For ⟦|z|\ge1⟧, part 4 of Lemma L5.2 gives</p>
+⟪\begin{aligned}|p(z)|&\ge|c_n|\,|z|^n-\sum_{k<n}|c_k|\,|z|^k\\&\ge|z|^{n-1}\Big(|c_n|\,|z|-\sum_{k<n}|c_k|\Big),\end{aligned}⟫
+<p>which exceeds ⟦|p(0)|=|c_0|⟧ as soon as ⟦|z|⟧ is large enough. By Corollary B5.16, ⟦f⟧ has a minimizer ⟦z_0⟧.</p>
+<p><strong>At the minimizer, ⟦p(z_0)=0⟧.</strong> Suppose not. Expanding ⟦p(z_0+w)⟧ in powers of ⟦w⟧ gives ⟦p(z_0+w)=p(z_0)+b_kw^k+b_{k+1}w^{k+1}+\dots+b_nw^n⟧, where ⟦b_k⟧ is the first coefficient after the constant that is not 0, which exists because ⟦b_n=c_n\ne0⟧. By Proposition L5.3 there is ⟦u⟧ with ⟦u^k=-p(z_0)/b_k⟧. For a number ⟦0<\varepsilon<1⟧ put ⟦w=\varepsilon u⟧. Then ⟦p(z_0)+b_kw^k=p(z_0)(1-\varepsilon^k)⟧, and the remaining terms have modulus at most ⟦C\varepsilon^{k+1}⟧ with ⟦C=\sum_{j>k}|b_j|\,|u|^j⟧. So</p>
+⟪\begin{aligned}|p(z_0+\varepsilon u)|&\le|p(z_0)|\,(1-\varepsilon^k)+C\varepsilon^{k+1}\\&=|p(z_0)|-\varepsilon^k\big(|p(z_0)|-C\varepsilon\big),\end{aligned}⟫
+<p>which is smaller than ⟦|p(z_0)|⟧ once ⟦\varepsilon<|p(z_0)|/C⟧ (any small ⟦\varepsilon⟧ if ⟦C=0⟧). This contradicts the choice of ⟦z_0⟧.</p>
+<p><strong>The factorization.</strong> If ⟦p(z_1)=0⟧, then ⟦p(t)=p(t)-p(z_1)=\sum_kc_k(t^k-z_1^k)⟧, and each ⟦t^k-z_1^k=(t-z_1)(t^{k-1}+t^{k-2}z_1+\dots+z_1^{k-1})⟧. So ⟦p(t)=(t-z_1)q(t)⟧ with ⟦q⟧ of degree ⟦n-1⟧ and leading coefficient ⟦c_n⟧, and induction on ⟦n⟧ finishes. Uniqueness: a root ⟦z⟧ of the product makes one factor 0, so it is one of the ⟦z_i⟧. Cancel the factor ⟦t-z⟧ from two factorizations (a product of polynomials is 0 only if one factor is 0) and use induction. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="la-schur-ex-cube"><div class="label">Worked example <span class="bname">(the three cube roots of i, and a real cubic)</span></div>
+<p>⟦i=e^{i\pi/2}⟧, so the cube roots are ⟦e^{i\pi/6}⟧, ⟦e^{i5\pi/6}⟧ and ⟦e^{i3\pi/2}=-i⟧ by Proposition L5.3, that is ⟦\pm\tfrac{\sqrt3}2+\tfrac i2⟧ and ⟦-i⟧. They sit at equal angles on the unit circle and add up to 0, as the coefficient of ⟦t^2⟧ in ⟦t^3-i⟧ says.</p>
+<p>The real cubic ⟦t^3-1⟧ has the root 1, and ⟦t^3-1=(t-1)(t^2+t+1)⟧. The quadratic factor has the discriminant ⟦-3⟧ and the conjugate roots ⟦-\tfrac12\pm\tfrac{\sqrt3}2i⟧.</p>
+</div>
+<figure class="fig" style="max-width:300px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 240 230" role="img" aria-label="The unit circle in the complex plane with the number i at the top, and the three cube roots of i: at the angles 30 degrees, 150 degrees and 270 degrees. The three roots form an equilateral triangle">
+<line x1="20" y1="115" x2="220" y2="115" class="ln-muted" stroke-width="1"></line>
+<line x1="120" y1="215" x2="120" y2="15" class="ln-muted" stroke-width="1"></line>
+<circle cx="120" cy="115" r="80" class="ln-a" stroke-width="1.6"></circle>
+<polygon points="189.3,75 50.7,75 120,195" class="ln-b" stroke-width="1.2" stroke-dasharray="4 3"></polygon>
+<circle cx="120" cy="35" r="4" style="fill:var(--text)"></circle>
+<circle cx="189.3" cy="75" r="4.5" class="fill-b"></circle>
+<circle cx="50.7" cy="75" r="4.5" class="fill-b"></circle>
+<circle cx="120" cy="195" r="4.5" class="fill-b"></circle>
+<text x="127" y="30" font-size="11">i</text>
+<text x="196" y="74" font-size="11">e<tspan dy="-5" font-size="8">i&#960;/6</tspan></text>
+<text x="44" y="74" font-size="11" text-anchor="end">e<tspan dy="-5" font-size="8">5i&#960;/6</tspan></text>
+<text x="128" y="210" font-size="10.5">-i</text>
+<text x="214" y="128" font-size="10" class="muted" text-anchor="end">1</text>
+</svg>
+<figcaption>The cube roots of ⟦i⟧ (orange) lie on the unit circle at the angles ⟦30^\circ⟧, ⟦150^\circ⟧ and ⟦270^\circ⟧, a third of a turn apart. Cubing triples each angle, and all three land on ⟦i⟧ at ⟦90^\circ⟧.</figcaption>
+</figure>
+<div class="box thm" id="la-schur-cor-real"><div class="label">Corollary L5.5 <span class="bname">(Real polynomials)</span></div>
+<p>If all coefficients of ⟦p⟧ are real and ⟦p(z)=0⟧, then ⟦p(\bar z)=0⟧, with the same multiplicity. So the roots that are not real come in conjugate pairs, and a real polynomial of odd degree has a real root.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By Lemma L5.2, ⟦\overline{p(z)}=\sum_k\bar c_k\bar z^k=\sum_kc_k\bar z^k=p(\bar z)⟧. So conjugating the factorization of Theorem L5.4 gives another factorization of ⟦p⟧, with the roots ⟦\bar z_i⟧, and by uniqueness it lists the same roots with the same multiplicities. Then ⟦z⟧ and ⟦\bar z⟧ appear equally often, and the non-real roots pair up. For odd ⟦n⟧ they cannot fill all ⟦n⟧ places. <span class="qed">∎</span></p>
+</div>
+<div class="qc"><p><strong>Retrieval question.</strong> Find the modulus and an angle of ⟦z=1+i⟧, compute ⟦z^8⟧ with the polar form, and name the conjugate pair of roots of ⟦t^2-2t+2⟧.</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦|z|=\sqrt2⟧ and ⟦\theta=\pi/4⟧, so ⟦z^8=(\sqrt2)^8e^{i2\pi}=16⟧. The roots of ⟦t^2-2t+2=(t-1)^2+1⟧ are ⟦1\pm i⟧.</p></div></details></div>
+<h4 class="drillh" id="la-schur-s1-practice">Independent practice, about 25 minutes</h4>
+<p class="uses">Order: arithmetic, the polar form at work, a proof about conjugate pairs, then rotations of the plane as complex numbers.</p>
+<div class="box exer" id="la-schur-p1"><div class="label">Problem L5.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Complex arithmetic)</span></div>
+<p class="uses">Skill: Definition L5.1 and Lemma L5.2 with numbers. About 5 minutes.</p>
+<p>For ⟦z=3+4i⟧ and ⟦w=1-2i⟧ compute ⟦z+w⟧, ⟦zw⟧, ⟦\bar z⟧, ⟦|z|⟧, ⟦1/z⟧ and ⟦z/w⟧. Check ⟦|zw|=|z|\,|w|⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦z+w=4+2i⟧. ⟦zw=3-6i+4i-8i^2=11-2i⟧. ⟦\bar z=3-4i⟧, ⟦|z|=5⟧, ⟦1/z=(3-4i)/25⟧. ⟦z/w=z\bar w/|w|^2=(3+4i)(1+2i)/5=(3+6i+4i-8)/5=-1+2i⟧. Check: ⟦|zw|=\sqrt{121+4}=\sqrt{125}=5\sqrt5=|z|\,|w|⟧.</p>
+<p><strong>A typical error.</strong> Dividing by ⟦w⟧ entry by entry. Multiply by ⟦\bar w⟧ on top and bottom instead, which makes the denominator real.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p2"><div class="label">Problem L5.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Roots of unity)</span></div>
+<p class="uses">Skill: Proposition L5.3 for the equation ⟦z^n=1⟧. About 7 minutes.</p>
+<p>(a) Find all solutions of ⟦z^4=1⟧ and of ⟦z^6=1⟧, and mark them on the unit circle. (b) For ⟦n\ge2⟧ and ⟦\omega=e^{2\pi i/n}⟧, prove that ⟦1+\omega+\omega^2+\dots+\omega^{n-1}=0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b), multiply the sum by ⟦\omega-1⟧, or use Lemma B4.17 on finite geometric sums.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦z^4=1⟧: ⟦1,i,-1,-i⟧. ⟦z^6=1⟧: ⟦e^{2\pi ij/6}⟧ for ⟦j=0,\dots,5⟧, that is ⟦\pm1⟧ and ⟦\pm\tfrac12\pm\tfrac{\sqrt3}2i⟧, the corners of a regular hexagon.</p>
+<p>(b) ⟦(\omega-1)(1+\omega+\dots+\omega^{n-1})=\omega^n-1=0⟧, because the products telescope. And ⟦\omega\ne1⟧ since its angle ⟦2\pi/n⟧ lies strictly between 0 and ⟦2\pi⟧. So the sum is 0.</p>
+<p><strong>Where this returns.</strong> Sums of powers of ⟦\omega⟧ are the entries of products of the discrete Fourier transform matrix ⟦(\omega^{jk})⟧ with its conjugate. This identity is why that matrix, divided by ⟦\sqrt n⟧, is unitary in the sense of Session 2.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p3"><div class="label">Problem L5.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(When are the roots real?)</span></div>
+<p class="uses">Skill: Corollary L5.5, with a counterexample for complex coefficients. About 6 minutes.</p>
+<p>(a) Show that ⟦t^3-3t+1⟧ has three real roots, using only the signs of its values at ⟦t=-2,0,1,2⟧. (b) Find a polynomial with complex coefficients that has the root ⟦i⟧ but not the root ⟦-i⟧. Which step of Corollary L5.5 fails?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The values are ⟦-1,1,-1,3⟧. By the intermediate value theorem there are roots in ⟦(-2,0)⟧, ⟦(0,1)⟧ and ⟦(1,2)⟧. A cubic has at most three roots, so these are all of them, and all are real.</p>
+<p>(b) ⟦p(t)=t-i⟧. The proof used ⟦\bar c_k=c_k⟧, which fails for ⟦c_0=-i⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p4"><div class="label">Problem L5.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Rotations as complex numbers)</span></div>
+<p class="uses">Skill: reading multiplication by ⟦e^{i\theta}⟧ as a rotation matrix. About 7 minutes.</p>
+<p>Identify ⟦x+iy⟧ with ⟦(x,y)⟧. (a) Show that multiplication by ⟦e^{i\theta}⟧ sends ⟦(x,y)⟧ to ⟦G_\theta(x,y)⟧, where ⟦G_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}⟧. (b) Deduce ⟦G_\alpha G_\beta=G_{\alpha+\beta}⟧ without multiplying matrices. (c) Find the characteristic polynomial of ⟦G_\theta⟧ and its complex roots.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦(\cos\theta+i\sin\theta)(x+iy)=(x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta)⟧, which is ⟦G_\theta(x,y)⟧.</p>
+<p>(b) Multiplying by ⟦e^{i\beta}⟧ and then by ⟦e^{i\alpha}⟧ is multiplying by ⟦e^{i(\alpha+\beta)}⟧ (Proposition L5.3), and both sides are the matrices of these maps.</p>
+<p>(c) ⟦t^2-2\cos\theta\,t+1⟧, with the discriminant ⟦4\cos^2\theta-4=-4\sin^2\theta⟧ and the roots ⟦\cos\theta\pm i\sin\theta=e^{\pm i\theta}⟧. They are real only for ⟦\sin\theta=0⟧, that is for ⟦G_\theta=\pm I⟧.</p>
+<p><strong>Where this returns.</strong> The eigenvalues of every orthogonal matrix have modulus 1, as Session 4 proves, and the rotations show both kinds: ⟦\pm1⟧ and conjugate pairs ⟦e^{\pm i\theta}⟧.</p>
+</div></details>
+</div>
+
+@@block i=la-schur-s2
+@@title Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?
+<h3 id="la-schur-s2">Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?</h3>
+<p class="uses">Session plan, 63 minutes: recall 5, two predictions 6, reading 6, worked examples and proofs 10, practice 31, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem L5.4 and Lemma L5.2, parts 1 and 2. Then recall Theorem B3.7: every list of independent vectors of ⟦\R^n⟧ gives an orthonormal list with the same spans.</p>
+<p><strong>A question to answer first.</strong> In ⟦\R^n⟧ the length of ⟦v⟧ is ⟦\sqrt{v^Tv}⟧. Try the same formula for ⟦v=(1,i)\in\C^2⟧. What goes wrong, and how would you repair it?</p>
+<p>⟦v^Tv=1+i^2=0⟧, so a vector other than 0 would get length 0. The repair conjugates one factor: ⟦\bar v^Tv=|1|^2+|i|^2=2⟧, so ⟦v⟧ has length ⟦\sqrt2⟧. With this one change, lengths, orthogonality and orthonormal bases work in ⟦\C^n⟧ as they do in ⟦\R^n⟧.</p>
+<p><strong>Complex matrices.</strong> Vectors in ⟦\C^n⟧ and matrices in ⟦\C^{m\times n}⟧ add and multiply as real ones do. The results of Modules B2, L1 and L4 hold for them with the same proofs, because those proofs use only addition, multiplication and division of numbers: span, independence, dimension, rank, elimination, inverses, null spaces, determinants and characteristic polynomials. What changes is everything that uses lengths, angles or the order of real numbers, and the next definition repairs that part.</p>
+<div class="box def" id="la-schur-def-herm"><div class="label">Definition L5.6 <span class="bname">(Conjugate transpose, inner product, unitary matrix)</span></div>
+<p>The <strong>conjugate transpose</strong> of ⟦A\in\C^{m\times n}⟧ is ⟦A^*=\bar A^T⟧: transpose and conjugate every entry. The <strong>inner product</strong> of ⟦u,v\in\C^n⟧ is ⟦u^*v=\sum_i\bar u_iv_i⟧, and the <strong>length</strong> is ⟦\norm v=\sqrt{v^*v}⟧. Vectors with ⟦u^*v=0⟧ are <strong>orthogonal</strong>, and a list is <strong>orthonormal</strong> when its vectors have length 1 and are pairwise orthogonal. A square matrix ⟦U⟧ with ⟦U^*U=I⟧ is <strong>unitary</strong>. For real vectors and matrices these are ⟦A^T⟧, ⟦u^Tv⟧ and orthogonal matrices.</p>
+</div>
+<div class="box thm" id="la-schur-lem-herm"><div class="label">Lemma L5.7 <span class="bname">(Rules of the complex inner product)</span></div>
+<ol>
+<li>⟦(AB)^*=B^*A^*⟧, ⟦(A^*)^*=A⟧, and ⟦(Au)^*v=u^*(A^*v)⟧.</li>
+<li>⟦u^*v=\overline{v^*u}⟧. The inner product is linear in ⟦v⟧, and ⟦(cu)^*v=\bar c\,u^*v⟧.</li>
+<li>⟦v^*v=\sum_i|v_i|^2⟧ is real and at least 0, and it is 0 only for ⟦v=0⟧.</li>
+<li>Orthogonal vectors other than 0 are independent, and in an orthonormal list ⟦q_1,\dots,q_k⟧ the weights of ⟦x=\sum_jc_jq_j⟧ are ⟦c_j=q_j^*x⟧.</li>
+<li>Every orthonormal list in ⟦\C^n⟧ extends to an orthonormal basis, and the matrix with that basis as columns is unitary. A unitary ⟦U⟧ has ⟦UU^*=I⟧, and products of unitary matrices are unitary.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Part 1: ⟦(AB)^T=B^TA^T⟧, and conjugating a product conjugates each factor (Lemma L5.2). Then ⟦(Au)^*v=u^*A^*v⟧. Part 2: ⟦\overline{v^*u}=\sum_iv_i\bar u_i=u^*v⟧, and the other rules follow from the formula. Part 3: ⟦\bar v_iv_i=|v_i|^2⟧. Part 4: as in Proposition B3.5, multiply ⟦\sum_jc_jq_j⟧ from the left by ⟦q_i^*⟧. All terms with ⟦j\ne i⟧ vanish, and the term ⟦j=i⟧ is ⟦c_i⟧. For a combination equal to 0 this gives ⟦c_i=0⟧.</p>
+<p>Part 5: let ⟦q_1,\dots,q_k⟧ be orthonormal. The list ⟦q_1,\dots,q_k,e_1,\dots,e_n⟧ spans ⟦\C^n⟧. Go through it from the left and drop every vector that is a combination of the vectors kept before it. What is kept still spans, and it is independent: in a combination equal to 0, the last kept vector with a weight other than 0 would be a combination of earlier ones. No ⟦q_i⟧ is dropped, by part 4. So this is a basis that starts with ⟦q_1,\dots,q_k⟧. Then run the Gram-Schmidt step of Theorem B3.7 with ⟦q_i^*⟧ in place of ⟦q_i^T⟧: for the next basis vector ⟦a⟧, the vector ⟦r=a-\sum_i(q_i^*a)\,q_i⟧ has ⟦q_j^*r=q_j^*a-q_j^*a=0⟧, it is not 0 because ⟦a⟧ is not in the span of the ⟦q_i⟧, and ⟦r/\norm r⟧ is the next vector. The first ⟦k⟧ vectors stay as they are. With these columns ⟦U^*U=I⟧, because its entries are the inner products ⟦q_i^*q_j⟧. Then ⟦U^*⟧ is the inverse of ⟦U⟧ (Corollary L1.14 over ⟦\C⟧), so ⟦UU^*=I⟧, and ⟦(UV)^*UV=V^*U^*UV=I⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Eigenvalues over the complex numbers.</strong> The definition of Module 1 allows complex eigenvalues and eigenvectors. For a real symmetric matrix it gives nothing new: Session 4 shows that its eigenvalues are real. For the quarter turn it gives two eigenvalues where Module L3 found none.</p>
+{{UNIT:lsp-def-eig}}
+{{UNIT:lsp-ex-eig2}}
+<p>Example 1.2 points ahead to Corollary 1.6, in Session 3. Theorem 1.3 below is part 3 of Theorem L4.14, stated over ⟦\C⟧, with the comparison of traces through the cyclic property as a second argument.</p>
+{{UNIT:lsp-thm-sim+proof}}
+<p><strong>Real matrices.</strong> The characteristic polynomial of a real matrix has real coefficients, so by Corollary L5.5 its non-real eigenvalues come in conjugate pairs. The eigenvectors pair up as well: if ⟦Av=\lambda v⟧ with real ⟦A⟧, conjugating gives ⟦A\bar v=\bar\lambda\bar v⟧. For the quarter turn, ⟦(1,-i)⟧ and ⟦(1,i)⟧ in Example 1.2 are such a pair. A real matrix of odd size always has a real eigenvalue.</p>
+<p><strong>A second question.</strong> The complex matrix ⟦A=\begin{pmatrix}1&i\\i&1\end{pmatrix}⟧ equals its transpose. Predict whether its eigenvalues are real, as for real symmetric matrices.</p>
+<p>They are not: ⟦\det(tI-A)=(t-1)^2-i^2=(t-1)^2+1⟧, with the roots ⟦1\pm i⟧. Over ⟦\C⟧ the useful condition is ⟦A^*=A⟧, which conjugates as well as transposes, and this ⟦A⟧ has ⟦A^*=\begin{pmatrix}1&-i\\-i&1\end{pmatrix}\ne A⟧. Session 4 proves that matrices with ⟦A^*=A⟧ have real eigenvalues.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Compute the length of ⟦v=(1+i,\,2)⟧ and the inner product ⟦u^*v⟧ for ⟦u=(i,1)⟧. Is ⟦u⟧ orthogonal to ⟦(1,i)⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\norm v^2=|1+i|^2+4=6⟧, so ⟦\norm v=\sqrt6⟧. ⟦u^*v=\bar i(1+i)+2=-i(1+i)+2=-i+1+2=3-i⟧. And ⟦u^*(1,i)=-i\cdot1+1\cdot i=0⟧: yes, they are orthogonal.</p></div></details></div>
+<h4 class="drillh" id="la-schur-s2-practice">Independent practice, about 29 minutes</h4>
+<p class="uses">Order: seven drills on eigenvalues of non-symmetric matrices from Module 1, then complex eigenvectors of a real matrix, then a unitary matrix.</p>
+{{UNIT:lsp-eig-dr1}}
+{{UNIT:lsp-eig-dr2}}
+{{UNIT:lsp-eig-dr3}}
+{{UNIT:lsp-eig-dr4}}
+{{UNIT:lsp-eig-dr6}}
+{{UNIT:lsp-eig-dr8}}
+{{UNIT:lsp-map-dr8}}
+<div class="box exer" id="la-schur-p5"><div class="label">Problem L5.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Complex eigenvectors of a real matrix)</span></div>
+<p class="uses">Skill: eigenvalues and eigenvectors in ⟦\C⟧, and the conjugate pair. About 8 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}1&-2\\1&3\end{pmatrix}⟧. (a) Find the characteristic polynomial and the eigenvalues. (b) Find an eigenvector for each eigenvalue, and check that one is the conjugate of the other. (c) Are the two eigenvectors orthogonal in ⟦\C^2⟧?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦p(t)=t^2-4t+5⟧, with the discriminant ⟦-4⟧ and the roots ⟦2\pm i⟧.</p>
+<p>(b) For ⟦\lambda=2+i⟧, ⟦A-\lambda I=\begin{pmatrix}-1-i&-2\\1&1-i\end{pmatrix}⟧. Its second row gives ⟦v_1=-(1-i)v_2⟧, so ⟦v=(-1+i,\,1)⟧. Check the first row: ⟦(-1-i)(-1+i)-2=(1+1)-2=0⟧. For ⟦2-i⟧ take ⟦\bar v=(-1-i,\,1)⟧.</p>
+<p>(c) ⟦v^*\bar v=\overline{(-1+i)}(-1-i)+1=(-1-i)^2+1=2i+1\ne0⟧. Not orthogonal. Session 4 explains why: ⟦A⟧ is not normal.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p6"><div class="label">Problem L5.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A unitary matrix)</span></div>
+<p class="uses">Skill: Definition L5.6 and Lemma L5.7 with numbers. About 6 minutes.</p>
+<p>Let ⟦U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}⟧. (a) Check that ⟦U^*U=I⟧. (b) Check that ⟦\norm{Ux}=\norm x⟧ for ⟦x=(1,1)⟧. (c) Prove that ⟦\norm{Ux}=\norm x⟧ for every unitary ⟦U⟧ and every ⟦x⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦U^*=\tfrac1{\sqrt2}\begin{pmatrix}1&-i\\1&i\end{pmatrix}⟧, and ⟦U^*U=\tfrac12\begin{pmatrix}1+1&1-1\\1-1&1+1\end{pmatrix}=I⟧, using ⟦(-i)(i)=1⟧ and ⟦(-i)(-i)=-1⟧.</p>
+<p>(b) ⟦Ux=\tfrac1{\sqrt2}(2,0)⟧, of length ⟦\sqrt2=\norm x⟧.</p>
+<p>(c) ⟦\norm{Ux}^2=(Ux)^*Ux=x^*U^*Ux=x^*x⟧ by Lemma L5.7.</p>
+</div></details>
+</div>
+
+@@block i=la-schur-s3
+@@title Session 3. Can every matrix be made triangular?
+<h3 id="la-schur-s3">Session 3. Can every matrix be made triangular?</h3>
+<p class="uses">Session plan, 65 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 12, practice 34, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Theorem 1.3 and part 5 of Lemma L5.7. Why does every complex square matrix have at least one eigenvalue? Then recall how the proof of Theorem L3.5 split off one eigenvector at a time.</p>
+<p><strong>A question to answer first.</strong> The matrix ⟦A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}⟧ has the single eigenvalue 2, and its eigenvectors are the multiples of ⟦(1,-1)⟧. Can a change to an orthonormal basis make ⟦A⟧ diagonal? Can it make ⟦A⟧ triangular?</p>
+<p>Diagonal is impossible: the diagonal would be ⟦\diag(2,2)=2I⟧, and ⟦U^*AU=2I⟧ gives ⟦A=U(2I)U^*=2I⟧, which is false. Triangular is possible, and Example 1.5 does it. The proof of Theorem L3.5 split off one eigenvector and continued on its orthogonal complement. For a matrix that is not symmetric the complement is not mapped into itself, so entries remain in the first row: the result is triangular instead of diagonal. That is Schur's theorem.</p>
+{{UNIT:lsp-thm-schur+proof}}
+<p><strong>Two steps of the proof, in the terms of this course.</strong> The unitary ⟦U_1=[u_1\ W]⟧ exists by part 5 of Lemma L5.7. The equation ⟦p_A(t)=(t-\lambda_1)\,p_{A_1}(t)⟧ holds because ⟦U_1^*AU_1⟧ has the same characteristic polynomial as ⟦A⟧ (Theorem 1.3) and is block triangular (Proposition L4.11, over ⟦\C⟧).</p>
+{{UNIT:lsp-ex-schur2}}
+{{UNIT:lsp-cor-poly+proof}}
+<p><strong>Two facts the proof uses.</strong> Entry ⟦(i,i)⟧ of a product ⟦ST⟧ of upper triangular matrices is ⟦\sum_ks_{ik}t_{ki}⟧, and only ⟦k=i⟧ can contribute, since ⟦s_{ik}=0⟧ for ⟦k<i⟧ and ⟦t_{ki}=0⟧ for ⟦k>i⟧. The same count shows that the product is upper triangular. The inverse of an upper triangular matrix with nonzero diagonal is upper triangular: by Theorem L4.10 it is the adjugate divided by the determinant, and the cofactors below the diagonal are determinants of triangular matrices with a zero on the diagonal.</p>
+{{UNIT:lsp-ex-nil}}
+{{UNIT:lsp-eig~qc1}}
+<div class="qc"><p><strong>Retrieval question.</strong> A ⟦2\times2⟧ matrix has the eigenvalues ⟦i⟧ and ⟦-i⟧. What are ⟦\tr A⟧, ⟦\det A⟧ and the eigenvalues of ⟦A^2⟧? Must ⟦A^2=-I⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\tr A=0⟧ and ⟦\det A=-i\cdot i=1⟧. The eigenvalues of ⟦A^2⟧ are ⟦i^2=-1⟧ twice (Corollary 1.6). Yes: ⟦A⟧ has two different eigenvalues, so its two eigenvectors form a basis (Problem L5.8 shows why), and ⟦A^2+I⟧ sends both to 0.</p></div></details></div>
+<h4 class="drillh" id="la-schur-s3-practice">Independent practice, about 30 minutes</h4>
+<p class="uses">Order: two drills from Module 1, a Schur form by hand, a proof that every matrix satisfies its characteristic polynomial, then a linear recurrence whose matrix is not normal. The study notes of the section close the session.</p>
+{{UNIT:lsp-eig-dr5}}
+{{UNIT:lsp-eig-dr7}}
+<div class="box exer" id="la-schur-p7"><div class="label">Problem L5.7 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A Schur form by hand)</span></div>
+<p class="uses">Skill: the steps of Theorem 1.4 for a ⟦2\times2⟧ matrix with real eigenvalues. About 6 minutes.</p>
+<p>Let ⟦A=\begin{pmatrix}4&1\\2&3\end{pmatrix}⟧, the matrix of Drill 1.11. Take the unit eigenvector ⟦u_1=\tfrac1{\sqrt2}(1,1)⟧ for the eigenvalue 5, complete it with ⟦w=\tfrac1{\sqrt2}(1,-1)⟧, and compute ⟦U^TAU⟧ for ⟦U=[u_1\ w]⟧.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦Au_1=5u_1⟧ and ⟦Aw=\tfrac1{\sqrt2}(3,-1)⟧. So ⟦u_1^TAu_1=5⟧, ⟦w^TAu_1=0⟧, ⟦u_1^TAw=\tfrac12(3-1)=1⟧ and ⟦w^TAw=\tfrac12(3+1)=2⟧:</p>
+⟪U^TAU=\begin{pmatrix}5&1\\0&2\end{pmatrix}.⟫
+<p><strong>Check.</strong> The trace ⟦7⟧ and the determinant ⟦10⟧ agree with those of ⟦A⟧. The entry 1 above the diagonal is not 0 because the eigenvectors ⟦(1,1)⟧ and ⟦(1,-2)⟧ of ⟦A⟧ are not orthogonal.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p8"><div class="label">Problem L5.8 <span class="stars" title="difficulty 3 of 3">★★★</span> <span class="bname">(Every matrix satisfies its characteristic polynomial)</span></div>
+<p class="uses">Skill: an independent proof with Schur's theorem. About 12 minutes.</p>
+<p>Let ⟦A\in\C^{n\times n}⟧ have the characteristic polynomial ⟦p_A(t)=(t-\lambda_1)\cdots(t-\lambda_n)⟧, with the eigenvalues in the order of a Schur form ⟦T=U^*AU⟧. (a) Show that ⟦p_A(A)=U\,p_A(T)\,U^*⟧. (b) Prove by induction on ⟦k⟧ that ⟦(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_kI)⟧ sends each of ⟦e_1,\dots,e_k⟧ to 0. (c) Conclude that ⟦p_A(A)=0⟧ (the Cayley-Hamilton theorem). (d) Prove that eigenvectors for different eigenvalues are independent, so that a matrix with ⟦n⟧ different eigenvalues has a basis of eigenvectors.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦T-\lambda_kI⟧ is upper triangular with 0 in position ⟦(k,k)⟧, so it sends ⟦e_k⟧ into the span of ⟦e_1,\dots,e_{k-1}⟧, and it sends that span into itself.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d): if the eigenvectors ⟦v_1,\dots,v_m⟧ for different eigenvalues were dependent, take a shortest combination equal to 0 and apply ⟦A-\lambda_1I⟧ to it.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦A=UTU^*⟧ and ⟦U^*U=I⟧, so ⟦A-\lambda I=U(T-\lambda I)U^*⟧ and the factors ⟦U^*U⟧ in a product cancel.</p>
+<p>(b) For ⟦k=1⟧, the first column of ⟦T-\lambda_1I⟧ is ⟦(t_{11}-\lambda_1)e_1=0⟧. Let the claim hold for ⟦k-1⟧ and write the product as ⟦M_{k-1}(T-\lambda_kI)⟧, where the factors commute because they are all polynomials in ⟦T⟧. For ⟦j<k⟧, ⟦(T-\lambda_kI)e_j⟧ is a combination of ⟦e_1,\dots,e_j⟧, which ⟦M_{k-1}⟧ sends to 0. For ⟦j=k⟧, ⟦(T-\lambda_kI)e_k⟧ has the entry ⟦t_{kk}-\lambda_k=0⟧ in position ⟦k⟧ and zeros below, so it is a combination of ⟦e_1,\dots,e_{k-1}⟧, again sent to 0.</p>
+<p>(c) For ⟦k=n⟧ the product ⟦p_A(T)⟧ sends every ⟦e_j⟧ to 0, so it is the zero matrix, and so is ⟦p_A(A)⟧ by (a).</p>
+<p>(d) Let ⟦Av_i=\mu_iv_i⟧ with different ⟦\mu_i⟧, and suppose a shortest combination ⟦\sum_{i\in S}c_iv_i=0⟧ with all ⟦c_i\ne0⟧ exists. Pick ⟦j\in S⟧ and apply ⟦A-\mu_jI⟧: ⟦\sum_{i\in S,i\ne j}c_i(\mu_i-\mu_j)v_i=0⟧ is a shorter combination with nonzero weights, unless it is empty. If it is empty, ⟦c_jv_j=0⟧, impossible. Either way a contradiction.</p>
+<p><strong>A typical error.</strong> "Substitute ⟦t=A⟧ in ⟦\det(tI-A)⟧ to get ⟦\det(A-A)=0⟧." That substitutes a matrix into a determinant and gets a number, while ⟦p_A(A)⟧ is a matrix. The proof above is needed.</p>
+</div></details>
+</div>
+<div class="box exer" id="la-schur-p9"><div class="label">Problem L5.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A recurrence that grows before it decays)</span></div>
+<p class="uses">Skill: powers of a triangular matrix, and what eigenvalues do not tell. About 8 minutes.</p>
+<p>A linear recurrent model updates its state by ⟦x_{k+1}=Wx_k⟧ with ⟦W=\begin{pmatrix}a&b\\0&a\end{pmatrix}⟧, ⟦a=\tfrac12⟧ and ⟦b=10⟧. (a) Prove that ⟦W^k=\begin{pmatrix}a^k&k\,a^{k-1}b\\0&a^k\end{pmatrix}⟧. (b) Show that ⟦W^k\to0⟧, although the entry ⟦k\,a^{k-1}b⟧ first grows. (c) Starting from ⟦x_0=e_2⟧, compute ⟦\norm{x_1}⟧ and ⟦\norm{x_2}⟧. What do the eigenvalues of ⟦W⟧ predict, and what happens?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b), write ⟦1/a=1+h⟧ and use ⟦(1+h)^k\ge\tfrac{k(k-1)}2h^2⟧ from the binomial expansion.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Induction: ⟦W^{k+1}=W^kW⟧ has the corner entry ⟦a^k\cdot b+k\,a^{k-1}b\cdot a=(k+1)\,a^kb⟧, and the diagonal entries ⟦a^{k+1}⟧.</p>
+<p>(b) ⟦a^k\to0⟧ by Lemma B4.4. With ⟦h=1⟧ for ⟦a=\tfrac12⟧, ⟦2^{k-1}\ge\tfrac{(k-1)(k-2)}2⟧, so ⟦k\,a^{k-1}=k/2^{k-1}\le2k/((k-1)(k-2))\to0⟧ for ⟦k\ge3⟧.</p>
+<p>(c) ⟦x_1=We_2=(10,\tfrac12)⟧ and ⟦x_2=(10,\tfrac14)⟧, of length about ⟦10.01⟧ and ⟦10.003⟧, ten times the start. Both eigenvalues are ⟦\tfrac12⟧, which predicts that lengths shrink by half in each step. They do in the long run, by (b), but only after a large transient growth.</p>
+<p><strong>Where this returns.</strong> Eigenvalues describe long horizons. When the eigenvectors are far from orthogonal, as here, a matrix can amplify for a while. Normal matrices, the subject of Session 4, cannot: for them ⟦\norm{W^kx}\le(\max_i|\lambda_i|)^k\norm x⟧ (Problem L5.10).</p>
+</div></details>
+</div>
+{{UNIT:lsp-eig~study1}}
+
+@@block i=la-schur-s4
+@@title Session 4. Which matrices have an orthonormal basis of eigenvectors?
+<h3 id="la-schur-s4">Session 4. Which matrices have an orthonormal basis of eigenvectors?</h3>
+<p class="uses">Session plan, 71 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 6, practice 47, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Schur's theorem 1.4 and Corollary 1.6. Then state part 1 of Lemma L5.7, and the real spectral theorem L3.5.</p>
+<p><strong>A question to answer first.</strong> Which of these have an orthonormal basis of eigenvectors in ⟦\C^2⟧: the quarter turn ⟦R⟧, the shear ⟦\begin{pmatrix}1&1\\0&1\end{pmatrix}⟧, the matrix ⟦\begin{pmatrix}1&-1\\1&1\end{pmatrix}⟧, and ⟦\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧?</p>
+<p>All but the shear. The eigenvectors ⟦(1,-i)⟧ and ⟦(1,i)⟧ of the quarter turn are orthogonal in ⟦\C^2⟧: ⟦\overline{1}\cdot1+\overline{(-i)}\cdot i=1+i\cdot i=0⟧. The shear has only one direction of eigenvectors. The third matrix is ⟦\sqrt2⟧ times a rotation and is handled in Problem 1.8. The fourth is symmetric. The test that separates them is one equation, ⟦A^*A=AA^*⟧.</p>
+{{UNIT:lsp-def-normal}}
+{{UNIT:lsp-thm-spectral+proof}}
+<p><strong>A second proof of the real spectral theorem.</strong> The last paragraph of the proof gives Theorem L3.5 again: real eigenvalues from ⟦v^*Av⟧, then the real case of Schur's theorem, then a triangular matrix that is symmetric and so diagonal. Module L3 needed neither complex numbers nor the fundamental theorem of algebra. Here both do the work that compactness did there.</p>
+<div class="box thm" id="la-schur-prop-where"><div class="label">Proposition L5.8 <span class="bname">(Where the eigenvalues lie)</span></div>
+<p>Let ⟦\lambda⟧ be an eigenvalue of ⟦A\in\C^{n\times n}⟧.</p>
+<ol>
+<li>If ⟦A^*=A⟧ (Hermitian, for example real symmetric), then ⟦\lambda⟧ is real.</li>
+<li>If ⟦A^*=-A⟧ (for example real skew-symmetric), then ⟦\lambda⟧ is purely imaginary: ⟦\lambda=ci⟧ with real ⟦c⟧.</li>
+<li>If ⟦A⟧ is unitary (for example real orthogonal), then ⟦|\lambda|=1⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦Av=\lambda v⟧ with ⟦v^*v=1⟧. By Lemma L5.7, ⟦\bar\lambda=(\lambda v)^*v=(Av)^*v=v^*A^*v⟧, while ⟦v^*Av=\lambda⟧. Part 1: ⟦A^*=A⟧ gives ⟦\bar\lambda=\lambda⟧. Part 2: ⟦A^*=-A⟧ gives ⟦\bar\lambda=-\lambda⟧, so the real part of ⟦\lambda⟧ is 0. Part 3: ⟦|\lambda|^2=(\lambda v)^*(\lambda v)=(Av)^*Av=v^*A^*Av=v^*v=1⟧. <span class="qed">∎</span></p>
+</div>
+{{UNIT:lsp-normal~qc1}}
+<div class="qc"><p><strong>Retrieval question.</strong> Is ⟦A=\begin{pmatrix}0&2\\-2&0\end{pmatrix}⟧ normal? Where must its eigenvalues lie, and what are they?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦A^T=-A⟧, so ⟦A^TA=-A^2=AA^T⟧: normal. By Proposition L5.8 the eigenvalues are purely imaginary, and ⟦p(t)=t^2+4⟧ gives ⟦\pm2i⟧.</p></div></details></div>
+<h4 class="drillh" id="la-schur-s4-practice">Independent practice, about 44 minutes</h4>
+<p class="uses">Order: two drills on normality, Problems 1.1 and 1.8 of Module 1, then the axis of a rotation in space. The study notes of the section on normal matrices close the session.</p>
+{{UNIT:lsp-normal-dr2}}
+{{UNIT:lsp-normal-dr6}}
+{{UNIT:lsp-p-eig2}}
+{{UNIT:lsp-p2}}
+<div class="box exer" id="la-schur-p10"><div class="label">Problem L5.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Normal matrices cannot amplify, and every rotation of space has an axis)</span></div>
+<p class="uses">Skill: Theorem 1.9 and Proposition L5.8 together with Corollary L5.5. About 9 minutes.</p>
+<p>(a) Let ⟦W⟧ be normal with eigenvalues ⟦\lambda_i⟧. Prove that ⟦\norm{W^kx}\le(\max_i|\lambda_i|)^k\norm x⟧ for every ⟦x⟧ and ⟦k⟧, and compare with Problem L5.9. (b) Let ⟦Q\in\R^{3\times3}⟧ be orthogonal with ⟦\det Q=1⟧. Prove that 1 is an eigenvalue of ⟦Q⟧, so that ⟦Q⟧ fixes a line through 0.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): write ⟦W=U\Lambda U^*⟧ and use Problem L5.6 (c).</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b): the eigenvalues have modulus 1, their product is ⟦\det Q=1⟧ (Corollary 1.6), and the non-real ones come in conjugate pairs.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦W^k=U\Lambda^kU^*⟧, and unitary matrices keep lengths, so ⟦\norm{W^kx}=\norm{\Lambda^kU^*x}⟧. The diagonal matrix ⟦\Lambda^k⟧ multiplies entry ⟦i⟧ by ⟦\lambda_i^k⟧, of modulus at most ⟦m^k⟧ with ⟦m=\max_i|\lambda_i|⟧. So ⟦\norm{W^kx}\le m^k\norm{U^*x}=m^k\norm x⟧. The matrix of Problem L5.9 is not normal, and there ⟦\norm{W^2e_2}⟧ is about 10 while ⟦m^2=\tfrac14⟧.</p>
+<p>(b) The characteristic polynomial is real of degree 3, so there is a real eigenvalue (Corollary L5.5), and it is ⟦\pm1⟧ by Proposition L5.8. If the other two are a conjugate pair ⟦\mu,\bar\mu⟧, their product is ⟦|\mu|^2=1⟧, so the real eigenvalue equals ⟦\det Q=1⟧. If all three are real, each is ⟦\pm1⟧ and their product is 1, so they cannot all be ⟦-1⟧. In both cases 1 is an eigenvalue, and since ⟦Q-I⟧ is a real matrix without an inverse, it has a real null vector: the axis.</p>
+<p><strong>Where this returns.</strong> Orthogonal weight matrices keep the length of every state of a linear recurrent model, which is why they are used to start the training of such models: nothing grows or dies out on long horizons.</p>
+</div></details>
+</div>
+{{UNIT:lsp-normal~study1}}

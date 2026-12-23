@@ -1,0 +1,596 @@
+@@id br-compact
+@@src New bridge module of the revised course. It completes the analysis that later existence proofs use: series, limits of vectors, closed and bounded sets, continuous functions and the theorem that a continuous function on a closed and bounded set has a largest value. All items are new.
+@@block
+<p class="lead">Some losses have a best weight and some have none. Some training runs keep a convergent part inside the region they must stay in, and some lose it across the border. This module supplies the three ideas that decide such questions: sums of infinitely many numbers, sets that keep the limits of their sequences, and functions that respect limits. They combine into one theorem. A continuous function on a closed and bounded set has a largest and a smallest value. The existence of eigenvalues and of singular values rests on it.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Decide whether a series converges, with the geometric series and by comparison.</li>
+<li>Compute limits of vectors, and decide whether a set is closed, bounded or compact.</li>
+<li>Prove continuity with sequences and with tolerances, and build continuous functions with the rules.</li>
+<li>State and prove the extreme value theorem, and name the assumption that fails when no largest value exists.</li>
+<li>Prove that a continuous loss that grows at infinity has a minimizer.</li>
+</ul>
+</div>
+<div class="box note" id="br-compact-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need all of <a class="ref" href="#br-seq">Module B4</a>: limits, the completeness axiom, subsequences and the Cauchy criterion. From <a class="ref" href="#br-proj">Module B3</a> you need the norm, the Cauchy-Schwarz inequality and the comparison of norms in Problem B3.4.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>When does a sum of infinitely many numbers have a value?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+<tr><td>2</td><td>Which sets keep the limits of their sequences?</td><td>None. All items are new.</td><td>71 minutes</td></tr>
+<tr><td>3</td><td>When does a small change of the input change the output only a little?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+<tr><td>4</td><td>When does a largest value exist?</td><td>None. All items are new.</td><td>65 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> Series are sequences of sums, so they come first and need nothing new. Sessions 2 and 3 prepare the two assumptions of the main theorem, one about the set and one about the function. Session 4 proves the theorem and uses it.</p>
+<p><strong>What this module prepares.</strong> The modules on symmetric matrices find the largest value of ⟦x^TAx⟧ on the unit sphere. The modules on norms define the size of a matrix as a largest stretch. The modules on optimization ask whether a loss has a minimizer before they compute one. All three start from Session 4. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=br-compact-s1
+@@title Session 1. When does a sum of infinitely many numbers have a value?
+<h3 id="br-compact-s1">Session 1. When does a sum of infinitely many numbers have a value?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 12, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the Cauchy criterion (Theorem B4.16). Then write the formula for the finite geometric sum ⟦1+r+\dots+r^n⟧ of Lemma B4.17.</p>
+<p><strong>A question to answer first.</strong> What is ⟦1-1+1-1+1-1+\dots⟧? Here are three computations. With brackets from the start: ⟦(1-1)+(1-1)+\dots=0⟧. With brackets after the first term: ⟦1+(-1+1)+(-1+1)+\dots=1⟧. With a name for the sum: ⟦S=1-(1-1+1-\dots)=1-S⟧, so ⟦S=\tfrac12⟧. Predict: which value is right?</p>
+<p>None. The sums of the first ⟦n⟧ terms are ⟦1,0,1,0,\dots⟧, and this sequence diverges. The sum has no value. Each of the three computations uses a rule for finite sums and takes for granted that ⟦S⟧ exists. The rules carry over to infinitely many terms only when the sum converges. This session says what that means and how to check it.</p>
+<div class="box def" id="br-compact-def-series"><div class="label">Definition B5.1 <span class="bname">(Series)</span></div>
+<p>Let ⟦(a_k)⟧ be a sequence of real numbers. Its <strong>partial sums</strong> are ⟦s_n=a_1+a_2+\dots+a_n⟧. The <strong>series</strong> ⟦\sum_{k=1}^\infty a_k⟧ <strong>converges</strong> when the sequence ⟦(s_n)⟧ converges, and then its <strong>sum</strong> is the limit:</p>
+⟪\sum_{k=1}^\infty a_k=\lim_{n\to\infty}s_n.⟫
+<p>Otherwise the series <strong>diverges</strong>. A series may start at ⟦k=0⟧ or at any other index.</p>
+</div>
+<p><strong>How to read it.</strong> An infinite sum is a limit of finite sums and nothing else. Every question about a series is a question about the sequence of its partial sums, and Module B4 applies to that sequence.</p>
+<div class="box thm" id="br-compact-prop-rules"><div class="label">Proposition B5.2 <span class="bname">(First rules for series)</span></div>
+<p>Let ⟦\sum a_k⟧ and ⟦\sum b_k⟧ converge, and let ⟦c⟧ be a number.</p>
+<ol>
+<li>⟦\sum(a_k+b_k)⟧ and ⟦\sum c\,a_k⟧ converge, with the sums ⟦\sum a_k+\sum b_k⟧ and ⟦c\sum a_k⟧.</li>
+<li>The terms tend to zero: ⟦a_k\to0⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> The partial sums of ⟦\sum(a_k+b_k)⟧ are the sums of the partial sums, and those of ⟦\sum c\,a_k⟧ are ⟦c⟧ times the partial sums. Part 1 of Theorem B4.3 applies.</p>
+<p><strong>Part 2.</strong> ⟦a_n=s_n-s_{n-1}⟧ for ⟦n\ge2⟧. Both ⟦(s_n)⟧ and ⟦(s_{n-1})⟧ converge to the sum ⟦s⟧, so ⟦a_n\to s-s=0⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Part 2 is a test for divergence only.</strong> If the terms do not tend to zero, the series diverges. This settles the opening question in one line. The converse is false: the terms ⟦\frac1k⟧ tend to zero, and the sums ⟦1+\frac12+\dots+\frac1n⟧ are not bounded, as Session 4 of Module B4 showed. The series ⟦\sum\frac1k⟧ is called the harmonic series.</p>
+<div class="box thm" id="br-compact-prop-geo"><div class="label">Proposition B5.3 <span class="bname">(Geometric series)</span></div>
+<p>For ⟦|r|<1⟧,</p>
+⟪\sum_{k=0}^\infty r^k=1+r+r^2+\dots=\frac1{1-r}.⟫
+<p>For ⟦|r|\ge1⟧ the series diverges.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>By Lemma B4.17 the partial sums are ⟦\frac{1-r^{n+1}}{1-r}⟧. For ⟦|r|<1⟧, Lemma B4.4 gives ⟦r^{n+1}\to0⟧, and the limit laws give the sum. For ⟦|r|\ge1⟧ the terms satisfy ⟦|r^k|\ge1⟧, so they do not tend to zero, and Proposition B5.2 applies. <span class="qed">∎</span></p>
+</div>
+<p><strong>Small numbers.</strong> For ⟦r=\tfrac12⟧ the partial sums are ⟦1,\ 1.5,\ 1.75,\ 1.875⟧, and the sum is ⟦\frac1{1-1/2}=2⟧. Each term closes half of the remaining gap to 2.</p>
+<p><strong>The decisive idea for most series: compare with a series you know.</strong> For a series with terms that are at least 0 the partial sums increase, so only a bound is needed. And a series whose terms are smaller in size than those of a convergent series with terms at least 0 cannot escape either.</p>
+<div class="box thm" id="br-compact-thm-comp"><div class="label">Theorem B5.4 <span class="bname">(Comparison)</span></div>
+<ol>
+<li>A series with terms ⟦b_k\ge0⟧ converges exactly when its partial sums are bounded.</li>
+<li>If ⟦|a_k|\le b_k⟧ for every ⟦k⟧ and ⟦\sum b_k⟧ converges, then ⟦\sum a_k⟧ converges, and ⟦\left|\sum a_k\right|\le\sum b_k⟧.</li>
+<li>If ⟦\sum|a_k|⟧ converges, then ⟦\sum a_k⟧ converges, and ⟦\left|\sum a_k\right|\le\sum|a_k|⟧. Such a series is called <strong>absolutely convergent</strong>.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> The partial sums increase, because each new term is at least 0. If they are bounded, they converge by Theorem B4.9. If they converge, they are bounded by Proposition B4.2.</p>
+<p><strong>Part 2.</strong> Let ⟦s_n⟧ and ⟦t_n⟧ be the partial sums of ⟦\sum a_k⟧ and ⟦\sum b_k⟧. For ⟦n>m⟧,</p>
+⟪|s_n-s_m|=|a_{m+1}+\dots+a_n|\le b_{m+1}+\dots+b_n=t_n-t_m.⟫
+<p>The sequence ⟦(t_n)⟧ converges, so it is a Cauchy sequence by Theorem B4.16. The inequality shows that ⟦(s_n)⟧ is then a Cauchy sequence as well, with the same index ⟦N⟧ for every tolerance. By Theorem B4.16 it converges. For the bound, ⟦|s_n|\le t_n\le\sum b_k⟧ for every ⟦n⟧, because the increasing sequence ⟦(t_n)⟧ stays below its limit. Since ⟦|s_n|\to\left|\sum a_k\right|⟧ by Problem B3.2, part 3 of Theorem B4.3 gives the claim.</p>
+<p><strong>Part 3.</strong> Take ⟦b_k=|a_k|⟧ in part 2. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where completeness is used.</strong> Part 2 proves convergence without naming the sum. That is only possible through the Cauchy criterion.</p>
+<div class="box ex" id="br-compact-ex-squares"><div class="label">Worked example <span class="bname">(the sum of the reciprocal squares)</span></div>
+<p><strong>Claim.</strong> ⟦\sum_{k=1}^\infty\frac1{k^2}⟧ converges, and its sum is at most 2.</p>
+<p><strong>A series to compare with.</strong> For ⟦k\ge2⟧, ⟦\frac1{k^2}\le\frac1{k(k-1)}=\frac1{k-1}-\frac1k⟧. The sum of these differences telescopes, as in <a class="ref" href="#br-proofs-p16">Problem B1.16</a>.</p>
+<p><strong>The bound.</strong> For every ⟦n\ge2⟧,</p>
+⟪\sum_{k=1}^n\frac1{k^2}\le1+\sum_{k=2}^n\left(\frac1{k-1}-\frac1k\right)=1+1-\frac1n<2.⟫
+<p>The terms are positive and the partial sums are bounded by 2. By part 1 of Theorem B5.4 the series converges, and by part 3 of Theorem B4.3 its sum is at most 2.</p>
+<p><strong>What was not found.</strong> The value of the sum. It is ⟦\frac{\pi^2}6\approx1.645⟧, a fact that needs other tools and is not used in this course. Convergence and a bound were enough.</p>
+<p><strong>A second series for free.</strong> ⟦\left|\frac{\sin k}{k^2}\right|\le\frac1{k^2}⟧, so ⟦\sum\frac{\sin k}{k^2}⟧ converges by part 2, although nobody can write down its partial sums in closed form.</p>
+</div>
+<p><strong>Read as machine learning.</strong> An agent collects the rewards ⟦r_0,r_1,r_2,\dots⟧ and values them as ⟦\sum_{k=0}^\infty\gamma^kr_k⟧ with a discount ⟦0\le\gamma<1⟧. If the rewards are bounded, ⟦|r_k|\le R⟧, then ⟦|\gamma^kr_k|\le R\gamma^k⟧, and the geometric series makes the value well defined and at most ⟦\frac R{1-\gamma}⟧ in size. Without the discount the sum could behave like the opening question. Problem B5.6 works this out.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Does ⟦\sum_{k=0}^\infty\left(\tfrac23\right)^k⟧ converge, and to what? Does ⟦\sum_{k=1}^\infty\frac k{k+1}⟧ converge?</p>
+<details class="ans"><summary>Answer</summary><div><p>The first is a geometric series with ⟦r=\tfrac23⟧. It converges to ⟦\frac1{1-2/3}=3⟧. The second diverges, because its terms tend to 1 and not to 0.</p></div></details></div>
+<h4 class="drillh" id="br-compact-s1-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: geometric series with numbers, a telescoping series and a comparison, the rest of a series after ⟦n⟧ terms, the series behind the number ⟦e⟧, four statements to prove or refute, then a discounted sum of rewards.</p>
+<div class="box exer" id="br-compact-p1"><div class="label">Problem B5.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Geometric series with numbers)</span></div>
+<p class="uses">Skill: Proposition B5.3 with different first indices. About 5 minutes.</p>
+<p>Find the sums. (a) ⟦\sum_{k=0}^\infty\left(\tfrac12\right)^k⟧. (b) ⟦\sum_{k=1}^\infty\left(\tfrac13\right)^k⟧. (c) ⟦\sum_{k=0}^\infty(-0.9)^k⟧. (d) ⟦\sum_{k=1}^\infty\frac9{10^k}⟧, the number written ⟦0.999\dots⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>A series that starts at ⟦k=1⟧ is the series from ⟦k=0⟧ without its first term 1.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\frac1{1-1/2}=2⟧. (b) ⟦\frac1{1-1/3}-1=\frac12⟧. (c) ⟦\frac1{1+0.9}=\frac{10}{19}\approx0.526⟧. (d) ⟦9\left(\frac1{1-1/10}-1\right)=9\cdot\frac19=1⟧.</p>
+<p><strong>What to notice.</strong> In (d) the two decimal expansions ⟦0.999\dots⟧ and ⟦1.000\dots⟧ name the same real number. An infinite decimal is a series, and its value is the limit of its partial sums.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p2"><div class="label">Problem B5.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A telescoping series and two comparisons)</span></div>
+<p class="uses">Skill: finding a sum exactly, and deciding convergence by comparison. About 7 minutes.</p>
+<p>(a) Show that ⟦\sum_{k=1}^\infty\frac1{k(k+1)}=1⟧. (b) Show that ⟦\sum_{k=1}^\infty\frac1{k^2+1}⟧ converges. (c) Show that ⟦\sum_{k=1}^\infty\frac1{2k}⟧ diverges.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) the partial sums were found in Problem B1.16. For (c) compare the partial sums with those of the harmonic series.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) By Problem B1.16 the partial sums are ⟦1-\frac1{n+1}⟧, and they converge to 1.</p>
+<p>(b) ⟦0<\frac1{k^2+1}\le\frac1{k^2}⟧, and ⟦\sum\frac1{k^2}⟧ converges by the worked example. Part 2 of Theorem B5.4 applies.</p>
+<p>(c) The partial sums are half of the partial sums of the harmonic series. Those are not bounded, so these are not bounded, and by part 1 of Theorem B5.4 the series diverges.</p>
+<p><strong>Typical error.</strong> Using a comparison in the wrong direction. Terms smaller than those of a divergent series prove nothing, and terms larger than those of a convergent series prove nothing.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p3"><div class="label">Problem B5.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What remains after n terms)</span></div>
+<p class="uses">Skill: treating the rest of a series as a series of its own. About 7 minutes.</p>
+<p>Let ⟦\sum_{k=1}^\infty a_k⟧ converge with the sum ⟦s⟧ and the partial sums ⟦s_n⟧.</p>
+<p>(a) Prove that for every ⟦n⟧ the series ⟦\sum_{k=n+1}^\infty a_k⟧ converges, with the sum ⟦s-s_n⟧. (b) Prove that these rests tend to 0 as ⟦n\to\infty⟧. (c) Find the rest ⟦\sum_{k=n+1}^\infty\left(\tfrac12\right)^k⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The partial sums of the rest are ⟦s_m-s_n⟧ for ⟦m>n⟧. Let ⟦m⟧ grow and keep ⟦n⟧ fixed.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Fix ⟦n⟧. For ⟦m>n⟧ the sum ⟦a_{n+1}+\dots+a_m⟧ is ⟦s_m-s_n⟧. As ⟦m\to\infty⟧ it converges to ⟦s-s_n⟧.</p>
+<p>(b) ⟦s-s_n\to s-s=0⟧, because ⟦s_n\to s⟧.</p>
+<p>(c) The whole series from ⟦k=0⟧ has the sum 2 and the partial sums ⟦\frac{1-(1/2)^{n+1}}{1/2}=2-\left(\tfrac12\right)^n⟧. The rest is ⟦\left(\tfrac12\right)^n⟧.</p>
+<p><strong>Why this matters.</strong> The rest is the error of stopping after ⟦n⟧ terms. For a geometric series it is known exactly, which is why comparisons with geometric series give error bounds and not only convergence.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p4"><div class="label">Problem B5.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The series behind the number e)</span></div>
+<p class="uses">Skill: a comparison with a geometric series that starts late. About 9 minutes.</p>
+<p>Write ⟦k!=1\cdot2\cdots k⟧ and ⟦0!=1⟧.</p>
+<p>(a) Compute the partial sum ⟦\sum_{k=0}^5\frac1{k!}⟧.</p>
+<p>(b) Prove that ⟦\frac1{k!}\le\left(\tfrac12\right)^{k-1}⟧ for every ⟦k\ge1⟧, and conclude that ⟦\sum_{k=0}^\infty\frac1{k!}⟧ converges with a sum of at most 3.</p>
+<p>(c) Let ⟦x⟧ be any real number. Prove that ⟦\sum_{k=0}^\infty\frac{x^k}{k!}⟧ converges absolutely.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) use induction: ⟦\frac1{(k+1)!}=\frac1{k+1}\cdot\frac1{k!}⟧ and ⟦\frac1{k+1}\le\frac12⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) choose a natural number ⟦K\ge2|x|⟧. From index ⟦K⟧ on each term is at most half of the term before in size.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦1+1+\tfrac12+\tfrac16+\tfrac1{24}+\tfrac1{120}\approx2.7167⟧.</p>
+<p>(b) For ⟦k=1⟧ both sides are 1. If ⟦\frac1{k!}\le\left(\tfrac12\right)^{k-1}⟧, then ⟦\frac1{(k+1)!}=\frac1{k+1}\cdot\frac1{k!}\le\frac12\left(\tfrac12\right)^{k-1}=\left(\tfrac12\right)^k⟧. The partial sums are therefore at most ⟦1+\sum_{k=1}^n\left(\tfrac12\right)^{k-1}\le1+2=3⟧, and part 1 of Theorem B5.4 applies.</p>
+<p>(c) Put ⟦c_k=\frac{|x|^k}{k!}⟧ and choose a natural number ⟦K\ge2|x|⟧. For ⟦k\ge K⟧, ⟦c_{k+1}=\frac{|x|}{k+1}\,c_k\le\frac12c_k⟧. By induction ⟦c_k\le c_K\left(\tfrac12\right)^{k-K}⟧ for ⟦k\ge K⟧. The partial sums of ⟦\sum c_k⟧ are therefore at most ⟦c_0+\dots+c_{K-1}+2c_K⟧, a number that does not depend on ⟦n⟧. Part 1 of Theorem B5.4 gives convergence of ⟦\sum c_k⟧, which is absolute convergence of the series.</p>
+<p><strong>What to notice.</strong> The first ⟦K⟧ terms may grow. Convergence is decided by what happens from some index on, and there the factorial wins against every power.</p>
+<p><strong>Where this returns.</strong> The sum in (b) is the number ⟦e\approx2.71828⟧, and the sum in (c) is ⟦e^x⟧. The modules on Taylor's theorem prove this. The same series with a matrix in place of ⟦x⟧ defines the matrix exponential.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p5"><div class="label">Problem B5.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Prove or refute)</span></div>
+<p class="uses">Skill: telling the tests from their false converses. About 6 minutes.</p>
+<p>(a) If ⟦a_k\to0⟧, then ⟦\sum a_k⟧ converges. (b) If ⟦\sum a_k⟧ converges and ⟦\sum b_k⟧ diverges, then ⟦\sum(a_k+b_k)⟧ diverges. (c) If ⟦\sum a_k^2⟧ converges, then ⟦\sum a_k⟧ converges. (d) If ⟦\sum|a_k|⟧ converges, then ⟦\sum a_k^2⟧ converges.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) suppose the sum converged and subtract. For (d): from some index on ⟦|a_k|\le1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) False: the harmonic series.</p>
+<p>(b) True. If ⟦\sum(a_k+b_k)⟧ converged, then ⟦\sum b_k=\sum\big((a_k+b_k)-a_k\big)⟧ would converge by Proposition B5.2.</p>
+<p>(c) False: ⟦a_k=\frac1k⟧. The squares give a convergent series and the terms a divergent one.</p>
+<p>(d) True. The terms tend to 0, so there is ⟦N⟧ with ⟦|a_k|\le1⟧ for ⟦k\ge N⟧. For these ⟦k⟧, ⟦a_k^2\le|a_k|⟧. The partial sums of ⟦\sum a_k^2⟧ are bounded by the first ⟦N-1⟧ squares plus ⟦\sum|a_k|⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p6"><div class="label">Problem B5.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A discounted sum of rewards)</span></div>
+<p class="uses">Skill: comparison with a geometric series, and the size of the rest. About 8 minutes.</p>
+<p>An agent receives the rewards ⟦r_0,r_1,r_2,\dots⟧ with ⟦|r_k|\le R⟧ for every ⟦k⟧. With a discount ⟦0\le\gamma<1⟧ its value is ⟦V=\sum_{k=0}^\infty\gamma^kr_k⟧.</p>
+<p>(a) Prove that the series converges and that ⟦|V|\le\frac R{1-\gamma}⟧.</p>
+<p>(b) Let every reward be 1 and ⟦\gamma=0.9⟧. Find ⟦V⟧. How many terms must be added until the rest is below ⟦0.01⟧?</p>
+<p>(c) Repeat (b) for ⟦\gamma=0.99⟧ and a rest below ⟦0.1⟧, which is the same share of the value.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The rest after the terms ⟦k=0,\dots,n-1⟧ is ⟦\gamma^n+\gamma^{n+1}+\dots=\frac{\gamma^n}{1-\gamma}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦|\gamma^kr_k|\le R\gamma^k⟧, and ⟦\sum_{k=0}^\infty R\gamma^k=\frac R{1-\gamma}⟧ by Propositions B5.2 and B5.3. Part 2 of Theorem B5.4 gives convergence and the bound.</p>
+<p>(b) ⟦V=\frac1{1-0.9}=10⟧. The rest after ⟦n⟧ terms is ⟦10\cdot0.9^n⟧. It is below ⟦0.01⟧ when ⟦0.9^n<0.001⟧, that is, for ⟦n>\frac{\ln1000}{\ln(10/9)}\approx65.6⟧. So 66 terms.</p>
+<p>(c) ⟦V=100⟧, and the rest ⟦100\cdot0.99^n⟧ is below ⟦0.1⟧ for ⟦n>\frac{\ln1000}{\ln(100/99)}\approx687.3⟧. So 688 terms.</p>
+<p><strong>What to notice.</strong> The number ⟦\frac1{1-\gamma}⟧ measures how far the agent looks ahead: 10 steps for ⟦\gamma=0.9⟧ and 100 steps for ⟦\gamma=0.99⟧. The number of terms needed for a fixed relative precision grows in the same proportion.</p>
+</div></details>
+</div>
+
+@@block i=br-compact-s2
+@@title Session 2. Which sets keep the limits of their sequences?
+<h3 id="br-compact-s2">Session 2. Which sets keep the limits of their sequences?</h3>
+<p class="uses">Session plan, 71 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 9, practice 43, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the theorem of Bolzano and Weierstrass for sequences of numbers (Theorem B4.14). Then recall from Problem B3.4 how the largest absolute value of an entry of a vector compares with its length.</p>
+<p><strong>A question to answer first.</strong> A training method keeps its weight vector strictly inside the unit disc: ⟦\norm{w_k}<1⟧ for every ⟦k⟧. Suppose the weights converge to a vector ⟦w⟧. Predict: is ⟦\norm{w}<1⟧?</p>
+<p>Not necessarily. The weights ⟦w_k=\left(1-\frac1k,\,0\right)⟧ all have length below 1, and they converge to ⟦(1,0)⟧, which has length 1. Only ⟦\norm{w}\le1⟧ survives the limit. A set that is described with a strict inequality can lose the limits of its sequences, and a set described with ⟦\le⟧ keeps them. The theorem about largest values in Session 4 holds on the sets that keep their limits, so this session makes the notion exact.</p>
+<div class="box def" id="br-compact-def-vconv"><div class="label">Definition B5.5 <span class="bname">(Convergence of vectors)</span></div>
+<p>A sequence ⟦(x_k)⟧ of vectors in ⟦\R^n⟧ <strong>converges</strong> to ⟦x\in\R^n⟧ when the distances tend to zero: ⟦\norm{x_k-x}\to0⟧. One writes ⟦x_k\to x⟧. The entry number ⟦i⟧ of the vector ⟦x_k⟧ is written ⟦(x_k)_i⟧.</p>
+</div>
+<div class="box thm" id="br-compact-prop-vconv"><div class="label">Proposition B5.6 <span class="bname">(Limits of vectors are taken entry by entry)</span></div>
+<ol>
+<li>⟦x_k\to x⟧ exactly when ⟦(x_k)_i\to x_i⟧ for every entry ⟦i=1,\dots,n⟧.</li>
+<li>A sequence of vectors has at most one limit, and a convergent sequence is bounded: there is ⟦M⟧ with ⟦\norm{x_k}\le M⟧ for every ⟦k⟧.</li>
+<li>Let ⟦x_k\to x⟧ and ⟦y_k\to y⟧ in ⟦\R^n⟧, let ⟦c_k\to c⟧ be numbers and ⟦A⟧ a matrix with ⟦n⟧ columns. Then ⟦x_k+y_k\to x+y⟧, ⟦c_kx_k\to cx⟧, ⟦x_k^Ty_k\to x^Ty⟧, ⟦Ax_k\to Ax⟧ and ⟦\norm{x_k}\to\norm{x}⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> By part (c) of <a class="ref" href="#br-proj-p4">Problem B3.4</a>, applied to the vector ⟦x_k-x⟧, every entry satisfies</p>
+⟪|(x_k)_i-x_i|\le\norm{x_k-x}\le\sqrt n\,\max_j|(x_k)_j-x_j|.⟫
+<p>If ⟦\norm{x_k-x}\to0⟧, the left inequality and the squeeze rule give ⟦(x_k)_i\to x_i⟧. In the other direction let every entry converge and let ⟦\eps>0⟧. For each ⟦j⟧ there is ⟦N_j⟧ with ⟦|(x_k)_j-x_j|<\eps/\sqrt n⟧ for ⟦k\ge N_j⟧. For ⟦k⟧ at least the largest of ⟦N_1,\dots,N_n⟧ the right inequality gives ⟦\norm{x_k-x}<\eps⟧.</p>
+<p><strong>Part 2.</strong> By part 1 the entries of a limit are the limits of the entries, and those are unique by Proposition B4.2. For the bound, ⟦\norm{x_k}\le\norm{x_k-x}+\norm{x}⟧, and the convergent sequence of numbers ⟦\norm{x_k-x}⟧ is bounded.</p>
+<p><strong>Part 3.</strong> Every entry of ⟦x_k+y_k⟧, of ⟦c_kx_k⟧ and of ⟦Ax_k⟧, and the number ⟦x_k^Ty_k⟧, is a finite sum of products of entries. By part 1 these entries converge, and Theorem B4.3 gives the limit of each sum of products. Part 1 then gives the vector statements. For the norm, ⟦\big|\norm{x_k}-\norm{x}\big|\le\norm{x_k-x}\to0⟧ by Problem B3.2. <span class="qed">∎</span></p>
+</div>
+<div class="box def" id="br-compact-def-closed"><div class="label">Definition B5.7 <span class="bname">(Closed, bounded, compact)</span></div>
+<p>Let ⟦S⟧ be a subset of ⟦\R^n⟧.</p>
+<ol>
+<li>⟦S⟧ is <strong>closed</strong> when it keeps its limits: if ⟦x_k\in S⟧ for every ⟦k⟧ and ⟦x_k\to x⟧, then ⟦x\in S⟧.</li>
+<li>⟦S⟧ is <strong>bounded</strong> when there is a number ⟦M⟧ with ⟦\norm{x}\le M⟧ for every ⟦x\in S⟧.</li>
+<li>⟦S⟧ is <strong>compact</strong> when it is closed and bounded.</li>
+</ol>
+</div>
+<p><strong>A remark on the word compact.</strong> In more general spaces compactness is defined in another way, and "closed and bounded" is then a theorem about ⟦\R^n⟧. This course works in ⟦\R^n⟧ and takes the property it uses as the definition.</p>
+<div class="box thm" id="br-compact-prop-sets"><div class="label">Proposition B5.8 <span class="bname">(A first stock of sets)</span></div>
+<p>Let ⟦c,a\in\R^n⟧, let ⟦r\ge0⟧ and let ⟦\beta⟧ be a number.</p>
+<ol>
+<li>The closed ball of all ⟦x⟧ with ⟦\norm{x-c}\le r⟧ is compact.</li>
+<li>The unit sphere of all ⟦x⟧ with ⟦\norm{x}=1⟧ is compact.</li>
+<li>The half-space of all ⟦x⟧ with ⟦a^Tx\le\beta⟧ is closed.</li>
+<li>Every subspace of ⟦\R^n⟧ is closed.</li>
+<li>The open ball of all ⟦x⟧ with ⟦\norm{x}<1⟧ is bounded and not closed.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>In parts 1 to 4 let ⟦(x_k)⟧ be a sequence in the set with ⟦x_k\to x⟧.</p>
+<p><strong>Part 1.</strong> By part 3 of Proposition B5.6, ⟦\norm{x_k-c}\to\norm{x-c}⟧. Every ⟦\norm{x_k-c}⟧ is at most ⟦r⟧, so the limit is at most ⟦r⟧, by part 3 of Theorem B4.3. The ball is bounded because ⟦\norm{x}\le\norm{x-c}+\norm{c}\le r+\norm{c}⟧.</p>
+<p><strong>Part 2.</strong> ⟦\norm{x_k}=1⟧ for every ⟦k⟧, and ⟦\norm{x_k}\to\norm{x}⟧, so ⟦\norm{x}=1⟧. The sphere is bounded with ⟦M=1⟧.</p>
+<p><strong>Part 3.</strong> ⟦a^Tx_k\to a^Tx⟧ and ⟦a^Tx_k\le\beta⟧, so ⟦a^Tx\le\beta⟧.</p>
+<p><strong>Part 4.</strong> Let ⟦P⟧ be the orthogonal projection matrix of the subspace (<a class="ref" href="#br-proj-thm-pm">Theorem B3.10</a>). A vector ⟦z⟧ lies in the subspace exactly when ⟦Pz=z⟧. So ⟦Px_k=x_k⟧ for every ⟦k⟧. The left side converges to ⟦Px⟧ and the right side to ⟦x⟧. Hence ⟦Px=x⟧.</p>
+<p><strong>Part 5.</strong> The bound is ⟦M=1⟧. The opening question gave a sequence in the open ball whose limit ⟦(1,0,\dots,0)⟧ is outside. <span class="qed">∎</span></p>
+</div>
+<p><strong>The pattern.</strong> Conditions with ⟦\le⟧, ⟦\ge⟧ and ⟦=⟧ on expressions that respect limits give closed sets. Conditions with ⟦<⟧ or ⟦>⟧ usually do not. Session 3 turns this into a proposition.</p>
+<p><strong>The decisive idea for the next theorem: one entry at a time.</strong> A bounded sequence of vectors has bounded entries. Extract a subsequence along which the first entries converge. From it extract a further subsequence along which the second entries converge. The first entries still converge, because a subsequence of a convergent sequence converges. After ⟦n⟧ extractions every entry converges.</p>
+<div class="box thm" id="br-compact-thm-bw"><div class="label">Theorem B5.9 <span class="bname">(Bolzano and Weierstrass for vectors)</span></div>
+<ol>
+<li>Every bounded sequence in ⟦\R^n⟧ has a convergent subsequence.</li>
+<li>If ⟦K\subseteq\R^n⟧ is compact, every sequence in ⟦K⟧ has a subsequence that converges to a point of ⟦K⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Let ⟦\norm{x_k}\le M⟧ for every ⟦k⟧. Then ⟦|(x_k)_i|\le M⟧ for every entry. We prove by induction on ⟦j=1,\dots,n⟧: there is a subsequence along which the entries number ⟦1,\dots,j⟧ all converge.</p>
+<p>For ⟦j=1⟧ the first entries form a bounded sequence of numbers, and Theorem B4.14 gives a subsequence along which they converge. Now suppose a subsequence is found along which the entries ⟦1,\dots,j⟧ converge, with ⟦j<n⟧. Along it, the entries number ⟦j+1⟧ are a bounded sequence of numbers. By Theorem B4.14 a further subsequence makes them converge. A subsequence of a subsequence is a subsequence of ⟦(x_k)⟧, and along it the entries ⟦1,\dots,j⟧ still converge, by Lemma B4.13.</p>
+<p>For ⟦j=n⟧ all entries converge along one subsequence. By part 1 of Proposition B5.6 that subsequence converges in ⟦\R^n⟧.</p>
+<p><strong>Part 2.</strong> ⟦K⟧ is bounded, so part 1 gives a subsequence that converges to some ⟦x\in\R^n⟧. Its terms lie in ⟦K⟧, and ⟦K⟧ is closed, so ⟦x\in K⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Small numbers.</strong> The vectors ⟦x_k=\left((-1)^k,\ \frac1k\right)⟧ have length at most ⟦\sqrt2⟧ and do not converge, because their first entries do not. The even indices give the subsequence ⟦\left(1,\frac1{2m}\right)\to(1,0)⟧, and the odd indices give ⟦\left(-1,\frac1{2m-1}\right)\to(-1,0)⟧.</p>
+<p><strong>Read as machine learning.</strong> A classifier for ⟦n⟧ classes outputs a probability vector: entries at least 0 with sum 1. The set of all probability vectors is compact (Problem B5.12). A softmax output has all entries strictly positive, and the set of those vectors is not closed: a sequence of softmax outputs can converge to ⟦(1,0)⟧, which no softmax outputs. Session 4 shows what this does to the question whether a best weight exists.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Is the set of all ⟦x\in\R^2⟧ with ⟦x_1\ge0⟧, ⟦x_2\ge0⟧ and ⟦x_1+x_2\le1⟧ compact? Is the set of all ⟦x\in\R^2⟧ with ⟦x_1x_2=1⟧ compact?</p>
+<details class="ans"><summary>Answer</summary><div><p>The first set is closed, because all three conditions pass to limits entry by entry, and bounded, because ⟦\norm{x}^2=x_1^2+x_2^2\le(x_1+x_2)^2\le1⟧. It is compact. The second set is closed, because ⟦(x_k)_1(x_k)_2\to x_1x_2⟧, and not bounded: it contains ⟦\left(k,\frac1k\right)⟧ for every ⟦k⟧. It is not compact.</p></div></details></div>
+<h4 class="drillh" id="br-compact-s2-practice">Independent practice, about 41 minutes</h4>
+<p class="uses">Order: limits of vectors, six sets to classify, unions and intersections of closed sets, Cauchy sequences of vectors, four statements to prove or refute, then probability vectors and softmax outputs.</p>
+<div class="box exer" id="br-compact-p7"><div class="label">Problem B5.7 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Limits of vectors)</span></div>
+<p class="uses">Skill: Proposition B5.6 with numbers. About 5 minutes.</p>
+<p>(a) Find the limit of ⟦x_k=\left(\frac1k,\ \frac{k+1}k,\ 0.5^k\right)⟧. (b) Does ⟦y_k=\left(\frac1k,\ (-1)^k\right)⟧ converge? Find two convergent subsequences. (c) Let ⟦A=\begin{pmatrix}1&2\\0&1\end{pmatrix}⟧ and ⟦z_k=\left(\frac1k,\ 1-\frac1k\right)⟧. Find the limit of ⟦Az_k⟧ in two ways.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) either compute ⟦Az_k⟧ first, or take the limit of ⟦z_k⟧ first.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Entry by entry: ⟦(0,1,0)⟧.</p>
+<p>(b) No, because the second entries diverge. The even indices give the limit ⟦(0,1)⟧ and the odd indices the limit ⟦(0,-1)⟧.</p>
+<p>(c) ⟦Az_k=\left(\frac1k+2-\frac2k,\ 1-\frac1k\right)=\left(2-\frac1k,\ 1-\frac1k\right)\to(2,1)⟧. Or ⟦z_k\to(0,1)⟧ and ⟦A\,(0,1)=(2,1)⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p8"><div class="label">Problem B5.8 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Closed, bounded, compact?)</span></div>
+<p class="uses">Skill: checking the two properties separately. About 6 minutes.</p>
+<p>Decide for each set whether it is closed, whether it is bounded and whether it is compact.</p>
+<p>(a) The square of all ⟦x\in\R^2⟧ with ⟦0\le x_1\le1⟧ and ⟦0\le x_2\le1⟧. (b) The parabola of all ⟦x\in\R^2⟧ with ⟦x_2=x_1^2⟧. (c) The numbers ⟦\frac1k⟧ for natural ⟦k⟧. (d) The numbers ⟦\frac1k⟧ for natural ⟦k⟧ together with 0. (e) The integers. (f) The interval ⟦(0,1]⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (e): how far apart are two different integers? What does that mean for a convergent sequence of integers?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Closed, because the four conditions pass to limits entry by entry. Bounded by ⟦\sqrt2⟧. Compact.</p>
+<p>(b) Closed, because ⟦(x_k)_2=(x_k)_1^2⟧ passes to the limit. Not bounded: it contains ⟦(k,k^2)⟧. Not compact.</p>
+<p>(c) Bounded. Not closed: the sequence ⟦\frac1k⟧ lies in the set and converges to 0, which is not in the set.</p>
+<p>(d) Bounded and closed, so compact. For closed: let a sequence in the set converge to ⟦x⟧. If ⟦x=0⟧ it is in the set. If ⟦x\ne0⟧, then ⟦x>0⟧, and only finitely many elements of the set are larger than ⟦\frac x2⟧. The sequence stays among these finitely many numbers from some index on, and a convergent sequence that takes finitely many values ends up constant. So ⟦x⟧ is one of them.</p>
+<p>(e) Closed and not bounded. Two different integers are at least 1 apart, so a convergent sequence of integers is constant from some index on, and its limit is an integer.</p>
+<p>(f) Bounded and not closed: ⟦\frac1k\to0⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p9"><div class="label">Problem B5.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Unions and intersections)</span></div>
+<p class="uses">Skill: proofs with the definition of a closed set. About 8 minutes.</p>
+<p>Let ⟦A⟧ and ⟦B⟧ be closed subsets of ⟦\R^n⟧.</p>
+<p>(a) Prove that ⟦A\cap B⟧ is closed. (b) Prove that ⟦A\cup B⟧ is closed. (c) Show that a union of infinitely many closed sets need not be closed.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): a sequence in ⟦A\cup B⟧ has infinitely many terms in ⟦A⟧ or infinitely many terms in ⟦B⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) try the intervals ⟦\left[\frac1k,1\right]⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦x_k\in A\cap B⟧ with ⟦x_k\to x⟧. The sequence lies in ⟦A⟧, so ⟦x\in A⟧. It lies in ⟦B⟧, so ⟦x\in B⟧.</p>
+<p>(b) Let ⟦x_k\in A\cup B⟧ with ⟦x_k\to x⟧. Infinitely many terms lie in one of the two sets, say in ⟦A⟧. They form a subsequence, which converges to ⟦x⟧ by Lemma B4.13, applied to every entry. Since ⟦A⟧ is closed, ⟦x\in A⟧.</p>
+<p>(c) Each interval ⟦\left[\frac1k,1\right]⟧ is closed. Their union over all natural ⟦k⟧ is ⟦(0,1]⟧, which is not closed.</p>
+<p><strong>What to notice.</strong> By (a), a set described by several conditions is closed when each condition alone gives a closed set. That is how the sets of Problem B5.8 were handled.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p10"><div class="label">Problem B5.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Cauchy sequences of vectors)</span></div>
+<p class="uses">Skill: carrying a theorem about numbers to vectors through the entries. About 7 minutes.</p>
+<p>A sequence ⟦(x_k)⟧ in ⟦\R^n⟧ is called a Cauchy sequence when for every ⟦\eps>0⟧ there is ⟦N⟧ with ⟦\norm{x_k-x_m}<\eps⟧ for all ⟦k,m\ge N⟧. Prove that every Cauchy sequence in ⟦\R^n⟧ converges.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Show that every entry is a Cauchy sequence of numbers.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For every entry ⟦i⟧, ⟦|(x_k)_i-(x_m)_i|\le\norm{x_k-x_m}⟧. So the entries number ⟦i⟧ form a Cauchy sequence of numbers, with the same ⟦N⟧ for every tolerance. By Theorem B4.16 they converge to some number ⟦x_i⟧. By part 1 of Proposition B5.6 the vectors converge to ⟦x=(x_1,\dots,x_n)⟧.</p>
+<p><strong>Where this returns.</strong> The contraction principle of Module B4 holds for vectors with the same proof, with the norm in place of the absolute value. This problem supplies the step that needed the Cauchy criterion.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p11"><div class="label">Problem B5.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(What each word does)</span></div>
+<p class="uses">Skill: examples that separate closed from bounded. About 6 minutes.</p>
+<p>(a) Give a bounded set and a sequence in it that has no subsequence converging to a point of the set. (b) Give a closed set and a sequence in it with no convergent subsequence at all. (c) True or false: a closed subset of a compact set is compact. (d) True or false: the set of all ⟦x\in\R^n⟧ with ⟦\norm{x}\ge1⟧ is closed.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The interval ⟦(0,1]⟧ and the sequence ⟦\frac1k⟧. Every subsequence converges to 0, which is outside.</p>
+<p>(b) The real line and the sequence ⟦x_k=k⟧. Every subsequence is unbounded.</p>
+<p>(c) True. The subset is closed by assumption, and it is bounded by the bound of the larger set.</p>
+<p>(d) True. If ⟦\norm{x_k}\ge1⟧ and ⟦x_k\to x⟧, then ⟦\norm{x_k}\to\norm{x}⟧, so ⟦\norm{x}\ge1⟧. The set is not bounded, so it is not compact.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p12"><div class="label">Problem B5.12 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Probability vectors and softmax outputs)</span></div>
+<p class="uses">Skill: proving that a set is compact, and that a smaller set is not closed. About 9 minutes.</p>
+<p>A probability vector is a vector ⟦p\in\R^n⟧ with ⟦p_i\ge0⟧ for every ⟦i⟧ and ⟦p_1+\dots+p_n=1⟧.</p>
+<p>(a) Prove that the set of all probability vectors in ⟦\R^n⟧ is compact.</p>
+<p>(b) For two classes with the scores ⟦t⟧ and 0 the softmax output is ⟦p(t)=\left(\frac{e^t}{e^t+1},\ \frac1{e^t+1}\right)⟧. Show that both entries are positive and that ⟦p(k)\to(1,0)⟧ as ⟦k\to\infty⟧.</p>
+<p>(c) Conclude that the set of probability vectors with all entries positive is not closed.</p>
+<p>(d) What does this mean for a model that is asked to output exactly ⟦(1,0)⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For the bound in (a): ⟦0\le p_i\le1⟧ gives ⟦p_i^2\le p_i⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b): ⟦\frac1{e^k+1}\le\left(\frac1e\right)^k⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Closed: let ⟦p_k⟧ be probability vectors with ⟦p_k\to p⟧. Every entry of ⟦p_k⟧ is at least 0, so every entry of ⟦p⟧ is at least 0. The sum of the entries is ⟦\mathbf 1^Tp_k=1⟧, and ⟦\mathbf 1^Tp_k\to\mathbf 1^Tp⟧, so ⟦\mathbf 1^Tp=1⟧. Bounded: ⟦\norm{p}^2=\sum_ip_i^2\le\sum_ip_i=1⟧.</p>
+<p>(b) Both entries are quotients of positive numbers. ⟦0<\frac1{e^k+1}\le\left(\frac1e\right)^k\to0⟧ by Lemma B4.4, so the second entry converges to 0. The first entry is 1 minus the second.</p>
+<p>(c) The vectors ⟦p(k)⟧ have positive entries, and their limit ⟦(1,0)⟧ has an entry equal to 0.</p>
+<p>(d) No finite score produces ⟦(1,0)⟧. The model can only approach it by letting a score grow without bound. A loss that is smallest only at ⟦(1,0)⟧ then has no minimizer among the scores.</p>
+<p><strong>Where this returns.</strong> Session 4 meets this loss in one variable. The modules on logistic regression call the situation separable data.</p>
+</div></details>
+</div>
+
+@@block i=br-compact-s3
+@@title Session 3. When does a small change of the input change the output only a little?
+<h3 id="br-compact-s3">Session 3. When does a small change of the input change the output only a little?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 8, worked examples and proofs 12, practice 41, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Define the convergence of a sequence of vectors. Then list the operations that respect limits, from Theorem B4.3 and Proposition B5.6.</p>
+<p><strong>A question to answer first.</strong> A model gives the score ⟦w⟧ to an example whose true label is positive, and it predicts "positive" when ⟦w>0⟧. Count its mistakes on this one example: ⟦E(w)=1⟧ for ⟦w\le0⟧ and ⟦E(w)=0⟧ for ⟦w>0⟧. A second measure is the hinge loss ⟦H(w)=\max(0,\,1-w)⟧. The scores ⟦w_k=\frac1k⟧ converge to 0. Predict for each of the two measures: do its values at ⟦w_k⟧ converge to its value at 0?</p>
+<p>For the hinge loss they do: ⟦H\left(\frac1k\right)=1-\frac1k\to1=H(0)⟧. For the count they do not: ⟦E\left(\frac1k\right)=0⟧ for every ⟦k⟧, and ⟦E(0)=1⟧. The count jumps. A function whose values follow every convergent sequence of inputs is called continuous. Training by small steps needs this property. Where a loss jumps, its value at one weight says nothing about the weights next to it. That is why models are trained on continuous substitutes such as the hinge loss and are only judged by their mistakes.</p>
+<figure class="fig" style="max-width:430px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 200" role="img" aria-label="Two functions of the score w. The number of mistakes is 1 for w at most 0 and jumps down to 0 for positive w. The hinge loss is a straight line that falls to the value 0 at w equal to 1 and stays 0 after that, without any jump">
+<line x1="16" y1="160" x2="318.4" y2="160" class="ln-muted" stroke-width="1"></line>
+<line x1="128" y1="167.5" x2="128" y2="15" class="ln-muted" stroke-width="1"></line>
+<line x1="72" y1="157" x2="72" y2="163" class="ln-muted" stroke-width="1"></line>
+<text x="72" y="175" font-size="10" text-anchor="middle" class="muted">-1</text>
+<line x1="184" y1="157" x2="184" y2="163" class="ln-muted" stroke-width="1"></line>
+<text x="184" y="175" font-size="10" text-anchor="middle" class="muted">1</text>
+<line x1="240" y1="157" x2="240" y2="163" class="ln-muted" stroke-width="1"></line>
+<text x="240" y="175" font-size="10" text-anchor="middle" class="muted">2</text>
+<line x1="296" y1="157" x2="296" y2="163" class="ln-muted" stroke-width="1"></line>
+<text x="296" y="175" font-size="10" text-anchor="middle" class="muted">3</text>
+<line x1="125" y1="110" x2="131" y2="110" class="ln-muted" stroke-width="1"></line>
+<text x="135" y="106" font-size="10" text-anchor="start" class="muted">1</text>
+<line x1="125" y1="60" x2="131" y2="60" class="ln-muted" stroke-width="1"></line>
+<text x="135" y="63.5" font-size="10" text-anchor="start" class="muted">2</text>
+<text x="318.4" y="190" font-size="10" text-anchor="end" class="muted">score w</text>
+<polyline points="27.2,20 184,160 312.8,160" class="ln-a" stroke-width="2"></polyline>
+<line x1="16" y1="110" x2="128" y2="110" class="ln-b" stroke-width="2.4"></line>
+<line x1="128" y1="161.6" x2="312.8" y2="161.6" class="ln-b" stroke-width="2.4" stroke-dasharray="6 4"></line>
+<circle cx="128" cy="110" r="3.6" class="fill-b"></circle>
+<circle cx="128" cy="160" r="3.4" class="fill-bg ln-b" stroke-width="1.6"></circle>
+<text x="16" y="126" font-size="10.5" text-anchor="start" class="tb" style="font-size:10.5px;font-weight:400">mistakes E(w)</text>
+<text x="170" y="122.5" font-size="10.5" text-anchor="start" class="ta">hinge loss H(w): no jump</text>
+</svg>
+<figcaption>The two measures of the opening question. The filled dot shows the value ⟦E(0)=1⟧, the open dot the value that ⟦E⟧ approaches from the right. The hinge loss has a kink at ⟦w=1⟧ and no jump anywhere.</figcaption>
+</figure>
+<div class="box def" id="br-compact-def-cont"><div class="label">Definition B5.10 <span class="bname">(Continuous function)</span></div>
+<p>Let ⟦D\subseteq\R^n⟧ and let ⟦f⟧ be a function from ⟦D⟧ to the real numbers. The function is <strong>continuous at the point</strong> ⟦x\in D⟧ when for every sequence ⟦(x_k)⟧ in ⟦D⟧,</p>
+⟪x_k\to x\quad\text{implies}\quad f(x_k)\to f(x).⟫
+<p>It is <strong>continuous</strong> when it is continuous at every point of ⟦D⟧. A function from ⟦D⟧ to ⟦\R^m⟧ is continuous when each of its ⟦m⟧ entries is.</p>
+</div>
+<p><strong>How to read it.</strong> The limit may be moved inside the function: ⟦\lim f(x_k)=f(\lim x_k)⟧. The definition speaks about all sequences in ⟦D⟧ that converge to ⟦x⟧, from every side and in every manner. One bad sequence is enough to refute continuity, as in the opening question.</p>
+<div class="box thm" id="br-compact-thm-eps"><div class="label">Theorem B5.11 <span class="bname">(Continuity with tolerances)</span></div>
+<p>A function ⟦f⟧ from ⟦D\subseteq\R^n⟧ to the real numbers is continuous at ⟦x\in D⟧ exactly when for every ⟦\eps>0⟧ there is a ⟦\delta>0⟧ such that</p>
+⟪|f(y)-f(x)|<\eps\qquad\text{for every }y\in D\text{ with }\norm{y-x}<\delta.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>The condition gives continuity.</strong> Let ⟦x_k\to x⟧ in ⟦D⟧ and ⟦\eps>0⟧. Take the ⟦\delta⟧ of the condition. There is ⟦N⟧ with ⟦\norm{x_k-x}<\delta⟧ for ⟦k\ge N⟧, and then ⟦|f(x_k)-f(x)|<\eps⟧ for ⟦k\ge N⟧.</p>
+<p><strong>Continuity gives the condition.</strong> We prove the contrapositive. Suppose the condition fails. Then there is an ⟦\eps>0⟧ for which no ⟦\delta⟧ works. In particular ⟦\delta=\frac1k⟧ does not work, for any natural ⟦k⟧. So there is a point ⟦y_k\in D⟧ with ⟦\norm{y_k-x}<\frac1k⟧ and ⟦|f(y_k)-f(x)|\ge\eps⟧. The first property gives ⟦y_k\to x⟧. The second shows that ⟦f(y_k)⟧ does not converge to ⟦f(x)⟧. So ⟦f⟧ is not continuous at ⟦x⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Two descriptions, two uses.</strong> The tolerance form says how close the input must be for a wanted precision of the output. Engineers read it as: an error of at most ⟦\delta⟧ in the input causes an error of at most ⟦\eps⟧ in the output. The sequence form makes the rules below one-line consequences of the limit laws.</p>
+<div class="box thm" id="br-compact-prop-crules"><div class="label">Proposition B5.12 <span class="bname">(Rules for continuous functions)</span></div>
+<p>Let ⟦f⟧ and ⟦g⟧ be real functions on ⟦D\subseteq\R^n⟧ that are continuous at ⟦x⟧, and let ⟦c⟧ be a number.</p>
+<ol>
+<li>⟦f+g⟧, ⟦cf⟧ and ⟦fg⟧ are continuous at ⟦x⟧. If ⟦g(x)\ne0⟧, then ⟦f/g⟧ is continuous at ⟦x⟧.</li>
+<li>If ⟦F⟧ is a function from ⟦D⟧ to ⟦\R^m⟧ that is continuous at ⟦x⟧, and ⟦h⟧ is a real function on a set that contains all values of ⟦F⟧ and is continuous at ⟦F(x)⟧, then the composition ⟦y\mapsto h(F(y))⟧ is continuous at ⟦x⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦x_k\to x⟧ in ⟦D⟧. Then ⟦f(x_k)\to f(x)⟧ and ⟦g(x_k)\to g(x)⟧.</p>
+<p><strong>Part 1.</strong> By Theorem B4.3 the sums, multiples and products of these two sequences converge to the sum, multiple and product of the limits. For the quotient, <a class="ref" href="#br-seq-p4">Problem B4.4</a> gives ⟦\frac1{g(x_k)}\to\frac1{g(x)}⟧, and the product rule finishes.</p>
+<p><strong>Part 2.</strong> Every entry of ⟦F(x_k)⟧ converges to the same entry of ⟦F(x)⟧, so ⟦F(x_k)\to F(x)⟧ by Proposition B5.6. The function ⟦h⟧ is continuous at ⟦F(x)⟧, so ⟦h(F(x_k))\to h(F(x))⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="br-compact-prop-stock"><div class="label">Proposition B5.13 <span class="bname">(A stock of continuous functions)</span></div>
+<p>The following functions are continuous on ⟦\R^n⟧.</p>
+<ol>
+<li>Constants and the entries ⟦x\mapsto x_i⟧.</li>
+<li>Every polynomial in the entries. In particular the linear functions ⟦x\mapsto a^Tx⟧, the entries of ⟦x\mapsto Ax⟧ and the quadratic forms ⟦x\mapsto x^TAx⟧.</li>
+<li>The norm ⟦x\mapsto\norm{x}⟧.</li>
+<li>Every function with ⟦|f(x)-f(y)|\le L\,\norm{x-y}⟧ for all ⟦x,y⟧ and a fixed number ⟦L⟧. Such a function is called <strong>Lipschitz</strong> with constant ⟦L⟧.</li>
+<li>With ⟦f⟧ and ⟦g⟧ also ⟦|f|⟧, ⟦\max(f,g)⟧ and ⟦\min(f,g)⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> A constant sequence converges, and ⟦x_k\to x⟧ gives ⟦(x_k)_i\to x_i⟧ by Proposition B5.6.</p>
+<p><strong>Part 2.</strong> A polynomial is built from constants and entries by finitely many sums and products. Part 1 of Proposition B5.12 applies at each step.</p>
+<p><strong>Part 3 and part 4.</strong> If ⟦x_k\to x⟧, then ⟦|f(x_k)-f(x)|\le L\,\norm{x_k-x}\to0⟧, so ⟦f(x_k)\to f(x)⟧ by the squeeze rule. The norm is Lipschitz with ⟦L=1⟧ by Problem B3.2.</p>
+<p><strong>Part 5.</strong> The absolute value ⟦t\mapsto|t|⟧ is the norm on ⟦\R^1⟧, so ⟦|f|⟧ is a composition of continuous functions. For two numbers, ⟦\max(s,t)=\tfrac12\big(s+t+|s-t|\big)⟧ and ⟦\min(s,t)=\tfrac12\big(s+t-|s-t|\big)⟧: check the cases ⟦s\ge t⟧ and ⟦s<t⟧. So the maximum and the minimum are built by the rules. <span class="qed">∎</span></p>
+</div>
+<p><strong>Functions from school calculus.</strong> The exponential function, the logarithm on the positive numbers, sine, cosine and the square root on the numbers from 0 on are continuous. This course takes these facts from school calculus and does not prove them here. With the rules, every formula built from them is continuous wherever it is defined. For example ⟦w\mapsto\ln\left(1+e^{-w}\right)⟧ is continuous on the real line.</p>
+<p><strong>Small numbers for the tolerance form.</strong> Take ⟦f(t)=3t+1⟧ at ⟦t=2⟧. Then ⟦|f(s)-f(2)|=3\,|s-2|⟧. For the precision ⟦\eps=0.06⟧ the tolerance ⟦\delta=0.02⟧ works, and in general ⟦\delta=\eps/3⟧. The function is Lipschitz with ⟦L=3⟧, and for a Lipschitz function ⟦\delta=\eps/L⟧ always works.</p>
+<div class="box thm" id="br-compact-prop-level"><div class="label">Proposition B5.14 <span class="bname">(Continuous functions describe closed sets)</span></div>
+<p>Let ⟦f⟧ be a continuous real function on ⟦\R^n⟧ and ⟦c⟧ a number. Then the sets of all ⟦x⟧ with ⟦f(x)\le c⟧, with ⟦f(x)\ge c⟧, and with ⟦f(x)=c⟧, are closed.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦f(x_k)\le c⟧ for every ⟦k⟧ and ⟦x_k\to x⟧. By continuity ⟦f(x_k)\to f(x)⟧, and by part 3 of Theorem B4.3 the limit satisfies ⟦f(x)\le c⟧. The case ⟦\ge⟧ is the same, and the set with ⟦=⟧ is the intersection of the other two, which is closed by <a class="ref" href="#br-compact-p9">Problem B5.9</a>. <span class="qed">∎</span></p>
+</div>
+<p><strong>What this buys.</strong> Proposition B5.8 becomes a list of examples: the closed ball is ⟦\norm{x-c}\le r⟧, the sphere is ⟦\norm{x}=1⟧, the half-space is ⟦a^Tx\le\beta⟧. For a loss ⟦f⟧, the set of all weights with loss at most ⟦c⟧ is closed. Session 4 needs exactly this set. With a strict inequality the statement fails: the set with ⟦f(x)<c⟧ need not be closed.</p>
+<p><strong>What changes at a jump.</strong> The count ⟦E⟧ of the opening question is not continuous at 0, and the set of all ⟦w⟧ with ⟦E(w)\le\tfrac12⟧ is the set of all ⟦w>0⟧, which is not closed. The proposition needs continuity.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Why is ⟦f(x)=x_1x_2+3\,\norm{x}⟧ continuous on ⟦\R^2⟧? Is the set of all ⟦x⟧ with ⟦x_1x_2+3\,\norm{x}\le5⟧ closed?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦x_1x_2⟧ is a polynomial in the entries, the norm is continuous, and sums and multiples of continuous functions are continuous (Propositions B5.12 and B5.13). The set is closed by Proposition B5.14.</p></div></details></div>
+<h4 class="drillh" id="br-compact-s3-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: tolerances with numbers, the square function treated both ways, a jump, the hinge loss as a Lipschitz function, four statements to prove or refute, then the number of mistakes as a function of a threshold.</p>
+<div class="box exer" id="br-compact-p13"><div class="label">Problem B5.13 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Tolerances with numbers)</span></div>
+<p class="uses">Skill: finding a tolerance for a given precision. About 4 minutes.</p>
+<p>(a) For ⟦f(t)=5t-2⟧ at ⟦t=1⟧ and the precision ⟦\eps=0.1⟧, find a tolerance ⟦\delta⟧. (b) For ⟦f(t)=t^2⟧ at ⟦t=1⟧ and ⟦\eps=0.1⟧, show that ⟦\delta=0.04⟧ works. (c) Does ⟦\delta=0.05⟧ work in (b)?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦|t^2-1|=|t-1|\,|t+1|⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦|f(t)-f(1)|=5\,|t-1|⟧, so ⟦\delta=0.02⟧ works.</p>
+<p>(b) If ⟦|t-1|<0.04⟧, then ⟦|t+1|<2.04⟧, so ⟦|t^2-1|<0.04\cdot2.04=0.0816<0.1⟧.</p>
+<p>(c) No. The point ⟦t=1.049⟧ is closer than ⟦0.05⟧ to 1, and ⟦1.049^2-1\approx0.1004>0.1⟧.</p>
+<p><strong>What to notice.</strong> A tolerance that works can always be made smaller. It cannot always be made larger.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p14"><div class="label">Problem B5.14 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The square function, both ways)</span></div>
+<p class="uses">Skill: one statement proved with sequences and with tolerances. About 7 minutes.</p>
+<p>Let ⟦f(t)=t^2⟧ on the real line and let ⟦a⟧ be a real number.</p>
+<p>(a) Prove with Definition B5.10 that ⟦f⟧ is continuous at ⟦a⟧. (b) Prove it again with Theorem B5.11: for a given ⟦\eps⟧ name a ⟦\delta⟧. (c) Does your ⟦\delta⟧ depend on ⟦a⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): if ⟦|t-a|<1⟧, then ⟦|t+a|<2|a|+1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If ⟦t_k\to a⟧, then ⟦t_k^2=t_k\cdot t_k\to a\cdot a⟧ by the product rule of Theorem B4.3.</p>
+<p>(b) Let ⟦\eps>0⟧, and let ⟦\delta⟧ be the smaller of 1 and ⟦\frac\eps{2|a|+1}⟧. If ⟦|t-a|<\delta⟧, then ⟦|t+a|\le|t-a|+2|a|<2|a|+1⟧, so ⟦|t^2-a^2|=|t-a|\,|t+a|<\delta\,(2|a|+1)\le\eps⟧.</p>
+<p>(c) Yes. For a large ⟦|a|⟧ the tolerance must be small, because the graph is steep there. The square function is continuous at every point and is not Lipschitz on the whole line.</p>
+<p><strong>Why the key move works.</strong> The factor ⟦|t+a|⟧ is not constant. Restricting ⟦t⟧ to a distance below 1 from ⟦a⟧ first puts a bound on it, and then the other factor does the work.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p15"><div class="label">Problem B5.15 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A jump)</span></div>
+<p class="uses">Skill: refuting continuity at one point and proving it at all others. About 6 minutes.</p>
+<p>Let ⟦E(t)=1⟧ for ⟦t\le0⟧ and ⟦E(t)=0⟧ for ⟦t>0⟧.</p>
+<p>(a) Show with a sequence that ⟦E⟧ is not continuous at 0. (b) Show with Theorem B5.11 that ⟦E⟧ is continuous at every ⟦a\ne0⟧. (c) Which precisions ⟦\eps⟧ have no tolerance ⟦\delta⟧ at the point 0?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) choose ⟦\delta=|a|⟧. What does ⟦E⟧ do on the points closer than ⟦|a|⟧ to ⟦a⟧?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\frac1k\to0⟧ and ⟦E\left(\frac1k\right)=0⟧ for every ⟦k⟧, which does not converge to ⟦E(0)=1⟧.</p>
+<p>(b) Let ⟦a\ne0⟧ and ⟦\delta=|a|⟧. Every ⟦t⟧ with ⟦|t-a|<|a|⟧ has the same sign as ⟦a⟧, so ⟦E(t)=E(a)⟧ and ⟦|E(t)-E(a)|=0<\eps⟧ for every ⟦\eps⟧.</p>
+<p>(c) Every ⟦\eps\le1⟧. For every ⟦\delta>0⟧ the point ⟦\frac\delta2⟧ is closer than ⟦\delta⟧ to 0 and has ⟦|E(\frac\delta2)-E(0)|=1⟧. For ⟦\eps>1⟧ every ⟦\delta⟧ works.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p16"><div class="label">Problem B5.16 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The hinge loss is Lipschitz)</span></div>
+<p class="uses">Skill: a Lipschitz constant from the triangle inequality and from Cauchy-Schwarz. About 8 minutes.</p>
+<p>(a) Prove that ⟦|\max(0,s)-\max(0,t)|\le|s-t|⟧ for all real ⟦s⟧ and ⟦t⟧.</p>
+<p>(b) Fix a feature vector ⟦x\in\R^n⟧ and a label ⟦y⟧ equal to 1 or ⟦-1⟧. The hinge loss of the weights ⟦w\in\R^n⟧ is ⟦H(w)=\max\big(0,\ 1-y\,w^Tx\big)⟧. Prove that ⟦|H(w)-H(v)|\le\norm{x}\,\norm{w-v}⟧, and conclude that ⟦H⟧ is continuous.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) use ⟦\max(0,t)=\tfrac12(t+|t|)⟧ and Problem B3.2.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) apply (a) and then the Cauchy-Schwarz inequality to ⟦(w-v)^Tx⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\max(0,s)-\max(0,t)=\tfrac12\big((s-t)+(|s|-|t|)\big)⟧. By the triangle inequality and ⟦\big||s|-|t|\big|\le|s-t|⟧ its absolute value is at most ⟦\tfrac12\big(|s-t|+|s-t|\big)⟧.</p>
+<p>(b) By (a), ⟦|H(w)-H(v)|\le\big|(1-y\,w^Tx)-(1-y\,v^Tx)\big|=|y|\,|(w-v)^Tx|\le\norm{w-v}\,\norm{x}⟧. The last step is Theorem B3.2 and ⟦|y|=1⟧. So ⟦H⟧ is Lipschitz with ⟦L=\norm{x}⟧, and continuous by Proposition B5.13.</p>
+<p><strong>Where this returns.</strong> The function ⟦t\mapsto\max(0,t)⟧ is the activation called ReLU. Part (a) says that it never stretches a difference. The modules on neural networks multiply such constants layer by layer.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p17"><div class="label">Problem B5.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Prove or refute)</span></div>
+<p class="uses">Skill: the rules and their false converses. About 5 minutes.</p>
+<p>All functions are real functions on the real line. (a) If ⟦f^2⟧ is continuous, then ⟦f⟧ is continuous. (b) If ⟦f⟧ and ⟦g⟧ are not continuous at 0, then ⟦f+g⟧ is not continuous at 0. (c) If ⟦f⟧ is continuous, then ⟦|f|⟧ is continuous. (d) If ⟦f⟧ is continuous, the set of all ⟦t⟧ with ⟦f(t)<1⟧ is closed.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The function ⟦E⟧ of Problem B5.15 and the function ⟦1-E⟧ help in (a) and (b).</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) False. ⟦f=2E-1⟧ takes the values 1 and ⟦-1⟧ and jumps at 0, and ⟦f^2=1⟧ is constant.</p>
+<p>(b) False. ⟦E⟧ and ⟦1-E⟧ both jump at 0, and their sum is the constant 1.</p>
+<p>(c) True, by part 5 of Proposition B5.13.</p>
+<p>(d) False. For ⟦f(t)=t⟧ the set is the set of all ⟦t<1⟧. The sequence ⟦1-\frac1k⟧ lies in it and converges to 1, which is outside.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p18"><div class="label">Problem B5.18 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Mistakes as a function of a threshold)</span></div>
+<p class="uses">Skill: seeing why the number of mistakes cannot guide a method that moves by small steps. About 9 minutes.</p>
+<p>Three examples lie on a line: ⟦x=1⟧ with the label ⟦-1⟧, and ⟦x=2⟧ and ⟦x=4⟧ with the label 1. A classifier with the threshold ⟦w⟧ predicts the label 1 when ⟦x>w⟧ and ⟦-1⟧ otherwise.</p>
+<p>(a) Find the number of mistakes ⟦M(w)⟧ for every real ⟦w⟧. (b) At which thresholds is ⟦M⟧ not continuous? (c) What is the slope of ⟦M⟧ at every other threshold, and what does a method that follows the slope learn from it? (d) A substitute is ⟦S(w)=\sum_i\max\big(0,\ 1-y_i(x_i-w)\big)⟧ with the labels ⟦y_i⟧. Compute ⟦S(1.5)⟧ and say why ⟦S⟧ is continuous.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) the answer changes only when ⟦w⟧ passes one of the three examples. Treat the four ranges of ⟦w⟧ separately.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) For ⟦w<1⟧ all three are predicted 1, so the first example is wrong: ⟦M=1⟧. For ⟦1\le w<2⟧ all are right: ⟦M=0⟧. For ⟦2\le w<4⟧ the second example is wrong: ⟦M=1⟧. For ⟦w\ge4⟧ the second and third are wrong: ⟦M=2⟧.</p>
+<p>(b) At 1, 2 and 4. For example ⟦1-\frac1k\to1⟧ with ⟦M\left(1-\frac1k\right)=1⟧ and ⟦M(1)=0⟧.</p>
+<p>(c) Near every other threshold ⟦M⟧ is constant, so its slope is 0. The slope says "no change in any direction", also at thresholds that make mistakes. A method that follows the slope does not move.</p>
+<p>(d) The three terms at ⟦w=1.5⟧ are ⟦\max(0,\,1+(1-1.5))=0.5⟧, ⟦\max(0,\,1-(2-1.5))=0.5⟧ and ⟦\max(0,\,1-(4-1.5))=0⟧. So ⟦S(1.5)=1⟧. Each term is the maximum of 0 and a polynomial in ⟦w⟧, and ⟦S⟧ is their sum. It is continuous by Propositions B5.12 and B5.13.</p>
+<p><strong>Where this returns.</strong> ⟦S⟧ is the hinge loss of this data set. It is positive at ⟦w=1.5⟧ although that threshold makes no mistake, because it also asks for a margin. The modules on classification study how a minimizer of such a substitute relates to the number of mistakes.</p>
+</div></details>
+</div>
+
+@@block i=br-compact-s4
+@@title Session 4. When does a largest value exist?
+<h3 id="br-compact-s4">Session 4. When does a largest value exist?</h3>
+<p class="uses">Session plan, 65 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 6, practice 39, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Say what compact means for a subset of ⟦\R^n⟧. Then state the theorem of Bolzano and Weierstrass for vectors (Theorem B5.9).</p>
+<p><strong>A question to answer first.</strong> Three functions on three sets: ⟦f(t)=t⟧ on the open interval ⟦(0,1)⟧. Then ⟦g(t)=e^{-t}⟧ on the whole real line. Then ⟦h(x)=x_1+x_2⟧ on the unit circle in ⟦\R^2⟧. Predict for each: does it have a largest value, and does it have a smallest value?</p>
+<p>Only ⟦h⟧ has both. By the Cauchy-Schwarz inequality ⟦|x_1+x_2|\le\sqrt2\,\norm{x}=\sqrt2⟧ on the circle, and the values ⟦\sqrt2⟧ and ⟦-\sqrt2⟧ are taken at ⟦\pm\frac1{\sqrt2}(1,1)⟧. The function ⟦f⟧ comes as close to 1 and to 0 as one likes and takes neither value. The function ⟦g⟧ is not bounded above, and it comes as close to 0 as one likes without reaching it. The three formulas are equally harmless. The difference lies in the sets: the circle is closed and bounded, the interval is not closed, and the line is not bounded.</p>
+<p><strong>The decisive idea: follow points whose values approach the supremum.</strong> Take points of the set whose values come closer and closer to the least upper bound of all values. Because the set is compact, a subsequence of these points converges to a point of the set. Because the function is continuous, the values follow. So the value at the limit point is the supremum.</p>
+<div class="box thm" id="br-compact-thm-evt"><div class="label">Theorem B5.15 <span class="bname">(Extreme value theorem)</span></div>
+<p>Let ⟦K\subseteq\R^n⟧ be compact and not empty, and let ⟦f⟧ be a continuous real function on ⟦K⟧. Then ⟦f⟧ has a largest and a smallest value on ⟦K⟧: there are points ⟦x_{\min}⟧ and ⟦x_{\max}⟧ in ⟦K⟧ with</p>
+⟪f(x_{\min})\le f(x)\le f(x_{\max})\qquad\text{for every }x\in K.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Step 1, the values are bounded above.</strong> Suppose not. Then for every natural ⟦k⟧ there is a point ⟦x_k\in K⟧ with ⟦f(x_k)>k⟧. By Theorem B5.9 a subsequence converges to a point of ⟦K⟧: ⟦x_{k_m}\to x\in K⟧. By continuity ⟦f(x_{k_m})\to f(x)⟧, and a convergent sequence is bounded. But ⟦f(x_{k_m})>k_m\ge m⟧ for every ⟦m⟧. This is a contradiction.</p>
+<p><strong>Step 2, points whose values approach the supremum.</strong> The set of all values ⟦f(x)⟧ with ⟦x\in K⟧ is not empty and bounded above, so it has a supremum ⟦s⟧, by the completeness axiom. By Lemma B4.7, for every natural ⟦k⟧ there is a point ⟦x_k\in K⟧ with ⟦s-\frac1k<f(x_k)\le s⟧. By the squeeze rule ⟦f(x_k)\to s⟧.</p>
+<p><strong>Step 3, a limit point with the value ⟦s⟧.</strong> By Theorem B5.9 a subsequence converges to a point of ⟦K⟧: ⟦x_{k_m}\to x^*\in K⟧. By continuity ⟦f(x_{k_m})\to f(x^*)⟧. The same sequence is a subsequence of ⟦(f(x_k))⟧, so it converges to ⟦s⟧, by Lemma B4.13. A sequence has one limit, so ⟦f(x^*)=s⟧. Put ⟦x_{\max}=x^*⟧.</p>
+<p><strong>Step 4, the smallest value.</strong> The function ⟦-f⟧ is continuous. A point where ⟦-f⟧ is largest is a point where ⟦f⟧ is smallest. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where each assumption is used.</strong> Bounded: to extract a convergent subsequence. Closed: to keep its limit inside ⟦K⟧, where ⟦f⟧ is defined. Continuous: to carry the values to the limit. The completeness axiom: for the supremum, and inside Theorem B5.9. The theorem says that the points exist. It does not say how to find them, and it does not say that they are unique.</p>
+<p><strong>Each assumption is needed.</strong> Not closed: ⟦f(t)=t⟧ on ⟦(0,1)⟧ has no largest value. Not bounded: ⟦g(t)=e^{-t}⟧ on the numbers from 0 on has no smallest value. Not continuous: on the compact interval ⟦[0,1]⟧ the function with ⟦f(t)=t⟧ for ⟦t<1⟧ and ⟦f(1)=0⟧ has the supremum 1 and never takes it.</p>
+<figure class="fig" style="max-width:460px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 170" role="img" aria-label="Three small graphs. Left: a rising line on an open interval, with open dots at both ends, so the top value is not taken. Middle: a falling curve that approaches the level zero and never reaches it. Right: a rising line on a closed interval whose value at the right end drops to zero, so the top value is not taken">
+<line x1="8" y1="120" x2="100" y2="120" class="ln-muted" stroke-width="1"></line>
+<line x1="16" y1="120" x2="16" y2="22" class="ln-muted" stroke-width="1"></line>
+<text x="56" y="140" font-size="10.5" text-anchor="middle">not closed</text>
+<text x="56" y="155" font-size="10" text-anchor="middle" class="muted">no largest value</text>
+<line x1="16" y1="40" x2="100" y2="40" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="20" y1="116" x2="92" y2="44" class="ln-a" stroke-width="2"></line>
+<circle cx="16" cy="120" r="3.2" class="fill-bg ln-a" stroke-width="1.5"></circle>
+<circle cx="96" cy="40" r="3.2" class="fill-bg ln-a" stroke-width="1.5"></circle>
+<line x1="118" y1="120" x2="210" y2="120" class="ln-muted" stroke-width="1"></line>
+<line x1="126" y1="120" x2="126" y2="22" class="ln-muted" stroke-width="1"></line>
+<text x="166" y="140" font-size="10.5" text-anchor="middle">not bounded</text>
+<text x="166" y="155" font-size="10" text-anchor="middle" class="muted">no smallest value</text>
+<polyline points="126,40 128,47.6 130,54.5 132,60.7 134,66.4 136,71.5 138,76.1 140,80.3 142,84.1 144,87.5 146,90.6 148,93.4 150,95.9 152,98.2 154,100.3 156,102.1 158,103.8 160,105.4 162,106.8 164,108 166,109.2 168,110.2 170,111.1 172,112 174,112.7 176,113.4 178,114.1 180,114.6 182,115.1 184,115.6 186,116 188,116.4 190,116.7 192,117 194,117.3 196,117.6 198,117.8 200,118 202,118.2 204,118.4 206,118.5 208,118.7 210,118.8" class="ln-a" stroke-width="2"></polyline>
+<circle cx="126" cy="40" r="3.2" class="fill-a"></circle>
+<line x1="228" y1="120" x2="320" y2="120" class="ln-muted" stroke-width="1"></line>
+<line x1="236" y1="120" x2="236" y2="22" class="ln-muted" stroke-width="1"></line>
+<text x="276" y="140" font-size="10.5" text-anchor="middle">not continuous</text>
+<text x="276" y="155" font-size="10" text-anchor="middle" class="muted">no largest value</text>
+<line x1="236" y1="40" x2="320" y2="40" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="236" y1="120" x2="312" y2="44" class="ln-a" stroke-width="2"></line>
+<circle cx="236" cy="120" r="3.2" class="fill-a"></circle>
+<circle cx="316" cy="40" r="3.2" class="fill-bg ln-a" stroke-width="1.5"></circle>
+<circle cx="316" cy="120" r="3.2" class="fill-a"></circle>
+</svg>
+<figcaption>One assumption dropped at a time. Left: ⟦f(t)=t⟧ on ⟦(0,1)⟧. Middle: ⟦e^{-t}⟧ for ⟦t\ge0⟧. Right: ⟦f(t)=t⟧ for ⟦t<1⟧ and ⟦f(1)=0⟧ on ⟦[0,1]⟧. Open dots are values that are approached and not taken.</figcaption>
+</figure>
+<div class="box thm" id="br-compact-cor-growth"><div class="label">Corollary B5.16 <span class="bname">(A continuous function that grows at infinity has a minimizer)</span></div>
+<p>Let ⟦f⟧ be a continuous real function on ⟦\R^n⟧. Suppose there are a point ⟦x_0⟧ and a radius ⟦R⟧ with ⟦f(x)>f(x_0)⟧ for every ⟦x⟧ with ⟦\norm{x}>R⟧. Then ⟦f⟧ has a <strong>minimizer</strong>: a point ⟦x^*⟧ with ⟦f(x^*)\le f(x)⟧ for every ⟦x\in\R^n⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦K⟧ be the closed ball of all ⟦x⟧ with ⟦\norm{x}\le R⟧. It is compact by Proposition B5.8. The point ⟦x_0⟧ lies in ⟦K⟧, because otherwise the assumption would give ⟦f(x_0)>f(x_0)⟧. By Theorem B5.15 there is a point ⟦x^*\in K⟧ with ⟦f(x^*)\le f(x)⟧ for every ⟦x\in K⟧. For ⟦x⟧ outside ⟦K⟧, ⟦f(x)>f(x_0)\ge f(x^*)⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>A loss with a penalty has a best weight.</strong> For a data table ⟦X⟧, observations ⟦y⟧ and a number ⟦\lambda>0⟧ let</p>
+⟪f(w)=\tfrac12\norm{Xw-y}^2+\tfrac\lambda2\norm{w}^2.⟫
+<p>This is a polynomial in the entries of ⟦w⟧, so it is continuous. At ⟦w=0⟧ its value is ⟦\tfrac12\norm{y}^2⟧. The first term is never negative, so ⟦f(w)\ge\tfrac\lambda2\norm{w}^2⟧, and this is larger than ⟦\tfrac12\norm{y}^2⟧ as soon as ⟦\norm{w}>\norm{y}/\sqrt\lambda⟧. By Corollary B5.16 a minimizer exists, for every table, with dependent columns or not. The modules on regression compute it. Without the penalty this argument fails. A best fit still exists then, by the projection of <a class="ref" href="#br-proj-thm-sub">Theorem B3.8</a>, but it need not be unique.</p>
+<p><strong>A loss without a best weight.</strong> One positive example with the score ⟦w⟧ has the logistic loss ⟦\ell(w)=\ln\left(1+e^{-w}\right)⟧. It is continuous and positive, and ⟦\ell(k)\to\ln1=0⟧ as ⟦k\to\infty⟧. The infimum of its values is 0, and no score has the loss 0. There is no minimizer. The assumption of the corollary fails: far away the loss is small, not large. A training run on this loss sends the score to infinity, which is the situation of <a class="ref" href="#br-compact-p12">Problem B5.12</a>.</p>
+<p><strong>The largest value of a quadratic form on the sphere.</strong> For a square matrix ⟦A⟧ the function ⟦x\mapsto x^TAx⟧ is continuous, and the unit sphere is compact. So a largest and a smallest value exist, for every ⟦A⟧. For ⟦A=\begin{pmatrix}2&1\\1&2\end{pmatrix}⟧ and ⟦\norm{x}=1⟧ we get ⟦x^TAx=2x_1^2+2x_1x_2+2x_2^2=2+2x_1x_2⟧, and ⟦|2x_1x_2|\le x_1^2+x_2^2=1⟧. The largest value is 3, at ⟦\frac1{\sqrt2}(1,1)⟧, and the smallest is 1, at ⟦\frac1{\sqrt2}(1,-1)⟧. The modules on symmetric matrices prove that a point of the sphere where ⟦x^TAx⟧ is largest is an eigenvector of ⟦A⟧. Its existence is what the extreme value theorem supplies.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Let ⟦K\subseteq\R^n⟧ be compact and not empty, and ⟦c\in\R^n⟧. Is there a point of ⟦K⟧ that is closest to ⟦c⟧? Which results do you need?</p>
+<details class="ans"><summary>Answer</summary><div><p>Yes. The function ⟦x\mapsto\norm{x-c}⟧ is continuous: it is Lipschitz with ⟦L=1⟧, because ⟦\big|\norm{x-c}-\norm{y-c}\big|\le\norm{x-y}⟧ by Problem B3.2. By Theorem B5.15 it has a smallest value on ⟦K⟧.</p></div></details></div>
+<h4 class="drillh" id="br-compact-s4-practice">Independent practice, about 37 minutes</h4>
+<p class="uses">Order: largest and smallest values with numbers, a linear function on the unit ball, the nearest point of a compact set, four requests for examples, then three losses and the question whether a best weight exists.</p>
+<div class="box exer" id="br-compact-p19"><div class="label">Problem B5.19 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Largest and smallest values, or the reason why not)</span></div>
+<p class="uses">Skill: checking the assumptions before looking for a largest value. About 6 minutes.</p>
+<p>Find the largest and the smallest value, or say why one does not exist. (a) ⟦t^2⟧ on ⟦[-1,2]⟧. (b) ⟦\frac1t⟧ on ⟦(0,1]⟧. (c) ⟦\frac t{1+t^2}⟧ on the real line. (d) ⟦e^{-t}⟧ on the numbers ⟦t\ge0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c): ⟦\frac t{1+t^2}\le\frac12⟧ is the same as ⟦(t-1)^2\ge0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Smallest value 0 at ⟦t=0⟧, largest value 4 at ⟦t=2⟧. The interval is compact.</p>
+<p>(b) Smallest value 1 at ⟦t=1⟧. No largest value: ⟦\frac1t⟧ takes the value ⟦k⟧ at ⟦t=\frac1k⟧. The set is not closed.</p>
+<p>(c) ⟦2t\le1+t^2⟧ and ⟦-2t\le1+t^2⟧ for every ⟦t⟧, so the values lie between ⟦-\tfrac12⟧ and ⟦\tfrac12⟧. The largest value ⟦\tfrac12⟧ is taken at ⟦t=1⟧ and the smallest ⟦-\tfrac12⟧ at ⟦t=-1⟧. The real line is not compact, and still both exist.</p>
+<p>(d) Largest value 1 at ⟦t=0⟧. No smallest value: the values are positive and come arbitrarily close to 0. The set is not bounded.</p>
+<p><strong>What to notice.</strong> Part (c): the theorem gives conditions that are sufficient and not necessary.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p20"><div class="label">Problem B5.20 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A linear function on the unit ball)</span></div>
+<p class="uses">Skill: existence from the theorem, the value from Cauchy-Schwarz. About 8 minutes.</p>
+<p>Let ⟦a\in\R^n⟧ with ⟦a\ne0⟧, and ⟦f(x)=a^Tx⟧.</p>
+<p>(a) Why does ⟦f⟧ have a largest value on the closed unit ball? (b) Find the largest value and a point where it is taken. (c) Carry this out for ⟦a=(3,4)⟧. (d) Prove that ⟦f⟧ has no largest value on the open unit ball.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦a^Tx\le\norm{a}\,\norm{x}⟧, with equality when ⟦x⟧ is a positive multiple of ⟦a⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦f⟧ is continuous and the closed ball is compact. Theorem B5.15 applies.</p>
+<p>(b) For ⟦\norm{x}\le1⟧, Theorem B3.2 gives ⟦a^Tx\le\norm{a}\,\norm{x}\le\norm{a}⟧. The point ⟦x=\frac a{\norm{a}}⟧ has length 1 and ⟦a^Tx=\frac{a^Ta}{\norm{a}}=\norm{a}⟧. The largest value is ⟦\norm{a}⟧.</p>
+<p>(c) ⟦\norm{a}=5⟧, taken at ⟦(0.6,\,0.8)⟧.</p>
+<p>(d) For ⟦\norm{x}<1⟧, ⟦a^Tx\le\norm{a}\,\norm{x}<\norm{a}⟧. But the points ⟦\left(1-\frac1k\right)\frac a{\norm{a}}⟧ of the open ball have the values ⟦\left(1-\frac1k\right)\norm{a}⟧, which come arbitrarily close to ⟦\norm{a}⟧. If ⟦f⟧ had a largest value ⟦v⟧ there, then ⟦v<\norm{a}⟧ and ⟦v\ge\left(1-\frac1k\right)\norm{a}⟧ for every ⟦k⟧, which gives ⟦v\ge\norm{a}⟧ in the limit.</p>
+<p><strong>Where this returns.</strong> The direction ⟦\frac a{\norm{a}}⟧ is the direction in which a linear function grows fastest. With the gradient in place of ⟦a⟧ this becomes the direction of steepest ascent.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p21"><div class="label">Problem B5.21 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The nearest point)</span></div>
+<p class="uses">Skill: existence without a formula, and what it does not give. About 7 minutes.</p>
+<p>By the retrieval question, a compact set that is not empty has a point nearest to any given ⟦c⟧.</p>
+<p>(a) Show with the unit circle and ⟦c=0⟧ that the nearest point need not be unique. (b) Show with the open unit disc and ⟦c=(2,0)⟧ that "closed" cannot be dropped. (c) A subspace is closed and not bounded. Why does it still have a nearest point to every ⟦c⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦\norm{x-c}\ge\norm{c}-\norm{x}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Every point of the circle has the distance 1 from the origin. All of them are nearest points.</p>
+<p>(b) For ⟦\norm{x}<1⟧, ⟦\norm{x-c}\ge2-\norm{x}>1⟧. The points ⟦\left(1-\frac1k,0\right)⟧ of the disc have the distances ⟦1+\frac1k⟧. So the distances come arbitrarily close to 1 and are all larger than 1. No point of the open disc is nearest.</p>
+<p>(c) By Theorem B3.8 the projection of ⟦c⟧ is the nearest point, and it is unique. That proof used right angles and no compactness. One can also argue with Corollary B5.16, after describing the points of the subspace by their coordinates in an orthonormal basis: far away from the origin the distance to ⟦c⟧ is large.</p>
+<p><strong>What to notice.</strong> Two different reasons give existence: a formula from geometry, or compactness. Compactness reaches much further and gives less: no formula and no uniqueness.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p22"><div class="label">Problem B5.22 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Examples on request)</span></div>
+<p class="uses">Skill: producing an example for each missing assumption, or a reason why there is none. About 6 minutes.</p>
+<p>Give an example, or explain why none exists. (a) A continuous function on a bounded set without a largest value. (b) A function on ⟦[0,1]⟧ without a largest value. (c) A continuous function on a closed set without a smallest value. (d) A continuous function on ⟦[0,1]⟧ that is not bounded.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦f(t)=t⟧ on ⟦(0,1)⟧.</p>
+<p>(b) ⟦f(t)=t⟧ for ⟦t<1⟧ and ⟦f(1)=0⟧. It is not continuous at 1.</p>
+<p>(c) ⟦f(t)=e^{-t}⟧ on the real line, or ⟦f(t)=t⟧ on the real line.</p>
+<p>(d) None exists. The interval is compact, and by Theorem B5.15 a continuous function on it has a largest and a smallest value, so it is bounded.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-compact-p23"><div class="label">Problem B5.23 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Does a best weight exist?)</span></div>
+<p class="uses">Skill: checking the assumption of Corollary B5.16 for three losses. About 10 minutes.</p>
+<p>(a) One feature value ⟦x=2⟧ with the observation ⟦y=4⟧ and the penalty ⟦\lambda=1⟧ give the loss ⟦f(w)=\tfrac12(2w-4)^2+\tfrac12w^2⟧. Find its minimizer by completing the square. Does it lie within the radius ⟦\norm{y}/\sqrt\lambda⟧ of the text?</p>
+<p>(b) Let ⟦\lambda>0⟧ and ⟦\norm{w}_1=|w_1|+\dots+|w_n|⟧. Prove that ⟦f(w)=\tfrac12\norm{Xw-y}^2+\lambda\,\norm{w}_1⟧ has a minimizer.</p>
+<p>(c) Show that ⟦\ell(w)=\ln\left(1+e^{-w}\right)⟧ has no minimizer on the real line, and that ⟦\ell(w)+\tfrac12w^2⟧ has one.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) show ⟦\norm{w}_1\ge\norm{w}⟧ by squaring, and compare ⟦f(w)⟧ with ⟦f(0)⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For the second half of (c), ⟦\ell(0)=\ln2⟧ and ⟦\ell(w)>0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦f(w)=2.5\,w^2-8w+8=2.5\,(w-1.6)^2+1.6⟧. The minimizer is ⟦w=1.6⟧ with the value ⟦1.6⟧. The radius is ⟦4/1=4⟧, and ⟦1.6\le4⟧.</p>
+<p>(b) Each ⟦|w_i|⟧ is continuous, so ⟦f⟧ is continuous. ⟦\norm{w}_1^2=\sum_iw_i^2+\sum_{i\ne j}|w_i|\,|w_j|\ge\norm{w}^2⟧, so ⟦\norm{w}_1\ge\norm{w}⟧. Hence ⟦f(w)\ge\lambda\,\norm{w}⟧, and this is larger than ⟦f(0)=\tfrac12\norm{y}^2⟧ as soon as ⟦\norm{w}>\frac{\norm{y}^2}{2\lambda}⟧. Corollary B5.16 applies with ⟦x_0=0⟧.</p>
+<p>(c) ⟦1+e^{-w}>1⟧, so ⟦\ell(w)>0⟧ for every ⟦w⟧. And ⟦\ell(k)\to\ln1=0⟧, because ⟦e^{-k}=\left(\frac1e\right)^k\to0⟧ and the logarithm is continuous at 1. So the infimum of the values is 0 and is not a value. For the second function, ⟦\ell(w)+\tfrac12w^2>\tfrac12w^2>\ln2⟧ as soon as ⟦|w|>\sqrt{2\ln2}\approx1.18⟧, and the value at 0 is ⟦\ln2⟧. Corollary B5.16 applies. A computer finds the minimizer near ⟦w=0.40⟧.</p>
+<p><strong>What to notice.</strong> In (a) the minimizer without the penalty would be ⟦w=2⟧. The penalty pulls it toward 0 and, in (c), it creates a minimizer where there was none. This is one reason why penalties are added to losses.</p>
+<p><strong>Typical error.</strong> Setting a derivative to zero and calling the solution "the minimum" without asking whether a minimizer exists. For ⟦\ell⟧ the derivative is never zero, and for other losses a point with derivative zero need not be a minimizer.</p>
+</div></details>
+</div>

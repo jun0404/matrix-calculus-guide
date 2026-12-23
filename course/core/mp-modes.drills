@@ -1,0 +1,75 @@
+=== s1
+:drill d1 | Probability of a deviation
+On $(0,1)$ with Lebesgue measure let $X_n(\omega)=\omega^n$. Find $P(X_n>\eps)$ for $0<\eps<1$ and decide on convergence in probability and almost surely.
+:hint
+$\omega^n>\eps$ means $\omega>\eps^{1/n}$.
+:sol
+$P(X_n>\eps)=1-\eps^{1/n}\to0$, so $X_n\to0$ in probability. Also $\omega^n\to0$ for every $\omega\in(0,1)$, so almost surely.
+:drill d2 | How long until it is quiet?
+Let $P(A_n)=2^{-n}$. Bound the probability that some $A_n$ with $n\ge m$ happens, and find $m$ for which this is below $0.001$.
+:hint
+Union bound and a geometric series.
+:sol
+$\sum_{n\ge m}2^{-n}=2^{1-m}$. It is below $0.001$ from $m=11$ on, since $2^{-10}\approx0.00098$.
+:drill d3 | Limits of combinations
+$X_n\to2$ and $Y_n\to-1$ in probability. Find the limits in probability of $X_nY_n$, $X_n^2+Y_n$ and $\tfrac{Y_n}{X_n}$.
+:hint
+The last function is continuous near $(2,-1)$.
+:sol
+$-2$, $3$ and $-\tfrac12$. For the quotient, $(x,y)\mapsto y/x$ is continuous at the limit point, and the probability that $|X_n|<1$ tends to 0.
+:drill d4 | A subsequence that converges
+In the typewriter example [[.typewriter]] find a subsequence that converges to 0 almost surely.
+:hint
+Take the first interval of each round.
+:sol
+The intervals $(0,\tfrac1k]$, $k=1,2,\dots$. Each point $\omega>0$ leaves them when $\tfrac1k<\omega$.
+=== s2
+:drill d5 | Norms of a spike
+Let $X=n\mathbf 1_{(0,1/n^2)}$ on $(0,1)$. Compute $\norm X_1$, $\norm X_2$ and $\norm X_4$.
+:hint
+$\E X^p=n^{p-2}$.
+:sol
+$\norm X_1=\tfrac1n$, $\norm X_2=1$, $\norm X_4=(n^2)^{1/4}=\sqrt n$. They increase with $p$, as they must.
+:drill d6 | Mean-square error of an estimate
+$\hat\theta_n$ has bias $\tfrac2n$ and variance $\tfrac5n$. Does $\hat\theta_n\to\theta$ in $L^2$? Bound $P(|\hat\theta_n-\theta|>0.1)$ for $n=10^4$.
+:hint
+Squared error is squared bias plus variance.
+:sol
+$\E(\hat\theta_n-\theta)^2=\tfrac4{n^2}+\tfrac5n\to0$, so yes. For $n=10^4$ it is about $5.0004\cdot10^{-4}$, and dividing by $0.01$ gives the bound $0.05$.
+:drill d7 | Is it uniformly integrable?
+Decide for (a) $X_n=n\mathbf 1_{(0,1/n)}$, (b) $X_n=\sqrt n\,\mathbf 1_{(0,1/n)}$, (c) $X_n=X$ for all $n$ with $\E|X|<\infty$.
+:hint
+Look at $\sup_n\E|X_n|\mathbf 1_{\{|X_n|>K\}}$ for large $K$.
+:sol
+(a) No: for $n>K$ the expectation is 1. (b) Yes: for $n>K^2$ it is $n^{-1/2}<\tfrac1K$, and otherwise 0. (c) Yes, by dominated convergence as $K\to\infty$.
+:drill d8 | A Cauchy sequence of partial sums
+Let $\xi_1,\xi_2,\dots$ be independent with mean 0 and variance 1 and $S_n=\sum_{k\le n}2^{-k}\xi_k$. Show that $S_n$ converges in $L^2$ and find the variance of the limit.
+:hint
+$\E(S_n-S_m)^2=\sum_{m<k\le n}4^{-k}$.
+:sol
+The sum is at most $\tfrac{4^{-m}}3\to0$, so the sequence is Cauchy and converges by [[.complete]]. The variance of the limit is $\sum_{k\ge1}4^{-k}=\tfrac13$.
+=== s3
+:drill d9 | Limits of distribution functions
+Let $X_n=\tfrac1n$ and $Y_n=-\tfrac1n$ (constants). Find the pointwise limits of their distribution functions and compare with the distribution function of 0.
+:hint
+At $t=0$ they differ.
+:sol
+$F_{X_n}(0)=0$ for all $n$ and $F_{Y_n}(0)=1$, while $F(0)=1$. For $t\ne0$ both converge to $F(t)$. The point 0 is a jump of $F$, so it does not count, and both sequences converge in law to 0.
+:drill d10 | The minimum of many uniforms
+Let $U_1,\dots,U_n$ be independent and uniform on $(0,1)$ and $X_n=n\min_iU_i$. Find the limit law.
+:hint
+$P(X_n>t)=(1-\tfrac tn)^n$.
+:sol
+$P(X_n>t)\to e^{-t}$ for $t\ge0$, so $X_n$ converges in law to an exponential variable.
+:drill d11 | Same law, different variables
+Let $U$ be uniform on $(0,1)$ and $X_n=U$ for even $n$, $X_n=1-U$ for odd $n$. In which modes does $X_n$ converge?
+:hint
+$1-U$ has the same law as $U$.
+:sol
+All $X_n$ have the law $U(0,1)$, so $X_n$ converges in law to $U$. Not in probability: $|X_{n+1}-X_n|=|2U-1|$ does not tend to 0.
+:drill d12 | Which test functions are allowed?
+$X_n\Rightarrow X$ on $\R$. For which of these does $\E f(X_n)\to\E f(X)$ follow: $f(x)=\cos x$, $f(x)=x^2$, $f(x)=\mathbf 1_{\{x\le0\}}$, $f(x)=\tfrac1{1+e^{-x}}$?
+:hint
+Bounded and continuous.
+:sol
+For $\cos x$ and for the logistic function. $x^2$ is not bounded, and the indicator is not continuous (it works when $P(X=0)=0$).

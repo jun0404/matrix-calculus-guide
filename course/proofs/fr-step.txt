@@ -1,0 +1,13 @@
+# fr-step
+:for fr-step-t2 | Proof
+**The inequality is necessary.** For convex $f$ with an $L$-Lipschitz gradient this is [[gd-thm-smooth]].
+
+**It is sufficient.** We construct $f$ through its conjugate. Let $f_i^*=\ip{g_i}{x_i}-f_i$ and
+$$\psi(s)=\max_i\Big\{f_i^*+\ip{x_i}{s-g_i}+\frac1{2L}\norm{s-g_i}^2\Big\}.$$
+Each function in the maximum is $\tfrac1{2L}\norm s^2$ plus an affine function, so $\psi$ is $\tfrac1L$-strongly convex.
+
+*Values at $g_j$.* Taking $i=j$ shows $\psi(g_j)\ge f_j^*$. The inequality of the theorem for the pair $(i,j)$, with $f_i=\ip{g_i}{x_i}-f_i^*$ and $f_j$ in the same way, becomes
+$$f_j^*\ge f_i^*+\ip{x_i}{g_j-g_i}+\frac1{2L}\norm{g_i-g_j}^2 .$$
+So every function in the maximum is at most $f_j^*$ at $s=g_j$, and $\psi(g_j)=f_j^*$. Moreover $\psi(s)\ge f_j^*+\ip{x_j}{s-g_j}$ for all $s$, so $s=g_j$ maximizes $\ip{x_j}s-\psi(s)$.
+
+*The function.* Let $f(x)=\max_s\big(\ip xs-\psi(s)\big)$. It is convex, a supremum of affine functions. Let $s(x)$ be the maximizer. Strong convexity gives $\ip x{s(x)}-\psi(s(x))\ge\ip xs-\psi(s)+\frac1{2L}\norm{s-s(x)}^2$ for every $s$. Use this at $x$ with $s=s(x')$ and at $x'$ with $s=s(x)$ and add: $\ip{x-x'}{s(x)-s(x')}\ge\frac1L\norm{s(x)-s(x')}^2$, so $s(\cdot)$ is $L$-Lipschitz, as in [[smo-thm-dualsmooth]]. Since $\ip{x'-x}{s(x)}\le f(x')-f(x)\le\ip{x'-x}{s(x')}$, $f$ is differentiable with $\nabla f(x)=s(x)$. By the previous step $\nabla f(x_j)=g_j$ and $f(x_j)=\ip{x_j}{g_j}-f_j^*=f_j$.

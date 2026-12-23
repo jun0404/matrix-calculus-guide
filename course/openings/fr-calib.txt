@@ -1,0 +1,24 @@
+# fr-calib 83.0
+heading: Build it from definitions: calibrated predictions
+A forecast of 70 percent rain is calibrated if it rains on 70 percent of the days with this forecast. This section defines the property for a random pair and separates it from accuracy.
+:def cal | Calibrated predictor
+Let $Y\in\{0,1\}$ and let $p(X)\in[0,1]$ be a prediction. It is **calibrated** if $\E[Y\mid p(X)]=p(X)$ almost surely. The **recalibrated** prediction is $c(X)=\E[Y\mid p(X)]$.
+:prop ex | Many calibrated predictors
+For every measurable $g$ the prediction $\E[Y\mid g(X)]$ is calibrated. In particular the constant $\E Y$ and the best prediction $\E[Y\mid X]$ are calibrated.
+:proof
+Let $q=\E[Y\mid g(X)]$. It is a function of $g(X)$, so by the tower rule $\E[Y\mid q]=\E\big[\E[Y\mid g(X)]\mid q\big]=\E[q\mid q]=q$.
+:text
+Calibration alone is therefore no sign of a useful predictor: the constant is calibrated and says nothing about $X$.
+:thm murphy | Decomposition of the squared error
+$$\E(Y-p)^2=\underbrace{\E(c-p)^2}_{\text{calibration error}}+\underbrace{\E\,c(1-c)}_{\text{remaining uncertainty}},$$
+and $\E\,c(1-c)=\Var Y-\Var c$.
+:proof
+$c-p$ is a function of $p(X)$ and $\E[Y-c\mid p(X)]=0$, so the cross term in $\E(Y-c+c-p)^2$ vanishes. $\E[(Y-c)^2\mid p(X)]=c(1-c)$, since $Y$ is 0 or 1 with conditional mean $c$. For the last formula, $\E c=\E Y$ and $\E Y^2=\E Y$.
+:cor rec | Recalibration never hurts
+Replacing $p$ by $c$ reduces the squared error by $\E(c-p)^2$.
+:proof
+$c$ is calibrated and has the same second term.
+:ex two | Two forecasters
+Let $\eta(X)=P(Y=1\mid X)$ be $0.2$ or $0.8$ with equal probability. The constant $0.5$ is calibrated with squared error $0.25$. The forecast $\eta$ is calibrated with error $0.16$. The forecast that says $0.1$ and $0.9$ is not calibrated, with error $0.16+0.01=0.17$. It is still better than the constant.
+:check A predictor always says 0.5, and the event happens in 60 percent of the cases. Find its calibration error and total squared error.
+:answer $(0.6-0.5)^2=0.01$ and $0.01+0.24=0.25$.

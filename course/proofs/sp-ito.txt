@@ -1,0 +1,59 @@
+# sp-ito
+:for sp-ito-itof
+We prove the formula for $\E\int_0^T(|a_t|+b_t^2)\,dt<\infty$. All limits of sums are along partitions of $[0,T]$ with mesh $\norm\pi\to0$, and indices mean $X_i=X_{t_i}$.
+
+**Step 1, fourth moments.** Let $|b|\le K$ and $M_t=\int_0^tb\,dB$. Then $\E(M_t-M_s)^4\le3K^4(t-s)^2$. It is enough to take $s=0$ and a simple $b$, by approximation and Fatou's lemma. On a grid that contains the jumps of $b$, $M_{j+1}=M_j+b_j\Delta B_j$, and conditioning on $\mathcal F_{t_j}$ removes the odd powers of $\Delta B_j$:
+$$\E M_{j+1}^4=\E M_j^4+6\,\E[M_j^2b_j^2]\,\Delta t_j+3\,\E b_j^4\,\Delta t_j^2\le\E M_j^4+3K^4\big(2t_j\Delta t_j+\Delta t_j^2\big)=\E M_j^4+3K^4(t_{j+1}^2-t_j^2),$$
+because $\E M_j^2\le K^2t_j$. Add over $j$.
+
+**Step 2, bounded coefficients and bounded derivatives.** Let $|a|,|b|\le K$ and let $\partial_tf,\partial_xf,\partial_{xx}f$ be bounded. By Taylor's formula
+$$f(T,X_T)-f(0,X_0)=\sum_i\partial_tf(s_i,X_{i+1})\,\Delta t_i+\sum_i\partial_xf(t_i,X_i)\,\Delta X_i+\tfrac12\sum_i\partial_{xx}f(t_i,\zeta_i)\,(\Delta X_i)^2$$
+with $s_i\in[t_i,t_{i+1}]$ and $\zeta_i$ between $X_i$ and $X_{i+1}$. We follow the three sums.
+
+*First sum.* The integrand is continuous along the path, so it tends to $\int_0^T\partial_tf(t,X_t)\,dt$.
+
+*Second sum.* Let $H^\pi_t=\partial_xf(t_i,X_i)$ on $(t_i,t_{i+1}]$. The sum is $\int_0^TH^\pi_ta_t\,dt+\int_0^TH_t^\pi b_t\,dB_t$. Since $H^\pi_t\to\partial_xf(t,X_t)$ boundedly, the first integral converges, and by the Itô isometry and dominated convergence the second converges in $L^2$ to $\int_0^T\partial_xf(t,X_t)b_t\,dB_t$.
+
+*Third sum.* Write $\Delta X_i=\alpha_i+\beta_i$ with $\alpha_i=\int_{t_i}^{t_{i+1}}a\,dt$ and $\beta_i=\int_{t_i}^{t_{i+1}}b\,dB$. Then $\sum_i\alpha_i^2\le K^2T\norm\pi\to0$, and $\E\sum_i\beta_i^2\le K^2T$. By Cauchy-Schwarz $\sum_i|\alpha_i\beta_i|\to0$ in probability. So $(\Delta X_i)^2$ may be replaced by $\beta_i^2$. Let $G_i=\partial_{xx}f(t_i,X_i)$. The path is continuous on $[0,T]$, so $\max_i|\partial_{xx}f(t_i,\zeta_i)-G_i|\to0$ by uniform continuity, and $\zeta_i$ may be replaced by $X_i$. Finally let $\eta_i=\beta_i^2-\int_{t_i}^{t_{i+1}}b_t^2\,dt$. By the isometry on $[t_i,t_{i+1}]$, applied to $b\,\mathbf 1_A$ with $A\in\mathcal F_{t_i}$, $\E[\eta_i\mid\mathcal F_{t_i}]=0$. So the products $G_i\eta_iG_j\eta_j$, $i\ne j$, have mean 0, and by step 1
+$$\E\Big(\sum_iG_i\eta_i\Big)^2=\sum_i\E G_i^2\eta_i^2\le C\sum_i\big(\E\beta_i^4+K^4\Delta t_i^2\big)\le4CK^4\,T\norm\pi\to0 .$$
+What remains is $\tfrac12\sum_iG_i\int_{t_i}^{t_{i+1}}b_t^2\,dt\to\tfrac12\int_0^T\partial_{xx}f(t,X_t)\,b_t^2\,dt$.
+
+So both sides of Itô's formula are equal almost surely at the time $T$. The same holds at all rational times at once, and both sides are continuous in time, so it holds for all times.
+
+**Step 3, unbounded coefficients.** Keep the bounded derivatives and let $a^m=\max(-m,\min(a,m))$, $b^m$ in the same way, and $X^m$ the process with these coefficients. By Doob's inequality ([[sp-proc-doob]]) $\max_{t\le T}|X^m_t-X_t|\to0$ in probability, and along a subsequence almost surely. The formula holds for $X^m$. Every term converges: the integrals in $dt$ by dominated convergence with the dominators $C(1+|a_t|+b_t^2)$, the stochastic integral by the isometry, because $\E\int_0^T\big(\partial_xf(t,X^m_t)b^m_t-\partial_xf(t,X_t)b_t\big)^2dt\to0$ with the dominator $4C^2b_t^2$.
+
+**Step 4, general $f$.** For $R>0$ let $f_R$ have bounded derivatives and agree with $f$ for $|x|\le R$, and let $A_R$ be the event $\max_{t\le T}|X_t|\le R$. On $A_R$ all terms of the formula for $f$ and for $f_R$ agree. (For the stochastic integral: two integrands that agree on $[0,T]$ for every $\omega\in A_R$ have integrals that agree almost surely on $A_R$. When $\partial_xf(t,X_t)b_t$ is not square integrable, this is the definition of its integral.) Since $P(A_R)\to1$, the formula holds almost surely.
+:for sp-ito-prod | Proof
+$X+Y$ and $X-Y$ are Itô processes with diffusion coefficients $b+\beta$ and $b-\beta$. Itô's formula for $f(x)=x^2$ gives $d(X\pm Y)^2=2(X\pm Y)\,d(X\pm Y)+(b\pm\beta)^2dt$. Subtract the two formulas and divide by 4. On the left, $\tfrac14\big((X+Y)^2-(X-Y)^2\big)=XY$. On the right the first terms combine to $X\,dY+Y\,dX$ and the last to $\tfrac14\big((b+\beta)^2-(b-\beta)^2\big)dt=b\beta\,dt$.
+:for sp-ito-itomulti | Proof
+Repeat the proof of [[sp-ito-itof]] with Taylor's formula in $d$ variables. Only the second-order sum is new. With $\beta_i=\int_{t_i}^{t_{i+1}}\sigma\,dB$, a vector, it is $\tfrac12\sum_i\beta_i^T\nabla^2f(X_i)\beta_i$ up to terms that tend to 0. We need the limit of $\sum_iG_i\,(\beta_i)_p(\beta_i)_q$ for bounded $G_i\in\mathcal F_{t_i}$. By the isometry for two integrals ([[sp-ito-itoprop]]) and the independence of the components of $B$,
+$$\E\big[(\beta_i)_p(\beta_i)_q\mid\mathcal F_{t_i}\big]=\E\Big[\int_{t_i}^{t_{i+1}}(\sigma\sigma^T)_{pq}\,dt\,\Big|\,\mathcal F_{t_i}\Big].$$
+Here two integrals against different components $B_j,B_k$ are uncorrelated: for simple integrands $\E[\Delta B_j\Delta B_k\mid\mathcal F_{t_i}]=0$. So the differences $(\beta_i)_p(\beta_i)_q-\int(\sigma\sigma^T)_{pq}dt$ have conditional mean 0. Their fourth-moment bound follows from step 1 for each component. As before the sum converges to $\int_0^TG_t\,(\sigma\sigma^T)_{pq}\,dt$ with $G=\partial_{pq}f(X)$. Adding over $p,q$ gives $\tfrac12\int\tr(\sigma\sigma^T\nabla^2f)\,dt$.
+:for sp-ito-exist
+Let $K$ be the Lipschitz constant, $X^0_t=X_0$ and
+$$X^{k+1}_t=X_0+\int_0^ta(s,X^k_s)\,ds+\int_0^tb(s,X^k_s)\,dB_s .$$
+**One step.** Let $X,Y$ be two adapted continuous processes with $\E\int_0^T(X^2+Y^2)dt<\infty$, and $X',Y'$ their images. By Cauchy-Schwarz for the first integral, Doob's inequality ([[sp-proc-doob]]) and the isometry for the second,
+$$\E\max_{s\le t}(X'_s-Y'_s)^2\le2t\int_0^tK^2\,\E(X_s-Y_s)^2ds+8\int_0^tK^2\,\E(X_s-Y_s)^2ds\le C\int_0^t\E(X_s-Y_s)^2\,ds,\quad C=2K^2(T+4).$$
+**Convergence.** Let $D_k(t)=\E\max_{s\le t}(X^{k+1}_s-X^k_s)^2$. Linear growth and $\E X_0^2<\infty$ make $D_0(T)$ finite, and the one-step bound gives $D_k(t)\le C\int_0^tD_{k-1}(s)\,ds$. By induction $D_k(T)\le D_0(T)\frac{(CT)^k}{k!}$. By Markov's inequality $\sum_kP\big(\max_{s\le T}|X^{k+1}_s-X^k_s|>2^{-k}\big)\le\sum_k4^kD_k(T)<\infty$. So by [[mp-measures-p3]] almost surely the paths $X^k$ converge uniformly on $[0,T]$ to a continuous adapted process $X$. Since $\sum_kD_k(T)^{1/2}<\infty$, they also converge in the norm $\big(\E\max_{s\le T}(\cdot)^2\big)^{1/2}$, by Minkowski's inequality. So $\E\max_{s\le T}X_s^2<\infty$, and the one-step bound with $Y=X^k$ allows the limit in the recursion: $X$ solves the equation.
+
+**Uniqueness.** If $X,Y$ are solutions, both are their own images. So $g(t)=\E\max_{s\le t}(X_s-Y_s)^2$ satisfies $g(t)\le C\int_0^tg(s)\,ds$, and Grönwall's inequality ([[m9-o-gron]] with $a=0$) gives $g=0$. ($g$ is bounded, and its integral is continuous, which is all that the proof of the inequality needs.)
+:for sp-ito-conv | Proof
+Let $X$ solve the Itô equation with drift $\bar a=a+\tfrac12bb'$, where $b$ is twice continuously differentiable, and let $H_t=b(X_t)$. By Itô's formula $dH=h_t\,dt+b'(X_t)b(X_t)\,dB_t$ for some process $h$. The Stratonovich sums are
+$$\sum_i\tfrac12(H_i+H_{i+1})\Delta B_i=\sum_iH_i\Delta B_i+\tfrac12\sum_i\Delta H_i\,\Delta B_i .$$
+The first sum converges to $\int_0^TH\,dB$. For the second use $\Delta H\Delta B=\tfrac14\big((\Delta(H+B))^2-(\Delta(H-B))^2\big)$. The proof of [[sp-ito-itof]] shows that the sum of the squared increments of an Itô process with diffusion coefficient $\beta$ tends to $\int_0^T\beta_t^2dt$ in probability. With $\beta=b'b\pm1$ this gives $\sum_i\Delta H_i\Delta B_i\to\int_0^Tb'(X_t)b(X_t)\,dt$. So
+$$\int_0^Tb(X)\circ dB=\int_0^Tb(X)\,dB+\tfrac12\int_0^Tb(X)b'(X)\,dt ,$$
+and $X_T=X_0+\int a\,dt+\int b(X)\circ dB$. The calculation can be read backward, so the two equations have the same solutions.
+
+**Chain rule.** For smooth $f$ the same argument with the integrand $f'(X)$ and the integrator $X$, whose diffusion coefficients are $f''(X)b$ and $b$, gives $f'(X)\circ dX=f'(X)\,dX+\tfrac12f''(X)b(X)^2dt$. By Itô's formula the right side is $df(X)$.
+:for sp-ito-order | Proof, with explicit conditions
+**Conditions.** Let $a,b$ have bounded derivatives of all orders up to 4, and $\E|X_0|^4<\infty$. Write $\kappa(s)$ for the last grid point before $s$ and $C$ for constants that do not depend on $h$. The scheme is the value at grid points of the process $\hat X_t=X_0+\int_0^ta(\hat X_{\kappa(s)})ds+\int_0^tb(\hat X_{\kappa(s)})dB_s$. As in [[sp-ito-exist]], Grönwall's inequality gives $\E|\hat X_t|^2\le C$, and then $\E|\hat X_s-\hat X_{\kappa(s)}|^2\le Ch$.
+
+**Strong order $\tfrac12$.** Let $g(t)=\E|\hat X_t-X_t|^2$. By the isometry and the Lipschitz property
+$$g(t)\le C\int_0^t\E|\hat X_{\kappa(s)}-X_s|^2ds\le2C\int_0^t\big(\E|\hat X_{\kappa(s)}-\hat X_s|^2+g(s)\big)ds\le C'h+2C\int_0^tg(s)\,ds .$$
+So $g(T)\le C''h$, and $\E|\hat X_T-X_T|\le g(T)^{1/2}$.
+
+**Weak order 1.** Let $g$ be smooth with bounded derivatives and $u(t,x)=\E[g(X_T)\mid X_t=x]$. Differentiating the equation with respect to its starting point shows that $u$ has bounded derivatives in $x$ up to order 4, and by [[sp-anal-kolm]] $\partial_tu+\mathcal Lu=0$, $\mathcal Lu=au'+\tfrac12b^2u''$. Since $u(T,\cdot)=g$, $\E g(\hat X_T)-\E g(X_T)=\sum_n\E\big[u(t_{n+1},\hat X_{t_{n+1}})-u(t_n,\hat X_{t_n})\big]$. Itô's formula on one step, and the equation for $u$, give for each term
+$$\int_{t_n}^{t_{n+1}}\E\Big[\big(a(\hat X_{t_n})-a(\hat X_s)\big)u'(s,\hat X_s)+\tfrac12\big(b(\hat X_{t_n})^2-b(\hat X_s)^2\big)u''(s,\hat X_s)\Big]ds .$$
+For fixed $\hat X_{t_n}$ the bracket is a smooth function of $(s,\hat X_s)$ that vanishes at $s=t_n$. By Itô's formula once more its mean is at most $C(s-t_n)$. So each term is at most $Ch^2$, and there are $T/h$ of them.
+
+**Milstein, strong order 1.** The continuous version has the diffusion coefficient $b(\hat X_{\kappa(s)})+bb'(\hat X_{\kappa(s)})(B_s-B_{\kappa(s)})$, because $\int_0^h(B_s-B_0)\,dB_s=\tfrac12\big((B_h-B_0)^2-h\big)$ by [[sp-ito-sq]]. Taylor's formula gives $b(\hat X_s)$ equal to this coefficient up to an error with mean square at most $Ch^2$. For the drift, $a(\hat X_s)-a(\hat X_{\kappa(s)})=a'b(\hat X_{\kappa(s)})(B_s-B_{\kappa(s)})+R_s$ with $\E R_s^2\le Ch^2$. The integrals over single steps of the first term have conditional mean 0 and variance at most $Ch^3$, so their sum has a mean square of at most $Ch^3\cdot\tfrac Th=C'h^2$. Therefore $g(t)=\E|\hat X_t-X_t|^2\le Ch^2+C\int_0^tg(s)\,ds$, and Grönwall's inequality gives $g(T)\le C'h^2$.

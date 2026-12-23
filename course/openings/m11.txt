@@ -1,0 +1,21 @@
+# m11 19.0
+heading: The objects of this module: parametric laws, estimators, bias and variance
+A simulation returns a random number whose law depends on a parameter. We want the derivative of its mean. This section defines the objects and shows how the quality of a random estimate is measured.
+:def fam | Parametric family, expected value as a function
+A **parametric family** is a collection of laws $P_\theta$, $\theta\in\Theta\subset\R^p$. For a function $f$ the quantity to differentiate is $F(\theta)=\E_\theta f(X)=\int f\,dP_\theta$. A **reparameterization** writes $X=g(\theta,U)$ with a law of $U$ that does not depend on $\theta$, so $F(\theta)=\E f(g(\theta,U))$.
+:def est | Estimator, bias, mean squared error
+An **estimator** of a number $a$ is a random variable $\hat a$ in $L^2$. Its **bias** is $\E\hat a-a$ and its **mean squared error** is $\E(\hat a-a)^2$. It is **unbiased** if the bias is 0.
+:prop bv | Error of an average
+$\E(\hat a-a)^2=\Var\hat a+(\E\hat a-a)^2$. The average of $n$ independent copies has the same bias and the variance $\tfrac1n\Var\hat a$.
+:proof
+Expand around $\E\hat a$: the cross term has mean 0 ([[mp-integral-varrules]]). Variances of independent variables add ([[mp-joint-indmean]]), and the factor $\tfrac1n$ is squared.
+:text
+Averaging removes variance but never bias. That is why unbiased gradient estimators are so useful in stochastic optimization, where the averaging happens over the iterations.
+:prop crn | Common random numbers
+Let $X_\theta=g(\theta,U)$ and $D=\frac{f(X_{\theta+h})-f(X_\theta)}h$. If the two values use the same $U$ and $\E|f(X_{\theta+h})-f(X_\theta)|^2\le K^2h^2$, then $\Var D\le K^2$ for every $h$. If they use independent copies of $U$, then $\Var D=\frac{\Var f(X_{\theta+h})+\Var f(X_\theta)}{h^2}$.
+:proof
+$\Var D\le\E D^2\le K^2$. In the independent case the variances add.
+:ex both | A mean of a square
+Let $X_\theta=\theta+U$ with $U\sim N(0,1)$ and $f(x)=x^2$, so $F(\theta)=\theta^2+1$. With the same $U$, $D=2(\theta+U)+h$, with variance 4 for every $h$. With independent copies the variance is about $\frac{2(4\theta^2+2)}{h^2}$. For $\theta=1$, $h=0.01$ this is $1.2\cdot10^5$.
+:check The estimator $\hat a$ has bias 0.1 and variance 4. How many averaged copies bring the mean squared error below 0.02?
+:answer $\tfrac4n+0.01\le0.02$ gives $n\ge400$. No $n$ brings it below 0.01.

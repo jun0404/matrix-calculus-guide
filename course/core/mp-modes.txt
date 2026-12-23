@@ -1,0 +1,130 @@
+# mp-modes M6
+label: Module M6
+title: Modes of Convergence: Almost Sure, in Probability, in Mean and in Law
+short: Modes of convergence
+src: New module of the measure and probability sequence (M6), built from definitions.
+"The estimate converges to the truth" can mean four different things. This module defines the four, proves which implies which, gives a counterexample for every missing implication, and proves the two structural facts that later modules rest on: the spaces of random variables with finite moments are complete, and convergence in law can be tested with smooth functions only.
+:goal
+- Name the mode of convergence that a statement uses, and give the reason when you pass from one mode to another.
+- Prove Hölder's and Minkowski's inequalities for expectations and the completeness of the space of p-th powers.
+- Show convergence in law by testing smooth functions.
+:note What you need and how the module is built
+**From earlier modules.** Expectation ([[mp-integral]]), Fatou, dominated convergence and uniform integrability ([[mp-limits]]), Cauchy sequences ([[br-seq-def-cauchy]]), the first Borel-Cantelli lemma ([[mp-measures-p3]]).
+
+**Setting.** $X,X_1,X_2,\dots$ are random variables on one probability space, until convergence in law, where each may have its own space.
+=== s1 | Almost surely and in probability
+:def modes | Almost sure convergence, convergence in probability
+$X_n\to X$ **almost surely** if $P(\{\omega:X_n(\omega)\to X(\omega)\})=1$. $X_n\to X$ **in probability** if $P(|X_n-X|>\eps)\to0$ for every $\eps>0$.
+:prop aschar | Almost sure convergence controls the whole tail
+$X_n\to X$ almost surely if and only if $P\big(\sup_{n\ge m}|X_n-X|>\eps\big)\to0$ as $m\to\infty$, for every $\eps>0$. So almost sure convergence implies convergence in probability.
+:proof
+Let $A_m^\eps=\{\sup_{n\ge m}|X_n-X|>\eps\}$. These events decrease in $m$. The point $\omega$ lies in $\bigcap_mA_m^\eps$ exactly when $|X_n(\omega)-X(\omega)|>\eps$ for infinitely many $n$. So $X_n(\omega)\not\to X(\omega)$ if and only if $\omega\in\bigcup_{k}\bigcap_mA_m^{1/k}$. This union is a null set if and only if every $\bigcap_mA_m^{1/k}$ is, which by continuity from above means $P(A_m^{1/k})\to0$ for every $k$. Finally $P(|X_m-X|>\eps)\le P(A_m^\eps)$.
+:ex typewriter | In probability but not almost surely
+On $(0,1]$ with Lebesgue measure list the intervals $(0,1]$, $(0,\tfrac12]$, $(\tfrac12,1]$, $(0,\tfrac13]$, $(\tfrac13,\tfrac23]$, $(\tfrac23,1]$ and so on, and let $X_n$ be the indicator of interval number $n$. The lengths tend to 0, so $X_n\to0$ in probability. But every point lies in one interval of each round, so $X_n(\omega)=1$ infinitely often, and $X_n(\omega)$ converges at no point.
+:thm subseq | Subsequences repair the difference
+If $X_n\to X$ in probability, some subsequence converges to $X$ almost surely. More exactly, $X_n\to X$ in probability if and only if every subsequence has a further subsequence that converges to $X$ almost surely.
+:proof
+Choose $n_1<n_2<\cdots$ with $P(|X_{n_k}-X|>2^{-k})\le2^{-k}$. The probabilities have a finite sum, so by [[mp-measures-p3]] almost surely $|X_{n_k}-X|\le2^{-k}$ for all large $k$, and $X_{n_k}\to X$. This applies to every subsequence, which proves one direction. Conversely suppose $X_n\not\to X$ in probability. Then there are $\eps,\delta>0$ and a subsequence with $P(|X_{n_k}-X|>\eps)\ge\delta$ for all $k$. No further subsequence can converge almost surely, since it would converge in probability.
+:cor cmp | Continuous functions of a limit
+If $X_n\to X$ almost surely, or in probability, and $g:\R\to\R$ is continuous, then $g(X_n)\to g(X)$ in the same mode. The same holds for random vectors, so sums and products of convergent sequences converge.
+:proof
+For almost sure convergence this is continuity at each $\omega$. For convergence in probability use the criterion with subsequences: along a subsequence with $X_{n_k}\to X$ almost surely, $g(X_{n_k})\to g(X)$ almost surely.
+=== s2 | Convergence in mean and completeness
+For $1\le p<\infty$ write $\norm X_p=(\E|X|^p)^{1/p}$.
+:thm holder | Hölder and Minkowski for expectations
+Let $p,q>1$ with $\tfrac1p+\tfrac1q=1$. Then $\E|XY|\le\norm X_p\norm Y_q$, and when both norms are finite, equality holds only if $|X|^p$ and $|Y|^q$ are proportional almost surely. For $p\ge1$, $\norm{X+Y}_p\le\norm X_p+\norm Y_p$. For $1\le r\le p$, $\norm X_r\le\norm X_p$.
+:proof
+**Hölder.** If one factor on the right is 0, the product $XY$ is 0 almost surely. If one is infinite there is nothing to prove. Otherwise divide by the norms, so that both are 1. Young's inequality $ab\le\tfrac{a^p}p+\tfrac{b^q}q$ (concavity of the logarithm, see [[lnm-thm-holder]]) gives $\E|XY|\le\tfrac1p+\tfrac1q=1$. The logarithm is strictly concave, so equality in Young's inequality holds only for $a^p=b^q$. Equality of the expectations therefore forces $|X|^p=|Y|^q$ almost surely for the normalized variables ([[mp-integral-zero]]).
+
+**Minkowski.** The case $p=1$ is the triangle inequality. For $p>1$ let both norms on the right be finite. Then $|X+Y|^p\le2^p(|X|^p+|Y|^p)$ has a finite mean. Write $|X+Y|^p\le|X||X+Y|^{p-1}+|Y||X+Y|^{p-1}$ and apply Hölder with $q=\tfrac p{p-1}$ to both terms: $\norm{X+Y}_p^p\le(\norm X_p+\norm Y_p)\,\norm{X+Y}_p^{p-1}$. Divide.
+
+**Order of the norms.** Apply Hölder to $|X|^r\cdot1$ with exponent $p/r$.
+:def lp | Convergence in mean of order p
+$X_n\to X$ **in $L^p$** if $\norm{X_n-X}_p\to0$. For $p=2$ this is **mean-square convergence**.
+:prop lpp | From means to probabilities
+Convergence in $L^p$ implies convergence in $L^r$ for $1\le r\le p$, and convergence in probability.
+:proof
+The first claim is the order of the norms. For the second, $\eps^p\mathbf 1_{\{|X_n-X|>\eps\}}\le|X_n-X|^p$. Take expectations and divide by $\eps^p$.
+:thm complete | The spaces are complete
+If $X_1,X_2,\dots\in L^p$ is a Cauchy sequence, that is $\norm{X_m-X_n}_p\to0$ as $m,n\to\infty$, then there is $X\in L^p$ with $X_n\to X$ in $L^p$. The same holds for functions on any measure space.
+:proof
+Choose $n_1<n_2<\cdots$ with $\norm{X_{n_{k+1}}-X_{n_k}}_p\le2^{-k}$, and let $S=\sum_k|X_{n_{k+1}}-X_{n_k}|$. By Minkowski the partial sums have norm at most 1, and by monotone convergence $\norm S_p\le1$. So $S<\infty$ almost surely, and there the series $X_{n_1}+\sum_k(X_{n_{k+1}}-X_{n_k})$ converges absolutely. Call its sum $X$ (and put $X=0$ on the null set). So $X_{n_k}\to X$ almost surely. By Fatou, for fixed $n$,
+$$\E|X-X_n|^p\le\liminf_k\E|X_{n_k}-X_n|^p,$$
+and the right side is small for large $n$ by the Cauchy condition. So $X-X_n\in L^p$, hence $X\in L^p$, and $X_n\to X$ in $L^p$. Hölder, Minkowski, monotone convergence and Fatou hold on every measure space.
+:text
+Completeness means that a limit can be constructed without knowing it in advance. The stochastic integral ([[sc-integral-thm-ext]]) and conditional expectation ([[mp-cond]]) are both built in this way.
+:thm uip | When convergence in probability gives convergence of means
+Let $X_n\in L^1$. Then $X_n\to X$ in $L^1$ if and only if $X_n\to X$ in probability and the family $(X_n)$ is uniformly integrable.
+:proof
+**If.** Suppose $\E|X_n-X|\not\to0$. Then along a subsequence $\E|X_{n_k}-X|\ge\delta>0$. A further subsequence converges almost surely, and it is uniformly integrable, so by [[mp-limits-vitali]] its means of $|X_{n_k}-X|$ tend to 0, a contradiction.
+
+**Only if.** Convergence in probability is [[.lpp]]. For uniform integrability, $X\in L^1$, and for any event $A$ and level $L$, $\E|X|\mathbf 1_A\le\E|X|\mathbf 1_{\{|X|>L\}}+L\,P(A)$. Let $C=\sup_n\E|X_n|<\infty$. Then $P(|X_n|>K)\le C/K$, so
+$$\E|X_n|\mathbf 1_{\{|X_n|>K\}}\le\E|X_n-X|+\E|X|\mathbf 1_{\{|X|>L\}}+\frac{LC}K .$$
+Given $\eps$, choose $L$ to make the second term small, then $N$ so that the first is small for $n\ge N$, then $K$ large for the third, and larger still for the finitely many $n<N$.
+=== s3 | Convergence in law
+Often only the distribution of $X_n$ settles down. The central limit theorem is of this kind: the standardized error does not approach any fixed random variable, but its histogram approaches the Gaussian curve.
+:def law | Convergence in law
+$X_n\in\R^d$ **converges in law** to $X$, written $X_n\Rightarrow X$, if $\E f(X_n)\to\E f(X)$ for every bounded continuous $f:\R^d\to\R$. The variables may live on different probability spaces.
+:thm smooth | Smooth test functions are enough
+If $\E f(X_n)\to\E f(X)$ for every $f$ that is bounded with bounded derivatives of orders 1, 2 and 3, then $X_n\Rightarrow X$.
+:proof
+**No mass escapes.** Let $\chi$ be a smooth function with values in $[0,1]$, equal to 0 for $|x|\le1$ and to 1 for $|x|\ge2$, and $\chi_R(x)=\chi(x/R)$. Given $\eps>0$ choose $R$ with $\E\chi_R(X)\le P(|X|\ge R)\le\eps$. Then $P(|X_n|\ge2R)\le\E\chi_R(X_n)\to\E\chi_R(X)\le\eps$, so $P(|X_n|\ge2R)\le2\eps$ for large $n$.
+
+**Approximation.** Let $f$ be continuous with $|f|\le M$. The function $h=f\,(1-\chi_{2R})$ is continuous, equals $f$ for $|x|\le2R$ and vanishes for $|x|\ge4R$, so it is uniformly continuous. Let $h_\delta(x)=\E h(x+\delta Z)$ with $Z$ a standard Gaussian vector. Written as $\int h(y)\,\delta^{-d}\phi((y-x)/\delta)\,dy$ with the Gaussian density $\phi$, it can be differentiated in $x$ as often as we like, with bounded derivatives. By uniform continuity $\sup_x|h_\delta(x)-h(x)|\le\eps$ for small $\delta$. Now
+$$|\E f(X_n)-\E f(X)|\le|\E h_\delta(X_n)-\E h_\delta(X)|+2\eps+2M\,P(|X_n|\ge2R)+2M\,P(|X|\ge2R),$$
+since $|f-h|\le2M\,\mathbf 1_{\{|x|\ge2R\}}$. The first term tends to 0 and the rest is at most $(2+6M)\eps$ for large $n$.
+:thm cdf | On the line: distribution functions
+Let $X_n,X$ be real random variables with distribution functions $F_n,F$. Then $X_n\Rightarrow X$ if and only if $F_n(t)\to F(t)$ at every point $t$ where $F$ is continuous.
+:proof
+**Only if.** For $\eps>0$ let $f$ be 1 on $(-\infty,t]$, 0 on $[t+\eps,\infty)$ and linear between. Then $F_n(t)\le\E f(X_n)\to\E f(X)\le F(t+\eps)$, so $\limsup_nF_n(t)\le F(t+\eps)$. In the same way $\liminf_nF_n(t)\ge F(t-\eps)$. Let $\eps\to0$ and use continuity of $F$ at $t$.
+
+**If.** Let $f$ be continuous with $|f|\le M$ and let $\eps>0$. The function $F$ has at most countably many jumps, so there are points of continuity $a<b$ with $F(a)\le\eps$ and $F(b)\ge1-\eps$, and points of continuity $a=t_0<t_1<\cdots<t_k=b$ so close that $f$ varies by at most $\eps$ on each $[t_{i-1},t_i]$. Let $g=\sum_if(t_i)\mathbf 1_{(t_{i-1},t_i]}$. Then $\E g(X_n)=\sum_if(t_i)(F_n(t_i)-F_n(t_{i-1}))\to\E g(X)$. The error $|\E f(X_n)-\E g(X_n)|$ is at most $\eps+M\big(F_n(a)+1-F_n(b)\big)$, which is at most $(1+4M)\eps$ for large $n$, and the same bound holds for $X$.
+:prop problaw | Probability and law
+Convergence in probability implies convergence in law. If $X_n\Rightarrow c$ for a constant $c$, then $X_n\to c$ in probability.
+:proof
+Let $X_n\to X$ in probability and $f$ bounded and continuous. If $\E f(X_n)\not\to\E f(X)$, then some subsequence stays at a distance $\delta$. A further subsequence has $X_{n_k}\to X$ almost surely, so $f(X_{n_k})\to f(X)$ and dominated convergence contradicts the distance. For the second claim take $f(x)=\min(1,|x-c|/\eps)$. Then $P(|X_n-c|\ge\eps)\le\E f(X_n)\to f(c)=0$.
+:note The complete map
+Almost surely $\Rightarrow$ in probability $\Rightarrow$ in law, and in $L^p$ $\Rightarrow$ in $L^1$ $\Rightarrow$ in probability. No other arrow holds without an extra condition:
+- In probability, not almost surely, and in $L^1$, not almost surely: [[.typewriter]].
+- Almost surely, not in $L^1$: the spike $n\mathbf 1_{(0,1/n)}$ of [[mp-limits]].
+- In law, not in probability: $X$ a fair sign and $X_n=-X$. All laws are equal, but $|X_n-X|=2$.
+- In $L^1$, not in $L^2$: $\sqrt n\,\mathbf 1_{(0,1/n)}$ has mean $n^{-1/2}\to0$ and second moment 1.
+
+The repairs are: a subsequence ([[.subseq]]), uniform integrability ([[.uip]]), or a constant limit ([[.problaw]]).
+:check Why does the definition of convergence in law not mention a common probability space?
+:answer It uses only the numbers $\E f(X_n)=\int f\,dP_{X_n}$, which depend on the law of each $X_n$ by [[mp-integral-lotus]]. The other modes use the difference $X_n-X$, which needs a common space.
+:memo
+- Almost surely: $P(\sup_{n\ge m}|X_n-X|>\eps)\to0$. In probability: $P(|X_n-X|>\eps)\to0$.
+- $L^p$ is complete. $X_n\to X$ in $L^1$ if and only if in probability and uniformly integrable.
+- Convergence in law: test with three times differentiable bounded functions, or with $F_n(t)$ at continuity points.
+=== practice | Practice problems
+:problem p1 | Which modes? | 1
+On $(0,1)$ with Lebesgue measure let $X_n=n^a\mathbf 1_{(0,1/n)}$ with $a>0$. For which $a$ does $X_n\to0$ almost surely, in $L^1$, in $L^2$?
+:hint $\E X_n^p=n^{ap-1}$.
+:sol
+Almost surely for every $a$, since each point leaves $(0,1/n)$. In $L^1$ if and only if $a<1$. In $L^2$ if and only if $2a<1$, that is $a<\tfrac12$.
+:problem p2 | Sums of small probabilities | 2
+Let $P(|X_n|>\eps)\le C_\eps/n^2$ for every $\eps>0$. Show that $X_n\to0$ almost surely. Does $C_\eps/n$ suffice?
+:hint Borel-Cantelli for each tolerance $1/k$.
+:sol
+$\sum_nC_\eps/n^2<\infty$, so almost surely $|X_n|\le\eps$ for all large $n$. Do this for $\eps=1/k$, $k=1,2,\dots$. A countable union of null sets is null, so almost surely $\limsup|X_n|\le1/k$ for all $k$. The bound $C/n$ does not suffice: let $X_n$ be independent with $P(X_n=1)=\tfrac1n$ and $X_n=0$ otherwise. Then $P(X_m=\cdots=X_N=0)=\prod_{n=m}^N(1-\tfrac1n)=\tfrac{m-1}N\to0$, so almost surely a value 1 occurs after every $m$.
+:problem p3 | Hölder in use | 2
+Let $\E X^4=3\sigma^4$ and $\E X^2=\sigma^2$. Use Hölder with exponents to show $\E|X|^3\le\sqrt3\,\sigma^3$.
+:hint Write $|X|^3=|X|\cdot X^2$.
+:sol
+With $p=q=2$: $\E|X|\cdot X^2\le(\E X^2)^{1/2}(\E X^4)^{1/2}=\sigma\cdot\sqrt3\sigma^2$. For a Gaussian variable the exact value is $2\sqrt{2/\pi}\,\sigma^3\approx1.596\,\sigma^3$, below $1.732\,\sigma^3$.
+:problem p4 | Means without convergence of means | 2
+Let $X_n\Rightarrow X$. Does $\E X_n\to\E X$ follow? Give a condition under which it does.
+:hint The function $f(x)=x$ is not bounded.
+:sol
+No: $X_n=n\mathbf 1_{(0,1/n)}\Rightarrow0$ but $\E X_n=1$. If $\sup_n\E X_n^2\le C$, it does follow: let $f_K(x)=\max(-K,\min(x,K))$. Then $|\E X_n-\E f_K(X_n)|\le\E|X_n|\mathbf 1_{\{|X_n|>K\}}\le C/K$, the same bound holds for $X$ (by Fatou, applied to $\min(X^2,L)$), and $\E f_K(X_n)\to\E f_K(X)$. Let $n\to\infty$ and then $K\to\infty$. Uniform integrability is enough.
+:problem p5 | Discrete laws that converge to a continuous one | 2
+Let $X_n$ be uniform on $\{\tfrac1n,\tfrac2n,\dots,1\}$. Show $X_n\Rightarrow U(0,1)$. Find $P(X_n\in\mathbb Q)$ and its value for the limit, and explain why this is no contradiction.
+:hint Compute $F_n(t)=\lfloor nt\rfloor/n$.
+:sol
+$|F_n(t)-t|\le\tfrac1n$ on $[0,1]$, so $F_n(t)\to t$. $P(X_n\in\mathbb Q)=1$ for all $n$, but $P(U\in\mathbb Q)=0$. The function $\mathbf 1_{\mathbb Q}$ is not continuous, so convergence in law says nothing about it.
+:problem p6 | The best $L^2$ approximation exists | 3
+Let $V\subset L^2$ be a finite-dimensional subspace, spanned by $\varphi_1(X),\dots,\varphi_k(X)$. Show that $V$ is closed under $L^2$ limits.
+:hint Choose an orthonormal basis for the inner product $\E[UV]$ and follow the coefficients.
+:sol
+By Gram-Schmidt with the inner product $\E[UV]$ (identify variables that are equal almost surely) $V$ has an orthonormal basis $e_1,\dots,e_m$. If $Y_n=\sum_ic_{ni}e_i\to Y$ in $L^2$, then $c_{ni}=\E[Y_ne_i]$ and $|c_{ni}-c_{li}|\le\norm{Y_n-Y_l}_2$, so each coefficient sequence is Cauchy and converges to some $c_i$. Then $Y_n\to\sum_ic_ie_i$, and limits in $L^2$ are unique almost surely, so $Y=\sum_ic_ie_i\in V$.

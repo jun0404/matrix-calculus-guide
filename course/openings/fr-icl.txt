@@ -1,0 +1,23 @@
+# fr-icl 79.0
+heading: Build it from definitions: attention as one step of gradient descent
+A transformer can predict from examples in its prompt without changing its weights. For linear regression the mechanism can be written down completely. The next two results are course derivations of the idea behind the literature below.
+:def lattn | Linear attention
+Given pairs of keys $k_i$ and values $v_i$, $i\le n$, and a query $q$, **linear attention** returns $\sum_iv_i\ip{k_i}q$. It is softmax attention without the softmax.
+:prop onestep | One layer is one step
+Let the prompt contain $(x_i,y_i)$, $i\le n$, and the query input $x$. Gradient descent on $\tfrac1{2n}\sum_i(\ip w{x_i}-y_i)^2$ from $w_0=0$ with step $\eta$ gives $w_1=\tfrac\eta n\sum_iy_ix_i$, and its prediction is
+$$\ip{w_1}x=\sum_{i=1}^n\tfrac\eta ny_i\,\ip{x_i}x,$$
+the output of linear attention with keys $x_i$, values $\tfrac\eta ny_i$ and query $x$.
+:proof
+The gradient at 0 is $-\tfrac1n\sum_iy_ix_i$.
+:prop depth | Many layers are many steps
+Let each example carry a residual $r_i$, with $r_i=y_i$ at the start, and let the query carry a prediction $p$, with $p=0$ at the start. A layer updates, for all tokens at once, $r_j\leftarrow r_j-\tfrac\eta n\sum_ir_i\ip{x_i}{x_j}$ and $p\leftarrow p+\tfrac\eta n\sum_ir_i\ip{x_i}x$. After $T$ layers $p=\ip{w_T}x$ and $r_j=y_j-\ip{w_T}{x_j}$, where $w_T$ is the $T$-th iterate of gradient descent.
+:proof
+By induction. If $r_i=y_i-\ip{w_t}{x_i}$, then $w_{t+1}=w_t+\tfrac\eta n\sum_ir_ix_i$. Taking the inner product with $x$ and with $x_j$ gives the two updates.
+:prop bayes | What the best predictor does
+Let $\beta\sim N(0,\tau^2I)$ and $y_i=\ip\beta{x_i}+\eps_i$ with $\eps_i\sim N(0,\sigma^2)$. The prediction of $\ip\beta x$ with the smallest mean squared error given the prompt is $\ip{\hat\beta}x$ with $\hat\beta=\big(X^TX+\tfrac{\sigma^2}{\tau^2}I\big)^{-1}X^Ty$.
+:proof
+The best predictor is the conditional expectation ([[mp-cond-best]]). The posterior density of $\beta$ is proportional to $\exp\big(-\tfrac1{2\sigma^2}\norm{y-X\beta}^2-\tfrac1{2\tau^2}\norm\beta^2\big)$, a Gaussian whose mean minimizes the exponent, which is ridge regression.
+:text
+So a model trained on many such tasks should imitate ridge regression, and the construction above shows that a deep linear transformer can approach it step by step. The results below ask whether training finds such weights, and what changes with softmax.
+:check How many layers of the construction are needed to reach the least squares prediction exactly?
+:answer In general no finite number, since gradient descent converges only in the limit. With $X^TX/n=I$ and $\eta=1$ one layer is enough.

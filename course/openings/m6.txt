@@ -1,0 +1,26 @@
+# m6 9.0
+heading: The objects of this module: roots, fixed points and speed of convergence
+Newton's method and gradient descent are iterations: each one repeats a map until it stops moving. The first questions are whether an iteration converges at all and how to measure its speed.
+:def fix | Root, fixed point, iteration
+A **root** of $F:\R^n\to\R^n$ is a point with $F(x)=0$. A **fixed point** of $T:\R^n\to\R^n$ is a point with $T(x)=x$. The **iteration** of $T$ from $x_0$ is $x_{k+1}=T(x_k)$.
+:text
+If $T$ is continuous and $x_k\to x$, then $x$ is a fixed point, since $T(x_k)\to T(x)$ and $x_{k+1}\to x$. Root finding becomes a fixed point problem with $T(x)=x-M(x)F(x)$ for any invertible matrices $M(x)$. Newton's method is $M(x)=F'(x)^{-1}$.
+:thm banach | Contraction principle
+Let $C\subset\R^n$ be closed, $T:C\to C$ and $\norm{T(x)-T(y)}\le q\norm{x-y}$ on $C$ with $0\le q<1$. Then $T$ has exactly one fixed point $x^\star$ in $C$, and from every $x_0\in C$
+$$\norm{x_k-x^\star}\le q^k\norm{x_0-x^\star},\qquad\norm{x_k-x^\star}\le\frac{q^k}{1-q}\norm{x_1-x_0}.$$
+:proof
+$\norm{x_{k+1}-x_k}\le q^k\norm{x_1-x_0}$ by induction. For $m>k$ add these: $\norm{x_m-x_k}\le\sum_{j\ge k}q^j\norm{x_1-x_0}=\frac{q^k}{1-q}\norm{x_1-x_0}$. So $(x_k)$ is Cauchy and converges to some $x^\star\in C$, a fixed point because $T$ is continuous. Let $m\to\infty$ for the second bound. The first is $\norm{T(x_{k-1})-T(x^\star)}\le q\norm{x_{k-1}-x^\star}$ repeated, and it also shows uniqueness. For one variable this is [[br-seq-thm-contr]].
+:def speed | Linear and quadratic convergence
+Let $e_k=\norm{x_k-x^\star}\to0$. The convergence is **linear with rate $q<1$** if $e_{k+1}\le q\,e_k$ for all large $k$, and **quadratic** if $e_{k+1}\le C\,e_k^2$ for some constant $C$ and all large $k$.
+:text
+Linear convergence adds a fixed number of correct digits per step, $\log_{10}(1/q)$. Quadratic convergence doubles the number of correct digits once $Ce_k<1$: from $e_k=10^{-3}$ and $C=1$ to $10^{-6}$, $10^{-12}$.
+:def descent | Descent direction
+Let $f:\R^n\to\R$ be differentiable. A vector $d$ is a **descent direction** at $x$ if $\ip{\nabla f(x)}d<0$.
+:prop desc | Small steps along a descent direction decrease the function
+If $d$ is a descent direction at $x$, then $f(x+td)<f(x)$ for all small $t>0$. For $\nabla f(x)\ne0$ and positive definite $B$, $d=-B\nabla f(x)$ is a descent direction.
+:proof
+$\frac{f(x+td)-f(x)}t\to\ip{\nabla f(x)}d<0$, so the quotient is negative for small $t>0$. With $g=\nabla f(x)$, $\ip g{-Bg}=-g^TBg<0$.
+:ex heron | Heron's method
+For $F(x)=x^2-2$, Newton's step is $T(x)=\tfrac12(x+\tfrac2x)$. On $C=[1,2]$ it maps $C$ into $[\sqrt2,\tfrac32]$, and $|T'(x)|=\tfrac12|1-\tfrac2{x^2}|\le\tfrac12$. So the contraction principle applies with $q=\tfrac12$. Near the root $T'(\sqrt2)=0$, which is why the convergence is in fact quadratic.
+:check Is $d=-B\nabla f$ a descent direction for every symmetric $B$? Test Newton's direction for $f(x)=-x^2$ at $x=1$.
+:answer No. $\nabla f=-2$, $f''=-2$, so Newton's direction is $-\frac{-2}{-2}=-1$, and $\nabla f\cdot d=2>0$. It moves toward the maximum at 0. Positive definiteness of $B$ is needed.

@@ -1,0 +1,21 @@
+# dl-linear 52.0
+heading: The objects of this module: gradient flow, conserved quantities, saddle points
+A deep linear network computes a linear function, but its training is not linear. Gradient flow, the limit of small steps, makes the calculations exact.
+:def flow | Gradient flow
+The **gradient flow** of a differentiable $f:\R^p\to\R$ from $\theta_0$ is the solution of $\dot\theta=-\nabla f(\theta)$, $\theta(0)=\theta_0$. Gradient descent with step $\gamma$ is its Euler discretization, with time $t=\gamma k$ after $k$ steps.
+:prop dec | The loss decreases along the flow
+$\frac d{dt}f(\theta(t))=-\norm{\nabla f(\theta(t))}^2\le0$. If $f$ is bounded below, then $\int_0^\infty\norm{\nabla f(\theta(t))}^2dt\le f(\theta_0)-\inf f$. If $\tfrac12\norm{\nabla f}^2\ge\mu(f-f^\star)$, then $f(\theta(t))-f^\star\le e^{-2\mu t}(f(\theta_0)-f^\star)$.
+:proof
+Chain rule. Integrate for the second claim. For the third, $u=f(\theta(t))-f^\star$ satisfies $\dot u\le-2\mu u$, so $e^{2\mu t}u$ does not increase.
+:def inv | Conserved quantity
+A function $Q$ is **conserved** by the flow if $Q(\theta(t))$ is constant for every solution, that is $\ip{\nabla Q(\theta)}{\nabla f(\theta)}=0$ along solutions.
+:prop sym | Symmetries give conserved quantities
+Let $f(e^sa,e^{-s}b)=f(a,b)$ for all $s$, with vectors $a,b$. Then $\norm a^2-\norm b^2$ is conserved by the gradient flow of $f$.
+:proof
+Differentiate the identity at $s=0$: $\ip{\nabla_af}a-\ip{\nabla_bf}b=0$. Along the flow $\frac d{dt}\big(\norm a^2-\norm b^2\big)=-2\ip a{\nabla_af}+2\ip b{\nabla_bf}=0$.
+:def e2e | Deep linear network, end-to-end matrix
+A **deep linear network** is $x\mapsto W_N\cdots W_1x$, and $W=W_N\cdots W_1$ is its **end-to-end matrix**. A loss of the form $\ell(W)$ becomes $f(W_1,\dots,W_N)=\ell(W_N\cdots W_1)$.
+:ex two | Two scalar weights
+$f(a,b)=\tfrac12(ab-1)^2$. The minima form the curve $ab=1$. The origin is a critical point, and it is a saddle: $f(t,t)=\tfrac12(t^2-1)^2<\tfrac12$ and $f(t,-t)=\tfrac12(t^2+1)^2>\tfrac12$ for small $t\ne0$. The flow conserves $a^2-b^2$, so it moves on hyperbolas, and from $a=b=\eps$ it stays on the diagonal.
+:check The flow of the example starts at $a=2$, $b=0$. At which point does it end?
+:answer $a^2-b^2=4$ and $ab=1$: $a^2=2+\sqrt5$, so $a\approx2.058$, $b\approx0.486$.

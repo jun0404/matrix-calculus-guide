@@ -1,0 +1,23 @@
+# fr-gaps 74.0
+heading: Build it from definitions: when two laws cannot be told apart
+To show that a hidden signal cannot be found one compares the law of the data with the signal and the law without it. The basic tool is a second moment.
+:def det | Detection
+Let $Q_n$ (noise) and $P_n$ (signal hidden in noise) be laws of the data. **Strong detection** is possible if there are tests whose two error probabilities both tend to 0. It is equivalent to $\mathrm{TV}(P_n,Q_n)\to1$ by [[st-test-o-trade]].
+:prop second | Second moment method
+Let $L_n=\frac{dP_n}{dQ_n}$. If $\E_{Q_n}L_n^2\le C$ for all $n$, strong detection is impossible.
+:proof
+Let $A_n$ be rejection regions with $Q_n(A_n)\to0$. By Cauchy-Schwarz $P_n(A_n)=\E_{Q_n}[L_n\mathbf 1_{A_n}]\le\sqrt{C\,Q_n(A_n)}\to0$. So the error of the second kind tends to 1.
+:thm add | A signal in Gaussian noise
+Let $Y=\lambda u+Z$ with $Z\sim N(0,I_N)$ and a random $u$ independent of $Z$ under $P$, and $Y=Z$ under $Q$. Then $\E_QL^2=\E\exp\big(\lambda^2\ip u{u'}\big)$, where $u,u'$ are independent copies.
+:proof
+Given $u$, the likelihood ratio is $e^{\lambda\ip uY-\lambda^2\norm u^2/2}$, so $L(Y)=\E_ue^{\lambda\ip uY-\lambda^2\norm u^2/2}$. Then $L^2$ is an average over two copies, and $\E_Qe^{\lambda\ip{u+u'}Y}=e^{\lambda^2\norm{u+u'}^2/2}$. The exponents combine to $\tfrac{\lambda^2}2\big(\norm{u+u'}^2-\norm u^2-\norm{u'}^2\big)=\lambda^2\ip u{u'}$.
+:text
+Everything depends on how large the overlap $\ip u{u'}$ of two random signals can be.
+:ex coord | One unknown coordinate
+Let $u=e_J$ with $J$ uniform on $\{1,\dots,N\}$. The overlap is 1 with probability $\tfrac1N$ and 0 otherwise, so $\E_QL^2=1+\tfrac{e^{\lambda^2}-1}N$. This is bounded for $\lambda^2\le\log N$. In fact detection is possible for $\lambda>\sqrt{2(1+\delta)\log N}$, by looking at the largest entry. The second moment is dominated by rare events in between, and a refined version closes the gap.
+:def low | Low-degree part
+Let $L^{\le D}$ be the projection of $L$ in $L^2(Q)$ onto the polynomials of degree at most $D$. Its norm measures how well a polynomial test of degree $D$ can separate the two laws, as in [[fr-gaps-d2]].
+:text
+**What the method supports.** A bounded norm of $L^{\le D}$ proves that no polynomial of degree $D$ separates the laws in the sense of its mean and variance. The step from there to "no fast algorithm" is a conjecture, supported by evidence in many models and false in some with special algebraic structure.
+:check In the theorem let $u$ be fixed with $\norm u=1$. Compute $\E_QL^2$ and explain why the result does not tend to 1.
+:answer $e^{\lambda^2}$. A known direction can be tested directly by $\ip uY$, so a fixed $\lambda$ gives partial but not strong detection.

@@ -1,0 +1,25 @@
+# fr-eval 81.0
+heading: Build it from definitions: betting against a hypothesis
+An e-value is the payoff of a bet that is fair or unfavorable if the hypothesis is true. A large payoff is evidence against it. This section proves the two inequalities that make the idea a valid test.
+:def e | E-variable for a simple hypothesis
+Let $P$ be a law. An **e-variable** for $P$ is a random variable $E\ge0$ with $\E_PE\le1$.
+:prop mark | One bet
+If $E$ is an e-variable, rejecting $P$ when $E\ge\tfrac1\alpha$ has error probability at most $\alpha$. The average of e-variables is an e-variable, whatever their dependence. The product of independent e-variables is an e-variable.
+:proof
+Markov's inequality: $P(E\ge\tfrac1\alpha)\le\alpha\,\E_PE$. Averages and products of independent variables have the corresponding expectations.
+:prop lr | The likelihood ratio is the best bet
+Let $Q\ll P$ with $L=\frac{dQ}{dP}$. Then $L$ is an e-variable for $P$, and for every e-variable $E$, $\E_Q\log E\le\E_Q\log L=\KL(Q\|P)$.
+:proof
+$\E_PL=1$. Under $Q$ we have $L>0$ almost surely. By Jensen's inequality $\E_Q\log\tfrac EL\le\log\E_Q\tfrac EL\le\log\E_PE\le0$, because $\E_Q\tfrac EL=\E_P\big[E\,\mathbf 1_{\{L>0\}}\big]$.
+:def wealth | Wealth process
+Let $(\mathcal F_t)$ be the information after round $t$. A **test supermartingale** is an adapted process $M_t\ge0$ with $M_0=1$ and $\E_P[M_t\mid\mathcal F_{t-1}]\le M_{t-1}$. It is the wealth of a gambler who starts with 1 and plays bets that are not favorable under $P$.
+:thm ville | Ville's inequality
+$P\big(\sup_tM_t\ge\tfrac1\alpha\big)\le\alpha$ for every test supermartingale.
+:proof
+Let $\tau$ be the first $t$ with $M_t\ge\tfrac1\alpha$ (or $\infty$). The event $\{\tau\ge t\}$ is decided by $M_1,\dots,M_{t-1}$, so it is in $\mathcal F_{t-1}$. From $M_{\tau\wedge n}=1+\sum_{t=1}^n\mathbf 1_{\{\tau\ge t\}}(M_t-M_{t-1})$ and conditioning on $\mathcal F_{t-1}$ in each term, $\E M_{\tau\wedge n}\le1$. On $\{\tau\le n\}$ we have $M_{\tau\wedge n}\ge\tfrac1\alpha$, so $P(\tau\le n)\le\alpha$ by Markov's inequality. Let $n\to\infty$ with continuity from below.
+:text
+So one may look at the data after every observation and stop at any time. A p-value for a fixed sample size does not allow this.
+:ex coin | Testing a fair coin
+Bet the fraction $\lambda=0.4$ of the wealth on heads in every round: $M_t=M_{t-1}(1+0.4\,s_t)$ with $s_t=\pm1$. Under a fair coin this is a martingale. If heads have probability $0.7$, the mean growth of $\log M_t$ per round is $0.7\log1.4+0.3\log0.6\approx0.0823$, which is $\KL(\mathrm{Ber}(0.7)\|\mathrm{Ber}(0.5))$. The level $\tfrac1\alpha=20$ is reached after about $\log20/0.0823\approx36$ rounds.
+:check Two studies report e-values 4 and 6 that may depend on each other. Which combined value is always valid?
+:answer The average, 5. The product 24 is valid only under independence, or if the second is an e-variable given the first study.

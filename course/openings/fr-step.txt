@@ -1,0 +1,21 @@
+# fr-step 84.0
+heading: Build it from definitions: step schedules on one quadratic
+Before the theorems for all convex functions, one variable shows what a schedule can and cannot do. Everything here is a course derivation for quadratics. It does not prove the general results below.
+:def sched | Step schedule
+A **step schedule** of length $T$ is a list $(\alpha_0,\dots,\alpha_{T-1})$ of positive numbers. Gradient descent with this schedule on $f$ is $x_{k+1}=x_k-\alpha_k\nabla f(x_k)$.
+:prop prod | The final error is a product
+For $f(x)=\tfrac\lambda2x^2$, $x_T=x_0\prod_{k<T}(1-\alpha_k\lambda)$. The final point does not depend on the order of the steps. The points on the way do.
+:proof
+$x_{k+1}=(1-\alpha_k\lambda)x_k$. Factors commute.
+:ex order | The orders (3,1) and (1,3)
+Let $\lambda=1$ and $x_0=1$. The schedule $(3,1)$ gives $1,-2,0$ and the schedule $(1,3)$ gives $1,0,0$. Both end at 0. After one step the values of $f$ are $2$ and $0$, compared with $\tfrac12$ at the start. So a guarantee that holds at every stopping time needs control of all beginnings of the schedule.
+:prop two | The best two steps
+Let $\lambda$ be known only to lie in $[\mu,L]$, with $z_0=\frac{L+\mu}{L-\mu}$. The smallest possible value of $\max_\lambda|(1-\alpha_0\lambda)(1-\alpha_1\lambda)|$ is $\frac1{2z_0^2-1}$, reached by the steps $\alpha=\big(\tfrac{L+\mu}2\pm\tfrac{L-\mu}{2\sqrt2}\big)^{-1}$.
+:proof
+Let $z(\lambda)=\frac{L+\mu-2\lambda}{L-\mu}$, which maps $[\mu,L]$ to $[-1,1]$ and 0 to $z_0$. The polynomial $q(\lambda)=\frac{T_2(z(\lambda))}{T_2(z_0)}$ with $T_2(z)=2z^2-1$ has $q(0)=1$, maximum $\tfrac1{T_2(z_0)}$, and zeros at $z=\pm\tfrac1{\sqrt2}$, which are the inverse steps given. Suppose $p$ of degree 2 with $p(0)=1$ had a smaller maximum. $q$ takes the values $\pm\tfrac1{T_2(z_0)}$ with alternating signs at $z=1,0,-1$, so $q-p$ would change sign twice on $[\mu,L]$ and vanish at 0 as well. A nonzero polynomial of degree 2 cannot have three zeros.
+:ex num | A step beyond the stability limit
+For $\mu=0.1$, $L=1$ the two steps are $1.15$ and $4.31$, and the error factor is $0.503$. The best constant step gives $\big(\tfrac{0.9}{1.1}\big)^2=0.669$. The long step $4.31$ is larger than $2/L=2$. It increases the component with $\lambda=1$, and the other step compensates.
+:text
+**Where the quadratic explanation stops.** On a quadratic each component is multiplied by a fixed number. For a general convex function the curvature seen by the long step can differ from the one seen by the short step, so the compensation is not automatic. That is the difficulty which the performance estimation method below resolves.
+:check Is every order of an optimal schedule for quadratics equally good if training may be stopped early?
+:answer No. By the example above the early iterates depend on the order.

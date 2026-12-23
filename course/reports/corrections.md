@@ -1,0 +1,23 @@
+# Corrections to original items
+
+Each entry names the original item, what was wrong, the replacement, and where the correction is visible. Original
+text is not deleted for a wrong reference or missing data: that correction is an inserted note (an `insert` edit in
+`course/modules.json`). A false statement is replaced in place through `course/fixes/<module>.txt` (pairs of old and new
+text, each must apply exactly once or the build stops), and the page says so where numbers changed. A formatting error that changes no word or formula
+is fixed in place by a `replace` edit, which must apply exactly once.
+
+| Item | What was wrong | Replacement | Where |
+|---|---|---|---|
+| Drill 40.7 (Orthogonal residuals), `ls-ols-dr7` | The statement says "for the fit of the first drill". The first drill of the section is Drill 40.1, a line through the origin fitted to x = (1,2,3), y = (1,2,4). The hint (fitted values 7/6 + 1.5x) and the solution (residuals -1/6, 1/3, -1/6) belong to Drill 40.3, the line with intercept fitted to x = (0,1,2), y = (1,3,4). | An inserted note says that "the first drill" means Drill 40.3 and restates its data. Recomputed in `tools/numcheck/l2.py`. | Module L2, Session 1 |
+| Drill 40.8 (A ridge estimate), `ls-ridge-dr1` | Not a mistake, a dependency: "for the same data" pointed to the drills of another section, which no longer sit next to it. | An inserted note names Drill 40.1 and restates its data. | Module L2, Session 4 |
+| Study notes of "Eigenvalues and triangular forms" (old Module 1), `lsp-eig~study1` | A formatting error: the item on the pattern of the matrix with rows (a, b) and (b, a) was written with two asterisks on each side, as in Markdown, and the page showed the asterisks instead of bold type. | The asterisks are replaced by bold type, a `replace` edit in `course/modules.json`. No word or formula changes. | Module L5, Session 3 |
+| **Theorem 62.9** (The vertex with residual connections), `et-rep-resvertex` | A mathematical mistake. The recursion for the four-point vertex left out the correlation between the shape of one neuron and the size of all neurons that the residual connection carries from layer to layer. The formula is right for linear networks and at leading order for the tanh class. It is wrong for rectifiers from the third layer on. | The recursion has a new last term, and the growth rate a second part. Complete proof (moment hierarchy, two-neuron covariances in Hermite functions). Checked against simulations of the exact network law, extrapolated to infinite width, for rectifiers with γ² = 0.25, 0.5, 0.9, a leaky rectifier and a smooth activation off criticality (`tools/numcheck/residual.py`). | Module 62, with a note in the theorem |
+| Example 62.10, Drills 62.31 and 62.32, Problem 62.5, the paragraph after Theorem 62.9, the study notes and mnemonic of the section, the key takeaway, the row "Residual connections" of Appendix A | They used the wrong rate. Example: the gain in depth at γ² = 0.99 was given as 125, the correct value is 34. At γ² = 0.5 it was 2.2, the correct value is 0.92. | Recomputed with the corrected rate. | Module 62, Appendix A |
+| Theorem 62.6 (Mutual information), `et-rep-mi` | The hypothesis "higher moments of order v squared" is not enough: a rare event of probability v squared with large δ satisfies it and changes the information at the order v squared. | Hypothesis: δ is at most 1/8 in absolute value and its third and fourth moments are of order v squared. Complete proof. | Module 62 |
+| Theorem 73.1 (Marchenko and Pastur), `fr-asym-t1` | "Independent entries with mean 0 and variance 1" without a fixed law is false. The added proof gives a counterexample. | "Independent, identically distributed". Complete proof by truncation. | Module 73 |
+| Theorem 73.3 (Spectral phase transition), `fr-asym-t3` | No assumption on the law of the rows apart from the covariance. | Independent Gaussian rows, with a remark on the case of finite fourth moments. Complete proof. | Module 73 |
+| Module 72, table of core tools, and headings in Modules 72, 74 and 90 | Section numbers of an older draft (for example "9, 11", "3.1", "Heuristic principle 66.3"). | Module numbers with links, headings without numbers, 74.3. | Modules 72, 74, 90 |
+| Boxes "Stated without proof" in old Modules 6, 28, 30, 37, 43, 44, 52 | Not mistakes. The statements now have complete proofs. | The box is called "Source". The proof follows it. | The modules named |
+
+The mistakes found and corrected in the pilot (Start here and Module 4, already on `main`) and in Modules M4, S4 and
+R1 are recorded in their own change records, listed in `course/NEXT.md`.

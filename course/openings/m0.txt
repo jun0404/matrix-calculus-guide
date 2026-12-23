@@ -1,0 +1,38 @@
+# m0 0.0
+heading: The objects of this module: from the slope to a linear map
+In calculus of one variable the derivative is a number, the slope. For a function of a vector or a matrix one number is not enough. This section keeps the property that makes the slope useful, that it predicts the change of the function, and finds the object that has this property in every dimension. The rest of the module fixes the notation for it.
+:def space | The spaces of this course
+$\R^n$ carries the inner product $\ip xy=x^Ty$ and the length $\norm x=\sqrt{\ip xx}$. $\R^{m\times n}$, the matrices of $m$ rows and $n$ columns, carries $\ip XY=\sum_{i,j}X_{ij}Y_{ij}$ and the length $\norm X_F=\sqrt{\ip XX}$. Reading the entries of a matrix one after the other turns $\R^{m\times n}$ into $\R^{mn}$ without changing inner products or lengths.
+:text
+So every result about vectors applies to matrices as well. We say **space** for either of them and write $\ip\cdot\cdot$ for the inner product in both.
+:prop slope | The slope as a linear map
+Let $f:\R\to\R$, $x\in\R$ and $a\in\R$. Then $a$ is the slope of $f$ at $x$ if and only if
+$$f(x+h)=f(x)+ah+r(h)\qquad\text{with}\qquad\frac{r(h)}{|h|}\to0\ \text{ as }h\to0 .$$
+:proof
+Put $r(h)=f(x+h)-f(x)-ah$. Then $\frac{r(h)}h=\frac{f(x+h)-f(x)}h-a$. The slope is $a$ exactly when the right side tends to 0, and $\frac{|r(h)|}{|h|}=\big|\frac{r(h)}h\big|$.
+:text
+The second form does not divide by $h$, only by its length. This is why it still makes sense when $h$ is a vector or a matrix. The product $ah$ becomes a linear function of $h$.
+:def derivative | Derivative, directional derivative
+Let $V,W$ be spaces and let $f$ be defined near $x\in V$ with values in $W$. The **derivative** of $f$ at $x$, if it exists, is the linear map $f'(x):V\to W$ with
+$$f(x+h)=f(x)+f'(x)[h]+r(h),\qquad \frac{\norm{r(h)}}{\norm h}\to0\ \text{ as }h\to0 .$$
+The value $f'(x)[v]$ is the **directional derivative** in the direction $v$.
+:prop direct | How to compute it
+If $f'(x)$ exists, then $f'(x)[v]=\lim_{t\to0}\frac{f(x+tv)-f(x)}t$ for every $v$. So there is only one derivative.
+:proof
+For $v=0$ both sides are 0. For $v\ne0$ put $h=tv$: $\frac{f(x+tv)-f(x)}t=f'(x)[v]+\frac{r(tv)}t$, and $\frac{\norm{r(tv)}}{|t|}=\norm v\frac{\norm{r(tv)}}{\norm{tv}}\to0$.
+:thm grad | The gradient exists and is unique
+Let $V$ be a space and $L:V\to\R$ linear. There is exactly one $g\in V$ with $L[v]=\ip gv$ for all $v\in V$. For $L=f'(x)$ it is called the **gradient** $\nabla f(x)$.
+:proof
+Let $e_1,\dots,e_N$ be the standard basis (for matrices, the matrices with one entry 1 and the others 0). They are orthonormal, and $v=\sum_i\ip{e_i}ve_i$. By linearity $L[v]=\sum_i\ip{e_i}vL[e_i]=\ip gv$ with $g=\sum_iL[e_i]e_i$. If also $L[v]=\ip{g'}v$ for all $v$, then $v=g-g'$ gives $\norm{g-g'}^2=0$.
+:cor steep | The gradient points uphill
+Let $\nabla f(x)\ne0$. Among all unit vectors $v$, the directional derivative $f'(x)[v]$ is largest for $v=\nabla f(x)/\norm{\nabla f(x)}$, and its value there is $\norm{\nabla f(x)}$.
+:proof
+$f'(x)[v]=\ip{\nabla f(x)}v\le\norm{\nabla f(x)}$ by [[br-proj-thm-cs]], with equality for the stated $v$.
+:ex three | Three derivatives from the definition
+**A product of two numbers.** For $f(x_1,x_2)=x_1x_2$, $f(x+h)-f(x)=x_2h_1+x_1h_2+h_1h_2$, and $|h_1h_2|\le\norm h^2$. So $f'(x)[h]=x_2h_1+x_1h_2$ and $\nabla f(x)=(x_2,x_1)$.
+
+**A squared length.** For $f(x)=x^Tx$, $f(x+h)-f(x)=2x^Th+\norm h^2$, so $\nabla f(x)=2x$.
+
+**A square of a matrix.** For $f(X)=X^2$, $f(X+H)-f(X)=XH+HX+H^2$, and $\norm{H^2}_F\le\norm H_F^2$. So $f'(X)[H]=XH+HX$. It is a linear map from matrices to matrices, and no single matrix $G$ gives it as a product $GH$ in general.
+:check For $f(X)=\ip AX$ with a fixed matrix $A$, what is $f'(X)[H]$ and what is $\nabla f(X)$?
+:answer $f(X+H)-f(X)=\ip AH$ exactly, with no remainder. So $f'(X)[H]=\ip AH$ and $\nabla f(X)=A$.

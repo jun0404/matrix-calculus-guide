@@ -1,0 +1,13 @@
+# m6
+:for m6-thm-ift | Proof in every dimension
+We use the contraction principle [[m6-o-banach]] for the unknown $x$, with $p$ as a parameter.
+
+**The map.** Let $A=\frac{\partial h}{\partial x}(x_0,p_0)$ and $T_p(x)=x-A^{-1}h(x,p)$. Fixed points of $T_p$ are the solutions of $h(x,p)=0$. The derivative $\frac{\partial T_p}{\partial x}(x)=I-A^{-1}\frac{\partial h}{\partial x}(x,p)$ is 0 at $(x_0,p_0)$ and continuous. So there are $r>0$ and a ball $U$ around $p_0$ such that its norm is at most $\tfrac12$ for $\norm{x-x_0}\le r$ and $p\in U$, and in the same region $\frac{\partial h}{\partial x}$ is invertible ([[m7-o-open]]). Since $T_{p_0}(x_0)=x_0$, we can make $U$ smaller so that $\norm{T_p(x_0)-x_0}<\tfrac r2$ for $p\in U$.
+
+**Existence and uniqueness.** Let $B$ be the closed ball of radius $r$ around $x_0$. For $x,y\in B$ and $p\in U$ the mean value inequality gives $\norm{T_p(x)-T_p(y)}\le\tfrac12\norm{x-y}$, and $\norm{T_p(x)-x_0}\le\tfrac12\norm{x-x_0}+\norm{T_p(x_0)-x_0}<r$. So $T_p$ maps $B$ into the open ball $V$ of radius $r$ and is a contraction. It has exactly one fixed point $x(p)$ in $B$, and this point lies in $V$. In particular $x(p_0)=x_0$.
+
+**Continuity.** For $p,q\in U$, $\norm{x(p)-x(q)}\le\norm{T_p(x(p))-T_p(x(q))}+\norm{T_p(x(q))-T_q(x(q))}\le\tfrac12\norm{x(p)-x(q)}+\norm{A^{-1}}\norm{h(x(q),p)-h(x(q),q)}$. So $\norm{x(p)-x(q)}\le2\norm{A^{-1}}\norm{h(x(q),p)-h(x(q),q)}\le C\norm{p-q}$, where $C$ bounds $2\norm{A^{-1}}\norm{\partial h/\partial p}$ on the region (made compact by shrinking $U$).
+
+**Derivative.** Fix $q\in U$, let $p=q+k$ and $\delta=x(p)-x(q)$, so $\norm\delta\le C\norm k$. Since $h$ is differentiable at $(x(q),q)$,
+$$0=h(x(q)+\delta,q+k)-h(x(q),q)=\frac{\partial h}{\partial x}\,\delta+\frac{\partial h}{\partial p}\,k+o(\norm\delta+\norm k).$$
+The remainder is $o(\norm k)$. Multiply by the inverse of $\frac{\partial h}{\partial x}$: $\delta=-\big(\frac{\partial h}{\partial x}\big)^{-1}\frac{\partial h}{\partial p}\,k+o(\norm k)$. This is the stated derivative. It is continuous in $q$, because $x(q)$, the partial derivatives and the matrix inverse are continuous.

@@ -1,0 +1,23 @@
+# m7 10.0
+heading: The objects of this module: the set of invertible matrices and the positive definite cone
+The determinant and the inverse are functions on a set of matrices. Before differentiating them we check that their domains are open, so that small changes are allowed in every direction, and that the functions are continuous.
+:def gl | Invertible matrices, positive definite matrices
+$GL_n$ is the set of invertible matrices in $\R^{n\times n}$. $S^n$ is the space of symmetric matrices and $S^n_{++}$ the set of symmetric $A$ with $x^TAx>0$ for all $x\ne0$.
+:prop open | Invertible matrices form an open set
+If $A\in GL_n$ and $\norm H_2<1/\norm{A^{-1}}_2$, then $A+H\in GL_n$ and
+$$\norm{(A+H)^{-1}-A^{-1}}_2\le\frac{\norm{A^{-1}}_2^2\,\norm H_2}{1-\norm{A^{-1}}_2\norm H_2}.$$
+In particular $A\mapsto A^{-1}$ is continuous.
+:proof
+For any $x$, $\norm{(A+H)x}\ge\norm{Ax}-\norm{Hx}\ge\big(\norm{A^{-1}}^{-1}-\norm H\big)\norm x$, because $\norm x=\norm{A^{-1}Ax}\le\norm{A^{-1}}\norm{Ax}$. The factor is positive, so $(A+H)x=0$ only for $x=0$, and $A+H$ is invertible with $\norm{(A+H)^{-1}}\le\frac{\norm{A^{-1}}}{1-\norm{A^{-1}}\norm H}$. Finally $(A+H)^{-1}-A^{-1}=-(A+H)^{-1}HA^{-1}$, as multiplying by $A+H$ on the left and $A$ on the right shows.
+:prop cone | Positive definite matrices form an open convex cone
+If $A,B\in S^n_{++}$ and $c>0$, then $A+B$ and $cA$ are in $S^n_{++}$. If $A\in S^n_{++}$, $H\in S^n$ and $\norm H_2<\lambda_{\min}(A)$, then $A+H\in S^n_{++}$. Every $A\in S^n_{++}$ has $\det A>0$.
+:proof
+The first claim is immediate from the quadratic form. For the second, $x^T(A+H)x\ge(\lambda_{\min}(A)-\norm H_2)\norm x^2$. The determinant is the product of the eigenvalues ([[la-det-thm-sym]]), which are positive.
+:prop poly | The determinant is a polynomial
+$\det:\R^{n\times n}\to\R$ is a polynomial of degree $n$ in the $n^2$ entries, and it is affine in each single entry. So it has derivatives of all orders, and $GL_n=\{\det\ne0\}$. The entries of $A^{-1}$ are quotients of polynomials with denominator $\det A$.
+:proof
+Expand along the first row ([[la-det-thm-exist]]) and use induction on $n$. Expanding along row $i$, the entry $a_{ij}$ appears only in the term $a_{ij}C_{ij}$, where the cofactor $C_{ij}$ does not contain it ([[la-det-thm-expand]]). The last claim is the adjugate formula [[la-det-thm-adj]].
+:ex two | Two by two
+$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$. The partial derivatives are $d,-c,-b,a$, which arranged in the same positions form the matrix $\begin{pmatrix}d&-c\\-b&a\end{pmatrix}$, the transposed adjugate. [[thm-jacobi]] says that this holds in every size.
+:check How large may a symmetric $H$ be so that $\begin{pmatrix}2&1\\1&2\end{pmatrix}+H$ is certainly positive definite?
+:answer The eigenvalues are 1 and 3, so $\norm H_2<1$ is enough. $H=-\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ has norm 1 and makes the matrix singular, so the bound cannot be improved.

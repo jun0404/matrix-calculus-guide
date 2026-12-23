@@ -1,0 +1,19 @@
+# st-asym
+:for st-asym-thm-tools | Where the proofs are, and one that is new
+**Law of large numbers.** [[mp-lln-kolm]], entry by entry, gives convergence almost surely, and so in probability. **Central limit theorem.** [[mp-lln-clt]]. **Slutsky.** [[mp-lln-slutsky]]: $(X_n,Y_n)\Rightarrow(X,c)$, and the maps $(x,y)\mapsto yx$ and $x+y$ are continuous. **The last statement.** [[st-asym-o-oprules]].
+
+**Continuous mapping when $g$ has discontinuities.** Let $g$ be continuous at every point of $C$ with $P(X\in C)=1$. In the case of convergence in probability use subsequences that converge almost surely, as in [[mp-modes-cmp]]. Let $X_n\Rightarrow X$.
+
+*Closed sets.* For a closed set $F$, $\limsup_nP(X_n\in F)\le P(X\in F)$. To see this take $f_k(x)=\max(0,1-k\,\mathrm{dist}(x,F))$. Then $P(X_n\in F)\le\E f_k(X_n)\to\E f_k(X)$, and $\E f_k(X)\downarrow P(X\in F)$ as $k\to\infty$.
+
+*The image.* Let $F$ be closed and let $\bar E$ be the closure of $E=g^{-1}(F)$. If $x\in\bar E\cap C$, then $x=\lim x_j$ with $g(x_j)\in F$, and $g(x)=\lim g(x_j)\in F$. So $\bar E\subset E\cup C^c$ and
+$$\limsup_nP(g(X_n)\in F)\le\limsup_nP(X_n\in\bar E)\le P(X\in\bar E)\le P(g(X)\in F).$$
+*Back to functions.* Let $f$ be continuous with $0\le f\le1$. By [[mp-integral-p2]] $\E f(g(X_n))=\int_0^1P\big(f(g(X_n))\ge s\big)ds$, and $\{f\ge s\}$ is closed. Fatou's lemma for $1-P(\cdot)$ gives $\limsup_n\E f(g(X_n))\le\int_0^1P(f(g(X))\ge s)\,ds=\E f(g(X))$. The same for $1-f$ gives the lower bound. So $g(X_n)\Rightarrow g(X)$.
+:for st-asym-thm-wilks | Proof
+**The additional regularity.** The function $\theta\mapsto\nabla^2_\theta\log p_\theta(x)$ is continuous near $\theta_0$ for every $x$, and $\E_{\theta_0}\sup_\theta\norm{\nabla^2_\theta\log p_\theta(x_1)}<\infty$ for $\theta$ in a closed ball around $\theta_0$. The estimate $\hat\theta_n$ is a zero of the score.
+
+Let $H_n(\theta)=-\tfrac1n\nabla^2\ell_n(\theta)$. By [[st-asym-cor-mle]] $\hat\theta_n\to\theta_0$ in probability. On the event that $\hat\theta_n$ lies in the ball, Taylor's formula around $\hat\theta_n$, where the gradient vanishes, gives a point $\tilde\theta_n$ between $\hat\theta_n$ and $\theta_0$ with
+$$2\big(\ell_n(\hat\theta_n)-\ell_n(\theta_0)\big)=\sqrt n(\hat\theta_n-\theta_0)^T\,H_n(\tilde\theta_n)\,\sqrt n(\hat\theta_n-\theta_0).$$
+**The matrix converges.** By the uniform law of large numbers ([[st-asym-o-ulln]]), applied to the entries, $\sup_\theta\norm{H_n(\theta)-H(\theta)}\to0$ in probability on the ball, with $H(\theta)=-\E_{\theta_0}\nabla^2\log p_\theta(x_1)$. $H$ is continuous by dominated convergence, and $H(\theta_0)=F(\theta_0)$ is the Fisher information ([[st-lik-thm-score]]). Since $\tilde\theta_n\to\theta_0$, $H_n(\tilde\theta_n)\to F(\theta_0)$ in probability.
+
+**The limit.** $\sqrt n(\hat\theta_n-\theta_0)$ converges in law to $V\sim N(0,F(\theta_0)^{-1})$. By Slutsky and continuous mapping the right side converges in law to $V^TF(\theta_0)V=\norm{F(\theta_0)^{1/2}V}^2$. The vector $F(\theta_0)^{1/2}V$ is Gaussian with covariance $F^{1/2}F^{-1}F^{1/2}=I_d$. So the limit is the law of $\norm Z^2$ with a standard Gaussian $Z\in\R^d$, which is chi-square with $d$ degrees of freedom.

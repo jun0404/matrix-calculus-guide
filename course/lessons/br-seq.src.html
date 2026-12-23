@@ -1,0 +1,673 @@
+@@id br-seq
+@@src New bridge module of the revised course. It teaches the limits that the Toolkit and the later modules assumed: convergence of a sequence, the completeness of the real numbers, upper and lower limits, subsequences and the Cauchy criterion. All items are new.
+@@block
+<p class="lead">Training a model produces lists of numbers that never end: the loss after one step, after two steps, after three. Does such a list settle down? Can you know that it does without knowing where? This module gives "settles down" an exact meaning, names the one property of the real numbers that makes limits exist, and proves the three theorems about sequences that the rest of the course uses again and again: bounded monotone sequences converge, bounded sequences have convergent subsequences, and a sequence converges exactly when its late terms stay close to each other.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>State the definition of convergence and prove a limit from it, with scratch work and a clean proof.</li>
+<li>Use the limit laws, the squeeze rule and the geometric sequence.</li>
+<li>Find suprema and infima, state the completeness of the real numbers, and prove that bounded monotone sequences converge.</li>
+<li>Compute upper and lower limits, and extract convergent subsequences from a bounded sequence.</li>
+<li>Prove convergence without knowing the limit, with the Cauchy criterion and the contraction principle.</li>
+</ul>
+</div>
+<div class="box note" id="br-seq-plan"><div class="label">Four sessions and what they need</div>
+<p><strong>Before you start</strong> you need the language of <a class="ref" href="#br-proofs">Module B1</a>: statements with "for every" and "there is" and their negations, proof by contradiction and proof by induction. From <a class="ref" href="#br-proj">Module B3</a> you need the triangle inequality. The examples use the slope of a function of one variable from school calculus.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>What does it mean that a list of numbers settles down?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+<tr><td>2</td><td>Why do the real numbers have no gaps?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+<tr><td>3</td><td>What can be saved when a sequence does not converge?</td><td>None. All items are new.</td><td>73 minutes</td></tr>
+<tr><td>4</td><td>How can you prove convergence without knowing the limit?</td><td>None. All items are new.</td><td>74 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> The definition comes first, with limits that can be guessed and checked. Session 2 adds the property of the real numbers that produces limits nobody guessed. Session 3 uses it to find convergent parts inside any bounded sequence. Session 4 turns that into a test for convergence that never mentions the limit.</p>
+<p><strong>What this module prepares.</strong> <a class="ref" href="#mp-limits">Module M4</a> works with the lower limit of Session 3. The next bridge module treats series, continuous functions and the theorem that a continuous function on a closed and bounded set has a largest value. The spectral theorem rests on that theorem. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+</div>
+
+@@block i=br-seq-s1
+@@title Session 1. What does it mean that a list of numbers settles down?
+<h3 id="br-seq-s1">Session 1. What does it mean that a list of numbers settles down?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 12, practice 42, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Negate the statement "for every ⟦\eps>0⟧ there is an ⟦N⟧ such that ⟦P(\eps,N)⟧ holds", as in Session 1 of Module B1. Then write the triangle inequality for two real numbers ⟦s⟧ and ⟦t⟧.</p>
+<p><strong>A question to answer first.</strong> A model has one weight ⟦w⟧ and the loss ⟦f(w)=w^2⟧, with slope ⟦f'(w)=2w⟧. One step of gradient descent with step size ⟦\eta⟧ replaces ⟦w⟧ by ⟦w-\eta\cdot2w=(1-2\eta)\,w⟧. Start at ⟦w_1=1⟧. With ⟦\eta=0.25⟧ the weights are ⟦1,\ 0.5,\ 0.25,\ 0.125⟧ and so on. With ⟦\eta=0.9⟧ they are ⟦1,\ -0.8,\ 0.64,\ -0.512⟧. With ⟦\eta=1⟧ they are ⟦1,\ -1,\ 1,\ -1⟧. Predict: in which of the three runs do the weights settle down at the best weight 0?</p>
+<p>In the first two. The second run jumps across 0 in every step, but its distance from 0 shrinks by the factor 0.8 each time. The third run stays between ⟦-1⟧ and 1 forever and never settles: its loss is 1 after every step. So a list can stay in a bounded region and still not settle down. This session says exactly what "settles down" means, and proves which runs do.</p>
+<div class="box def" id="br-seq-def-conv"><div class="label">Definition B4.1 <span class="bname">(Sequence, convergence, limit)</span></div>
+<p>A <strong>sequence</strong> of real numbers is a list ⟦x_1,x_2,x_3,\dots⟧ with one number ⟦x_k⟧ for every natural number ⟦k⟧. It is written ⟦(x_k)⟧. The sequence <strong>converges</strong> to the real number ⟦L⟧ when for every ⟦\eps>0⟧ there is a natural number ⟦N⟧ such that</p>
+⟪|x_k-L|<\eps\qquad\text{for every }k\ge N.⟫
+<p>Then ⟦L⟧ is called the <strong>limit</strong> of the sequence, and one writes ⟦x_k\to L⟧ or ⟦\lim_{k\to\infty}x_k=L⟧. A sequence that converges to no real number <strong>diverges</strong>.</p>
+</div>
+<p><strong>How to read it.</strong> Think of a game. Someone names a tolerance ⟦\eps⟧, as small as they like. You must answer with an index ⟦N⟧ from which on every term lies within ⟦\eps⟧ of ⟦L⟧. The sequence converges to ⟦L⟧ when you can answer every tolerance. Your ⟦N⟧ may depend on ⟦\eps⟧, and a smaller tolerance usually needs a later ⟦N⟧. This is the order of "for every" and "there is" that <a class="ref" href="#br-proofs-p6">Problem B1.6</a> trained. The first terms do not matter: changing a thousand terms at the start changes no limit.</p>
+<p><strong>Small numbers.</strong> Take ⟦x_k=1/k⟧ and ⟦L=0⟧. For the tolerance ⟦\eps=0.1⟧ the index ⟦N=11⟧ works, because ⟦1/k<0.1⟧ for every ⟦k\ge11⟧. For ⟦\eps=0.01⟧ the index ⟦N=101⟧ works. For a general ⟦\eps⟧ any natural number ⟦N>1/\eps⟧ works: for ⟦k\ge N⟧ we get ⟦1/k\le1/N<\eps⟧. So ⟦1/k\to0⟧.</p>
+<p><strong>Two tools.</strong> For a real number ⟦a⟧ the absolute value ⟦|a|⟧ is the length of the vector with the single entry ⟦a⟧. So <a class="ref" href="#br-proj-thm-tri">Theorem B3.3</a> and <a class="ref" href="#br-proj-p2">Problem B3.2</a> hold for numbers: ⟦|a+b|\le|a|+|b|⟧ and ⟦\big||a|-|b|\big|\le|a-b|⟧. The second tool was used in the last paragraph without comment: for every real number ⟦x⟧ there is a natural number ⟦N⟧ with ⟦N>x⟧. It looks obvious. Session 2 proves it (Proposition B4.8), and until then it is used as a known fact.</p>
+<div class="box ex" id="br-seq-ex-def"><div class="label">Worked example <span class="bname">(a limit from the definition)</span></div>
+<p><strong>Claim.</strong> ⟦x_k=\dfrac{2k+1}{k+3}⟧ converges to 2.</p>
+<p><strong>Scratch work.</strong> The distance to the limit is ⟦|x_k-2|=\left|\dfrac{2k+1-2(k+3)}{k+3}\right|=\dfrac5{k+3}⟧. We want this below ⟦\eps⟧. Since ⟦\frac5{k+3}<\frac5k⟧, it is enough that ⟦\frac5k<\eps⟧, that is, ⟦k>5/\eps⟧.</p>
+<p><strong>Proof.</strong> Let ⟦\eps>0⟧. Choose a natural number ⟦N>5/\eps⟧. For every ⟦k\ge N⟧,</p>
+⟪|x_k-2|=\frac5{k+3}<\frac5k\le\frac5N<\eps.⟫
+<p><strong>What to notice.</strong> The scratch work runs backward from the goal, and the proof runs forward from the choice of ⟦N⟧. The proof does not need the smallest ⟦N⟧ that works. Making the distance a little larger, here from ⟦\frac5{k+3}⟧ to ⟦\frac5k⟧, is allowed whenever it makes the choice of ⟦N⟧ simpler.</p>
+</div>
+<div class="box thm" id="br-seq-prop-first"><div class="label">Proposition B4.2 <span class="bname">(One limit at most, and bounded)</span></div>
+<ol>
+<li>A sequence has at most one limit.</li>
+<li>A convergent sequence is <strong>bounded</strong>: there is a number ⟦M⟧ with ⟦|x_k|\le M⟧ for every ⟦k⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Suppose ⟦x_k\to L⟧ and ⟦x_k\to L'⟧ with ⟦L\ne L'⟧. Put ⟦\eps=\tfrac12|L-L'|⟧, which is positive. There is ⟦N⟧ with ⟦|x_k-L|<\eps⟧ for ⟦k\ge N⟧, and ⟦N'⟧ with ⟦|x_k-L'|<\eps⟧ for ⟦k\ge N'⟧. Take one index ⟦k⟧ that is at least ⟦N⟧ and at least ⟦N'⟧. By the triangle inequality,</p>
+⟪|L-L'|\le|L-x_k|+|x_k-L'|<2\eps=|L-L'|.⟫
+<p>A number is not smaller than itself. This contradiction shows ⟦L=L'⟧.</p>
+<p><strong>Part 2.</strong> Let ⟦x_k\to L⟧. For the tolerance 1 there is ⟦N⟧ with ⟦|x_k-L|<1⟧ for ⟦k\ge N⟧, so ⟦|x_k|\le|x_k-L|+|L|<1+|L|⟧ for these ⟦k⟧. Only the finitely many terms ⟦x_1,\dots,x_{N-1}⟧ remain. Let ⟦M⟧ be the largest of the numbers ⟦|x_1|,\dots,|x_{N-1}|⟧ and ⟦1+|L|⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>The decisive idea for sums and products: split the tolerance.</strong> To bring a sum within ⟦\eps⟧ of its target, bring each summand within ⟦\eps/2⟧. Two sequences need two indices, and the larger of the two serves both.</p>
+<div class="box thm" id="br-seq-thm-laws"><div class="label">Theorem B4.3 <span class="bname">(Limit laws)</span></div>
+<p>Let ⟦x_k\to a⟧ and ⟦y_k\to b⟧, and let ⟦c⟧ be a number.</p>
+<ol>
+<li><strong>Sums and multiples.</strong> ⟦x_k+y_k\to a+b⟧ and ⟦c\,x_k\to ca⟧.</li>
+<li><strong>Products.</strong> ⟦x_ky_k\to ab⟧.</li>
+<li><strong>Order.</strong> If ⟦x_k\le y_k⟧ for every ⟦k⟧, then ⟦a\le b⟧.</li>
+<li><strong>Squeeze.</strong> If ⟦a=b⟧ and ⟦x_k\le z_k\le y_k⟧ for every ⟦k⟧, then ⟦z_k\to a⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦\eps>0⟧ in every part.</p>
+<p><strong>Part 1.</strong> There is ⟦N_1⟧ with ⟦|x_k-a|<\eps/2⟧ for ⟦k\ge N_1⟧ and ⟦N_2⟧ with ⟦|y_k-b|<\eps/2⟧ for ⟦k\ge N_2⟧. Let ⟦N⟧ be the larger of the two. For ⟦k\ge N⟧, ⟦|(x_k+y_k)-(a+b)|\le|x_k-a|+|y_k-b|<\eps⟧. For the multiple: if ⟦c=0⟧ every term is 0. Otherwise choose ⟦N⟧ with ⟦|x_k-a|<\eps/|c|⟧ for ⟦k\ge N⟧. Then ⟦|cx_k-ca|=|c|\,|x_k-a|<\eps⟧.</p>
+<p><strong>Part 2.</strong> Write the difference with one factor changed at a time:</p>
+⟪x_ky_k-ab=x_k\,(y_k-b)+(x_k-a)\,b.⟫
+<p>By Proposition B4.2 there is ⟦M>0⟧ with ⟦|x_k|\le M⟧ for every ⟦k⟧, and ⟦M⟧ may be enlarged so that also ⟦|b|\le M⟧. Choose ⟦N⟧ so large that ⟦|x_k-a|<\frac\eps{2M}⟧ and ⟦|y_k-b|<\frac\eps{2M}⟧ for ⟦k\ge N⟧. Then ⟦|x_ky_k-ab|\le M\cdot\frac\eps{2M}+\frac\eps{2M}\cdot M=\eps⟧.</p>
+<p><strong>Part 3.</strong> Suppose ⟦a>b⟧, and take the tolerance ⟦\tfrac12(a-b)⟧. For all large ⟦k⟧ we get ⟦x_k>a-\tfrac12(a-b)=\tfrac12(a+b)⟧ and ⟦y_k<b+\tfrac12(a-b)=\tfrac12(a+b)⟧, so ⟦x_k>y_k⟧. This contradicts the assumption.</p>
+<p><strong>Part 4.</strong> For all large ⟦k⟧, ⟦a-\eps<x_k\le z_k\le y_k<a+\eps⟧. So ⟦|z_k-a|<\eps⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>What part 3 does not say.</strong> Strict inequalities do not survive a limit. Every term of ⟦1/k⟧ is larger than 0, and the limit is equal to 0. From ⟦x_k<y_k⟧ only ⟦a\le b⟧ follows.</p>
+<div class="box thm" id="br-seq-lem-geo"><div class="label">Lemma B4.4 <span class="bname">(Bernoulli's inequality and the geometric sequence)</span></div>
+<ol>
+<li>For every number ⟦h\ge0⟧ and every natural number ⟦k⟧, ⟦(1+h)^k\ge1+kh⟧.</li>
+<li>If ⟦|r|<1⟧, then ⟦r^k\to0⟧. If ⟦|r|>1⟧, the sequence ⟦(r^k)⟧ is not bounded, so it diverges.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1</strong>, by induction on ⟦k⟧. For ⟦k=1⟧ both sides are ⟦1+h⟧. If the inequality holds for ⟦k⟧, then</p>
+⟪(1+h)^{k+1}=(1+h)^k(1+h)\ge(1+kh)(1+h)=1+(k+1)h+kh^2\ge1+(k+1)h.⟫
+<p><strong>Part 2.</strong> For ⟦r=0⟧ every term is 0. Let ⟦0<|r|<1⟧ and write ⟦\frac1{|r|}=1+h⟧ with ⟦h>0⟧. By part 1,</p>
+⟪|r^k|=\frac1{(1+h)^k}\le\frac1{1+kh}<\frac1{kh}.⟫
+<p>Given ⟦\eps>0⟧, choose a natural number ⟦N>\frac1{h\eps}⟧. For ⟦k\ge N⟧, ⟦|r^k-0|<\frac1{kh}\le\frac1{Nh}<\eps⟧. Now let ⟦|r|>1⟧ and write ⟦|r|=1+h⟧ with ⟦h>0⟧. By part 1, ⟦|r^k|\ge1+kh⟧, which exceeds any given ⟦M⟧ as soon as ⟦k>M/h⟧. A sequence that is not bounded diverges, by part 2 of Proposition B4.2. <span class="qed">∎</span></p>
+</div>
+<p><strong>Back to the three runs.</strong> The weights are ⟦w_k=(1-2\eta)^{k-1}⟧, a geometric sequence with ⟦r=1-2\eta⟧. For ⟦\eta=0.25⟧ and ⟦\eta=0.9⟧ the factor is ⟦0.5⟧ and ⟦-0.8⟧, so ⟦w_k\to0⟧ by Lemma B4.4. In general ⟦|1-2\eta|<1⟧ holds exactly for ⟦0<\eta<1⟧. Steps that are too long do not train faster. They stop training.</p>
+<figure class="fig" style="max-width:430px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 215" role="img" aria-label="The weights of the run with step size 0.9 plotted against the step number. They alternate in sign and shrink. A horizontal band of half-width 0.2 around 0 is shaded. From the ninth weight on all weights lie inside the band">
+<rect x="40" y="94" width="274.5" height="32" class="fill-a" opacity="0.13"></rect>
+<line x1="40" y1="110" x2="314.5" y2="110" class="ln-muted" stroke-width="1"></line>
+<line x1="40" y1="22" x2="40" y2="190" class="ln-muted" stroke-width="1"></line>
+<line x1="37" y1="30" x2="43" y2="30" class="ln-muted" stroke-width="1"></line>
+<text x="34" y="33.5" font-size="10" text-anchor="end" class="muted">1</text>
+<line x1="37" y1="94" x2="43" y2="94" class="ln-muted" stroke-width="1"></line>
+<text x="34" y="97.5" font-size="10" text-anchor="end" class="muted">0.2</text>
+<line x1="37" y1="110" x2="43" y2="110" class="ln-muted" stroke-width="1"></line>
+<text x="34" y="113.5" font-size="10" text-anchor="end" class="muted">0</text>
+<line x1="37" y1="126" x2="43" y2="126" class="ln-muted" stroke-width="1"></line>
+<text x="34" y="129.5" font-size="10" text-anchor="end" class="muted">-0.2</text>
+<line x1="37" y1="174" x2="43" y2="174" class="ln-muted" stroke-width="1"></line>
+<text x="34" y="177.5" font-size="10" text-anchor="end" class="muted">-0.8</text>
+<line x1="177.25" y1="60.4" x2="177.25" y2="159.6" class="ln-b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+<text x="182.25" y="70" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">from here on: inside the band</text>
+<line x1="46" y1="110" x2="46" y2="30" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="46" cy="30" r="3" class="fill-a"></circle>
+<line x1="63.5" y1="110" x2="63.5" y2="174" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="63.5" cy="174" r="3" class="fill-a"></circle>
+<line x1="81" y1="110" x2="81" y2="58.8" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="81" cy="58.8" r="3" class="fill-a"></circle>
+<line x1="98.5" y1="110" x2="98.5" y2="151" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="98.5" cy="151" r="3" class="fill-a"></circle>
+<line x1="116" y1="110" x2="116" y2="77.2" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="116" cy="77.2" r="3" class="fill-a"></circle>
+<line x1="133.5" y1="110" x2="133.5" y2="136.2" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="133.5" cy="136.2" r="3" class="fill-a"></circle>
+<line x1="151" y1="110" x2="151" y2="89" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="151" cy="89" r="3" class="fill-a"></circle>
+<line x1="168.5" y1="110" x2="168.5" y2="126.8" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="168.5" cy="126.8" r="3" class="fill-a"></circle>
+<line x1="186" y1="110" x2="186" y2="96.6" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="186" cy="96.6" r="3" class="fill-b"></circle>
+<line x1="203.5" y1="110" x2="203.5" y2="120.7" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="203.5" cy="120.7" r="3" class="fill-b"></circle>
+<line x1="221" y1="110" x2="221" y2="101.4" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="221" cy="101.4" r="3" class="fill-b"></circle>
+<line x1="238.5" y1="110" x2="238.5" y2="116.9" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="238.5" cy="116.9" r="3" class="fill-b"></circle>
+<line x1="256" y1="110" x2="256" y2="104.5" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="256" cy="104.5" r="3" class="fill-b"></circle>
+<line x1="273.5" y1="110" x2="273.5" y2="114.4" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="273.5" cy="114.4" r="3" class="fill-b"></circle>
+<line x1="291" y1="110" x2="291" y2="106.5" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="291" cy="106.5" r="3" class="fill-b"></circle>
+<line x1="308.5" y1="110" x2="308.5" y2="112.8" class="ln-muted" stroke-width="0.8"></line>
+<circle cx="308.5" cy="112.8" r="3" class="fill-b"></circle>
+<text x="46" y="209" font-size="10" text-anchor="middle" class="muted">1</text>
+<text x="116" y="209" font-size="10" text-anchor="middle" class="muted">5</text>
+<text x="186" y="209" font-size="10" text-anchor="middle" class="muted">9</text>
+<text x="256" y="209" font-size="10" text-anchor="middle" class="muted">13</text>
+<text x="308.5" y="209" font-size="10" text-anchor="middle" class="muted">16</text>
+<text x="320" y="195" font-size="10" text-anchor="end" class="muted">step k</text>
+<text x="207" y="139" font-size="10.5" class="ta">band of half-width 0.2</text>
+</svg>
+<figcaption>The run with ⟦\eta=0.9⟧: the weights ⟦w_k=(-0.8)^{k-1}⟧. For the tolerance ⟦\eps=0.2⟧ the index ⟦N=9⟧ works, because ⟦0.8^8\approx0.17⟧. A narrower band needs a later index.</figcaption>
+</figure>
+<p><strong>A bounded sequence that diverges.</strong> For ⟦\eta=1⟧ the weights are ⟦1,-1,1,-1,\dots⟧. Suppose they converge to some ⟦L⟧. For the tolerance 1 there is ⟦N⟧ with ⟦|w_k-L|<1⟧ for ⟦k\ge N⟧. Among these terms are a 1 and a ⟦-1⟧, so ⟦2=|1-(-1)|\le|1-L|+|L-(-1)|<2⟧. This is a contradiction. So the converse of part 2 of Proposition B4.2 is false: bounded sequences need not converge. Session 3 shows what remains true.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> For ⟦x_k=3+\frac2k⟧ and the tolerance ⟦\eps=0.01⟧, name an index ⟦N⟧ that works for the limit 3. Does the definition ask for the smallest such ⟦N⟧?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦|x_k-3|=\frac2k<0.01⟧ holds exactly for ⟦k>200⟧. So ⟦N=201⟧ works, and so does every larger number. The definition asks for some ⟦N⟧, not for the smallest.</p></div></details></div>
+<h4 class="drillh" id="br-seq-s1-practice">Independent practice, about 39 minutes</h4>
+<p class="uses">Order: indices for given tolerances, a limit proved from the definition, a divergence proved from the definition, the limit of a quotient, the squeeze rule, then step sizes for which gradient descent converges.</p>
+<div class="box exer" id="br-seq-p1"><div class="label">Problem B4.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(An index for a tolerance)</span></div>
+<p class="uses">Skill: reading the definition with numbers. About 4 minutes.</p>
+<p>For each sequence and tolerance find an index ⟦N⟧ such that all terms from ⟦x_N⟧ on lie within ⟦\eps⟧ of the limit.</p>
+<p>(a) ⟦x_k=1/k^2⟧, limit 0, ⟦\eps=0.01⟧. (b) ⟦x_k=\frac{k+1}k⟧, limit 1, ⟦\eps=0.001⟧. (c) ⟦x_k=0.8^k⟧, limit 0, ⟦\eps=0.01⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) multiply by 0.8 on a calculator until the result drops below 0.01, or use logarithms.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦1/k^2<0.01⟧ means ⟦k^2>100⟧, so ⟦N=11⟧.</p>
+<p>(b) ⟦|x_k-1|=1/k<0.001⟧ means ⟦k>1000⟧, so ⟦N=1001⟧.</p>
+<p>(c) ⟦0.8^{20}\approx0.0115⟧ and ⟦0.8^{21}\approx0.0092⟧. The terms decrease, so ⟦N=21⟧.</p>
+<p><strong>Check.</strong> With logarithms, ⟦0.8^k<0.01⟧ means ⟦k>\frac{\ln100}{\ln1.25}\approx20.6⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p2"><div class="label">Problem B4.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A limit from the definition)</span></div>
+<p class="uses">Skill: scratch work, then a proof that starts with "let a tolerance be given". About 7 minutes.</p>
+<p>Prove from Definition B4.1 that ⟦x_k=\dfrac{3k-1}{k+2}⟧ converges to 3.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Compute ⟦|x_k-3|⟧ as one fraction first.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>⟦|x_k-3|=\frac7{k+2}<\frac7k⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>Scratch work.</strong> ⟦|x_k-3|=\left|\frac{3k-1-3(k+2)}{k+2}\right|=\frac7{k+2}<\frac7k⟧, and ⟦\frac7k<\eps⟧ for ⟦k>7/\eps⟧.</p>
+<p><strong>Proof.</strong> Let ⟦\eps>0⟧. Choose a natural number ⟦N>7/\eps⟧. For every ⟦k\ge N⟧, ⟦|x_k-3|=\frac7{k+2}<\frac7k\le\frac7N<\eps⟧.</p>
+<p><strong>Typical error.</strong> Starting the proof with "let ⟦N⟧ be given" or choosing ⟦\eps⟧ yourself. The tolerance is given by someone else, and the index is your answer to it.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p3"><div class="label">Problem B4.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A divergence from the definition)</span></div>
+<p class="uses">Skill: negating the definition and proving the negation. About 7 minutes.</p>
+<p>Let ⟦x_k=(-1)^k\,\dfrac{k}{k+1}⟧.</p>
+<p>(a) Write down what it means that ⟦(x_k)⟧ does not converge to a given number ⟦L⟧.</p>
+<p>(b) Prove that ⟦(x_k)⟧ converges to no number.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>How far apart are two neighbors ⟦x_k⟧ and ⟦x_{k+1}⟧ at least?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>If both neighbors were within ⟦\tfrac12⟧ of the same number ⟦L⟧, they would be less than 1 apart.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) There is an ⟦\eps>0⟧ such that for every ⟦N⟧ there is a ⟦k\ge N⟧ with ⟦|x_k-L|\ge\eps⟧.</p>
+<p>(b) For even ⟦k⟧, ⟦x_k=\frac k{k+1}\ge\frac23⟧. For odd ⟦k⟧, ⟦x_k=-\frac k{k+1}\le-\frac12⟧. Of two neighbors one has an even and one an odd index, so ⟦|x_k-x_{k+1}|\ge\frac23+\frac12>1⟧ for every ⟦k⟧. Now suppose ⟦x_k\to L⟧. For the tolerance ⟦\tfrac12⟧ there is ⟦N⟧ with ⟦|x_k-L|<\tfrac12⟧ for all ⟦k\ge N⟧. Then ⟦|x_N-x_{N+1}|\le|x_N-L|+|L-x_{N+1}|<1⟧, a contradiction.</p>
+<p><strong>Why the key move works.</strong> A limit forces late terms to be close to each other, because all of them are close to the same number. Session 4 turns this remark into a test for convergence.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p4"><div class="label">Problem B4.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The limit of a quotient)</span></div>
+<p class="uses">Skill: keeping a sequence away from zero before dividing by it. About 8 minutes.</p>
+<p>Let ⟦x_k\to a⟧ with ⟦a\ne0⟧.</p>
+<p>(a) Show that there is an ⟦N⟧ with ⟦|x_k|>\tfrac12|a|⟧ for every ⟦k\ge N⟧.</p>
+<p>(b) Prove that ⟦\dfrac1{x_k}\to\dfrac1a⟧. The finitely many terms before ⟦N⟧, which might be zero, are left out.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) use the tolerance ⟦\tfrac12|a|⟧ and the inequality ⟦|x_k|\ge|a|-|x_k-a|⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b), ⟦\frac1{x_k}-\frac1a=\frac{a-x_k}{x_k\,a}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) There is ⟦N⟧ with ⟦|x_k-a|<\tfrac12|a|⟧ for ⟦k\ge N⟧. For these ⟦k⟧, ⟦|x_k|\ge|a|-|x_k-a|>\tfrac12|a|⟧. The first step is the second inequality of the paragraph on the two tools.</p>
+<p>(b) For ⟦k\ge N⟧, ⟦\left|\frac1{x_k}-\frac1a\right|=\frac{|x_k-a|}{|x_k|\,|a|}<\frac{2}{a^2}\,|x_k-a|⟧, by part (a). Let ⟦\eps>0⟧. Choose ⟦N'\ge N⟧ with ⟦|x_k-a|<\tfrac12a^2\eps⟧ for ⟦k\ge N'⟧. Then ⟦\left|\frac1{x_k}-\frac1a\right|<\eps⟧ for ⟦k\ge N'⟧.</p>
+<p><strong>What to notice.</strong> With part 2 of Theorem B4.3 this gives the rule for quotients: ⟦\frac{y_k}{x_k}\to\frac ba⟧ when ⟦a\ne0⟧.</p>
+<p><strong>Typical error.</strong> Dividing without part (a). A sequence with a limit different from 0 can still have terms equal to 0, but only finitely many.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p5"><div class="label">Problem B4.5 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Squeezed to zero)</span></div>
+<p class="uses">Skill: the squeeze rule for a sequence whose terms cannot be computed in closed form. About 5 minutes.</p>
+<p>(a) Prove that ⟦\dfrac{\sin k}{k}\to0⟧.</p>
+<p>(b) Prove: if ⟦x_k\to0⟧ and ⟦|y_k|\le M⟧ for every ⟦k⟧, then ⟦x_ky_k\to0⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦-1\le\sin k\le1⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦-\frac1k\le\frac{\sin k}k\le\frac1k⟧. Both outer sequences converge to 0, the left one by part 1 of Theorem B4.3 with ⟦c=-1⟧. The squeeze rule gives the claim.</p>
+<p>(b) If ⟦M=0⟧ every product is 0. Otherwise let ⟦\eps>0⟧ and choose ⟦N⟧ with ⟦|x_k|<\eps/M⟧ for ⟦k\ge N⟧. Then ⟦|x_ky_k|\le|x_k|\,M<\eps⟧.</p>
+<p><strong>What to notice.</strong> Part (b) does not follow from the product rule of Theorem B4.3. That rule needs both sequences to converge, and here ⟦(y_k)⟧ is only bounded, for example ⟦y_k=(-1)^k⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p6"><div class="label">Problem B4.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Which step sizes work?)</span></div>
+<p class="uses">Skill: turning a training run into a geometric sequence. About 8 minutes.</p>
+<p>A model with one weight has the loss ⟦f(w)=2(w-3)^2⟧ with slope ⟦f'(w)=4(w-3)⟧. Gradient descent with step size ⟦\eta⟧ sets ⟦w_{k+1}=w_k-\eta\,f'(w_k)⟧.</p>
+<p>(a) Show that the error ⟦e_k=w_k-3⟧ satisfies ⟦e_{k+1}=(1-4\eta)\,e_k⟧.</p>
+<p>(b) For which ⟦\eta⟧ does ⟦w_k\to3⟧ from every start ⟦w_1⟧?</p>
+<p>(c) For ⟦\eta=0.2⟧ and ⟦w_1=0⟧, which is the first weight with ⟦|e_k|<0.001⟧?</p>
+<p>(d) Which step size reaches the best weight in a single step? What happens for ⟦\eta=0.5⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦e_k=(1-4\eta)^{k-1}e_1⟧. Use Lemma B4.4.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦e_{k+1}=w_{k+1}-3=w_k-3-4\eta(w_k-3)=(1-4\eta)\,e_k⟧.</p>
+<p>(b) ⟦e_k=(1-4\eta)^{k-1}e_1⟧. By Lemma B4.4 this converges to 0 for every ⟦e_1⟧ exactly when ⟦|1-4\eta|<1⟧, that is, for ⟦0<\eta<0.5⟧. For ⟦|1-4\eta|\ge1⟧ and ⟦e_1\ne0⟧ the errors do not shrink.</p>
+<p>(c) The factor is ⟦0.2⟧ and ⟦e_1=-3⟧, so ⟦|e_k|=3\cdot0.2^{k-1}⟧. Since ⟦3\cdot0.2^4=0.0048⟧ and ⟦3\cdot0.2^5=0.00096⟧, the first such weight is ⟦w_6⟧, after five steps.</p>
+<p>(d) ⟦\eta=0.25⟧ makes the factor 0, so ⟦w_2=3⟧ from any start. For ⟦\eta=0.5⟧ the factor is ⟦-1⟧: the weights jump between ⟦w_1⟧ and ⟦6-w_1⟧ forever.</p>
+<p><strong>Where this returns.</strong> For a loss of many weights the number ⟦1-4\eta⟧ becomes a matrix ⟦I-\eta A⟧. Which step sizes work is then decided by the largest eigenvalue of ⟦A⟧.</p>
+<p><strong>Typical error.</strong> Believing that a larger step size always trains faster. Between ⟦0.25⟧ and ⟦0.5⟧ larger steps are slower, and beyond ⟦0.5⟧ the run does not converge.</p>
+</div></details>
+</div>
+
+@@block i=br-seq-s2
+@@title Session 2. Why do the real numbers have no gaps?
+<h3 id="br-seq-s2">Session 2. Why do the real numbers have no gaps?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 13, practice 42, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the definition of ⟦x_k\to L⟧. Then give a bounded sequence that diverges, and say in one sentence why.</p>
+<p><strong>A question to answer first.</strong> The loss of a model is never negative. A careful training method makes it smaller in every step: ⟦f_1>f_2>f_3>\dots>0⟧. Predict two things. Must the loss values converge? And if they do, must the limit be 0?</p>
+<p>They must converge, and the limit need not be 0. The losses ⟦f_k=1+\frac1k⟧ decrease in every step and converge to 1. The first answer is the main theorem of this session. It is a statement about the real numbers, and it is false for fractions: below is a decreasing sequence of positive fractions that has no fraction as its limit. The real numbers differ from the fractions by one property, which is stated here as an axiom.</p>
+<div class="box def" id="br-seq-def-sup"><div class="label">Definition B4.5 <span class="bname">(Bounds, supremum, infimum)</span></div>
+<p>Let ⟦S⟧ be a nonempty set of real numbers. A number ⟦u⟧ is an <strong>upper bound</strong> of ⟦S⟧ when ⟦x\le u⟧ for every ⟦x\in S⟧. The set is <strong>bounded above</strong> when it has an upper bound. A number ⟦s⟧ is the <strong>supremum</strong> of ⟦S⟧, written ⟦s=\sup S⟧, when it is the least upper bound:</p>
+<ol>
+<li>⟦s⟧ is an upper bound of ⟦S⟧, and</li>
+<li>⟦s\le u⟧ for every upper bound ⟦u⟧ of ⟦S⟧.</li>
+</ol>
+<p>Lower bounds and <strong>bounded below</strong> are defined in the same way with ⟦\ge⟧. The <strong>infimum</strong> ⟦\inf S⟧ is the greatest lower bound. A set is <strong>bounded</strong> when it is bounded above and below.</p>
+</div>
+<p><strong>Small examples.</strong> The interval ⟦S=[0,1)⟧ has the upper bounds 1, 2, 17 and every other number from 1 on. The least of them is 1, so ⟦\sup S=1⟧. The supremum is not an element of the set here. This is the point of the notion: a set need not have a largest element, as <a class="ref" href="#br-proofs-p21">Problem B1.21</a> showed, but it can still have a least upper bound. If a set has a largest element, that element is its supremum. A set has at most one supremum, because of two least upper bounds each is at most the other.</p>
+<div class="box def" id="br-seq-ax"><div class="label">Axiom B4.6 <span class="bname">(Completeness of the real numbers)</span></div>
+<p>Every nonempty set of real numbers that is bounded above has a supremum in the real numbers.</p>
+</div>
+<p><strong>What kind of statement this is.</strong> The axiom is not proved in this course. It is the property that separates the real numbers from the fractions, and every existence proof for a limit in this course goes back to it. Applied to the numbers ⟦-x⟧ with ⟦x\in S⟧ it shows that every nonempty set that is bounded below has an infimum (Problem B4.8).</p>
+<div class="box thm" id="br-seq-lem-sup"><div class="label">Lemma B4.7 <span class="bname">(How to work with a supremum)</span></div>
+<p>Let ⟦s⟧ be an upper bound of the nonempty set ⟦S⟧. Then ⟦s=\sup S⟧ exactly when for every ⟦\eps>0⟧ there is an ⟦x\in S⟧ with ⟦x>s-\eps⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦s=\sup S⟧ and ⟦\eps>0⟧. The number ⟦s-\eps⟧ is smaller than the least upper bound, so it is not an upper bound. Hence some ⟦x\in S⟧ is larger than ⟦s-\eps⟧.</p>
+<p>In the other direction let the condition hold, and let ⟦u⟧ be any upper bound of ⟦S⟧. Suppose ⟦u<s⟧. With ⟦\eps=s-u⟧ there is an ⟦x\in S⟧ with ⟦x>s-\eps=u⟧, which contradicts that ⟦u⟧ is an upper bound. So ⟦s\le u⟧, and ⟦s⟧ is the least upper bound. <span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="br-seq-prop-arch"><div class="label">Proposition B4.8 <span class="bname">(The natural numbers are not bounded)</span></div>
+<ol>
+<li>For every real number ⟦x⟧ there is a natural number ⟦N⟧ with ⟦N>x⟧.</li>
+<li>For every ⟦\eps>0⟧ there is a natural number ⟦N⟧ with ⟦\frac1N<\eps⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> Suppose some real number ⟦x⟧ is at least as large as every natural number. Then the set of natural numbers is bounded above, and by the axiom it has a supremum ⟦s⟧. By Lemma B4.7 with ⟦\eps=1⟧ there is a natural number ⟦n>s-1⟧. Then ⟦n+1⟧ is a natural number with ⟦n+1>s⟧, which contradicts that ⟦s⟧ is an upper bound.</p>
+<p><strong>Part 2.</strong> Take ⟦N>1/\eps⟧ by part 1. <span class="qed">∎</span></p>
+</div>
+<p>This closes the gap that Session 1 left open. The statement looked obvious, and still its proof needs the axiom.</p>
+<p><strong>The decisive idea: a monotone sequence can only go to its supremum.</strong> If the terms increase and stay below a bound, the least upper bound ⟦s⟧ of the terms is the only candidate for the limit. Some term comes within ⟦\eps⟧ of ⟦s⟧, and all later terms are caught between that term and ⟦s⟧.</p>
+<div class="box thm" id="br-seq-thm-mono"><div class="label">Theorem B4.9 <span class="bname">(Bounded monotone sequences converge)</span></div>
+<p>A sequence is <strong>increasing</strong> when ⟦x_k\le x_{k+1}⟧ for every ⟦k⟧, and <strong>decreasing</strong> when ⟦x_k\ge x_{k+1}⟧ for every ⟦k⟧. Equal neighbors are allowed.</p>
+<ol>
+<li>An increasing sequence that is bounded above converges, and its limit is the supremum of its terms.</li>
+<li>A decreasing sequence that is bounded below converges, and its limit is the infimum of its terms.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> The set of the terms is nonempty and bounded above. Let ⟦s⟧ be its supremum, and let ⟦\eps>0⟧. By Lemma B4.7 there is a term ⟦x_N>s-\eps⟧. For every ⟦k\ge N⟧,</p>
+⟪s-\eps<x_N\le x_k\le s.⟫
+<p>The middle step holds because the sequence increases, and the last because ⟦s⟧ is an upper bound. So ⟦|x_k-s|<\eps⟧ for ⟦k\ge N⟧.</p>
+<p><strong>Part 2.</strong> Let ⟦t⟧ be the infimum of the terms, which exists by Problem B4.8, and let ⟦\eps>0⟧. The number ⟦t+\eps⟧ is larger than the greatest lower bound, so it is not a lower bound, and some term ⟦x_N⟧ is smaller than ⟦t+\eps⟧. For every ⟦k\ge N⟧, ⟦t\le x_k\le x_N<t+\eps⟧, because the sequence decreases. So ⟦|x_k-t|<\eps⟧. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-seq-ex-root"><div class="label">Worked example <span class="bname">(a number whose square is 2)</span></div>
+<p>Put ⟦x_1=2⟧ and ⟦x_{k+1}=\dfrac12\left(x_k+\dfrac2{x_k}\right)⟧. The first terms are ⟦2,\ \tfrac32,\ \tfrac{17}{12}\approx1.41667,\ \tfrac{577}{408}\approx1.414216⟧. All terms are positive fractions, by induction.</p>
+<p><strong>Step 1, a bound.</strong> For every ⟦k⟧,</p>
+⟪x_{k+1}^2-2=\frac14\left(x_k^2+4+\frac4{x_k^2}\right)-2=\frac14\left(x_k-\frac2{x_k}\right)^2\ge0.⟫
+<p>Together with ⟦x_1^2=4⟧ this gives ⟦x_k^2\ge2⟧ for every ⟦k⟧. A positive number below 1 has a square below 1, so ⟦x_k\ge1⟧.</p>
+<p><strong>Step 2, the sequence decreases.</strong> ⟦x_k-x_{k+1}=\dfrac12\left(x_k-\dfrac2{x_k}\right)=\dfrac{x_k^2-2}{2x_k}\ge0⟧ by step 1.</p>
+<p><strong>Step 3, a limit exists.</strong> The sequence decreases and is bounded below by 1. By Theorem B4.9 it converges to a number ⟦L⟧, and ⟦L\ge1⟧ by part 3 of Theorem B4.3.</p>
+<p><strong>Step 4, what the limit is.</strong> Write the rule without a quotient: ⟦2\,x_k\,x_{k+1}=x_k^2+2⟧. The sequence ⟦(x_{k+1})⟧ is the same list without its first term, so it also converges to ⟦L⟧. By the limit laws the left side converges to ⟦2L^2⟧ and the right side to ⟦L^2+2⟧. A sequence has one limit only, so ⟦2L^2=L^2+2⟧, that is, ⟦L^2=2⟧.</p>
+<p><strong>What was proved.</strong> There is a positive real number whose square is 2. It is written ⟦\sqrt2⟧. By <a class="ref" href="#br-proofs-prop-sqrt2">Proposition B1.4</a> it is not a fraction. So inside the fractions this decreasing, bounded sequence has no limit. The fractions have a gap at this place, and the axiom says that the real numbers have none.</p>
+</div>
+<p><strong>The opening question.</strong> A decreasing sequence of losses that is bounded below by 0 converges, by Theorem B4.9, to the infimum of its values. Nothing says that this infimum is 0. And nothing says that the weights converge: for the loss ⟦f(w)=e^{-w}⟧ and the weights ⟦w_k=k⟧ the losses ⟦e^{-k}⟧ decrease to 0, while the weights run away. Here the infimum 0 is not a value of the loss. A smallest value does not exist. The next bridge module finds conditions under which it does.</p>
+<p><strong>What changes when an assumption is dropped.</strong> Increasing without a bound: ⟦x_k=k⟧ diverges. Bounded without monotone: ⟦(-1)^k⟧ diverges. Both assumptions are needed, and neither is necessary for convergence: ⟦\frac{(-1)^k}k⟧ converges and is not monotone.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Let ⟦S⟧ be the set of the numbers ⟦\frac1k⟧ for natural ⟦k⟧. Find ⟦\sup S⟧ and ⟦\inf S⟧. Which of the two is an element of ⟦S⟧? Which result of this session do you need for the infimum?</p>
+<details class="ans"><summary>Answer</summary><div><p>⟦\sup S=1⟧, the largest element. ⟦\inf S=0⟧, which is not an element. The number 0 is a lower bound. It is the greatest one, because a lower bound ⟦\eps>0⟧ would need ⟦\frac1N\ge\eps⟧ for every ⟦N⟧, against part 2 of Proposition B4.8.</p></div></details></div>
+<h4 class="drillh" id="br-seq-s2-practice">Independent practice, about 40 minutes</h4>
+<p class="uses">Order: suprema and infima of four sets, the infimum obtained from the axiom, a sequence given by a rule, five statements to prove or refute, then a training method whose slopes must tend to zero.</p>
+<div class="box exer" id="br-seq-p7"><div class="label">Problem B4.7 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Four sets)</span></div>
+<p class="uses">Skill: finding a supremum and an infimum, and seeing whether it is an element. About 5 minutes.</p>
+<p>For each set find the supremum and the infimum, and say which of them belong to the set.</p>
+<p>(a) ⟦[-1,3)⟧. (b) The numbers ⟦1-\frac1k⟧ for natural ⟦k⟧. (c) The numbers ⟦x⟧ with ⟦x^2<4⟧. (d) The numbers ⟦\frac{(-1)^k}k⟧ for natural ⟦k⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write the first four elements of (b) and (d). Write (c) as an interval.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Infimum ⟦-1⟧, an element. Supremum 3, not an element.</p>
+<p>(b) The elements are ⟦0,\tfrac12,\tfrac23,\tfrac34,\dots⟧. Infimum 0, an element. Supremum 1, not an element: 1 is an upper bound, and for every ⟦\eps>0⟧ some ⟦1-\frac1N⟧ is larger than ⟦1-\eps⟧, by Proposition B4.8 and Lemma B4.7.</p>
+<p>(c) This is the interval ⟦(-2,2)⟧. Infimum ⟦-2⟧ and supremum 2, neither an element.</p>
+<p>(d) The elements are ⟦-1,\tfrac12,-\tfrac13,\tfrac14,\dots⟧. Infimum ⟦-1⟧ and supremum ⟦\tfrac12⟧, both elements.</p>
+<p><strong>Typical error.</strong> Answering "the set has no supremum" when the set has no largest element. In (a), (b) and (c) the supremum exists and lies outside the set.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p8"><div class="label">Problem B4.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The infimum comes from the axiom)</span></div>
+<p class="uses">Skill: a proof with upper and lower bounds that follows the definitions line by line. About 8 minutes.</p>
+<p>Let ⟦S⟧ be a nonempty set that is bounded below, and let ⟦T⟧ be the set of the numbers ⟦-x⟧ with ⟦x\in S⟧. Prove that ⟦T⟧ has a supremum ⟦s⟧, and that ⟦-s⟧ is the infimum of ⟦S⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>If ⟦l⟧ is a lower bound of ⟦S⟧, what is ⟦-l⟧ for ⟦T⟧?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>Two things are to be shown for ⟦-s⟧: it is a lower bound of ⟦S⟧, and every lower bound of ⟦S⟧ is at most ⟦-s⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>A supremum exists.</strong> Let ⟦l⟧ be a lower bound of ⟦S⟧. For ⟦x\in S⟧, ⟦l\le x⟧ gives ⟦-x\le-l⟧. So ⟦-l⟧ is an upper bound of ⟦T⟧. The set ⟦T⟧ is nonempty, so by the axiom it has a supremum ⟦s⟧.</p>
+<p><strong>A lower bound.</strong> For ⟦x\in S⟧, ⟦-x\le s⟧, so ⟦x\ge-s⟧.</p>
+<p><strong>The greatest one.</strong> Let ⟦l⟧ be any lower bound of ⟦S⟧. By the first step ⟦-l⟧ is an upper bound of ⟦T⟧, so ⟦s\le-l⟧, that is, ⟦l\le-s⟧.</p>
+<p><strong>Why the key move works.</strong> Multiplying by ⟦-1⟧ reverses every inequality. It turns lower bounds into upper bounds and "greatest" into "least".</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p9"><div class="label">Problem B4.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A sequence given by a rule)</span></div>
+<p class="uses">Skill: the four steps of the worked example: bound, monotone, limit exists, limit found. About 10 minutes.</p>
+<p>Put ⟦x_1=0⟧ and ⟦x_{k+1}=\dfrac{x_k^2+3}4⟧.</p>
+<p>(a) Compute ⟦x_2⟧, ⟦x_3⟧ and ⟦x_4⟧. (b) Prove that ⟦0\le x_k<1⟧ for every ⟦k⟧. (c) Prove that the sequence increases. (d) Prove that it converges, and find the limit.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) write ⟦x_{k+1}-x_k⟧ as a product: ⟦\frac14(x_k-1)(x_k-3)⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d) the equation for the limit has two solutions. Part (b) decides between them.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦x_2=0.75⟧, ⟦x_3=\frac{0.5625+3}4\approx0.8906⟧, ⟦x_4\approx0.9483⟧.</p>
+<p>(b) By induction. ⟦x_1=0⟧. If ⟦0\le x_k<1⟧, then ⟦x_k^2<1⟧, so ⟦0\le x_{k+1}<\frac{1+3}4=1⟧.</p>
+<p>(c) ⟦x_{k+1}-x_k=\frac14(x_k^2-4x_k+3)=\frac14(x_k-1)(x_k-3)⟧. By (b) both factors are negative, so the product is positive.</p>
+<p>(d) The sequence increases and is bounded above by 1, so it converges to some ⟦L⟧ by Theorem B4.9. Taking limits in ⟦4x_{k+1}=x_k^2+3⟧ gives ⟦4L=L^2+3⟧, so ⟦(L-1)(L-3)=0⟧. By part 3 of Theorem B4.3 and (b), ⟦L\le1⟧. Hence ⟦L=1⟧.</p>
+<p><strong>Typical error.</strong> Solving the equation for ⟦L⟧ before a limit is known to exist. With the start ⟦x_1=4⟧ the same rule gives ⟦4.75,\ 6.39,\dots⟧ and the sequence is not bounded. The equation ⟦4L=L^2+3⟧ still has its two solutions, and neither is a limit.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p10"><div class="label">Problem B4.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Prove or refute)</span></div>
+<p class="uses">Skill: separating the theorem from its false neighbors. About 7 minutes.</p>
+<p>Decide for each statement whether it is true. Give a short proof or a counterexample.</p>
+<p>(a) Every increasing sequence converges. (b) Every convergent sequence is increasing or decreasing. (c) A decreasing sequence of positive numbers converges to 0. (d) If a set has a largest element ⟦m⟧, then ⟦m⟧ is its supremum. (e) If ⟦(x_k^2)⟧ converges, then ⟦(x_k)⟧ converges.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Four of the five need only one sequence from this session as a counterexample.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) False: ⟦x_k=k⟧ is not bounded.</p>
+<p>(b) False: ⟦\frac{(-1)^k}k\to0⟧ by the squeeze rule, and its terms go up and down.</p>
+<p>(c) False: ⟦1+\frac1k⟧ decreases, is positive and converges to 1. It is true that such a sequence converges.</p>
+<p>(d) True. ⟦m⟧ is an upper bound. If ⟦u⟧ is any upper bound, then ⟦m\le u⟧, because ⟦m⟧ is an element of the set.</p>
+<p>(e) False: ⟦x_k=(-1)^k⟧ has the squares ⟦1,1,1,\dots⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p11"><div class="label">Problem B4.11 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Enough decrease in every step forces small slopes)</span></div>
+<p class="uses">Skill: Theorem B4.9 for losses and for partial sums. This is the skeleton of many convergence proofs. About 10 minutes.</p>
+<p>A training method produces losses ⟦f_1,f_2,\dots⟧, all at least 0, and slopes ⟦g_1,g_2,\dots⟧. There is a constant ⟦c>0⟧ with</p>
+⟪f_{k+1}\le f_k-c\,g_k^2\qquad\text{for every }k.⟫
+<p>(a) Show that ⟦(f_k)⟧ converges. (b) Show that ⟦g_1^2+\dots+g_n^2\le f_1/c⟧ for every ⟦n⟧. (c) Conclude that ⟦g_k\to0⟧. (d) Does it follow that ⟦f_k\to0⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b) solve the inequality for ⟦g_k^2⟧ and add. The sum telescopes, as in <a class="ref" href="#br-proofs-p16">Problem B1.16</a>.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) the sums ⟦s_n=g_1^2+\dots+g_n^2⟧ increase and are bounded. And ⟦g_n^2=s_n-s_{n-1}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦c\,g_k^2\ge0⟧, so ⟦f_{k+1}\le f_k⟧. The sequence decreases and is bounded below by 0. Theorem B4.9 applies.</p>
+<p>(b) ⟦g_k^2\le\frac1c(f_k-f_{k+1})⟧. Adding for ⟦k=1,\dots,n⟧ gives ⟦g_1^2+\dots+g_n^2\le\frac1c(f_1-f_{n+1})\le\frac{f_1}c⟧, because ⟦f_{n+1}\ge0⟧.</p>
+<p>(c) The sums ⟦s_n⟧ increase, because each new summand is at least 0, and they are bounded by (b). By Theorem B4.9 they converge to some ⟦s⟧. Then ⟦g_n^2=s_n-s_{n-1}\to s-s=0⟧. Finally, given ⟦\eps>0⟧ there is ⟦N⟧ with ⟦g_n^2<\eps^2⟧ for ⟦n\ge N⟧, so ⟦|g_n|<\eps⟧.</p>
+<p>(d) No. The losses ⟦f_k=1⟧ with slopes ⟦g_k=0⟧ satisfy the condition. The method stops where the slope is 0, and that need not be a place where the loss is 0.</p>
+<p><strong>Where this returns.</strong> For gradient descent on a smooth loss, the module on smooth functions proves an inequality of exactly this form. Parts (a) to (c) then show that the slopes tend to zero, without any formula for the weights.</p>
+</div></details>
+</div>
+
+@@block i=br-seq-s3
+@@title Session 3. What can be saved when a sequence does not converge?
+<h3 id="br-seq-s3">Session 3. What can be saved when a sequence does not converge?</h3>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 9, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the completeness axiom and Theorem B4.9. Then find the supremum of the numbers ⟦1-\frac1k⟧ and say why no smaller number is an upper bound.</p>
+<p><strong>A question to answer first.</strong> The run with ⟦\eta=1⟧ in Session 1 gave the weights ⟦1,-1,1,-1,\dots⟧. They do not converge, but every second weight is 1, and that part does. Now take a bounded sequence with no pattern in sight, for example ⟦x_k=\sin k⟧. Predict: can one always pick out infinitely many terms, in their order, that converge?</p>
+<p>One always can. No formula for the right terms of ⟦\sin k⟧ is needed, and the proof gives none. It finds them from boundedness and the axiom alone. On the way this session defines two numbers that exist for every bounded sequence, even when the limit does not.</p>
+<p><strong>Two envelopes.</strong> Let ⟦(x_k)⟧ be bounded. For every ⟦k⟧ look only at the terms from index ⟦k⟧ on, and let ⟦s_k⟧ be their supremum and ⟦t_k⟧ their infimum:</p>
+⟪s_k=\sup\{x_j:\ j\ge k\},\qquad t_k=\inf\{x_j:\ j\ge k\}.⟫
+<p>Going from ⟦k⟧ to ⟦k+1⟧ removes one term from the set. Every upper bound of the larger set is an upper bound of the smaller one, so the supremum can only fall or stay, and in the same way the infimum can only rise or stay. Hence ⟦(s_k)⟧ decreases, ⟦(t_k)⟧ increases, and ⟦t_k\le x_k\le s_k⟧ for every ⟦k⟧. Both are bounded by the bounds of ⟦(x_k)⟧. By Theorem B4.9 both converge.</p>
+<div class="box def" id="br-seq-def-limsup"><div class="label">Definition B4.10 <span class="bname">(Upper and lower limit)</span></div>
+<p>For a bounded sequence ⟦(x_k)⟧ with the envelopes ⟦s_k⟧ and ⟦t_k⟧ above, the <strong>upper limit</strong> and the <strong>lower limit</strong> are</p>
+⟪\limsup_{k\to\infty}x_k=\lim_{k\to\infty}s_k,\qquad\liminf_{k\to\infty}x_k=\lim_{k\to\infty}t_k.⟫
+</div>
+<p><strong>Small numbers.</strong> Take ⟦x_k=(-1)^k\left(1+\frac1k\right)⟧, with the terms ⟦-2,\ 1.5,\ -1.33,\ 1.25,\ -1.2,\ 1.17⟧. The largest term from index ⟦k⟧ on is the first one with an even index, so ⟦s_1=s_2=1.5⟧, ⟦s_3=s_4=1.25⟧, ⟦s_5=s_6\approx1.17⟧, and ⟦s_k\to1⟧. The smallest term from index ⟦k⟧ on is the first one with an odd index: ⟦t_1=-2⟧, ⟦t_2=t_3\approx-1.33⟧, ⟦t_4=t_5=-1.2⟧, and ⟦t_k\to-1⟧. The upper limit is 1 and the lower limit is ⟦-1⟧. Neither number is a term of the sequence.</p>
+<figure class="fig" style="max-width:430px;margin-left:auto;margin-right:auto">
+<svg viewBox="0 0 330 230" role="img" aria-label="The terms of the sequence (-1)^k (1 + 1/k) plotted against k. An upper step curve through the largest later term falls toward the level 1. A lower step curve through the smallest later term rises toward the level -1. The terms lie between the two curves">
+<line x1="36" y1="112" x2="301" y2="112" class="ln-muted" stroke-width="1"></line>
+<line x1="36" y1="68" x2="301" y2="68" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<line x1="36" y1="156" x2="301" y2="156" class="ln-muted" stroke-width="1" stroke-dasharray="3 3"></line>
+<text x="32" y="71.5" font-size="10" text-anchor="end" class="muted">1</text>
+<text x="32" y="115.5" font-size="10" text-anchor="end" class="muted">0</text>
+<text x="32" y="159.5" font-size="10" text-anchor="end" class="muted">-1</text>
+<text x="32" y="203.5" font-size="10" text-anchor="end" class="muted">-2</text>
+<polyline points="34.5,46 53.5,46 53.5,46 72.5,46 72.5,57 91.5,57 91.5,57 110.5,57 110.5,60.7 129.5,60.7 129.5,60.7 148.5,60.7 148.5,62.5 167.5,62.5 167.5,62.5 186.5,62.5 186.5,63.6 205.5,63.6 205.5,63.6 224.5,63.6 224.5,64.3 243.5,64.3 243.5,64.3 262.5,64.3 262.5,64.9 281.5,64.9 281.5,64.9 300.5,64.9" class="ln-b" stroke-width="1.6"></polyline>
+<polyline points="34.5,200 53.5,200 53.5,170.7 72.5,170.7 72.5,170.7 91.5,170.7 91.5,164.8 110.5,164.8 110.5,164.8 129.5,164.8 129.5,162.3 148.5,162.3 148.5,162.3 167.5,162.3 167.5,160.9 186.5,160.9 186.5,160.9 205.5,160.9 205.5,160 224.5,160 224.5,160 243.5,160 243.5,159.4 262.5,159.4 262.5,159.4 281.5,159.4 281.5,158.9 300.5,158.9" class="ln-a" stroke-width="1.6"></polyline>
+<circle cx="44" cy="200" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="63" cy="46" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="82" cy="170.7" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="101" cy="57" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="120" cy="164.8" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="139" cy="60.7" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="158" cy="162.3" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="177" cy="62.5" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="196" cy="160.9" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="215" cy="63.6" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="234" cy="160" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="253" cy="64.3" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="272" cy="159.4" r="2.8" style="fill:var(--text)"></circle>
+<circle cx="291" cy="64.9" r="2.8" style="fill:var(--text)"></circle>
+<text x="44" y="224" font-size="10" text-anchor="middle" class="muted">1</text>
+<text x="63" y="224" font-size="10" text-anchor="middle" class="muted">2</text>
+<text x="101" y="224" font-size="10" text-anchor="middle" class="muted">4</text>
+<text x="139" y="224" font-size="10" text-anchor="middle" class="muted">6</text>
+<text x="177" y="224" font-size="10" text-anchor="middle" class="muted">8</text>
+<text x="215" y="224" font-size="10" text-anchor="middle" class="muted">10</text>
+<text x="253" y="224" font-size="10" text-anchor="middle" class="muted">12</text>
+<text x="291" y="224" font-size="10" text-anchor="middle" class="muted">14</text>
+<text x="131.4" y="45.12" font-size="10.5" class="tb" style="font-size:10.5px;font-weight:400">upper envelope, falls to 1</text>
+<text x="131.4" y="183.28" font-size="10.5" class="ta">lower envelope, rises to -1</text>
+</svg>
+<figcaption>The terms ⟦x_k=(-1)^k\left(1+\frac1k\right)⟧ (dots) between their envelopes ⟦s_k⟧ (orange) and ⟦t_k⟧ (blue). The envelopes are monotone and bounded, so they converge even though the sequence does not.</figcaption>
+</figure>
+<div class="box thm" id="br-seq-prop-limsup"><div class="label">Proposition B4.11 <span class="bname">(The two limits decide convergence)</span></div>
+<p>Let ⟦(x_k)⟧ be a bounded sequence.</p>
+<ol>
+<li>⟦\liminf x_k\le\limsup x_k⟧.</li>
+<li>⟦(x_k)⟧ converges to ⟦L⟧ exactly when ⟦\liminf x_k=\limsup x_k=L⟧.</li>
+</ol>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>Part 1.</strong> ⟦t_k\le s_k⟧ for every ⟦k⟧. Part 3 of Theorem B4.3 carries this to the limits.</p>
+<p><strong>Part 2.</strong> If both limits are equal to ⟦L⟧, then ⟦t_k\le x_k\le s_k⟧ and the squeeze rule give ⟦x_k\to L⟧.</p>
+<p>In the other direction let ⟦x_k\to L⟧ and ⟦\eps>0⟧. There is ⟦N⟧ with ⟦L-\eps<x_j<L+\eps⟧ for every ⟦j\ge N⟧. For ⟦k\ge N⟧ the number ⟦L+\eps⟧ is an upper bound of the terms from index ⟦k⟧ on, and ⟦L-\eps⟧ is a lower bound. So ⟦L-\eps\le t_k\le s_k\le L+\eps⟧ for ⟦k\ge N⟧, and by part 3 of Theorem B4.3,</p>
+⟪L-\eps\le\liminf x_k\le\limsup x_k\le L+\eps.⟫
+<p>This holds for every ⟦\eps>0⟧. A number that lies within every positive distance of ⟦L⟧ is equal to ⟦L⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Sequences that are not bounded.</strong> If a sequence is not bounded above, no ⟦s_k⟧ exists as a number, and one writes ⟦\limsup x_k=\infty⟧. In the same way ⟦\liminf x_k=-\infty⟧ for a sequence that is not bounded below. <a class="ref" href="#mp-limits">Module M4</a> uses lower limits in this wider sense.</p>
+<div class="box def" id="br-seq-def-sub"><div class="label">Definition B4.12 <span class="bname">(Subsequence)</span></div>
+<p>Let ⟦k_1<k_2<k_3<\dots⟧ be natural numbers. The sequence ⟦x_{k_1},x_{k_2},x_{k_3},\dots⟧, written ⟦(x_{k_m})⟧, is a <strong>subsequence</strong> of ⟦(x_k)⟧. Its term number ⟦m⟧ is ⟦x_{k_m}⟧.</p>
+</div>
+<p><strong>Reading the indices.</strong> A subsequence keeps infinitely many terms and keeps their order. The even terms ⟦x_2,x_4,x_6,\dots⟧ have ⟦k_m=2m⟧. Because the indices increase strictly, ⟦k_m\ge m⟧ for every ⟦m⟧, by induction: ⟦k_1\ge1⟧, and ⟦k_{m+1}>k_m\ge m⟧ gives ⟦k_{m+1}\ge m+1⟧.</p>
+<div class="box thm" id="br-seq-lem-sub"><div class="label">Lemma B4.13 <span class="bname">(Subsequences inherit the limit)</span></div>
+<p>If ⟦x_k\to L⟧, then every subsequence of ⟦(x_k)⟧ converges to ⟦L⟧. So a sequence with two subsequences that have different limits diverges.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦\eps>0⟧ and choose ⟦N⟧ with ⟦|x_k-L|<\eps⟧ for ⟦k\ge N⟧. For ⟦m\ge N⟧ we have ⟦k_m\ge m\ge N⟧, so ⟦|x_{k_m}-L|<\eps⟧. The second statement follows, because a convergent sequence would give both subsequences the same limit. <span class="qed">∎</span></p>
+</div>
+<p><strong>The decisive idea: hunt for terms near the upper limit.</strong> The envelope ⟦s_k⟧ comes down to the upper limit ⟦L⟧. Each ⟦s_k⟧ is the supremum of a set of terms, so some term lies just below it. Far out, such a term lies close to ⟦L⟧. Choosing them one after the other, each time further out and closer, gives a subsequence that converges to ⟦L⟧.</p>
+<div class="box thm" id="br-seq-thm-bw"><div class="label">Theorem B4.14 <span class="bname">(Bolzano and Weierstrass)</span></div>
+<p>Every bounded sequence of real numbers has a convergent subsequence. One of them converges to the upper limit of the sequence, and one to the lower limit.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Let ⟦L=\limsup x_k=\lim s_k⟧. The sequence ⟦(s_k)⟧ decreases to ⟦L⟧, so ⟦s_k\ge L⟧ for every ⟦k⟧. We choose indices ⟦k_1<k_2<\dots⟧ with</p>
+⟪|x_{k_m}-L|<\frac1m\qquad\text{for every }m.⟫
+<p><strong>The choice.</strong> Put ⟦k_0=0⟧, and suppose ⟦k_{m-1}⟧ is chosen. Since ⟦s_k\to L⟧, there is an index ⟦K>k_{m-1}⟧ with ⟦s_K<L+\frac1m⟧. The number ⟦s_K⟧ is the supremum of the terms ⟦x_j⟧ with ⟦j\ge K⟧. By Lemma B4.7 there is an index ⟦j\ge K⟧ with ⟦x_j>s_K-\frac1m⟧. For this term</p>
+⟪L-\frac1m\le s_K-\frac1m<x_j\le s_K<L+\frac1m.⟫
+<p>Put ⟦k_m=j⟧. Then ⟦k_m\ge K>k_{m-1}⟧ and ⟦|x_{k_m}-L|<\frac1m⟧.</p>
+<p><strong>Convergence.</strong> Let ⟦\eps>0⟧. By Proposition B4.8 there is ⟦M⟧ with ⟦\frac1M<\eps⟧. For ⟦m\ge M⟧, ⟦|x_{k_m}-L|<\frac1m\le\frac1M<\eps⟧.</p>
+<p><strong>The lower limit.</strong> The same choice with ⟦t_k⟧ in place of ⟦s_k⟧, and with all inequalities reversed, gives a subsequence that converges to ⟦\liminf x_k⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>What was used.</strong> Boundedness gave the envelopes. The axiom gave their limits, through Theorem B4.9. Without boundedness the statement is false: no subsequence of ⟦x_k=k⟧ converges, because every subsequence is unbounded.</p>
+<p><strong>Read as training.</strong> A method that keeps its weights in a bounded region always has a convergent subsequence, even when the whole run oscillates. Many convergence theorems in optimization have exactly this form: every limit of a subsequence of the weights is a point where the slope is zero. Such a theorem does not claim that the run converges. Problem B4.17 shows a run where it does not.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Find the upper and the lower limit of ⟦x_k=(-1)^k⟧. Name one subsequence that converges to each. Does the sequence converge?</p>
+<details class="ans"><summary>Answer</summary><div><p>Every set of terms from some index on contains 1 and ⟦-1⟧, so ⟦s_k=1⟧ and ⟦t_k=-1⟧ for every ⟦k⟧. The upper limit is 1, reached by the even terms. The lower limit is ⟦-1⟧, reached by the odd terms. The two differ, so the sequence diverges, by Proposition B4.11 or by Lemma B4.13.</p></div></details></div>
+<h4 class="drillh" id="br-seq-s3-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: upper and lower limits of three sequences, two subsequences that decide a divergence, even and odd terms with one limit, where limits of subsequences can lie, three statements to prove or refute, then a loss with a kink.</p>
+<div class="box exer" id="br-seq-p12"><div class="label">Problem B4.12 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Three pairs of limits)</span></div>
+<p class="uses">Skill: computing the envelopes and their limits. About 6 minutes.</p>
+<p>Find the upper and the lower limit, and say whether the sequence converges.</p>
+<p>(a) ⟦x_k=(-1)^k+\frac1k⟧. (b) ⟦x_k=\frac1k⟧. (c) ⟦x_k⟧ is the remainder of ⟦k⟧ after division by 3.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Write six terms. For (a) treat even and odd indices separately.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The even terms ⟦1+\frac1k⟧ decrease to 1, so ⟦s_k⟧ is the first even term from ⟦k⟧ on and ⟦s_k\to1⟧. The odd terms ⟦-1+\frac1k⟧ decrease to ⟦-1⟧, so the infimum of the terms from any index on is ⟦-1⟧, and ⟦t_k=-1⟧. Upper limit 1, lower limit ⟦-1⟧. The sequence diverges.</p>
+<p>(b) ⟦s_k=\frac1k⟧ and ⟦t_k=0⟧. Both limits are 0, and the sequence converges to 0.</p>
+<p>(c) The terms are ⟦1,2,0,1,2,0,\dots⟧. From every index on the values 0 and 2 occur, so ⟦s_k=2⟧ and ⟦t_k=0⟧. Upper limit 2, lower limit 0. The sequence diverges.</p>
+<p><strong>What to notice.</strong> In (a) the infimum ⟦t_k=-1⟧ is not a term. An envelope is a supremum or an infimum and need not be reached.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p13"><div class="label">Problem B4.13 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two subsequences decide)</span></div>
+<p class="uses">Skill: proving a divergence with Lemma B4.13. About 5 minutes.</p>
+<p>Let ⟦x_k=(-1)^k\frac k{k+1}⟧, the sequence of <a class="ref" href="#br-seq-p3">Problem B4.3</a>.</p>
+<p>(a) Write the subsequence of the even indices and the subsequence of the odd indices, and find their limits. (b) Conclude that the sequence diverges.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦\frac k{k+1}=1-\frac1{k+1}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦x_{2m}=\frac{2m}{2m+1}=1-\frac1{2m+1}\to1⟧ and ⟦x_{2m-1}=-\frac{2m-1}{2m}=-1+\frac1{2m}\to-1⟧.</p>
+<p>(b) Two subsequences have different limits. By Lemma B4.13 the sequence diverges.</p>
+<p><strong>What to notice.</strong> The proof in Problem B4.3 needed an idea. This one is a routine: find two subsequences whose limits differ.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p14"><div class="label">Problem B4.14 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Even and odd terms with one limit)</span></div>
+<p class="uses">Skill: building one index for the whole sequence from two indices for its parts. About 8 minutes.</p>
+<p>(a) Prove: if ⟦x_{2m}\to L⟧ and ⟦x_{2m-1}\to L⟧, then ⟦x_k\to L⟧.</p>
+<p>(b) Show with an example that one convergent subsequence is not enough for the convergence of the sequence.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Given ⟦\eps⟧, there is ⟦M_1⟧ for the even terms and ⟦M_2⟧ for the odd terms. Which index ⟦N⟧ makes every ⟦k\ge N⟧ late enough in its own part?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦\eps>0⟧. There is ⟦M_1⟧ with ⟦|x_{2m}-L|<\eps⟧ for ⟦m\ge M_1⟧ and ⟦M_2⟧ with ⟦|x_{2m-1}-L|<\eps⟧ for ⟦m\ge M_2⟧. Let ⟦N⟧ be the larger of ⟦2M_1⟧ and ⟦2M_2⟧, and let ⟦k\ge N⟧. If ⟦k=2m⟧ is even, then ⟦m\ge M_1⟧. If ⟦k=2m-1⟧ is odd, then ⟦2m-1\ge2M_2⟧ gives ⟦m\ge M_2⟧. In both cases ⟦|x_k-L|<\eps⟧.</p>
+<p>(b) ⟦x_k=(-1)^k⟧. Its even terms converge to 1, and the sequence diverges.</p>
+<p><strong>Why the key move works.</strong> The even and the odd indices together are all indices. Finitely many subsequences that cover every index and share one limit force the sequence to that limit.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p15"><div class="label">Problem B4.15 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Where limits of subsequences can lie)</span></div>
+<p class="uses">Skill: using the envelopes along a subsequence. About 8 minutes.</p>
+<p>Let ⟦(x_k)⟧ be bounded, and let a subsequence ⟦(x_{k_m})⟧ converge to ⟦a⟧. Prove that ⟦\liminf x_k\le a\le\limsup x_k⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦t_{k_m}\le x_{k_m}\le s_{k_m}⟧. What kind of sequence is ⟦(s_{k_m})⟧?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For every ⟦m⟧, ⟦t_{k_m}\le x_{k_m}\le s_{k_m}⟧. The sequence ⟦(s_{k_m})⟧ is a subsequence of ⟦(s_k)⟧, which converges to the upper limit. By Lemma B4.13, ⟦s_{k_m}\to\limsup x_k⟧, and in the same way ⟦t_{k_m}\to\liminf x_k⟧. Part 3 of Theorem B4.3, used twice, gives ⟦\liminf x_k\le a\le\limsup x_k⟧.</p>
+<p><strong>What to notice.</strong> Together with Theorem B4.14 this says: the upper limit is the largest limit of a subsequence, and the lower limit is the smallest.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p16"><div class="label">Problem B4.16 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Prove or refute)</span></div>
+<p class="uses">Skill: examples and short arguments with subsequences. About 6 minutes.</p>
+<p>(a) Give a sequence that is not bounded and has a convergent subsequence. (b) True or false: if every subsequence of ⟦(x_k)⟧ converges, then ⟦(x_k)⟧ converges. (c) True or false: there is a sequence with ⟦x_{2m}\to1⟧ and ⟦x_{3m}\to2⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) look at the terms whose index is a multiple of 6.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦0,1,0,2,0,3,\dots⟧. The terms with odd index are all 0.</p>
+<p>(b) True. The sequence is a subsequence of itself, with ⟦k_m=m⟧.</p>
+<p>(c) False. The terms ⟦x_{6m}⟧ form a subsequence of ⟦(x_{2m})⟧ and also of ⟦(x_{3m})⟧. By Lemma B4.13 they would converge to 1 and to 2, and a sequence has one limit only.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p17"><div class="label">Problem B4.17 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A loss with a kink and a fixed step)</span></div>
+<p class="uses">Skill: describing a run that does not converge by its upper and lower limits. About 9 minutes.</p>
+<p>The loss ⟦f(w)=|w|⟧ has the slope 1 for ⟦w>0⟧ and ⟦-1⟧ for ⟦w<0⟧. At ⟦w=0⟧ the method stops. Gradient descent with a fixed step ⟦\eta>0⟧ therefore sets ⟦w_{k+1}=w_k-\eta⟧ for ⟦w_k>0⟧ and ⟦w_{k+1}=w_k+\eta⟧ for ⟦w_k<0⟧.</p>
+<p>(a) For ⟦\eta=1⟧ and ⟦w_1=0.25⟧ compute five weights. Find the upper and lower limit of the weights and of the losses.</p>
+<p>(b) Do the same for ⟦\eta=0.1⟧ and ⟦w_1=0.25⟧.</p>
+<p>(c) Prove: if ⟦|w_k|\le\eta⟧, then ⟦|w_{k+1}|\le\eta⟧.</p>
+<p>(d) What do (a) to (c) say about a fixed step size for a loss with a kink?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) treat ⟦0<w_k\le\eta⟧, ⟦-\eta\le w_k<0⟧ and ⟦w_k=0⟧ separately.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦0.25,\ -0.75,\ 0.25,\ -0.75,\ 0.25⟧. Weights: upper limit ⟦0.25⟧, lower limit ⟦-0.75⟧. Losses ⟦0.25,\ 0.75,\ 0.25,\dots⟧: upper limit ⟦0.75⟧, lower limit ⟦0.25⟧.</p>
+<p>(b) ⟦0.25,\ 0.15,\ 0.05,\ -0.05,\ 0.05,\ -0.05,\dots⟧. Weights: upper limit ⟦0.05⟧, lower limit ⟦-0.05⟧. The losses are ⟦0.05⟧ from the third weight on. They converge, to ⟦0.05⟧ and not to the smallest value 0.</p>
+<p>(c) If ⟦0<w_k\le\eta⟧, then ⟦w_{k+1}=w_k-\eta⟧ lies between ⟦-\eta⟧ and 0. If ⟦-\eta\le w_k<0⟧, then ⟦w_{k+1}=w_k+\eta⟧ lies between 0 and ⟦\eta⟧. If ⟦w_k=0⟧, then ⟦w_{k+1}=0⟧.</p>
+<p>(d) The run ends inside a band of half-width ⟦\eta⟧ around the best weight and need not converge. The loss can stay up to ⟦\eta⟧ above its smallest value. A smaller fixed step gives a narrower band and a slower approach.</p>
+<p><strong>Where this returns.</strong> For losses with kinks the modules on subgradient methods let the step sizes tend to zero. Then the band shrinks, and the question becomes how fast the steps may shrink.</p>
+</div></details>
+</div>
+
+@@block i=br-seq-s4
+@@title Session 4. How can you prove convergence without knowing the limit?
+<h3 id="br-seq-s4">Session 4. How can you prove convergence without knowing the limit?</h3>
+<p class="uses">Session plan, 74 minutes: recall 5, one prediction 3, reading 5, worked examples and proofs 12, practice 44, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the theorem of Bolzano and Weierstrass. Then explain why the indices of a subsequence satisfy ⟦k_m\ge m⟧.</p>
+<p><strong>A question to answer first.</strong> Add the numbers ⟦1,\tfrac12,\tfrac13,\dots⟧ one after the other: ⟦x_k=1+\tfrac12+\dots+\tfrac1k⟧. Each step adds less than the step before, and the steps tend to 0. After a million terms the sum is about 14.4. Predict: does this sequence converge?</p>
+<p>It does not. From ⟦x_k⟧ to ⟦x_{2k}⟧ the ⟦k⟧ numbers ⟦\frac1{k+1},\dots,\frac1{2k}⟧ are added, and each of them is at least ⟦\frac1{2k}⟧. So</p>
+⟪x_{2k}-x_k\ge k\cdot\frac1{2k}=\frac12\qquad\text{for every }k.⟫
+<p>However far out you go, the sequence gains another half between index ⟦k⟧ and index ⟦2k⟧. It grows beyond every bound, only very slowly. Small steps between neighbors are not enough for convergence. What is needed is that all late terms stay close to each other, not only neighbors.</p>
+<div class="box def" id="br-seq-def-cauchy"><div class="label">Definition B4.15 <span class="bname">(Cauchy sequence)</span></div>
+<p>A sequence ⟦(x_k)⟧ is a <strong>Cauchy sequence</strong> when for every ⟦\eps>0⟧ there is a natural number ⟦N⟧ such that</p>
+⟪|x_k-x_m|<\eps\qquad\text{for all }k\ge N\text{ and }m\ge N.⟫
+</div>
+<p><strong>What is new.</strong> The definition of convergence compares the terms with a number ⟦L⟧ that must be known or guessed. This definition compares the terms only with each other. It can be checked for a sequence whose limit nobody can name.</p>
+<div class="box thm" id="br-seq-thm-cauchy"><div class="label">Theorem B4.16 <span class="bname">(Cauchy criterion)</span></div>
+<p>A sequence of real numbers converges exactly when it is a Cauchy sequence.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p><strong>A convergent sequence is Cauchy.</strong> Let ⟦x_k\to L⟧ and ⟦\eps>0⟧. Choose ⟦N⟧ with ⟦|x_k-L|<\eps/2⟧ for ⟦k\ge N⟧. For ⟦k,m\ge N⟧, ⟦|x_k-x_m|\le|x_k-L|+|L-x_m|<\eps⟧.</p>
+<p><strong>A Cauchy sequence is bounded.</strong> For the tolerance 1 there is ⟦N⟧ with ⟦|x_k-x_N|<1⟧ for ⟦k\ge N⟧, so ⟦|x_k|<|x_N|+1⟧ for these ⟦k⟧. The finitely many earlier terms are handled as in Proposition B4.2.</p>
+<p><strong>A candidate for the limit.</strong> By Theorem B4.14 a subsequence converges: ⟦x_{k_m}\to L⟧ for some number ⟦L⟧.</p>
+<p><strong>The whole sequence converges to it.</strong> Let ⟦\eps>0⟧. Choose ⟦N⟧ with ⟦|x_k-x_j|<\eps/2⟧ for all ⟦k,j\ge N⟧. Choose one index ⟦m\ge N⟧ with ⟦|x_{k_m}-L|<\eps/2⟧. Then ⟦k_m\ge m\ge N⟧, and for every ⟦k\ge N⟧,</p>
+⟪|x_k-L|\le|x_k-x_{k_m}|+|x_{k_m}-L|<\frac\eps2+\frac\eps2=\eps.⟫
+<p>So ⟦x_k\to L⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>Where the axiom is used.</strong> Only in the step that finds a candidate, through Theorem B4.14. Inside the fractions that step fails: the sequence of the worked example in Session 2 consists of fractions and is a Cauchy sequence, because it converges in the real numbers. It has no limit among the fractions. "Every Cauchy sequence converges" is another way to say that the real numbers have no gaps.</p>
+<div class="box thm" id="br-seq-lem-geosum"><div class="label">Lemma B4.17 <span class="bname">(Finite geometric sums)</span></div>
+<p>For every number ⟦r\ne1⟧ and every ⟦n\ge0⟧,</p>
+⟪1+r+r^2+\dots+r^n=\frac{1-r^{n+1}}{1-r}.⟫
+<p>For ⟦0\le r<1⟧ every such sum is therefore at most ⟦\frac1{1-r}⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Multiply the sum by ⟦1-r⟧. The product ⟦(1-r)\,r^i=r^i-r^{i+1}⟧ is a difference of neighbors, so the sum telescopes as in <a class="ref" href="#br-proofs-p16">Problem B1.16</a>: ⟦\sum_{i=0}^n(r^i-r^{i+1})=1-r^{n+1}⟧. Divide by ⟦1-r⟧. For ⟦0\le r<1⟧ the numerator ⟦1-r^{n+1}⟧ is at most 1. <span class="qed">∎</span></p>
+</div>
+<p><strong>The decisive idea: steps that shrink by a fixed factor add up to a bounded total.</strong> If each step is at most ⟦c⟧ times the step before, with ⟦c<1⟧, the steps are bounded by a geometric sequence. Their sum from any index on is then small, by Lemma B4.17, and that makes the sequence a Cauchy sequence.</p>
+<div class="box thm" id="br-seq-thm-contr"><div class="label">Theorem B4.18 <span class="bname">(Contraction principle for sequences)</span></div>
+<p>Let ⟦(x_k)⟧ be a sequence and ⟦0\le c<1⟧ a fixed number with</p>
+⟪|x_{k+2}-x_{k+1}|\le c\,|x_{k+1}-x_k|\qquad\text{for every }k.⟫
+<p>Then ⟦(x_k)⟧ converges, and its limit ⟦L⟧ satisfies ⟦|x_k-L|\le\dfrac{c^{k-1}}{1-c}\,|x_2-x_1|⟧ for every ⟦k⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>Put ⟦d=|x_2-x_1|⟧. By induction on ⟦k⟧ the assumption gives ⟦|x_{k+1}-x_k|\le c^{k-1}d⟧. For indices ⟦m>k⟧ write the difference as a sum of steps and use the triangle inequality:</p>
+⟪|x_m-x_k|\le\sum_{j=k}^{m-1}|x_{j+1}-x_j|\le d\sum_{j=k}^{m-1}c^{j-1}=d\,c^{k-1}\big(1+c+\dots+c^{m-k-1}\big)\le\frac{d\,c^{k-1}}{1-c}.⟫
+<p>The last step is Lemma B4.17. Now let ⟦\eps>0⟧. By Lemma B4.4, ⟦c^{k-1}\to0⟧, so there is ⟦N⟧ with ⟦\frac{d\,c^{N-1}}{1-c}<\eps⟧. For ⟦m>k\ge N⟧ the bound gives ⟦|x_m-x_k|<\eps⟧, because ⟦c^{k-1}\le c^{N-1}⟧. So the sequence is a Cauchy sequence, and by Theorem B4.16 it converges to some ⟦L⟧.</p>
+<p>For the error bound fix ⟦k⟧ and let ⟦m⟧ grow. Then ⟦x_m-x_k\to L-x_k⟧, and by Problem B3.2 also ⟦|x_m-x_k|\to|L-x_k|⟧. Every ⟦|x_m-x_k|⟧ is at most ⟦\frac{d\,c^{k-1}}{1-c}⟧, so the limit is as well, by part 3 of Theorem B4.3. <span class="qed">∎</span></p>
+</div>
+<div class="box ex" id="br-seq-ex-fix"><div class="label">Worked example <span class="bname">(an iteration and its error bound)</span></div>
+<p>Put ⟦x_1=0⟧ and ⟦x_{k+1}=\dfrac1{2+x_k}⟧. The first terms are ⟦0,\ 0.5,\ 0.4,\ 0.41667,\ 0.41379⟧. They jump around their target, so Theorem B4.9 does not apply.</p>
+<p><strong>The terms stay in a range.</strong> If ⟦x_k\ge0⟧, then ⟦0<x_{k+1}\le\tfrac12⟧. So all terms are at least 0.</p>
+<p><strong>The steps shrink by a fixed factor.</strong></p>
+⟪|x_{k+2}-x_{k+1}|=\left|\frac1{2+x_{k+1}}-\frac1{2+x_k}\right|=\frac{|x_k-x_{k+1}|}{(2+x_{k+1})(2+x_k)}\le\frac14\,|x_{k+1}-x_k|.⟫
+<p>The last step holds because both factors of the denominator are at least 2. So ⟦c=\tfrac14⟧.</p>
+<p><strong>Convergence and the limit.</strong> By Theorem B4.18 the sequence converges to some ⟦L\ge0⟧. Taking limits in ⟦x_{k+1}(2+x_k)=1⟧ gives ⟦L(2+L)=1⟧, that is, ⟦(L+1)^2=2⟧. So ⟦L=\sqrt2-1\approx0.41421⟧.</p>
+<p><strong>The error bound.</strong> With ⟦|x_2-x_1|=\tfrac12⟧ the theorem gives ⟦|x_k-L|\le\frac{(1/4)^{k-1}}{3/4}\cdot\frac12=\frac23\left(\frac14\right)^{k-1}⟧. For ⟦k=5⟧ this is about ⟦0.0026⟧. The true error of ⟦x_5⟧ is about ⟦0.0004⟧. The bound is safe and not sharp.</p>
+</div>
+<p><strong>What changes when the factor is 1.</strong> For ⟦x_k=k⟧ every step has length 1, so the assumption holds with ⟦c=1⟧, and the sequence diverges. For the sums of the opening question the steps are ⟦\frac1{k+1}⟧, and each step is ⟦\frac{k+1}{k+2}⟧ times the step before. This factor is smaller than 1 for every ⟦k⟧ and tends to 1. No fixed ⟦c<1⟧ works, and the sequence diverges. The factor must stay away from 1.</p>
+<p><strong>Read as training.</strong> Gradient descent on ⟦f(w)=w^2⟧ has ⟦w_{k+2}-w_{k+1}=(1-2\eta)(w_{k+1}-w_k)⟧, so it is a contraction with ⟦c=|1-2\eta|⟧. Many algorithms have the form ⟦x_{k+1}=g(x_k)⟧ with a rule ⟦g⟧ that brings any two points closer together by a fixed factor. The contraction principle is their convergence proof, here for numbers and in later modules for vectors and functions. It also gives a stopping rule: the error bound uses only the first step and the factor.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> Is ⟦x_k=(-1)^k⟧ a Cauchy sequence? Answer with Definition B4.15 and the tolerance 1. Which theorem then says that it diverges?</p>
+<details class="ans"><summary>Answer</summary><div><p>No. Neighbors are 2 apart, so for the tolerance 1 no index ⟦N⟧ works: beyond every ⟦N⟧ there are two terms with ⟦|x_k-x_m|=2⟧. By Theorem B4.16 a sequence that is not a Cauchy sequence diverges.</p></div></details></div>
+<h4 class="drillh" id="br-seq-s4-practice">Independent practice, about 42 minutes</h4>
+<p class="uses">Order: the definition with two examples, the slow sums of the opening question, an iteration with an error bound, the fixed point of a contraction, then two weights that share one step size.</p>
+<div class="box exer" id="br-seq-p18"><div class="label">Problem B4.18 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Cauchy from the definition)</span></div>
+<p class="uses">Skill: proofs with two indices, without Theorem B4.16. About 6 minutes.</p>
+<p>(a) Prove from Definition B4.15 that ⟦x_k=\frac1k⟧ is a Cauchy sequence.</p>
+<p>(b) Prove from Definition B4.15 that the sum of two Cauchy sequences is a Cauchy sequence.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): two numbers between 0 and ⟦\frac1N⟧ are less than ⟦\frac1N⟧ apart.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Let ⟦\eps>0⟧ and choose ⟦N>1/\eps⟧. For ⟦k,m\ge N⟧ both ⟦\frac1k⟧ and ⟦\frac1m⟧ are larger than 0 and at most ⟦\frac1N⟧. So ⟦\left|\frac1k-\frac1m\right|<\frac1N<\eps⟧.</p>
+<p>(b) Let ⟦\eps>0⟧. There is ⟦N_1⟧ with ⟦|x_k-x_m|<\eps/2⟧ for ⟦k,m\ge N_1⟧ and ⟦N_2⟧ with ⟦|y_k-y_m|<\eps/2⟧ for ⟦k,m\ge N_2⟧. For ⟦k,m⟧ at least the larger of the two, ⟦|(x_k+y_k)-(x_m+y_m)|\le|x_k-x_m|+|y_k-y_m|<\eps⟧.</p>
+<p><strong>What to notice.</strong> Part (b) is the proof of the sum rule in Theorem B4.3 with the limit replaced by a second term of the sequence.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p19"><div class="label">Problem B4.19 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Slow growth without bound)</span></div>
+<p class="uses">Skill: negating the Cauchy condition, and an induction that doubles the index. About 8 minutes.</p>
+<p>Let ⟦x_k=1+\tfrac12+\dots+\tfrac1k⟧, the sums of the opening question.</p>
+<p>(a) Write down what it means that a sequence is not a Cauchy sequence. Then show that ⟦(x_k)⟧ is not one, using ⟦x_{2k}-x_k\ge\tfrac12⟧.</p>
+<p>(b) Prove by induction that ⟦x_{2^m}\ge1+\frac m2⟧ for every ⟦m\ge0⟧.</p>
+<p>(c) Which assumption of Theorem B4.18 fails for this sequence?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦x_{2^{m+1}}=x_{2^m}+\big(x_{2\cdot2^m}-x_{2^m}\big)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) Not Cauchy means: there is an ⟦\eps>0⟧ such that for every ⟦N⟧ there are ⟦k,m\ge N⟧ with ⟦|x_k-x_m|\ge\eps⟧. Take ⟦\eps=\tfrac12⟧. For a given ⟦N⟧ the indices ⟦N⟧ and ⟦2N⟧ satisfy ⟦|x_{2N}-x_N|\ge\tfrac12⟧.</p>
+<p>(b) For ⟦m=0⟧, ⟦x_1=1⟧. If ⟦x_{2^m}\ge1+\frac m2⟧, then ⟦x_{2^{m+1}}=x_{2^m}+\big(x_{2\cdot2^m}-x_{2^m}\big)\ge1+\frac m2+\frac12⟧.</p>
+<p>(c) The steps are ⟦x_{k+1}-x_k=\frac1{k+1}⟧. The ratio of a step to the step before is ⟦\frac{k+1}{k+2}⟧, which is below 1 and tends to 1. No fixed number ⟦c<1⟧ bounds all these ratios.</p>
+<p><strong>How slow.</strong> By (b) the sum passes 10 at the latest after ⟦2^{18}=262144⟧ terms. In fact it passes 10 at term 12367. The sequence is not bounded, and a computer that adds a million terms sees only 14.4.</p>
+<p><strong>Typical error.</strong> Stopping a training run because the last step changed the loss very little. Small steps alone prove nothing.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p20"><div class="label">Problem B4.20 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(An iteration with an error bound)</span></div>
+<p class="uses">Skill: the steps of the worked example, with a range that has to be found first. About 10 minutes.</p>
+<p>Put ⟦x_1=1⟧ and ⟦x_{k+1}=\dfrac1{1+x_k}⟧.</p>
+<p>(a) Compute five terms. (b) Prove that ⟦\tfrac12\le x_k\le1⟧ for every ⟦k⟧. (c) Prove that the steps shrink by the factor ⟦c=\tfrac49⟧. (d) Find the limit. (e) From which term on does the bound of Theorem B4.18 guarantee an error below ⟦0.001⟧?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) subtract the two fractions as in the worked example, and use (b) for the denominator.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (d) take limits in ⟦x_{k+1}(1+x_k)=1⟧ and complete the square.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦1,\ \tfrac12,\ \tfrac23,\ \tfrac35,\ \tfrac58⟧.</p>
+<p>(b) By induction. ⟦x_1=1⟧. If ⟦\tfrac12\le x_k\le1⟧, then ⟦\tfrac32\le1+x_k\le2⟧, so ⟦\tfrac12\le x_{k+1}\le\tfrac23⟧.</p>
+<p>(c) ⟦|x_{k+2}-x_{k+1}|=\dfrac{|x_k-x_{k+1}|}{(1+x_{k+1})(1+x_k)}\le\dfrac{|x_{k+1}-x_k|}{\frac32\cdot\frac32}=\dfrac49\,|x_{k+1}-x_k|⟧.</p>
+<p>(d) The sequence converges by Theorem B4.18, to some ⟦L\ge\tfrac12⟧. The limit satisfies ⟦L(1+L)=1⟧, that is, ⟦\left(L+\tfrac12\right)^2=\tfrac54⟧. So ⟦2L+1⟧ is a positive number with square 5, and ⟦L=\frac{\sqrt5-1}2\approx0.61803⟧.</p>
+<p>(e) The bound is ⟦\frac{(4/9)^{k-1}}{5/9}\cdot\frac12=0.9\left(\frac49\right)^{k-1}⟧. It is about ⟦0.0014⟧ for ⟦k=9⟧ and about ⟦0.0006⟧ for ⟦k=10⟧. From the tenth term on the error is below ⟦0.001⟧.</p>
+<p><strong>Check.</strong> ⟦x_{10}=\tfrac{55}{89}\approx0.61798⟧, with a true error of about ⟦0.00006⟧.</p>
+<p><strong>What to notice.</strong> Part (d) proves that a positive number with square 5 exists. The iteration has produced it.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p21"><div class="label">Problem B4.21 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A contraction has exactly one fixed point)</span></div>
+<p class="uses">Skill: existence from Theorem B4.18 and uniqueness from one inequality. About 9 minutes.</p>
+<p>Let ⟦g⟧ be a function from the real numbers to the real numbers, and ⟦0\le c<1⟧ a number with ⟦|g(x)-g(y)|\le c\,|x-y|⟧ for all ⟦x⟧ and ⟦y⟧. Start with any ⟦x_1⟧ and put ⟦x_{k+1}=g(x_k)⟧.</p>
+<p>(a) Show that ⟦(x_k)⟧ converges to some ⟦L⟧. (b) Show that ⟦g(L)=L⟧. (c) Show that no other number ⟦L'⟧ satisfies ⟦g(L')=L'⟧. (d) Show with ⟦g(x)=x+1⟧ that ⟦c=1⟧ is not enough.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦|g(x_k)-g(L)|\le c\,|x_k-L|⟧. What does that say about the sequence ⟦g(x_k)=x_{k+1}⟧?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) apply the assumption to ⟦x=L⟧ and ⟦y=L'⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦|x_{k+2}-x_{k+1}|=|g(x_{k+1})-g(x_k)|\le c\,|x_{k+1}-x_k|⟧. Theorem B4.18 applies.</p>
+<p>(b) ⟦0\le|g(x_k)-g(L)|\le c\,|x_k-L|⟧, and the right side converges to 0. By the squeeze rule ⟦g(x_k)\to g(L)⟧. But ⟦g(x_k)=x_{k+1}⟧, and this sequence converges to ⟦L⟧. A sequence has one limit only, so ⟦g(L)=L⟧.</p>
+<p>(c) If ⟦g(L')=L'⟧, then ⟦|L-L'|=|g(L)-g(L')|\le c\,|L-L'|⟧, so ⟦(1-c)\,|L-L'|\le0⟧. Since ⟦1-c>0⟧, this forces ⟦L=L'⟧.</p>
+<p>(d) ⟦|g(x)-g(y)|=|x-y|⟧, and ⟦g(x)=x⟧ would mean ⟦1=0⟧. There is no fixed point, and the iteration ⟦x_{k+1}=x_k+1⟧ diverges.</p>
+<p><strong>Why the key move works.</strong> A number ⟦L⟧ with ⟦g(L)=L⟧ is called a fixed point. Existence comes from running the iteration, and uniqueness from applying the contraction to two fixed points at once. Two separate proofs, as in <a class="ref" href="#br-proofs-p24">Problem B1.24</a>.</p>
+</div></details>
+</div>
+<div class="box exer" id="br-seq-p22"><div class="label">Problem B4.22 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Two weights that share one step size)</span></div>
+<p class="uses">Skill: comparing two contraction factors. A first look at why badly scaled problems train slowly. About 9 minutes.</p>
+<p>A model has two weights ⟦u⟧ and ⟦v⟧ that do not interact. Its loss is ⟦\tfrac12u^2+5v^2⟧, with the slope ⟦u⟧ in the first weight and ⟦10v⟧ in the second. Gradient descent uses the same step size ⟦\eta⟧ for both: ⟦u_{k+1}=(1-\eta)\,u_k⟧ and ⟦v_{k+1}=(1-10\eta)\,v_k⟧.</p>
+<p>(a) For which ⟦\eta⟧ do both weights converge to 0 from every start?</p>
+<p>(b) Find the two factors for ⟦\eta=0.1⟧ and for ⟦\eta=0.19⟧.</p>
+<p>(c) The slower weight decides. Show that the larger of ⟦|1-\eta|⟧ and ⟦|1-10\eta|⟧ is at least ⟦\tfrac9{11}⟧ for every ⟦\eta⟧, and equal to ⟦\tfrac9{11}⟧ for ⟦\eta=\tfrac2{11}⟧.</p>
+<p>(d) With ⟦\eta=\tfrac2{11}⟧, how many steps shrink both errors by the factor 1000? How many steps would be needed if each weight had its own step size?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (c) treat ⟦\eta\le\tfrac2{11}⟧ and ⟦\eta\ge\tfrac2{11}⟧ separately. In each case one of the two factors is at least ⟦\tfrac9{11}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) By Lemma B4.4 we need ⟦|1-\eta|<1⟧ and ⟦|1-10\eta|<1⟧, that is, ⟦0<\eta<2⟧ and ⟦0<\eta<0.2⟧. Both hold for ⟦0<\eta<0.2⟧.</p>
+<p>(b) For ⟦\eta=0.1⟧: ⟦0.9⟧ and 0. For ⟦\eta=0.19⟧: ⟦0.81⟧ and ⟦-0.9⟧.</p>
+<p>(c) If ⟦\eta\le\tfrac2{11}⟧, then ⟦|1-\eta|\ge1-\eta\ge\tfrac9{11}⟧. If ⟦\eta\ge\tfrac2{11}⟧, then ⟦|1-10\eta|\ge10\eta-1\ge\tfrac{20}{11}-1=\tfrac9{11}⟧. For ⟦\eta=\tfrac2{11}⟧ the factors are ⟦\tfrac9{11}⟧ and ⟦-\tfrac9{11}⟧.</p>
+<p>(d) ⟦\left(\tfrac9{11}\right)^n<0.001⟧ means ⟦n>\frac{\ln1000}{\ln(11/9)}\approx34.4⟧, so 35 steps. With the step sizes 1 for ⟦u⟧ and ⟦0.1⟧ for ⟦v⟧ both factors are 0, and one step is enough.</p>
+<p><strong>Where this returns.</strong> The loss bends ten times more strongly in ⟦v⟧ than in ⟦u⟧. The step size must be small enough for the strongly bent direction, and is then too small for the other one. The ratio 10 is the condition number of this problem. The module on conditioning proves that the best factor is ⟦\frac{10-1}{10+1}⟧ in general.</p>
+</div></details>
+</div>

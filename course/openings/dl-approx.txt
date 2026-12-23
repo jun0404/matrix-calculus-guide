@@ -1,0 +1,23 @@
+# dl-approx 49.0
+heading: The objects of this module: uniform approximation, two-layer networks, bumps
+Approximation theory asks which functions a network can represent, whatever the training does. This section defines the distance, the network class, and the building block, a small triangle made of three rectifiers.
+:def dense | Uniform distance, dense set
+For continuous functions on a compact set $K$ the **uniform distance** is $\norm{f-g}_\infty=\max_{x\in K}|f(x)-g(x)|$. A set of functions is **dense** if for every continuous $f$ and $\eps>0$ it contains $g$ with $\norm{f-g}_\infty\le\eps$.
+:def two | Two-layer network
+A **two-layer network** of width $m$ with activation $\sigma$ is $f(x)=\sum_{j=1}^ma_j\,\sigma(w_j^Tx+b_j)+c$, with $a_j,b_j,c\in\R$ and $w_j\in\R^d$. Let $\sigma(t)=t_+=\max(t,0)$ in this section.
+:prop closed | Sums and affine changes
+Sums and multiples of two-layer networks are two-layer networks, with widths added. If $f$ is one, so is $x\mapsto f(Ax+b)$ with the same width.
+:proof
+Collect the terms. $w^T(Ax+b)+b'=(A^Tw)^Tx+(w^Tb+b')$.
+:prop hat | A bump from three rectifiers
+For $h>0$ the function $\Lambda_h(t)=\tfrac1h\big((t+h)_+-2t_++(t-h)_+\big)$ is the triangle with $\Lambda_h(0)=1$, zero for $|t|\ge h$ and linear in between. For the grid $t_k=kh$, $\sum_kf(t_k)\Lambda_h(t-t_k)$ is the piecewise linear interpolation of $f$.
+:proof
+For $t\le-h$ all terms are 0. The slope is $\tfrac1h$ on $(-h,0)$, then $\tfrac1h-\tfrac2h=-\tfrac1h$ on $(0,h)$, then 0. The value at 0 is 1 and at $h$ is 0. Between two grid points only two bumps are not zero, and their sum is linear with the right values at the ends.
+:def mod | Modulus of continuity
+$\omega_f(\delta)=\sup\{|f(x)-f(y)|:\norm{x-y}\le\delta\}$. For continuous $f$ on a compact set $\omega_f(\delta)\to0$ as $\delta\to0$.
+:cor rate | Approximation on an interval
+On $[0,1]$ with grid step $h=\tfrac1m$ the interpolation of $f$ is within $\omega_f(h)$ of $f$, and it is a two-layer network of width $O(m)$.
+:proof
+Between $t_k$ and $t_{k+1}$ the interpolation is an average of $f(t_k)$ and $f(t_{k+1})$, each within $\omega_f(h)$ of $f(t)$. The width follows from the previous two results.
+:check With $f$ Lipschitz with constant 5, which grid step guarantees an error of at most 0.01?
+:answer $\omega_f(h)\le5h\le0.01$, so $h=0.002$, about 500 grid intervals.

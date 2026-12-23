@@ -1,0 +1,19 @@
+# st-suff
+:for st-suff-thm-fact | Proof for densities
+Let the laws $P_\theta$ have densities $p_\theta$ with respect to a sigma-finite measure $\nu$. Sufficient means here: for every event $A$ of the data there is one function $k_A$ with $P_\theta(X\in A\mid T)=k_A(T)$ almost surely under $P_\theta$, for every $\theta$.
+
+**One law that dominates the family.** There are countably many $\theta_1,\theta_2,\dots$ such that $\Lambda=\sum_i2^{-i}P_{\theta_i}$ satisfies $P_\theta\ll\Lambda$ for every $\theta$. To see this, replace $\nu$ by an equivalent probability, and let $s$ be the supremum of $\nu\big(\bigcup_i\{p_{\theta_i}>0\}\big)$ over countable choices. The union of choices that approach $s$ is a countable choice that attains it. Call its set $C$. For any $\theta$ the set $\{p_\theta>0\}\setminus C$ is a $\nu$-null set, since otherwise adding $\theta$ would increase the supremum. If $\Lambda(A)=0$, then $\nu(A\cap C)=0$, so $P_\theta(A)=P_\theta(A\cap C)+P_\theta(A\setminus C)=0$.
+
+**Factorization implies sufficiency.** If $p_\theta=g_\theta(T)h$, then $\Lambda$ has the density $G(T)h$ with $G=\sum_i2^{-i}g_{\theta_i}$, so $\frac{dP_\theta}{d\Lambda}=r_\theta(T)$ with $r_\theta=g_\theta/G$ (where $G>0$). Let $k_A(T)=\Lambda(A\mid T)$. For every event $B$ of $T$,
+$$\int_{\{T\in B\}}k_A(T)\,dP_\theta=\int_{\{T\in B\}}k_A(T)\,r_\theta(T)\,d\Lambda=\int_{A\cap\{T\in B\}}r_\theta(T)\,d\Lambda=P_\theta(A\cap\{T\in B\}).$$
+So $k_A(T)$ is the conditional probability under every $P_\theta$.
+
+**Sufficiency implies factorization.** Let $k_A$ be the common conditional probability. It also serves for the mixture $\Lambda$. Let $r_\theta(T)=\E_\Lambda\big[\tfrac{dP_\theta}{d\Lambda}\,\big|\,T\big]$. For every event $A$, by the rules for conditional expectation ([[mp-cond-rules]])
+$$P_\theta(A)=\E_\theta k_A(T)=\E_\Lambda\Big[k_A(T)\frac{dP_\theta}{d\Lambda}\Big]=\E_\Lambda\big[k_A(T)\,r_\theta(T)\big]=\E_\Lambda\big[\mathbf 1_A\,r_\theta(T)\big].$$
+So $\frac{dP_\theta}{d\Lambda}=r_\theta(T)$, and $p_\theta=r_\theta(T)\cdot\frac{d\Lambda}{d\nu}$ is a factorization with $h=\frac{d\Lambda}{d\nu}$, up to a $\nu$-null set.
+:for st-suff-thm-expfam | Proof
+Let $S=\sum_iT(X_i)$. The joint density of the sample is $\prod_ih(x_i)\,e^{\ip\theta{S(x)}-nA(\theta)}$. Let $\mu$ be the image under $S$ of the measure with density $\prod_ih(x_i)$. By the change of law ([[mp-integral-lotus]], for measures) $\E_\theta g(S)=e^{-nA(\theta)}\int g(s)\,e^{\ip\theta s}\mu(ds)$.
+
+Suppose $\E_\theta g(S)=0$ for all $\theta\in\Theta$, and let $\theta_0$ be an interior point of $\Theta$. Then for all small $u$
+$$\int g^+(s)\,e^{\ip{\theta_0+u}s}\mu(ds)=\int g^-(s)\,e^{\ip{\theta_0+u}s}\mu(ds)<\infty .$$
+Let $m$ be the common value at $u=0$. If $m=0$, then $g^+=g^-=0$ almost everywhere. Otherwise $\tfrac1mg^\pm(s)e^{\ip{\theta_0}s}\mu(ds)$ are two probabilities on $\R^k$ whose moment generating functions agree near 0. By [[mp-lln-mgf]] they are equal, so $g^+=g^-$ $\mu$-almost everywhere. Since at most one of $g^+(s),g^-(s)$ is positive, both are 0. So $g(S)=0$ almost surely under every $P_\theta$.

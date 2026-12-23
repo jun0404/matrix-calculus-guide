@@ -1,0 +1,29 @@
+# sgd 23.0
+heading: The objects of this module: the information before each step and two recursions
+Stochastic gradient descent is a random recursion. Two tools carry every proof of this module: conditioning on what is known before a step, and a lemma that turns a noisy one-step inequality into a bound for all times.
+:def info | Sample path and information
+Let $\xi_0,\xi_1,\dots$ be independent samples with the same law, and let $x_{t+1}=x_t-\gamma_tg(x_t,\xi_t)$ with $x_0$ fixed. The **information before step $t$** is $\mathcal F_t=\sigma(\xi_0,\dots,\xi_{t-1})$.
+:prop frozen | Conditioning on the past
+$x_t$ is $\mathcal F_t$-measurable and $\xi_t$ is independent of $\mathcal F_t$. So for integrable $\phi(x_t,\xi_t)$, $\E[\phi(x_t,\xi_t)\mid\mathcal F_t]=\Phi(x_t)$ with $\Phi(x)=\E\phi(x,\xi)$. In particular, if $\E g(x,\xi)=\nabla f(x)$ for every $x$, then $\E[g(x_t,\xi_t)\mid\mathcal F_t]=\nabla f(x_t)$.
+:proof
+By induction $x_t$ is a function of $\xi_0,\dots,\xi_{t-1}$. Independence is [[mp-joint-blocks]]. The formula is the freezing lemma [[mp-cond-freeze]].
+:prop second | Second moment of a stochastic gradient
+If $\E g(x,\xi)=\nabla f(x)$, then $\E\norm{g(x,\xi)}^2=\norm{\nabla f(x)}^2+\E\norm{g(x,\xi)-\nabla f(x)}^2$.
+:proof
+Expand $g=\nabla f+(g-\nabla f)$. The cross term $2\ip{\nabla f(x)}{\E[g-\nabla f]}$ is 0.
+:ex fin | A finite sum
+$f(x)=\tfrac1n\sum_if_i(x)$ with $\xi$ uniform on $\{1,\dots,n\}$ and $g(x,i)=\nabla f_i(x)$. Then $\E g(x,\xi)=\tfrac1n\sum_i\nabla f_i(x)=\nabla f(x)$. One step costs one gradient $\nabla f_i$ and not $n$.
+:lem rec | A recursion with constant noise
+Let $a_t\ge0$ satisfy $a_{t+1}\le(1-c)a_t+b$ with $0<c\le1$ and $b\ge0$. Then $a_t\le(1-c)^ta_0+\frac bc$.
+:proof
+Subtract $\tfrac bc$: $a_{t+1}-\tfrac bc\le(1-c)\big(a_t-\tfrac bc\big)$. By induction $a_t-\tfrac bc\le(1-c)^t\big(a_0-\tfrac bc\big)\le(1-c)^ta_0$.
+:lem rec2 | A recursion with decreasing steps
+Let $a_t\ge0$ satisfy $a_{t+1}\le\big(1-\tfrac2{t+2}\big)a_t+\tfrac B{(t+2)^2}$ for $t\ge0$. Then $a_t\le\tfrac B{t+1}$ for $t\ge1$.
+:proof
+For $t=0$ the factor is 0, so $a_1\le\tfrac B4\le\tfrac B2$. Suppose $a_t\le\tfrac B{t+1}$. Then
+$$a_{t+1}\le\frac t{t+2}\cdot\frac B{t+1}+\frac B{(t+2)^2}\le\frac B{t+2}\Big(\frac t{t+1}+\frac1{t+2}\Big)\le\frac B{t+2},$$
+because $\frac1{t+2}\le\frac1{t+1}$.
+:text
+The first lemma describes a constant step: fast progress down to a floor $\tfrac bc$ that is proportional to the step. The second describes steps of order $1/t$: slower progress, no floor.
+:check With $c=0.1$, $b=0.02$, $a_0=100$, bound $a_{100}$.
+:answer $0.9^{100}\cdot100+0.2\approx0.0027+0.2=0.2027$. The noise floor dominates.

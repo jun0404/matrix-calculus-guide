@@ -1,0 +1,28 @@
+# mcon 39.0
+heading: The objects of this module: expectations and generating functions of random matrices
+The scalar method bounds $\E e^{\lambda X}$. For matrices the exponential of a sum is not the product of exponentials, so each step needs its own justification. This section defines the matrix versions and shows which scalar rules survive.
+:def rsm | Expectation of a random matrix
+For a random matrix $Y$ with integrable entries $\E Y$ is taken entry by entry. For symmetric $Y$ the **matrix variance** is $\operatorname{Var}(Y)=\E(Y-\E Y)^2=\E Y^2-(\E Y)^2$.
+:prop exprules | Rules that survive
+1. $\E\tr Y=\tr\E Y$, and $\E(AYB)=A(\E Y)B$ for fixed $A,B$.
+2. $X\preceq Y$ almost surely implies $\E X\preceq\E Y$.
+3. For independent $X,Y$, $\E(XY)=\E X\,\E Y$. So for independent symmetric $Y_i$, $\operatorname{Var}(\sum_iY_i)=\sum_i\operatorname{Var}(Y_i)$.
+4. $\norm{\E Y}\le\E\norm Y$.
+:proof
+(1) is linearity. (2) $u^T(\E Y-\E X)u=\E[u^T(Y-X)u]\ge0$. (3) Entry $(i,k)$ is $\sum_j\E X_{ij}\E Y_{jk}$. For centered $Y_i$ the cross terms $\E Y_iY_j=\E Y_i\E Y_j$ vanish. (4) $u^T(\E Y)v=\E[u^TYv]\le\E\norm Y$ for unit vectors.
+:def mgf | Matrix moment and cumulant generating functions
+For a random symmetric $Y$, $M_Y(\theta)=\E e^{\theta Y}$ and $\Xi_Y(\theta)=\log\E e^{\theta Y}$, a symmetric matrix for each $\theta$ where the expectation exists.
+:prop fail | What fails
+In general $e^{A+B}\ne e^Ae^B$ for symmetric $A,B$, and $M_{X+Y}\ne M_XM_Y$ for independent $X,Y$. If $A$ and $B$ commute, equality holds.
+:proof
+The product $e^Ae^B$ need not even be symmetric. For $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ the entries $(1,2)$ and $(2,1)$ of $e^Ae^B$ are $e\sinh1$ and $\sinh1$. For commuting matrices multiply the power series.
+:text
+This is the obstacle that Lieb's theorem removes ([[mcon-thm-subadd]]). It gives an inequality for $\tr\exp(\sum_i\Xi_{Y_i})$ in place of the false product rule.
+:def dil | Hermitian dilation
+For $B\in\R^{m\times n}$ let $\mathcal H(B)=\begin{pmatrix}0&B\\B^T&0\end{pmatrix}$, a symmetric matrix of size $m+n$.
+:prop dilp | Rectangular matrices reduce to symmetric ones
+$\mathcal H$ is linear, $\mathcal H(B)^2=\begin{pmatrix}BB^T&0\\0&B^TB\end{pmatrix}$, and $\lambda_{\max}(\mathcal H(B))=\norm{\mathcal H(B)}=\norm B$.
+:proof
+The square is block multiplication. Its largest eigenvalue is $\norm B^2$. If $Bv=\sigma u$, $B^Tu=\sigma v$, then $(u,v)$ is an eigenvector for $\sigma$ and $(u,-v)$ for $-\sigma$. So the largest eigenvalue is $\norm B$.
+:check For a fixed symmetric $A$ and a random sign $\eps$, compute $M_{\eps A}(\theta)$.
+:answer $\tfrac12(e^{\theta A}+e^{-\theta A})=\cosh(\theta A)$, which is $\preceq e^{\theta^2A^2/2}$ because $\cosh t\le e^{t^2/2}$ for numbers.

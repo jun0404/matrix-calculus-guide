@@ -1,0 +1,27 @@
+# acc 25.0
+heading: The objects of this module: first-order methods, Krylov subspaces, polynomials
+To prove that no method can be faster we must say what a method is. The definition below covers gradient descent, momentum and conjugate gradients. On quadratics it turns the choice of a method into the choice of a polynomial.
+:def fom | First-order method
+A **first-order method** for a differentiable $f$ starts at $x_0$ and produces points with
+$$x_t\in x_0+\operatorname{span}\{\nabla f(x_0),\nabla f(x_1),\dots,\nabla f(x_{t-1})\}.$$
+Its cost is counted in gradient evaluations.
+:def krylov | Krylov subspace
+For a symmetric matrix $A$ and a vector $r$, $\mathcal K_t(A,r)=\operatorname{span}\{r,Ar,\dots,A^{t-1}r\}$.
+:prop kry | On a quadratic every method is a polynomial
+Let $f(x)=\tfrac12x^TAx-b^Tx$ with $A\succ0$ and minimizer $x^\star=A^{-1}b$, and let $e_t=x_t-x^\star$. Every first-order method satisfies $x_t-x_0\in\mathcal K_t(A,Ae_0)$, and therefore $e_t=p_t(A)e_0$ for a polynomial $p_t$ of degree at most $t$ with $p_t(0)=1$.
+:proof
+$\nabla f(x)=Ax-b=A(x-x^\star)$. For $t=1$, $x_1-x_0$ is a multiple of $Ae_0$. Suppose the claim holds up to $t$. Then $\nabla f(x_s)=Ae_s=A\,p_s(A)e_0$ for $s\le t$ is a combination of $Ae_0,\dots,A^{t+1}e_0$, so $x_{t+1}-x_0\in\mathcal K_{t+1}(A,Ae_0)$. Hence $e_{t+1}=e_0+\sum_{j=1}^{t+1}c_jA^je_0$, which is $p(A)e_0$ with $p(0)=1$.
+:prop worst | The error is governed by the size of the polynomial on the spectrum
+If the eigenvalues of $A$ lie in $[\mu,L]$, then $\norm{e_t}\le\max_{\lambda\in[\mu,L]}|p_t(\lambda)|\,\norm{e_0}$. Gradient descent with step $\gamma$ has $p_t(\lambda)=(1-\gamma\lambda)^t$.
+:proof
+In an orthonormal eigenbasis the components of $e_0$ are multiplied by $p_t(\lambda_i)$. For gradient descent $e_{t+1}=e_t-\gamma Ae_t=(I-\gamma A)e_t$.
+:def cheb | Chebyshev polynomials
+$T_0(z)=1$, $T_1(z)=z$, $T_{t+1}(z)=2zT_t(z)-T_{t-1}(z)$.
+:prop chebprop | Small inside, large outside
+$T_t(\cos\theta)=\cos(t\theta)$, so $|T_t|\le1$ on $[-1,1]$. For $z=\tfrac12(u+u^{-1})$ with $u\ge1$, $T_t(z)=\tfrac12(u^t+u^{-t})\ge\tfrac12u^t$.
+:proof
+Both sides satisfy the same recursion and starting values: $\cos((t+1)\theta)+\cos((t-1)\theta)=2\cos\theta\cos(t\theta)$, and $u^{t+1}+u^{-t-1}+u^{t-1}+u^{-t+1}=(u+u^{-1})(u^t+u^{-t})$.
+:ex rate | The square root of the condition number
+Map $[\mu,L]$ to $[-1,1]$ by $z(\lambda)=\frac{L+\mu-2\lambda}{L-\mu}$ and take $p_t(\lambda)=\frac{T_t(z(\lambda))}{T_t(z(0))}$. Then $p_t(0)=1$ and $|p_t|\le\frac1{T_t(z(0))}$ on $[\mu,L]$. With $\kappa=L/\mu$, $z(0)=\frac{\kappa+1}{\kappa-1}=\tfrac12(u+u^{-1})$ for $u=\frac{\sqrt\kappa+1}{\sqrt\kappa-1}$. So the error is at most $2\big(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\big)^t\norm{e_0}$. Gradient descent has $\frac{\kappa-1}{\kappa+1}$ in place of the fraction. For $\kappa=100$ the factors per step are $0.818$ and $0.980$.
+:check Verify $z(0)=\tfrac12(u+u^{-1})$ for $\kappa=4$.
+:answer $u=\frac{2+1}{2-1}=3$, $\tfrac12(3+\tfrac13)=\tfrac53$, and $\frac{\kappa+1}{\kappa-1}=\tfrac53$.

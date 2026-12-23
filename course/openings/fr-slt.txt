@@ -1,0 +1,21 @@
+# fr-slt 86.0
+heading: Build it from definitions: the volume of good parameters
+In a regular model the parameters that are nearly as good as the best one form an ellipsoid, and its volume counts the dimensions. In a singular model the set has a different shape. One product of two numbers shows the change completely.
+:def vol | Volume function, learning coefficient
+Let $K(w)\ge0$ be the excess loss of the parameter $w$ in a bounded region $W\subset\R^d$, with $\min K=0$. The **volume function** is $V(\eps)=\operatorname{vol}\{w\in W:K(w)\le\eps\}$. If $V(\eps)\asymp\eps^\lambda(\log\tfrac1\eps)^{m-1}$ as $\eps\to0$, then $\lambda$ is the **learning coefficient** and $m$ its **multiplicity**.
+:prop reg | Regular case
+If $K(w)=w^THw$ with $H\succ0$, then $V(\eps)=c\,\eps^{d/2}$ for small $\eps$. So $\lambda=\tfrac d2$ and $m=1$.
+:proof
+The set is $\sqrt\eps$ times the ellipsoid $\{w^THw\le1\}$. Use [[mp-joint-lin]].
+:thm ab | A product of two parameters
+Let $K(a,b)=(ab)^2$ on $W=[-1,1]^2$. For $0<\eps<1$, $V(\eps)=4\sqrt\eps\,\big(1+\tfrac12\log\tfrac1\eps\big)$. So $\lambda=\tfrac12$ and $m=2$, while $\tfrac d2=1$.
+:proof
+By symmetry $V$ is 4 times the area of $\{0\le a,b\le1:\ ab\le\delta\}$ with $\delta=\sqrt\eps$. For $a\le\delta$ every $b$ is allowed, area $\delta$. For $a>\delta$ the condition is $b\le\delta/a$, area $\int_\delta^1\tfrac\delta a\,da=\delta\log\tfrac1\delta$.
+:prop evid | What it means for Bayesian learning
+With the uniform prior on $W$ and $n$ data points in the idealized form $e^{-nK(w)}$, the evidence is $Z(n)=\frac1{\operatorname{vol}W}\int_We^{-nK}dw=\frac1{\operatorname{vol}W}\int_0^\infty e^{-u}\,V(u/n)\,du$. For $V(\eps)\asymp\eps^\lambda(\log\tfrac1\eps)^{m-1}$ this gives $-\log Z(n)=\lambda\log n-(m-1)\log\log n+O(1)$.
+:proof
+$e^{-nK(w)}=\int_0^\infty e^{-u}\mathbf 1_{\{nK(w)\le u\}}du$. Exchange the integrals by Tonelli. For the asymptotics insert the form of $V$: $V(u/n)\asymp n^{-\lambda}u^\lambda(\log\tfrac nu)^{m-1}$, and $\int_0^\infty e^{-u}u^\lambda du$ is finite. The range $u>\sqrt n$ contributes at most $e^{-\sqrt n}\operatorname{vol}W$.
+:text
+So the penalty for complexity is $\lambda\log n$ in place of the classical $\tfrac d2\log n$. The model with the two parameters $a,b$ has $\lambda=\tfrac12$ and is charged like a regular model with one parameter, because a whole cross $\{ab=0\}$ of parameters is optimal.
+:check Compute $V(\eps)$ for $K(a,b)=a^2$ on $[-1,1]^2$ and its learning coefficient.
+:answer $V=4\sqrt\eps$, $\lambda=\tfrac12$, $m=1$. A direction that does not matter costs nothing.

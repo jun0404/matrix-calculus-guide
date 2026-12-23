@@ -1,0 +1,21 @@
+# st-test 31.0
+heading: The objects of this module: hypotheses, two kinds of error, randomized decisions
+A test is a decision between two statements about the law of the data. It can fail in two ways, and this section shows that both failures cannot be made rare at once.
+:def hyp | Hypothesis, errors
+Given a model $\{P_\theta\}$, the **null hypothesis** is $H_0:\theta\in\Theta_0$ and the **alternative** is $H_1:\theta\in\Theta_1$, with $\Theta_0,\Theta_1$ disjoint. A hypothesis is **simple** if it contains one law. Rejecting $H_0$ when it is true is an **error of the first kind**. Keeping $H_0$ when $H_1$ is true is an **error of the second kind**.
+:prop trade | The two errors cannot both be small
+Let $P_0,P_1$ be two laws and $A$ the rejection region of a test. Then $P_0(A)+P_1(A^c)\ge1-\mathrm{TV}(P_0,P_1)$ with $\mathrm{TV}(P_0,P_1)=\sup_B|P_0(B)-P_1(B)|$. If the laws have densities $p_0,p_1$ with respect to $\nu$, equality holds for $A=\{p_1>p_0\}$, and $\mathrm{TV}(P_0,P_1)=\tfrac12\int|p_0-p_1|\,d\nu$.
+:proof
+$P_0(A)+P_1(A^c)=1-(P_1(A)-P_0(A))\ge1-\mathrm{TV}$. For any $B$, $P_1(B)-P_0(B)=\int_B(p_1-p_0)d\nu\le\int_{\{p_1>p_0\}}(p_1-p_0)d\nu$, so the supremum is reached at $\{p_1>p_0\}$. Since $\int(p_1-p_0)=0$, the positive and negative parts have the same integral, which is half of $\int|p_1-p_0|$.
+:text
+If the two laws are close, every test makes many errors. The classical theory does not treat the two errors symmetrically: it fixes a bound $\alpha$ for the first and minimizes the second.
+:def randomized | Randomized test
+A **randomized test** rejects with probability $\varphi(x)\in[0,1]$ when the data are $x$. Its error probabilities are $\E_0\varphi$ and $1-\E_1\varphi$.
+:prop exact | Every level can be reached
+Let $\Lambda$ be a statistic and $\alpha\in(0,1)$. There are $k$ and $\gamma\in[0,1]$ such that $\varphi=\mathbf 1_{\{\Lambda>k\}}+\gamma\mathbf 1_{\{\Lambda=k\}}$ has $\E_0\varphi=\alpha$.
+:proof
+Let $k=\inf\{t:P_0(\Lambda>t)\le\alpha\}$. By continuity from the right $P_0(\Lambda>k)\le\alpha\le P_0(\Lambda\ge k)$. If $P_0(\Lambda=k)=0$ both are equal to $\alpha$. Otherwise put $\gamma=\frac{\alpha-P_0(\Lambda>k)}{P_0(\Lambda=k)}$.
+:ex coin | Ten tosses
+To test a fair coin against a coin with more heads at level $0.05$ with $\Lambda$ the number of heads in 10 tosses: $P_0(\Lambda\ge9)=\tfrac{11}{1024}\approx0.0107$ and $P_0(\Lambda\ge8)=\tfrac{56}{1024}\approx0.0547$. So $k=8$ and $\gamma=\frac{0.05-0.0107}{45/1024}\approx0.893$. In practice one rejects at 9 or 10 heads and accepts the smaller level $0.0107$.
+:check Two laws have total variation distance 0.2. What is the smallest possible sum of the two error probabilities?
+:answer $0.8$.

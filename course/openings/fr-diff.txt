@@ -1,0 +1,24 @@
+# fr-diff 77.0
+heading: Build it from definitions: a Gaussian case where every error can be computed
+Sampling with a diffusion model has three sources of error: the wrong starting law, the approximate score, and the finite steps. For Gaussian data the first can be computed exactly.
+:def w2 | Wasserstein distance on the line
+For laws $\mu,\nu$ on $\R$ with finite second moments, $W_2(\mu,\nu)^2=\inf\E(X-Y)^2$ over all pairs with $X\sim\mu$, $Y\sim\nu$.
+:prop gaussw | Two centered Gaussians
+$W_2(N(0,s^2),N(0,r^2))=|s-r|$.
+:proof
+$\E(X-Y)^2=s^2+r^2-2\E XY\ge s^2+r^2-2sr$ by Cauchy-Schwarz, with equality for $X=sZ$, $Y=rZ$.
+:prop fwd | Forward process with Gaussian data
+Let $dX_t=-X_t\,dt+\sqrt2\,dB_t$ with $X_0\sim N(0,4)$. Then $X_t\sim N(0,v(t))$ with $v(t)=1+3e^{-2t}$, and the score is $-x/v(t)$.
+:proof
+$X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}\,Z$ in law, so the variance is $4e^{-2t}+1-e^{-2t}$.
+:thm flow | The deterministic sampler in closed form
+The probability flow equation is $\dot x=-x-\nabla\log p_t(x)=\frac{v'(t)}{2v(t)}x$. Run backward from time $T$, after reverse time $s$ it multiplies the start by $\sqrt{v(T-s)/v(T)}$. Started from the exact law $N(0,v(T))$ it returns the data law $N(0,4)$. Started from $N(0,1)$ it returns $N\big(0,\tfrac4{v(T)}\big)$, with the error
+$$W_2=\Big|\frac2{\sqrt{v(T)}}-2\Big| .$$
+:proof
+$-x+\frac xv=\frac{1-v}vx$ and $v'=-6e^{-2t}=2(1-v)$. The solution of $\dot x=\frac{v'}{2v}x$ is $x(t)=c\sqrt{v(t)}$. So going from $T$ to $T-s$ multiplies by the stated factor, and $v(0)=4$. The error is the previous proposition.
+:ex num | How long to run
+For $T=1$, $v=1.406$ and the error is $0.313$. For $T=3$, $v=1.0074$ and it is $0.0074$. For large $T$ it is about $3e^{-2T}$.
+:text
+Smaller steps of the solver do not reduce this error, because the calculation already uses the exact solution. Only a larger $T$, or a better starting law, does. (The analysis of such Gaussian cases is the subject of Pierret and Galerne, ICML 2025. The derivation here is a course derivation.)
+:check Which starting law removes the error completely?
+:answer $N(0,v(T))$. It needs only the variance of the data, not its full law.

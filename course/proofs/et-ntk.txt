@@ -1,0 +1,27 @@
+# et-ntk
+:for et-ntk-frozen | Proof
+Let $\sigma$ be Lipschitz, with a derivative $\sigma'$ that is continuous except at finitely many points, let every input have $K^{(\ell)}_{\alpha\alpha}>0$ in every layer, and let all hidden widths tend to infinity together. We show by induction on the layer, for a finite set of inputs and every $p\ge2$:
+
+(i) for every function $\psi$ of the preactivations of one neuron at these inputs that is continuous except on finitely many hyperplanes $\{z_\alpha=\text{const}\}$ and grows at most like a power, $\frac1n\sum_j\psi(z_j^{(\ell)})\to\langle\psi\rangle_{K^{(\ell)}}$ in $L^p$, and all moments of $z_j^{(\ell)}$ are bounded,
+
+(ii) $\E\big|\hat H^{(\ell)}_{i_1i_2}-\delta_{i_1i_2}\Theta^{(\ell)}\big|^p\to0$.
+
+In layer 1 the neurons are independent Gaussian vectors with the covariance $K^{(1)}$, so (i) is the law of large numbers, and $\hat H^{(1)}=\delta_{i_1i_2}\Theta^{(1)}$ exactly.
+
+**Step (i).** Given layer $\ell$, the neurons of layer $\ell+1$ are independent $N(0,\hat G^{(\ell+1)})$ vectors, and $\hat G^{(\ell+1)}\to K^{(\ell+1)}$ in $L^p$ by (i) for $\psi=\sigma_{\alpha_1}\sigma_{\alpha_2}$. The average of $\psi$ differs from its conditional mean $\langle\psi\rangle_{\hat G}$ by a term of the order $n^{-1/2}$. And $\langle\psi\rangle_G$ is continuous in $G$ at $K^{(\ell+1)}$: write $z=G^{1/2}u$ and use dominated convergence. The points where $\psi$ is not continuous have probability 0, since $z_\alpha$ has a positive variance.
+
+**Step (ii).** Drop the input indices. By [[et-ntk-forward]]
+$$\hat H^{(\ell+1)}_{i_1i_2}=\delta_{i_1i_2}\Big(\lambda_b+\lambda_W\frac1n\sum_j\sigma_{j}\sigma_{j}\Big)+\sum_{j_1,j_2}W_{i_1j_1}W_{i_2j_2}M_{j_1j_2},\qquad M_{j_1j_2}=\sigma'_{j_1}\sigma'_{j_2}\hat H^{(\ell)}_{j_1j_2}.$$
+The first part converges by (i). The weights are independent of $M$, with variance $\frac{C_W}n$. So the double sum $Q$ has the conditional mean $\delta_{i_1i_2}\frac{C_W}n\sum_jM_{jj}$.
+
+*The mean.* $\frac1n\sum_jM_{jj}=\Theta^{(\ell)}\frac1n\sum_j\sigma_j'\sigma_j'+\frac1n\sum_j\sigma_j'\sigma_j'\big(\hat H^{(\ell)}_{jj}-\Theta^{(\ell)}\big)$. The first term tends to $\Theta^{(\ell)}\langle\sigma'\sigma'\rangle_{K^{(\ell)}}$ by (i). The second tends to 0 in $L^p$ by (ii), because $\sigma'$ is bounded and all neurons have the same law. It is not necessary to know how $\hat H^{(\ell)}_{jj}$ depends on the preactivations, because its limit is a constant.
+
+*The fluctuation.* Given $M$, $Q$ is a quadratic form in independent Gaussian variables. After a rotation, $Q-\E[Q\mid M]=\sum_k\mu_k(u_k^2-1)$ with standard normal $u_k$ and $\sum_k\mu_k^2\le\frac{C_W^2}{n^2}\norm M_F^2=:s^2$. Since $-\tfrac12\log(1-2x)-x\le2x^2$ for $|x|\le\tfrac14$, $\E e^{\pm t(Q-\E Q)}\le e^{2t^2s^2}$ for $t\le\frac1{4s}$. So the $p$-th moment of $Q-\E[Q\mid M]$ is at most $C_ps^p$. By Jensen's inequality, for $p\ge2$,
+$$\E s^p\le C_W^p\,\frac1{n^2}\sum_{j_1,j_2}\E|M_{j_1j_2}|^p=C_W^p\Big(\frac1n\,\E|M_{11}|^p+\frac{n-1}n\,\E|M_{12}|^p\Big)\longrightarrow0,$$
+because $\E|M_{11}|^p$ is bounded and $\E|M_{12}|^p\le C\,\E|\hat H^{(\ell)}_{12}|^p\to0$ by (ii). This proves (ii) in layer $\ell+1$, with the recursion of the theorem.
+:for et-ntk-equivtanh | Proof
+We use a fact about averages: **if $x_{\ell+1}=(1-b_\ell)x_\ell+b_\ell s_\ell$ with $0\le b_\ell\le1$, $\sum_\ell b_\ell=\infty$ and $s_\ell\to s$, then $x_\ell\to s$.** For $\eps>0$ and large $\ell$, $|x_{\ell+1}-s|-\eps\le(1-b_\ell)(|x_\ell-s|-\eps)$. The product of the factors $1-b_\ell$ is 0, so $\limsup|x_\ell-s|\le\eps$.
+
+By [[et-crit-kzero]] $K^{(\ell)}=\frac1{(-a_1)\ell}+O\big(\frac{\log\ell}{\ell^2}\big)$ and $\chi_\perp(K)=1+b_1K+O(K^2)$, and $p_\perp=1$ means $b_1=a_1$. So $b_\ell:=1-\chi_\perp(K^{(\ell)})=\frac1\ell+O\big(\frac{\log\ell}{\ell^2}\big)$. The recursion for one input is
+$$\Theta^{(\ell+1)}=(1-b_\ell)\,\Theta^{(\ell)}+b_\ell s_\ell,\qquad s_\ell=\frac1{b_\ell}\Big(\frac{\tilde\lambda_b}{\ell+1}+\tilde\lambda_Wg(K^{(\ell)})\Big)\longrightarrow\tilde\lambda_b+\tilde\lambda_W\frac{\sigma_1^2}{-a_1},$$
+since $g(K)=\sigma_1^2K(1+O(K))$. The fact gives the limit. The contribution of layer $\ell'$ is the additive term, of the order $\frac1{\ell'}$, times $\prod_{\ell''=\ell'}^{\ell-1}\big(1-\frac1{\ell''}+O(\frac{\log\ell''}{\ell''^2})\big)$. The corrections have a finite sum, so this product lies between two constants times $\frac{\ell'}\ell$. Each layer contributes a term of the order $\frac1\ell$.

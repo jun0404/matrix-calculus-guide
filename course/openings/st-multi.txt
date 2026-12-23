@@ -1,0 +1,25 @@
+# st-multi 33.0
+heading: The objects of this module: sample covariance, directions of variance, latent variables
+A cloud of points in many dimensions is summarized by its center and its covariance. Latent variable models explain that covariance by unobserved quantities. This section defines both sides.
+:def samp | Sample mean and sample covariance
+For $x_1,\dots,x_n\in\R^d$, $\bar x=\tfrac1n\sum_ix_i$ and $S=\tfrac1n\sum_i(x_i-\bar x)(x_i-\bar x)^T$. If $X\in\R^{n\times d}$ has rows $x_i^T$ and $C=I-\tfrac1n\mathbf 1\mathbf 1^T$ is the centering matrix, then $S=\tfrac1nX^TCX$.
+:prop samprules | What the sample covariance knows
+$S\succeq0$, $\rank S\le\min(d,n-1)$, and for a unit vector $u$, $u^TSu$ is the variance of the numbers $u^Tx_1,\dots,u^Tx_n$. $\tr S=\tfrac1n\sum_i\norm{x_i-\bar x}^2$ is the total variance.
+:proof
+$u^TSu=\tfrac1n\sum_i(u^Tx_i-u^T\bar x)^2\ge0$. $S=\tfrac1n(CX)^T(CX)$ has the rank of $CX$, and $\mathbf 1^TCX=0$ is a linear relation between its $n$ rows. The trace of $vv^T$ is $\norm v^2$.
+:prop dirmax | The direction of largest variance
+$\max_{\norm u=1}u^TSu=\lambda_1(S)$, reached at a unit eigenvector $q_1$. Among unit vectors orthogonal to $q_1$ the maximum is $\lambda_2(S)$.
+:proof
+[[la-sym-thm-max]] and [[lsp-thm-cf]]. The eigenvectors are the **principal directions** and the numbers $q_k^T(x_i-\bar x)$ the **principal components**.
+:def latent | Latent variable model, posterior weights
+A **latent variable model** has a joint density $p_\theta(x,z)$, where only $x$ is observed. The likelihood is $p_\theta(x)=\int p_\theta(x,z)\,dz$ (a sum if $z$ is discrete), and $p_\theta(z\mid x)=\frac{p_\theta(x,z)}{p_\theta(x)}$.
+:def em | EM algorithm
+Given $\theta_t$, let $Q(\theta\mid\theta_t)=\E\big[\log p_\theta(x,Z)\,\big|\,x\big]$ with $Z\sim p_{\theta_t}(\cdot\mid x)$ (the E step), and let $\theta_{t+1}$ maximize $Q(\cdot\mid\theta_t)$ (the M step).
+:thm emmono | Each EM step increases the likelihood
+$\log p_{\theta_{t+1}}(x)\ge\log p_{\theta_t}(x)$.
+:proof
+For every $\theta$ and $z$, $\log p_\theta(x)=\log p_\theta(x,z)-\log p_\theta(z\mid x)$. Average over $Z\sim p_{\theta_t}(\cdot\mid x)$ and subtract the same identity at $\theta_t$:
+$$\log p_\theta(x)-\log p_{\theta_t}(x)=Q(\theta\mid\theta_t)-Q(\theta_t\mid\theta_t)+\KL\big(p_{\theta_t}(\cdot\mid x)\,\|\,p_\theta(\cdot\mid x)\big).$$
+At $\theta=\theta_{t+1}$ the difference of the $Q$ terms is at least 0 by the M step, and the divergence is at least 0.
+:check For three points in $\R^{10}$, how many principal components can have positive variance?
+:answer At most $n-1=2$.

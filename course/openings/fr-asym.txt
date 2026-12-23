@@ -1,0 +1,25 @@
+# fr-asym 73.0
+heading: Build it from definitions: exact risk in two solvable cases
+The aim of this topic is a number, not a bound. Two cases can be computed completely with undergraduate tools, and they show what the general theorems look like.
+:def prop | Proportional limit
+In the **proportional limit** the number of samples $n$ and the number of parameters $d$ tend to infinity with $d/n\to\gamma\in(0,\infty)$. A quantity $r_{n,d}$ has the **exact asymptotic** $r(\gamma)$ if $r_{n,d}\to r(\gamma)$.
+:prop ols | Least squares with Gaussian inputs
+Let $y=X\theta^\star+\eps$ with independent $N(0,1)$ entries in $X\in\R^{n\times d}$, noise of variance $\sigma^2$ independent of $X$, and $n>d+1$. Then $\E\norm{\hat\theta-\theta^\star}^2=\frac{\sigma^2d}{n-d-1}$, and in the proportional limit with $\gamma<1$ this tends to $\frac{\sigma^2\gamma}{1-\gamma}$.
+:proof
+$\hat\theta-\theta^\star=(X^TX)^{-1}X^T\eps$. Given $X$, its squared norm has mean $\sigma^2\tr(X^TX)^{-1}$. The mean of $(X^TX)^{-1}$ is $\frac1{n-d-1}I$ by [[ls-lem-wishart]]. Divide numerator and denominator by $n$.
+:text
+The classical answer for fixed $d$ is $\sigma^2d/n$, which would be $\sigma^2\gamma$. The factor $\frac1{1-\gamma}$ is invisible to a bound with an unspecified constant. At $\gamma=\tfrac12$ it doubles the risk, and it explodes as $\gamma\to1$.
+:def soft | Soft thresholding
+$\eta(u;t)=\operatorname{sign}(u)\max(|u|-t,0)$, the minimizer of $\tfrac12(x-u)^2+t|x|$.
+:prop null | Risk of soft thresholding at zero
+For $Z\sim N(0,1)$ and $a\ge0$, $\E\,\eta(Z;a)^2=2\big[(1+a^2)\Phi(-a)-a\phi(a)\big]$ with the Gaussian density $\phi$ and distribution function $\Phi$.
+:proof
+By symmetry it is $2\int_a^\infty(z-a)^2\phi(z)dz$. Use $\int_a^\infty\phi=\Phi(-a)$, $\int_a^\infty z\phi=\phi(a)$ and $\int_a^\infty z^2\phi=a\phi(a)+\Phi(-a)$: the integral is $a\phi(a)+\Phi(-a)-2a\phi(a)+a^2\Phi(-a)$.
+:prop orth | The lasso with an orthogonal design
+Let $X^TX=I$ and $y=X\theta^\star+\sigma Z$. The lasso with penalty $t$ is $\hat\theta_j=\eta(\theta^\star_j+\sigma Z_j;t)$ with independent $Z_j\sim N(0,1)$. So its risk is a sum of one-dimensional integrals.
+:proof
+$\tfrac12\norm{y-X\theta}^2+t\norm\theta_1=\tfrac12\norm{X^Ty-\theta}^2+t\norm\theta_1+\text{const}$, which splits over the coordinates, and $X^Ty=\theta^\star+\sigma X^TZ'$ with standard Gaussian $X^TZ'$.
+:text
+The general theorems of this module say that for random designs in the proportional limit the same formula holds with a larger effective noise level $\tau>\sigma$, which solves a fixed point equation. That is the pattern to look for in each of the four techniques.
+:check Compute the limit risk of least squares for $\sigma^2=1$, $\gamma=0.8$, and compare it with $\sigma^2\gamma$.
+:answer $0.8/0.2=4$ against $0.8$.

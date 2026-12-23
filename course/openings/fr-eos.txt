@@ -1,0 +1,23 @@
+# fr-eos 85.0
+heading: Build it from definitions: what happens beyond the stability limit
+A quadratic model predicts divergence as soon as the step exceeds $2/\lambda$. One function with decreasing curvature shows how a nonlinear loss can avoid it.
+:def edge | Edge of stability
+For gradient descent with step $\eta$ the **stability threshold** is the sharpness $2/\eta$. A run is at the **edge of stability** if the largest Hessian eigenvalue stays near $2/\eta$.
+:prop quadd | Quadratics diverge beyond the threshold
+On $f(x)=\tfrac\lambda2x^2$, $|x_t|=|1-\eta\lambda|^t|x_0|$. For $\eta\lambda>2$ this grows without bound if $x_0\ne0$.
+:proof
+$x_{t+1}=(1-\eta\lambda)x_t$ and $|1-\eta\lambda|>1$.
+:thm orbit | A bounded oscillation
+Let $f(x)=\log\cosh x$, with $f'(x)=\tanh x$ and largest curvature $f''(0)=1$. Let $\eta>2$. There is exactly one $a>0$ with $2a=\eta\tanh a$, and gradient descent started at $a$ alternates between $a$ and $-a$. From every start the iterates stay bounded.
+:proof
+On $(0,\infty)$ the function $\tanh$ is strictly concave with slope 1 at 0 and is bounded by 1. So $\tfrac{\tanh x}x$ decreases strictly from 1 to 0 and equals $\tfrac2\eta<1$ exactly once. At this $a$ the step gives $a-\eta\tanh a=-a$, and since $\tanh$ is odd the next step returns to $a$. For the bound, if $x\ge0$ then $x-\eta\le x-\eta\tanh x\le x$. So a point in $[0,\infty)$ moves down by at most $\eta$, and it lands in $[-\eta,x]$. The case $x\le0$ is symmetric. So $|x_{t+1}|\le\max(|x_t|,\eta)$.
+:text
+The minimum at 0 is unstable, but the curvature decreases away from it, and this holds the iterates. The average curvature over one oscillation adjusts to the step.
+:prop selfst | The oscillation sits at the edge
+At the points $\pm a$ of the theorem the average curvature on the segment between them, $\frac1{2a}\int_{-a}^af''(x)\,dx$, equals exactly $\frac2\eta$.
+:proof
+The integral is $f'(a)-f'(-a)=2\tanh a$, and $\frac{2\tanh a}{2a}=\frac{\tanh a}a=\frac2\eta$.
+:text
+**What this shows and what it does not.** The example has one parameter and a fixed function. It explains why instability need not mean divergence. It does not explain why the sharpness of a network rises to $2/\eta$ in the first place, which is the open part of the topic.
+:check Find $a$ approximately for $\eta=3$ and the loss there.
+:answer $2a=3\tanh a$ gives $a\approx1.288$ and $\log\cosh a\approx0.668$. The loss does not decrease along the orbit.

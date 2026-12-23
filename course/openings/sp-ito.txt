@@ -1,0 +1,24 @@
+# sp-ito 66.0
+heading: The objects of this module: variation of a path and why the ordinary chain rule fails
+Calculus works for paths with finite length. Brownian paths have infinite length but a finite sum of squared increments. This section defines both quantities and shows what each implies for the chain rule.
+:def var | Variation and quadratic variation
+For $x:[0,T]\to\R$ and a partition $\pi=\{0=t_0<\dots<t_n=T\}$ with mesh $\norm\pi=\max(t_{i+1}-t_i)$ let $V_\pi(x)=\sum_i|x(t_{i+1})-x(t_i)|$ and $Q_\pi(x)=\sum_i(x(t_{i+1})-x(t_i))^2$. The path has **finite variation** if $\sup_\pi V_\pi(x)<\infty$. Its **quadratic variation** is the limit of $Q_\pi(x)$ as $\norm\pi\to0$, if it exists.
+:prop fv | Smooth paths have no quadratic variation
+If $x$ is continuous with finite variation, then $Q_\pi(x)\to0$ as $\norm\pi\to0$. A continuously differentiable path has finite variation, at most $\int_0^T|x'|\,dt$.
+:proof
+$Q_\pi(x)\le\max_i|x(t_{i+1})-x(t_i)|\cdot V_\pi(x)$. The first factor tends to 0 by uniform continuity and the second is bounded. For the last claim $|x(t_{i+1})-x(t_i)|\le\int_{t_i}^{t_{i+1}}|x'|$.
+:cor rough | Brownian paths have infinite variation
+Almost surely a Brownian path has infinite variation on $[0,T]$.
+:proof
+By [[sp-proc-qv]] $Q_\pi(B)\to T$ in mean square, so along a sequence of partitions almost surely ([[mp-modes-subseq]]). If the path had finite variation the limit would be 0.
+:prop chain | The chain rule with a second-order term
+Let $f$ be twice continuously differentiable and let $x$ be a continuous path such that, along a sequence of partitions, $\sum_ig(x(t_i))(x(t_{i+1})-x(t_i))^2\to\int_0^Tg(x(t))\,q\,dt$ for every continuous $g$, with a constant $q\ge0$. Then along that sequence
+$$f(x(T))-f(x(0))=\lim\sum_if'(x(t_i))\big(x(t_{i+1})-x(t_i)\big)+\tfrac q2\int_0^Tf''(x(t))\,dt .$$
+:proof
+Write $\delta_i=x(t_{i+1})-x(t_i)$. Taylor's formula gives $f(x(t_{i+1}))-f(x(t_i))=f'(x(t_i))\delta_i+\tfrac12f''(x(t_i))\delta_i^2+r_i$ with $|r_i|\le\omega(\max_i|\delta_i|)\,\delta_i^2$, where $\omega$ is a modulus of continuity of $f''$ on the compact range of the path. Add over $i$. The sum of the $r_i$ is at most $\omega(\cdot)\,Q_\pi(x)\to0$, and the second-order terms converge by assumption.
+:text
+With $q=0$ this is the ordinary chain rule. For Brownian motion $q=1$, and the limit of the first sum is the stochastic integral of [[sp-ito-ito]]. The proof shows where the extra term comes from: squares of increments do not vanish in the sum.
+:ex sq | The square
+For $f(x)=x^2$ and $q=1$: $x(T)^2-x(0)^2=\lim\sum_i2x(t_i)\delta_i+T$. No approximation is involved, because $r_i=0$.
+:check A path satisfies the assumption with $q=4$. What replaces $d(x^2)=2x\,dx$?
+:answer $d(x^2)=2x\,dx+4\,dt$, since $\tfrac q2f''=\tfrac42\cdot2=4$.

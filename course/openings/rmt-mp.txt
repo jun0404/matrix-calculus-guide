@@ -1,0 +1,24 @@
+# rmt-mp 37.0
+heading: The objects of this module: the spectral distribution and its resolvent
+When the number of features grows with the sample, no single eigenvalue of the sample covariance settles at its target, but the histogram of all of them does. The histogram is encoded in one function, the average of the resolvent.
+:def esd | Empirical spectral distribution, resolvent
+For a symmetric $S\in\R^{d\times d}$ with eigenvalues $\lambda_1,\dots,\lambda_d$ the **empirical spectral distribution** is $\mu_S=\tfrac1d\sum_i\delta_{\lambda_i}$. For $S\succeq0$ and $\lambda>0$ the **resolvent** is $(S+\lambda I)^{-1}$, and
+$$g_S(\lambda)=\tfrac1d\tr(S+\lambda I)^{-1}=\int\frac{\mu_S(dx)}{x+\lambda}.$$
+For a law $\mu$ on $[0,\infty)$ the function $g_\mu(\lambda)=\int\frac{\mu(dx)}{x+\lambda}$ is its **Stieltjes transform** at $-\lambda$.
+:prop stprop | What the transform knows
+$g_\mu$ is decreasing, $0<g_\mu(\lambda)\le\tfrac1\lambda$, and $\lambda g_\mu(\lambda)\to\mu(\{0\})$ as $\lambda\to0$, and $\lambda g_\mu(\lambda)\to1$ as $\lambda\to\infty$. If $g_\mu=g_\nu$ on $(0,\infty)$ then $\mu=\nu$.
+:proof
+The first claims follow from the integrand. $\frac\lambda{x+\lambda}$ lies in $[0,1]$ and tends to $\mathbf 1_{\{x=0\}}$ as $\lambda\to0$ and to 1 as $\lambda\to\infty$. Use dominated convergence. For uniqueness let $X\sim\mu$, $X'\sim\nu$ and $Y=\frac1{X+1}$, $Y'=\frac1{X'+1}$, with values in $(0,1]$. Differentiating $k$ times at $\lambda=1$ gives $\E Y^{k+1}=\E Y'^{k+1}$ for all $k\ge0$. Moments determine a law on $[0,1]$ ([[mp-lln-moments]]), so $Y$ and $Y'$ have the same law, and so have $X$ and $X'$.
+:lem rank1 | One more data point
+Let $A\succ0$ and $x\in\R^d$. Then
+$$(A+xx^T)^{-1}x=\frac{A^{-1}x}{1+x^TA^{-1}x},\qquad 0\le\tr A^{-1}-\tr(A+xx^T)^{-1}\le\frac1{\lambda_{\min}(A)}.$$
+:proof
+$(A+xx^T)A^{-1}x=x(1+x^TA^{-1}x)$ gives the first formula. By Sherman-Morrison the difference of the traces is $\frac{x^TA^{-2}x}{1+x^TA^{-1}x}$, and $x^TA^{-2}x\le\frac{x^TA^{-1}x}{\lambda_{\min}(A)}$.
+:text
+So adding one point changes $\tfrac1d\tr(S+\lambda I)^{-1}$ by at most a constant divided by $d$. No single observation matters. This is why the limit is not random.
+:lem quadcon | A quadratic form is close to a trace
+Let $x\in\R^d$ have independent entries with mean 0, variance 1 and $\E x_i^4\le K$, and let $M$ be a fixed symmetric matrix. Then $\E\,x^TMx=\tr M$ and $\Var(x^TMx)\le(K+2)\norm M_F^2\le(K+2)d\norm M^2$.
+:proof
+$x^TMx-\tr M=\sum_iM_{ii}(x_i^2-1)+2\sum_{i<j}M_{ij}x_ix_j$. All these terms are uncorrelated. The variance is $\sum_iM_{ii}^2\Var(x_i^2)+4\sum_{i<j}M_{ij}^2\le K\sum_iM_{ii}^2+2\norm M_F^2$.
+:check Let $S=\tfrac1nX^TX$ with $d>n$. What is $\mu_S(\{0\})$ for data in general position?
+:answer $S$ has rank $n$, so $d-n$ eigenvalues are 0 and $\mu_S(\{0\})=1-\tfrac nd$.

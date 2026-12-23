@@ -1,0 +1,288 @@
+{
+ "note": "<b>Follow the list, not the numbers.</b> The modules are listed in the order in which each one can be built from the ones before it. The number of a module is a permanent name, so that links, drill numbers, notes and marks keep working. That is why Module 22 comes right after Module 9 here. Letters mark modules written for this order: B, T and L for the groundwork and linear algebra, M for measure and probability, S for stochastic calculus. <a class=\"ref\" href=\"#appF\">Appendix F</a> lists every definition and result in this order.",
+ "parts": [
+  {
+   "id": "part-base",
+   "r": "I",
+   "t": "Groundwork: Proofs, Matrices, Vectors and Limits",
+   "s": "Groundwork",
+   "intro": [
+    "The course starts from school algebra. This part defines the language of proofs, builds matrix products, traces, rank and projections by hand, and then constructs the limits, completeness and compactness that every existence proof later uses.",
+    "Module 0, the Toolkit, is the reference sheet of the part. Its workshops can be used at any time."
+   ],
+   "modules": [
+    "br-proofs",
+    "tk-products",
+    "tk-trace",
+    "tk-data",
+    "br-rank",
+    "br-proj",
+    "br-seq",
+    "br-compact",
+    "m0"
+   ]
+  },
+  {
+   "id": "part-found",
+   "r": "II",
+   "t": "Linear Algebra: Systems, Spectra, Norms and Positive Matrices",
+   "s": "Linear algebra",
+   "intro": [
+    "Every derivative in this course is a linear map, and most of the objects we differentiate are matrices. This part builds linear systems, least squares as a projection, the spectral theorem from compactness, determinants, the singular value decomposition, then norms and condition numbers, and finally semidefinite matrices, Schur complements and the Loewner order. Each result is proved, because the proofs are themselves the techniques used later."
+   ],
+   "modules": [
+    "la-sys",
+    "la-ls",
+    "la-sym",
+    "la-det",
+    "la-schur",
+    "la-svd",
+    "lsp",
+    "lnm",
+    "lpd"
+   ]
+  },
+  {
+   "id": "part-deriv",
+   "r": "III",
+   "t": "The Derivative as a Linear Map",
+   "s": "Derivatives",
+   "intro": [
+    "This is the heart of the course and follows the MIT notes chapter by chapter. A derivative is the linear operator that maps a small change of the input to the first-order change of the output. From that single definition we get gradients and Jacobians, the product and chain rules for matrices, vec and Kronecker products, finite-difference checks, gradients in any inner-product space, the derivatives of the determinant and the inverse, and automatic differentiation in forward and reverse mode."
+   ],
+   "modules": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m7",
+    "m8"
+   ]
+  },
+  {
+   "id": "part-curv",
+   "r": "IV",
+   "t": "Curvature, Spectra and Matrix Functions",
+   "s": "Curvature and spectra",
+   "intro": [
+    "First derivatives tell us which way is downhill. Second derivatives tell us how the slope itself changes. This part studies Hessians as bilinear maps, then differentiates spectral objects: eigenvalues, eigenvectors, singular values and general matrix functions such as the exponential, the square root and the logarithm. It ends with custom differentiation rules, complex variables and matrix factorizations."
+   ],
+   "modules": [
+    "m12",
+    "m13",
+    "mf",
+    "m14"
+   ]
+  },
+  {
+   "id": "part-opt",
+   "r": "V",
+   "t": "Optimization With Derivatives",
+   "s": "Optimization",
+   "intro": [
+    "Gradients are computed in order to be used. This part proves how fast first-order and second-order methods converge, and why. It begins with root finding, the descent lemma and adjoints, then defines the three properties that control everything, smoothness, convexity and strong convexity, and analyzes gradient descent, conjugates and smoothing, subgradient, proximal and mirror descent methods, acceleration, lower bounds, and Newton's method. Each rate comes with a complete proof.",
+    "Stochastic gradient descent waits for Part VII, where expectation and conditional expectation are constructed."
+   ],
+   "modules": [
+    "m6",
+    "gd",
+    "smo",
+    "nsm",
+    "acc"
+   ]
+  },
+  {
+   "id": "part-prog",
+   "r": "VI",
+   "t": "Differentiating Through Programs",
+   "s": "Through programs",
+   "intro": [
+    "Real models contain solvers. A loss may depend on the solution of a differential equation, on a function chosen by a variational principle, or on the solution of an inner optimization problem. This part shows how the same linear-operator view differentiates through each of these. Random simulations follow in Part VII."
+   ],
+   "modules": [
+    "m9",
+    "m10",
+    "dopt"
+   ]
+  },
+  {
+   "id": "part-measure",
+   "r": "VII",
+   "t": "Measure and Probability",
+   "s": "Measure and probability",
+   "intro": [
+    "Probability is built here from its definitions: events and the information they carry, measures, the integral, limits under an integral, joint laws, the ways a sequence of random variables can converge, changes of measure, conditional expectation, and the limit theorems. Two applications close the part: derivatives of random simulations, and stochastic gradient descent.",
+    "Every later part uses this one. A reader who knows measure theory can read the definitions and continue with <a class=\"ref\" href=\"#m11\">Module 19</a>."
+   ],
+   "modules": [
+    "mp-events",
+    "mp-measures",
+    "mp-integral",
+    "mp-limits",
+    "mp-joint",
+    "mp-modes",
+    "mp-change",
+    "mp-cond",
+    "mp-lln",
+    "m11",
+    "sgd"
+   ]
+  },
+  {
+   "id": "part-stat",
+   "r": "VIII",
+   "t": "Mathematical Statistics With Matrix Calculus",
+   "s": "Mathematical statistics",
+   "intro": [
+    "Statistics is where matrix calculus pays for itself. A likelihood is a function of parameters, so its gradient (the score), its Hessian (the information) and its behavior under reparameterization are exactly the objects of Parts III and IV. This part starts with least squares under noise and with Gaussian calculus, then derives the classical theory in matrix form: the Cramér-Rao bound as a Schur complement, the Gauss-Newton and Fisher matrices, exponential families through the derivatives of one convex function, large-sample theory through first-order expansion, tests and intervals, and principal components and latent variable models.",
+    "It ends with mixed-effects models. Grouped and repeated measurements need two kinds of coefficients: fixed effects shared by everyone, and random effects drawn afresh for each group. The last two modules derive the predictor of the random effects and the shrinkage behind it, estimate variance components by maximum likelihood and by REML, test them on the boundary of the parameter space, and extend the model to counts and binary outcomes."
+   ],
+   "modules": [
+    "ls",
+    "st-gauss",
+    "st-lik",
+    "ad2",
+    "st-exp",
+    "st-suff",
+    "st-asym",
+    "st-test",
+    "st-int",
+    "st-multi",
+    "mm-lmm",
+    "mm-var"
+   ],
+   "alias": [
+    "part-mixed"
+   ]
+  },
+  {
+   "id": "part-prob",
+   "r": "IX",
+   "t": "Randomness in High Dimensions",
+   "s": "High-dimensional probability",
+   "intro": [
+    "Stochastic gradients, random projections, sketches and random features all replace an exact matrix computation by a random one. Whether that is safe depends on concentration: sums of many independent pieces are, with overwhelming probability, close to their mean. This part proves the scalar inequalities (Hoeffding, Bernstein, sub-Gaussian bounds), applies them to random vectors and matrices, and lifts them to sums of random matrices. The matrix version needs a genuinely deep fact, Lieb's concavity theorem, which we prove in full with the matrix calculus of the earlier parts. The part then computes the exact spectrum of large sample covariances, which explains the double descent curve, and closes with the functional inequalities for log-concave measures (Poincaré, log-Sobolev and isoperimetric inequalities) that later control how fast samplers converge."
+   ],
+   "modules": [
+    "conc",
+    "rmat",
+    "lieb",
+    "mcon",
+    "rmt-mp",
+    "lc"
+   ]
+  },
+  {
+   "id": "part-learn",
+   "r": "X",
+   "t": "Statistical Learning Theory",
+   "s": "Learning theory",
+   "intro": [
+    "This part asks why a model fitted to a sample works on new data. Generalization bounds come from concentration, Rademacher complexity, margins, PAC-Bayes arguments and algorithmic stability. Matrix concentration handles random designs and spectral estimation. Kernels, random features and the neural tangent kernel connect wide networks to linear models through linearization, the first idea of the course."
+   ],
+   "modules": [
+    "gen",
+    "lt-local",
+    "lt-margin",
+    "lt-stab",
+    "lt-online",
+    "lt-rd",
+    "kern"
+   ]
+  },
+  {
+   "id": "part-deep",
+   "r": "XI",
+   "t": "Theory of Deep Learning",
+   "s": "Deep learning theory",
+   "intro": [
+    "This part turns the course's tools on neural networks themselves. It derives backpropagation for the layers used in practice, including attention, then studies what happens at initialization, how linear networks learn and which solutions gradient descent selects, how curvature and step size interact, and when wide networks behave like kernel methods. Proved statements are separated from heuristics and from empirical observations. Flows and diffusion models follow in Part XIII, after Itô calculus."
+   ],
+   "modules": [
+    "dl-layers",
+    "dl-approx",
+    "dl-attn",
+    "dl-init",
+    "dl-linear",
+    "dl-curv",
+    "dl-ntk"
+   ]
+  },
+  {
+   "id": "part-eff",
+   "r": "XII",
+   "t": "The Effective Theory of Deep Networks",
+   "s": "Effective theory",
+   "intro": [
+    "Part XI analyzed networks one result at a time. This part follows a single program, the effective theory of Roberts and Yaida: compute the statistics of a wide network as an expansion in one over its width. At infinite width a network is a Gaussian process at initialization and a kernel machine after training. The first correction, controlled by the ratio of depth to width, brings interactions between neurons, fluctuations and the learning of features. The modules build these statistics layer by layer, tune the initialization to criticality, follow Bayesian inference and gradient descent from infinite to finite width, and end with the optimal aspect ratio and residual networks. Statements that hold only to first order in one over the width are labeled as such."
+   ],
+   "modules": [
+    "et-gauss",
+    "et-flow",
+    "et-crit",
+    "et-bayes",
+    "et-ntk",
+    "et-kern",
+    "et-rep"
+   ]
+  },
+  {
+   "id": "part-stoch",
+   "r": "XIII",
+   "t": "Stochastic Processes and Stochastic Calculus",
+   "s": "Stochastic calculus",
+   "intro": [
+    "Randomness that unfolds in time. This part builds the mathematics behind diffusion models, Langevin samplers and the diffusion picture of stochastic gradient descent: Markov chains, Poisson processes, Brownian motion and martingales, then the stochastic integral, Itô's formula and stochastic differential equations, then generators, the Fokker-Planck equation, Feynman-Kac, Girsanov's theorem and time reversal, then the rate at which diffusions and Markov chains reach equilibrium and the sampling algorithms built on them, with their cost in gradient evaluations. The applications to machine learning and to flows, score matching and diffusion models come next. The part ends with stochastic partial differential equations, where the unknown is a random function. Section 13 of the workbook in Appendix E has calculation exercises for this part."
+   ],
+   "modules": [
+    "sp-proc",
+    "sc-integral",
+    "sp-ito",
+    "sp-anal",
+    "sp-erg",
+    "sp-samp",
+    "sp-ml",
+    "dl-gen",
+    "sp-spde"
+   ]
+  },
+  {
+   "id": "part-front",
+   "r": "XIV",
+   "t": "Research Frontiers",
+   "s": "Research frontiers",
+   "intro": [
+    "Topics of current research in theoretical statistics and machine learning theory, first written in December 2026. They now begin with the topics that need only undergraduate calculations (step sizes, e-values, conformal prediction, calibration) and end with those that need the whole course (exact asymptotics, diffusion theory, sampling). Each module states its question, defines the objects, gives the main theorems with their assumptions and the idea of each proof, reports what changed in 2025 and 2026, and lists pitfalls, open problems and a reading list. <a class=\"ref\" href=\"#fr-map\">Module 72</a> explains how the part is organized, and <a class=\"ref\" href=\"#fr-synth\">Module 90</a> collects the proof techniques that recur. A result taken only from the abstract of a paper carries a label that says so."
+   ],
+   "modules": [
+    "fr-map",
+    "fr-step",
+    "rs-anytime",
+    "fr-eos",
+    "fr-eval",
+    "fr-conf",
+    "fr-calib",
+    "fr-bayes",
+    "fr-icl",
+    "fr-lang",
+    "fr-asym",
+    "fr-index",
+    "fr-gaps",
+    "fr-scaling",
+    "fr-diff",
+    "fr-sample",
+    "fr-slt",
+    "fr-ai",
+    "fr-other",
+    "fr-synth"
+   ]
+  }
+ ],
+ "titles": {
+  "lsp": [
+   "Spectral Theory at Work: Perturbation, Majorization, Graphs and Markov Chains",
+   "Spectral theory at work"
+  ]
+ }
+}

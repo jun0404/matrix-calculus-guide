@@ -1,0 +1,27 @@
+# sp-ml
+:for sp-ml-gen | Proof
+The forward process $dX=-\tfrac12X\,dt+dB$ has the drift $a(x)=-\tfrac12x$ and $\sigma=1$. By [[sp-anal-rev]] the process $X_{T-t}$ has the drift $-a(y)+\nabla\log p_{T-t}(y)=\tfrac12y+\nabla\log p_\tau(y)$ and unit noise. Started from $Y_0\sim p_T$, the stochastic equation has the law of this process, because the solution of an equation with Lipschitz coefficients is determined by its start and its noise ([[sp-ito-exist]]). So $Y_T$ has the law of $X_0$.
+
+By [[sp-anal-pf]] the equation $\dot x=-\tfrac12x-\tfrac12\nabla\log p_t(x)$, run forward from $x_0\sim p_0$, has the marginal $p_t$ at every time. Its flow is invertible, by uniqueness for ordinary differential equations ([[m9-o-picard]]). So running it backward from $p_T$ gives $p_0$ at the end. Backward in time means that the right side changes its sign.
+
+Starting from $N(0,I)$ and not from $p_T$ introduces an error. [[fr-diff-o-flow]] computes it for Gaussian data.
+:for sp-ml-path | Proof
+We begin with the simulated equation. Let $X_{n+1}=X_n+h\,f_\theta(X_n)+\sqrt h\,g_\theta(X_n)\,\xi_n$ for $n<N$ in one dimension, with a fixed start. Let $f,g$ be continuously differentiable in $(x,\theta)$ with bounded derivatives, and let $\ell$ have a bounded continuous derivative. (More dimensions change only the notation.)
+
+**The derivative along a path.** For fixed $\xi_1,\dots,\xi_N$ the value $X_N$ is a composition of continuously differentiable maps, and $D_n=\partial_\theta X_n$ satisfies $D_0=0$ and
+$$D_{n+1}=\big(1+h\,\partial_xf_\theta+\sqrt h\,\partial_xg_\theta\,\xi_n\big)D_n+h\,\partial_\theta f_\theta+\sqrt h\,\partial_\theta g_\theta\,\xi_n ,$$
+with all derivatives evaluated at $X_n$. If $K$ bounds the derivatives, then $\E D_{n+1}^2\le(1+Ch)\,\E D_n^2+Ch$ with $C$ depending on $K$ only, because $\xi_n$ is independent of $D_n$ and has mean 0. So $\E D_N^2\le e^{CNh}=e^{CT}$, uniformly in $\theta$ and in $h\le1$.
+
+**Exchange.** Let $H(\theta)=\ell'(X_N(\theta))\,D_N(\theta)$. For fixed noise $\ell(X_N(\theta+s))-\ell(X_N(\theta))=\int_0^sH(\theta+r)\,dr$. The bound on $\E D_N^2$ makes $|H|$ integrable over the noise and $r$, so Fubini gives
+$$\frac1s\Big(\E\,\ell(X_N(\theta+s))-\E\,\ell(X_N(\theta))\Big)=\frac1s\int_0^s\E H(\theta+r)\,dr .$$
+As $r\to0$, $H(\theta+r)\to H(\theta)$ for every noise, and these variables are uniformly integrable, because their second moments are bounded ([[mp-limits-ui-suff]]). So $\E H(\theta+r)\to\E H(\theta)$ by [[mp-limits-vitali]], and the right side tends to $\E H(\theta)$.
+
+**Continuous time.** Let $dX=f_\theta(X)\,dt+g_\theta(X)\,dB$ and let $D$ solve the linear equation
+$$dD=\big(\partial_xf_\theta(X)D+\partial_\theta f_\theta(X)\big)dt+\big(\partial_xg_\theta(X)D+\partial_\theta g_\theta(X)\big)dB,\qquad D_0=0 .$$
+Its coefficients are bounded functions of $X_t$, so it has a unique solution, with $\E D_t^2\le e^{Ct}$ ([[sp-ito-exist]]).
+
+*The scheme converges, with its derivative.* Let $X^h,D^h$ be the scheme with the increments of the same path $B$, constant between the grid points. By [[sp-ito-order]] $\E|X^h_t-X_t|^2\to0$. Subtract the equations of $D^h$ and $D$. With $\Delta_t=\E|D^h_t-D_t|^2$ the bounds on the derivatives give
+$$\Delta_t\le C\int_0^t\Delta_s\,ds+\eps_h,\qquad\eps_h=C\,\E\int_0^T\rho_h(s)\,(1+D_s^2)\,ds+Ch ,$$
+where $\rho_h(s)$ is the sum of the squared differences of the four coefficients at $X^h_s$ and at $X_s$. It is bounded, and it tends to 0 in probability because the coefficients are continuous. So $\eps_h\to0$ by dominated convergence, and $\Delta_t\to0$ by Grönwall's inequality. The same estimate, for two values of the parameter in the place of the scheme and the solution, shows that $X_T(\theta+r)\to X_T(\theta)$ and $D_T(\theta+r)\to D_T(\theta)$ in mean square as $r\to0$.
+
+*The derivative.* For the scheme $X^h_T(\theta+s)-X^h_T(\theta)=\int_0^sD^h_T(\theta+r)\,dr$. As $h\to0$ both sides converge in mean square, so the identity holds for the solution. By the continuity of $D_T$ in $\theta$, $\tfrac1s(X_T(\theta+s)-X_T(\theta))\to D_T(\theta)$ in mean square: $D_T$ is the derivative of the solution along the path. In the same way $\E\,\ell(X_T(\theta+s))-\E\,\ell(X_T(\theta))=\int_0^s\E[\ell'(X_T)D_T](\theta+r)\,dr$, and the integrand is continuous in $r$. Hence $\nabla_\theta\E\,\ell(X_T)=\E[\ell'(X_T)D_T]$.

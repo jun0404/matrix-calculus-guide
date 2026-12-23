@@ -1,0 +1,95 @@
+<<<<
+⟪V^{(\ell+1)}=C_W^2h(K^{(\ell)})+\chi_\parallel^2V^{(\ell)}+4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2.⟫
+<p>At criticality the normalized vertex grows like ⟦\nu(\gamma)\,\ell/n⟧, with ⟦\nu(\gamma)=(1-\gamma^2)\big((1-\gamma^2)\big(\tfrac{3A_4}{A_2^2}-1\big)+4\gamma^2\big)⟧ for scale-invariant activations.</p>
+====
+⟪\begin{aligned}V^{(\ell+1)}=\ &C_W^2h(K^{(\ell)})+\chi_\parallel^2V^{(\ell)}\\&+4\gamma^2\big(\chi_\parallel-\gamma^2\big)(K^{(\ell)})^2\\&+2C_W\chi_\parallel\sum_{k\ne0,2}t_k^{(\ell)}B_k^{(\ell)}.\end{aligned}⟫
+<p>Here ⟦h_k⟧ is the normalized Hermite polynomial of degree ⟦k⟧ (⟦\E h_k(u)^2=1⟧ for a standard normal ⟦u⟧), ⟦t_k^{(\ell)}=\langle\sigma(z)^2\,h_k(z/\sqrt{K^{(\ell)}})\rangle_{K^{(\ell)}}⟧, and the numbers ⟦B_k⟧ follow</p>
+⟪\begin{aligned}B_k^{(1)}&=0,\\B_k^{(\ell+1)}&=\rho_\ell^k\big(\chi_\parallel B_k^{(\ell)}+C_Wt_k^{(\ell)}\big),\\\rho_\ell&=\gamma\sqrt{K^{(\ell)}/K^{(\ell+1)}}.\end{aligned}⟫
+<p>The last term vanishes for ⟦\gamma=0⟧ and for linear networks. At criticality with a scale-invariant activation the normalized vertex grows like ⟦\nu(\gamma)\,\ell/n⟧, with</p>
+⟪\begin{aligned}\nu(\gamma)&=\nu_{\rm e}(\gamma)+\nu_{\rm o}(\gamma),\\\nu_{\rm e}&=(1-\gamma^2)\Big((1-\gamma^2)\Big(\frac{3A_4}{A_2^2}-1\Big)+4\gamma^2\Big),\\\nu_{\rm o}&=2(1-\gamma^2)^2\Big(\frac{a_+^2-a_-^2}{A_2}\Big)^2\sum_{m\ge1}q(\gamma^m),\end{aligned}⟫
+⟪q(\rho)=\frac1{2\pi}\Big((1+2\rho^2)\arcsin\rho+3\rho\sqrt{1-\rho^2}\Big).⟫
+<p class="uses">Correction: an earlier version of this theorem had only the part ⟦\nu_{\rm e}⟧ and left out the last term of the recursion. For a rectifier that term is as large as the others, and it changes the numbers of Example 62.10, Drills 62.31 and 62.32 and Problem 62.5. Simulations of the exact network law agree with the corrected formula.</p>
+>>>>
+<<<<
+<div class="label">Derivation at order 1/n</div>
+<p>For neurons ⟦i\ne j⟧ of layer ⟦\ell+1⟧, condition on layer ⟦\ell⟧:
+====
+<div class="label">Where the terms come from</div>
+<p>For neurons ⟦i\ne j⟧ of layer ⟦\ell+1⟧, condition on layer ⟦\ell⟧:
+>>>>
+<<<<
+The last is ⟦\frac1n\big(C_W^2h+C_W^2g'^2V^{(\ell)}\big)⟧ as in <a class="ref" href="#et-flow-recur">Theorem 57.8</a>. In the middle term, ⟦\hat G=C_b+\frac{C_W}n\sum_k\sigma_k^2⟧. The ⟦n-1⟧ terms with ⟦k\ne i⟧ contribute ⟦C_Wg'\,V^{(\ell)}/n⟧ by the same expansion, and the term
+====
+The last contains ⟦\frac1n\big(C_W^2h+C_W^2g'^2V^{(\ell)}\big)⟧ as in <a class="ref" href="#et-flow-recur">Theorem 57.8</a>. In the middle term, ⟦\hat G=C_b+\frac{C_W}n\sum_k\sigma_k^2⟧. The ⟦n-1⟧ terms with ⟦k\ne i⟧ contribute ⟦C_Wg'\,V^{(\ell)}/n⟧ by the same expansion, and the term
+>>>>
+<<<<
+Adding up and using ⟦C_Wg'=\chi_\parallel-\gamma^2⟧ gives ⟦\frac1n⟧ times the stated right side. At criticality for a scale-invariant activation, ⟦\chi_\parallel=1⟧ and ⟦C_W^2h=(1-\gamma^2)^2\big(\frac{3A_4}{A_2^2}-1\big)K^2⟧, so each layer adds ⟦\nu(\gamma)K^2⟧.</p>
+====
+Adding up and using ⟦C_Wg'=\chi_\parallel-\gamma^2⟧ gives the first three terms of the stated right side. At criticality for a scale-invariant activation, ⟦\chi_\parallel=1⟧ and ⟦C_W^2h=(1-\gamma^2)^2\big(\frac{3A_4}{A_2^2}-1\big)K^2⟧, so they add ⟦\nu_{\rm e}(\gamma)K^2⟧ per layer.</p>
+<p>These expansions treat the neurons of layer ⟦\ell⟧ as Gaussian variables with a common random variance. In a residual network this is not exact. A large ⟦\sigma(z_j)^2⟧ raises ⟦\hat G⟧ for all neurons, and ⟦\gamma z_j⟧ stays in neuron ⟦j⟧. So for a rectifier the sign of ⟦z_j⟧ in one layer is correlated with the size of all neurons in the next. The numbers ⟦B_k⟧ measure this memory. The proof below keeps track of it.</p>
+>>>>
+<<<<
+<p>For the ⟦\tanh⟧ class the same analysis gives ⟦\nu(\gamma)=\frac23(1-\gamma^4)⟧. In both classes ⟦\nu(\gamma)⟧ decreases to zero as ⟦\gamma^2\to1⟧, so the optimal aspect ratio
+====
+<p>For the ⟦\tanh⟧ class the same analysis gives ⟦\nu(\gamma)=\frac23(1-\gamma^4)⟧: there ⟦\sigma^2-\sigma_1^2z^2⟧ is of higher order in ⟦K⟧, and the memory term is negligible. In both classes ⟦\nu(\gamma)⟧ tends to zero as ⟦\gamma^2\to1⟧, so the optimal aspect ratio
+>>>>
+<<<<
+Read the other way, for a given aspect ratio below ⟦r^\star(0)⟧ the best ⟦\gamma⟧ is zero, and residual connections only help networks deeper than the plain optimum.</p>
+====
+Read the other way, for the ⟦\tanh⟧ class and a given aspect ratio below ⟦r^\star(0)⟧ the best ⟦\gamma⟧ is zero, and residual connections only help networks deeper than the plain optimum. For the rectifier there is one more effect: ⟦\nu(\gamma)⟧ first rises from ⟦5⟧ to ⟦6.5⟧ near ⟦\gamma=0.45⟧, and it is below its plain value only for ⟦\gamma^2>0.56⟧. Weak residual connections make the fluctuations grow faster.</p>
+>>>>
+<<<<
+<p>For the rectifier, ⟦\nu(\gamma)=(1-\gamma^2)(5-\gamma^2)⟧ and ⟦C_W=2(1-\gamma^2)⟧. With ⟦\gamma^2=0.5⟧: ⟦\nu=2.25⟧ and ⟦C_W=1⟧, so ⟦r^\star⟧ is ⟦5/2.25=2.2⟧ times the plain value. With ⟦\gamma^2=0.9⟧: ⟦\nu=0.41⟧, a factor 12. With ⟦\gamma^2=0.99⟧: ⟦\nu=0.040⟧, a factor 125. For ten outputs and width 1000, the last case moves the optimal depth from 16 to about 2000 layers.</p>
+====
+<p>For the rectifier, ⟦\nu(\gamma)=(1-\gamma^2)(5-\gamma^2)+8(1-\gamma^2)^2\sum_{m\ge1}q(\gamma^m)⟧ and ⟦C_W=2(1-\gamma^2)⟧. With ⟦\gamma^2=0.5⟧: ⟦\nu=2.25+3.19=5.44⟧ and ⟦C_W=1⟧, so ⟦r^\star⟧ is ⟦5/5.44=0.92⟧ times the plain value, no gain. With ⟦\gamma^2=0.9⟧: ⟦\nu=0.41+0.99=1.40⟧, a factor 3.6. With ⟦\gamma^2=0.99⟧: ⟦\nu=0.040+0.107=0.147⟧, a factor 34. For ten outputs and width 1000, the last case moves the optimal depth from 16 to about 540 layers. As ⟦\gamma^2\to1⟧, ⟦\nu(\gamma)\approx14.8\,(1-\gamma^2)⟧.</p>
+>>>>
+<<<<
+<p>For ⟦\gamma^2=0.75⟧, compute ⟦\nu(\gamma)=(1-\gamma^2)(5-\gamma^2)⟧ and ⟦C_W=2(1-\gamma^2)⟧.</p>
+====
+<p>For ⟦\gamma^2=0.75⟧, compute the first part ⟦\nu_{\rm e}(\gamma)=(1-\gamma^2)(5-\gamma^2)⟧ of ⟦\nu(\gamma)⟧ and ⟦C_W=2(1-\gamma^2)⟧.</p>
+>>>>
+<<<<
+⟦\nu\approx1.06⟧, ⟦C_W=0.5⟧.
+====
+⟦\nu_{\rm e}\approx1.06⟧, ⟦C_W=0.5⟧.
+>>>>
+<<<<
+<p>By what factor does ⟦r^\star⟧ grow relative to the plain rectifier?</p>
+====
+<p>The second part is ⟦\nu_{\rm o}=2.16⟧ at ⟦\gamma^2=0.75⟧. By what factor does ⟦r^\star⟧ grow relative to the plain rectifier?</p>
+>>>>
+<<<<
+About ⟦4.7⟧.
+====
+⟦\nu=1.06+2.16=3.22⟧, so about ⟦1.55⟧.
+>>>>
+<<<<
+: the residual network has a smaller ⟦\nu⟧ and so tolerates more depth.</p>
+====
+: with ⟦\gamma^2⟧ close to one the residual network has a smaller ⟦\nu⟧ and so tolerates more depth.</p>
+>>>>
+<<<<
+<li>⟦\nu(\gamma)=(1-\gamma^2)\big((1-\gamma^2)\nu+4\gamma^2\big)⟧. Rectifier: ⟦(1-\gamma^2)(5-\gamma^2)⟧ (
+====
+<li>⟦\nu(\gamma)=\nu_{\rm e}(\gamma)+\nu_{\rm o}(\gamma)⟧ with ⟦\nu_{\rm e}=(1-\gamma^2)\big((1-\gamma^2)\nu+4\gamma^2\big)⟧ and a memory part ⟦\nu_{\rm o}⟧ that is zero for linear networks. Rectifier: ⟦\nu_{\rm e}=(1-\gamma^2)(5-\gamma^2)⟧, and ⟦\nu(\gamma)\approx14.8\,(1-\gamma^2)⟧ as ⟦\gamma^2\to1⟧ (
+>>>>
+<<<<
+"Skip connections lower ⟦\nu⟧, so the same ⟦L/n⟧ buys more layers."
+====
+"Strong skip connections (⟦\gamma^2⟧ near one) lower ⟦\nu⟧, so the same width buys more layers."
+>>>>
+<<<<
+for criticality, reduce ⟦\nu⟧ to ⟦\nu(\gamma)⟧ and raise ⟦r^\star⟧.</li>
+====
+for criticality, and change ⟦\nu⟧ to ⟦\nu(\gamma)⟧. For ⟦\gamma^2⟧ close to one this raises ⟦r^\star⟧.</li>
+>>>>
+<<<<
+⟦\nu(\gamma)=0.25\,(0.25\cdot4.556+3)=0.25\cdot4.139=1.035⟧. The plain value is ⟦4.556⟧, so ⟦r^\star⟧ grows by ⟦4.556/1.035=4.4⟧.</p>
+====
+⟦\nu_{\rm e}(\gamma)=0.25\,(0.25\cdot4.556+3)=0.25\cdot4.139=1.035⟧. For the second part, ⟦\big(\frac{a_+^2-a_-^2}{A_2}\big)^2=\big(\frac{0.96}{0.52}\big)^2=3.41⟧ and ⟦\sum_{m\ge1}q(\gamma^m)=4.318⟧ for ⟦\gamma=0.866⟧ (sum the series numerically), so ⟦\nu_{\rm o}(\gamma)=2\cdot0.0625\cdot3.41\cdot4.318=1.840⟧ and ⟦\nu(\gamma)=2.874⟧. The plain value is ⟦4.556⟧, so ⟦r^\star⟧ grows by ⟦4.556/2.874=1.6⟧.</p>
+>>>>
+<<<<
+and higher moments of ⟦\delta⟧ of order ⟦v^2⟧.
+====
+⟦|\delta|\le\frac18⟧, and third and fourth moments of ⟦\delta⟧ of order ⟦v^2⟧.
+>>>>

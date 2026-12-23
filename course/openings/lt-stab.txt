@@ -1,0 +1,20 @@
+# lt-stab 44.0
+heading: The objects of this module: algorithms as maps, exchangeable samples, nonexpansive maps
+A learning algorithm is a function from data sets to predictors. If changing one example changes the output only a little, the training error cannot be far from the test error. The objects are the map, the change of one example, and the maps that do not enlarge distances.
+:def alg | Learning algorithm, replacement
+A **learning algorithm** is a map $A:\mathcal Z^n\to\Theta$, $S=(z_1,\dots,z_n)\mapsto A(S)$, possibly with extra randomness. For an independent copy $S'=(z_1',\dots,z_n')$ let $S^{(i)}$ be $S$ with $z_i$ replaced by $z_i'$. The **generalization gap** is $R(A(S))-\hat R_S(A(S))$.
+:lem ghost | The gap as an effect of one replacement
+If $z_1,\dots,z_n,z_1',\dots,z_n'$ are i.i.d. and the losses are integrable, then
+$$\E\big[R(A(S))-\hat R_S(A(S))\big]=\frac1n\sum_{i=1}^n\E\big[\ell(A(S^{(i)}),z_i)-\ell(A(S),z_i)\big].$$
+:proof
+$\E\hat R_S(A(S))=\tfrac1n\sum_i\E\ell(A(S),z_i)$. The point $z_i'$ is independent of $S$, so $\E R(A(S))=\E\ell(A(S),z_i')$. The pair $(S,z_i')$ and the pair $(S^{(i)},z_i)$ have the same law, because exchanging $z_i$ and $z_i'$ does not change the joint law of i.i.d. variables. So $\E\ell(A(S),z_i')=\E\ell(A(S^{(i)}),z_i)$. Average over $i$.
+:text
+On the right the same test point $z_i$ is used with two outputs: one that has not seen it and one that has.
+:def nonexp | Nonexpansive map, contraction
+A map $T:\R^d\to\R^d$ is **$\rho$-expansive** if $\norm{T(u)-T(v)}\le\rho\norm{u-v}$ for all $u,v$. It is **nonexpansive** if $\rho\le1$ and a **contraction** if $\rho<1$.
+:prop run | Two runs that differ in one step
+Let $u_{t+1}=T_t(u_t)$ and $v_{t+1}=T_t'(v_t)$ with $u_0=v_0$, all maps $\rho$-expansive with $\rho\le1$. If $T_t=T_t'$ for all $t$ except $t=s$, and $\norm{T_s(v_s)-T_s'(v_s)}\le c$, then $\norm{u_t-v_t}\le c\rho^{t-s-1}$ for $t>s$.
+:proof
+$u_s=v_s$, so $\norm{u_{s+1}-v_{s+1}}=\norm{T_s(v_s)-T_s'(v_s)}\le c$. Every later step multiplies the distance by at most $\rho$.
+:check An algorithm ignores the data and always returns $\theta_0$. What is its expected generalization gap? Is it a good algorithm?
+:answer The gap is 0, since $A(S^{(i)})=A(S)$. Its risk can be as bad as we like. Stability controls the gap, not the training error.

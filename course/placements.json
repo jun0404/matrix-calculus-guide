@@ -1,0 +1,2001 @@
+{
+"m0-colrow~rmk1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm1~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~prose2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm2~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~ex1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm3~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~ex2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow-dr6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 1. What does a vector next to a matrix do?",
+"group": "01"
+},
+"m0-colrow~thm4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm4~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~ex3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm5~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~ex4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~warn1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-product-dr3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr8": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr9": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr10": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr11": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr12": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-product-dr4": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr13": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr14": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr15": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr16": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow-dr17": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 2. Where do the columns and rows of a product come from?",
+"group": "01"
+},
+"m0-colrow~thm6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~thm6~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~ex5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~prose1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product~rmk1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product~ex1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr20": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr18": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-product-dr5": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr19": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr32": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr21": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr33": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow-dr22": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
+"group": "01"
+},
+"m0-colrow~thm7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~thm7~proof": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~ex6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~ex7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow~rmk3": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~rmk2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~ex2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~prose2": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~table1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr23": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr24": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr25": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr28": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr26": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr27": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr29": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr30": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr31": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr6": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product-dr7": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-colrow-dr34": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"m0-product~study1": {
+"module": "tk-products",
+"module_label": "Module T1",
+"session": "Session 4. How do you read one entry of a long product?",
+"group": "01"
+},
+"thm-scalar-transpose": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-scalar-transpose~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra~prose1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-cyclic": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"thm-cyclic~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra~warn1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr3": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr4": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr5": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-product-dr11": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"m0-algebra-dr6": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"prob-cyclic-counter": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 1. When may factors change places?",
+"group": "01"
+},
+"def-frob": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-ex-small": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra~qc1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"thm-move": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"thm-move~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"cor-scalar-ip": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"cor-scalar-ip~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra~rmk1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr7": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-algebra-dr8": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"m0-p2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 2. What is the inner product of two matrices?",
+"group": "01"
+},
+"def-hadamard": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-i7": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-i7~proof": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-algebra~prose2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-algebra-dr10": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-c2": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-algebra~study1": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 3. What does multiplying entry by entry do?",
+"group": "01"
+},
+"m0-c4": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 4. Which parts of a matrix stand at a right angle?",
+"group": "01"
+},
+"m0-p6": {
+"module": "tk-trace",
+"module_label": "Module T2",
+"session": "Session 4. Which parts of a matrix stand at a right angle?",
+"group": "01"
+},
+"m0-colrow~prose3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~table1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~ex8": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-ex-moment": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01",
+"note": "first part placed, second part (#m0-ex-moment-b) planned: which comes after expectation and covariance have been taught"
+},
+"m0-colrow-dr35": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr36": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr37": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr38": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr39": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr40": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr41": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr42": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow-dr43": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-algebra-dr11": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-c1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 1. What do the two products of a data table contain?",
+"group": "01"
+},
+"m0-colrow~rmk2": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product~rmk3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product~ex3": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr44": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr45": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr46": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr47": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr48": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr49": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr50": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-product-dr8": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 2. What do the products with a vector say about a fit?",
+"group": "01"
+},
+"m0-colrow-dr52": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr53": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr54": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr55": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr56": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr57": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr58": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr59": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr60": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr61": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr63": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow-dr64": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow~study1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-colrow~note1": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 3. Which matrix product is hiding in this sum?",
+"group": "01"
+},
+"m0-p-center": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 4. Is subtracting the mean a matrix multiplication?",
+"group": "01"
+},
+"m0-product-dr10": {
+"module": "tk-data",
+"module_label": "Module T3",
+"session": "Session 4. Is subtracting the mean a matrix multiplication?",
+"group": "01"
+},
+"m0-colrow-dr62": {
+"module": "br-rank",
+"module_label": "Module B2",
+"session": "Session 2. When is a list of vectors redundant?",
+"group": "01"
+},
+"m0-product-dr9": {
+"module": "br-rank",
+"module_label": "Module B2",
+"session": "Session 4. What does a product do to the rank?",
+"group": "01"
+},
+"ls-ols-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr7": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"m0-p-risk": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 1. What is the best fit when no exact fit exists?",
+"group": "02"
+},
+"ls-ols-dr4": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 2. What does the hat matrix do?",
+"group": "02"
+},
+"ls-ols-dr5": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 2. What does the hat matrix do?",
+"group": "02"
+},
+"ls-dd-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr7": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-dd-dr6": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent?",
+"group": "02"
+},
+"ls-ridge-dr1": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 4. What does a penalty change?",
+"group": "02"
+},
+"ls-ridge-dr3": {
+"module": "la-ls",
+"module_label": "Module L2",
+"session": "Session 4. What does a penalty change?",
+"group": "02"
+},
+"lsp-map~prose1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~rmk5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~figure1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~table1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Orientation. A map of the spectral modules",
+"group": "02"
+},
+"lsp-map~study1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-map-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-map-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-var-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 1. Does every symmetric matrix have an eigenvector?",
+"group": "02"
+},
+"lsp-ex-spec2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-normal-dr8": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-map-dr4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-var-dr3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 2. How does a symmetric matrix act on space?",
+"group": "02"
+},
+"lsp-var~prose1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-rayleigh": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-rayleigh~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-normal~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-normal~ex2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-normal~ex3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-normal-dr5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-var-dr8": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-map-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-p-rq": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-c1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 3. What does the spectral decomposition compute?",
+"group": "02"
+},
+"lsp-thm-cf": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-cf~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-ex-cf3": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex4": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~rmk2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-weyl": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-weyl~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~qc1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~rmk1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-interlace": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-thm-interlace~proof": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-ex-interlace": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~ex6": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr2": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr7": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr5": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var-dr6": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-var~study1": {
+"module": "la-sym",
+"module_label": "Module L3",
+"session": "Session 4. Which subspace forces which eigenvalue?",
+"group": "02"
+},
+"lsp-p1": {
+"module": "la-det",
+"module_label": "Module L4",
+"session": "Session 4. Which polynomial has the eigenvalues as its roots?",
+"group": "02"
+},
+"lsp-def-eig": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-ex-eig2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-sim": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-sim~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr3": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr4": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr6": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-eig-dr8": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-map-dr8": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers?",
+"group": "02"
+},
+"lsp-thm-schur": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-thm-schur~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-ex-schur2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-cor-poly": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-cor-poly~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-ex-nil": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig~qc1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig-dr5": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig-dr7": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 3. Can every matrix be made triangular?",
+"group": "02"
+},
+"lsp-eig~study1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-def-normal": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-thm-spectral": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-thm-spectral~proof": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal~qc1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal-dr2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal-dr6": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-p-eig2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-p2": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-normal~study1": {
+"module": "la-schur",
+"module_label": "Module L5",
+"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"group": "02"
+},
+"lsp-svd~prose1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svd": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svd~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-ex-svd2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-svd-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-map-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-p-svd1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 1. Does every matrix only stretch, in the right coordinates?",
+"group": "02"
+},
+"lsp-thm-svdcons": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-thm-svdcons~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd~prose2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd~qc1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-ex-datasvd": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd-dr6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-svd-dr7": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-p5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 2. What does the SVD say about a matrix?",
+"group": "02"
+},
+"lsp-thm-ey": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-thm-ey~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~rmk1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-ex-lowrank": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~rmk2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~ex4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd~ex5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd~ex6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-svd-dr8": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-map-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-p6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 3. Which matrix of lower rank is closest?",
+"group": "02"
+},
+"lsp-svd~study1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-kyfan": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-kyfan~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-fan": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-thm-fan~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-cor-hw": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-cor-hw~proof": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~prose4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~qc1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~rmk1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~ex1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~ex2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr2": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr4": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr5": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr6": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace-dr7": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-p3": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-trace~study1": {
+"module": "la-svd",
+"module_label": "Module L6",
+"session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"thm-dct": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
+"thm-dct~proof": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
+"m11-p8": {
+"module": "mp-limits",
+"module_label": "Module M4",
+"session": "Session 4. When may a derivative go inside an expectation?",
+"group": "05"
+},
+"sp-ito-why~prose1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-why-dr1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-why-dr4": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 1. Which endpoint may we use?",
+"group": "09"
+},
+"sp-ito-integral-dr1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-integral-dr8": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-p-iso": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 2. Why is the isometry true?",
+"group": "09"
+},
+"sp-ito-ito": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-itoprop": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-itoprop~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral~qc1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wiener": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wiener~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-wnum": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr4": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr5": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr3": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-integral-dr6": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 3. Why does the choice of approximation disappear?",
+"group": "09"
+},
+"sp-ito-two": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-two~proof": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why~prose2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-twonum": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr2": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr5": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr3": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr7": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-integral-dr7": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why-dr6": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-why~study1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+},
+"sp-ito-integral~study1": {
+"module": "sc-integral",
+"module_label": "Module S4",
+"session": "Session 4. Where does the correction come from?",
+"group": "09"
+}
+}

@@ -1,0 +1,24 @@
+# mm-lmm 63.0
+heading: The objects of this module: groups, hierarchical models, exchangeable covariance
+Measurements on the same person resemble each other. A model must say how much. This section defines the hierarchical description and computes the covariance matrix that it implies, which is the only place where grouping enters the calculations.
+:def hier | Hierarchical model
+Let the observations be grouped: $y_{ij}$ is observation $j$ of group $i$. A **hierarchical model** first draws a **random effect** $b_i$ for every group, independently, and then draws the $y_{ij}$ given $b_i$. Effects shared by all groups are **fixed effects**.
+:prop totcov | Law of total covariance
+For random vectors $Y$ in $L^2$ and any information $\mathcal G$, $\Cov(Y)=\E\,\Cov(Y\mid\mathcal G)+\Cov(\E[Y\mid\mathcal G])$.
+:proof
+Apply [[mp-cond-totvar]], which holds for every $\mathcal G$ in place of $\sigma(X)$, to $u^TY$ for each fixed $u$. Two symmetric matrices with the same quadratic form are equal.
+:def icc | Exchangeable covariance, intraclass correlation
+For $n$ observations of one group with $\Cov(y_{ij}\mid b_i)$ equal to $\sigma^2I$ and a mean that contains $b_i$ with variance $\tau^2$, the covariance is $V=\sigma^2I+\tau^2\mathbf 1\mathbf 1^T$. The **intraclass correlation** is $\rho=\frac{\tau^2}{\tau^2+\sigma^2}$, the correlation of two observations of the same group.
+:prop exch | Inverse, eigenvalues and determinant
+$V=\sigma^2I_n+\tau^2\mathbf 1\mathbf 1^T$ has the eigenvalue $\sigma^2+n\tau^2$ for $\mathbf 1$ and $\sigma^2$ on its orthogonal complement. So
+$$V^{-1}=\frac1{\sigma^2}\Big(I-\frac{\tau^2}{\sigma^2+n\tau^2}\mathbf 1\mathbf 1^T\Big),\qquad\det V=\sigma^{2(n-1)}(\sigma^2+n\tau^2).$$
+:proof
+$V\mathbf 1=(\sigma^2+n\tau^2)\mathbf 1$, and $Vv=\sigma^2v$ for $v\perp\mathbf 1$. The matrix given as inverse has the eigenvalue $\frac1{\sigma^2}\big(1-\frac{n\tau^2}{\sigma^2+n\tau^2}\big)=\frac1{\sigma^2+n\tau^2}$ on $\mathbf 1$ and $\frac1{\sigma^2}$ on the complement.
+:cor effn | The variance of a group mean
+$\Var(\bar y_i)=\tau^2+\frac{\sigma^2}n=\frac{\sigma^2+\tau^2}n\big(1+(n-1)\rho\big)$. More observations in the same group cannot reduce it below $\tau^2$.
+:proof
+$\Var(\tfrac1n\mathbf 1^Ty_i)=\tfrac1{n^2}\mathbf 1^TV\mathbf 1=\frac{\sigma^2+n\tau^2}n$. The second form is algebra.
+:ex size | Ten patients with ten visits each
+With $\rho=0.5$ and $n=10$ visits the factor $1+(n-1)\rho$ is $5.5$. The 100 measurements carry as much information about the overall mean as $100/5.5\approx18$ independent ones.
+:check For which $\rho$ are 100 measurements worth 100 independent ones, and for which only 10?
+:answer $\rho=0$ and $\rho=1$.

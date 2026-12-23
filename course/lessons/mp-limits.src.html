@@ -1,0 +1,247 @@
+@@id mp-limits
+@@src New module of the measure and probability sequence (M4). It leads into Module 19 and takes over its Theorem 19.6 and Problem 19.8.
+@@block
+<p class="lead">Machine learning swaps limits and averages all the time: the gradient of an expected loss is computed as the expectation of a gradient, and a limit of sample averages is treated as the average of a limit. Sometimes the swap gives a wrong number. This module finds out exactly when it is allowed. It starts from one picture, a spike that gets taller and thinner, proves the three theorems that govern every such swap, and ends with the rule for differentiating an expectation, tested on a case where it works and a case where it fails.</p>
+<div class="box goal"><div class="label">In this module</div>
+<ul>
+<li>Compute both sides of "limit of integrals" and "integral of the limit" and see that they can differ.</li>
+<li>Prove Fatou's lemma from monotone convergence, and the dominated convergence theorem from Fatou's lemma used twice.</li>
+<li>Decide whether a family of random variables is uniformly integrable, and use that to pass to a limit under an expectation.</li>
+<li>Check a formula of the form "derivative of an expectation equals expectation of the derivative" by looking at the actual difference quotients.</li>
+</ul>
+</div>
+<div class="box note" id="mp-limits-plan"><div class="label">Four sessions, their order and what they need</div>
+<p><strong>Setting.</strong> ⟦(\Omega,\mathcal F,\mu)⟧ is a measure space, all functions are measurable, and "almost everywhere" means outside a set of measure zero. When ⟦\mu=P⟧ is a probability we write ⟦\E⟧ for the integral and say "almost surely". The running example is the interval ⟦(0,1)⟧ with Lebesgue measure, which is a probability space.</p>
+<p><strong>From earlier modules:</strong> the lower and upper limits ⟦\liminf⟧ and ⟦\limsup⟧ of a sequence of numbers (<a class="ref" href="#br-seq-def-limsup">Definition B4.10</a>), the integral of a nonnegative function and its linearity (<a class="ref" href="#mp-integral-nonneg">Definition M3.5</a>, <a class="ref" href="#mp-integral-linear">Theorem M3.7</a>), and the <strong>monotone convergence theorem</strong> (<a class="ref" href="#mp-integral-mct">Theorem M3.6</a>): if ⟦0\le g_1\le g_2\le\dots⟧ and ⟦g_k\to g⟧ pointwise, then ⟦\int g_k\,d\mu\to\int g\,d\mu⟧.</p>
+<div class="tablewrap"><table>
+<tr><th>Session</th><th>Question</th><th>Items, in order</th><th>Estimated time</th></tr>
+<tr><td>1</td><td>Which inequality between the two sides always holds?</td><td>Lemma M4.1, Problems M4.1, M4.2</td><td>60 minutes</td></tr>
+<tr><td>2</td><td>What stops the spike?</td><td>Theorem M4.2, Problems M4.3, M4.4</td><td>65 minutes</td></tr>
+<tr><td>3</td><td>What is the weakest condition that stops it?</td><td>Definition M4.3, Proposition M4.4, Theorem M4.5, Problems M4.5, M4.6</td><td>65 minutes</td></tr>
+<tr><td>4</td><td>When may a derivative go inside an expectation?</td><td>Theorem M4.6, Theorem 19.6, Problem M4.7, Problem 19.8, Problem M4.8</td><td>70 minutes</td></tr>
+</table></div>
+<p><strong>Why this order.</strong> Each theorem is proved from the one before: monotone convergence gives Fatou, Fatou gives dominated convergence, and dominated convergence gives the rule for derivatives. Theorem 19.6 and Problem 19.8 come from Module 19, where the theorem was used before dominated convergence had been taught. Problem 19.6 stays with the estimators of that module, which the next module of the sequence rebuilds. The times are editorial estimates, not measurements.</p>
+</div>
+
+@@block i=mp-limits-s1
+@@title Session 1. Which inequality always holds?
+<h3 id="mp-limits-s1">Session 1. Which inequality always holds?</h3>
+<p class="uses">Session plan, 60 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 20, correction 5.</p>
+<p><strong>A question to answer first.</strong> On ⟦(0,1)⟧ define two sequences of functions,</p>
+⟪g_n=\mathbf 1_{(0,1/n)},\qquad f_n=n\,g_n=n\,\mathbf 1_{(0,1/n)}.⟫
+<p>Here ⟦\mathbf 1_A⟧ is 1 on the set ⟦A⟧ and 0 elsewhere. Fix a point ⟦x\in(0,1)⟧. As soon as ⟦1/n\le x⟧, both ⟦g_n(x)⟧ and ⟦f_n(x)⟧ are 0. So both sequences tend to the zero function at every point. Predict: do ⟦\int_0^1g_n\,dx⟧ and ⟦\int_0^1f_n\,dx⟧ both tend to 0?</p>
+<p><strong>The computation.</strong> ⟦\int_0^1g_n\,dx=\tfrac1n\to0⟧. But ⟦\int_0^1f_n\,dx=n\cdot\tfrac1n=1⟧ for every ⟦n⟧. For ⟦f_n⟧ the limit of the integrals is 1 and the integral of the limit is 0. The area did not disappear gradually. It sits in a spike of height ⟦n⟧ on an interval of length ⟦1/n⟧, and no single point stays inside the spike.</p>
+<p><strong>What can still be said.</strong> In the example the integral of the limit is <em>smaller</em> than the limit of the integrals. Area can be lost in the limit. Fatou's lemma says that for functions that are not negative it can never be gained. Because a sequence of integrals need not converge, the statement uses the lower limit: ⟦\liminf_na_n=\lim_{k\to\infty}\inf_{n\ge k}a_n⟧, the smallest value that the sequence keeps coming back to.</p>
+<div class="box thm" id="mp-limits-fatou"><div class="label">Lemma M4.1 <span class="bname">(Fatou's lemma)</span></div>
+<p>If ⟦f_n\ge0⟧ for all ⟦n⟧, then</p>
+⟪\int\liminf_{n\to\infty}f_n\,d\mu\ \le\ \liminf_{n\to\infty}\int f_n\,d\mu.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The idea is to replace the sequence by an increasing one, for which monotone convergence applies.</p>
+<ol>
+<li><strong>An increasing sequence below the tail.</strong> Put ⟦g_k=\inf_{n\ge k}f_n⟧. Then ⟦g_k\ge0⟧, the sequence ⟦g_k⟧ increases with ⟦k⟧, because the infimum is taken over fewer functions, and ⟦g_k\to\liminf_nf_n⟧ pointwise, by the definition of the lower limit.</li>
+<li><strong>Monotone convergence.</strong> ⟦\int\liminf_nf_n\,d\mu=\lim_k\int g_k\,d\mu⟧.</li>
+<li><strong>Compare with the integrals.</strong> For every ⟦n\ge k⟧ we have ⟦g_k\le f_n⟧, so ⟦\int g_k\,d\mu\le\int f_n\,d\mu⟧. Taking the infimum over ⟦n\ge k⟧: ⟦\int g_k\,d\mu\le\inf_{n\ge k}\int f_n\,d\mu⟧.</li>
+<li><strong>Let ⟦k\to\infty⟧.</strong> The left side tends to ⟦\int\liminf_nf_n\,d\mu⟧ by step 2. The right side tends to ⟦\liminf_n\int f_n\,d\mu⟧ by definition.</li>
+</ol>
+<p>The assumption ⟦f_n\ge0⟧ is used in step 2, where monotone convergence needs functions that are not negative. <span class="qed">∎</span></p>
+</div>
+<p><strong>What fails without the sign condition.</strong> Take ⟦-f_n=-n\,\mathbf 1_{(0,1/n)}⟧. The pointwise limit is 0, with integral 0, but every integral equals ⟦-1⟧. Now the integral of the limit is larger, and the inequality of the lemma is false. A negative spike can carry area away in the other direction.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> For ⟦f_n=n\,\mathbf 1_{(0,1/n)}⟧ write the two sides of Fatou's lemma as numbers. Is the inequality strict?</p>
+<details class="ans"><summary>Answer</summary><div><p>Left: ⟦\int\liminf f_n=\int0=0⟧. Right: ⟦\liminf\int f_n=1⟧. So ⟦0\lt1⟧, strict. The difference is the area that escaped in the spike.</p></div></details></div>
+<h4 class="drillh" id="mp-limits-s1-practice">Independent practice, about 20 minutes</h4>
+<div class="box exer" id="mp-limits-n1"><div class="label">Problem M4.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Three ways for area to escape)</span></div>
+<p class="uses">Skill: computing both sides of Fatou's lemma. About 8 minutes.</p>
+<p>For each sequence on the real line with Lebesgue measure, find the pointwise lower limit, its integral, and ⟦\liminf_n\int f_n⟧. (a) ⟦f_n=\mathbf 1_{(n,n+1)}⟧. (b) ⟦f_n=\tfrac1n\mathbf 1_{(0,n)}⟧. (c) ⟦f_n=\mathbf 1_{(0,1/2)}⟧ for even ⟦n⟧ and ⟦f_n=\mathbf 1_{(1/2,1)}⟧ for odd ⟦n⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>Fix a point ⟦x⟧ and ask for which ⟦n⟧ the value ⟦f_n(x)⟧ is not zero.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> A fixed ⟦x⟧ lies in ⟦(n,n+1)⟧ for at most one ⟦n⟧, so ⟦f_n(x)\to0⟧. Integral of the limit: 0. Each ⟦\int f_n=1⟧. The area slides away to infinity.</p>
+<p><strong>(b)</strong> ⟦0\le f_n\le\tfrac1n\to0⟧ everywhere. Integral of the limit: 0. Each ⟦\int f_n=\tfrac1n\cdot n=1⟧. The area spreads out flat.</p>
+<p><strong>(c)</strong> Every point of ⟦(0,1)⟧ has ⟦f_n(x)=0⟧ for infinitely many ⟦n⟧, so the lower limit is 0 everywhere, with integral 0. Each ⟦\int f_n=\tfrac12⟧, so the right side is ⟦\tfrac12⟧. Here the sequence has no pointwise limit at all, and Fatou's lemma still applies.</p>
+<p><strong>What to remember.</strong> A spike, a slide and a spread are the three standard ways in which area is lost. In all three the inequality is strict and points the same way.</p>
+</div></details>
+</div>
+<div class="box exer" id="mp-limits-n2"><div class="label">Problem M4.2 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Fatou's lemma with a lower bound, and its mirror image)</span></div>
+<p class="uses">Skill: adapting a lemma by shifting the functions. About 12 minutes.</p>
+<p>Let ⟦g\ge0⟧ with ⟦\int g\,d\mu\lt\infty⟧. (a) If ⟦f_n\ge-g⟧ for all ⟦n⟧, show ⟦\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu⟧. (b) If ⟦f_n\le g⟧ for all ⟦n⟧, show ⟦\limsup\int f_n\,d\mu\le\int\limsup f_n\,d\mu⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a) apply the lemma to ⟦f_n+g⟧, which is not negative.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) apply the lemma to ⟦g-f_n⟧ and use ⟦\liminf(-a_n)=-\limsup a_n⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> ⟦f_n+g\ge0⟧, and ⟦\liminf(f_n+g)=g+\liminf f_n⟧. The lemma gives ⟦\int g+\int\liminf f_n\le\int g+\liminf\int f_n⟧. Since ⟦\int g⟧ is a finite number it can be subtracted from both sides.</p>
+<p><strong>(b)</strong> ⟦g-f_n\ge0⟧, and ⟦\liminf(g-f_n)=g-\limsup f_n⟧. The lemma gives ⟦\int g-\int\limsup f_n\le\int g-\limsup\int f_n⟧. Subtract ⟦\int g⟧ and change signs.</p>
+<p><strong>Why the key move works.</strong> Adding an integrable function turns a one-sided bound into a sign condition. The step "subtract ⟦\int g⟧" is where ⟦\int g\lt\infty⟧ is needed: infinity cannot be subtracted.</p>
+<p><strong>Where it is used.</strong> Parts (a) and (b) together are the whole proof of the theorem of the next session.</p>
+</div></details>
+</div>
+
+@@block i=mp-limits-s2
+@@title Session 2. What stops the spike?
+<h3 id="mp-limits-s2">Session 2. What stops the spike?</h3>
+<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State Fatou's lemma and give one sequence for which the inequality is strict.</p>
+<p><strong>A question to answer first.</strong> The sequences ⟦g_n=\mathbf 1_{(0,1/n)}⟧ and ⟦f_n=n\,g_n⟧ both tend to 0 pointwise, and only the first has integrals that tend to 0. Predict which of these properties separates them: (i) the functions are bounded by one fixed number, (ii) the functions all stay below one fixed function with finite integral.</p>
+<p>Both do, on ⟦(0,1)⟧: ⟦g_n\le1⟧, and the constant 1 has integral 1. The second property is the one that matters in general, because on a space of infinite measure a constant is not integrable, as the slide of Problem M4.1(a) shows. A function ⟦g⟧ with ⟦|f_n|\le g⟧ for all ⟦n⟧ and ⟦\int g\lt\infty⟧ is called an <strong>integrable dominator</strong>. It is a fixed container: no part of any ⟦f_n⟧ can leave it, so no area can escape.</p>
+<div class="box thm" id="mp-limits-dct"><div class="label">Theorem M4.2 <span class="bname">(Dominated convergence)</span></div>
+<p>Let ⟦f_n\to f⟧ almost everywhere, and let ⟦|f_n|\le g⟧ almost everywhere for all ⟦n⟧, where ⟦\int g\,d\mu\lt\infty⟧. Then ⟦f⟧ is integrable,</p>
+⟪\int f_n\,d\mu\to\int f\,d\mu\qquad\text{and}\qquad\int|f_n-f|\,d\mu\to0.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The idea is to apply Fatou's lemma from below and from above. The dominator makes both applications possible.</p>
+<ol>
+<li><strong>The limit is integrable.</strong> ⟦|f|=\lim|f_n|\le g⟧ almost everywhere, so ⟦\int|f|\le\int g\lt\infty⟧.</li>
+<li><strong>From below.</strong> ⟦f_n\ge-g⟧, so by Problem M4.2(a), ⟦\int f\,d\mu=\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu⟧.</li>
+<li><strong>From above.</strong> ⟦f_n\le g⟧, so by Problem M4.2(b), ⟦\limsup\int f_n\,d\mu\le\int\limsup f_n\,d\mu=\int f\,d\mu⟧.</li>
+<li><strong>Squeeze.</strong> ⟦\limsup\int f_n\le\int f\le\liminf\int f_n⟧, and a lower limit never exceeds an upper limit. So both equal ⟦\int f⟧ and the integrals converge.</li>
+<li><strong>The stronger statement.</strong> Apply steps 2 to 4 to ⟦h_n=|f_n-f|⟧, which tends to 0 almost everywhere and satisfies ⟦h_n\le2g⟧. This gives ⟦\int|f_n-f|\to0⟧.</li>
+</ol>
+<p>The dominator is used in steps 2 and 3, once on each side. A set of measure zero does not change any integral, so "almost everywhere" is enough throughout. <span class="qed">∎</span></p>
+</div>
+<p><strong>The spike has no dominator.</strong> For ⟦f_n=n\,\mathbf 1_{(0,1/n)}⟧ the conclusion of the theorem is false, so no integrable dominator can exist. It is instructive to see this directly. Any dominator must satisfy ⟦g(x)\ge\sup_nf_n(x)⟧. Let ⟦k\ge1⟧ and ⟦\tfrac1{k+1}\le x\lt\tfrac1k⟧. The functions with ⟦f_n(x)\ne0⟧ are those with ⟦x\lt\tfrac1n⟧, that is ⟦n\le k⟧, and the largest value among them is ⟦f_k(x)=k⟧. So ⟦g\ge k⟧ on an interval of length ⟦\tfrac1k-\tfrac1{k+1}=\tfrac1{k(k+1)}⟧, and</p>
+⟪\int_0^1g\,dx\ \ge\ \sum_{k=1}^\infty k\cdot\frac1{k(k+1)}=\sum_{k=1}^\infty\frac1{k+1}=\infty.⟫
+<p>The smallest possible container of all the spikes already has infinite area.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> On a probability space let ⟦|X_n|\le5⟧ for all ⟦n⟧ and ⟦X_n\to X⟧ almost surely. Why does ⟦\E X_n\to\E X⟧? Why does the same argument fail for the slide ⟦\mathbf 1_{(n,n+1)}⟧ on the real line?</p>
+<details class="ans"><summary>Answer</summary><div><p>The constant 5 is an integrable dominator, because ⟦\E5=5⟧ on a probability space. This special case is called the bounded convergence theorem. On the real line the constant 1 has infinite integral, so it is not an integrable dominator, and indeed the integrals of the slide do not tend to 0.</p></div></details></div>
+<h4 class="drillh" id="mp-limits-s2-practice">Independent practice, about 25 minutes</h4>
+<div class="box exer" id="mp-limits-n3"><div class="label">Problem M4.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A limit under an integral)</span></div>
+<p class="uses">Skill: naming a dominator before swapping. About 8 minutes.</p>
+<p>Find ⟦\lim_{n\to\infty}\int_0^\infty e^{-x}\cos(x/n)\,dx⟧, and name the dominator that justifies your step.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For fixed ⟦x⟧, what is ⟦\lim_n\cos(x/n)⟧? Which function of ⟦x⟧ bounds ⟦|e^{-x}\cos(x/n)|⟧ for every ⟦n⟧?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For fixed ⟦x⟧, ⟦\cos(x/n)\to\cos0=1⟧, so the integrand tends to ⟦e^{-x}⟧. Since ⟦|\cos|\le1⟧, the function ⟦g(x)=e^{-x}⟧ is a dominator, and ⟦\int_0^\infty e^{-x}dx=1\lt\infty⟧. By dominated convergence the limit is ⟦\int_0^\infty e^{-x}dx=1⟧.</p>
+<p><strong>Check.</strong> The integral can be computed: ⟦\int_0^\infty e^{-x}\cos(ax)\,dx=\frac1{1+a^2}⟧, which with ⟦a=1/n⟧ is ⟦\frac{n^2}{n^2+1}\to1⟧.</p>
+</div></details>
+</div>
+<div class="box exer" id="mp-limits-n4"><div class="label">Problem M4.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A thinner spike that can be dominated)</span></div>
+<p class="uses">Skill: finding the smallest dominator and testing whether it is integrable. About 15 minutes.</p>
+<p>On ⟦(0,1)⟧ let ⟦h_n=n\,\mathbf 1_{(0,1/n^2)}⟧. (a) Compute ⟦\int h_n⟧ and its limit. (b) Find ⟦\sup_nh_n(x)⟧ for ⟦\tfrac1{(k+1)^2}\le x\lt\tfrac1{k^2}⟧. (c) Show that this supremum is an integrable dominator. (d) Compare with the spike ⟦f_n⟧ of the lesson: which single change made domination possible?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (b): ⟦h_n(x)\ne0⟧ exactly when ⟦x\lt1/n^2⟧.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c): the interval in (b) has length ⟦\tfrac1{k^2}-\tfrac1{(k+1)^2}=\tfrac{2k+1}{k^2(k+1)^2}\le\tfrac3{k^3}⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> ⟦\int h_n=n\cdot\tfrac1{n^2}=\tfrac1n\to0⟧.</p>
+<p><strong>(b)</strong> On that interval ⟦h_n(x)\ne0⟧ exactly for ⟦n\le k⟧, and the largest value is ⟦k⟧. So the supremum is ⟦k⟧ there.</p>
+<p><strong>(c)</strong> Its integral is ⟦\sum_kk\cdot\tfrac{2k+1}{k^2(k+1)^2}\le\sum_k\tfrac3{k^2}\lt\infty⟧. So dominated convergence applies, and it confirms the limit 0 of (a).</p>
+<p><strong>(d)</strong> The height is the same, ⟦n⟧, but the width shrank from ⟦1/n⟧ to ⟦1/n^2⟧. Height times width now tends to 0. Whether a spike can be contained depends on how fast its area shrinks, not on its height.</p>
+</div></details>
+</div>
+
+@@block i=mp-limits-s3
+@@title Session 3. What is the weakest condition that stops the spike?
+<h3 id="mp-limits-s3">Session 3. What is the weakest condition that stops the spike?</h3>
+<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> State the dominated convergence theorem. Say in one sentence why ⟦n\,\mathbf 1_{(0,1/n)}⟧ has no integrable dominator.</p>
+<p><strong>A question to answer first.</strong> From now on the space is a probability space, and the functions are random variables. View ⟦f_n=n\,\mathbf 1_{(0,1/n)}⟧ as random variables on ⟦(0,1)⟧. Their means are all 1. Compute ⟦\E f_n^2⟧. Then predict: if a sequence has bounded means, or bounded second moments, is that enough to exchange limit and expectation?</p>
+<p>⟦\E f_n^2=n^2\cdot\tfrac1n=n⟧, which is unbounded. The means are bounded and the exchange fails, so bounded means are not enough. Bounded second moments turn out to be enough. The property that sits exactly between is this: the part of each variable above a high level must contribute little to the mean, uniformly over the family.</p>
+<div class="box def" id="mp-limits-ui"><div class="label">Definition M4.3 <span class="bname">(Uniform integrability)</span></div>
+<p>A family of random variables ⟦(X_i)⟧ is <strong>uniformly integrable</strong> if</p>
+⟪\lim_{K\to\infty}\ \sup_i\ \E\big[|X_i|\,\mathbf 1_{\{|X_i|\gt K\}}\big]=0.⟫
+</div>
+<p><strong>Reading the definition on the spike.</strong> For ⟦n\gt K⟧ the variable ⟦f_n⟧ exceeds ⟦K⟧ on all of its spike, so ⟦\E[f_n\mathbf 1_{\{f_n\gt K\}}]=1⟧. The supremum over ⟦n⟧ is 1 for every ⟦K⟧. The family is not uniformly integrable: however high the level, some member keeps its whole mean above it. This is the missing property.</p>
+<div class="box thm" id="mp-limits-ui-suff"><div class="label">Proposition M4.4 <span class="bname">(Two ways to get uniform integrability)</span></div>
+<p>(a) If ⟦|X_i|\le Y⟧ for all ⟦i⟧ with ⟦\E Y\lt\infty⟧, the family is uniformly integrable. (b) If ⟦\sup_i\E|X_i|^p\lt\infty⟧ for some ⟦p\gt1⟧, the family is uniformly integrable.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<ol>
+<li><strong>(a)</strong> On the event ⟦|X_i|\gt K⟧ we have ⟦Y\gt K⟧ and ⟦|X_i|\le Y⟧, so ⟦\E[|X_i|\mathbf 1_{\{|X_i|\gt K\}}]\le\E[Y\mathbf 1_{\{Y\gt K\}}]⟧. The right side does not depend on ⟦i⟧. It tends to 0 as ⟦K\to\infty⟧ by dominated convergence: ⟦Y\mathbf 1_{\{Y\gt K\}}\le Y⟧, and it tends to 0 wherever ⟦Y⟧ is finite.</li>
+<li><strong>(b)</strong> On the event ⟦|X_i|\gt K⟧ we have ⟦1\lt(|X_i|/K)^{p-1}⟧, so ⟦|X_i|\le|X_i|^p/K^{p-1}⟧ there. Hence ⟦\E[|X_i|\mathbf 1_{\{|X_i|\gt K\}}]\le K^{-(p-1)}\sup_j\E|X_j|^p⟧, which tends to 0 because ⟦p\gt1⟧.</li>
+</ol>
+<p><span class="qed">∎</span></p>
+</div>
+<div class="box thm" id="mp-limits-vitali"><div class="label">Theorem M4.5 <span class="bname">(Uniform integrability gives convergence of means)</span></div>
+<p>Let ⟦X_n\to X⟧ almost surely and let ⟦(X_n)⟧ be uniformly integrable. Then ⟦X⟧ is integrable and ⟦\E|X_n-X|\to0⟧. In particular ⟦\E X_n\to\E X⟧.</p>
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<p>The idea is to cut every variable off at a level ⟦K⟧. Below the level, bounded convergence applies. Above it, uniform integrability says that little is lost. Let ⟦\varphi_K(x)⟧ be ⟦x⟧ cut off at ⟦\pm K⟧, so ⟦|x-\varphi_K(x)|\le|x|\mathbf 1_{\{|x|\gt K\}}⟧.</p>
+<ol>
+<li><strong>Bounded means.</strong> Choose ⟦K_0⟧ with ⟦\sup_n\E[|X_n|\mathbf 1_{\{|X_n|\gt K_0\}}]\le1⟧. Then ⟦\E|X_n|\le K_0+1⟧ for all ⟦n⟧.</li>
+<li><strong>The limit is integrable.</strong> By Fatou's lemma, ⟦\E|X|\le\liminf\E|X_n|\le K_0+1⟧.</li>
+<li><strong>Three pieces.</strong> ⟦\E|X_n-X|\le\E|X_n-\varphi_K(X_n)|+\E|\varphi_K(X_n)-\varphi_K(X)|+\E|\varphi_K(X)-X|⟧.</li>
+<li><strong>First and third piece.</strong> Let ⟦\varepsilon\gt0⟧. By uniform integrability there is a ⟦K⟧ with ⟦\E|X_n-\varphi_K(X_n)|\le\varepsilon⟧ for all ⟦n⟧. Since ⟦X⟧ is integrable, part (a) of the proposition applied to the single variable ⟦X⟧ lets us enlarge ⟦K⟧ so that also ⟦\E|\varphi_K(X)-X|\le\varepsilon⟧.</li>
+<li><strong>Middle piece.</strong> For this fixed ⟦K⟧, ⟦\varphi_K⟧ is continuous, so ⟦\varphi_K(X_n)\to\varphi_K(X)⟧ almost surely, and the difference is bounded by ⟦2K⟧. By bounded convergence the middle piece tends to 0.</li>
+<li><strong>Conclude.</strong> ⟦\limsup_n\E|X_n-X|\le2\varepsilon⟧ for every ⟦\varepsilon\gt0⟧.</li>
+</ol>
+<p><span class="qed">∎</span></p>
+</div>
+<p><strong>How the three theorems fit together.</strong> A dominator gives uniform integrability by part (a), so dominated convergence on a probability space is a special case of this theorem. Module M6 shows that almost sure convergence can be weakened to convergence in probability, and that for convergence of means uniform integrability is also necessary.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> The variables ⟦X_n⟧ satisfy ⟦\E X_n^2\le7⟧ for all ⟦n⟧ and ⟦X_n\to X⟧ almost surely. Does ⟦\E X_n\to\E X⟧? Which two results give the answer?</p>
+<details class="ans"><summary>Answer</summary><div><p>Yes. Proposition M4.4(b) with ⟦p=2⟧ gives uniform integrability, and Theorem M4.5 gives the convergence of the means.</p></div></details></div>
+<h4 class="drillh" id="mp-limits-s3-practice">Independent practice, about 25 minutes</h4>
+<div class="box exer" id="mp-limits-n5"><div class="label">Problem M4.5 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Uniformly integrable or not?)</span></div>
+<p class="uses">Skill: evaluating the definition on spikes. About 10 minutes.</p>
+<p>On ⟦(0,1)⟧ with Lebesgue measure decide for each family whether it is uniformly integrable, and compute ⟦\lim\E X_n⟧. (a) ⟦X_n=\sqrt n\,\mathbf 1_{(0,1/n)}⟧. (b) ⟦X_n=n\,\mathbf 1_{(0,1/n)}⟧. (c) ⟦X_n=n^2\,\mathbf 1_{(0,1/n)}⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For a spike of height ⟦a_n⟧ and width ⟦w_n⟧, the quantity ⟦\E[X_n\mathbf 1_{\{X_n\gt K\}}]⟧ is ⟦a_nw_n⟧ if ⟦a_n\gt K⟧ and 0 otherwise.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> The tail mean is ⟦1/\sqrt n⟧ when ⟦\sqrt n\gt K⟧ and 0 otherwise. Its supremum over ⟦n⟧ is below ⟦1/K⟧, which tends to 0. Uniformly integrable, and ⟦\E X_n=1/\sqrt n\to0=\E\lim X_n⟧. Consistent with Proposition M4.4(b): ⟦\E X_n^2=1⟧ is bounded.</p>
+<p><strong>(b)</strong> The tail mean is 1 whenever ⟦n\gt K⟧. Not uniformly integrable, and ⟦\E X_n=1⟧ does not tend to ⟦\E\lim X_n=0⟧.</p>
+<p><strong>(c)</strong> The tail mean is ⟦n⟧ whenever ⟦n^2\gt K⟧. Not uniformly integrable, and ⟦\E X_n=n\to\infty⟧.</p>
+<p><strong>Typical error.</strong> Testing only whether the means are bounded. In (b) they are, and the family still fails.</p>
+</div></details>
+</div>
+<div class="box exer" id="mp-limits-n6"><div class="label">Problem M4.6 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Averages of a bounded loss)</span><span class="chip slt">Learning theory</span></div>
+<p class="uses">Skill: recognizing which theorem licenses a limit of expectations. About 15 minutes.</p>
+<p>A model with parameter ⟦\theta⟧ has loss ⟦\ell(\theta,Z)⟧ on a random example ⟦Z⟧, with ⟦0\le\ell\le1⟧, and ⟦\theta\mapsto\ell(\theta,z)⟧ is continuous for every ⟦z⟧. Let ⟦\theta_n\to\theta⟧. (a) Show that the risk ⟦R(\theta)=\E\,\ell(\theta,Z)⟧ satisfies ⟦R(\theta_n)\to R(\theta)⟧. (b) Now drop the bound and assume only ⟦\E\,\ell(\theta_n,Z)^2\le C⟧ for all ⟦n⟧. Does the conclusion survive? (c) Give a loss and a sequence ⟦\theta_n⟧ for which ⟦\ell(\theta_n,Z)\to\ell(\theta,Z)⟧ almost surely but ⟦R(\theta_n)⟧ does not tend to ⟦R(\theta)⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>(a) is bounded convergence. (b) is Proposition M4.4(b) with Theorem M4.5.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (c) let ⟦Z⟧ be uniform on ⟦(0,1)⟧ and build the spike: ⟦\ell(\theta,z)=\tfrac1\theta\mathbf 1_{\{z\lt\theta\}}⟧ for ⟦\theta\gt0⟧ and ⟦\ell(0,z)=0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> ⟦\ell(\theta_n,Z)\to\ell(\theta,Z)⟧ for every outcome, by continuity, and the variables are bounded by 1. Bounded convergence gives ⟦R(\theta_n)\to R(\theta)⟧.</p>
+<p><strong>(b)</strong> Yes. Bounded second moments give uniform integrability, and Theorem M4.5 gives convergence of the means.</p>
+<p><strong>(c)</strong> With the loss of Hint 2 and ⟦\theta_n=1/n\to0⟧: for fixed ⟦z\gt0⟧, ⟦\ell(1/n,z)=0⟧ as soon as ⟦1/n\le z⟧, so the losses tend to ⟦0=\ell(0,z)⟧. But ⟦R(1/n)=n\cdot\tfrac1n=1⟧ and ⟦R(0)=0⟧. This loss is the spike of session 1, and it is not continuous in ⟦\theta⟧ at 0 in any uniform sense.</p>
+<p><strong>What to remember.</strong> Continuity of the risk is a statement about an exchange of limit and expectation. It needs a bound, a dominator, or uniform integrability.</p>
+</div></details>
+</div>
+
+@@block i=mp-limits-s4
+@@title Session 4. When may a derivative go inside an expectation?
+<h3 id="mp-limits-s4">Session 4. When may a derivative go inside an expectation?</h3>
+<p class="uses">Session plan, 70 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 30, correction 5.</p>
+<p><strong>Recall, 5 minutes.</strong> Write the definition of uniform integrability and the three pieces in the proof of Theorem M4.5.</p>
+<p><strong>A question to answer first.</strong> Let ⟦U⟧ be uniform on ⟦(0,1)⟧, and for ⟦0\lt p\lt1⟧ let</p>
+⟪X_p=\mathbf 1_{\{U\ge1-p\}}.⟫
+<p>So ⟦X_p=1⟧ with probability ⟦p⟧: a coin with bias ⟦p⟧, built from one fixed source of randomness. Predict two numbers before reading on. First: for a fixed outcome of ⟦U⟧, what is the derivative of ⟦p\mapsto X_p⟧? Second: what is the derivative of ⟦p\mapsto\E X_p⟧?</p>
+<p><strong>The two answers.</strong> For a fixed outcome ⟦u⟧, the function ⟦p\mapsto\mathbf 1_{\{p\ge1-u\}}⟧ is 0 up to ⟦p=1-u⟧ and 1 afterwards. Its derivative is 0 at every ⟦p\ne1-u⟧. For a fixed ⟦p⟧ the event ⟦U=1-p⟧ has probability 0, so the derivative of the sample is 0 almost surely, and its expectation is 0. But ⟦\E X_p=P(U\ge1-p)=p⟧, whose derivative is 1. The expectation of the derivative is 0 and the derivative of the expectation is 1.</p>
+<p><strong>The difference quotient explains it.</strong> A derivative is a limit of difference quotients, so look at them. For ⟦h\gt0⟧,</p>
+⟪\frac{X_{p+h}-X_p}{h}=\frac1h\,\mathbf 1_{\{1-p-h\le U\lt1-p\}}.⟫
+<p>This is an indicator of an interval of width ⟦h⟧, multiplied by ⟦1/h⟧. Its mean is 1 for every ⟦h⟧, and for every fixed outcome it is 0 once ⟦h⟧ is small. It is the spike of session 1 with ⟦n=1/h⟧, placed just to the left of ⟦1-p⟧. The whole derivative of the mean sits on an event of probability ⟦h⟧. So the question "may the derivative go inside?" is the question "may the limit of the difference quotients be exchanged with the expectation?", and the theorem answers it with a dominator for the difference quotients.</p>
+<div class="box thm" id="mp-limits-diff"><div class="label">Theorem M4.6 <span class="bname">(Differentiating an expectation, in terms of difference quotients)</span></div>
+<p>Let ⟦X(p)⟧ be an integrable random variable for every ⟦p⟧ in an open interval ⟦I⟧, and let ⟦p_0\in I⟧. Write ⟦D_h=\big(X(p_0+h)-X(p_0)\big)/h⟧. Suppose that ⟦D_h\to D⟧ almost surely as ⟦h\to0⟧, and that there are a ⟦\delta\gt0⟧ and a random variable ⟦Y⟧ with ⟦\E Y\lt\infty⟧ such that ⟦|D_h|\le Y⟧ almost surely whenever ⟦0\lt|h|\lt\delta⟧. Then ⟦p\mapsto\E X(p)⟧ is differentiable at ⟦p_0⟧ and</p>
+⟪\frac{d}{dp}\E X(p)\Big|_{p_0}=\E D.⟫
+</div>
+<div class="box prf"><div class="label">Proof</div>
+<ol>
+<li><strong>A sequence of steps.</strong> Let ⟦h_n\to0⟧ with ⟦0\lt|h_n|\lt\delta⟧ and ⟦p_0+h_n\in I⟧. Then ⟦D_{h_n}\to D⟧ almost surely and ⟦|D_{h_n}|\le Y⟧.</li>
+<li><strong>Dominated convergence.</strong> ⟦\E D_{h_n}\to\E D⟧.</li>
+<li><strong>Linearity.</strong> ⟦\E D_{h_n}=\big(\E X(p_0+h_n)-\E X(p_0)\big)/h_n⟧, the difference quotient of the mean.</li>
+<li><strong>Every sequence gives the same limit.</strong> Steps 1 to 3 hold for every such sequence ⟦h_n⟧, which is the definition of the derivative of ⟦p\mapsto\E X(p)⟧ at ⟦p_0⟧ being ⟦\E D⟧.</li>
+</ol>
+<p>The dominator is needed for the difference quotients themselves, for all small ⟦h⟧. A bound on the limit ⟦D⟧ alone is not enough: in the coin example ⟦D=0⟧. <span class="qed">∎</span></p>
+</div>
+<p><strong>The form used in Module 19.</strong> When each sample path is differentiable on a whole interval and its derivative is dominated there, the mean value theorem transfers the bound from the derivative to the difference quotients. That is the theorem below, with its original proof.</p>
+{{UNIT:thm-dct+proof}}
+<p><strong>A case where the swap is valid: the Gaussian reparameterization.</strong> Let ⟦Z⟧ be standard normal, ⟦\sigma\gt0⟧ fixed, and ⟦X(\mu)=(\mu+\sigma Z)^2⟧. Every sample path is differentiable in ⟦\mu⟧ with ⟦\partial_\mu X=2(\mu+\sigma Z)⟧. On the interval ⟦I=(\mu_0-1,\mu_0+1)⟧,</p>
+⟪|\partial_\mu X(\mu)|\le2\big(|\mu_0|+1+\sigma|Z|\big)=:Y,\qquad\E Y=2\big(|\mu_0|+1\big)+2\sigma\,\E|Z|\lt\infty.⟫
+<p>So Theorem 19.6 applies with this ⟦Y⟧, and ⟦\tfrac{d}{d\mu}\E X(\mu)=\E[2(\mu+\sigma Z)]=2\mu⟧. Check: ⟦\E(\mu+\sigma Z)^2=\mu^2+\sigma^2⟧, with derivative ⟦2\mu⟧. The dominator exists because moving ⟦\mu⟧ moves every sample smoothly and by a bounded amount. In the coin example moving ⟦p⟧ leaves almost all samples fixed and makes a few jump by 1.</p>
+<div class="qc"><p><strong>Retrieval question.</strong> In the coin example, which of the two hypotheses of Theorem M4.6 holds, and which fails?</p>
+<details class="ans"><summary>Answer</summary><div><p>The difference quotients converge almost surely, to ⟦D=0⟧. The dominator fails: ⟦D_h=1/h⟧ on an event of probability ⟦h⟧, and as in session 2 any ⟦Y⟧ above all of them has infinite mean.</p></div></details></div>
+<h4 class="drillh" id="mp-limits-s4-practice">Independent practice, about 30 minutes</h4>
+<div class="box exer" id="mp-limits-n7"><div class="label">Problem M4.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The same audit for the scale parameter)</span></div>
+<p class="uses">Skill: exhibiting a dominator on an interval of parameters. About 10 minutes.</p>
+<p>With ⟦Z⟧ standard normal and ⟦\mu⟧ fixed, let ⟦X(\sigma)=(\mu+\sigma Z)^2⟧ for ⟦\sigma\gt0⟧. Find ⟦\partial_\sigma X⟧, give an integrable dominator on the interval ⟦(\sigma_0/2,\,2\sigma_0)⟧, and compute ⟦\tfrac{d}{d\sigma}\E X(\sigma)⟧ in two ways.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>⟦\partial_\sigma X=2(\mu+\sigma Z)Z⟧. Bound ⟦|\mu+\sigma Z|⟧ using ⟦\sigma\lt2\sigma_0⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>⟦\partial_\sigma X=2(\mu+\sigma Z)Z⟧. For ⟦\sigma\lt2\sigma_0⟧, ⟦|\partial_\sigma X|\le2\big(|\mu|+2\sigma_0|Z|\big)|Z|=:Y⟧, and ⟦\E Y=2|\mu|\,\E|Z|+4\sigma_0\,\E Z^2\lt\infty⟧. By Theorem 19.6, ⟦\tfrac{d}{d\sigma}\E X(\sigma)=\E[2(\mu+\sigma Z)Z]=2\mu\,\E Z+2\sigma\,\E Z^2=2\sigma⟧.</p>
+<p><strong>Check.</strong> ⟦\E X(\sigma)=\mu^2+\sigma^2⟧, with derivative ⟦2\sigma⟧.</p>
+<p><strong>Typical error.</strong> Offering ⟦2|\mu+\sigma Z||Z|⟧ itself as the dominator. A dominator must not depend on the parameter. It has to bound the derivative for all ⟦\sigma⟧ of the interval at once.</p>
+</div></details>
+</div>
+<p><strong>Now the problem from Module 19.</strong> It asks for the precise reason the coin example escapes Theorem 19.6. Its last sentence mentions stochastic triples, an estimator that the next module introduces. Nothing in the solution depends on them.</p>
+{{UNIT:m11-p8}}
+<div class="box exer" id="mp-limits-n8"><div class="label">Problem M4.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A kink is harmless, a jump is not)</span><span class="chip dl">Deep learning</span></div>
+<p class="uses">Skill: auditing a derivative of an expectation through its difference quotients. About 15 minutes.</p>
+<p>Let ⟦Z⟧ be standard normal and ⟦r(x)=\max(x,0)⟧, the rectifier. (a) For ⟦X(\mu)=r(\mu+Z)⟧, show that the hypotheses of Theorem 19.6 fail but those of Theorem M4.6 hold, and find ⟦\tfrac{d}{d\mu}\E X(\mu)⟧. (b) For ⟦X(\mu)=\mathbf 1_{\{\mu+Z\ge0\}}⟧, show that the hypotheses of Theorem M4.6 fail, and compare ⟦\E D⟧ with the true derivative.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>For (a): for which outcomes is ⟦\mu\mapsto r(\mu+Z)⟧ not differentiable somewhere in an interval ⟦I⟧? And how large can ⟦|r(a)-r(b)|⟧ be compared with ⟦|a-b|⟧?</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) the mean is ⟦P(Z\ge-\mu)=\Phi(\mu)⟧, where ⟦\Phi⟧ is the standard normal distribution function, with derivative the density ⟦\phi(\mu)⟧.</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> The path ⟦\mu\mapsto r(\mu+Z)⟧ has a kink at ⟦\mu=-Z⟧. For an interval ⟦I⟧, the outcomes with ⟦-Z\in I⟧ have positive probability, so the paths are not differentiable on all of ⟦I⟧ for almost every outcome, and Theorem 19.6 does not apply. But ⟦|r(a)-r(b)|\le|a-b|⟧, so every difference quotient satisfies ⟦|D_h|\le1⟧, and the constant 1 is an integrable dominator. For fixed ⟦\mu_0⟧ the kink is at ⟦\mu_0⟧ only if ⟦Z=-\mu_0⟧, an event of probability 0, so ⟦D_h\to D=\mathbf 1_{\{\mu_0+Z\gt0\}}⟧ almost surely. Theorem M4.6 gives ⟦\tfrac{d}{d\mu}\E\,r(\mu+Z)=P(Z\gt-\mu)=\Phi(\mu)⟧.</p>
+<p><strong>(b)</strong> As in the coin example, the paths are steps, ⟦D_h\to D=0⟧ almost surely, and ⟦D_h=1/h⟧ on the event ⟦-\mu_0-h\le Z\lt-\mu_0⟧, whose probability is about ⟦\phi(\mu_0)h⟧. No integrable dominator exists. Indeed ⟦\E D=0⟧, while the true derivative of ⟦\Phi(\mu)⟧ is ⟦\phi(\mu)\gt0⟧.</p>
+<p><strong>What this means in practice.</strong> Backpropagation through a rectifier differentiates each sample and averages. Part (a) is the reason the result is the gradient of the expected loss, although the rectifier has a kink. Part (b) is the reason the same recipe returns zero for a hard threshold or a sampled discrete choice, and why those need a different estimator.</p>
+</div></details>
+</div>

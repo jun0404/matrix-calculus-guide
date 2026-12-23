@@ -1,0 +1,19 @@
+# m3 6.0
+heading: The objects of this module: coordinates for matrices and for operators on matrices
+A linear operator that takes matrices to matrices is itself a table of numbers once coordinates are chosen. This section chooses them and shows that every such operator is a finite sum of the operators $X\mapsto AXB$, which is why the Kronecker product is enough for all of matrix calculus.
+:def eij | Matrix units
+For $1\le i\le m$ and $1\le j\le n$ the **matrix unit** $E_{ij}=e_ie_j^T\in\R^{m\times n}$ has a 1 in position $(i,j)$ and zeros elsewhere.
+:prop units | A basis and how it multiplies
+The $mn$ matrices $E_{ij}$ form an orthonormal basis of $\R^{m\times n}$ for the inner product $\ip XY=\tr(X^TY)$, and $X=\sum_{i,j}x_{ij}E_{ij}$. For matching sizes $E_{ij}E_{kl}=E_{il}$ if $j=k$, and $0$ otherwise. Also $AE_{ij}B=(Ae_i)(e_j^TB)$ is column $i$ of $A$ times row $j$ of $B$.
+:proof
+The expansion of $X$ is clear entry by entry. $\ip{E_{ij}}{E_{kl}}=\tr(e_je_i^Te_ke_l^T)=(e_i^Te_k)(e_l^Te_j)$, which is 1 if $(i,j)=(k,l)$ and 0 otherwise. The products follow from $e_ie_j^Te_ke_l^T=(e_j^Te_k)\,e_ie_l^T$.
+:def opmat | Matrix of an operator on matrices
+Let $L:\R^{m\times n}\to\R^{p\times q}$ be linear. Order the matrix units column by column, so that $E_{ij}$ has position $i+(j-1)m$. The **matrix of $L$** has as its columns the images $L[E_{ij}]$, each written as a vector by stacking its columns. Its size is $pq\times mn$.
+:prop allops | Every operator is a sum of two-sided products
+Every linear $L:\R^{m\times n}\to\R^{p\times q}$ can be written as $L[X]=\sum_{k=1}^rA_kXB_k$ with $A_k\in\R^{p\times m}$, $B_k\in\R^{n\times q}$ and $r\le pm$.
+:proof
+Let $C_{ij}=L[E_{ij}]\in\R^{p\times q}$, so $L[X]=\sum_{i,j}x_{ij}C_{ij}$. Multiplying by matrix units picks out one entry: $E_{ai}\,X\,E_{jb}=e_a(e_i^TXe_j)e_b^T=x_{ij}E_{ab}$. Therefore
+$$L[X]=\sum_{a,b,i,j}(C_{ij})_{ab}\,E_{ai}XE_{jb}=\sum_{a,i}E_{ai}\,X\,B_{ai},\qquad B_{ai}=\sum_{j,b}(C_{ij})_{ab}E_{jb}.$$
+There are $pm$ pairs $(a,i)$.
+:check What is the size of the matrix of $L[X]=AXB$ for $X\in\R^{50\times30}$, $A\in\R^{20\times50}$, $B\in\R^{30\times10}$? How many numbers do $A$ and $B$ have?
+:answer The matrix of $L$ is $200\times1500$, that is 300,000 numbers. $A$ and $B$ have 1,000 and 300. The factors are the efficient description.

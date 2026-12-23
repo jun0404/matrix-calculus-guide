@@ -1,0 +1,30 @@
+# fr-diff
+:for fr-diff-r4 | Proof
+**The minimizer.** The empirical denoising objective is the expected squared error $\E\norm{s(X_t)-\nabla_x\log p_{t\mid0}(X_t\mid X_0)}^2$ with $X_0$ uniform on the training points. By [[mp-cond-best]] its minimizer over all functions is the conditional expectation of the target given $X_t$. In the proof of [[sp-ml-o-smooth]] this conditional expectation is computed: it is the score of the law of $X_t$. Here $X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}Z$ has the density $\frac1n\sum_i\phi_t(x-e^{-t}x_i)$.
+
+**The end of the reverse process.** Started from the exact law at time $T$, the reverse process has at time $t$ the law of $e^{-t}X_0+\sqrt{1-e^{-2t}}\,Z$ with $X_0$ uniform on $\{x_1,\dots,x_n\}$ ([[sp-ml-gen]], in the time scale of this module). The mean squared distance between this variable and $X_0$ is $(1-e^{-t})^2\,\E\norm{X_0}^2+(1-e^{-2t})d\to0$ as $t\to0$. So the output converges to a training point chosen uniformly.
+:for fr-diff-t2 | Proof
+We prove a bound that is slightly stronger than the stated one. Let $T=Nh$ with $h\le1$, $T\ge1$, $t_k=T-kh$, and let the algorithm be
+$$dY_t=\big[Y_t+2s_\theta(Y_{kh},t_k)\big]dt+\sqrt2\,dB_t$$
+for $kh\le t<(k+1)h$, with $Y_0\sim\gamma$.
+**Step 1, the start.** The forward process is the Langevin diffusion of $\gamma$, which has the log-Sobolev constant 1. So $\KL(q_T\|\gamma)\le e^{-2T}\KL(q_0\|\gamma)$ by [[sp-erg-thm-kl]]. By Pinsker's inequality, starting the algorithm from $q_T$ and not from $\gamma$ changes its output by at most $\sqrt{\tfrac12\KL(q_0\|\gamma)}\,e^{-T}$ in total variation. From now on it starts from $q_T$.
+
+**Step 2, change of measure.** Let $\bar X_t=X_{T-t}$ be the reversed process ([[sp-anal-rev]]), $G_t=\nabla\log q_t(X_t)$, and
+$$D=\int_0^T\norm{\nabla\log q_{T-t}(\bar X_t)-s_\theta(\bar X_{kh},t_k)}^2dt .$$
+We show that the outputs satisfy $\mathrm{TV}\le\sqrt{\tfrac12\E D}$. The drifts differ by 2 times the difference in $D$. Stop at the first time $\tau_n$ at which the integral reaches $n$. Along the algorithm let $\theta_t$ be $\sqrt2$ times this difference up to $\tau_n$, and 0 afterwards. Then $\int\norm{\theta_t}^2dt\le2n$, so Novikov's condition holds. By [[sp-anal-gir]] the algorithm has under the measure $Q_n$ with density $Z_T$ the drift of $\bar X$ up to $\tau_n$. The drift of $\bar X$ is Lipschitz, so up to $\tau_n$ the law of the path is that of $\bar X$. Hence
+$$\begin{aligned}\KL(Q_n\|\Prob)&=\E_{Q_n}\log Z_T\\&=\tfrac12\,\E_{Q_n}\int_0^T\norm{\theta_t}^2dt\le\E D ,\end{aligned}$$
+and the law of the output under $Q_n$ differs from $q_0$ by at most the probability that $\tau_n<T$ for $\bar X$. If $\E D<\infty$, this tends to 0. Pinsker's inequality gives the claim.
+
+**Step 3, how the score changes in one step.** For $s<t$ the density of $X_t=e^{-(t-s)}X_s+\sqrt{1-e^{-2(t-s)}}Z$ is $q_t(y)=\int q_s(x)\,\phi(y-e^{-(t-s)}x)\,dx$ with a Gaussian density $\phi$. Differentiate in $y$, write the derivative of $\phi$ as a derivative in $x$, and integrate by parts:
+$$\begin{aligned}G_t&=e^{t-s}\,\E[G_s\mid X_t],\\\E\ip{G_s}{G_t}&=e^{-(t-s)}\,\E\norm{G_t}^2 .\end{aligned}$$
+Let $I(t)=\E\norm{G_t}^2$. This gives $I(t)\le e^{2(t-s)}I(s)$ and
+$$\begin{aligned}\E\norm{G_s-G_t}^2=\ &I(s)-I(t)\\&+2\big(1-e^{-(t-s)}\big)I(t).\end{aligned}$$
+Moreover $I(t)=-\E\,\Delta\log q_t(X_t)\le dL$ by one integration by parts and assumption (i).
+
+**Step 4, adding up.** For $s\in[t_{k+1},t_k]$ let us bound $I(s)\le e^{2h}I(t_{k+1})$. Then
+$$\begin{aligned}&\sum_{k<N}\int_{t_{k+1}}^{t_k}\E\norm{G_s-G_{t_k}}^2ds\\&\quad\le h\sum_{k<N}\big(e^{2h}I(t_{k+1})-I(t_k)\big)+2h\,T\,dL .\end{aligned}$$
+The first sum is at most $(e^{2h}-1)N\,dL+dL$, since the terms $I(t_{k+1})-I(t_k)$ telescope. With $e^{2h}-1\le7h$ the total is at most $h\,dL(1+9T)$. By assumption (iii) $\E D\le2h\,dL(1+9T)+2T\eps_{\rm score}^2$. Together
+$$\begin{aligned}\mathrm{TV}(p,q_0)\le\ &\sqrt{\tfrac12\KL(q_0\|\gamma)}\;e^{-T}\\&+\sqrt{dLh(1+9T)}+\eps_{\rm score}\sqrt T .\end{aligned}$$
+Since $q_t\to\gamma$, whose score has the Lipschitz constant 1, we have $L\ge1$. So the middle term is at most $4L\sqrt{dhT}$, and the bound of the theorem follows. The term with $m_2$ is not needed.
+
+The identity in step 3 says that $e^{t}\,\nabla\log q_{T-t}(\bar X_t)$ is a martingale in the time $t$ of the reversed process. This replaces the Lipschitz estimate in the sketch above.

@@ -1,0 +1,75 @@
+# sp-anal
+:for sp-anal-kolm
+Let $a,\sigma$ and $g$ have bounded derivatives of all orders. We write the proof for $d=1$. In more dimensions only the notation changes.
+
+**The function $u$ is smooth in $x$.** Let $X^{t,x}$ be the solution that starts from $x$ at time $t$. The derivative $D_s=\partial_xX^{t,x}_s$ solves the linear equation $dD=a'(X)D\,ds+\sigma'(X)D\,dB$, $D_t=1$. To see this, compare the difference quotient $\tfrac1\eps(X^{t,x+\eps}-X^{t,x})$ with $D$. Both satisfy linear equations whose coefficients differ by a term that tends to 0, and the estimate of [[sp-ito-exist]] shows that the difference tends to 0 in mean square. Grönwall's inequality bounds all moments of $D$, uniformly in $x$. So $u(t,x)=\E g(X^{t,x}_T)$ has the continuous derivative $\E[g'(X_T^{t,x})D_T]$. The same argument applies to the equation for $D$ and gives $\partial_{xx}u$.
+
+**Backward equation.** By the Markov property $u(t,x)=\E\,u(t+h,X^{t,x}_{t+h})$. Apply Itô's formula to the function $u(t+h,\cdot)$, which does not depend on the running time, and take expectations:
+$$\frac{u(t,x)-u(t+h,x)}h=\frac1h\int_t^{t+h}\E\big[(\mathcal Lu(t+h,\cdot))(X^{t,x}_s)\big]ds\ \longrightarrow\ \mathcal Lu(t,x)\qquad(h\downarrow0).$$
+So $-\partial_tu=\mathcal Lu$.
+
+**Forward equation.** Dynkin's formula ([[sp-anal-dynkin]]) says that $\frac d{dt}\E f(X_t)=\E(\mathcal Lf)(X_t)$ for test functions $f$. By [[sp-anal-o-weak]] a smooth density satisfies $\partial_tp=\mathcal L^*p$, and $\mathcal L^*$ is computed with [[sp-anal-o-ibp]]: one integration by parts for each first derivative and two for each second derivative.
+:for sp-anal-gir | Proof
+First let $\norm{\theta_t}\le K$. The last two paragraphs remove this condition.
+
+**$Z$ is a martingale with mean 1.** By Itô's formula for the exponential, $dZ_t=Z_t\theta_t^TdB_t$, up to a stopping time that keeps $Z$ bounded. So $\E Z_{t\wedge\tau}=1$. The process $Z_t^2=\exp\big(\int2\theta^TdB-\tfrac12\int\norm{2\theta}^2dt\big)\,e^{\int\norm\theta^2dt}$ is of the same form up to a factor of at most $e^{K^2T}$, so $\E Z_{t\wedge\tau}^2\le e^{K^2T}$ for all these stopping times. Hence the stopped variables are uniformly integrable, the stopping can be removed, and $\E\int_0^TZ_t^2\norm{\theta_t}^2dt<\infty$. So $Z$ is a true martingale by [[sp-ito-itoprop]], and $Q$ is a probability.
+
+**The increments under $Q$.** Let $\lambda$ be a fixed vector and
+$$Y_t=Z_t\,e^{i\lambda^T\tilde B_t+\frac12\norm\lambda^2t}.$$
+The exponent is $\int_0^t(\theta+i\lambda)^TdB-\tfrac12\int_0^t(\theta+i\lambda)^T(\theta+i\lambda)\,ds$, because $(\theta+i\lambda)^T(\theta+i\lambda)=\norm\theta^2+2i\lambda^T\theta-\norm\lambda^2$. So $dY_t=Y_t(\theta_t+i\lambda)^TdB_t$, and since $|Y_t|=Z_te^{\norm\lambda^2t/2}$ is square integrable, $Y$ is a complex martingale by the same argument. For $s<t$ and $A\in\mathcal F_s$ this gives
+$$\E_Q\big[\mathbf 1_Ae^{i\lambda^T(\tilde B_t-\tilde B_s)}\big]=\E\big[\mathbf 1_Ae^{-i\lambda^T\tilde B_s}\,Z_te^{i\lambda^T\tilde B_t}\big]=e^{-\frac12\norm\lambda^2(t-s)}\,\E[\mathbf 1_AZ_s]=e^{-\frac12\norm\lambda^2(t-s)}\,Q(A).$$
+With $A=\Omega$ the increment has the characteristic function of $N(0,(t-s)I)$. The formula for general $A$ says that it is independent of $\mathcal F_s$ ([[mp-lln-cfunique]] under the law $Q(\cdot\mid A)$). The paths of $\tilde B$ are continuous and $\tilde B_0=0$. So $\tilde B$ is a Brownian motion under $Q$.
+
+**Novikov's condition gives $\E Z_T=1$.** Let $\theta^n_t=\theta_t\mathbf 1_{\{\norm{\theta_t}\le n\}}$, $M^n=\int_0^T(\theta^n)^TdB$ and $V^n=\int_0^T\norm{\theta^n}^2dt\le V=\int_0^T\norm\theta^2dt$. Novikov's condition gives $\E V<\infty$, so $M^n\to M=\int_0^T\theta^TdB$ in $L^2$, and almost surely along a subsequence, to which we pass. For $0<a\le1$ let $Z^{n,a}=e^{aM^n-\frac12a^2V^n}$ and $Z^a=e^{aM-\frac12a^2V}$. By the bounded case $\E Z^{n,a}=1$. For every event $F$ the Cauchy-Schwarz inequality gives
+$$\E[\mathbf 1_Fe^{\frac12M^n}]=\E\big[(Z^{n,1})^{1/2}\,\mathbf 1_Fe^{\frac14V^n}\big]\le\E\big[\mathbf 1_Fe^{\frac12V}\big]^{1/2}.$$
+For $a<1$ write $aM^n-\tfrac12a^2V^n=a^2\big(M^n-\tfrac12V^n\big)+(1-a^2)\cdot\tfrac{2a}{1+a}\cdot\tfrac12M^n$. Hölder's inequality with the exponents $\tfrac1{a^2}$ and $\tfrac1{1-a^2}$, and then Jensen's inequality for the power $\tfrac{2a}{1+a}<1$, give
+$$\E[\mathbf 1_FZ^{n,a}]\le\E[Z^{n,1}]^{a^2}\,\E\big[\mathbf 1_Fe^{\frac12M^n}\big]^{2a(1-a)}\le\E\big[\mathbf 1_Fe^{\frac12V}\big]^{a(1-a)} .$$
+The right side is small when $\Prob(F)$ is small, uniformly in $n$. So $(Z^{n,a})_n$ is uniformly integrable, and $\E Z^a=\lim_n\E Z^{n,a}=1$ ([[mp-limits-vitali]]). By Fatou's lemma $\E e^{\frac12M}\le\E[e^{\frac12V}]^{1/2}<\infty$ and $\E Z_T\le\liminf_n\E Z^{n,1}=1$. Hölder's inequality, now for the limits, gives
+$$1=\E Z^a\le\E[Z_T]^{a^2}\,\E\big[e^{\frac12M}\big]^{2a(1-a)}\longrightarrow\E Z_T\qquad(a\to1).$$
+So $\E Z_T=1$ and $Q$ is a probability.
+
+**The increments, in general.** Now $Z^{n,1}\to Z_T$ almost surely, and all means are 1. So $\E|Z^{n,1}-Z_T|=2\,\E(Z_T-Z^{n,1})^+\to0$ by dominated convergence. The bounded case for $\theta^n$, with $\tilde B^n_t=B_t-\int_0^t\theta^n_s\,ds$, says
+$$\E\big[Z^{n,1}\,\mathbf 1_A\,e^{i\lambda^T(\tilde B^n_t-\tilde B^n_s)}\big]=e^{-\frac12\norm\lambda^2(t-s)}\,\E[Z^{n,1}\mathbf 1_A]\qquad(A\in\mathcal F_s).$$
+Since $\tilde B^n_t\to\tilde B_t$ almost surely and the exponentials have absolute value 1, the limit $n\to\infty$ gives the same formula for $\theta$, and the conclusion is as before.
+:for sp-anal-klpath
+Let $\theta(x,t)=\tfrac1\sigma(a(x,t)-b(x,t))$ be bounded and let $a,b$ be Lipschitz in $x$. Let $X$ solve the equation with drift $b$ under a probability $P$ with Brownian motion $B$, so that $X$ has the law $P^b$. Put $\theta_t=\theta(X_t,t)$ and let $Z_T$, $Q$, $\tilde B$ be as in [[sp-anal-gir]]. Under $Q$ the process $\tilde B$ is a Brownian motion and
+$$dX=b\,dt+\sigma\,dB=b\,dt+\sigma(\theta_t\,dt+d\tilde B)=a\,dt+\sigma\,d\tilde B .$$
+$X_0$ keeps its law, since $\E[Z_T\mid\mathcal F_0]=1$. By [[sp-ito-exist]] the solution is a limit of explicit functions of the start and the Brownian motion, so its law is determined by the equation. Hence $X$ has the law $P^a$ under $Q$.
+
+Since $B_t=\tfrac1\sigma\big(X_t-X_0-\int_0^tb(X_s,s)\,ds\big)$, the variable $Z_T$ is a function of the path of $X$. So it is the density $\frac{dP^a}{dP^b}$ at that path. Therefore
+$$\KL(P^a\|P^b)=\E_Q\log Z_T=\E_Q\Big[\int_0^T\theta_t^T\,d\tilde B_t+\tfrac12\int_0^T\norm{\theta_t}^2dt\Big]=\tfrac12\,\E_Q\int_0^T\norm{\theta_t}^2dt ,$$
+where $dB=\theta\,dt+d\tilde B$ was inserted, and the Itô integral has mean 0 because $\theta$ is bounded.
+:for sp-anal-rev
+Assume that $p_t$ is positive and smooth, that $a$ and $\bar a(x,t)=-a(x,T-t)+\sigma^2\nabla\log p_{T-t}(x)$ are smooth and bounded with bounded derivatives, and that $p$ and its derivatives vanish at infinity. Let $\mathcal L_r$ be the generator of $X$ at time $r$ and $\bar{\mathcal L}_rf=(-a(\cdot,r)+\sigma^2\nabla\log p_r)^T\nabla f+\tfrac12\sigma^2\Delta f$.
+
+**Step 1, an identity.** Let $r<u$, let $f,g$ be test functions, and $v(r,x)=\E[g(X_u)\mid X_r=x]$, so that $\partial_rv+\mathcal L_rv=0$. Then $\E[f(X_r)g(X_u)]=\int f\,v\,p_r\,dx$, and with $\partial_rp=\mathcal L_r^*p$
+$$\frac d{dr}\E[f(X_r)g(X_u)]=\int\big(-f\,\mathcal L_rv+\mathcal L_r(fv)\big)p_r\,dx=\int\big(v\,\mathcal L_rf+\sigma^2\ip{\nabla v}{\nabla f}\big)p_r\,dx ,$$
+because $\mathcal L_r(fv)=f\mathcal L_rv+v\mathcal L_rf+\sigma^2\ip{\nabla f}{\nabla v}$. Integrate the last term by parts: $\int\ip{\nabla v}{\nabla f}p_r=-\int v\,(\Delta f+\ip{\nabla\log p_r}{\nabla f})\,p_r$. Together
+$$\frac d{dr}\E[f(X_r)g(X_u)]=-\int v\,(\bar{\mathcal L}_rf)\,p_r\,dx=-\E\big[(\bar{\mathcal L}_rf)(X_r)\,g(X_u)\big].$$
+
+**Step 2, the reversed process has the right averages.** Let $s<t$ and let $G$ be a bounded function of $Y$ at finitely many times up to $s$. In terms of $X$ these are times after $u=T-s$, so by the Markov property $\E[G\mid X_r,\,r\le u]=g(X_u)$ for some $g$. Integrate step 1 from $T-t$ to $T-s$:
+$$\E\Big[\Big(f(Y_t)-f(Y_s)-\int_s^t(\bar{\mathcal L}_{T-r}f)(Y_r)\,dr\Big)G\Big]=0 .$$
+So $f(Y_t)-\int_0^t\bar{\mathcal L}f(Y_r)dr$ is a martingale for the information of $Y$. By approximation this holds for polynomials $f$ too, since $Y$ has moments of all orders.
+
+**Step 3, the noise is a Brownian motion.** Let $M_t=Y_t-Y_0-\int_0^t\bar a(Y_r,r)\,dr$. With $f(x)=x_i$ step 2 says that $M$ is a martingale. With $f(x)=\norm{x-Y_s}^2$ and $\norm{x-Y_s}^4$, conditionally on the past of $s$, it gives $\E\norm{Y_t-Y_s}^2\le C(t-s)$ and then $\E\norm{Y_t-Y_s}^4\le C(t-s)^2$. With $f(x)=(x-Y_s)_i(x-Y_s)_j$ it gives $\E[(M_t-M_s)_i(M_t-M_s)_j\mid Y_r,r\le s]=\sigma^2(t-s)\mathbf 1_{\{i=j\}}+O((t-s)^{3/2})$. Let $\tilde B=M/\sigma$ and cut $[s,t]$ into $n$ equal pieces of length $\delta$. Taylor's formula for the exponential on one piece gives
+$$\E\big[e^{i\lambda^T\Delta\tilde B}\,\big|\,\text{past}\big]=1-\tfrac12\norm\lambda^2\delta+O(\delta^{3/2})$$
+in $L^1$, by the moment bounds. Multiply over the $n=\tfrac{t-s}\delta$ pieces, conditioning from the last to the first, and let $\delta\to0$: $\E[e^{i\lambda^T(\tilde B_t-\tilde B_s)}\mid\text{past}]=e^{-\frac12\norm\lambda^2(t-s)}$. As in the proof of [[sp-anal-gir]], $\tilde B$ is a Brownian motion, and $dY=\bar a\,dt+\sigma\,d\tilde B$.
+:for sp-anal-bridge
+**The bridge.** For $t<T$ the variable $B_t-\tfrac tTB_T$ is uncorrelated with $B_T$, since $\min(t,T)-\tfrac tTT=0$. All these variables are jointly Gaussian, so the process $\beta_t=B_t-\tfrac tTB_T$ is independent of $B_T$. Given $B_T=y$ the process $B_t$ is therefore $\tfrac tTy+\beta_t$, a Gaussian process with mean $\tfrac tTy$ and covariance $s-\tfrac{st}T=\tfrac{s(T-t)}T$ for $s\le t$.
+
+The equation is linear. Itô's product rule shows that $\frac{X_t-y}{T-t}$ has the differential $\frac{dB_t}{T-t}$, so
+$$X_t=\tfrac tTy+(T-t)\int_0^t\frac{dB_u}{T-u}.$$
+This is a Gaussian process with mean $\tfrac tTy$ and covariance $(T-s)(T-t)\int_0^s\frac{du}{(T-u)^2}=(T-s)(T-t)\Big(\frac1{T-s}-\frac1T\Big)=\frac{s(T-t)}T$ for $s\le t$ ([[sp-ito-wiener]]). The two processes have the same finite-dimensional laws and continuous paths, so they have the same law.
+
+**The general statement.** Let $h>0$ be the conditional probability, or density, of the event given $X_t=x$, and suppose that $\nabla\log h$ is bounded on $[0,t_1]$ for a $t_1<T$. For an event $A$ decided by time $t_1$, the Markov property gives $P(A\mid\text{event})=\E\big[\mathbf 1_A\,\tfrac{h(X_{t_1},t_1)}{h(X_0,0)}\big]$ for a fixed start. By the backward equation the $dt$ term of $h(X_t,t)$ vanishes, so $dh=\nabla h^T\sigma\,dB$ and
+$$d\log h=\theta^TdB-\tfrac12\norm\theta^2dt,\qquad\theta=\sigma^T\nabla\log h(X_t,t).$$
+So the density is the variable $Z_{t_1}$ of Girsanov's theorem. Under the conditioned law $dB=\theta\,dt+d\tilde B$, and $dX=(a+\sigma\sigma^T\nabla\log h)\,dt+\sigma\,d\tilde B$ up to time $t_1$. For the Brownian bridge $\nabla\log h=\tfrac{y-x}{T-t}$, which agrees with the first part.
+:for sp-anal-ibp | Proof
+**Integration by parts.** Let $J=\int_0^Th\,dB$. The vector $(I_1,\dots,I_k,J)$ is Gaussian with mean 0 and $\Cov(I_i,J)=\int_0^Th_ih\,dt$ ([[sp-ito-wiener]]). We may take $h_1,\dots,h_k$ orthonormal in $L^2(0,T)$, by a linear change of variables in $f$, which does not change $D_tF$. Then $J=\sum_ic_iI_i+J'$ with $c_i=\int h_ih\,dt$ and $J'$ independent of the $I_i$ with mean 0. By Stein's lemma in each variable ([[st-gauss-thm-stein]])
+$$\E[FJ]=\sum_ic_i\E[f(I)I_i]=\sum_ic_i\E\,\partial_if(I)=\E\int_0^TD_tF\,h_t\,dt .$$
+
+**Random integrands.** Let $u=\varphi\,\mathbf 1_{(s,t]}$, where $\varphi$ is of the same form as $F$ but with functions $h_i$ that vanish after $s$. Then $F\varphi$ has the derivative $\varphi D_rF+FD_r\varphi$, and $D_r\varphi=0$ for $r>s$. The first formula for $F\varphi$ and $h=\mathbf 1_{(s,t]}$ gives $\E\big[F\int_0^Tu\,dB\big]=\E\int_0^TD_rF\,u_r\,dr$. By linearity and the isometry it holds for limits of such $u$, in particular for $u_t=h_tZ_t$ with $h$ a step function and $Z_t=\exp\big(\int_0^th\,dB-\tfrac12\int_0^th^2ds\big)$.
+
+**The representation.** By Itô's formula $Z_T=1+\int_0^Th_tZ_t\,dB_t$. Let $m_t=\E[D_tF\mid\mathcal F_t]$ and $G=F-\E F-\int_0^Tm_t\,dB_t$. By the previous step, the tower rule and the isometry,
+$$\E[FZ_T]=\E F+\E\int_0^TD_tF\,h_tZ_t\,dt=\E F+\E\int_0^Tm_t\,h_tZ_t\,dt=\E\Big[\Big(\E F+\int_0^Tm_t\,dB_t\Big)Z_T\Big].$$
+So $\E[GZ_T]=0$ for every step function $h$, that is $\E\big[G\,e^{\sum_j\lambda_jB_{t_j}}\big]=0$ for all $\lambda_j$ and $t_j$. The measures $G^+dP$ and $G^-dP$ therefore give the vector $(B_{t_1},\dots,B_{t_k})$ the same moment generating function, so they agree on all events decided by finitely many values of $B$ ([[mp-lln-mgf]]), and by [[mp-measures-unique]] on all events decided by $B$. Since $G$ is a function of $B$, $G=0$.

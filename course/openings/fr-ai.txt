@@ -1,0 +1,33 @@
+# fr-ai 87.0
+heading: The objects of this module: claim, formal statement, proof, dependencies
+A proof assistant answers one question with near certainty: does this proof prove this formal statement from these axioms? It does not answer whether the formal statement says what the paper says. This section separates the two questions and gives a procedure for checking the second by hand.
+:def formal | Formal statement, checked proof
+A **formal statement** is a sentence in the language of a proof assistant in which every object has a type and every hypothesis is written down. A **checked proof** is a proof object that the assistant's kernel, a small program, has accepted as a proof of that sentence. The **trusted base** of the result is the kernel, the axioms used, and the definitions that occur in the statement.
+:def gap | Translation gap
+The **translation gap** is any difference between the informal claim and the formal statement. A checked proof has no bearing on it.
+:prop vacuous | A contradictory hypothesis proves everything
+If the hypotheses $H$ of a statement cannot hold together, then "$H$ implies $C$" is true for every conclusion $C$.
+:proof
+An implication is false only when its hypothesis is true and its conclusion is false ([[br-proofs]]). The hypothesis is never true.
+:text
+So the first test of a formal theorem is an example that satisfies all of its hypotheses. A theorem without examples has been checked, and it may still say nothing.
+:prop swap | Exchanged quantifiers
+The statements "$\forall\eps>0\ \exists N\ \forall n\ge N:\ |a_n|\le\eps$" and "$\exists N\ \forall\eps>0\ \forall n\ge N:\ |a_n|\le\eps$" differ. The second says that $a_n=0$ for all large $n$.
+:proof
+In the second, fix the $N$ and any $n\ge N$. Then $|a_n|\le\eps$ for every $\eps>0$, so $a_n=0$. The sequence $a_n=\tfrac1n$ satisfies the first and not the second.
+:ex conv | Conventions that change a statement
+Proof assistants work with functions that are defined everywhere, and a value must be chosen where mathematics leaves a gap. Common choices are $\tfrac10=0$ for real numbers, $a-b=0$ for natural numbers with $a<b$, and $\int f=0$ when $f$ is not integrable. With the first convention "$x\cdot\tfrac1x=1$ for all $x$" is false, and "$\tfrac1x\ge0$ for all $x\ge0$" is true, including at 0. With the last, "$\int f\le M$" says nothing about a function that is not integrable. So a bound on an integral must come with the integrability as a separate conclusion.
+:def dep | Dependency graph
+The **dependency graph** of a result has a node for each definition, lemma, axiom and cited theorem, and an arrow from each node to the nodes that use it. A node is **open** if it is assumed and not proved in the same development.
+:prop anc | A result is as safe as its ancestors
+If the result is false, then at least one of its ancestors in the graph is false or at least one step is invalid. If the open ancestors are wrong with probabilities at most $q_1,\dots,q_k$ and all steps are valid, the result is wrong with probability at most $q_1+\cdots+q_k$.
+:proof
+If all ancestors are true and all steps valid, then going through the graph in order shows that every node is true. The second claim is the union bound, and it needs no independence.
+:ex audit | A small audit
+**Informal claim.** "Gradient descent with step $\gamma\le1/L$ on a convex function with an $L$-Lipschitz gradient satisfies $f(x_T)-f^\star\le\frac{L\norm{x_0-x^\star}^2}{2T}$." **A proposed formal statement.** For all $f:\R^d\to\R$, all $L$, all $x_0,x^\star$ and all $T$: if $f$ is convex, $\nabla f$ is $L$-Lipschitz, and $x_{t+1}=x_t-\tfrac1L\nabla f(x_t)$, then $f(x_T)-f(x^\star)\le\frac{L\norm{x_0-x^\star}^2}{2T}$.
+
+Four differences appear when each symbol is read. (a) $T=0$ is allowed, and with $\tfrac10=0$ the claim becomes $f(x_0)\le f(x^\star)$, which is false. (b) $x^\star$ is any point, not a minimizer. The bound is still true, which the proof should show. (c) $L=0$ is allowed. Then $\nabla f$ is constant, the step $\tfrac10=0$ does not move, and the claim fails for a linear function. (d) The informal claim covers every step $\gamma\le1/L$, but its bound does not contain $\gamma$: for a very small step it is false. The correct bound is $\frac{\norm{x_0-x^\star}^2}{2\gamma T}$. The formal version uses $\gamma=\tfrac1L$ only. So the attempt at a formal statement has found an error in the informal one.
+:text
+**A procedure.** Read the formal statement without its name or comments. Write it in words. Test it on one example that satisfies the hypotheses, one that violates each hypothesis, and one extreme value for each parameter. List the axioms and the open nodes. Only then compare it with the paper. This takes an hour for a typical theorem, and none of it is done by the assistant.
+:check A formal theorem says: for every natural number $n$ with $n<0$ there is an estimator with risk 0. Is it provable? What has been learned?
+:answer It is provable, since no natural number is negative. Nothing has been learned about estimators.

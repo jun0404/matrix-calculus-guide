@@ -1,0 +1,25 @@
+# mm-var 64.0
+heading: The objects of this module: profile likelihood, error contrasts, chi-square laws
+Estimating a variance is biased when a mean must be estimated from the same data. This section defines the likelihoods that remove the mean, and the law of a sum of squares.
+:def prof | Profile likelihood
+Let the parameter be $(\beta,\theta)$, where $\theta$ is of interest and $\beta$ is a nuisance. The **profile log-likelihood** is $\ell_p(\theta)=\max_\beta\ell(\beta,\theta)$.
+:prop profmax | Maximizing in two stages
+$\hat\theta$ maximizes $\ell_p$, and $\hat\beta$ maximizes $\ell(\cdot,\hat\theta)$, if and only if $(\hat\beta,\hat\theta)$ maximizes $\ell$. If $\beta^\star(\theta)$ is a differentiable interior maximizer, then $\ell_p'(\theta)=\partial_\theta\ell(\beta^\star(\theta),\theta)$.
+:proof
+$\max_{\beta,\theta}\ell=\max_\theta\max_\beta\ell$. For the derivative use the chain rule. The term with $\partial_\beta\ell$ vanishes at the maximizer. This is the envelope theorem [[dopt-thm-envelope]].
+:def contrast | Error contrast
+Let $y=X\beta+e$ with $X\in\R^{N\times p}$ of rank $p$. An **error contrast** is a combination $a^Ty$ with $X^Ta=0$. Its law does not contain $\beta$.
+:prop ncontr | How many contrasts there are
+There is a matrix $K\in\R^{N\times(N-p)}$ with orthonormal columns and $K^TX=0$, and every error contrast is a combination of the entries of $K^Ty$. If $e\sim N(0,V)$, then $K^Ty\sim N(0,K^TVK)$.
+:proof
+The solutions of $X^Ta=0$ form a space of dimension $N-p$ ([[la-sys-thm-rn]]). Take an orthonormal basis as the columns of $K$. $K^Ty=K^Te$.
+:def chi | Chi-square law
+The **chi-square law** with $k$ degrees of freedom, $\chi^2_k$, is the law of $\norm Z^2$ for a standard Gaussian vector $Z\in\R^k$. It has mean $k$ and variance $2k$.
+:prop cochran | Projections of Gaussian noise
+Let $e\sim N(0,\sigma^2I_N)$ and let $P$ be an orthogonal projection of rank $r$. Then $\norm{Pe}^2/\sigma^2\sim\chi^2_r$ and $\norm{(I-P)e}^2/\sigma^2\sim\chi^2_{N-r}$, and the two are independent.
+:proof
+Choose an orthogonal $Q$ whose first $r$ columns span the range of $P$. $Z=Q^Te/\sigma$ is standard Gaussian by [[st-gauss-o-rot]], $\norm{Pe}^2/\sigma^2=\sum_{i\le r}Z_i^2$ and $\norm{(I-P)e}^2/\sigma^2=\sum_{i>r}Z_i^2$. The mean and variance of $\chi^2_k$ follow from $\E Z_1^2=1$ and $\E Z_1^4=3$.
+:ex var | Why the maximum likelihood variance is too small
+For $y_i=\mu+e_i$ with $e_i\sim N(0,\sigma^2)$ the maximum likelihood estimate $\tfrac1N\sum(y_i-\bar y)^2$ has mean $\frac{N-1}N\sigma^2$, since the residuals have $N-1$ degrees of freedom. The likelihood of the $N-1$ contrasts gives $\frac1{N-1}\sum(y_i-\bar y)^2$, which is unbiased. This is REML in the simplest case.
+:check With $N=5$ observations and one mean, by what factor does REML increase the maximum likelihood estimate of the variance?
+:answer $\tfrac N{N-1}=1.25$.

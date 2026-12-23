@@ -1,0 +1,25 @@
+# mf 15.0
+heading: The objects of this module: polynomials and power series of a matrix
+A function of a matrix should agree with what multiplication already defines. So the construction starts from polynomials, passes to power series, and only then uses eigenvalues ([[mf-def-func]]).
+:def poly | Polynomial of a matrix, commuting matrices
+For $p(t)=\sum_{k=0}^mc_kt^k$ and a square matrix $A$, $p(A)=\sum_{k=0}^mc_kA^k$ with $A^0=I$. Matrices $A,B$ **commute** if $AB=BA$.
+:prop calc | Rules for polynomials of a matrix
+$(p+q)(A)=p(A)+q(A)$, $(pq)(A)=p(A)q(A)$, and $p(SAS^{-1})=S\,p(A)\,S^{-1}$. If $Av=\lambda v$ then $p(A)v=p(\lambda)v$. If $B$ commutes with $A$, it commutes with $p(A)$.
+:proof
+The first is clear, and the second follows from $A^jA^k=A^{j+k}$. $(SAS^{-1})^k=SA^kS^{-1}$, because the inner factors cancel. $A^kv=\lambda^kv$ by induction. $BA^k=A^kB$ by induction.
+:prop interp | For a symmetric matrix every function is a polynomial
+Let $A=Q\diag(\lambda_i)Q^T$ and let $\varphi$ be any function on the eigenvalues. There is a polynomial $p$ with $p(\lambda_i)=\varphi(\lambda_i)$ for all $i$, and $p(A)=Q\diag(\varphi(\lambda_i))Q^T$. So the right side depends only on $A$ and $\varphi$, not on the choice of $Q$.
+:proof
+For the distinct eigenvalues $\mu_1,\dots,\mu_r$ take $p(t)=\sum_a\varphi(\mu_a)\prod_{b\ne a}\frac{t-\mu_b}{\mu_a-\mu_b}$. By the rules above $p(A)=Q\,p(\Lambda)\,Q^T$ and $p(\Lambda)=\diag(p(\lambda_i))$. The left side does not contain $Q$.
+:def series | Power series of a matrix
+Let $\varphi(t)=\sum_{k\ge0}c_kt^k$ converge for $|t|<R$, and let $\norm A_2<R$. Then $\varphi(A)=\sum_{k\ge0}c_kA^k$, the limit of the partial sums.
+:prop conv | The series converges
+The partial sums form a Cauchy sequence, and for symmetric $A$ the limit is $Q\diag(\varphi(\lambda_i))Q^T$. The exponential series $e^A=\sum_k\frac{A^k}{k!}$ converges for every square matrix.
+:proof
+$\norm{\sum_{k=m}^nc_kA^k}\le\sum_{k=m}^n|c_k|\norm A^k$, a piece of a convergent series, since a power series converges absolutely inside its radius. Every entry is then a Cauchy sequence of numbers. For symmetric $A$, $|\lambda_i|\le\norm A_2<R$, and $\sum_{k\le n}c_kA^k=Q\diag(\sum_{k\le n}c_k\lambda_i^k)Q^T$. For the exponential $R=\infty$.
+:thm simdiag | Commuting symmetric matrices share an eigenbasis
+Symmetric $A,B$ commute if and only if there is an orthogonal $Q$ for which $Q^TAQ$ and $Q^TBQ$ are both diagonal.
+:proof
+Diagonal matrices commute, which gives one direction. Conversely let $AB=BA$ and let $V$ be an eigenspace of $A$ for $\lambda$. For $v\in V$, $A(Bv)=BAv=\lambda Bv$, so $B$ maps $V$ into itself. Restricted to $V$, $B$ is symmetric, so $V$ has an orthonormal basis of eigenvectors of $B$. Collect these bases over all eigenspaces of $A$.
+:check For $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ compute $e^{tN}$.
+:answer $N^2=0$, so $e^{tN}=I+tN=\begin{pmatrix}1&t\\0&1\end{pmatrix}$. The eigenvalues alone, both 0, would not show the entry $t$.
