@@ -278,5 +278,11 @@
     "fr-synth"
    ]
   }
- ]
+ ],
+ "titles": {
+  "lsp": [
+   "Spectral Theory at Work: Perturbation, Majorization, Graphs and Markov Chains",
+   "Spectral theory at work"
+  ]
+ }
 }

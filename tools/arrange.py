@@ -109,6 +109,10 @@ def arrange(page, D, searches):
         for m in p['modules']:
             by[m]['p'] = pi
     D['ch'] = [by[m] for m in new]
+    for m, (t, short) in order.get('titles', {}).items():             # modules whose content changed get a new name
+        by[m]['t'], by[m]['s'] = t, short
+        for e in (e for se in searches for e in se if e[0] == 'M' and e[2] == m):
+            e[4] = t
     D['ids'] = dict((k, pos[old[v]]) for k, v in D['ids'].items())
     for s in searches:
         for e in s:
@@ -137,7 +141,7 @@ def arrange(page, D, searches):
     n = len(placed)
     for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
                  ('and every section ends with study notes.', 'and most sections end with study notes.'),
-                 ('</style>', '.box.prf{display:flow-root}\n</style>')):               # the end sign of a proof stays inside its box
+                 ('</style>', '.box.prf{display:flow-root}\ndetails.moved{margin:1.1rem 0 .4rem;border-top:1px solid var(--border);padding-top:.5rem}\ndetails.moved>summary{font-weight:600;color:var(--text-muted)}\ndetails.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);margin:.25rem 0}\n.movedrest{font-size:.9rem;color:var(--text-muted);margin-bottom:.6rem}\n</style>')):               # the end sign of a proof stays inside its box
         assert a in page, a
         page = page.replace(a, b, 1)
     page = re.sub(r'(<b data-count="modules">)\d+', r'\g<1>%d' % n, page)

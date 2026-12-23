@@ -16,6 +16,7 @@ An expectation is a weighted average. For finitely many values the formula is sc
 :def simple | Simple function and its integral
 A **simple function** is a measurable function with finitely many values, all in $[0,\infty)$. If its distinct values are $c_1,\dots,c_k$ on the events $A_i=\{f=c_i\}$, its integral is
 $$\int f\,d\mu=\sum_{i=1}^kc_i\,\mu(A_i).$$
+Here and everywhere in integration $0\cdot\infty=0$: a value 0 contributes nothing, however large the set on which it is taken.
 :lem simplerules | The integral of simple functions
 For simple $f,g$ and $a,b\ge0$: $\int(af+bg)\,d\mu=a\int f\,d\mu+b\int g\,d\mu$, and $f\le g$ implies $\int f\,d\mu\le\int g\,d\mu$. For fixed simple $f$ the map $A\mapsto\int f\mathbf 1_A\,d\mu$ is a measure.
 :proof

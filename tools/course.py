@@ -27,6 +27,7 @@ from check import parse, MATH, prose
 import inventory
 import fnd
 import arrange
+import fold
 
 C = os.path.join(ROOT, 'course')
 BASE = 'main'
@@ -166,8 +167,16 @@ def main():
         at = next(k for k, b in enumerate(obj['blocks']) if 'i' in b)
         obj['blocks'].insert(at, {'i': sid, 't': title, 'c': to_tokens(html)})
         old_objs[f.ch] = obj; opened[f.ch] = (sid, title, html)
+    # one closed list per section for the lines that moved items leave behind
+    folded = {}
+    for cid in moved_by_old:
+        old_objs[cid]['blocks'], gone, last = fold.fold(cid, old_objs[cid]['blocks'])
+        folded[cid] = (gone, last)
     # checks on the new chapters
     new_ids = {}
+    for cid, (gone, last) in folded.items():
+        if last:
+            new_ids[last[0]] = cid
     for cid, (sid, title, html) in opened.items():
         parse(html, errors, cid + ' opening')
         for i in re.findall(r'\bid="([^"]+)"', MATH.sub('', html)):
@@ -249,6 +258,9 @@ def main():
         c = D['ch'][place[cid]]; c['secs'].insert(0, [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])
         for bx in re.finditer(r'<div class="box (?:thm|def|ex)" id="([^"]+)"><div class="label">(\w+ [\w.]+)(?: <span class="bname">\((.*?)\)</span>)?</div>', html, re.S):
             search.append([TAGS[bx.group(2).split(' ')[0]] if bx.group(2).split(' ')[0] in TAGS else 'D', place[cid], bx.group(1), bx.group(2), re.sub(r'<[^>]+>|[\u27e6\u27e7]', '', bx.group(3) or ''), ''])
+    for cid, (gone, last) in folded.items():
+        c = D['ch'][place[cid]]
+        c['secs'] = [[x[0], fold.TITLES.get(x[0], x[1])] for x in c['secs'] if x[0] not in gone] + ([list(last)] if last else [])
     for c in D['ch']:
         if c['id'] == 'intro':
             for sec in c['secs']:
@@ -272,6 +284,8 @@ def main():
     page = page.replace(hook, mig + "    function paintLate() {\n      var ch0 = chId(); if (ch0) migrateInto(ch0);\n      var ch = chId(); if (!ch || !all[ch]) return;")
     s1 = json.loads(inventory.git_show(BASE, 'search.json'))
     for e in s1:
+        if e[0] == 'S' and e[2] in fold.TITLES:
+            e[4] = fold.TITLES[e[2]]
         if e[2] in D['ids'] and e[2] in moved_ids:
             e[1] = D['ids'][e[2]]
         if e[2] == 'parts-overview':
