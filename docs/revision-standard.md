@@ -25,7 +25,8 @@ The study order is `course/order.json`.
 
 Added proofs are in `course/proofs/<module>.txt`, one block `:for <statement id> | label` each. A label that starts with `part:` marks a
 partial proof, and the badge on the site says so. A false statement, or a pointer that is out of date, is
-corrected in `course/fixes/<module>.txt` with the old and the new text. False statements are recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`.
+corrected in `course/fixes/<module>.txt` with the old and the new text. False statements are recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`. The overview boxes
+(`ov.json`) are corrected in `course/intros/overviews.json`.
 
 ## How the revised course is built
 

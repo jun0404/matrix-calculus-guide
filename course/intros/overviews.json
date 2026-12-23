@@ -1,0 +1,40 @@
+{
+ "sections": {
+  "lsp-eig": "la-schur-s3",
+  "lsp-var": "la-sym-s4",
+  "lsp-svd": "la-svd-s3",
+  "lsp-dk": "la-pert-s2",
+  "lsp-graph": "la-graph-s2",
+  "lsp-mc": "la-graph-s4"
+ },
+ "modules": {
+  "lsp": "<div class=\"box note ovw\"><div class=\"label\">Overview: which problem trains which tool</div><p><strong>Purpose.</strong> This module has no new theory. It practices the choice of a tool, so first decide for yourself which theorem a problem needs. The list below gives the answer.</p>\n<details class=\"ans\"><summary>Show the tool for each problem</summary><div><ul><li><strong>Weyl and interlacing.</strong> Problems 1.10 and 1.23.</li><li><strong>Rayleigh, Ky Fan and trace inequalities.</strong> Example 1.12, Drill 1.28, Problems 1.13, 1.15, 1.21 and 1.27.</li><li><strong>Davis-Kahan.</strong> Problems 1.18 and 1.24. The second one also needs the Laplacian.</li><li><strong>Singular values.</strong> Problems 1.14, 1.20 and 1.28.</li><li><strong>Eigenvalues of a special matrix.</strong> Problems 1.29 and 1.33.</li><li><strong>Reversible chains.</strong> Problem 1.25.</li></ul></div></details>\n<p><strong>Suggested order.</strong> Problems 1.10, 1.27, 1.28 and 1.29 first. They need one step each. Problems 1.23, 1.24 and 1.25 last.</p></div>",
+  "m0": "<div class=\"box note ovw\"><div class=\"label\">Overview: how this module is organized</div><p><strong>Purpose.</strong> This module fixes the notation of matrix calculus and collects the formulas that later derivative computations use. It contains no application of its own.</p>\n<ul><li><strong>Notation.</strong> <a class=\"ref\" href=\"#m0-notation\">Notation at a glance</a> and <a class=\"ref\" href=\"#m0-shapes\">What shape is a derivative?</a> separate four objects that are easy to confuse: the derivative ⟦f'(x)⟧ (a linear operator), the differential ⟦df⟧, the finite change ⟦\\delta f⟧, and the gradient ⟦\\nabla f⟧ (defined only for scalar ⟦f⟧).</li><li><strong>Reference.</strong> The <a class=\"ref\" href=\"#m0-cheat\">cheat sheet</a> with <a class=\"ref\" href=\"#m0-proofs\">proofs of its formulas</a>. Consult it while working on later modules instead of reading it in one pass. <a class=\"ref\" href=\"#m0-littleo\">Little-o bookkeeping</a> justifies dropping products of two small changes.</li><li><strong>Workshop.</strong> <a class=\"ref\" href=\"#m0-gjh\">Gradients, Jacobians and Hessians</a> drills the three differentiation routines and ends with a generator that makes new questions.</li><li><strong>Moved.</strong> Matrix products, traces and the Frobenius inner product are now taught in <a class=\"ref\" href=\"#tk-products\">Module T1</a>, <a class=\"ref\" href=\"#tk-trace\">Module T2</a> and <a class=\"ref\" href=\"#tk-data\">Module T3</a>.</li></ul>\n<p><strong>Result to retain.</strong> Every differential of a scalar function of a matrix can be rewritten as ⟦df=\\langle G,dA\\rangle⟧, and the matrix ⟦G⟧ is then the gradient.</p></div>"
+ },
+ "text": [
+  [
+   "ch",
+   "intro",
+   "Every section ends with study notes.",
+   "Most sections of the original modules end with study notes."
+  ],
+  [
+   "ch",
+   "intro",
+   "There are 330 such lists.",
+   "There are {memo} such lists."
+  ],
+  [
+   "sec",
+   "parts-overview",
+   "They state several results without proof and link to the papers.",
+   "Most of their statements are proved. The others are marked as cited or as a partial proof, with links to the papers."
+  ],
+  [
+   "sec",
+   "parts-overview",
+   "Long modules and long sections of Parts II to XII now begin with an overview box of this kind.",
+   "Many long modules and long sections begin with an overview box of this kind."
+  ]
+ ]
+}

@@ -7,11 +7,12 @@ every batch.
 
 | Unit | Where | Checks passed |
 |---|---|---|
-| Module L7, perturbation and majorization: principal angles, Davis-Kahan, majorization as averaging (Hardy, Littlewood, Polya), Schur and Horn, Jensen for finite sums, concave functions, Lidskii. 42 original items, 4 new problems, 2 figures | `course/lessons/la-pert.src.html` | build, preservation, formulas, render, site test, `tools/numcheck/l7.py`, 4 of 4 sessions in range |
-| Module L8, graphs and Markov chains: Laplacian as a Gram matrix, filling in missing labels, ratio cuts, stationary distributions (existence, uniqueness), detailed balance, spectral convergence. 47 original items, 4 new problems, 2 figures | `course/lessons/la-graph.src.html` | same, `tools/numcheck/l8.py`, 4 of 4 sessions in range |
+| Module L7, perturbation and majorization: principal angles, Davis-Kahan, majorization as averaging (Hardy, Littlewood, Polya), Schur and Horn, Jensen for finite sums, concave functions, Lidskii. 44 original items, 4 new problems, 2 figures | `course/lessons/la-pert.src.html` | build, preservation, formulas, render, site test, `tools/numcheck/l7.py`, 4 of 4 sessions in range |
+| Module L8, graphs and Markov chains: Laplacian as a Gram matrix, filling in missing labels, ratio cuts, stationary distributions (existence, uniqueness), detailed balance, spectral convergence. 45 original items, 4 new problems, 2 figures | `course/lessons/la-graph.src.html` | same, `tools/numcheck/l8.py`, 4 of 4 sessions in range |
 | Module 1 is now the spectral practice: Example 1.12, Drill 1.28, Problems 1.10, 1.13 to 1.15, 1.18, 1.20, 1.21, 1.23 to 1.25, 1.27 to 1.29, 1.33, with a table "which theorem answers which question" | `course/intros/lsp.src.html` | same |
 | The opening of Module 1 (`lsp-o-...`) moved into the two lessons. The items kept their addresses and got the labels L7.x and L8.x | `tools/course.py` registers such ids | label check |
 | Links to the sections of old Module 1 lead to the lessons | `SECTION` in `tools/arrange.py`, `course/fixes/intro.txt`, `lnm.txt`, `dl-linear.txt`, `sp-proc.txt` | label check |
+| Overview boxes (`ov.json`): the boxes of Module 1 and of the Toolkit described sections that had moved and were rewritten. The six section boxes of old Module 1 are now closing summaries ("Looking back") in L3, L5, L6, L7 and L8. The introduction now gives the counted number of memorize lists (386, it said 330) and says that most research statements are proved | `course/intros/overviews.json` | build fails if a text does not apply exactly once |
 
 All spectral sections of old Module 1 are placed. **Next unit:** group 02 continues with old Module 2 (norms, duality, conditioning) as
 timed sessions, then old Module 3 (semidefinite order, Schur complements). After that S1 (filtrations and martingales) from the opening

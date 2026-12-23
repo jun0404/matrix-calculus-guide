@@ -16,7 +16,7 @@
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>What does a Laplacian know about its graph?</td><td>Definition 1.34, Theorem 1.35, the application pattern, the check with numbers, Drills 1.62 to 1.66 and 1.68</td><td>64 minutes</td></tr>
-<tr><td>2</td><td>Where should a graph be cut?</td><td>Theorem 1.36 with the text around it, Example 1.37, the insight on smoothness, Example 1.41, Drill 1.67, Problems 1.5 and 1.6, the study notes</td><td>69 minutes</td></tr>
+<tr><td>2</td><td>Where should a graph be cut?</td><td>Theorem 1.36 with the text around it, Example 1.37, the insight on smoothness, Example 1.41, Drill 1.67, Problems 1.5 and 1.6, the study notes</td><td>70 minutes</td></tr>
 <tr><td>3</td><td>Where does a Markov chain settle?</td><td>The opening of the section, Definition 1.38, Drill 1.71, Problems 1.32 and 1.16</td><td>70 minutes</td></tr>
 <tr><td>4</td><td>How fast does a chain forget its start?</td><td>Theorem 1.39, Example 1.40, the check with numbers, the pattern, two insights, Drills 1.69, 1.70 and 1.72 to 1.75, Problem 1.22, the study notes, the key takeaways of Module 1</td><td>73 minutes</td></tr>
 </table></div>
@@ -93,7 +93,7 @@
 @@block i=la-graph-s2
 @@title Session 2. Where should a graph be cut?
 <h3 id="la-graph-s2">Session 2. Where should a graph be cut?</h3>
-<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 9, practice 41, correction 5.</p>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 9, practice 41, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State the three parts of Theorem 1.35. What is the smallest value of ⟦x^TAx/x^Tx⟧ over all ⟦x\ne0⟧, and over all ⟦x⟧ orthogonal to an eigenvector for the smallest eigenvalue?</p>
 <p><strong>A question to answer first.</strong> The path ⟦1-2-3-4⟧ can be cut into two parts by removing one edge. Every such cut costs the same. Which one is best if small parts should be avoided, and how could a formula express that?</p>
 <p>The middle one, because it leaves two parts of the same size. The formula below multiplies the cost by ⟦\tfrac1{|S|}+\tfrac1{|S^c|}⟧. For the middle cut this gives ⟦1\cdot(\tfrac12+\tfrac12)=1⟧, and for cutting off one end ⟦1\cdot(1+\tfrac13)=\tfrac43⟧.</p>
@@ -136,6 +136,10 @@
 <p>(c) ⟦\mu_1=0⟧ and ⟦\mathrm{cut}(S)=\mathrm{cut}(S^c)⟧, so it is the bound ⟦\mu_2\le\mathrm{RatioCut}(S)⟧ of Theorem 1.36.</p>
 <p>(d) ⟦0+0.438\le\tfrac13+\tfrac13=0.667⟧.</p>
 </div></details>
+</div>
+<div class="box note ovw"><div class="label">Looking back: Sessions 1 and 2 in one paragraph</div>
+<p>A weighted graph on the data points is turned into the symmetric matrix ⟦L=D-W⟧, the Laplacian. Theorem 1.35 gives the identity <b class="k">⟦x^TLx=\sum_{i\lt j}w_{ij}(x_i-x_j)^2⟧</b>, from which it follows that ⟦L⟧ is positive semidefinite and that the constant vector has eigenvalue zero. Theorem 1.36 shows that the second smallest eigenvalue is a lower bound for the ratio cut of every partition of the graph into two parts.</p>
+<p>Spectral clustering uses the eigenvector of that eigenvalue (the Fiedler vector) in place of the exact minimization over partitions, which is a hard combinatorial problem. Example 1.37 computes a case by hand.</p>
 </div>
 {{UNIT:lsp-graph~study1}}
 
@@ -194,7 +198,7 @@
 @@block i=la-graph-s4
 @@title Session 4. How fast does a chain forget its start?
 <h3 id="la-graph-s4">Session 4. How fast does a chain forget its start?</h3>
-<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 10, practice 43, correction 5.</p>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 8, worked examples and proofs 10, practice 42, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> What does detailed balance say? If ⟦S⟧ is symmetric with the eigenvalues ⟦1,\ 0.6,\ -0.2⟧, how much can ⟦S⟧ stretch a vector that is orthogonal to the first eigenvector?</p>
 <p><strong>A question to answer first.</strong> The machine of the last session runs with probability ⟦0.9,\ 0.84,\ 0.804,\ 0.7824⟧ after 1, 2, 3 and 4 hours, and the limit is ⟦0.75⟧. By what factor does the distance to the limit shrink in each hour?</p>
 <p>The distances are ⟦0.15,\ 0.09,\ 0.054,\ 0.0324⟧. Each is ⟦0.6⟧ times the one before, and ⟦0.6⟧ is the second eigenvalue of ⟦P⟧. For a reversible chain with any number of states the second largest absolute value of an eigenvalue plays this role. The proof changes the coordinates so that ⟦P⟧ becomes symmetric.</p>
@@ -231,5 +235,9 @@
 </svg>
 <figcaption>The lazy walk of Problem 1.22 on a cycle with 10 vertices, on a logarithmic scale. After a few steps the exact distance (solid) runs parallel to the bound ⟦3\cdot0.9045^t⟧ (dashed). The theorem has the right rate, and only the constant is too large.</figcaption>
 </figure>
+<div class="box note ovw"><div class="label">Looking back: Sessions 3 and 4 in one paragraph</div>
+<p>A Markov chain with transition matrix ⟦P⟧ is reversible when ⟦\pi_iP_{ij}=\pi_jP_{ji}⟧ for its stationary distribution ⟦\pi⟧. Theorem 1.39 shows that ⟦P⟧ is then similar to the symmetric matrix ⟦\Pi^{1/2}P\,\Pi^{-1/2}⟧. Its eigenvalues are therefore real, and <b class="k">the distance to the stationary distribution decreases like ⟦\lambda_\ast^t⟧</b>, where ⟦\lambda_\ast⟧ is the second largest absolute value of an eigenvalue.</p>
+<p>The quantity ⟦1-\lambda_\ast⟧ is the absolute spectral gap. Its inverse gives the order of the number of steps a sampling algorithm needs, which is the efficiency measure for Markov chain Monte Carlo.</p>
+</div>
 {{UNIT:lsp-mc~study1}}
 {{UNIT:lsp-mc~take1}}

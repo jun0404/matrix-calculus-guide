@@ -16,7 +16,7 @@
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>How do you measure the angle between two subspaces?</td><td>The opening of the section on Davis-Kahan, Problems 1.31 and 1.30</td><td>73 minutes</td></tr>
-<tr><td>2</td><td>How far can noise turn an eigenvector?</td><td>Theorem 1.27, Corollary 1.28, Example 1.29, the pattern, the check with numbers, Drills 1.6 and 1.48 to 1.54, Problem 1.17, the insight on PCA, the study notes</td><td>72 minutes</td></tr>
+<tr><td>2</td><td>How far can noise turn an eigenvector?</td><td>Theorem 1.27, Corollary 1.28, Example 1.29, the pattern, the check with numbers, Drills 1.6 and 1.48 to 1.54, Problem 1.17, the insight on PCA, the study notes</td><td>73 minutes</td></tr>
 <tr><td>3</td><td>Which numbers can stand on the diagonal?</td><td>Definition 1.30, Theorem 1.31, the text between them, Drills 1.55 to 1.58 and 1.61, Problem 1.7</td><td>68 minutes</td></tr>
 <tr><td>4</td><td>What does an average do to a sum of concave functions?</td><td>Theorem 1.32, Example 1.33, master idea 3 at work, the check with numbers, the insight on entropy, Drills 1.59 and 1.60, Problem 1.19, the study notes</td><td>73 minutes</td></tr>
 </table></div>
@@ -97,7 +97,7 @@
 @@block i=la-pert-s2
 @@title Session 2. How far can noise turn an eigenvector?
 <h3 id="la-pert-s2">Session 2. How far can noise turn an eigenvector?</h3>
-<p class="uses">Session plan, 72 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 12, practice 40, correction 5.</p>
+<p class="uses">Session plan, 73 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 12, practice 41, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State Weyl's inequality, Theorem 1.15. What does ⟦\norm{\hat V_\perp^TV}_F⟧ measure? For ⟦\begin{pmatrix}a&b\\b&d\end{pmatrix}⟧, which rotation makes the matrix diagonal?</p>
 <p><strong>A question to answer first.</strong> The matrix ⟦\diag(1,\ 1.01)⟧ gets the noise ⟦0.01⟧ in both off-diagonal places. Its eigenvalues move by less than ⟦0.01⟧. How far does the top eigenvector turn: by less than 1 degree, by about 6 degrees, or by more than 30?</p>
 <p>By ⟦31.7⟧ degrees, as the check with numbers below computes. The noise is small compared with the eigenvalues, but it is as large as the gap between them, and only the gap counts. The next theorem says this for every size, and for a group of eigenvectors at once.</p>
@@ -123,6 +123,10 @@
 {{UNIT:lsp-dk-dr6}}
 {{UNIT:lsp-dk-dr7}}
 {{UNIT:lsp-p-dktight}}
+<div class="box note ovw"><div class="label">Looking back: the session in one paragraph</div>
+<p>Weyl's inequality controls eigenvalues. This session controls eigenvectors, or more generally the subspace spanned by the leading ⟦k⟧ eigenvectors. The distance between two subspaces is measured by the sines of the angles between them.</p>
+<p>Theorem 1.27 bounds this distance by ⟦\norm{EV}_F/\delta⟧, where ⟦E⟧ is the perturbation and ⟦\delta⟧ is the separation between the retained and the discarded eigenvalues. Corollary 1.28 expresses the bound through the eigengap of the unperturbed matrix. The rule to retain: <b class="k">up to a constant factor, an eigenspace rotates by at most the size of the perturbation divided by the gap.</b> The insight on principal component analysis applies this to the sample size that the method needs.</p>
+</div>
 {{UNIT:lsp-dk~study1}}
 
 @@block i=la-pert-s3

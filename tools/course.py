@@ -244,7 +244,21 @@ def main():
     bad = arrange.check_fixes()
     if bad:
         print('\n'.join('  FAIL ' + e for e in bad)); return 1
-    open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))
+    ov = json.loads(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))     # overview boxes: they follow their sections into the lessons
+    new_ov = json.load(open(os.path.join(C, 'intros', 'overviews.json'), encoding='utf-8'))
+    for old, new in new_ov['sections'].items():                              # these six became a closing summary, so that the session still opens with its question
+        if 'Looking back: ' not in json.dumps([b for o in new_objs.values() for b in o['blocks'] if b.get('i') == new], ensure_ascii=False):
+            print('  FAIL overviews.json: no closing summary in', new); return 1
+        del ov['sec'][old]
+    memo = sum(open(os.path.join(ROOT, 'ch', f), encoding='utf-8').read().count('<strong>Memorize.</strong>') for f in os.listdir(os.path.join(ROOT, 'ch')))
+    for kind, key, a, b in new_ov['text']:                                     # each correction applies exactly once
+        t = json.dumps(ov[kind][key], ensure_ascii=False)
+        if t.count(a) != 1:
+            print('  FAIL overview %s: %s' % (key, a)); return 1
+        ov[kind][key] = json.loads(t.replace(a, b.replace('{memo}', str(memo))))
+    for cid, html in new_ov['modules'].items():
+        ov['ch'][cid] = to_tokens(html)
+    open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(ov, ensure_ascii=False, separators=(',', ':')))
     json.dump(placements, open(os.path.join(C, 'placements.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # ---- register in index.html ----
     page = inventory.git_show(BASE, 'index.html')
