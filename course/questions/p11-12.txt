@@ -1,0 +1,250 @@
+# dl-layers
+=== dl-layers-contract
+A layer computes $y=Wx$. The next layer tells it "raise $y_1$ by a little, that would help". What must the layer pass on to its input and to its weights?
+:a To the input the vector $W^T\bar y$, to the weights the matrix $\bar y\,x^T$, where $\bar y$ is the wish of the next layer. A layer that can answer these two questions can be placed in any network.
+=== dl-layers-act
+A ReLU layer received $z=(2,-1,0.5)$. The next layer sends back $(4,5,6)$. What is passed on?
+:a $(4,0,6)$. The slope is 1 where the input was positive and 0 where it was negative. A unit that is negative for every data point receives no signal at all, so it cannot recover.
+=== dl-layers-xent
+A classifier gives the probabilities $(0.7,0.2,0.1)$, and the second class is correct. What is the gradient of the loss in the three scores?
+:a $(0.7,-0.8,0.1)$, the probabilities minus the target $(0,1,0)$. The derivatives of the softmax and of the logarithm are both unpleasant, but together they cancel to this.
+=== dl-layers-norm
+Layer normalization subtracts the mean of a vector and divides by its standard deviation. In which directions can you change the input without changing the output?
+:a In two: adding a constant to all entries, and stretching the centered vector. So the Jacobian sends these two directions to 0. A gradient that passes back through the layer has no component there either.
+=== dl-layers-conv
+A filter with 3 weights slides over a signal of length 1000. Each weight is used about 1000 times. How do you get the gradient of one weight?
+:a Add up the contributions of all places where the weight is used. The rule for shared parameters is always a sum. The result is again a kind of convolution, between the input and the returned signal.
+=== dl-layers-res
+A network with 100 layers multiplies 100 Jacobians. If each has the size $0.9$, what arrives at the first layer? What changes if each layer computes $x+F(x)$?
+:a $0.9^{100}\approx0.00003$ of the signal. With the added $x$ each Jacobian is $I+F'$, and the signal always has one path that is not multiplied by anything.
+:c 2.5e-5<.9**100<2.8e-5
+=== dl-layers-full
+You wrote a backward pass for a network with five layers. How do you find out whether one of the formulas is wrong, and which one?
+:a Compare the gradient with centered differences in a random direction, first for the whole network and then for each layer alone. A layer is wrong when its own test fails. The test takes a few lines of code.
+# dl-approx
+=== dl-approx-shallow
+How many rectifier units $\max(0,\cdot)$ do you need to build a hat: 0 up to $x=0$, rising to 1 at $x=1$, falling to 0 at $x=2$, and 0 after that?
+:a Three: $\phi(x)-2\phi(x-1)+\phi(x-2)$. Each kink of the graph costs one unit, and its weight is the change of the slope. So a function with $k$ kinks needs $k$ units, plus one for a slope at the far left.
+=== dl-approx-uat
+Networks with one hidden layer can approximate every continuous function on a cube, but not if the activation is a polynomial. What goes wrong with $\sigma(t)=t^2$?
+:a Every such network, however wide, is a polynomial of degree 2. Width adds nothing new. The theorem says that being a polynomial is the only obstacle.
+=== dl-approx-pieces
+The hat function maps $[0,1]$ onto itself, up and down. Apply it ten times in a row. How many linear pieces does the graph have? How many units does one hidden layer need for the same graph?
+:a $2^{10}=1024$ pieces from ten layers with two units each. One hidden layer needs about 1023 units, one for each kink. Depth multiplies the number of pieces, width only adds to it.
+=== dl-approx-square
+You want to draw $x^2$ on $[0,1]$ with an error of $10^{-6}$ by joining points of the graph at equal distances $h$. How many pieces do you need?
+:a 500, because the error on each piece is $h^2/4$. Even the best choice of pieces needs at least 354. A deep network makes 512 pieces with 9 layers, while one hidden layer needs hundreds of units.
+:c abs(max(abs((x:=np.linspace(0,.002,2001))**2-.002*x))-1e-6)<1e-9 and (1/8e-6)**.5<354 and 4.**-10<1e-6
+# dl-attn
+=== dl-attn-def
+In attention each token becomes a weighted average of all tokens. You exchange two tokens of the input. What happens to the output, if there are no position codes?
+:a The two outputs are exchanged, and nothing else changes. Without further information attention treats a sentence as a set of words. The order must be added to the tokens.
+=== dl-attn-back
+In attention the input $X$ appears three times: in the queries, in the keys and in the values. How many terms does the gradient in $X$ have?
+:a Three, one for each place, and they are added. Two of them pass through the softmax and one does not. Forgetting one of the three is the usual error in a hand-written backward pass.
+=== dl-attn-lip
+You multiply all tokens by 10. By how much does the sensitivity of attention to its input grow?
+:a By a factor that can be as large as 100, since the scores are quadratic in the tokens. So there is no global bound on the sensitivity. This is one reason to normalize the tokens before attention.
+=== dl-attn-paths
+A residual network has 3 blocks. A signal can pass through each block or go around it. How many paths are there from the input to the output?
+:a $2^3=8$, from the direct path to the path through all three. The product $(I+J_3)(I+J_2)(I+J_1)$ multiplied out has exactly these 8 terms. Short paths dominate when the $J$ are small.
+=== dl-attn-lora
+A weight matrix has the size $4096\times4096$. You want to adapt it by adding a product $BA$ of two thin matrices with 8 columns and 8 rows. How many numbers do you train, and what do you give up?
+:a $2\cdot4096\cdot8=65536$ instead of about 16.8 million. The change can only have rank 8. If one starts with $B=0$, the model is unchanged at first, and only $B$ gets a gradient in the first step.
+:c 2*4096*8==65536 and 4096**2==16777216
+# dl-init
+=== dl-init-setting
+All weights of a network start at the same value. What goes wrong in training?
+:a All units of a layer compute the same thing and receive the same gradient, so they stay equal forever. Random numbers break the symmetry. The next question is how large they should be.
+=== dl-init-mean
+Every layer multiplies the squared length of the signal by $1.1$ on average. What comes out after 50 layers, and after 200?
+:a A factor of about 117, and about 190 million. The factor per layer must be 1. For a rectifier network this fixes the variance of the weights at 2 divided by the width.
+:c abs(1.1**50-117.4)<.1 and 1.8e8<1.1**200<2e8
+=== dl-init-fluct
+The average of the squared length is now preserved exactly. Does a single random network preserve it too?
+:a Not if it is deep and narrow. Each layer multiplies by a random factor with the mean 1 and a variance of the order 1 over the width. After $L$ layers the typical value drops, while rare large values keep the mean at 1. The ratio of depth to width decides.
+=== dl-init-angle
+Two different inputs pass through a wide random rectifier network. Do they become more alike or more different with depth?
+:a More alike. The rectifier cuts off the negative parts, and what remains always has a positive inner product. After many layers all inputs point almost in the same direction, and the network can hardly tell them apart.
+=== dl-init-res
+Each of 100 residual blocks adds a random term of the same relative size as the signal. What happens to the length, and how small should the added terms be?
+:a The squared length doubles in each block, so it explodes. If the terms have the size $1/\sqrt{100}$, the total growth is $(1+\tfrac1{100})^{100}\approx e$. A factor of $1/\sqrt L$ on each branch is enough.
+:c 2.7<1.01**100<2.72
+=== dl-init-scale
+With normalization the loss does not change if a weight vector is multiplied by 2. What happens to its gradient? And what does gradient descent do to the length of the vector?
+:a The gradient is halved, and it is perpendicular to the vector. So every step makes the vector longer, by Pythagoras. The effective step size falls by itself during training.
+# dl-linear
+=== dl-linear-ls
+Gradient descent on a least squares loss with the curvatures 1 and $0.01$: which part of the solution is learned first? What does it mean to stop early?
+:a The first direction is learned 100 times faster. If one stops early, the second is still near its starting value 0. Directions with little support in the data are left out, much as with a ridge penalty.
+=== dl-linear-deep
+Fit $y=abx$ with two weights, starting at $a=b=0$. What does gradient descent do?
+:a Nothing. The gradient in $a$ contains the factor $b$ and the other way around, so both are 0. The origin is a saddle, although the model is the same as one linear weight. Depth changes the path of learning, not the set of functions.
+=== dl-linear-balance
+In the model $y=abx$ both weights move by gradient flow. The gradients are $bg$ and $ag$ with the same number $g$. Which combination of $a$ and $b$ never changes?
+:a $a^2-b^2$, since its derivative is $2a(-bg)-2b(-ag)=0$. Weights that start small and different stay balanced in this sense. The conserved quantity makes the training equations solvable.
+=== dl-linear-modes
+A deep linear network starts with tiny weights. The loss stays flat, falls suddenly, stays flat again, and falls again. Why?
+:a Each direction of the data grows like a population: first exponentially from a tiny value, then it saturates. Strong directions finish while weak ones are still invisible. Each sudden drop is one direction being learned.
+=== dl-linear-e2e
+A two-layer linear network computes the matrix $W=W_2W_1$. If you only watch $W$, does it move along the negative gradient of the loss?
+:a No. The gradient is multiplied by matrices built from $W$ itself, so directions that are already large move faster. The factorization acts like a preconditioner that prefers a few strong directions.
+=== dl-linear-landscape
+The loss $\tfrac12(ab-1)^2$ is not convex. Can gradient descent get stuck in a bad local minimum?
+:a No. The points with gradient 0 are the curve $ab=1$, where the loss is 0, and the origin, which is a saddle. This holds for linear networks of every depth: every local minimum is global.
+=== dl-linear-margin
+The data can be separated, so the logistic loss has no minimum and the weights grow forever. Does the direction of the weights settle?
+:a Yes, at the direction with the widest margin. The points closest to the boundary have by far the largest loss terms, so they alone steer the direction. The convergence is slow, like $1/\log t$.
+# dl-curv
+=== dl-curv-hessian
+The loss $\tfrac12(uv-1)^2$ is 0 at $(1,1)$ and at $(10,0.1)$. Are the two minima equally good for gradient descent?
+:a No. The largest curvature is $u^2+v^2$, so 2 at the first point and about 100 at the second. The functions are the same, but the second minimum is sharp and forces small steps.
+:c abs(np.linalg.eigvalsh([[.01,1],[1,100]])[1]-100.01)<1e-6
+=== dl-curv-gd
+Gradient descent runs with the step $0.1$. Can it settle in a minimum with the curvature 30?
+:a No. Near the minimum each step multiplies the error by $1-0.1\cdot30=-2$. It is thrown out again. Only minima with a curvature below $2/0.1=20$ are possible end points, so the step size selects the minimum.
+=== dl-curv-sgd
+Two data points have the curvatures 0 and 20 at a common minimum, with the average 10. The step is $0.15$. Is the minimum stable for gradient descent? For stochastic gradient descent?
+:a For the full gradient yes, the factor is $1-1.5=-0.5$. With single examples the factor is 1 or $-2$, each half of the time, and the mean of the squared factor is $2.5$. The expected squared error explodes.
+:c .5*1+.5*4==2.5
+=== dl-curv-sam
+Instead of the loss at $w$ you minimize the largest loss within a small distance of $w$. Which minima does this avoid?
+:a Narrow ones. The largest loss nearby is about $L+\rho\norm{\nabla L}$, and near a minimum it grows with the curvature. One extra gradient per step is enough for this.
+=== dl-curv-reparam
+Write a weight as $w=100\,w'$ and train $w'$ instead. The functions of the model are the same. Does the sharpness stay the same?
+:a No, the curvature in $w'$ is 10000 times larger. So the largest eigenvalue of the Hessian by itself cannot say whether a solution is good. It depends on the way the model is written.
+=== dl-curv-precond
+The curvatures are 1 and 100. Divide each coordinate of the gradient by its curvature. What is the condition number now, and what does Adam divide by?
+:a It is 1, and one step of size 1 reaches the minimum. Adam divides by the root of the average squared gradient. This also equalizes the coordinates, but it is not the curvature.
+=== dl-curv-measure
+A Hessian has $10^{14}$ entries. How can you find its largest eigenvalue?
+:a Multiply a random vector by the Hessian again and again and normalize. The component along the top eigenvector grows fastest. Each product costs about as much as a few gradients, and 20 to 100 products are usually enough.
+# dl-ntk
+=== dl-ntk-setting
+A model with $p$ parameters is trained on $n$ examples. The vector of the $n$ predictions moves during training. Which matrix tells how?
+:a $JJ^T$, the $n\times n$ matrix of inner products of the gradients of the predictions. The errors $r$ satisfy $\dot r=-JJ^Tr$. If this matrix has no small eigenvalue, all errors go to 0 quickly.
+=== dl-ntk-pl
+A loss is not convex, but along the whole path the matrix $JJ^T$ has eigenvalues of at least 1. The initial error is 3. How far can the parameters travel?
+:a At most 3. For every unit of distance that the parameters travel, the norm of the error falls by at least 1. After the distance 3 there is no error left. So the good property is only needed in a ball of this radius around the start.
+=== dl-ntk-scale
+Multiply the output of a model by 1000 and adjust the step size. Do the parameters need to move much to fit the data?
+:a Hardly, because a tiny change of the parameters now changes the output a lot. The model stays near its linear approximation. The features do not change, so nothing is learned in them. This is lazy training.
+=== dl-ntk-relu
+In a network with one hidden layer of $m$ rectifier units you add up $m$ random terms. What happens to the tangent kernel when $m$ grows?
+:a It converges to its mean, by the law of large numbers. The limit is an explicit function of the angle between two inputs. A random network with infinite width has a deterministic kernel.
+# et-gauss
+=== et-gauss-why
+A neuron adds up 1000 independent random terms. Its output is nearly normal. How large is the deviation from a normal law, and why should we care?
+:a Of the order $1/1000$, one over the width. An infinitely wide network is exactly Gaussian and easy to compute, but it does not learn features. The small deviation carries what makes real networks interesting.
+=== et-gauss-gauss
+For a standard normal variable $\E z^4=3$ and $\E z^6=15$. Where do the numbers 3 and 15 come from?
+:a They count the ways to split 4 or 6 objects into pairs: $3\cdot1$ and $5\cdot3\cdot1$. For a Gaussian vector each pair contributes one covariance. All moments of a Gaussian law follow from counting pairs.
+=== et-gauss-conn
+A symmetric variable has $\E z^2=1$ and $\E z^4=3.3$. How can one number say how far it is from normal?
+:a Subtract what a normal variable with the same variance would give: $3.3-3=0.3$. This is the connected fourth moment. It is 0 for a normal law, and it is small when the law is nearly normal.
+=== et-gauss-mix
+A variable is normal, but its variance is itself random: $0.5$ or $1.5$ with equal chances. Is the variable normal? What is its fourth moment?
+:a It is not normal. $\E z^4=3\,\E G^2=3\cdot1.25=3.75$, more than 3. The excess is 3 times the variance of $G$. In a network of finite width each neuron is of this type.
+=== et-gauss-action
+Change the density $e^{-z^2/2}$ to $e^{-z^2/2-\varepsilon z^4}$ with a small $\varepsilon$. Does the variance grow or shrink?
+:a It shrinks, to about $1-12\varepsilon$, because large values are punished. Expand $e^{-\varepsilon z^4}\approx1-\varepsilon z^4$ and compute two Gaussian moments, $\E z^6-\E z^2\,\E z^4=15-3=12$. This is perturbation theory.
+:c (lambda e:abs(integ.quad(lambda z:z*z*np.exp(-z*z/2-e*z**4),-9,9)[0]/integ.quad(lambda z:np.exp(-z*z/2-e*z**4),-9,9)[0]-(1-12*e))<5e-4)(1e-3)
+# et-flow
+=== et-flow-mlp
+The weights of a layer with 1000 inputs have the variance $C_W/1000$. Why this division by the width?
+:a A neuron adds up 1000 terms. Without the division its variance would grow with the width, and wide networks could not be compared. With it the limit of infinite width exists.
+=== et-flow-cond
+The neurons of a layer use different weights but the same inputs. Are they independent?
+:a Given the values of the layer below, yes, and they are exactly normal. Without this knowledge they are not independent: if the layer below happens to be large, all neurons of the next layer are large together.
+=== et-flow-second
+In the first layer all neurons are exactly normal and independent. In which layer does the first deviation from the normal law appear?
+:a In the second. Its variance is an average over the finitely many random neurons of the first layer, so it is random. The size of the deviation is one over the width of the first layer.
+=== et-flow-deep
+Each layer adds a small deviation of the order $1/n$ and passes on the deviation of the layer below. What do you expect after $L$ layers?
+:a A deviation that grows like $L/n$ in the best case, when each layer passes it on unchanged. So depth divided by width measures how far a network is from the Gaussian limit.
+=== et-flow-linear
+For a deep network without activations the squared length of the output is a product of independent random factors. Can one compute its moments exactly?
+:a Yes, each factor is a chi-square variable divided by its degrees of freedom. The second moment is $\prod(1+\tfrac2n)\approx e^{2L/n}$. This exact example shows the role of the ratio of depth to width without any approximation.
+=== et-flow-rg
+You only observe one input instead of three. Do you need the recursion for all three to describe it?
+:a No. The equations for a subset of the inputs do not involve the others. Going from layer to layer is like zooming out: some quantities grow, some stay and some die out, and only the first two kinds matter in deep layers.
+# et-crit
+=== et-crit-fixed
+Each layer changes the variance $K$ of the signal by $K\mapsto0.5+0.5K$. Where does it go, and how fast? What about $K\mapsto1.2K$?
+:a To the fixed point 1, with the error halved in each layer. The second grows without bound. The slope of the map at the fixed point decides, and only the slope 1 lets information about the size of the input travel deep.
+=== et-crit-perp
+Two inputs differ a little. In each layer the difference is multiplied by some factor. What happens for the factor $0.9$, for $1.1$, and which factor do we want?
+:a With $0.9$ the network forgets which input it saw. With $1.1$ nearly equal inputs end up completely different. Only the factor 1 preserves the information in a deep network. Together with the previous condition it fixes the initialization.
+=== et-crit-scale
+For the rectifier, how must the variance of the weights be chosen so that both conditions hold? A rectifier keeps on average half of the square of a symmetric input.
+:a $C_W=2$ and no random biases. The factor 2 repairs the lost half. For a leaky rectifier with the slopes 1 and $a$ the value is $\tfrac2{1+a^2}$. For these activations every variance is a fixed point.
+=== et-crit-tanh
+For $\tanh$ the best weights have the variance factor 1. Then each layer shrinks the signal slightly, because $\tanh z\lt z$. Does the signal die out exponentially?
+:a No, its variance falls only like $1/\text{depth}$. The shrinking is proportional to the square of the signal, so it slows down as the signal gets small. A deep $\tanh$ network lives close to its linear regime.
+=== et-crit-fluct
+Two networks have the same number of layers, 20, and the widths 50 and 5000. In which of them do different random initializations behave very differently?
+:a In the narrow one. The fluctuations grow like depth over width, $0.4$ against $0.004$. At the ratio 1 the statistics of a network are completely dominated by chance.
+# et-bayes
+=== et-bayes-setup
+A random network is a random function. After you see a data point, some of these functions are excluded. What is left, and what does it predict?
+:a The functions that fit the data, weighted by their prior probability. Their average is the Bayesian prediction. No gradient descent is needed for this kind of learning, in theory.
+=== et-bayes-gp
+In a very wide network the outputs for two inputs are jointly normal with the variances 1 and the correlation $0.8$. You learn that the first output is 2. What do you predict for the second?
+:a $0.8\cdot2=1.6$ with the variance $1-0.64=0.36$. Bayesian learning in an infinitely wide network is Gaussian conditioning, and the correlation of the outputs is the only thing that matters.
+=== et-bayes-evidence
+Two priors both can explain the data. One of them could also explain almost anything else. Which one gets more credit?
+:a The more specific one. A prior that spreads its probability over all possible data sets gives little to the one that occurred. This number is the evidence, and it can compare architectures and initializations.
+=== et-bayes-finite
+In an infinitely wide network the hidden layers do not change when the outputs are observed. Why not, and what changes at finite width?
+:a The information in a few outputs is spread over infinitely many hidden neurons, so each of them moves by nothing. At width $n$ the change is of the order $1/n$. This small change is the learning of features.
+# et-ntk
+=== et-ntk-gd
+You train on one example. Do the predictions for other inputs change too? Which number says by how much?
+:a Yes, by the step size times the error times the inner product of the two gradients of the output. This inner product is the tangent kernel. If it is 0, the other prediction does not change to first order.
+=== et-ntk-forward
+The tangent kernel of a deep network is a sum over all weights in all layers. Must it be computed anew for each depth?
+:a No. The kernel of layer $\ell+1$ is a contribution of the new weights plus the old kernel multiplied by the slopes of the activation. So one goes through the network once, from the bottom to the top.
+=== et-ntk-frozen
+At infinite width the tangent kernel is a fixed number instead of a random one. Does it stay fixed during training too?
+:a Yes, in the limit. Each weight moves by an amount that goes to 0, and the kernel changes by an amount of the order $1/n$. Training then becomes a linear equation that can be solved.
+=== et-ntk-equiv
+Every layer contributes to the tangent kernel. If all layers have the same learning rate, which layers dominate, and how should the rates depend on the depth?
+:a For a critical rectifier network all layers contribute equally, so the kernel grows like the depth $L$. A rate proportional to $1/L$ keeps the training stable for every depth.
+=== et-ntk-nvar
+Two networks with the same architecture are initialized differently. Do they learn at the same speed?
+:a Only if they are wide. The tangent kernel fluctuates with a variance of the order depth over width, and with it the speed of learning. In deep narrow networks some initializations hardly learn at all.
+# et-kern
+=== et-kern-small
+A network of infinite width makes a small step of gradient descent. Do its internal features change?
+:a No. Only the output changes, and it changes linearly. Learning with fixed features is linear regression in disguise, so everything about it can be computed.
+=== et-kern-leap
+For a linear model the best parameters can be reached in one large step. Does the choice of the algorithm matter then: many small steps, one Newton step, or something else?
+:a Not for the final prediction at infinite width, as long as every update is a combination of the gradients of the outputs on the training data. All of them end at the same function.
+=== et-kern-pred
+You train 100 infinitely wide networks from different random starts to zero training error. Do they make the same predictions on new inputs?
+:a No. The mean over the starts is a kernel prediction, but each network keeps a trace of its random start away from the training data. The predictions are normally distributed, and mean and covariance have formulas.
+=== et-kern-gen
+A deep network is not critical: all inputs look the same at the output. What does it predict after training on two points?
+:a Nearly a constant away from the training points. Its kernel cannot tell inputs apart, so it cannot interpolate. Criticality is needed for generalization, not only for training.
+=== et-kern-linear
+There are three ways to write the same predictor: weights for features, weights for training points, or an inner product with a kernel. When is the second one cheaper?
+:a When there are more features than training points. An infinitely wide network has infinitely many features, so only the second or third form can be computed. The result is a kernel method.
+# et-rep
+=== et-rep-dntk
+In a linear model the gradient of the output does not depend on the parameters. What is the first sign that a model is not linear?
+:a Its tangent kernel changes when the parameters move. The rate of this change is a third kernel with three inputs. At width $n$ it is of the order $1/n$, and it is the beginning of representation learning.
+=== et-rep-quad
+Add a small quadratic term to a linear model: $f=\theta^T\phi(x)+\tfrac\varepsilon2\theta^T\psi(x)\theta$. What is new compared with linear regression?
+:a The effective features are $\phi+\varepsilon\psi\theta$, and they depend on the parameters, so they change during training. To first order in $\varepsilon$ the solution can still be written down. It is the simplest model that learns features.
+=== et-rep-deep
+The kernel of a network changes by an amount of the order depth over width during training. Is a larger change always better?
+:a No. If the ratio is too small, the features are frozen. If it is too large, the network is dominated by the randomness of its start. There is a range in between.
+=== et-rep-info
+Two neurons of a random layer are uncorrelated. Can one of them still tell you something about the other?
+:a Yes, about its size, because both share the same random variance. This mutual information grows with the ratio of depth to width at first and then falls. The maximum suggests a best depth for a given width.
+=== et-rep-res
+A residual network adds the input of a block to its output. How does this change the effective depth?
+:a Each block contributes only a fraction of the fluctuations of an ordinary layer. So a residual network of the same width can be much deeper before chance takes over.
+=== et-rep-complex
+A network has a million parameters and is trained on 1000 examples. Classical counting predicts disaster. Which count does the effective theory use instead?
+:a At infinite width the predictions depend only on a kernel, whatever the number of parameters. Corrections come with powers of depth over width. The number of quantities that matter is much smaller than the number of parameters.

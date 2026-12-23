@@ -2711,11 +2711,11 @@
 ]
 },
 "dl-approx": {
-"minutes": 417,
-"core": 335,
+"minutes": 428,
+"core": 347,
 "sessions": [
 {
-"min": 69,
+"min": 72,
 "do": [
 "dl-approx-shallow-dr1",
 "dl-approx-shallow-dr2",
@@ -2743,9 +2743,8 @@
 "text": "Recall <a class=\"ref\" href=\"#dl-approx-thm-cpwl\">Theorem 49.1</a> (Piecewise linear functions are shallow networks) from memory. Solve Problems <a class=\"ref\" href=\"#dl-approx-p-saw\">49.4</a> and <a class=\"ref\" href=\"#dl-approx-p-poly\">49.6</a>."
 },
 {
-"min": 71,
+"min": 74,
 "do": [
-"dl-approx-bk-p1",
 "dl-approx-uat-dr1",
 "dl-approx-uat-dr2",
 "dl-approx-uat-dr3",
@@ -2753,47 +2752,49 @@
 "dl-approx-uat-dr5",
 "dl-approx-uat-dr6",
 "dl-approx-uat-dr7",
-"dl-approx-bk-ex1"
-],
-"read": [
-"dl-approx-uat",
-"dl-approx-pieces"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-approx-cor-rate\">Corollary 49.2</a> (Approximation rate of a shallow network) from memory. Read <a class=\"ref\" href=\"#dl-approx-uat\">Universal approximation</a> and <a class=\"ref\" href=\"#dl-approx-pieces\">Counting linear pieces</a>. Practice: <a class=\"ref\" href=\"#dl-approx-uat-dr1\">Drills 49.8</a> to <a class=\"ref\" href=\"#dl-approx-uat-dr7\">49.14</a>. Then <a class=\"ref\" href=\"#dl-approx-bk-ex1\">Example 49.9</a> and <a class=\"ref\" href=\"#dl-approx-bk-p1\">Problem 49.10</a>."
-},
-{
-"min": 69,
-"do": [
+"dl-approx-bk-ex1",
 "dl-approx-pieces-dr1",
 "dl-approx-pieces-dr2",
 "dl-approx-pieces-dr3",
 "dl-approx-pieces-dr4",
 "dl-approx-pieces-dr5",
 "dl-approx-pieces-dr6",
-"dl-approx-pieces-dr7",
-"dl-approx-p-count",
+"dl-approx-pieces-dr7"
+],
+"read": [
+"dl-approx-uat",
+"dl-approx-pieces",
+"dl-approx-square"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-approx-cor-rate\">Corollary 49.2</a> (Approximation rate of a shallow network) from memory. Read <a class=\"ref\" href=\"#dl-approx-uat\">Universal approximation</a>, <a class=\"ref\" href=\"#dl-approx-pieces\">Counting linear pieces</a> and <a class=\"ref\" href=\"#dl-approx-square\">Depth buys accuracy: the square</a>. Practice: <a class=\"ref\" href=\"#dl-approx-uat-dr1\">Drills 49.8</a> to <a class=\"ref\" href=\"#dl-approx-pieces-dr7\">49.21</a>. Then <a class=\"ref\" href=\"#dl-approx-bk-ex1\">Example 49.9</a>."
+},
+{
+"min": 74,
+"do": [
 "dl-approx-square-dr1",
 "dl-approx-square-dr2",
 "dl-approx-square-dr3",
 "dl-approx-square-dr4",
 "dl-approx-square-dr5",
 "dl-approx-square-dr6",
-"dl-approx-square-dr7"
+"dl-approx-square-dr7",
+"dl-approx-p-count",
+"dl-approx-p-mult"
 ],
 "read": [
 "dl-approx-square"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-approx-thm-saw\">Theorem 49.6</a> (The sawtooth) from memory. Read <a class=\"ref\" href=\"#dl-approx-square\">Depth buys accuracy: the square</a>. Practice: <a class=\"ref\" href=\"#dl-approx-pieces-dr1\">Drills 49.15</a> to <a class=\"ref\" href=\"#dl-approx-square-dr7\">49.28</a>. Then <a class=\"ref\" href=\"#dl-approx-p-count\">Problem 49.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-approx-thm-saw\">Theorem 49.6</a> (The sawtooth) from memory. Read <a class=\"ref\" href=\"#dl-approx-square\">Depth buys accuracy: the square</a> from <a class=\"ref\" href=\"#dl-approx-thm-square\">Theorem 49.7</a> on. Practice: <a class=\"ref\" href=\"#dl-approx-square-dr1\">Drills 49.22</a> to <a class=\"ref\" href=\"#dl-approx-square-dr7\">49.28</a>. Then Problems <a class=\"ref\" href=\"#dl-approx-p-count\">49.3</a> and <a class=\"ref\" href=\"#dl-approx-p-mult\">49.5</a>."
 },
 {
 "min": 70,
 "do": [
-"dl-approx-p-mult",
+"dl-approx-bk-p1",
 "dl-approx-bk-p2",
 "dl-approx-c1"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-approx-thm-square\">Theorem 49.7</a> (The square from sawtooths) from memory. Solve Problems <a class=\"ref\" href=\"#dl-approx-p-mult\">49.5</a>, <a class=\"ref\" href=\"#dl-approx-bk-p2\">49.11</a> and <a class=\"ref\" href=\"#dl-approx-c1\">49.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-approx-thm-square\">Theorem 49.7</a> (The square from sawtooths) from memory. Solve Problems <a class=\"ref\" href=\"#dl-approx-bk-p1\">49.10</a>, <a class=\"ref\" href=\"#dl-approx-bk-p2\">49.11</a> and <a class=\"ref\" href=\"#dl-approx-c1\">49.7</a>."
 },
 {
 "min": 73,
@@ -2807,11 +2808,11 @@
 ]
 },
 "dl-attn": {
-"minutes": 321,
-"core": 322,
+"minutes": 336,
+"core": 337,
 "sessions": [
 {
-"min": 70,
+"min": 73,
 "do": [
 "dl-attn-def-dr1",
 "dl-attn-def-dr2",
@@ -2829,7 +2830,7 @@
 "text": "Read <a class=\"ref\" href=\"#dl-attn-o\">The objects of this module: token matrices, softmax, averaging matrices</a> and <a class=\"ref\" href=\"#dl-attn-def\">Attention in matrix form</a>. Practice: <a class=\"ref\" href=\"#dl-attn-def-dr1\">Drills 50.1</a> to <a class=\"ref\" href=\"#dl-attn-def-dr7\">50.7</a>. Then <a class=\"ref\" href=\"#dl-attn-p-scale\">Problem 50.3</a>."
 },
 {
-"min": 61,
+"min": 64,
 "do": [
 "dl-attn-p-hand",
 "dl-attn-p-pool",
@@ -2843,7 +2844,7 @@
 "text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-perm\">Theorem 50.3</a> (Unmasked self-attention is permutation equivariant without positional information) from memory. Read <a class=\"ref\" href=\"#dl-attn-back\">The backward pass</a>. Practice: <a class=\"ref\" href=\"#dl-attn-back-dr1\">Drills 50.8</a> to <a class=\"ref\" href=\"#dl-attn-back-dr3\">50.10</a>. Then Problems <a class=\"ref\" href=\"#dl-attn-p-hand\">50.1</a> and <a class=\"ref\" href=\"#dl-attn-p-pool\">50.5</a>."
 },
 {
-"min": 62,
+"min": 65,
 "do": [
 "dl-attn-back-dr4",
 "dl-attn-back-dr5",
@@ -2864,7 +2865,7 @@
 "text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-back\">Theorem 50.4</a> (Differential and adjoints of attention) from memory. Read <a class=\"ref\" href=\"#dl-attn-lip\">No global Lipschitz constant</a>. Practice: <a class=\"ref\" href=\"#dl-attn-back-dr4\">Drills 50.11</a> to <a class=\"ref\" href=\"#dl-attn-lip-dr7\">50.21</a>. Then <a class=\"ref\" href=\"#dl-attn-p-jac\">Problem 50.4</a>."
 },
 {
-"min": 60,
+"min": 66,
 "do": [
 "dl-attn-paths-dr1",
 "dl-attn-paths-dr2",
@@ -2901,11 +2902,11 @@
 ]
 },
 "dl-curv": {
-"minutes": 528,
-"core": 438,
+"minutes": 559,
+"core": 467,
 "sessions": [
 {
-"min": 71,
+"min": 62,
 "do": [
 "dl-curv-hessian-dr1",
 "dl-curv-hessian-dr2",
@@ -2914,51 +2915,61 @@
 "dl-curv-hessian-dr5",
 "dl-curv-hessian-dr6",
 "dl-curv-hessian-dr7",
-"dl-curv-p-off",
-"dl-curv-gd-dr1",
-"dl-curv-gd-dr2"
+"dl-curv-p-off"
 ],
 "read": [
 "dl-curv-o",
 "dl-curv-hessian",
 "dl-curv-gd"
 ],
-"text": "Read <a class=\"ref\" href=\"#dl-curv-o\">The objects of this module: iterations near a fixed point</a>, <a class=\"ref\" href=\"#dl-curv-hessian\">The Hessian at a minimum</a> and <a class=\"ref\" href=\"#dl-curv-gd\">Gradient descent: the threshold \\(2/\\gamma\\)</a>. Practice: <a class=\"ref\" href=\"#dl-curv-hessian-dr1\">Drills 54.1</a> to <a class=\"ref\" href=\"#dl-curv-gd-dr2\">54.9</a>. Then <a class=\"ref\" href=\"#dl-curv-p-off\">Problem 54.1</a>."
+"text": "Read <a class=\"ref\" href=\"#dl-curv-o\">The objects of this module: iterations near a fixed point</a>, <a class=\"ref\" href=\"#dl-curv-hessian\">The Hessian at a minimum</a> and <a class=\"ref\" href=\"#dl-curv-gd\">Gradient descent: the threshold \\(2/\\gamma\\)</a> up to <a class=\"ref\" href=\"#dl-curv-thm-gd\">Theorem 54.3</a>. Practice: <a class=\"ref\" href=\"#dl-curv-hessian-dr1\">Drills 54.1</a> to <a class=\"ref\" href=\"#dl-curv-hessian-dr7\">54.7</a>. Then <a class=\"ref\" href=\"#dl-curv-p-off\">Problem 54.1</a>."
 },
 {
-"min": 72,
+"min": 60,
 "do": [
+"dl-curv-gd-dr1",
+"dl-curv-gd-dr2",
 "dl-curv-gd-dr3",
 "dl-curv-gd-dr4",
 "dl-curv-gd-dr5",
 "dl-curv-gd-dr6",
 "dl-curv-gd-dr7",
-"dl-curv-p-survive",
 "dl-curv-sgd-dr1",
 "dl-curv-sgd-dr2",
 "dl-curv-sgd-dr3",
-"dl-curv-sgd-dr4",
+"dl-curv-sgd-dr4"
+],
+"read": [
+"dl-curv-gd",
+"dl-curv-sgd"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-gd\">Theorem 54.3</a> (An unstable minimum is not a limit) from memory. Read <a class=\"ref\" href=\"#dl-curv-gd\">Gradient descent: the threshold \\(2/\\gamma\\)</a> from <a class=\"ref\" href=\"#dl-curv-thm-toy\">Theorem 54.4</a> on and <a class=\"ref\" href=\"#dl-curv-sgd\">SGD: a stricter threshold and a noise floor</a>. Practice: <a class=\"ref\" href=\"#dl-curv-gd-dr1\">Drills 54.8</a> to <a class=\"ref\" href=\"#dl-curv-sgd-dr4\">54.18</a>."
+},
+{
+"min": 60,
+"do": [
 "dl-curv-sgd-dr5",
 "dl-curv-sgd-dr6",
 "dl-curv-sgd-dr7",
-"dl-curv-p-outlier"
-],
-"read": [
-"dl-curv-sgd"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-toy\">Theorem 54.4</a> (Gradient descent on the two-parameter model) from memory. Read <a class=\"ref\" href=\"#dl-curv-sgd\">SGD: a stricter threshold and a noise floor</a>. Practice: <a class=\"ref\" href=\"#dl-curv-gd-dr3\">Drills 54.10</a> to <a class=\"ref\" href=\"#dl-curv-sgd-dr7\">54.21</a>. Then Problems <a class=\"ref\" href=\"#dl-curv-p-survive\">54.2</a> and <a class=\"ref\" href=\"#dl-curv-p-outlier\">54.3</a>."
-},
-{
-"min": 73,
-"do": [
-"dl-curv-p-floor",
-"dl-curv-p-as"
+"dl-curv-p-survive",
+"dl-curv-p-outlier",
+"dl-curv-p-floor"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-cov\">Theorem 54.7</a> (Stationary covariance of SGD on a quadratic) from memory. Solve Problems <a class=\"ref\" href=\"#dl-curv-p-floor\">54.4</a> and <a class=\"ref\" href=\"#dl-curv-p-as\">54.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-cov\">Theorem 54.7</a> (Stationary covariance of SGD on a quadratic) from memory. Practice: <a class=\"ref\" href=\"#dl-curv-sgd-dr5\">Drills 54.19</a> to <a class=\"ref\" href=\"#dl-curv-sgd-dr7\">54.21</a>. Then Problems <a class=\"ref\" href=\"#dl-curv-p-survive\">54.2</a>, <a class=\"ref\" href=\"#dl-curv-p-outlier\">54.3</a> and <a class=\"ref\" href=\"#dl-curv-p-floor\">54.4</a>."
 },
 {
-"min": 69,
+"min": 63,
+"do": [
+"dl-curv-p-as"
+],
+"read": [
+"dl-curv-sam"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-sgd\">Theorem 54.6</a> (Second-moment stability of SGD in one dimension) from memory. Read <a class=\"ref\" href=\"#dl-curv-sam\">Sharpness-aware minimization</a> up to <a class=\"ref\" href=\"#dl-curv-ex-sam\">Example 54.10</a>. Solve <a class=\"ref\" href=\"#dl-curv-p-as\">Problem 54.8</a>."
+},
+{
+"min": 62,
 "do": [
 "dl-curv-sam-dr1",
 "dl-curv-sam-dr2",
@@ -2972,10 +2983,10 @@
 "read": [
 "dl-curv-sam"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-sgd\">Theorem 54.6</a> (Second-moment stability of SGD in one dimension) from memory. Read <a class=\"ref\" href=\"#dl-curv-sam\">Sharpness-aware minimization</a>. Practice: <a class=\"ref\" href=\"#dl-curv-sam-dr1\">Drills 54.22</a> to <a class=\"ref\" href=\"#dl-curv-sam-dr7\">54.28</a>. Then <a class=\"ref\" href=\"#dl-curv-p-env\">Problem 54.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-sam\">Theorem 54.9</a> (SAM and the gradient-norm penalty) from memory. Read the rest of <a class=\"ref\" href=\"#dl-curv-sam\">Sharpness-aware minimization</a>. Practice: <a class=\"ref\" href=\"#dl-curv-sam-dr1\">Drills 54.22</a> to <a class=\"ref\" href=\"#dl-curv-sam-dr7\">54.28</a>. Then <a class=\"ref\" href=\"#dl-curv-p-env\">Problem 54.9</a>."
 },
 {
-"min": 60,
+"min": 66,
 "do": [
 "dl-curv-reparam-dr1",
 "dl-curv-reparam-dr2",
@@ -2990,10 +3001,10 @@
 "dl-curv-reparam",
 "dl-curv-precond"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-sam\">Theorem 54.9</a> (SAM and the gradient-norm penalty) from memory. Read <a class=\"ref\" href=\"#dl-curv-reparam\">Sharpness depends on the parameterization</a> and <a class=\"ref\" href=\"#dl-curv-precond\">Preconditioning</a>. Practice: <a class=\"ref\" href=\"#dl-curv-reparam-dr1\">Drills 54.29</a> to <a class=\"ref\" href=\"#dl-curv-reparam-dr7\">54.35</a>. Then <a class=\"ref\" href=\"#dl-curv-p-orbit\">Problem 54.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-curv-thm-toy\">Theorem 54.4</a> (Gradient descent on the two-parameter model) from memory. Read <a class=\"ref\" href=\"#dl-curv-reparam\">Sharpness depends on the parameterization</a> and <a class=\"ref\" href=\"#dl-curv-precond\">Preconditioning</a>. Practice: <a class=\"ref\" href=\"#dl-curv-reparam-dr1\">Drills 54.29</a> to <a class=\"ref\" href=\"#dl-curv-reparam-dr7\">54.35</a>. Then <a class=\"ref\" href=\"#dl-curv-p-orbit\">Problem 54.5</a>."
 },
 {
-"min": 61,
+"min": 64,
 "do": [
 "dl-curv-precond-dr1",
 "dl-curv-precond-dr2",
@@ -3131,11 +3142,11 @@
 ]
 },
 "dl-init": {
-"minutes": 480,
-"core": 387,
+"minutes": 499,
+"core": 406,
 "sessions": [
 {
-"min": 75,
+"min": 69,
 "do": [
 "dl-init-setting-dr1",
 "dl-init-setting-dr2",
@@ -3148,13 +3159,12 @@
 ],
 "read": [
 "dl-init-o",
-"dl-init-setting",
-"dl-init-mean"
+"dl-init-setting"
 ],
-"text": "Read <a class=\"ref\" href=\"#dl-init-o\">The objects of this module: random weights, homogeneous functions</a>, <a class=\"ref\" href=\"#dl-init-setting\">A random network</a> and <a class=\"ref\" href=\"#dl-init-mean\">The mean gain of a layer</a> up to <a class=\"ref\" href=\"#dl-init-ex-gain\">Example 51.3</a>. Practice: <a class=\"ref\" href=\"#dl-init-setting-dr1\">Drills 51.1</a> to <a class=\"ref\" href=\"#dl-init-setting-dr7\">51.7</a>. Then <a class=\"ref\" href=\"#dl-init-bk-p1\">Problem 51.10</a>."
+"text": "Read <a class=\"ref\" href=\"#dl-init-o\">The objects of this module: random weights, homogeneous functions</a> and <a class=\"ref\" href=\"#dl-init-setting\">A random network</a>. Practice: <a class=\"ref\" href=\"#dl-init-setting-dr1\">Drills 51.1</a> to <a class=\"ref\" href=\"#dl-init-setting-dr7\">51.7</a>. Then <a class=\"ref\" href=\"#dl-init-bk-p1\">Problem 51.10</a>."
 },
 {
-"min": 73,
+"min": 66,
 "do": [
 "dl-init-mean-dr1",
 "dl-init-mean-dr2",
@@ -3163,17 +3173,17 @@
 "dl-init-mean-dr5",
 "dl-init-mean-dr6",
 "dl-init-mean-dr7",
-"dl-init-p-leaky",
 "dl-init-p-glorot"
 ],
 "read": [
 "dl-init-mean"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-mean\">Theorem 51.2</a> (Mean size of the signal and of the Jacobian) from memory. Read the rest of <a class=\"ref\" href=\"#dl-init-mean\">The mean gain of a layer</a>. Practice: <a class=\"ref\" href=\"#dl-init-mean-dr1\">Drills 51.8</a> to <a class=\"ref\" href=\"#dl-init-mean-dr7\">51.14</a>. Then Problems <a class=\"ref\" href=\"#dl-init-p-leaky\">51.2</a> and <a class=\"ref\" href=\"#dl-init-p-glorot\">51.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-init-lem-relu\">Lemma 51.1</a> (Rectified Gaussians) from memory. Read <a class=\"ref\" href=\"#dl-init-mean\">The mean gain of a layer</a>. Practice: <a class=\"ref\" href=\"#dl-init-mean-dr1\">Drills 51.8</a> to <a class=\"ref\" href=\"#dl-init-mean-dr7\">51.14</a>. Then <a class=\"ref\" href=\"#dl-init-p-glorot\">Problem 51.3</a>."
 },
 {
-"min": 63,
+"min": 74,
 "do": [
+"dl-init-p-leaky",
 "dl-init-fluct-dr1",
 "dl-init-fluct-dr2",
 "dl-init-fluct-dr3",
@@ -3182,82 +3192,81 @@
 "dl-init-fluct-dr6",
 "dl-init-fluct-dr7",
 "dl-init-bk-ex1",
-"dl-init-p-gain",
+"dl-init-p-gain"
+],
+"read": [
+"dl-init-fluct",
+"dl-init-angle"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-mean\">Theorem 51.2</a> (Mean size of the signal and of the Jacobian) from memory. Read <a class=\"ref\" href=\"#dl-init-fluct\">Fluctuations: depth over width</a> and <a class=\"ref\" href=\"#dl-init-angle\">Two inputs</a>. Practice: <a class=\"ref\" href=\"#dl-init-fluct-dr1\">Drills 51.15</a> to <a class=\"ref\" href=\"#dl-init-fluct-dr7\">51.21</a>. Then <a class=\"ref\" href=\"#dl-init-bk-ex1\">Example 51.8</a> and Problems <a class=\"ref\" href=\"#dl-init-p-leaky\">51.2</a> and <a class=\"ref\" href=\"#dl-init-p-gain\">51.1</a>."
+},
+{
+"min": 73,
+"do": [
 "dl-init-angle-dr1",
 "dl-init-angle-dr2",
 "dl-init-angle-dr3",
 "dl-init-angle-dr4",
 "dl-init-angle-dr5",
 "dl-init-angle-dr6",
-"dl-init-angle-dr7"
+"dl-init-angle-dr7",
+"dl-init-p-corr",
+"dl-init-bk-p2"
 ],
-"read": [
-"dl-init-fluct",
-"dl-init-angle"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-lem-relu\">Lemma 51.1</a> (Rectified Gaussians) from memory. Read <a class=\"ref\" href=\"#dl-init-fluct\">Fluctuations: depth over width</a> and <a class=\"ref\" href=\"#dl-init-angle\">Two inputs</a>. Practice: <a class=\"ref\" href=\"#dl-init-fluct-dr1\">Drills 51.15</a> to <a class=\"ref\" href=\"#dl-init-angle-dr7\">51.28</a>. Then <a class=\"ref\" href=\"#dl-init-bk-ex1\">Example 51.8</a> and <a class=\"ref\" href=\"#dl-init-p-gain\">Problem 51.1</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-angle\">Theorem 51.5</a> (One random layer and the angle between two inputs) from memory. Practice: <a class=\"ref\" href=\"#dl-init-angle-dr1\">Drills 51.22</a> to <a class=\"ref\" href=\"#dl-init-angle-dr7\">51.28</a>. Then Problems <a class=\"ref\" href=\"#dl-init-p-corr\">51.5</a> and <a class=\"ref\" href=\"#dl-init-bk-p2\">51.11</a>."
 },
 {
-"min": 70,
+"min": 74,
 "do": [
-"dl-init-p-corr",
-"dl-init-bk-p2",
 "dl-init-res-dr1",
 "dl-init-res-dr2",
-"dl-init-res-dr3"
-],
-"read": [
-"dl-init-res"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-angle\">Theorem 51.5</a> (One random layer and the angle between two inputs) from memory. Read <a class=\"ref\" href=\"#dl-init-res\">Residual branches</a>. Practice: <a class=\"ref\" href=\"#dl-init-res-dr1\">Drills 51.29</a> to <a class=\"ref\" href=\"#dl-init-res-dr3\">51.31</a>. Then Problems <a class=\"ref\" href=\"#dl-init-p-corr\">51.5</a> and <a class=\"ref\" href=\"#dl-init-bk-p2\">51.11</a>."
-},
-{
-"min": 71,
-"do": [
+"dl-init-res-dr3",
 "dl-init-res-dr4",
 "dl-init-res-dr5",
 "dl-init-res-dr6",
 "dl-init-res-dr7",
-"dl-init-p-res",
+"dl-init-p-res"
+],
+"read": [
+"dl-init-res",
+"dl-init-scale"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-fluct\">Theorem 51.4</a> (Second moment of the squared length) from memory. Read <a class=\"ref\" href=\"#dl-init-res\">Residual branches</a> and <a class=\"ref\" href=\"#dl-init-scale\">Normalization makes the loss scale invariant</a>. Practice: <a class=\"ref\" href=\"#dl-init-res-dr1\">Drills 51.29</a> to <a class=\"ref\" href=\"#dl-init-res-dr7\">51.35</a>. Then <a class=\"ref\" href=\"#dl-init-p-res\">Problem 51.4</a>."
+},
+{
+"min": 68,
+"do": [
 "dl-init-scale-dr1",
 "dl-init-scale-dr2",
 "dl-init-scale-dr3",
 "dl-init-scale-dr4",
 "dl-init-scale-dr5",
 "dl-init-scale-dr6",
-"dl-init-scale-dr7"
-],
-"read": [
-"dl-init-scale"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-fluct\">Theorem 51.4</a> (Second moment of the squared length) from memory. Read <a class=\"ref\" href=\"#dl-init-scale\">Normalization makes the loss scale invariant</a>. Practice: <a class=\"ref\" href=\"#dl-init-res-dr4\">Drills 51.32</a> to <a class=\"ref\" href=\"#dl-init-scale-dr7\">51.42</a>. Then <a class=\"ref\" href=\"#dl-init-p-res\">Problem 51.4</a>."
-},
-{
-"min": 63,
-"do": [
-"dl-init-p-norm",
-"dl-init-c1"
+"dl-init-scale-dr7",
+"dl-init-p-norm"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-scale\">Theorem 51.7</a> (Gradient descent on a scale-invariant function) from memory. Solve Problems <a class=\"ref\" href=\"#dl-init-p-norm\">51.6</a> and <a class=\"ref\" href=\"#dl-init-c1\">51.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-init-thm-scale\">Theorem 51.7</a> (Gradient descent on a scale-invariant function) from memory. Practice: <a class=\"ref\" href=\"#dl-init-scale-dr1\">Drills 51.36</a> to <a class=\"ref\" href=\"#dl-init-scale-dr7\">51.42</a>. Then <a class=\"ref\" href=\"#dl-init-p-norm\">Problem 51.6</a>."
 },
 {
-"min": 65,
+"min": 75,
 "do": [
+"dl-init-c1",
 "dl-init-c3",
 "dl-init-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-init-prop-res\">Proposition 51.6</a> (A residual stack at initialization) from memory. Solve Problems <a class=\"ref\" href=\"#dl-init-c3\">51.9</a> and <a class=\"ref\" href=\"#dl-init-c2\">51.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-init-prop-res\">Proposition 51.6</a> (A residual stack at initialization) from memory. Solve Problems <a class=\"ref\" href=\"#dl-init-c1\">51.7</a>, <a class=\"ref\" href=\"#dl-init-c3\">51.9</a> and <a class=\"ref\" href=\"#dl-init-c2\">51.8</a>."
 }
 ]
 },
 "dl-layers": {
-"minutes": 521,
-"core": 425,
+"minutes": 542,
+"core": 447,
 "sessions": [
 {
-"min": 74,
+"min": 60,
 "do": [
 "dl-layers-contract-dr1",
 "dl-layers-contract-dr2",
@@ -3266,25 +3275,24 @@
 "dl-layers-contract-dr5",
 "dl-layers-contract-dr6",
 "dl-layers-contract-dr7",
-"dl-layers-p1",
+"dl-layers-p1"
+],
+"read": [
+"dl-layers-o",
+"dl-layers-contract"
+],
+"text": "Read <a class=\"ref\" href=\"#dl-layers-o\">The objects of this module: networks, activations, the chain of adjoints</a> and <a class=\"ref\" href=\"#dl-layers-contract\">The contract of a layer</a>. Practice: <a class=\"ref\" href=\"#dl-layers-contract-dr1\">Drills 48.1</a> to <a class=\"ref\" href=\"#dl-layers-contract-dr7\">48.7</a>. Then <a class=\"ref\" href=\"#dl-layers-p1\">Problem 48.1</a>."
+},
+{
+"min": 66,
+"do": [
 "dl-layers-act-dr1",
 "dl-layers-act-dr2",
 "dl-layers-act-dr3",
 "dl-layers-act-dr4",
 "dl-layers-act-dr5",
 "dl-layers-act-dr6",
-"dl-layers-act-dr7"
-],
-"read": [
-"dl-layers-o",
-"dl-layers-contract",
-"dl-layers-act"
-],
-"text": "Read <a class=\"ref\" href=\"#dl-layers-o\">The objects of this module: networks, activations, the chain of adjoints</a>, <a class=\"ref\" href=\"#dl-layers-contract\">The contract of a layer</a> and <a class=\"ref\" href=\"#dl-layers-act\">Elementwise activations and the ReLU kink</a>. Practice: <a class=\"ref\" href=\"#dl-layers-contract-dr1\">Drills 48.1</a> to <a class=\"ref\" href=\"#dl-layers-act-dr7\">48.14</a>. Then <a class=\"ref\" href=\"#dl-layers-p1\">Problem 48.1</a>."
-},
-{
-"min": 70,
-"do": [
+"dl-layers-act-dr7",
 "dl-layers-xent-dr1",
 "dl-layers-xent-dr2",
 "dl-layers-xent-dr3",
@@ -3292,26 +3300,35 @@
 "dl-layers-xent-dr5",
 "dl-layers-xent-dr6",
 "dl-layers-xent-dr7",
-"dl-layers-p2",
-"dl-layers-p3"
+"dl-layers-p2"
 ],
 "read": [
+"dl-layers-act",
 "dl-layers-xent"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-aff\">Theorem 48.2</a> (Affine layer) from memory. Read <a class=\"ref\" href=\"#dl-layers-xent\">Softmax with cross-entropy</a>. Practice: <a class=\"ref\" href=\"#dl-layers-xent-dr1\">Drills 48.15</a> to <a class=\"ref\" href=\"#dl-layers-xent-dr7\">48.21</a>. Then Problems <a class=\"ref\" href=\"#dl-layers-p2\">48.2</a> and <a class=\"ref\" href=\"#dl-layers-p3\">48.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-aff\">Theorem 48.2</a> (Affine layer) from memory. Read <a class=\"ref\" href=\"#dl-layers-act\">Elementwise activations and the ReLU kink</a> and <a class=\"ref\" href=\"#dl-layers-xent\">Softmax with cross-entropy</a>. Practice: <a class=\"ref\" href=\"#dl-layers-act-dr1\">Drills 48.8</a> to <a class=\"ref\" href=\"#dl-layers-xent-dr7\">48.21</a>. Then <a class=\"ref\" href=\"#dl-layers-p2\">Problem 48.2</a>."
 },
 {
 "min": 66,
+"do": [
+"dl-layers-p3",
+"dl-layers-p4"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-xe\">Theorem 48.4</a> (Softmax with cross-entropy) from memory. Solve Problems <a class=\"ref\" href=\"#dl-layers-p3\">48.3</a> and <a class=\"ref\" href=\"#dl-layers-p4\">48.4</a>."
+},
+{
+"min": 69,
 "do": [
 "dl-layers-p9"
 ],
 "read": [
 "dl-layers-norm"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-xe\">Theorem 48.4</a> (Softmax with cross-entropy) from memory. Read <a class=\"ref\" href=\"#dl-layers-norm\">Normalization layers</a>. Solve <a class=\"ref\" href=\"#dl-layers-p9\">Problem 48.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-o-chain\">Proposition 48.0.4</a> (Backpropagation) from memory. Read <a class=\"ref\" href=\"#dl-layers-norm\">Normalization layers</a>. Solve <a class=\"ref\" href=\"#dl-layers-p9\">Problem 48.9</a>."
 },
 {
-"min": 64,
+"min": 74,
 "do": [
 "dl-layers-norm-dr1",
 "dl-layers-norm-dr2",
@@ -3322,79 +3339,70 @@
 "dl-layers-norm-dr7",
 "dl-layers-p8"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-ln\">Theorem 48.5</a> (Jacobian of layer normalization) from memory. Practice: <a class=\"ref\" href=\"#dl-layers-norm-dr1\">Drills 48.22</a> to <a class=\"ref\" href=\"#dl-layers-norm-dr7\">48.28</a>. Then <a class=\"ref\" href=\"#dl-layers-p8\">Problem 48.8</a>."
+"read": [
+"dl-layers-conv"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-ln\">Theorem 48.5</a> (Jacobian of layer normalization) from memory. Read <a class=\"ref\" href=\"#dl-layers-conv\">Convolution and pooling</a>. Practice: <a class=\"ref\" href=\"#dl-layers-norm-dr1\">Drills 48.22</a> to <a class=\"ref\" href=\"#dl-layers-norm-dr7\">48.28</a>. Then <a class=\"ref\" href=\"#dl-layers-p8\">Problem 48.8</a>."
 },
 {
-"min": 60,
+"min": 68,
 "do": [
-"dl-layers-p4",
 "dl-layers-conv-dr1",
 "dl-layers-conv-dr2",
 "dl-layers-conv-dr3",
 "dl-layers-conv-dr4",
 "dl-layers-conv-dr5",
 "dl-layers-conv-dr6",
-"dl-layers-conv-dr7"
+"dl-layers-conv-dr7",
+"dl-layers-p5",
+"dl-layers-p6"
 ],
-"read": [
-"dl-layers-conv"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-cor-bn\">Corollary 48.7</a> (Batch normalization in training mode) from memory. Read <a class=\"ref\" href=\"#dl-layers-conv\">Convolution and pooling</a>. Practice: <a class=\"ref\" href=\"#dl-layers-conv-dr1\">Drills 48.29</a> to <a class=\"ref\" href=\"#dl-layers-conv-dr7\">48.35</a>. Then <a class=\"ref\" href=\"#dl-layers-p4\">Problem 48.4</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-cv\">Theorem 48.8</a> (Convolution layer in one dimension) from memory. Practice: <a class=\"ref\" href=\"#dl-layers-conv-dr1\">Drills 48.29</a> to <a class=\"ref\" href=\"#dl-layers-conv-dr7\">48.35</a>. Then Problems <a class=\"ref\" href=\"#dl-layers-p5\">48.5</a> and <a class=\"ref\" href=\"#dl-layers-p6\">48.6</a>."
 },
 {
 "min": 64,
 "do": [
-"dl-layers-p5",
-"dl-layers-p6",
 "dl-layers-res-dr1",
-"dl-layers-res-dr2"
-],
-"read": [
-"dl-layers-res"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-thm-cv\">Theorem 48.8</a> (Convolution layer in one dimension) from memory. Read <a class=\"ref\" href=\"#dl-layers-res\">Residual connections, shared parameters and dropout</a>. Practice: <a class=\"ref\" href=\"#dl-layers-res-dr1\">Drills 48.36</a> to <a class=\"ref\" href=\"#dl-layers-res-dr2\">48.37</a>. Then Problems <a class=\"ref\" href=\"#dl-layers-p5\">48.5</a> and <a class=\"ref\" href=\"#dl-layers-p6\">48.6</a>."
-},
-{
-"min": 63,
-"do": [
+"dl-layers-res-dr2",
 "dl-layers-res-dr3",
 "dl-layers-res-dr4",
 "dl-layers-res-dr5",
 "dl-layers-res-dr6",
 "dl-layers-res-dr7",
-"dl-layers-p7",
+"dl-layers-p7"
+],
+"read": [
+"dl-layers-res",
+"dl-layers-full"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-cor-bn\">Corollary 48.7</a> (Batch normalization in training mode) from memory. Read <a class=\"ref\" href=\"#dl-layers-res\">Residual connections, shared parameters and dropout</a> and <a class=\"ref\" href=\"#dl-layers-full\">A full backward pass</a>. Practice: <a class=\"ref\" href=\"#dl-layers-res-dr1\">Drills 48.36</a> to <a class=\"ref\" href=\"#dl-layers-res-dr7\">48.42</a>. Then <a class=\"ref\" href=\"#dl-layers-p7\">Problem 48.7</a>."
+},
+{
+"min": 75,
+"do": [
 "dl-layers-full-dr1",
 "dl-layers-full-dr2",
 "dl-layers-full-dr3",
 "dl-layers-full-dr4",
 "dl-layers-full-dr5",
 "dl-layers-full-dr6",
-"dl-layers-full-dr7"
-],
-"read": [
-"dl-layers-full"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-prop-res\">Proposition 48.10</a> (Residual block) from memory. Read <a class=\"ref\" href=\"#dl-layers-full\">A full backward pass</a>. Practice: <a class=\"ref\" href=\"#dl-layers-res-dr3\">Drills 48.38</a> to <a class=\"ref\" href=\"#dl-layers-full-dr7\">48.49</a>. Then <a class=\"ref\" href=\"#dl-layers-p7\">Problem 48.7</a>."
-},
-{
-"min": 60,
-"do": [
+"dl-layers-full-dr7",
 "dl-layers-c1",
 "dl-layers-c2",
 "dl-layers-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-layers-o-chain\">Proposition 48.0.4</a> (Backpropagation) from memory. Solve Problems <a class=\"ref\" href=\"#dl-layers-c1\">48.10</a>, <a class=\"ref\" href=\"#dl-layers-c2\">48.11</a> and <a class=\"ref\" href=\"#dl-layers-c3\">48.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-layers-prop-res\">Proposition 48.10</a> (Residual block) from memory. Practice: <a class=\"ref\" href=\"#dl-layers-full-dr1\">Drills 48.43</a> to <a class=\"ref\" href=\"#dl-layers-full-dr7\">48.49</a>. Then Problems <a class=\"ref\" href=\"#dl-layers-c1\">48.10</a>, <a class=\"ref\" href=\"#dl-layers-c2\">48.11</a> and <a class=\"ref\" href=\"#dl-layers-c3\">48.12</a>."
 }
 ]
 },
 "dl-linear": {
-"minutes": 555,
-"core": 473,
+"minutes": 575,
+"core": 495,
 "sessions": [
 {
-"min": 62,
+"min": 73,
 "do": [
 "dl-linear-ls-dr1",
 "dl-linear-ls-dr2",
@@ -3407,14 +3415,14 @@
 ],
 "read": [
 "dl-linear-o",
-"dl-linear-ls"
+"dl-linear-ls",
+"dl-linear-deep"
 ],
-"text": "Read <a class=\"ref\" href=\"#dl-linear-o\">The objects of this module: gradient flow, conserved quantities, saddle points</a> and <a class=\"ref\" href=\"#dl-linear-ls\">Least squares, one singular direction at a time</a>. Practice: <a class=\"ref\" href=\"#dl-linear-ls-dr1\">Drills 52.1</a> to <a class=\"ref\" href=\"#dl-linear-ls-dr7\">52.7</a>. Then <a class=\"ref\" href=\"#dl-linear-p-filters\">Problem 52.1</a>."
+"text": "Read <a class=\"ref\" href=\"#dl-linear-o\">The objects of this module: gradient flow, conserved quantities, saddle points</a>, <a class=\"ref\" href=\"#dl-linear-ls\">Least squares, one singular direction at a time</a> and <a class=\"ref\" href=\"#dl-linear-deep\">Deep linear networks: gradients and the saddle at the origin</a>. Practice: <a class=\"ref\" href=\"#dl-linear-ls-dr1\">Drills 52.1</a> to <a class=\"ref\" href=\"#dl-linear-ls-dr7\">52.7</a>. Then <a class=\"ref\" href=\"#dl-linear-p-filters\">Problem 52.1</a>."
 },
 {
-"min": 75,
+"min": 70,
 "do": [
-"dl-linear-p-sharp",
 "dl-linear-deep-dr1",
 "dl-linear-deep-dr2",
 "dl-linear-deep-dr3",
@@ -3422,15 +3430,14 @@
 "dl-linear-deep-dr5",
 "dl-linear-deep-dr6",
 "dl-linear-deep-dr7",
+"dl-linear-p-sharp",
 "dl-linear-p-chain"
 ],
-"read": [
-"dl-linear-deep"
-],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-ridge\">Theorem 52.2</a> (Early stopping against ridge) from memory. Read <a class=\"ref\" href=\"#dl-linear-deep\">Deep linear networks: gradients and the saddle at the origin</a>. Practice: <a class=\"ref\" href=\"#dl-linear-deep-dr1\">Drills 52.8</a> to <a class=\"ref\" href=\"#dl-linear-deep-dr7\">52.14</a>. Then Problems <a class=\"ref\" href=\"#dl-linear-p-sharp\">52.8</a> and <a class=\"ref\" href=\"#dl-linear-p-chain\">52.2</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-grad\">Theorem 52.4</a> (Gradients of the factors, and the origin) from memory. Practice: <a class=\"ref\" href=\"#dl-linear-deep-dr1\">Drills 52.8</a> to <a class=\"ref\" href=\"#dl-linear-deep-dr7\">52.14</a>. Then Problems <a class=\"ref\" href=\"#dl-linear-p-sharp\">52.8</a> and <a class=\"ref\" href=\"#dl-linear-p-chain\">52.2</a>."
 },
 {
-"min": 74,
+"min": 73,
 "do": [
 "dl-linear-balance-dr1",
 "dl-linear-balance-dr2",
@@ -3441,48 +3448,48 @@
 "dl-linear-balance-dr7",
 "dl-linear-p-which",
 "dl-linear-modes-dr1",
-"dl-linear-modes-dr2",
-"dl-linear-modes-dr3",
-"dl-linear-modes-dr4",
-"dl-linear-modes-dr5"
+"dl-linear-modes-dr2"
 ],
 "read": [
 "dl-linear-balance",
 "dl-linear-modes"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-grad\">Theorem 52.4</a> (Gradients of the factors, and the origin) from memory. Read <a class=\"ref\" href=\"#dl-linear-balance\">A conservation law</a> and <a class=\"ref\" href=\"#dl-linear-modes\">Exact solution from a balanced, aligned start</a>. Practice: <a class=\"ref\" href=\"#dl-linear-balance-dr1\">Drills 52.15</a> to <a class=\"ref\" href=\"#dl-linear-modes-dr5\">52.26</a>. Then <a class=\"ref\" href=\"#dl-linear-p-which\">Problem 52.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-ridge\">Theorem 52.2</a> (Early stopping against ridge) from memory. Read <a class=\"ref\" href=\"#dl-linear-balance\">A conservation law</a> and <a class=\"ref\" href=\"#dl-linear-modes\">Exact solution from a balanced, aligned start</a>. Practice: <a class=\"ref\" href=\"#dl-linear-balance-dr1\">Drills 52.15</a> to <a class=\"ref\" href=\"#dl-linear-modes-dr2\">52.23</a>. Then <a class=\"ref\" href=\"#dl-linear-p-which\">Problem 52.4</a>."
 },
 {
-"min": 74,
+"min": 75,
 "do": [
+"dl-linear-modes-dr3",
+"dl-linear-modes-dr4",
+"dl-linear-modes-dr5",
 "dl-linear-modes-dr6",
 "dl-linear-modes-dr7",
 "dl-linear-p-stages",
 "dl-linear-p-deep",
 "dl-linear-e2e-dr1",
 "dl-linear-e2e-dr2",
-"dl-linear-e2e-dr3",
-"dl-linear-e2e-dr4",
-"dl-linear-e2e-dr5",
-"dl-linear-e2e-dr6",
-"dl-linear-e2e-dr7"
+"dl-linear-e2e-dr3"
 ],
 "read": [
 "dl-linear-e2e"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-modes\">Theorem 52.7</a> (Each mode grows logistically) from memory. Read <a class=\"ref\" href=\"#dl-linear-e2e\">The end-to-end matrix follows its own equation</a>. Practice: <a class=\"ref\" href=\"#dl-linear-modes-dr6\">Drills 52.27</a> to <a class=\"ref\" href=\"#dl-linear-e2e-dr7\">52.35</a>. Then Problems <a class=\"ref\" href=\"#dl-linear-p-stages\">52.5</a> and <a class=\"ref\" href=\"#dl-linear-p-deep\">52.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-modes\">Theorem 52.7</a> (Each mode grows logistically) from memory. Read <a class=\"ref\" href=\"#dl-linear-e2e\">The end-to-end matrix follows its own equation</a>. Practice: <a class=\"ref\" href=\"#dl-linear-modes-dr3\">Drills 52.24</a> to <a class=\"ref\" href=\"#dl-linear-e2e-dr3\">52.31</a>. Then Problems <a class=\"ref\" href=\"#dl-linear-p-stages\">52.5</a> and <a class=\"ref\" href=\"#dl-linear-p-deep\">52.6</a>."
 },
 {
-"min": 65,
+"min": 73,
 "do": [
+"dl-linear-e2e-dr4",
+"dl-linear-e2e-dr5",
+"dl-linear-e2e-dr6",
+"dl-linear-e2e-dr7",
 "dl-linear-p-gd",
 "dl-linear-p-depth"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-e2e\">Theorem 52.9</a> (End-to-end dynamics of a balanced two-layer network) from memory. Solve Problems <a class=\"ref\" href=\"#dl-linear-p-gd\">52.3</a> and <a class=\"ref\" href=\"#dl-linear-p-depth\">52.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-e2e\">Theorem 52.9</a> (End-to-end dynamics of a balanced two-layer network) from memory. Practice: <a class=\"ref\" href=\"#dl-linear-e2e-dr4\">Drills 52.32</a> to <a class=\"ref\" href=\"#dl-linear-e2e-dr7\">52.35</a>. Then Problems <a class=\"ref\" href=\"#dl-linear-p-gd\">52.3</a> and <a class=\"ref\" href=\"#dl-linear-p-depth\">52.9</a>."
 },
 {
-"min": 68,
+"min": 71,
 "do": [
 "dl-linear-landscape-dr1",
 "dl-linear-landscape-dr2",
@@ -3496,10 +3503,10 @@
 "dl-linear-landscape",
 "dl-linear-margin"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-balance\">Theorem 52.5</a> (Balancedness is conserved) from memory. Read <a class=\"ref\" href=\"#dl-linear-landscape\">The landscape of rank-one factorization</a> and <a class=\"ref\" href=\"#dl-linear-margin\">Separable data: no minimizer, but a limit direction</a> up to <a class=\"ref\" href=\"#dl-linear-ex-two\">Example 52.15</a>. Practice: <a class=\"ref\" href=\"#dl-linear-landscape-dr1\">Drills 52.36</a> to <a class=\"ref\" href=\"#dl-linear-landscape-dr7\">52.42</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-balance\">Theorem 52.5</a> (Balancedness is conserved) from memory. Read <a class=\"ref\" href=\"#dl-linear-landscape\">The landscape of rank-one factorization</a> and <a class=\"ref\" href=\"#dl-linear-margin\">Separable data: no minimizer, but a limit direction</a> up to <a class=\"ref\" href=\"#dl-linear-thm-margin\">Theorem 52.14</a>. Practice: <a class=\"ref\" href=\"#dl-linear-landscape-dr1\">Drills 52.36</a> to <a class=\"ref\" href=\"#dl-linear-landscape-dr7\">52.42</a>."
 },
 {
-"min": 67,
+"min": 70,
 "do": [
 "dl-linear-margin-dr1",
 "dl-linear-margin-dr2",
@@ -3513,7 +3520,7 @@
 "read": [
 "dl-linear-margin"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-margin\">Theorem 52.14</a> (Gradient flow on the exponential loss) from memory. Read <a class=\"ref\" href=\"#dl-linear-margin\">Separable data: no minimizer, but a limit direction</a> from <a class=\"ref\" href=\"#dl-linear-thm-soudry\">Theorem 52.16</a> on. Practice: <a class=\"ref\" href=\"#dl-linear-margin-dr1\">Drills 52.43</a> to <a class=\"ref\" href=\"#dl-linear-margin-dr7\">52.49</a>. Then <a class=\"ref\" href=\"#dl-linear-p-unequal\">Problem 52.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-linear-thm-margin\">Theorem 52.14</a> (Gradient flow on the exponential loss) from memory. Read <a class=\"ref\" href=\"#dl-linear-margin\">Separable data: no minimizer, but a limit direction</a> from <a class=\"ref\" href=\"#dl-linear-ex-two\">Example 52.15</a> on. Practice: <a class=\"ref\" href=\"#dl-linear-margin-dr1\">Drills 52.43</a> to <a class=\"ref\" href=\"#dl-linear-margin-dr7\">52.49</a>. Then <a class=\"ref\" href=\"#dl-linear-p-unequal\">Problem 52.7</a>."
 },
 {
 "min": 70,
@@ -3528,8 +3535,8 @@
 ]
 },
 "dl-ntk": {
-"minutes": 323,
-"core": 282,
+"minutes": 335,
+"core": 295,
 "sessions": [
 {
 "min": 61,
@@ -3541,34 +3548,34 @@
 "dl-ntk-setting-dr5",
 "dl-ntk-setting-dr6",
 "dl-ntk-setting-dr7",
-"dl-ntk-pl-dr1",
-"dl-ntk-pl-dr2",
-"dl-ntk-pl-dr3",
-"dl-ntk-pl-dr4"
+"dl-ntk-pl-dr1"
 ],
 "read": [
 "dl-ntk-o",
 "dl-ntk-setting",
 "dl-ntk-pl"
 ],
-"text": "Read <a class=\"ref\" href=\"#dl-ntk-o\">The objects of this module: predictions as a function of the parameters</a>, <a class=\"ref\" href=\"#dl-ntk-setting\">Setting</a> and <a class=\"ref\" href=\"#dl-ntk-pl\">PL on a ball is enough</a>. Practice: <a class=\"ref\" href=\"#dl-ntk-setting-dr1\">Drills 53.1</a> to <a class=\"ref\" href=\"#dl-ntk-pl-dr4\">53.11</a>."
+"text": "Read <a class=\"ref\" href=\"#dl-ntk-o\">The objects of this module: predictions as a function of the parameters</a>, <a class=\"ref\" href=\"#dl-ntk-setting\">Setting</a> and <a class=\"ref\" href=\"#dl-ntk-pl\">PL on a ball is enough</a>. Practice: <a class=\"ref\" href=\"#dl-ntk-setting-dr1\">Drills 53.1</a> to <a class=\"ref\" href=\"#dl-ntk-pl-dr1\">53.8</a>."
 },
 {
-"min": 61,
+"min": 60,
 "do": [
+"dl-ntk-pl-dr2",
+"dl-ntk-pl-dr3",
+"dl-ntk-pl-dr4",
 "dl-ntk-pl-dr5",
 "dl-ntk-pl-dr6",
 "dl-ntk-pl-dr7",
 "dl-ntk-p-linear",
-"dl-ntk-p-gd"
+"dl-ntk-p-uv"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-ntk-thm-ball\">Theorem 53.1</a> (Convergence inside a ball) from memory. Practice: <a class=\"ref\" href=\"#dl-ntk-pl-dr5\">Drills 53.12</a> to <a class=\"ref\" href=\"#dl-ntk-pl-dr7\">53.14</a>. Then Problems <a class=\"ref\" href=\"#dl-ntk-p-linear\">53.1</a> and <a class=\"ref\" href=\"#dl-ntk-p-gd\">53.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-ntk-thm-ball\">Theorem 53.1</a> (Convergence inside a ball) from memory. Practice: <a class=\"ref\" href=\"#dl-ntk-pl-dr2\">Drills 53.9</a> to <a class=\"ref\" href=\"#dl-ntk-pl-dr7\">53.14</a>. Then Problems <a class=\"ref\" href=\"#dl-ntk-p-linear\">53.1</a> and <a class=\"ref\" href=\"#dl-ntk-p-uv\">53.4</a>."
 },
 {
-"min": 62,
+"min": 72,
 "do": [
-"dl-ntk-p-uv",
+"dl-ntk-p-gd",
 "dl-ntk-scale-dr1",
 "dl-ntk-scale-dr2",
 "dl-ntk-scale-dr3",
@@ -3580,10 +3587,10 @@
 "read": [
 "dl-ntk-scale"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-ntk-cor-lazy\">Corollary 53.2</a> (Three numbers at initialization) from memory. Read <a class=\"ref\" href=\"#dl-ntk-scale\">Two ways to become lazy</a>. Practice: <a class=\"ref\" href=\"#dl-ntk-scale-dr1\">Drills 53.15</a> to <a class=\"ref\" href=\"#dl-ntk-scale-dr7\">53.21</a>. Then <a class=\"ref\" href=\"#dl-ntk-p-uv\">Problem 53.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-ntk-cor-lazy\">Corollary 53.2</a> (Three numbers at initialization) from memory. Read <a class=\"ref\" href=\"#dl-ntk-scale\">Two ways to become lazy</a>. Practice: <a class=\"ref\" href=\"#dl-ntk-scale-dr1\">Drills 53.15</a> to <a class=\"ref\" href=\"#dl-ntk-scale-dr7\">53.21</a>. Then <a class=\"ref\" href=\"#dl-ntk-p-gd\">Problem 53.5</a>."
 },
 {
-"min": 69,
+"min": 72,
 "do": [
 "dl-ntk-p-width",
 "dl-ntk-relu-dr1",
@@ -3709,11 +3716,11 @@
 ]
 },
 "et-bayes": {
-"minutes": 318,
-"core": 226,
+"minutes": 330,
+"core": 238,
 "sessions": [
 {
-"min": 61,
+"min": 65,
 "do": [
 "et-bayes-setup-dr1",
 "et-bayes-setup-dr2",
@@ -3725,19 +3732,19 @@
 "et-bayes-gp-dr1",
 "et-bayes-gp-dr2",
 "et-bayes-gp-dr3",
-"et-bayes-gp-dr4",
-"et-bayes-gp-dr5"
+"et-bayes-gp-dr4"
 ],
 "read": [
 "et-bayes-o",
 "et-bayes-setup",
 "et-bayes-gp"
 ],
-"text": "Read <a class=\"ref\" href=\"#et-bayes-o\">The objects of this module: Gaussian processes, prior and posterior over functions</a>, <a class=\"ref\" href=\"#et-bayes-setup\">Bayesian inference with a network prior</a> and <a class=\"ref\" href=\"#et-bayes-gp\">Infinite width: Gaussian process regression</a>. Practice: <a class=\"ref\" href=\"#et-bayes-setup-dr1\">Drills 59.1</a> to <a class=\"ref\" href=\"#et-bayes-gp-dr5\">59.12</a>."
+"text": "Read <a class=\"ref\" href=\"#et-bayes-o\">The objects of this module: Gaussian processes, prior and posterior over functions</a>, <a class=\"ref\" href=\"#et-bayes-setup\">Bayesian inference with a network prior</a> and <a class=\"ref\" href=\"#et-bayes-gp\">Infinite width: Gaussian process regression</a>. Practice: <a class=\"ref\" href=\"#et-bayes-setup-dr1\">Drills 59.1</a> to <a class=\"ref\" href=\"#et-bayes-gp-dr4\">59.11</a>."
 },
 {
-"min": 60,
+"min": 65,
 "do": [
+"et-bayes-gp-dr5",
 "et-bayes-gp-dr6",
 "et-bayes-gp-dr7",
 "et-bayes-p-gp",
@@ -3752,34 +3759,34 @@
 "read": [
 "et-bayes-evidence"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-bayes-gp\">Theorem 59.1</a> (The posterior of an infinitely wide network) from memory. Read <a class=\"ref\" href=\"#et-bayes-evidence\">The evidence favors criticality</a>. Practice: <a class=\"ref\" href=\"#et-bayes-gp-dr6\">Drills 59.13</a> to <a class=\"ref\" href=\"#et-bayes-evidence-dr7\">59.21</a>. Then <a class=\"ref\" href=\"#et-bayes-p-gp\">Problem 59.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-bayes-gp\">Theorem 59.1</a> (The posterior of an infinitely wide network) from memory. Read <a class=\"ref\" href=\"#et-bayes-evidence\">The evidence favors criticality</a>. Practice: <a class=\"ref\" href=\"#et-bayes-gp-dr5\">Drills 59.12</a> to <a class=\"ref\" href=\"#et-bayes-evidence-dr7\">59.21</a>. Then <a class=\"ref\" href=\"#et-bayes-p-gp\">Problem 59.3</a>."
 },
 {
-"min": 65,
+"min": 66,
 "do": [
 "et-bayes-p-evid",
 "et-bayes-p-noise",
 "et-bayes-finite-dr1",
 "et-bayes-finite-dr2",
 "et-bayes-finite-dr3",
-"et-bayes-finite-dr4",
-"et-bayes-finite-dr5"
+"et-bayes-finite-dr4"
 ],
 "read": [
 "et-bayes-finite"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-bayes-ev2\">Theorem 59.5</a> (The evidence for two inputs of equal norm) from memory. Read <a class=\"ref\" href=\"#et-bayes-finite\">Finite width: Hebbian updates and wiring</a>. Practice: <a class=\"ref\" href=\"#et-bayes-finite-dr1\">Drills 59.22</a> to <a class=\"ref\" href=\"#et-bayes-finite-dr5\">59.26</a>. Then Problems <a class=\"ref\" href=\"#et-bayes-p-evid\">59.1</a> and <a class=\"ref\" href=\"#et-bayes-p-noise\">59.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-bayes-ev2\">Theorem 59.5</a> (The evidence for two inputs of equal norm) from memory. Read <a class=\"ref\" href=\"#et-bayes-finite\">Finite width: Hebbian updates and wiring</a>. Practice: <a class=\"ref\" href=\"#et-bayes-finite-dr1\">Drills 59.22</a> to <a class=\"ref\" href=\"#et-bayes-finite-dr4\">59.25</a>. Then Problems <a class=\"ref\" href=\"#et-bayes-p-evid\">59.1</a> and <a class=\"ref\" href=\"#et-bayes-p-noise\">59.2</a>."
 },
 {
-"min": 63,
+"min": 65,
 "do": [
+"et-bayes-finite-dr5",
 "et-bayes-finite-dr6",
 "et-bayes-finite-dr7",
 "et-bayes-p-hebbsign",
 "et-bayes-p-wire"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-bayes-wire\">Theorem 59.8</a> (Wiring together) from memory. Practice: <a class=\"ref\" href=\"#et-bayes-finite-dr6\">Drills 59.27</a> to <a class=\"ref\" href=\"#et-bayes-finite-dr7\">59.28</a>. Then Problems <a class=\"ref\" href=\"#et-bayes-p-hebbsign\">59.4</a> and <a class=\"ref\" href=\"#et-bayes-p-wire\">59.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-bayes-wire\">Theorem 59.8</a> (Wiring together) from memory. Practice: <a class=\"ref\" href=\"#et-bayes-finite-dr5\">Drills 59.26</a> to <a class=\"ref\" href=\"#et-bayes-finite-dr7\">59.28</a>. Then Problems <a class=\"ref\" href=\"#et-bayes-p-hebbsign\">59.4</a> and <a class=\"ref\" href=\"#et-bayes-p-wire\">59.5</a>."
 },
 {
 "min": 69,
@@ -3793,11 +3800,11 @@
 ]
 },
 "et-crit": {
-"minutes": 355,
-"core": 268,
+"minutes": 379,
+"core": 292,
 "sessions": [
 {
-"min": 70,
+"min": 61,
 "do": [
 "et-crit-fixed-dr1",
 "et-crit-fixed-dr2",
@@ -3806,73 +3813,83 @@
 "et-crit-fixed-dr5",
 "et-crit-fixed-dr6",
 "et-crit-fixed-dr7",
-"et-crit-p-gelu",
-"et-crit-perp-dr1",
-"et-crit-perp-dr2",
-"et-crit-perp-dr3",
-"et-crit-perp-dr4"
+"et-crit-p-gelu"
 ],
 "read": [
 "et-crit-o",
 "et-crit-fixed",
 "et-crit-perp"
 ],
-"text": "Read <a class=\"ref\" href=\"#et-crit-o\">The objects of this module: recursions with a fixed point</a>, <a class=\"ref\" href=\"#et-crit-fixed\">Fixed points and the parallel susceptibility</a> and <a class=\"ref\" href=\"#et-crit-perp\">Two inputs and the perpendicular susceptibility</a>. Practice: <a class=\"ref\" href=\"#et-crit-fixed-dr1\">Drills 58.1</a> to <a class=\"ref\" href=\"#et-crit-perp-dr4\">58.11</a>. Then <a class=\"ref\" href=\"#et-crit-p-gelu\">Problem 58.6</a>."
+"text": "Read <a class=\"ref\" href=\"#et-crit-o\">The objects of this module: recursions with a fixed point</a>, <a class=\"ref\" href=\"#et-crit-fixed\">Fixed points and the parallel susceptibility</a> and <a class=\"ref\" href=\"#et-crit-perp\">Two inputs and the perpendicular susceptibility</a> up to <a class=\"ref\" href=\"#et-crit-price\">Lemma 58.2</a>. Practice: <a class=\"ref\" href=\"#et-crit-fixed-dr1\">Drills 58.1</a> to <a class=\"ref\" href=\"#et-crit-fixed-dr7\">58.7</a>. Then <a class=\"ref\" href=\"#et-crit-p-gelu\">Problem 58.6</a>."
 },
 {
-"min": 72,
+"min": 61,
 "do": [
+"et-crit-perp-dr1",
+"et-crit-perp-dr2",
+"et-crit-perp-dr3",
+"et-crit-perp-dr4",
 "et-crit-perp-dr5",
 "et-crit-perp-dr6",
 "et-crit-perp-dr7",
 "et-crit-p-arccos",
-"et-crit-scale-dr1",
+"et-crit-scale-dr1"
+],
+"read": [
+"et-crit-perp",
+"et-crit-scale"
+],
+"text": "Recall <a class=\"ref\" href=\"#et-crit-price\">Lemma 58.2</a> (Price's theorem) from memory. Read <a class=\"ref\" href=\"#et-crit-perp\">Two inputs and the perpendicular susceptibility</a> from <a class=\"ref\" href=\"#et-crit-perp\">Theorem 58.3</a> on and <a class=\"ref\" href=\"#et-crit-scale\">Scale-invariant activations</a>. Practice: <a class=\"ref\" href=\"#et-crit-perp-dr1\">Drills 58.8</a> to <a class=\"ref\" href=\"#et-crit-scale-dr1\">58.15</a>. Then <a class=\"ref\" href=\"#et-crit-p-arccos\">Problem 58.2</a>."
+},
+{
+"min": 63,
+"do": [
 "et-crit-scale-dr2",
 "et-crit-scale-dr3",
 "et-crit-scale-dr4",
 "et-crit-scale-dr5",
 "et-crit-scale-dr6",
-"et-crit-scale-dr7"
-],
-"read": [
-"et-crit-scale",
-"et-crit-tanh"
-],
-"text": "Recall <a class=\"ref\" href=\"#et-crit-perp\">Theorem 58.3</a> (Perpendicular perturbations) from memory. Read <a class=\"ref\" href=\"#et-crit-scale\">Scale-invariant activations</a> and <a class=\"ref\" href=\"#et-crit-tanh\">The tanh class and activations without a critical point</a>. Practice: <a class=\"ref\" href=\"#et-crit-perp-dr5\">Drills 58.12</a> to <a class=\"ref\" href=\"#et-crit-scale-dr7\">58.21</a>. Then <a class=\"ref\" href=\"#et-crit-p-arccos\">Problem 58.2</a>."
-},
-{
-"min": 69,
-"do": [
+"et-crit-scale-dr7",
 "et-crit-tanh-dr1",
 "et-crit-tanh-dr2",
 "et-crit-tanh-dr3",
 "et-crit-tanh-dr4",
 "et-crit-tanh-dr5",
 "et-crit-tanh-dr6",
-"et-crit-tanh-dr7",
-"et-crit-p-sin",
+"et-crit-tanh-dr7"
+],
+"read": [
+"et-crit-tanh",
+"et-crit-fluct"
+],
+"text": "Recall <a class=\"ref\" href=\"#et-crit-scale\">Theorem 58.5</a> (Criticality for scale-invariant activations) from memory. Read <a class=\"ref\" href=\"#et-crit-tanh\">The tanh class and activations without a critical point</a> and <a class=\"ref\" href=\"#et-crit-fluct\">Fluctuations at criticality: depth over width</a> up to <a class=\"ref\" href=\"#et-crit-universal\">Theorem 58.9</a>. Practice: <a class=\"ref\" href=\"#et-crit-scale-dr2\">Drills 58.16</a> to <a class=\"ref\" href=\"#et-crit-tanh-dr7\">58.28</a>."
+},
+{
+"min": 60,
+"do": [
 "et-crit-fluct-dr1",
 "et-crit-fluct-dr2",
 "et-crit-fluct-dr3",
 "et-crit-fluct-dr4",
 "et-crit-fluct-dr5",
 "et-crit-fluct-dr6",
-"et-crit-fluct-dr7"
+"et-crit-fluct-dr7",
+"et-crit-p-sin",
+"et-crit-p-leaky"
 ],
 "read": [
 "et-crit-fluct"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-crit-kzero\">Theorem 58.6</a> (The K* = 0 universality class) from memory. Read <a class=\"ref\" href=\"#et-crit-fluct\">Fluctuations at criticality: depth over width</a>. Practice: <a class=\"ref\" href=\"#et-crit-tanh-dr1\">Drills 58.22</a> to <a class=\"ref\" href=\"#et-crit-fluct-dr7\">58.35</a>. Then <a class=\"ref\" href=\"#et-crit-p-sin\">Problem 58.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-crit-universal\">Theorem 58.9</a> (The ratio of depth to width) from memory. Read <a class=\"ref\" href=\"#et-crit-fluct\">Fluctuations at criticality: depth over width</a> from <a class=\"ref\" href=\"#et-crit-nu\">Example 58.10</a> on. Practice: <a class=\"ref\" href=\"#et-crit-fluct-dr1\">Drills 58.29</a> to <a class=\"ref\" href=\"#et-crit-fluct-dr7\">58.35</a>. Then Problems <a class=\"ref\" href=\"#et-crit-p-sin\">58.3</a> and <a class=\"ref\" href=\"#et-crit-p-leaky\">58.1</a>."
 },
 {
-"min": 75,
+"min": 65,
 "do": [
-"et-crit-p-leaky",
 "et-crit-p-semi",
 "et-crit-p-two3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-crit-universal\">Theorem 58.9</a> (The ratio of depth to width) from memory. Solve Problems <a class=\"ref\" href=\"#et-crit-p-leaky\">58.1</a>, <a class=\"ref\" href=\"#et-crit-p-semi\">58.4</a> and <a class=\"ref\" href=\"#et-crit-p-two3\">58.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-crit-kzero\">Theorem 58.6</a> (The K* = 0 universality class) from memory. Solve Problems <a class=\"ref\" href=\"#et-crit-p-semi\">58.4</a> and <a class=\"ref\" href=\"#et-crit-p-two3\">58.5</a>."
 },
 {
 "min": 69,
@@ -3881,16 +3898,16 @@
 "et-crit-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-crit-scale\">Theorem 58.5</a> (Criticality for scale-invariant activations) from memory. Solve Problems <a class=\"ref\" href=\"#et-crit-c1\">58.7</a> and <a class=\"ref\" href=\"#et-crit-c2\">58.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-crit-perp\">Theorem 58.3</a> (Perpendicular perturbations) from memory. Solve Problems <a class=\"ref\" href=\"#et-crit-c1\">58.7</a> and <a class=\"ref\" href=\"#et-crit-c2\">58.8</a>."
 }
 ]
 },
 "et-flow": {
-"minutes": 413,
-"core": 322,
+"minutes": 431,
+"core": 340,
 "sessions": [
 {
-"min": 64,
+"min": 70,
 "do": [
 "et-flow-mlp-dr1",
 "et-flow-mlp-dr2",
@@ -3915,7 +3932,7 @@
 "text": "Read <a class=\"ref\" href=\"#et-flow-o\">The objects of this module: layer averages and conditional independence</a>, <a class=\"ref\" href=\"#et-flow-mlp\">The network and its initialization</a> and <a class=\"ref\" href=\"#et-flow-cond\">Each layer is Gaussian given the one below</a>. Practice: <a class=\"ref\" href=\"#et-flow-mlp-dr1\">Drills 57.1</a> to <a class=\"ref\" href=\"#et-flow-cond-dr7\">57.14</a>."
 },
 {
-"min": 62,
+"min": 72,
 "do": [
 "et-flow-second-dr1",
 "et-flow-second-dr2",
@@ -3928,12 +3945,13 @@
 "et-flow-p-sin"
 ],
 "read": [
-"et-flow-second"
+"et-flow-second",
+"et-flow-deep"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-flow-cond\">Theorem 57.2</a> (Conditional Gaussianity) from memory. Read <a class=\"ref\" href=\"#et-flow-second\">The first two layers, exactly</a>. Practice: <a class=\"ref\" href=\"#et-flow-second-dr1\">Drills 57.15</a> to <a class=\"ref\" href=\"#et-flow-second-dr7\">57.21</a>. Then Problems <a class=\"ref\" href=\"#et-flow-p-scale\">57.1</a> and <a class=\"ref\" href=\"#et-flow-p-sin\">57.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-flow-cond\">Theorem 57.2</a> (Conditional Gaussianity) from memory. Read <a class=\"ref\" href=\"#et-flow-second\">The first two layers, exactly</a> and <a class=\"ref\" href=\"#et-flow-deep\">Deeper layers: exact identities and the recursions</a> up to <a class=\"ref\" href=\"#et-flow-exact\">Theorem 57.7</a>. Practice: <a class=\"ref\" href=\"#et-flow-second-dr1\">Drills 57.15</a> to <a class=\"ref\" href=\"#et-flow-second-dr7\">57.21</a>. Then Problems <a class=\"ref\" href=\"#et-flow-p-scale\">57.1</a> and <a class=\"ref\" href=\"#et-flow-p-sin\">57.2</a>."
 },
 {
-"min": 75,
+"min": 71,
 "do": [
 "et-flow-deep-dr1",
 "et-flow-deep-dr2",
@@ -3948,10 +3966,10 @@
 "read": [
 "et-flow-deep"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-flow-second\">Theorem 57.5</a> (The second layer at every width) from memory. Read <a class=\"ref\" href=\"#et-flow-deep\">Deeper layers: exact identities and the recursions</a>. Practice: <a class=\"ref\" href=\"#et-flow-deep-dr1\">Drills 57.22</a> to <a class=\"ref\" href=\"#et-flow-deep-dr7\">57.28</a>. Then Problems <a class=\"ref\" href=\"#et-flow-p-marg\">57.6</a> and <a class=\"ref\" href=\"#et-flow-p-leaky\">57.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-flow-exact\">Theorem 57.7</a> (Exact single-input identities) from memory. Read <a class=\"ref\" href=\"#et-flow-deep\">Deeper layers: exact identities and the recursions</a> from <a class=\"ref\" href=\"#et-flow-recur\">Theorem 57.8</a> on. Practice: <a class=\"ref\" href=\"#et-flow-deep-dr1\">Drills 57.22</a> to <a class=\"ref\" href=\"#et-flow-deep-dr7\">57.28</a>. Then Problems <a class=\"ref\" href=\"#et-flow-p-marg\">57.6</a> and <a class=\"ref\" href=\"#et-flow-p-leaky\">57.3</a>."
 },
 {
-"min": 71,
+"min": 74,
 "do": [
 "et-flow-p-nlo",
 "et-flow-linear-dr1",
@@ -3968,7 +3986,7 @@
 "text": "Recall <a class=\"ref\" href=\"#et-flow-recur\">Theorem 57.8</a> (Kernel and vertex recursions at order 1/n) from memory. Read <a class=\"ref\" href=\"#et-flow-linear\">Deep linear networks, exactly</a>. Practice: <a class=\"ref\" href=\"#et-flow-linear-dr1\">Drills 57.29</a> to <a class=\"ref\" href=\"#et-flow-linear-dr7\">57.35</a>. Then <a class=\"ref\" href=\"#et-flow-p-nlo\">Problem 57.5</a>."
 },
 {
-"min": 68,
+"min": 71,
 "do": [
 "et-flow-p-lognormal",
 "et-flow-rg-dr1",
@@ -3992,16 +4010,16 @@
 "et-flow-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-flow-exact\">Theorem 57.7</a> (Exact single-input identities) from memory. Solve Problems <a class=\"ref\" href=\"#et-flow-c2\">57.8</a> and <a class=\"ref\" href=\"#et-flow-c3\">57.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-flow-second\">Theorem 57.5</a> (The second layer at every width) from memory. Solve Problems <a class=\"ref\" href=\"#et-flow-c2\">57.8</a> and <a class=\"ref\" href=\"#et-flow-c3\">57.9</a>."
 }
 ]
 },
 "et-gauss": {
-"minutes": 437,
-"core": 346,
+"minutes": 462,
+"core": 370,
 "sessions": [
 {
-"min": 74,
+"min": 67,
 "do": [
 "et-gauss-why-dr1",
 "et-gauss-why-dr2",
@@ -4010,73 +4028,81 @@
 "et-gauss-why-dr5",
 "et-gauss-why-dr6",
 "et-gauss-why-dr7",
-"et-gauss-p-regimes",
-"et-gauss-gauss-dr1",
-"et-gauss-gauss-dr2"
+"et-gauss-p-regimes"
 ],
 "read": [
 "et-gauss-o",
 "et-gauss-why",
 "et-gauss-gauss"
 ],
-"text": "Read <a class=\"ref\" href=\"#et-gauss-o\">The objects of this module: moments, cumulants, action</a>, <a class=\"ref\" href=\"#et-gauss-why\">Why width simplifies</a> and <a class=\"ref\" href=\"#et-gauss-gauss\">Gaussian integrals and Wick's theorem</a>. Practice: <a class=\"ref\" href=\"#et-gauss-why-dr1\">Drills 56.1</a> to <a class=\"ref\" href=\"#et-gauss-gauss-dr2\">56.9</a>. Then <a class=\"ref\" href=\"#et-gauss-p-regimes\">Problem 56.6</a>."
+"text": "Read <a class=\"ref\" href=\"#et-gauss-o\">The objects of this module: moments, cumulants, action</a>, <a class=\"ref\" href=\"#et-gauss-why\">Why width simplifies</a> and <a class=\"ref\" href=\"#et-gauss-gauss\">Gaussian integrals and Wick's theorem</a> up to <a class=\"ref\" href=\"#et-gauss-gen\">Theorem 56.2</a>. Practice: <a class=\"ref\" href=\"#et-gauss-why-dr1\">Drills 56.1</a> to <a class=\"ref\" href=\"#et-gauss-why-dr7\">56.7</a>. Then <a class=\"ref\" href=\"#et-gauss-p-regimes\">Problem 56.6</a>."
 },
 {
-"min": 75,
+"min": 68,
 "do": [
+"et-gauss-gauss-dr1",
+"et-gauss-gauss-dr2",
 "et-gauss-gauss-dr3",
 "et-gauss-gauss-dr4",
 "et-gauss-gauss-dr5",
 "et-gauss-gauss-dr6",
 "et-gauss-gauss-dr7",
 "et-gauss-p-pairs",
-"et-gauss-bk-p1",
+"et-gauss-bk-p1"
+],
+"read": [
+"et-gauss-gauss"
+],
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-gen\">Theorem 56.2</a> (The Gaussian generating function) from memory. Read <a class=\"ref\" href=\"#et-gauss-gauss\">Gaussian integrals and Wick's theorem</a> from <a class=\"ref\" href=\"#et-gauss-wick\">Theorem 56.3</a> on. Practice: <a class=\"ref\" href=\"#et-gauss-gauss-dr1\">Drills 56.8</a> to <a class=\"ref\" href=\"#et-gauss-gauss-dr7\">56.14</a>. Then Problems <a class=\"ref\" href=\"#et-gauss-p-pairs\">56.1</a> and <a class=\"ref\" href=\"#et-gauss-bk-p1\">56.10</a>."
+},
+{
+"min": 65,
+"do": [
 "et-gauss-conn-dr1",
 "et-gauss-conn-dr2",
 "et-gauss-conn-dr3",
 "et-gauss-conn-dr4",
 "et-gauss-conn-dr5",
 "et-gauss-conn-dr6",
-"et-gauss-conn-dr7"
-],
-"read": [
-"et-gauss-conn"
-],
-"text": "Recall <a class=\"ref\" href=\"#et-gauss-wick\">Theorem 56.3</a> (Wick's theorem) from memory. Read <a class=\"ref\" href=\"#et-gauss-conn\">Connected correlators</a>. Practice: <a class=\"ref\" href=\"#et-gauss-gauss-dr3\">Drills 56.10</a> to <a class=\"ref\" href=\"#et-gauss-conn-dr7\">56.21</a>. Then Problems <a class=\"ref\" href=\"#et-gauss-p-pairs\">56.1</a> and <a class=\"ref\" href=\"#et-gauss-bk-p1\">56.10</a>."
-},
-{
-"min": 66,
-"do": [
+"et-gauss-conn-dr7",
 "et-gauss-mix-dr1",
 "et-gauss-mix-dr2",
 "et-gauss-mix-dr3",
 "et-gauss-mix-dr4",
 "et-gauss-mix-dr5",
 "et-gauss-mix-dr6",
-"et-gauss-mix-dr7",
-"et-gauss-p-laplace"
+"et-gauss-mix-dr7"
 ],
 "read": [
+"et-gauss-conn",
 "et-gauss-mix"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-gauss-connfour\">Theorem 56.6</a> (Connected correlators of a symmetric distribution) from memory. Read <a class=\"ref\" href=\"#et-gauss-mix\">A Gaussian with a random variance</a>. Practice: <a class=\"ref\" href=\"#et-gauss-mix-dr1\">Drills 56.22</a> to <a class=\"ref\" href=\"#et-gauss-mix-dr7\">56.28</a>. Then <a class=\"ref\" href=\"#et-gauss-p-laplace\">Problem 56.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-wick\">Theorem 56.3</a> (Wick's theorem) from memory. Read <a class=\"ref\" href=\"#et-gauss-conn\">Connected correlators</a> and <a class=\"ref\" href=\"#et-gauss-mix\">A Gaussian with a random variance</a>. Practice: <a class=\"ref\" href=\"#et-gauss-conn-dr1\">Drills 56.15</a> to <a class=\"ref\" href=\"#et-gauss-mix-dr7\">56.28</a>."
 },
 {
-"min": 74,
+"min": 62,
 "do": [
-"et-gauss-p-chi",
-"et-gauss-p-six"
+"et-gauss-p-laplace",
+"et-gauss-p-chi"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-mix\">Theorem 56.7</a> (Cumulants of a Gaussian scale mixture) from memory. Solve Problems <a class=\"ref\" href=\"#et-gauss-p-laplace\">56.2</a> and <a class=\"ref\" href=\"#et-gauss-p-chi\">56.3</a>."
+},
+{
+"min": 63,
+"do": [
+"et-gauss-p-six",
+"et-gauss-action-dr1",
+"et-gauss-action-dr2"
 ],
 "read": [
 "et-gauss-action"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-gauss-mix\">Theorem 56.7</a> (Cumulants of a Gaussian scale mixture) from memory. Read <a class=\"ref\" href=\"#et-gauss-action\">The quartic action</a> up to <a class=\"ref\" href=\"#et-gauss-quartic\">Theorem 56.10</a>. Solve Problems <a class=\"ref\" href=\"#et-gauss-p-chi\">56.3</a> and <a class=\"ref\" href=\"#et-gauss-p-six\">56.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-connfour\">Theorem 56.6</a> (Connected correlators of a symmetric distribution) from memory. Read <a class=\"ref\" href=\"#et-gauss-action\">The quartic action</a>. Practice: <a class=\"ref\" href=\"#et-gauss-action-dr1\">Drills 56.29</a> to <a class=\"ref\" href=\"#et-gauss-action-dr2\">56.30</a>. Then <a class=\"ref\" href=\"#et-gauss-p-six\">Problem 56.5</a>."
 },
 {
-"min": 75,
+"min": 64,
 "do": [
-"et-gauss-action-dr1",
-"et-gauss-action-dr2",
 "et-gauss-action-dr3",
 "et-gauss-action-dr4",
 "et-gauss-action-dr5",
@@ -4085,10 +4111,8 @@
 "et-gauss-p-onevar",
 "et-gauss-c2"
 ],
-"read": [
-"et-gauss-action"
-],
-"text": "Recall <a class=\"ref\" href=\"#et-gauss-quartic\">Theorem 56.10</a> (Couplings and correlators at first order) from memory. Read <a class=\"ref\" href=\"#et-gauss-action\">The quartic action</a> from <a class=\"ref\" href=\"#et-gauss-numbers\">Example 56.11</a> on. Practice: <a class=\"ref\" href=\"#et-gauss-action-dr1\">Drills 56.29</a> to <a class=\"ref\" href=\"#et-gauss-action-dr7\">56.35</a>. Then Problems <a class=\"ref\" href=\"#et-gauss-p-onevar\">56.4</a> and <a class=\"ref\" href=\"#et-gauss-c2\">56.8</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-quartic\">Theorem 56.10</a> (Couplings and correlators at first order) from memory. Practice: <a class=\"ref\" href=\"#et-gauss-action-dr3\">Drills 56.31</a> to <a class=\"ref\" href=\"#et-gauss-action-dr7\">56.35</a>. Then Problems <a class=\"ref\" href=\"#et-gauss-p-onevar\">56.4</a> and <a class=\"ref\" href=\"#et-gauss-c2\">56.8</a>."
 },
 {
 "min": 73,
@@ -4097,16 +4121,16 @@
 "et-gauss-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-gauss-gen\">Theorem 56.2</a> (The Gaussian generating function) from memory. Solve Problems <a class=\"ref\" href=\"#et-gauss-c1\">56.7</a> and <a class=\"ref\" href=\"#et-gauss-c3\">56.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-gauss-hier\">Corollary 56.8</a> (The 1/n hierarchy) from memory. Solve Problems <a class=\"ref\" href=\"#et-gauss-c1\">56.7</a> and <a class=\"ref\" href=\"#et-gauss-c3\">56.9</a>."
 }
 ]
 },
 "et-kern": {
-"minutes": 331,
-"core": 245,
+"minutes": 346,
+"core": 260,
 "sessions": [
 {
-"min": 62,
+"min": 68,
 "do": [
 "et-kern-small-dr1",
 "et-kern-small-dr2",
@@ -4131,7 +4155,7 @@
 "text": "Read <a class=\"ref\" href=\"#et-kern-o\">The objects of this module: kernel predictors and gradient descent on the training outputs</a>, <a class=\"ref\" href=\"#et-kern-small\">A small step: frozen features</a> and <a class=\"ref\" href=\"#et-kern-leap\">A giant leap and algorithm independence</a>. Practice: <a class=\"ref\" href=\"#et-kern-small-dr1\">Drills 61.1</a> to <a class=\"ref\" href=\"#et-kern-leap-dr7\">61.14</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "et-kern-p-indep",
 "et-kern-pred-dr1",
@@ -4149,7 +4173,7 @@
 "text": "Recall <a class=\"ref\" href=\"#et-kern-indep\">Theorem 61.2</a> (Algorithm independence) from memory. Read <a class=\"ref\" href=\"#et-kern-pred\">Kernel prediction: mean and covariance</a>. Practice: <a class=\"ref\" href=\"#et-kern-pred-dr1\">Drills 61.15</a> to <a class=\"ref\" href=\"#et-kern-pred-dr7\">61.21</a>. Then Problems <a class=\"ref\" href=\"#et-kern-p-indep\">61.1</a> and <a class=\"ref\" href=\"#et-kern-p-bayes\">61.2</a>."
 },
 {
-"min": 65,
+"min": 68,
 "do": [
 "et-kern-gen-dr1",
 "et-kern-gen-dr2",
@@ -4167,7 +4191,7 @@
 "text": "Recall <a class=\"ref\" href=\"#et-kern-kpred\">Theorem 61.3</a> (The trained ensemble at infinite width) from memory. Read <a class=\"ref\" href=\"#et-kern-gen\">Generalization: bias, variance and criticality</a>. Practice: <a class=\"ref\" href=\"#et-kern-gen-dr1\">Drills 61.22</a> to <a class=\"ref\" href=\"#et-kern-gen-dr7\">61.28</a>. Then Problems <a class=\"ref\" href=\"#et-kern-p-lin\">61.5</a> and <a class=\"ref\" href=\"#et-kern-p-quarter\">61.3</a>."
 },
 {
-"min": 65,
+"min": 68,
 "do": [
 "et-kern-p-off",
 "et-kern-linear-dr1",
@@ -4195,11 +4219,11 @@
 ]
 },
 "et-ntk": {
-"minutes": 342,
-"core": 301,
+"minutes": 358,
+"core": 316,
 "sessions": [
 {
-"min": 65,
+"min": 76,
 "do": [
 "et-ntk-gd-dr1",
 "et-ntk-gd-dr2",
@@ -4208,20 +4232,20 @@
 "et-ntk-gd-dr5",
 "et-ntk-gd-dr6",
 "et-ntk-gd-dr7",
-"et-ntk-p-onestep"
+"et-ntk-p-onestep",
+"et-ntk-forward-dr1",
+"et-ntk-forward-dr2"
 ],
 "read": [
 "et-ntk-o",
 "et-ntk-gd",
 "et-ntk-forward"
 ],
-"text": "Read <a class=\"ref\" href=\"#et-ntk-o\">The objects of this module: learning-rate matrix, one step in the space of outputs</a>, <a class=\"ref\" href=\"#et-ntk-gd\">Gradient descent in function space</a> and <a class=\"ref\" href=\"#et-ntk-forward\">The forward equation</a>. Practice: <a class=\"ref\" href=\"#et-ntk-gd-dr1\">Drills 60.1</a> to <a class=\"ref\" href=\"#et-ntk-gd-dr7\">60.7</a>. Then <a class=\"ref\" href=\"#et-ntk-p-onestep\">Problem 60.1</a>."
+"text": "Read <a class=\"ref\" href=\"#et-ntk-o\">The objects of this module: learning-rate matrix, one step in the space of outputs</a>, <a class=\"ref\" href=\"#et-ntk-gd\">Gradient descent in function space</a> and <a class=\"ref\" href=\"#et-ntk-forward\">The forward equation</a>. Practice: <a class=\"ref\" href=\"#et-ntk-gd-dr1\">Drills 60.1</a> to <a class=\"ref\" href=\"#et-ntk-forward-dr2\">60.9</a>. Then <a class=\"ref\" href=\"#et-ntk-p-onestep\">Problem 60.1</a>."
 },
 {
-"min": 75,
+"min": 74,
 "do": [
-"et-ntk-forward-dr1",
-"et-ntk-forward-dr2",
 "et-ntk-forward-dr3",
 "et-ntk-forward-dr4",
 "et-ntk-forward-dr5",
@@ -4239,10 +4263,10 @@
 "read": [
 "et-ntk-frozen"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-ntk-forward\">Theorem 60.3</a> (Forward equation for the tangent kernel) from memory. Read <a class=\"ref\" href=\"#et-ntk-frozen\">The frozen tangent kernel at infinite width</a>. Practice: <a class=\"ref\" href=\"#et-ntk-forward-dr1\">Drills 60.8</a> to <a class=\"ref\" href=\"#et-ntk-frozen-dr7\">60.21</a>. Then <a class=\"ref\" href=\"#et-ntk-p-two\">Problem 60.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-ntk-forward\">Theorem 60.3</a> (Forward equation for the tangent kernel) from memory. Read <a class=\"ref\" href=\"#et-ntk-frozen\">The frozen tangent kernel at infinite width</a>. Practice: <a class=\"ref\" href=\"#et-ntk-forward-dr3\">Drills 60.10</a> to <a class=\"ref\" href=\"#et-ntk-frozen-dr7\">60.21</a>. Then <a class=\"ref\" href=\"#et-ntk-p-two\">Problem 60.2</a>."
 },
 {
-"min": 63,
+"min": 62,
 "do": [
 "et-ntk-p-linear",
 "et-ntk-equiv-dr1",
@@ -4254,27 +4278,26 @@
 "et-ntk-equiv-dr7"
 ],
 "read": [
-"et-ntk-equiv",
-"et-ntk-nvar"
+"et-ntk-equiv"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-ntk-frozen\">Theorem 60.4</a> (The frozen tangent kernel) from memory. Read <a class=\"ref\" href=\"#et-ntk-equiv\">Learning rates that scale with depth</a> and <a class=\"ref\" href=\"#et-ntk-nvar\">Fluctuations of the tangent kernel</a> up to <a class=\"ref\" href=\"#et-ntk-nvar\">Theorem 60.8</a>. Practice: <a class=\"ref\" href=\"#et-ntk-equiv-dr1\">Drills 60.22</a> to <a class=\"ref\" href=\"#et-ntk-equiv-dr7\">60.28</a>. Then <a class=\"ref\" href=\"#et-ntk-p-linear\">Problem 60.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-ntk-frozen\">Theorem 60.4</a> (The frozen tangent kernel) from memory. Read <a class=\"ref\" href=\"#et-ntk-equiv\">Learning rates that scale with depth</a>. Practice: <a class=\"ref\" href=\"#et-ntk-equiv-dr1\">Drills 60.22</a> to <a class=\"ref\" href=\"#et-ntk-equiv-dr7\">60.28</a>. Then <a class=\"ref\" href=\"#et-ntk-p-linear\">Problem 60.3</a>."
 },
 {
-"min": 65,
+"min": 72,
 "do": [
+"et-ntk-p-equiv",
 "et-ntk-nvar-dr1",
 "et-ntk-nvar-dr2",
 "et-ntk-nvar-dr3",
 "et-ntk-nvar-dr4",
 "et-ntk-nvar-dr5",
 "et-ntk-nvar-dr6",
-"et-ntk-nvar-dr7",
-"et-ntk-p-equiv"
+"et-ntk-nvar-dr7"
 ],
 "read": [
 "et-ntk-nvar"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-ntk-nvar\">Theorem 60.8</a> (The tangent kernel of the second layer) from memory. Read <a class=\"ref\" href=\"#et-ntk-nvar\">Fluctuations of the tangent kernel</a> from <a class=\"ref\" href=\"#et-ntk-nvarnum\">Example 60.9</a> on. Practice: <a class=\"ref\" href=\"#et-ntk-nvar-dr1\">Drills 60.29</a> to <a class=\"ref\" href=\"#et-ntk-nvar-dr7\">60.35</a>. Then <a class=\"ref\" href=\"#et-ntk-p-equiv\">Problem 60.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-ntk-equivsi\">Theorem 60.6</a> (Scale-invariant activations) from memory. Read <a class=\"ref\" href=\"#et-ntk-nvar\">Fluctuations of the tangent kernel</a>. Practice: <a class=\"ref\" href=\"#et-ntk-nvar-dr1\">Drills 60.29</a> to <a class=\"ref\" href=\"#et-ntk-nvar-dr7\">60.35</a>. Then <a class=\"ref\" href=\"#et-ntk-p-equiv\">Problem 60.5</a>."
 },
 {
 "min": 74,
@@ -4284,16 +4307,16 @@
 "et-ntk-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-ntk-equivsi\">Theorem 60.6</a> (Scale-invariant activations) from memory. Solve Problems <a class=\"ref\" href=\"#et-ntk-p-nvar\">60.4</a>, <a class=\"ref\" href=\"#et-ntk-c1\">60.6</a> and <a class=\"ref\" href=\"#et-ntk-c2\">60.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-ntk-nvar\">Theorem 60.8</a> (The tangent kernel of the second layer) from memory. Solve Problems <a class=\"ref\" href=\"#et-ntk-p-nvar\">60.4</a>, <a class=\"ref\" href=\"#et-ntk-c1\">60.6</a> and <a class=\"ref\" href=\"#et-ntk-c2\">60.7</a>."
 }
 ]
 },
 "et-rep": {
-"minutes": 410,
-"core": 319,
+"minutes": 429,
+"core": 338,
 "sessions": [
 {
-"min": 62,
+"min": 75,
 "do": [
 "et-rep-dntk-dr1",
 "et-rep-dntk-dr2",
@@ -4302,21 +4325,21 @@
 "et-rep-dntk-dr5",
 "et-rep-dntk-dr6",
 "et-rep-dntk-dr7",
-"et-rep-p-one"
+"et-rep-p-one",
+"et-rep-quad-dr1",
+"et-rep-quad-dr2",
+"et-rep-quad-dr3"
 ],
 "read": [
 "et-rep-o",
 "et-rep-dntk",
 "et-rep-quad"
 ],
-"text": "Read <a class=\"ref\" href=\"#et-rep-o\">The objects of this module: second-order change and perturbation of a linear system</a>, <a class=\"ref\" href=\"#et-rep-dntk\">The tangent kernel moves: the dNTK</a> and <a class=\"ref\" href=\"#et-rep-quad\">A minimal model: quadratic regression</a>. Practice: <a class=\"ref\" href=\"#et-rep-dntk-dr1\">Drills 62.1</a> to <a class=\"ref\" href=\"#et-rep-dntk-dr7\">62.7</a>. Then <a class=\"ref\" href=\"#et-rep-p-one\">Problem 62.1</a>."
+"text": "Read <a class=\"ref\" href=\"#et-rep-o\">The objects of this module: second-order change and perturbation of a linear system</a>, <a class=\"ref\" href=\"#et-rep-dntk\">The tangent kernel moves: the dNTK</a> and <a class=\"ref\" href=\"#et-rep-quad\">A minimal model: quadratic regression</a>. Practice: <a class=\"ref\" href=\"#et-rep-dntk-dr1\">Drills 62.1</a> to <a class=\"ref\" href=\"#et-rep-quad-dr3\">62.10</a>. Then <a class=\"ref\" href=\"#et-rep-p-one\">Problem 62.1</a>."
 },
 {
-"min": 65,
+"min": 75,
 "do": [
-"et-rep-quad-dr1",
-"et-rep-quad-dr2",
-"et-rep-quad-dr3",
 "et-rep-quad-dr4",
 "et-rep-quad-dr5",
 "et-rep-quad-dr6",
@@ -4331,12 +4354,13 @@
 "et-rep-deep-dr7"
 ],
 "read": [
-"et-rep-deep"
+"et-rep-deep",
+"et-rep-info"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-rep-nearly\">Theorem 62.3</a> (The nearly-kernel solution) from memory. Read <a class=\"ref\" href=\"#et-rep-deep\">Deep networks at finite width</a>. Practice: <a class=\"ref\" href=\"#et-rep-quad-dr1\">Drills 62.8</a> to <a class=\"ref\" href=\"#et-rep-deep-dr7\">62.21</a>. Then <a class=\"ref\" href=\"#et-rep-p-quad\">Problem 62.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-rep-nearly\">Theorem 62.3</a> (The nearly-kernel solution) from memory. Read <a class=\"ref\" href=\"#et-rep-deep\">Deep networks at finite width</a> and <a class=\"ref\" href=\"#et-rep-info\">The optimal aspect ratio</a> up to <a class=\"ref\" href=\"#et-rep-mi\">Theorem 62.6</a>. Practice: <a class=\"ref\" href=\"#et-rep-quad-dr4\">Drills 62.11</a> to <a class=\"ref\" href=\"#et-rep-deep-dr7\">62.21</a>. Then <a class=\"ref\" href=\"#et-rep-p-quad\">Problem 62.2</a>."
 },
 {
-"min": 74,
+"min": 67,
 "do": [
 "et-rep-info-dr1",
 "et-rep-info-dr2",
@@ -4352,7 +4376,7 @@
 "et-rep-info",
 "et-rep-res"
 ],
-"text": "Recall <a class=\"ref\" href=\"#et-rep-second\">Theorem 62.2</a> (Gradient descent to second order) from memory. Read <a class=\"ref\" href=\"#et-rep-info\">The optimal aspect ratio</a> and <a class=\"ref\" href=\"#et-rep-res\">Residual networks</a> up to <a class=\"ref\" href=\"#et-rep-rescrit\">Theorem 62.8</a>. Practice: <a class=\"ref\" href=\"#et-rep-info-dr1\">Drills 62.22</a> to <a class=\"ref\" href=\"#et-rep-info-dr7\">62.28</a>. Then Problems <a class=\"ref\" href=\"#et-rep-p-ratio\">62.4</a> and <a class=\"ref\" href=\"#et-rep-p-mi\">62.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-rep-mi\">Theorem 62.6</a> (Mutual information between neurons at leading order) from memory. Read <a class=\"ref\" href=\"#et-rep-info\">The optimal aspect ratio</a> from <a class=\"ref\" href=\"#et-rep-ratio\">Example 62.7</a> on and <a class=\"ref\" href=\"#et-rep-res\">Residual networks</a> up to <a class=\"ref\" href=\"#et-rep-rescrit\">Theorem 62.8</a>. Practice: <a class=\"ref\" href=\"#et-rep-info-dr1\">Drills 62.22</a> to <a class=\"ref\" href=\"#et-rep-info-dr7\">62.28</a>. Then Problems <a class=\"ref\" href=\"#et-rep-p-ratio\">62.4</a> and <a class=\"ref\" href=\"#et-rep-p-mi\">62.3</a>."
 },
 {
 "min": 73,
@@ -4372,7 +4396,7 @@
 "text": "Recall <a class=\"ref\" href=\"#et-rep-rescrit\">Theorem 62.8</a> (Criticality with residual connections) from memory. Read <a class=\"ref\" href=\"#et-rep-res\">Residual networks</a> from <a class=\"ref\" href=\"#et-rep-resvertex\">Theorem 62.9</a> on. Practice: <a class=\"ref\" href=\"#et-rep-res-dr1\">Drills 62.29</a> to <a class=\"ref\" href=\"#et-rep-res-dr7\">62.35</a>. Then <a class=\"ref\" href=\"#et-rep-p-resid\">Problem 62.5</a>."
 },
 {
-"min": 63,
+"min": 66,
 "do": [
 "et-rep-p-cross",
 "et-rep-complex-dr1",
@@ -4395,7 +4419,7 @@
 "et-rep-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#et-rep-mi\">Theorem 62.6</a> (Mutual information between neurons at leading order) from memory. Solve Problems <a class=\"ref\" href=\"#et-rep-c1\">62.7</a> and <a class=\"ref\" href=\"#et-rep-c2\">62.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#et-rep-second\">Theorem 62.2</a> (Gradient descent to second order) from memory. Solve Problems <a class=\"ref\" href=\"#et-rep-c1\">62.7</a> and <a class=\"ref\" href=\"#et-rep-c2\">62.8</a>."
 }
 ]
 },
