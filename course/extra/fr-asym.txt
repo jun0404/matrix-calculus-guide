@@ -1,0 +1,54 @@
+# fr-asym 73
+=== problems | Problems with solutions
+Finite samples against the limit, two moments of the Marchenko-Pastur law, the visibility of a spike, heavy tails that break universality, and the best threshold for a sparse signal.
+:problem set1 | How good is the limit? | 1
+Skill: comparing an exact formula with its asymptotic version. About 10 minutes.
+
+Take $\sigma^2=1$ in [[fr-asym-o-ols]]. (a) Compare the exact risk with the limit for $n=100$ and $d=50$, and for $n=100$ and $d=90$. (b) For which $d$ is the limit wrong by a factor of 2 at $n=100$? (c) Why is the relative error largest near $d=n$?
+:sol
+(a) $\tfrac{50}{49}=1.02$ against $1$, and $\tfrac{90}9=10$ against $9$.
+
+(b) The ratio of the exact value to the limit is $\tfrac{n-d}{n-d-1}$, and it is 2 for $n-d=2$, that is $d=98$: $98$ against $49$.
+
+(c) What counts is $n-d$, not $n$. The limit assumes that $n-d$ is large as well. Near the interpolation threshold the proportional limit needs much larger samples before it describes them.
+:problem set2 | Two moments of the limit law | 2
+Skill: computing traces of powers. About 16 minutes.
+
+Let $X\in\R^{n\times d}$ have independent entries with mean 0, variance 1 and fourth moment $m_4$, and $S=\tfrac1nX^TX$. (a) Compute $\tfrac1d\E\tr S$. (b) Show that $\tfrac1d\E\tr S^2=1+\tfrac{d-1}n+\tfrac{m_4-1}n$. (c) Deduce the mean and the variance of the Marchenko-Pastur law with ratio $\gamma$. Where did the fourth moment go?
+:hint $\tr S^2=\tfrac1{n^2}\sum_{j,k}\big(\sum_ix_{ij}x_{ik}\big)^2$. Treat $j=k$ and $j\ne k$ separately.
+:sol
+(a) $\tfrac1{nd}\sum_{i,j}\E x_{ij}^2=1$.
+
+(b) For $j\ne k$ the terms $x_{ij}x_{ik}$ are uncorrelated for different $i$ and have the variance 1, so the mean of the square is $n$. For $j=k$ the mean is $\E\big(\sum_ix_{ij}^2\big)^2=nm_4+n(n-1)$. Hence
+$$\frac1d\E\tr S^2=\frac{d(d-1)n+d\,\big(nm_4+n(n-1)\big)}{dn^2}=\frac{d-1}n+\frac{m_4-1}n+1 .$$
+(c) In the limit the mean is 1 and the second moment $1+\gamma$, so the variance is $\gamma$. The term with $m_4$ is of the order $\tfrac1n$ and vanishes. This is universality in its simplest form: only the mean and the variance of the entries matter for the limit. (That the moments converge to those of the limit law uses that the eigenvalues stay bounded, which needs a finite $m_4$.)
+:problem set3 | Can you see the spike? | 1
+Skill: using the phase transition. About 10 minutes.
+
+There are four samples per dimension, $\gamma=\tfrac14$. (a) What is the threshold for the strength $\theta$ in [[fr-asym-t3]]? (b) For $\theta=1$ compute the limits of the largest eigenvalue and of the squared overlap $\frac{1-\gamma/\theta^2}{1+\gamma/\theta}$ of its eigenvector with the true direction. (c) A colleague reports $\lambda_1=2.25$ and calls it a signal. Your answer?
+:sol
+(a) $\sqrt\gamma=\tfrac12$.
+
+(b) $\lambda_1\to2\cdot1.25=2.5$, above the edge $(1+\tfrac12)^2=2.25$. The overlap is $\tfrac{0.75}{1.25}=0.6$, so the angle to the truth is about 39 degrees, even with an infinite sample at this ratio.
+
+(c) $2.25$ is exactly the edge of the noise. Pure noise gives this value, and so does every signal with $\theta\le\tfrac12$. The eigenvalue should be compared with the edge of the bulk, not with 1.
+:problem set4 | Heavy tails break the edge | 2
+Skill: a lower bound from one entry. About 14 minutes.
+
+Keep the mean 0 and the variance 1, but let the entries satisfy $P(|x_{ij}|\gt t)=c\,t^{-a}$ for large $t$, with $2\lt a\lt4$. (a) Show that $\lambda_1(S)\ge\tfrac1n\max_{i,j}x_{ij}^2$. (b) Show that the largest of the $nd$ entries is typically of the order $(nd)^{1/a}$. (c) Deduce that $\lambda_1(S)\to\infty$ in the proportional limit. Does this contradict [[fr-asym-t1]]?
+:sol
+(a) $\lambda_1(S)\ge e_j^TSe_j=\tfrac1n\sum_ix_{ij}^2\ge\tfrac1nx_{ij}^2$ for all $i$ and $j$.
+
+(b) The expected number of entries above $t$ is $nd\,c\,t^{-a}$, which is of the order 1 for $t$ of the order $(nd)^{1/a}$. More exactly, $P(\max\le\eps(nd)^{1/a})=(1-c\,\eps^{-a}/(nd))^{nd}\to e^{-c\,\eps^{-a}}$, which is small for small $\eps$.
+
+(c) $\lambda_1\gtrsim\tfrac{(nd)^{2/a}}n$, and with $d\asymp n$ this is $n^{4/a-1}\to\infty$ for $a\lt4$. There is no contradiction: the theorem is about the fraction of the eigenvalues in each interval, and a few outliers have the fraction 0. The law of the bulk needs two moments, the position of the largest eigenvalue needs four. This is why the statement about spikes assumes more.
+:problem set5 | The best threshold for a sparse signal | 2
+Skill: balancing two errors with one number. About 14 minutes.
+
+A fraction $\eps=0.05$ of the coordinates carries a very large signal, the others are 0, and the noise is standard normal. Soft thresholding at $a$ has the risk $1+a^2$ at a very large signal, and $q(a)=2\big[(1+a^2)\Phi(-a)-a\phi(a)\big]$ at 0 by [[fr-asym-o-null]]. (a) Explain the value $1+a^2$. (b) Compute the average risk for $a=0$, $a=1$, $a=2$ and $a=3$. (c) The best threshold is about $1.40$ with the risk $0.204$. How much better is this than no thresholding, and what would an oracle that knows the nonzero positions achieve?
+:sol
+(a) A large observation $\theta+Z$ is moved to $\theta+Z-a$, with the squared error $(Z-a)^2$ and the mean $1+a^2$.
+
+(b) With $q(0)=1$, $q(1)=0.151$, $q(2)=0.0115$ and $q(3)=0.0004$ the risk $\eps(1+a^2)+(1-\eps)q(a)$ is $1$, $0.243$, $0.261$ and $0.500$.
+
+(c) Almost five times better than the raw data. The oracle has the risk $\eps=0.05$. The loss of a factor of about 4 is the price of not knowing the positions, and it grows like $2\log\tfrac1\eps$ for small $\eps$. The state evolution of [[fr-asym-t4]] uses exactly this function to predict the error of an iterative algorithm.

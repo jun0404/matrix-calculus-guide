@@ -1,0 +1,57 @@
+# fr-icl 79
+=== problems | Problems with solutions
+Attention as gradient descent with numbers, what softmax attention cannot do, a change of the task distribution, the best single step, and the difference between "can" and "does".
+:problem set1 | Two layers by hand | 1
+Skill: running the correspondence of Propositions 79.0.2 and 79.0.3. About 14 minutes.
+
+The prompt contains $x_1=(1,0)$ with $y_1=2$ and $x_2=(1,1)$ with $y_2=1$. The query is $x=(0,1)$, and $\eta=1$. (a) Compute the output of one layer of linear attention with the values $\tfrac\eta ny_i$. (b) Compute the residuals and the output after a second layer. (c) Which prediction does the exact solution of the two equations give?
+:sol
+(a) $\tfrac12\cdot2\,\ip{x_1}x+\tfrac12\cdot1\,\ip{x_2}x=0+0.5=0.5$. In parameters, $w_1=\tfrac12(2,0)+\tfrac12(1,1)=(1.5,\,0.5)$.
+
+(b) The residuals are $2-1.5=0.5$ and $1-2=-1$. The second layer adds $\tfrac12\big(0.5\cdot0+(-1)\cdot1\big)=-0.5$, so the output is $0$. In parameters, $w_2=(1.25,\,0)$.
+
+(c) $w=(2,-1)$ and the prediction $-1$. The layers approach it: $0.5,\ 0,\dots$. The speed depends on the smallest eigenvalue of $\tfrac12X^TX$, which is $0.19$ here, so many layers are needed.
+:problem set2 | Softmax attention is a weighted average | 2
+Skill: reading a limitation off a formula. About 14 minutes.
+
+A softmax head with the keys $x_i$, the values $y_i$ and the query $x$ returns $\sum_ip_iy_i$ with $p_i\propto e^{\ip{x_i}x/h}$. (a) Show that the output always lies between the smallest and the largest $y_i$. (b) Suppose all $x_i$ have the same length. Show that $p_i\propto e^{-\norm{x-x_i}^2/(2h)}$. Which classical method is this? (c) The prompt is $(1,1),\ (2,2),\ (3,3)$ and the query is $6$. What can the head answer at most, and what would linear regression answer?
+:sol
+(a) The weights are positive and add up to 1.
+
+(b) $\norm{x-x_i}^2=\norm x^2-2\ip x{x_i}+\norm{x_i}^2$. The first and the last term do not depend on $i$, so they cancel in the normalization. This is kernel smoothing, the local average of Module 42 with a Gaussian weight.
+
+(c) At most 3, while the line gives 6. One softmax head interpolates and never extrapolates. Linear attention has no such bound, because its weights need not add up to 1. This is one reason why the theory often studies linear attention, and why its results do not transfer to softmax without an argument.
+:problem set3 | Pretrained for the wrong world | 2
+Skill: computing the risk of a mismatched prior. About 15 minutes.
+
+Tasks are numbers $\beta$ with $y_i=\beta x_i+\eps_i$, noise variance 1, and the prompt has $S=\sum_ix_i^2=4$. A model was pretrained with $\beta\sim N(0,1)$ and predicts with $\hat\beta=\tfrac{\sum x_iy_i}{S+1}$. (a) Compute $\E(\hat\beta-\beta)^2$ on the pretraining tasks. (b) At test time $\beta\sim N(0,25)$. Compute the risk of the same model, and that of the best predictor for the new tasks. (c) What happens with longer prompts?
+:hint $\hat\beta-\beta=\dfrac{\sum x_i\eps_i-\beta}{S+1}$.
+:sol
+(a) $\tfrac{S+1}{(S+1)^2}=\tfrac15$.
+
+(b) $\tfrac{S+25}{(S+1)^2}=\tfrac{29}{25}=1.16$. The best predictor uses the penalty $\tfrac1{25}$ and has the risk $\tfrac1{S+1/25}\approx0.248$. The mismatch costs a factor of $4.7$.
+
+(c) For large $S$ both risks are close to $\tfrac1S$. The prompt overrules the prior. In-context learning is safest when the prompt is long compared with what pretraining has fixed.
+:problem set4 | The best single step | 3
+Skill: a second moment of a random covariance matrix. About 18 minutes.
+
+The inputs are $x_i\sim N(0,I_d)$, there is no noise, and $\beta\sim N(0,I_d)$. One layer predicts with $w=\gamma\hat S\beta$, where $\hat S=\tfrac1n\sum_ix_ix_i^T$. (a) Use $\E\hat S=I$ and $\E\hat S^2=\big(1+\tfrac{d+1}n\big)I$ to compute $r(\gamma)=\tfrac1d\E\norm{w-\beta}^2$. (b) Find the best $\gamma$ and the risk for $d=10$, $n=20$. (c) Verify the formula for $\E\hat S^2$. (d) What risk does the best predictor have in this case, and what do you conclude about one layer?
+:hint For (c), split $\hat S^2=\tfrac1{n^2}\sum_{i,j}x_ix_i^Tx_jx_j^T$ into $i=j$ and $i\ne j$.
+:sol
+(a) $r(\gamma)=1-2\gamma+\gamma^2\big(1+\tfrac{d+1}n\big)$, since $\E\,\beta^TM\beta=\tr M$ for a fixed matrix $M$.
+
+(b) $\gamma^\star=\big(1+\tfrac{d+1}n\big)^{-1}=\tfrac1{1.55}\approx0.645$ and $r(\gamma^\star)=1-\gamma^\star\approx0.355$.
+
+(c) For $i\ne j$ the mean is $I\cdot I=I$, and there are $n(n-1)$ such pairs. For $i=j$ it is $\E[\norm x^2xx^T]=(d+2)I$, by symmetry and $\E\norm x^4=d(d+2)$. Together $\tfrac{n(n-1)+n(d+2)}{n^2}=1+\tfrac{d+1}n$.
+
+(d) With $n=20\ge d$ equations without noise the task is determined exactly, so the best risk is 0. One layer leaves more than a third of the error, even with the best step. It learns something from the prompt, but it is not the Bayes predictor. Depth is needed, or a matrix in place of $\gamma$ that knows $\hat S$.
+:problem set5 | Can, does, and does in practice | 1
+Skill: separating three claims. About 8 minutes.
+
+Consider the claims: (1) "There are weights with which a transformer performs gradient descent on the prompt." (2) "Training on random regression tasks leads to such weights." (3) "Large language models learn from examples in the prompt by gradient descent." For each, name the kind of evidence that would establish it, and say which one is covered in this module.
+:sol
+(1) A construction, such as [[fr-icl-o-onestep]]. It is covered with proof.
+
+(2) A theorem about the training dynamics for a stated model and data law. [[fr-icl-t3]] is of this kind, for one layer of linear attention. In this course the minimizer is computed and the convergence of the training is cited.
+
+(3) Measurements on trained models that compare several explanations and that could have failed. It does not follow from (1) or (2): real models are nonlinear, are trained on text, and may use other mechanisms, such as copying. The three claims are often written in one sentence, and only the first is elementary.

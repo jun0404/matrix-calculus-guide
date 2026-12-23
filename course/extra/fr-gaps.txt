@@ -1,0 +1,57 @@
+# fr-gaps 74
+=== problems | Problems with solutions
+Detecting one unusual coordinate, the low-degree norm of a rank-one matrix, the size of cliques, tensors with a wide gap, and an algorithm that escapes the heuristic.
+:problem set1 | One unusual coordinate in a million | 1
+Skill: comparing a lower bound with a simple test. About 12 minutes.
+
+$N=10^6$ independent normal variables have the variance 1. Under $Q$ all means are 0, under $P$ one unknown coordinate has the mean $\lambda$. (a) For $\lambda=3.5$ compute $\E_QL^2=1+\tfrac{e^{\lambda^2}-1}N$ and conclude. (b) The test "the maximum exceeds $5.5$" is used. Compute both error probabilities for $\lambda=8$. (c) Which order of $\lambda$ separates the two regimes?
+:sol
+(a) $e^{12.25}\approx2.09\cdot10^5$, so $\E_QL^2\approx1.21$. By [[fr-gaps-o-second]] no test works reliably.
+
+(b) A false alarm has the probability at most $10^6\cdot P(Z\gt5.5)\approx0.019$. A miss has at most $P(Z\lt5.5-8)\approx0.006$.
+
+(c) $\sqrt{2\log N}\approx5.3$, the size of the largest noise value. Here a simple test reaches the same order as the lower bound, so there is no computational gap.
+:problem set2 | The low-degree norm of a rank-one matrix | 2
+Skill: computing the first terms and the limit. About 18 minutes.
+
+In the example after [[fr-gaps-r4]] $\ip X{X'}=\tfrac{\lambda^2}{2n}(S^2-n)$, where $S$ is a sum of $n$ independent random signs. (a) Compute $\norm{L^{\le2}}^2$ for large $n$. (b) Replace $S/\sqrt n$ by a standard normal $g$ and compute $\E\exp\big(\tfrac{\lambda^2}2(g^2-1)\big)$. For which $\lambda$ is it finite? (c) What does the result suggest for detection when $\lambda\lt1$, and which algorithm succeeds for $\lambda\gt1$?
+:hint $\E S^2=n$ and $\E S^4=3n^2-2n$.
+:sol
+(a) The term $k=1$ is 0. For $k=2$, $\E(S^2-n)^2=3n^2-2n-2n^2+n^2=2n^2-2n$, so $\tfrac12\cdot\tfrac{\lambda^4}{4n^2}(2n^2-2n)\to\tfrac{\lambda^4}4$. Hence $\norm{L^{\le2}}^2\to1+\tfrac{\lambda^4}4$.
+
+(b) $\E e^{sg^2}=(1-2s)^{-1/2}$ for $s\lt\tfrac12$. With $s=\tfrac{\lambda^2}2$ the value is $\frac{e^{-\lambda^2/2}}{\sqrt{1-\lambda^2}}$, finite exactly for $\lambda\lt1$.
+
+(c) For $\lambda\lt1$ the second moment stays bounded, which rules out strong detection by every test, not only by polynomials. (Replacing $S/\sqrt n$ by $g$ inside an exponential needs a tail bound for $S$, which Hoeffding's lemma gives for $\lambda\lt1$.) For $\lambda\gt1$ the largest eigenvalue leaves the bulk, as in [[fr-asym-t3]]. So for this prior there is no gap. For sparse $x$ there is one.
+:problem set3 | Cliques in a random graph | 2
+Skill: a first moment calculation and two scales. About 14 minutes.
+
+In a random graph with 1000 vertices each edge is present with probability $\tfrac12$. (a) Write the expected number of cliques with $k$ vertices. It is about 4200 for $k=14$, $17$ for $k=15$ and $0.03$ for $k=16$. How large is the largest clique, then? (b) A clique with 20 vertices is planted. Can it be detected in principle? (c) Known fast algorithms need about $\sqrt n$ vertices. How large is the region in between here, and what is known about it?
+:sol
+(a) $\binom{1000}k2^{-k(k-1)/2}$. By Markov's inequality a clique with 16 vertices exists with a probability of at most $0.032$. So the largest one typically has 15 vertices. (That a clique with 15 vertices really exists needs a second moment argument as well.)
+
+(b) Yes. Search all sets with 20 vertices. Without planting there is no such clique, except with a tiny probability. The search takes about $\binom{1000}{20}\approx3\cdot10^{41}$ steps.
+
+(c) From about 15 to about 32 vertices. No polynomial algorithm is known there, and low-degree polynomials fail. That none exists is a conjecture. A proof would imply that P is different from NP. The logarithmic scale of the first threshold and the square root of the second drift apart quickly as $n$ grows.
+:problem set4 | A tensor with a wide gap | 2
+Skill: finding a threshold from two moments. About 14 minutes.
+
+Let $T=\lambda\,v\otimes v\otimes v+Z\in\R^{d\times d\times d}$ with independent standard normal noise and $v$ uniform on $\big\{\pm\tfrac1{\sqrt d}\big\}^d$. (a) Show that $\ip X{X'}=\lambda^2\ip v{v'}^3$, and that $\ip v{v'}$ is of the order $d^{-1/2}$. (b) Compute the term $k=2$ of [[fr-gaps-r4]] for large $d$. At which order of $\lambda$ does it stop being bounded? (c) Exhaustive search over all $2^d$ vectors succeeds for $\lambda$ of the order $\sqrt d$. How large is the gap?
+:hint For a sum of $d$ random signs divided by $\sqrt d$ the sixth moment tends to 15.
+:sol
+(a) $\ip{v^{\otimes3}}{v'^{\otimes3}}=\ip v{v'}^3$, and $\sqrt d\,\ip v{v'}$ is a normalized sum of random signs, nearly standard normal.
+
+(b) $\tfrac1{2}\lambda^4\E\ip v{v'}^6\approx\tfrac{15}2\lambda^4d^{-3}$. It stays bounded for $\lambda\lesssim d^{3/4}$.
+
+(c) The maximum of $\ip Z{u^{\otimes3}}$ over $2^d$ unit vectors is at most about $\sqrt{2d\log2}$, so the search works for $\lambda$ above a multiple of $\sqrt d$. Between $d^{1/2}$ and $d^{3/4}$ detection is possible, but no fast algorithm is known. For $d=10^4$ these are $100$ and $1000$, up to constants.
+:problem set5 | An algorithm that escapes the heuristic | 2
+Skill: finding the assumption behind a conjecture. About 15 minutes.
+
+A secret $s\in\{0,1\}^d$ is uniform. You see $m$ random vectors $a_i\in\{0,1\}^d$ with $y_i=\ip{a_i}s\bmod2$. Under pure noise the $y_i$ are independent fair bits. (a) Show that any $D$ labels whose vectors $a_i$ are linearly independent modulo 2 are independent fair bits, given the $a_i$. What does this mean for tests that look at few labels at a time? (b) How can one find $s$ quickly from $m=d+10$ examples? (c) Now each label is flipped with probability $0.01$, and $d=500$. What happens to the method of (b)? (d) Which words in the statement of [[fr-gaps-t3]] protect it from this example?
+:sol
+(a) The map $s\mapsto(\ip{a_1}s,\dots,\ip{a_D}s)$ is linear and onto $\{0,1\}^D$, so every value has the same number of preimages. A test that combines only a few labels at a time sees pure noise, unless a few of the $a_i$ happen to be dependent, which is very unlikely for $D$ much smaller than $d$.
+
+(b) Gaussian elimination modulo 2. The equations determine $s$ if the $a_i$ span the space, and with 10 extra vectors this fails with a probability below $2^{-10}$. Under pure noise the system usually has no solution.
+
+(c) Elimination works only if all 500 equations that it uses are correct. The probability is $0.99^{500}\approx0.0066$. A single wrong label destroys the answer.
+
+(d) "Noise-tolerant". The conjecture is meant for problems in which a small amount of additional noise does no harm. Elimination uses exact algebra, and it breaks with the first error. With noise the problem is believed to be hard, and it is used in cryptography.

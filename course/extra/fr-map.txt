@@ -1,0 +1,65 @@
+# fr-map 72
+=== problems | Problems with solutions
+Five problems on reading rates and claims. The first is a calculation, the second a proof, the third shows a broken assumption, the fourth extends the tool of Definition 72.1, and the last one trains the judgment of evidence.
+:problem set1 | When does the better rate win? | 1
+Skill: comparing rates at a finite sample size. About 10 minutes.
+
+Method A has the error $n^{-1/2}\log n$ and method B the error $n^{-0.4}$. (a) Which one has the better rate? (b) Which one is better for $n=10^4$? (c) From which $n$ on does A win?
+:hint In (c) put $n=e^u$.
+:sol
+(a) $\dfrac{n^{-1/2}\log n}{n^{-0.4}}=n^{-0.1}\log n\to0$, so A has the better rate.
+
+(b) A has the error $0.01\cdot9.21=0.092$ and B has $10^{-1.6}=0.025$. B is better by a factor of almost 4.
+
+(c) A wins when $\log n\lt n^{0.1}$, that is $u\lt e^{u/10}$. The larger solution of $u=e^{u/10}$ is $u\approx35.8$, so $n\approx3.4\cdot10^{15}$.
+
+**The lesson.** A better rate is a statement about the limit. For every sample that anybody will ever collect here, the method with the worse rate is better. Ask for the constants and the range of $n$.
+:problem set2 | The minimax rate for a coin | 2
+Skill: a lower bound from two parameters. About 15 minutes.
+
+You toss a coin $n$ times, with $P(\text{heads})=p\in[\tfrac14,\tfrac34]$ unknown. Show that the minimax risk for the squared error satisfies $\dfrac1{128\,n}\le R^\star\le\dfrac1{4n}$.
+:hint Use $p=\tfrac12\pm\delta$ in [[fr-map-o-twopoint]]. Bound the total variation by Pinsker's inequality, $\mathrm{TV}\le\sqrt{\KL/2}$.
+:hint For $0\lt x\le\tfrac12$ we have $\log\frac{1+x}{1-x}\le\frac{2x}{1-x}\le4x$.
+:sol
+**Upper bound.** The frequency $\hat p$ is unbiased with the variance $\tfrac{p(1-p)}n\le\tfrac1{4n}$.
+
+**Lower bound.** Let $P_\pm$ be the laws of $n$ tosses with $p=\tfrac12\pm\delta$ and $\delta\le\tfrac14$. The divergence adds up over independent tosses, so with $x=2\delta$
+$$\KL(P_+\|P_-)=n\cdot2\delta\log\frac{1+2\delta}{1-2\delta}\le n\cdot2\delta\cdot8\delta=16n\delta^2 .$$
+Hence $\mathrm{TV}\le\sqrt{8n}\,\delta$. Take $\delta=\tfrac1{2\sqrt{8n}}$. This is at most $0.18$, so both values of $p$ are allowed, and $\mathrm{TV}\le\tfrac12$. The proposition gives the risk $\tfrac{\delta^2}2\cdot\tfrac12=\tfrac{\delta^2}4=\tfrac1{128n}$.
+
+**What each side needs.** The upper bound needs one estimator and all $p$. The lower bound needs all estimators and two values of $p$. The constants differ by a factor of 32, but the rate is settled.
+:problem set3 | A rate for every parameter is not a uniform rate | 2
+Skill: seeing what the order of the quantifiers hides. About 15 minutes.
+
+Let $\bar X$ be the mean of $n$ independent $N(\theta,1)$ variables. The estimator of Hodges is $\hat\theta=\bar X$ if $|\bar X|\gt n^{-1/4}$ and $\hat\theta=0$ otherwise. (a) Show that for $\theta=0$ the risk satisfies $n\,\E\hat\theta^2\to0$. (b) Show that for $\theta_n=\tfrac12n^{-1/4}$ the risk satisfies $n\,\E(\hat\theta-\theta_n)^2\to\infty$. (c) Does this contradict the theorem on the Gaussian mean, [[fr-map-o-exact]]?
+:hint Write $\bar X=\theta+Z/\sqrt n$. In (a) the event is $|Z|\gt n^{1/4}$.
+:sol
+(a) $n\hat\theta^2=Z^2\mathbf 1\{|Z|\gt n^{1/4}\}$, and $\E[Z^2\mathbf 1\{|Z|\gt n^{1/4}\}]\to0$ by dominated convergence. So at $\theta=0$ the estimator beats $\bar X$, whose value is 1.
+
+(b) $|\bar X|\le n^{-1/4}$ holds when $|Z|\le\tfrac12n^{1/4}$, an event whose probability tends to 1. On it $\hat\theta=0$ and the squared error is $\theta_n^2=\tfrac14n^{-1/2}$. So $n\,\E(\hat\theta-\theta_n)^2\ge\tfrac14\sqrt n\,P(|Z|\le\tfrac12n^{1/4})\to\infty$.
+
+(c) No. The theorem speaks about the largest risk over $\theta$, and for Hodges' estimator $n\sup_\theta$ of the risk tends to infinity. For each fixed $\theta\ne0$ the estimator is asymptotically as good as $\bar X$, and at 0 it is better. "For every $\theta$" and "uniformly in $\theta$" are different claims, and only the second protects against a bad surprise at a given $n$.
+:problem set4 | Correlations of polynomials of Gaussians | 2
+Skill: using Hermite polynomials instead of integrals. About 12 minutes.
+
+$Z$ and $Z'$ are standard normal with the correlation $\rho$. By [[fr-map-d1]], $\E[\mathrm{He}_j(Z)\mathrm{He}_k(Z')]=k!\,\rho^k$ for $j=k$ and 0 otherwise. The first polynomials are $\mathrm{He}_1=z$, $\mathrm{He}_2=z^2-1$ and $\mathrm{He}_3=z^3-3z$. (a) Compute $\Cov(Z^2,Z'^2)$. (b) Compute $\E[Z^3Z'^3]$ and check the value at $\rho=1$. (c) A model sees only $f(Z)=Z^2$, and $\rho=0.1$. Why is it much harder to detect the correlation than with $f(Z)=Z$?
+:sol
+(a) $Z^2=\mathrm{He}_2+1$, so the covariance is $2\rho^2$.
+
+(b) $z^3=\mathrm{He}_3+3\,\mathrm{He}_1$, so $\E[Z^3Z'^3]=6\rho^3+9\rho$. At $\rho=1$ this is 15, the sixth moment of a normal variable.
+
+(c) The correlation of $Z^2$ and $Z'^2$ is $\rho^2=0.01$, while that of $Z$ and $Z'$ is $0.1$. To see a correlation $r$ one needs of the order of $1/r^2$ samples, so $10000$ instead of $100$. The lowest degree in the expansion of $f$ decides. This is the idea behind the information exponent of Module 75.
+:problem set5 | Which kind of statement is it? | 1
+Skill: separating theorem, conjecture, heuristic, observation and unread claim. About 10 minutes.
+
+Classify with [[fr-map-o-evidence]], and name for each what you would need to see next. (a) "In our runs with step $\eta$ the largest curvature hovered around $2/\eta$." (b) "Every convex $L$-smooth function satisfies $f(x_n)-f^\star\le\frac{LR^2}{4n+2}$ for gradient descent with step $1/L$." (c) "Replacing the sum by an integral, we expect the exponent $\tfrac23$." (d) "The abstract announces a polynomial time algorithm." (e) "No polynomial time algorithm exists below this sample size."
+:sol
+(a) An empirical finding. Ask for the systems, the number of runs, and how the curvature was measured.
+
+(b) A theorem, if a proof is given. Ask for the class of functions and check the case $n=0$: $f(x_0)-f^\star\le\frac{LR^2}2$, which is the smoothness inequality at the minimizer.
+
+(c) A heuristic. The unjustified step is the replacement of the sum. Ask for an error bound or a numerical test at several sizes.
+
+(d) A claim read in an abstract. Read the theorem and its assumptions before you repeat it.
+
+(e) Almost certainly a conjecture, or a theorem about a restricted class of algorithms, or a statement that depends on an unproved assumption such as the hardness of planted clique. Ask which of the three.

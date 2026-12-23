@@ -185,7 +185,7 @@ def main():
                 continue
             ix = [k for k, b in enumerate(obj['blocks']) if b.get('i') == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice')] or [len(obj['blocks'])]
             obj['blocks'].insert(ix[0], {'i': sid, 't': title, 'c': to_tokens(html)})
-            nxt = obj['blocks'][ix[0] + 1]['i'] if ix[0] + 1 < len(obj['blocks']) else None
+            nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
             added.setdefault(f.ch, []).append((sid, title, html, nxt))
         old_objs[f.ch] = obj
     # one closed list per section for the lines that moved items leave behind

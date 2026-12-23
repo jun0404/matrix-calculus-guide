@@ -1,0 +1,56 @@
+# fr-bayes 89
+=== problems | Problems with solutions
+Coverage of a credible interval in numbers, why it is right on average, a prior that excludes the truth, a prior learned from the data, and a posterior mean that nobody should report.
+:problem set1 | Coverage at one parameter | 1
+Skill: computing the coverage of a credible interval exactly. About 14 minutes.
+
+Take $n=4$ and $\tau^2=1$ in [[fr-bayes-o-one]]. (a) What is the posterior for $\bar X=1$, and the $95$ percent credible interval? (b) Compute the coverage at $\theta_0=0$ and at $\theta_0=2$. (c) Explain the direction of the difference.
+:hint The interval covers $\theta_0$ when $|w\bar X-\theta_0|\le1.96\sqrt{w/n}$, and $w\bar X$ has the law $N(w\theta_0,\tfrac{w^2}n)$.
+:sol
+(a) $w=\tfrac45$, so the posterior is $N(0.8,\,0.2)$ and the interval is $0.8\pm0.877$.
+
+(b) $w\bar X$ has the standard deviation $0.4$. At $\theta_0=0$ the coverage is $P(|0.4Z|\le0.877)=P(|Z|\le2.19)=0.972$. At $\theta_0=2$ the center has the mean $1.6$, so the coverage is $P(1.123\le1.6+0.4Z\le2.877)=P(-1.19\le Z\le3.19)=0.883$.
+
+(c) The interval is pulled toward 0, where the prior is centered. If the truth is there, the pull helps, otherwise it hurts. The number 95 percent is a promise about the average over the prior, not about each parameter.
+:problem set2 | Right on average | 2
+Skill: exchanging the order of two expectations. About 12 minutes.
+
+Let $\theta$ have the prior $\Pi$, and let $C(X)$ be any set with posterior probability $1-\alpha$. (a) Prove that $\int P_\theta(\theta\in C(X))\,\Pi(d\theta)=1-\alpha$. (b) A colleague finds a parameter with coverage $0.60$. Is something wrong with the calculation? (c) Can the coverage be below $1-\alpha$ for every $\theta$?
+:sol
+(a) Both sides are the probability of $\{\theta\in C(X)\}$ under the joint law of $(\theta,X)$. Conditioning on $\theta$ gives the left side. Conditioning on $X$ gives $\E[\Pi(C(X)\mid X)]=1-\alpha$.
+
+(b) No. Low coverage at some parameters is balanced by high coverage at others, weighted by the prior.
+
+(c) No, the average would then be below $1-\alpha$. More exactly, the set of parameters with coverage at least $1-\alpha$ has positive prior probability.
+:problem set3 | The truth is not in the model | 2
+Skill: finding where a wrong model leads. About 14 minutes.
+
+A fair coin is modeled with only two possibilities, $p=0.3$ and $p=0.6$, with equal prior weights. (a) To which of the two does the posterior converge? (b) How large are the posterior odds after 100 tosses, typically? (c) Is the posterior a useful measure of uncertainty here?
+:hint Compare the mean of the log-likelihood ratio per toss with the two divergences $\KL(0.5\|0.3)$ and $\KL(0.5\|0.6)$.
+:sol
+(a) The mean of $\log\tfrac{p_{0.6}}{p_{0.3}}$ under the true law is $\KL(0.5\|0.3)-\KL(0.5\|0.6)=0.0872-0.0204=0.0668\gt0$. By the law of large numbers the posterior goes to $0.6$, the value with the smaller divergence from the truth.
+
+(b) About $e^{100\cdot0.0668}\approx800$ to 1.
+
+(c) No. The posterior is almost certain about a wrong value. The proof of [[fr-bayes-o-finite]] needs that the truth is among the candidates. Without this the posterior finds the best approximation and reports its certainty about it, not about the truth.
+:problem set4 | A prior learned from the data | 3
+Skill: repairing a failure by estimating the prior variance. About 18 minutes.
+
+In [[fr-bayes-o-many]] the credible ball fails when $c=\lim\tfrac1d\norm{\theta_0}^2$ is larger than the prior variance $\tau^2$. Now estimate $\tau^2$ by $\hat\tau^2=\tfrac1d\norm X^2-1$ and use $w=\tfrac{\hat\tau^2}{1+\hat\tau^2}$. (a) To which value does $\hat\tau^2$ converge? (b) Compute the limits of $\tfrac1d$ times the squared radius of the ball and of $\tfrac1d\norm{wX-\theta_0}^2$. (c) What do you conclude for the coverage?
+:hint $X=\theta_0+Z$. Write $wX-\theta_0=wZ-(1-w)\theta_0$.
+:sol
+(a) $\tfrac1d\norm X^2=\tfrac1d\norm{\theta_0}^2+\tfrac2d\ip{\theta_0}Z+\tfrac1d\norm Z^2\to c+0+1$, so $\hat\tau^2\to c$ and $w\to\tfrac c{1+c}$.
+
+(b) The posterior is $N(wX,wI)$, so the squared radius divided by $d$ tends to $w=\tfrac c{1+c}$. The squared distance divided by $d$ tends to $w^2+(1-w)^2c=\tfrac{c^2+c}{(1+c)^2}=\tfrac c{1+c}$. The two limits agree.
+
+(c) The coverage tends neither to 0 nor to 1 for this reason. Both quantities have the same leading term, and the fluctuations of relative order $d^{-1/2}$ decide. The gross failure is repaired. That the coverage is close to $0.95$ needs a finer analysis, since the center depends on the data in a second way, through $w$. It is not proved here.
+:problem set5 | The mean of a symmetric posterior | 1
+Skill: recognizing a summary that has no meaning. About 10 minutes.
+
+The model is an equal mixture of $N(\mu_1,1)$ and $N(\mu_2,1)$, and the prior treats $\mu_1$ and $\mu_2$ alike. (a) Show that the posterior means of $\mu_1$ and $\mu_2$ are equal, whatever the data are. (b) With many data from the centers $-2$ and $2$ the posterior is nearly concentrated on $(-2,2)$ and $(2,-2)$. What are the posterior means, and how good is the density with these parameters? (c) Name two summaries that make sense.
+:sol
+(a) Exchanging the two names changes neither the likelihood nor the prior, so the posterior is symmetric.
+
+(b) Both means are 0. The mixture with $\mu_1=\mu_2=0$ is a single normal law at 0, where there are hardly any data.
+
+(c) The posterior mean of the density $\tfrac12\phi(x-\mu_1)+\tfrac12\phi(x-\mu_2)$ at each $x$, because it does not change when the names are exchanged. Or the pair of sorted centers. The parameters of a mixture are identified only up to their order, and a summary must respect this.

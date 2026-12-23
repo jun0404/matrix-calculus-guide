@@ -215,7 +215,7 @@ class Src:
                 iid = self.iid(parts[0]); st = int(parts[2]) if len(parts) > 2 else 1
                 stars = '' if c == 'drill' else ' <span class="stars" title="difficulty %d of 3">%s</span>' % (st, '\u2605' * st + '\u2606' * (3 - st))
                 h = ['<div class="box exer" id="%s"><div class="label">%s%s <span class="bname">(%s)</span></div>' % (
-                    iid, self.labels[iid], stars, parts[1]), self.body(t, L)]
+                    iid, self.labels[iid], stars, parts[1]), self.body(t, L).replace('<p>Skill: ', '<p class="uses">Skill: ', 1)]
                 k = 0
                 many = sum(1 for x in it[i + 1:i + 1 + next((j for j, y in enumerate(it[i + 1:]) if y[0] not in ('hint', 'sol')), len(it))] if x[0] == 'hint') > 1
                 while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):

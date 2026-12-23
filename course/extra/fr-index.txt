@@ -1,0 +1,61 @@
+# fr-index 75
+=== problems | Problems with solutions
+Information exponents of common link functions, the time that gradient flow needs to leave the start, a change of the labels that makes a hard problem easier, inputs that are not Gaussian, and a first model with two directions.
+:problem set1 | Exponents of five links | 1
+Skill: finding the first nonzero Hermite coefficient. About 12 minutes.
+
+Find the information exponent $k_\ast$ of [[fr-index-d1]] for (a) $\max(z,0)$, (b) $|z|$, (c) $z^3-3z$, (d) $\cos z$, (e) $z^2+z^3$. (f) For $d=1000$, compare the orders of the sample sizes in [[fr-index-t2]] for $k_\ast=1,2,3$.
+:hint For smooth links use $c_k=\E\,\sigma_\ast^{(k)}(Z)$.
+:sol
+(a) $c_1=\E[Z\max(Z,0)]=\tfrac12$, so $k_\ast=1$.
+
+(b) $|z|$ is even, so $c_1=0$. $c_2=\E|Z|^3-\E|Z|=2\sqrt{2/\pi}-\sqrt{2/\pi}=\sqrt{2/\pi}\ne0$, so $k_\ast=2$.
+
+(c) This is $\mathrm{He}_3$, so $k_\ast=3$.
+
+(d) $c_1=-\E\sin Z=0$ and $c_2=-\E\cos Z=-e^{-1/2}\ne0$, so $k_\ast=2$.
+
+(e) $c_1=\E[Z^3+Z^4]=3\ne0$, so $k_\ast=1$. The cube contains a linear part: $z^3=\mathrm{He}_3+3\,\mathrm{He}_1$.
+
+(f) $d=1000$, $d\log d\approx6900$ and $d^2=10^6$. The exponent, not the size of the function, makes the problem hard.
+:problem set2 | How long does the search take? | 2
+Skill: solving a differential equation for the overlap. About 16 minutes.
+
+Let $m$ be the overlap of the learned with the true direction. Near the start gradient flow on the population loss behaves like $\dot m=c\,m^{k-1}$ with $c\gt0$ and $k=k_\ast$. (a) Why is $m(0)$ typically of the order $d^{-1/2}$? (b) Compute the time until $m=\tfrac12$ for $k=1$, $k=2$ and $k\ge3$. (c) Compare the results with [[fr-index-t2]].
+:sol
+(a) The overlap of a random unit vector with a fixed one has the variance $\tfrac1d$.
+
+(b) The time is $\int_{m_0}^{1/2}\frac{dm}{c\,m^{k-1}}$. For $k=1$ it is at most $\tfrac1{2c}$. For $k=2$ it is $\tfrac1c\log\tfrac1{2m_0}\approx\tfrac1{2c}\log d$. For $k\ge3$ it is about $\tfrac{m_0^{-(k-2)}}{c(k-2)}$, of the order $d^{(k-2)/2}$.
+
+(c) The time spent near the start dominates for $k\ge3$. Online gradient descent must take small steps, of the order $\tfrac1d$ times a power, to keep the noise of single samples under control, and the number of samples becomes $d^{k-1}$. The theorem and the flow agree on the picture: the search for the direction is the expensive part, and the learning after that is cheap.
+:problem set3 | Squaring the labels | 2
+Skill: lowering the exponent by a transformation. About 14 minutes.
+
+Let $y=\mathrm{He}_3(\ip{w_\ast}x)$ without noise. (a) What is the information exponent? (b) Compute $\E[y^2\,\mathrm{He}_2(Z)]$ with $Z=\ip{w_\ast}x$. (c) What does this say about learning from the labels $y^2$? Which number of [[fr-index-d3]] have you bounded?
+:hint $\E Z^2,\E Z^4,\E Z^6,\E Z^8=1,3,15,105$.
+:sol
+(a) 3.
+
+(b) $\mathrm{He}_3^2=z^6-6z^4+9z^2$, and multiplied by $z^2-1$ this is $z^8-7z^6+15z^4-9z^2$. The mean is $105-105+45-9=36$.
+
+(c) The link $\mathrm{He}_3^2$ has the exponent 2, because it is even and its second coefficient is 36. So with the labels $y^2$ about $d\log d$ samples are enough instead of $d^2$. The generative exponent is at most 2. The information exponent describes a particular algorithm that uses the labels as they are. It is not a property of the problem alone.
+:problem set4 | Inputs that are not Gaussian | 2
+Skill: testing where the Gaussian law is used. About 12 minutes.
+
+Let $x$ be uniform on $\{-1,1\}^d$ and $y=\ip{w_\ast}x^2$. (a) What can be learned if $w_\ast=e_1$? (b) What if $w_\ast=\tfrac1{\sqrt2}(e_1+e_2)$? (c) Which direction $w_\ast$ behaves almost as in the Gaussian case, and why?
+:sol
+(a) $y=x_1^2=1$ always. The labels carry no information, while for Gaussian inputs the exponent is 2 and learning is easy.
+
+(b) $y=\tfrac12(x_1+x_2)^2=1+x_1x_2$. The labels tell the product of two coordinates. Since $\E[y\,x_1x_2]=1$, the pair can be found from the correlations of $y$ with all products $x_ix_j$. The sign of $w_\ast$, and the difference between $e_1+e_2$ and other vectors with the same products, needs the values of $y$.
+
+(c) A vector with many entries of similar size, such as $\tfrac1{\sqrt d}(1,\dots,1)$. Then $\ip{w_\ast}x$ is nearly normal by the central limit theorem. A theory for Gaussian inputs can be transferred to other laws only for directions that are spread out, and this condition must be stated.
+:problem set5 | Two directions, one after the other | 2
+Skill: reading off which directions are visible at first. About 14 minutes.
+
+Let $x\sim N(0,I_d)$. (a) For $y=x_1x_2$ compute $\E[y\,x]$ and the matrix $\E[y\,xx^T]$ with its eigenvectors. Which subspace can be found from it? (b) For $y=x_1+x_1x_2$ show that $\E[y\,x]$ shows only $e_1$. (c) Suppose that $e_1$ is known. How can $e_2$ be found with a linear statistic?
+:sol
+(a) $\E[y\,x]=0$. The matrix has the entries 1 at $(1,2)$ and $(2,1)$ and zeros elsewhere, with the eigenvalues $\pm1$ and the eigenvectors $\tfrac1{\sqrt2}(e_1\pm e_2)$. Their span is the space of $e_1$ and $e_2$.
+
+(b) $\E[(x_1+x_1x_2)x_j]=1$ for $j=1$ and 0 otherwise.
+
+(c) Use the new labels $y\,x_1$, which can be computed once $e_1$ is known: $\E[y\,x_1\,x]=\E[(x_1^2+x_1^2x_2)x]=e_2$. So each direction is found by a linear step after the previous one. The function $x_1x_2$ alone needs a quadratic step at the start. An extra term in the label made the problem easier.

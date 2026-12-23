@@ -1,0 +1,56 @@
+# fr-step 84
+=== problems | Problems with solutions
+A calculation with the silver steps, the proof of one half of Theorem 84.2, the worst case of a single step, and two ways in which long steps go wrong. Four more problems on stopping times are in [[rs-anytime]].
+:problem set1 | Three silver steps | 1
+Skill: evaluating a schedule and comparing guarantees. About 12 minutes.
+
+Take $L=1$ and the schedule $(\sqrt2,\,2,\,\sqrt2)$. (a) Compute $x_3$ for $f(x)=\tfrac\lambda2x^2$ with $\lambda=1$ and with $\lambda=\tfrac12$, from $x_0=1$. (b) Compare $f(x_3)$ for $\lambda=1$ with the guarantee of [[fr-step-t3]]. (c) Gradient descent with the constant step 1 has the exact worst case $\frac{1}{4n+2}$ for $\norm{x_0-x^\star}=1$. From which $n=2^k-1$ on is the silver guarantee smaller?
+:sol
+(a) $x_3=(1-\sqrt2)^2(1-2)=-(3-2\sqrt2)\approx-0.172$ for $\lambda=1$. For $\lambda=\tfrac12$ the middle factor is $1-1=0$, so $x_3=0$.
+
+(b) $f(x_3)=\tfrac12\cdot0.172^2\approx0.0147$. The guarantee for $k=2$ is $\frac1{2\rho^2}=\frac1{2\cdot5.83}\approx0.0858$. A single quadratic is far from the worst case.
+
+(c) Compare $2\rho^k$ with $4n+2=2(2^{k+1}-1)$, that is $\rho^k$ with $2^{k+1}-1$: $5.83$ against $7$ for $k=2$, $14.1$ against $15$ for $k=3$, $33.97$ against $31$ for $k=4$. So from $n=15$ on. The better exponent $\log_2\rho\approx1.27$ needs a few steps to pay for its constant.
+:problem set2 | One half of the interpolation theorem | 2
+Skill: squeezing the most out of convexity and smoothness. About 15 minutes.
+
+Let $f$ be convex with an $L$-Lipschitz gradient. Prove the inequality of [[fr-step-t2]] for the function values and gradients of $f$ at two points $x$ and $y$:
+$$f(x)\ge f(y)+\ip{\nabla f(y)}{x-y}+\frac1{2L}\norm{\nabla f(x)-\nabla f(y)}^2 .$$
+:hint Study $g(z)=f(z)-\ip{\nabla f(y)}{z}$. Where is its minimum?
+:hint Apply the descent lemma to $g$ for one gradient step from $x$.
+:sol
+$g$ is convex with $\nabla g(y)=0$, so $y$ is a minimizer of $g$. It is $L$-smooth, because a linear function does not change differences of gradients. The descent lemma ([[thm-descent]]) for the step from $x$ to $x-\tfrac1L\nabla g(x)$ gives
+$$g(y)\le g\big(x-\tfrac1L\nabla g(x)\big)\le g(x)-\frac1{2L}\norm{\nabla g(x)}^2 .$$
+Insert $\nabla g(x)=\nabla f(x)-\nabla f(y)$ and the definition of $g$, and sort the terms.
+
+**The key move** is to subtract the tangent at $y$. After that the inequality compares a function with its minimum. The theorem adds the converse, that no other information about $f$ is contained in finitely many points, and this makes the search for a worst function a finite problem.
+:problem set3 | The worst function for one step | 2
+Skill: solving a performance estimation problem with two candidates. About 18 minutes.
+
+One step of gradient descent with length $\tfrac\alpha L$ starts at distance $R$ from the minimizer 0 of a function on the line. (a) Compute $f(x_1)$ for $f(x)=\tfrac L2x^2$. (b) Let $g=\frac{LR}{2\alpha+1}$ and let $f$ be $\tfrac L2x^2$ for $|x|\le\tfrac gL$ and $g|x|-\tfrac{g^2}{2L}$ outside. Compute $f(x_1)$. (c) The exact worst case is the larger of the two values. Which $\alpha$ makes it smallest, and what is the guarantee?
+:sol
+(a) $x_1=(1-\alpha)R$ and $f(x_1)=\tfrac{LR^2}2(1-\alpha)^2$.
+
+(b) $x_1=R-\tfrac{\alpha g}L=R\,\frac{\alpha+1}{2\alpha+1}$, which is at least $\tfrac gL=\frac R{2\alpha+1}$, so the point is still on the straight part. Then
+$$f(x_1)=gx_1-\frac{g^2}{2L}=\frac{LR^2}{(2\alpha+1)^2}\Big(\alpha+1-\frac12\Big)=\frac{LR^2}{2(2\alpha+1)} .$$
+(c) The first value grows for $\alpha\gt1$, the second falls. They are equal for $(1-\alpha)^2(2\alpha+1)=1$, that is $\alpha^2(2\alpha-3)=0$, so $\alpha=\tfrac32$. The guarantee is $\tfrac{LR^2}8$, against $\tfrac{LR^2}6$ for $\alpha=1$.
+
+**What it shows.** Two very different functions limit the step: a steep parabola punishes long steps, and a flat ramp punishes short ones. Longer schedules balance the same two enemies over many steps. The upper bound, that nothing is worse than these two, needs the inequalities of [[fr-step-t2]] and is cited here.
+:problem set4 | Stopping a silver schedule too early | 1
+Skill: looking at the points on the way. About 10 minutes.
+
+Continue the silver schedule of the first problem: $\sqrt2,\,2,\,\sqrt2,\,2+\sqrt2,\dots$ with $f(x)=\tfrac12x^2$, $x_0=1$. Compute $f$ after 1, 2, 3 and 4 steps. What does this say about a guarantee for a run that may be stopped at any time?
+:sol
+The points are $-0.414,\ 0.414,\ -0.172,\ 0.414$, since $1-(2+\sqrt2)=-2.414$ and $0.172\cdot2.414=0.414$. The values of $f$ are $0.0858,\ 0.0858,\ 0.0147,\ 0.0858$.
+
+The fourth step makes the loss almost six times larger. The schedule is an investment that pays only at the end of a block. A guarantee for every stopping time must control all prefixes of the schedule, and this is a harder problem. Module R1 is about it.
+:problem set5 | A schedule built on a wrong estimate | 2
+Skill: testing the assumption of known curvature. About 12 minutes.
+
+The two best steps for curvatures in $[0.1,\,1]$ are $1.152$ and $4.314$ ([[fr-step-o-two]]), with the error factor at most $0.503$ for two steps. (a) What is the factor for a direction with the true curvature $0.05$? (b) And for $1.2$? (c) Which of the two mistakes is dangerous when the two steps are repeated?
+:sol
+(a) $(1-0.0576)(1-0.2157)=0.739$. Slower than promised, but the error still falls.
+
+(b) $(1-1.382)(1-5.177)=1.596$. The error grows by 60 percent in every cycle.
+
+(c) The second one. After ten cycles the error is multiplied by about 107, while in the first case it has fallen to $0.05$. A lower bound on the curvature that is too optimistic costs time. An upper bound that is too small costs convergence. Schedules with long steps need a safe value of $L$.

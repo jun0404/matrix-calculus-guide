@@ -1,0 +1,54 @@
+# fr-calib 83
+=== problems | Problems with solutions
+Computing the calibration error, its meaning as a regret, an adversary that defeats every deterministic forecaster, a calibrated forecast that is unfair, and decisions based on calibrated numbers.
+:problem set1 | Twenty rainy days | 1
+Skill: computing both parts of the squared error. About 12 minutes.
+
+A forecaster says $0.3$ on ten days, and it rains on 5 of them. She says $0.7$ on ten other days, and it rains on 6. (a) Compute $\mathrm{Cal}_T$ from [[fr-calib-d1]]. (b) Compute the average squared error and split it with [[fr-calib-o-murphy]]. (c) By how much does recalibration improve the forecast?
+:sol
+(a) $|5-3|+|6-7|=3$.
+
+(b) For the first group the average of $(y-0.3)^2$ is $0.5\cdot0.49+0.5\cdot0.09=0.29$, for the second $0.6\cdot0.09+0.4\cdot0.49=0.25$. The average is $0.27$. The calibration part is $\tfrac12(0.2^2+0.1^2)=0.025$ and the remaining uncertainty $\tfrac12(0.25+0.24)=0.245$. The sum is $0.27$.
+
+(c) By $0.025$. The forecasts $0.5$ and $0.6$ are calibrated on these days but nearly useless, because both are close to the overall rate of $0.55$. Calibration alone does not make a forecast informative.
+:problem set2 | Calibration is a regret | 2
+Skill: finding the best map in hindsight. About 15 minutes.
+
+A forecaster suffers the loss $(p_t-y_t)^2$. For each announced value $p$ let $n_p$ be the number of rounds with $p_t=p$, and $\bar y_p$ the average of $y_t$ in these rounds. (a) Show that the swap regret of [[fr-calib-d2]], with maps $\phi:[0,1]\to[0,1]$, equals $\sum_pn_p(p-\bar y_p)^2$. (b) Prove $\mathrm{Cal}_T\le\sqrt{T\cdot\text{swap regret}}$. (c) What does a swap regret of 0 mean?
+:hint The best map can be chosen for each value $p$ separately.
+:sol
+(a) In the rounds with $p_t=p$ the map may replace $p$ by any constant $q$. The best is $q=\bar y_p$, and $\sum(p-y_t)^2-\sum(\bar y_p-y_t)^2=n_p(p-\bar y_p)^2$, because the deviations from the mean add up to 0. Add over $p$.
+
+(b) $\mathrm{Cal}_T=\sum_pn_p|p-\bar y_p|=\sum_p\sqrt{n_p}\cdot\sqrt{n_p}|p-\bar y_p|\le\sqrt{\sum_pn_p}\sqrt{\sum_pn_p(p-\bar y_p)^2}$ by Cauchy-Schwarz, and $\sum_pn_p=T$.
+
+(c) $\bar y_p=p$ for every announced value: perfect calibration on the sequence. So a calibrated forecaster is one whose forecasts cannot be improved by any fixed relabeling.
+:problem set3 | An adversary who sees the forecast | 2
+Skill: a strategy for the opponent. About 12 minutes.
+
+The opponent sees $p_t$ before choosing $y_t$, and plays $y_t=1$ if $p_t\lt\tfrac12$ and $y_t=0$ otherwise. (a) Show that $\mathrm{Cal}_T\ge\tfrac T2$, whatever the forecaster does. (b) Known algorithms have a calibration error of smaller order than $T$. Which rule of the game must be different? (c) Is this rule reasonable for weather forecasts?
+:sol
+(a) If $p\lt\tfrac12$, every round with this forecast has $y_t=1$, so $|\sum(y_t-p)|=n_p(1-p)\ge\tfrac{n_p}2$. If $p\ge\tfrac12$, every such round has $y_t=0$ and the sum is $n_pp\ge\tfrac{n_p}2$. Adding over $p$ gives $\tfrac T2$.
+
+(b) The forecaster must draw $p_t$ at random, and the opponent must choose $y_t$ knowing only the probabilities, not the result of the draw. A deterministic forecaster is always exploitable, since the opponent can compute $p_t$ in advance.
+
+(c) Yes. The weather does not react to the forecast. For forecasts that change behavior, such as a predicted bank run, the assumption is questionable.
+:problem set4 | Calibrated and unfair | 1
+Skill: testing a predictor on subgroups. About 10 minutes.
+
+A population consists of two groups $A$ and $B$ of equal size. The event has probability $0.8$ in $A$ and $0.2$ in $B$. The predictor is the constant $0.5$. (a) Is it calibrated? (b) For which $\alpha$ is it multicalibrated for the class $\{\mathbf 1_A,\mathbf 1_B\}$ in the sense of [[fr-calib-d3]]? (c) Repair it, and compute the improvement of the squared error.
+:sol
+(a) Yes. Among all people with the prediction $0.5$ half have the event.
+
+(b) $\E[\mathbf 1_A(y-0.5)]=\tfrac12\cdot0.3=0.15$, and for $B$ it is $-0.15$. So only for $\alpha\ge0.15$.
+
+(c) Predict $0.8$ in $A$ and $0.2$ in $B$. The squared error falls from $0.25$ to $0.16$. A violated group condition always shows a direction in which the predictor can be improved. Repeating this repair is the usual algorithm for multicalibration.
+:problem set5 | One forecast for every decision | 2
+Skill: using calibration as a license to believe the numbers. About 14 minutes.
+
+You may treat a patient at the cost $c\in(0,1)$. An untreated patient with the disease ($Y=1$) costs 1. You treat when the forecast $p(X)\ge c$. (a) Show that for a calibrated $p$ the expected cost is $\E\min(c,p(X))$, for every $c$ at once. (b) The true risk is $0.6$ or $0.4$ with equal chances, but the forecast exaggerates and says $0.9$ or $0.1$. Compute the expected cost for $c=0.7$ with the forecast and with the true risk. (c) What does the decision maker expect the cost to be if she believes the exaggerated forecast?
+:sol
+(a) The cost is $c\,\mathbf 1\{p\ge c\}+Y\,\mathbf 1\{p\lt c\}$. Given $p(X)$ the mean of $Y$ is $p(X)$, by calibration. So the expected cost is $\E[c\,\mathbf 1\{p\ge c\}+p\,\mathbf 1\{p\lt c\}]=\E\min(c,p)$.
+
+(b) With the forecast she treats the first group and pays $0.7$, and in the second she pays $0.4$ on average. The mean is $0.55$. With the true risks she treats nobody and pays $\tfrac12(0.6+0.4)=0.5$.
+
+(c) $\tfrac12(0.7+0.1)=0.4$. The exaggerated forecast leads to a worse decision and to a wrong expectation. A calibrated forecast gives the right expectation for every $c$, even if it is not the best possible forecast. Theorem 83.4 is a far-reaching version of this fact.
