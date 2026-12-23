@@ -1,0 +1,23 @@
+# lt-margin 43.0
+heading: The objects of this module: hyperplanes, margins, convex replacements of the error
+A linear classifier splits the space by a plane. Counting errors gives a function of the weights that is flat almost everywhere, so it cannot be minimized by gradients. This section defines the distance to the plane and the convex functions that replace the count.
+:def lin | Linear classifier, margin
+For $w\in\R^d$, $w\ne0$, and $b\in\R$ the **linear classifier** predicts $\operatorname{sign}(w^Tx+b)$. For a labeled point $(x,y)$, $y=\pm1$, the **functional margin** is $y(w^Tx+b)$ and the **geometric margin** is $\frac{y(w^Tx+b)}{\norm w}$.
+:prop dist | The geometric margin is a signed distance
+The distance from $x$ to the plane $\{z:w^Tz+b=0\}$ is $\frac{|w^Tx+b|}{\norm w}$. The point is classified correctly if and only if its margin is positive.
+:proof
+The closest point of the plane is $x-\frac{w^Tx+b}{\norm w^2}w$: it lies on the plane, and the difference to $x$ is orthogonal to it. Its distance to $x$ is the claimed number.
+:def sur | Convex surrogate
+A **convex surrogate** is a convex function $\phi:\R\to[0,\infty)$ with $\phi(u)\ge\mathbf 1_{\{u\le0\}}$. Examples: the hinge loss $\max(0,1-u)$, the logistic loss $\log_2(1+e^{-u})$, the exponential loss $e^{-u}$, the squared loss $(1-u)^2$.
+:prop surbound | Small surrogate risk forces small error
+For every $w,b$, $\tfrac1n\sum_i\mathbf 1_{\{y_i(w^Tx_i+b)\le0\}}\le\tfrac1n\sum_i\phi\big(y_i(w^Tx_i+b)\big)$, and the right side is a convex function of $(w,b)$.
+:proof
+The first claim is the pointwise bound. The second: a convex function composed with an affine map is convex, and so is a sum ([[gd-o-rules]]).
+:prop scale | Why margins need a norm
+If $(w,b)$ separates the data, that is all functional margins are positive, then $(cw,cb)$ with large $c$ makes every functional margin as large as we like, while the classifier and all geometric margins stay the same.
+:proof
+The functional margin is multiplied by $c$, and so is $\norm w$.
+:text
+So a statement "the margin is at least 1" means something only together with a bound on $\norm w$. With $\norm w\le B$ it says that the points are at distance at least $1/B$ from the plane.
+:check For $w=(3,4)$, $b=-5$, $x=(3,1)$, $y=1$ compute both margins and the hinge loss.
+:answer The functional margin is $9+4-5=8$, the geometric margin is $8/5=1.6$, and the hinge loss is 0.

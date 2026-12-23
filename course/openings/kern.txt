@@ -1,0 +1,27 @@
+# kern 47.0
+heading: The objects of this module: feature maps and the function space of a kernel
+A kernel is an inner product in disguise. This section proves both directions: every feature map gives a kernel, and every kernel comes from a feature map into a space of functions that can be written down.
+:def feat | Feature map, Gram matrix
+A **feature map** is a function $\phi:\mathcal X\to\mathcal H$ into a Hilbert space. Its kernel is $k(x,x')=\ip{\phi(x)}{\phi(x')}$ and the **Gram matrix** of $x_1,\dots,x_n$ is $K=(k(x_i,x_j))_{ij}$.
+:prop psd | Feature maps give positive definite kernels
+$K$ is symmetric and $a^TKa=\norm{\sum_ia_i\phi(x_i)}^2\ge0$ for all $a\in\R^n$.
+:proof
+Expand the squared norm with the inner product.
+:def rkhs | Reproducing kernel Hilbert space
+A Hilbert space $\mathcal H$ of functions on $\mathcal X$ is the **reproducing kernel Hilbert space** of $k$ if $k(\cdot,x)\in\mathcal H$ for every $x$ and $\ip f{k(\cdot,x)}=f(x)$ for every $f\in\mathcal H$.
+:thm moore | Every positive definite kernel has such a space
+Let $k$ be a positive definite kernel in the sense of [[kern-def-kernel]]. Then its reproducing kernel Hilbert space exists, and $\phi(x)=k(\cdot,x)$ is a feature map for $k$.
+:proof
+**Step 1, finite combinations.** Let $\mathcal H_0$ be the set of functions $f=\sum_{i=1}^na_ik(\cdot,x_i)$. For $g=\sum_jb_jk(\cdot,y_j)$ put $\ip fg=\sum_{i,j}a_ib_jk(x_i,y_j)$. This equals $\sum_jb_jf(y_j)=\sum_ia_ig(x_i)$, so it depends only on the functions $f$ and $g$ and not on how they are written. It is linear in each argument, symmetric, and $\ip ff=a^TKa\ge0$. With $g=k(\cdot,x)$ it gives $\ip f{k(\cdot,x)}=f(x)$.
+
+**Step 2, it is an inner product.** The Cauchy-Schwarz inequality needs only $\ip ff\ge0$, so $|f(x)|=|\ip f{k(\cdot,x)}|\le\norm f\sqrt{k(x,x)}$. If $\norm f=0$ then $f(x)=0$ for all $x$.
+
+**Step 3, limits.** Let $(f_n)$ be a Cauchy sequence in $\mathcal H_0$. By step 2 $|f_n(x)-f_m(x)|\le\norm{f_n-f_m}\sqrt{k(x,x)}$, so $f_n(x)$ converges for every $x$ to a number $f(x)$. Let $\mathcal H$ be the set of all such limits, with $\ip fg=\lim_n\ip{f_n}{g_n}$. The limit exists, because $\ip{f_n}{g_n}$ is a Cauchy sequence of numbers. It does not depend on the chosen sequences: it is enough that a Cauchy sequence with $f_n(x)\to0$ for all $x$ has $\norm{f_n}\to0$. For fixed $m$, $f_m$ is a finite combination, so $\ip{f_n}{f_m}\to0$ as $n\to\infty$, and $\norm{f_n}^2=\ip{f_n}{f_n-f_m}+\ip{f_n}{f_m}$ is small when $m$ is large and $n$ is much larger. The space $\mathcal H$ is complete, since $\mathcal H_0$ is dense in it by construction, and the reproducing formula passes to the limit.
+:cor eval | Norm controls values
+$|f(x)|\le\norm f\sqrt{k(x,x)}$ for all $f\in\mathcal H$. Convergence in $\mathcal H$ implies convergence at every point.
+:proof
+Step 2, extended by continuity.
+:ex lin | Two small examples
+For $k(x,x')=x^Tx'$ on $\R^d$ the space consists of the linear functions $f(x)=w^Tx$ with $\norm f=\norm w$. For $k(x,x')=(x^Tx')^2$ on $\R^2$, $k(x,x')=\ip{\phi(x)}{\phi(x')}$ with $\phi(x)=(x_1^2,\sqrt2x_1x_2,x_2^2)$, and the space is the set of quadratic forms.
+:check For the kernel $\min(s,t)$ on $[0,1]$ find $\norm{k(\cdot,t)}$.
+:answer $\norm{k(\cdot,t)}^2=k(t,t)=t$, so $\sqrt t$.

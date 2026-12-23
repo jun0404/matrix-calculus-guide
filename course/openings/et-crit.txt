@@ -1,0 +1,23 @@
+# et-crit 58.0
+heading: The objects of this module: recursions with a fixed point
+The kernel of a network changes from layer to layer by a fixed rule. Depth plays the role of time. Whether a deep network is trainable depends on how this recursion behaves near its fixed point: exponentially or by a power law.
+:def rec | Recursion, fixed point, multiplier
+Let $K_{\ell+1}=G(K_\ell)$ with a smooth $G$ and a fixed point $K^\star=G(K^\star)$. The **multiplier** is $\chi=G'(K^\star)$ and the deviation is $\Delta_\ell=K_\ell-K^\star$.
+:prop expo | Away from multiplier one: exponential
+If $|\chi|<1$, then for $\Delta_0$ small enough $|\Delta_\ell|\le q^\ell|\Delta_0|$ for any fixed $q$ between $|\chi|$ and 1. If $\chi>1$, every small deviation that is not 0 grows by a factor larger than some $q>1$ until it leaves a neighborhood of $K^\star$.
+:proof
+By the mean value theorem $\Delta_{\ell+1}=G'(\xi_\ell)\Delta_\ell$ with $\xi_\ell$ between $K^\star$ and $K_\ell$. Near $K^\star$, $|G'|\le q$ in the first case and $G'\ge q>1$ in the second.
+:def depth | Correlation depth
+For $0<\chi<1$ the number $\xi=-\frac1{\log\chi}$ is the **correlation depth**: $\chi^\ell=e^{-\ell/\xi}$. It tends to infinity as $\chi\to1$.
+:prop power | At multiplier one: a power law
+Let $\Delta_{\ell+1}=\Delta_\ell-a\Delta_\ell^2+O(\Delta_\ell^3)$ with $a>0$ and $\Delta_0>0$ small. Then $\Delta_\ell>0$ for all $\ell$ and $\ell\,\Delta_\ell\to\tfrac1a$.
+:proof
+For small positive $\Delta$ the right side is positive and smaller than $\Delta$, so $\Delta_\ell$ decreases to a limit, which must be a fixed point, hence 0. Then
+$$\frac1{\Delta_{\ell+1}}-\frac1{\Delta_\ell}=\frac{\Delta_\ell-\Delta_{\ell+1}}{\Delta_\ell\Delta_{\ell+1}}=\frac{a+O(\Delta_\ell)}{1-a\Delta_\ell+O(\Delta_\ell^2)}\to a .$$
+The average of a convergent sequence converges to the same limit, so $\tfrac1{\ell\Delta_\ell}\to a$.
+:text
+The substitution $u=1/\Delta$ is the key: it turns a slow nonlinear recursion into an almost constant increment.
+:ex num | Two depths
+With $\chi=0.9$ a deviation shrinks by $0.9^{100}\approx3\cdot10^{-5}$ in 100 layers. At $\chi=1$ with $a=1$ it is still about $0.01$ after 100 layers. A critical network remembers its input much longer.
+:check For $\Delta_{\ell+1}=\Delta_\ell-2\Delta_\ell^2$ estimate $\Delta_{1000}$.
+:answer About $\frac1{2\cdot1000}=5\cdot10^{-4}$.

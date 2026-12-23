@@ -1,0 +1,23 @@
+# conc 34.0
+heading: The objects of this module: tails and the moment generating function
+A mean says where a random variable is centered. A tail bound says how rarely it is far away. The link between the two is a function that contains all moments at once.
+:def mgf | Tail, moment generating function, cumulant generating function
+The **upper tail** of $X$ is $t\mapsto P(X\ge t)$. The **moment generating function** is $M(\lambda)=\E e^{\lambda X}\in(0,\infty]$ and the **cumulant generating function** is $\psi(\lambda)=\log M(\lambda)$, $\lambda\in\R$.
+:prop mgfrules | Properties
+1. $\psi(0)=0$ and $\psi$ is convex on the interval where it is finite.
+2. If $M$ is finite near 0, then $\E|X|^k<\infty$ for all $k$, $\psi'(0)=\E X$ and $\psi''(0)=\Var X$.
+3. For independent $X,Y$, $\psi_{X+Y}=\psi_X+\psi_Y$. For constants, $\psi_{aX+b}(\lambda)=\psi_X(a\lambda)+b\lambda$.
+:proof
+(1) Hölder's inequality with exponents $\tfrac1{1-\tau},\tfrac1\tau$ gives $M((1-\tau)\lambda_0+\tau\lambda_1)\le M(\lambda_0)^{1-\tau}M(\lambda_1)^\tau$. (2) If $M(\pm a)<\infty$, then $e^{a|X|}\le e^{aX}+e^{-aX}$ is integrable, and it dominates $\tfrac{a^k}{k!}|X|^k$. For $|\lambda|<a$ dominated convergence allows differentiation under the expectation, so $M'(0)=\E X$, $M''(0)=\E X^2$, and $\psi''=\tfrac{M''}M-\big(\tfrac{M'}M\big)^2$. (3) The expectation of a product of independent variables factorizes.
+:text
+Rule 3 is the reason for the exponential function: it turns a sum of independent variables into a sum of numbers.
+:def rate | Chernoff rate
+The **rate function** of $X$ is $\psi^*(t)=\sup_{\lambda\in\R}\big(\lambda t-\psi(\lambda)\big)$, the convex conjugate of $\psi$.
+:prop cher | One bound for every sum
+Let $X_1,\dots,X_n$ be independent copies of $X$ and $t\ge\E X$. Then $P\big(\tfrac1n\sum_iX_i\ge t\big)\le e^{-n\psi^*(t)}$.
+:proof
+For $\lambda\ge0$ Markov's inequality for $e^{\lambda\sum X_i}$ gives $P(\sum_iX_i\ge nt)\le e^{-n(\lambda t-\psi(\lambda))}$. For $\lambda<0$ and $t\ge\E X$, Jensen's inequality $\psi(\lambda)\ge\lambda\E X\ge\lambda t$ shows $\lambda t-\psi(\lambda)\le0$, so negative $\lambda$ do not contribute to the supremum. Optimize over $\lambda\ge0$.
+:ex gauss | Gaussian and Bernoulli
+For $X\sim N(0,\sigma^2)$, $\psi=\tfrac{\sigma^2\lambda^2}2$ and $\psi^*(t)=\tfrac{t^2}{2\sigma^2}$. For $X\sim\mathrm{Ber}(p)$, $\psi=\log(1-p+pe^\lambda)$ and $\psi^*(t)=t\log\tfrac tp+(1-t)\log\tfrac{1-t}{1-p}$, the KL divergence between coins with success probabilities $t$ and $p$.
+:check Bound the probability of at least 75 heads in 100 fair tosses.
+:answer $\psi^*(0.75)=0.75\log1.5+0.25\log0.5\approx0.3041-0.1733=0.1308$, so the bound is $e^{-13.08}\approx2.1\cdot10^{-6}$. Chebyshev gives only $0.04$.

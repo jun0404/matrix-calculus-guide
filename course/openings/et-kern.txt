@@ -1,0 +1,22 @@
+# et-kern 61.0
+heading: The objects of this module: kernel predictors and gradient descent on the training outputs
+At infinite width the tangent kernel is a fixed matrix. Then training is linear algebra. This section solves it for any fixed kernel.
+:def kp | Kernel machine
+Let $\Theta(x,x')$ be a positive definite kernel, $\tilde\Theta=(\Theta(x_i,x_j))_{i,j\le n}$ invertible, and $z_0$ a function (the prediction before training). The **kernel machine** trained on $(x_i,y_i)$ is
+$$z(x)=z_0(x)-\sum_{i,j}\Theta(x,x_i)\,[\tilde\Theta^{-1}]_{ij}\,\big(z_0(x_j)-y_j\big).$$
+:prop interp | It interpolates
+$z(x_i)=y_i$ for every training input, and $z$ depends linearly on the labels.
+:proof
+At $x=x_k$ the sum over $i$ gives $\sum_i\tilde\Theta_{ki}[\tilde\Theta^{-1}]_{ij}=\mathbf 1_{\{k=j\}}$, so $z(x_k)=z_0(x_k)-(z_0(x_k)-y_k)$.
+:prop gdk | Gradient descent with a fixed kernel
+Let the outputs follow $z_{t+1}(x)=z_t(x)-\eta\sum_i\Theta(x,x_i)(z_t(x_i)-y_i)$. If $0<\eta<\frac2{\lambda_{\max}(\tilde\Theta)}$, then on the training inputs $r_t=(I-\eta\tilde\Theta)^tr_0\to0$, and for every $x$, $z_t(x)$ converges to the kernel machine.
+:proof
+On the training inputs $r_{t+1}=r_t-\eta\tilde\Theta r_t$. The eigenvalues of $I-\eta\tilde\Theta$ lie in $(-1,1)$. With $\Theta_x=(\Theta(x,x_i))_i$ the total change at $x$ is $-\eta\,\Theta_x^T\sum_{t\ge0}(I-\eta\tilde\Theta)^tr_0=-\eta\,\Theta_x^T(\eta\tilde\Theta)^{-1}r_0=-\Theta_x^T\tilde\Theta^{-1}r_0$ by the geometric series.
+:text
+The learning rate drops out of the final answer. It only decides how fast the components of $r_t$ decay. Components along eigenvectors with large eigenvalues are learned first.
+:prop norms | The solution of smallest norm
+Let $\Theta(x,x')=\ip{\phi(x)}{\phi(x')}$ with $\phi(x)\in\R^p$, and $z_0=0$. The kernel machine is $z(x)=\ip{w}{\phi(x)}$ with the vector $w$ of smallest norm that fits the data.
+:proof
+Let $\Phi$ have rows $\phi(x_i)^T$. The shortest solution of $\Phi w=y$ is $w=\Phi^T(\Phi\Phi^T)^{-1}y$ ([[la-sys-thm-minnorm]]). Then $\ip w{\phi(x)}=\sum_{ij}\Theta(x,x_i)[\tilde\Theta^{-1}]_{ij}y_j$.
+:check For $\tilde\Theta=\diag(4,1)$ and $\eta=0.25$ how large are the two residual components after 4 steps, as fractions of their start?
+:answer $0^4=0$ and $0.75^4\approx0.316$.

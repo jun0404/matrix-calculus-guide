@@ -1,0 +1,24 @@
+# et-flow 57.0
+heading: The objects of this module: layer averages and conditional independence
+The preactivations of layer $\ell+1$ are Gaussian once layer $\ell$ is known. All randomness beyond that sits in one matrix, an average over the units of layer $\ell$. This section isolates that matrix.
+:def lavg | Layer average
+For a layer with units $z_{j,\alpha}$, $j=1,\dots,n$ (unit) and $\alpha$ (input), and an activation $\sigma$, the **layer average** is $\hat g_{\alpha\beta}=\tfrac1n\sum_{j=1}^n\sigma(z_{j,\alpha})\sigma(z_{j,\beta})$. The matrix $\hat G=C_b+C_W\,\hat g$, with the constants $C_b,C_W\ge0$ of the initialization, is the **stochastic metric** of the next layer.
+:prop condg | One layer, given the previous one
+Let $z'_{i,\alpha}=b_i+\sum_jW_{ij}\sigma(z_{j,\alpha})$ with independent $b_i\sim N(0,C_b)$ and $W_{ij}\sim N(0,C_W/n)$, independent of $z$. Given $z$, the vectors $(z'_{i,\alpha})_\alpha$, $i=1,2,\dots$, are independent, each with law $N(0,\hat G)$.
+:proof
+Given $z$, each $z'_{i,\alpha}$ is a linear combination of the Gaussian variables of row $i$, and different rows use different variables. The covariance is $\E[z'_{i,\alpha}z'_{i,\beta}\mid z]=C_b+\sum_j\tfrac{C_W}n\sigma(z_{j,\alpha})\sigma(z_{j,\beta})$.
+:prop unc | Uncorrelated but not independent
+Without conditioning, $\E[z'_{i,\alpha}z'_{k,\beta}]=0$ for $i\ne k$, and
+$$\Cov\big(z'^2_{i,\alpha},z'^2_{k,\alpha}\big)=\Var(\hat G_{\alpha\alpha})\ge0 .$$
+:proof
+The first is the average of a conditional mean product that is 0. For the second, given $z$ the squares are independent with mean $\hat G_{\alpha\alpha}$. By the law of total covariance ([[mm-lmm-o-totcov]]) only the covariance of the conditional means remains, $\Cov(\hat G_{\alpha\alpha},\hat G_{\alpha\alpha})$.
+:text
+So units of the same layer interact only because they share the fluctuating matrix $\hat G$. When its variance is of order $\tfrac1n$, so is the interaction.
+:prop avgfl | Size of the fluctuation
+If the units of the layer are i.i.d. with $\E\sigma(z_{j,\alpha})^4<\infty$, then $\Var(\hat g_{\alpha\beta})=\tfrac1n\Var\big(\sigma(z_{1,\alpha})\sigma(z_{1,\beta})\big)$.
+:proof
+The variance of an average of i.i.d. variables.
+:text
+In the first layer the units are exactly independent. In deeper layers they are independent only up to corrections of order $\tfrac1n$, which is what [[et-flow-recur]] keeps track of.
+:check For $\sigma(t)=t$, $C_b=0$, $C_W=1$ and one input with first-layer units $N(0,1)$, find $\Var(\hat G)$.
+:answer $\hat G=\tfrac1n\sum_jz_j^2$ and $\Var z^2=2$, so $\tfrac2n$.

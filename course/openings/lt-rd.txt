@@ -1,0 +1,21 @@
+# lt-rd 46.0
+heading: The objects of this module: random design, whitening, angles between eigenvectors
+When the inputs are random, the matrix $\hat\Sigma=\tfrac1n\sum_ix_ix_i^T$ is random too, and least squares needs its inverse. A change of coordinates reduces the question to one matrix close to the identity.
+:def rd | Random design
+In a **random design** the inputs $x_1,\dots,x_n\in\R^d$ are independent copies of a random vector $x$ with second moment matrix $\Sigma=\E xx^T\succ0$. The empirical version is $\hat\Sigma=\tfrac1n\sum_ix_ix_i^T$.
+:prop white | Whitening
+Let $z=\Sigma^{-1/2}x$. Then $\E zz^T=I$, and with $\hat W=\tfrac1n\sum_iz_iz_i^T=\Sigma^{-1/2}\hat\Sigma\Sigma^{-1/2}$, for $0\le\delta<1$,
+$$\lambda_{\min}(\hat W)\ge1-\delta\iff\hat\Sigma\succeq(1-\delta)\Sigma .$$
+In this case $\hat\Sigma$ is invertible and $\hat\Sigma^{-1}\preceq\frac1{1-\delta}\Sigma^{-1}$.
+:proof
+$\E zz^T=\Sigma^{-1/2}\Sigma\Sigma^{-1/2}$. $\hat W\succeq(1-\delta)I$ is equivalent to $\hat\Sigma\succeq(1-\delta)\Sigma$ by congruence with $\Sigma^{1/2}$ ([[lpd-thm-loewner]]). The inverse reverses the order.
+:text
+So a relative error of $\hat\Sigma$, which is what regression needs, is an absolute error for whitened data. The condition number of $\Sigma$ disappears.
+:def angle | Angle between two directions
+For unit vectors $u,v$ the angle $\phi\in[0,\tfrac\pi2]$ is defined by $\cos\phi=|u^Tv|$. It does not depend on the signs of $u$ and $v$.
+:prop anglep | Three measures of the same distance
+$\norm{uu^T-vv^T}_F=\sqrt2\,\sin\phi$, $\norm{uu^T-vv^T}_2=\sin\phi$, and $\min_{s=\pm1}\norm{u-sv}=2\sin\tfrac\phi2\le\sqrt2\sin\phi$.
+:proof
+$\norm{uu^T-vv^T}_F^2=2-2(u^Tv)^2=2\sin^2\phi$. The matrix has trace 0 and rank at most 2, so its eigenvalues are $\pm\sigma$ with $2\sigma^2=2\sin^2\phi$. Choose $s$ with $su^Tv\ge0$: $\norm{u-sv}^2=2-2\cos\phi=4\sin^2\tfrac\phi2$. Finally $2-2\cos\phi=\frac{2\sin^2\phi}{1+\cos\phi}\le2\sin^2\phi$.
+:check $\lambda_{\min}(\hat W)=0.8$. By what factor at most is $a^T\hat\Sigma^{-1}a$ larger than $a^T\Sigma^{-1}a$?
+:answer $1/0.8=1.25$, for every vector $a$.

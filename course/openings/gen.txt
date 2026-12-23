@@ -1,0 +1,24 @@
+# gen 41.0
+heading: The objects of this module: predictor, loss, best possible predictor
+Learning theory compares the predictor found from data with the best one that exists. So the best one must be defined and computed first. This is a question about the law of the data, before any sample is drawn.
+:def pred | Predictor, loss, Bayes predictor
+Let $(X,Y)$ be a random pair with law $P$. A **predictor** is a measurable function $f$ of $x$. A **loss** $\ell(y,\hat y)\ge0$ measures the cost of predicting $\hat y$ when the truth is $y$. The **risk** is $R(f)=\E\,\ell(Y,f(X))$. A predictor with the smallest risk $R^\star$ is a **Bayes predictor**.
+:prop bayessq | Squared loss
+For $\ell(y,\hat y)=(y-\hat y)^2$ and $Y\in L^2$ the Bayes predictor is $f^\star(x)=\E[Y\mid X=x]$, and $R(f)-R^\star=\E(f(X)-f^\star(X))^2$.
+:proof
+[[mp-cond-best]].
+:prop bayes01 | Classification error
+Let $Y\in\{-1,1\}$, $\eta(x)=P(Y=1\mid X=x)$ and $\ell=\mathbf 1_{\{y\ne\hat y\}}$. The Bayes predictor is $f^\star(x)=\operatorname{sign}(\eta(x)-\tfrac12)$, with risk $\E\min(\eta(X),1-\eta(X))$, and
+$$R(f)-R^\star=\E\big[|2\eta(X)-1|\,\mathbf 1_{\{f(X)\ne f^\star(X)\}}\big].$$
+:proof
+Given $X=x$, predicting $1$ fails with probability $1-\eta(x)$ and predicting $-1$ with probability $\eta(x)$. The smaller is chosen by $f^\star$. If $f(x)\ne f^\star(x)$, the conditional risks differ by $|\eta-(1-\eta)|=|2\eta-1|$. Average over $X$.
+:def class | Hypothesis class, excess risk
+A **hypothesis class** $\mathcal F$ is a set of predictors. The **excess risk** of $f$ is $R(f)-R^\star$. It is the sum of $R(f)-\inf_{\mathcal F}R$ (**estimation**) and $\inf_{\mathcal F}R-R^\star$ (**approximation**).
+:prop memo | Without a restriction, fitting the data proves nothing
+Let $X$ have a density and let $Y=\pm1$ be a fair coin independent of $X$. For every sample there is a predictor with empirical error 0 and risk $\tfrac12$.
+:proof
+The $x_i$ are almost surely distinct. Put $f(x_i)=y_i$ and $f=1$ elsewhere. The points $x_i$ have probability 0 for a new $X$, so the risk is $P(Y\ne1)=\tfrac12$.
+:text
+So the empirical risk is a useful guide only over a class on which it is uniformly close to the risk. Making this precise is the content of the module.
+:check Let $\eta(x)=0.9$ for all $x$. Find $R^\star$ and the excess risk of the predictor $f=-1$.
+:answer $R^\star=0.1$. The excess risk is $|2\cdot0.9-1|=0.8$.

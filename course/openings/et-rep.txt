@@ -1,0 +1,24 @@
+# et-rep 62.0
+heading: The objects of this module: second-order change and perturbation of a linear system
+A network with a fixed tangent kernel does not change its features. Representation learning appears at the next order, where the kernel itself moves. The calculation is a perturbation expansion with a small parameter $\epsilon$ of the size of depth divided by width.
+:def feat | Fixed features, representation learning
+For a model $z(x,\theta)$ the **features** at $\theta$ are $\phi(x)=\nabla_\theta z(x,\theta)$. A model that is linear in $\theta$ has fixed features. **Representation learning** means that $\phi(x)$ changes during training in a way that depends on the data.
+:prop second | How a gradient step changes the features
+For a step $\delta\theta=-\eta\nabla_\theta\mathcal L$,
+$$z(x,\theta+\delta\theta)=z(x,\theta)+\ip{\phi(x)}{\delta\theta}+\tfrac12\delta\theta^T\nabla^2_\theta z(x,\theta)\,\delta\theta+O(\eta^3),\qquad\delta\phi(x)=\nabla^2_\theta z(x,\theta)\,\delta\theta+O(\eta^2).$$
+:proof
+Taylor's formula for $z$ and for $\phi=\nabla_\theta z$.
+:text
+So the change of the features is governed by the second derivatives of the output, contracted with the gradient. For a model that is quadratic in $\theta$ these formulas are exact.
+:def pert | Perturbation expansion
+Let $x(\epsilon)$ solve an equation that depends smoothly on $\epsilon$. Its **perturbation expansion** is $x(\epsilon)=x_0+\epsilon x_1+O(\epsilon^2)$. The terms are found by inserting the expansion and comparing powers of $\epsilon$.
+:prop lin | A nearly linear problem
+Let $A$ be invertible and $q:\R^n\to\R^n$ smooth. For small $\epsilon$ the equation $Ax+\epsilon\,q(x)=b$ has a solution near $x_0=A^{-1}b$, and $x(\epsilon)=x_0-\epsilon A^{-1}q(x_0)+O(\epsilon^2)$.
+:proof
+The implicit function theorem ([[m6-thm-ift]]) applies at $(x_0,0)$, because the derivative in $x$ there is $A$. Differentiate the equation at $\epsilon=0$: $Ax_1+q(x_0)=0$.
+:text
+The correction needs only the inverse of the unperturbed problem. In this module $A$ is the frozen tangent kernel, and $q$ comes from the second derivatives of the network.
+:ex quad | One quadratic parameter
+$z(\theta)=\theta+\tfrac\epsilon2\theta^2$ and target $y$. The solution of $z(\theta)=y$ near $y$ is $\theta=y-\tfrac\epsilon2y^2+O(\epsilon^2)$. The feature is $\phi=1+\epsilon\theta$. It has moved from 1 to $1+\epsilon y$, an amount that depends on the label.
+:check Solve $2x+0.1x^2=4$ to first order in the small coefficient, and compare with the exact root.
+:answer $x_0=2$, $x_1=-\tfrac12\cdot4=-2$, so $x\approx2-0.2=1.8$. The exact root is $-10+\sqrt{140}\approx1.832$.

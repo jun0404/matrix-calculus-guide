@@ -1,0 +1,22 @@
+# lt-local 42.0
+heading: The objects of this module: smooth targets, partitions and neighbors
+A local average predicts at $x$ with the labels of nearby points. Two things decide how well this works: how much the target can change over a short distance, and how many points are nearby.
+:def lip | Smoothness of the target
+$f^\ast:[0,1]^d\to\R$ is **Lipschitz** with constant $L$ if $|f^\ast(x)-f^\ast(x')|\le L\norm{x-x'}_\infty$, with $\norm v_\infty=\max_i|v_i|$. It is **Hölder** of order $s\in(0,1]$ if the right side is $L\norm{x-x'}_\infty^s$.
+:def local | Local averaging rule
+A **local averaging rule** is $\hat f(x)=\sum_iw_i(x)\,y_i$ with weights $w_i(x)\ge0$ that depend on $x_1,\dots,x_n$ and add up to 1. In a **partition rule** the weights are equal over the points in the cell of $x$. In a **nearest neighbor rule** they are $\tfrac1k$ for the $k$ points closest to $x$.
+:prop split | Bias and variance given the inputs
+Let $y_i=f^\ast(x_i)+\eps_i$ where, given the inputs, the $\eps_i$ are independent with mean 0 and variance at most $\sigma^2$. If $w_i(x)=0$ whenever $\norm{x_i-x}_\infty>h$, then
+$$\E\big[(\hat f(x)-f^\ast(x))^2\,\big|\,x_1,\dots,x_n\big]\le L^2h^2+\sigma^2\sum_iw_i(x)^2 .$$
+:proof
+$\hat f(x)-f^\ast(x)=\sum_iw_i(x)(f^\ast(x_i)-f^\ast(x))+\sum_iw_i(x)\eps_i$. The first sum is at most $Lh$ in absolute value, because the weights add up to 1. The second has mean 0 and variance at most $\sigma^2\sum_iw_i^2$. The cross term vanishes.
+:text
+Equal weights on $k$ points give $\sum_iw_i^2=\tfrac1k$. A small $h$ makes the first term small but leaves few points for the second.
+:prop cells | How many cells a cube needs
+The cube $[0,1]^d$ splits into $m^d$ cubes of side $h=\tfrac1m$. Any collection of sets of diameter at most $h$ (in $\norm\cdot_\infty$) that covers the cube has at least $h^{-d}$ members.
+:proof
+A set of diameter at most $h$ lies in a closed cube of side $h$ with volume $h^d$. The volumes must add up to at least 1.
+:ex curse | The curse in one line
+To have 10 points in each cell with $h=0.1$ one needs about $10\cdot10^d$ data: a thousand for $d=2$, and $10^{11}$ for $d=10$.
+:check With equal weights on $k$ points within distance $h$, $L=1$, $\sigma=1$: which $k$ and $h$ make both terms equal to $0.01$?
+:answer $h=0.1$ and $k=100$.

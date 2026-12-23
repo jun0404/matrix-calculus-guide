@@ -1,0 +1,24 @@
+# dl-attn 50.0
+heading: The objects of this module: token matrices, softmax, averaging matrices
+Attention replaces every token by a weighted average of tokens. The weights come from scores through the softmax function. This section collects what is needed about that function and about matrices of weights.
+:def tok | Token matrix, permutation matrix
+A sequence of $n$ tokens in $\R^d$ is a matrix $X\in\R^{n\times d}$ with one token per row. A **permutation matrix** $\Pi$ is the identity with its rows reordered. $\Pi X$ is the sequence in another order, and $\Pi^T\Pi=I$.
+:def soft | Softmax
+$\softmax(s)_i=\frac{e^{s_i}}{\sum_je^{s_j}}$ for $s\in\R^n$. For a matrix it is applied to every row.
+:prop softp | Properties of softmax
+Let $p=\softmax(s)$. Then
+1. $p_i>0$, $\sum_ip_i=1$, and $\softmax(s+c\mathbf 1)=p$.
+2. $\frac{p_i}{p_j}=e^{s_i-s_j}$, and $\softmax(\Pi s)=\Pi\softmax(s)$.
+3. The Jacobian is $J=\diag(p)-pp^T$, with $J\succeq0$, $J\mathbf 1=0$ and $\norm J_2\le\tfrac12$.
+:proof
+(1) and (2) are direct. (3) $\partial_jp_i=p_i\mathbf 1_{\{i=j\}}-p_ip_j$ by the quotient rule. $v^TJv=\sum_ip_iv_i^2-(\sum_ip_iv_i)^2$ is the variance of a random variable that takes the value $v_i$ with probability $p_i$. So it is at least 0 and vanishes for constant $v$. If $\norm v\le1$, any two values satisfy $(v_i-v_j)^2\le2(v_i^2+v_j^2)\le2$, so the values lie in an interval of length at most $\sqrt2$, and a variable in an interval of length $\ell$ has variance at most $\tfrac{\ell^2}4=\tfrac12$.
+:def stoch | Row-stochastic matrix
+$A\in\R^{n\times n}$ is **row-stochastic** if $a_{ij}\ge0$ and $A\mathbf 1=\mathbf 1$.
+:prop avg | Averages stay inside
+If $A$ is row-stochastic, every row of $AX$ is a convex combination of the rows of $X$. So $\max_i\norm{(AX)_i}\le\max_i\norm{X_i}$, and products of row-stochastic matrices are row-stochastic.
+:proof
+Row $i$ of $AX$ is $\sum_ja_{ij}X_j$. The norm is convex. $AB\mathbf 1=A\mathbf 1=\mathbf 1$ and the entries are nonnegative.
+:text
+So the attention weights alone can only move tokens toward each other. The value matrix and the residual connection are what let a layer create something new.
+:check Compute $\softmax(\log1,\log2,\log5)$.
+:answer $(\tfrac18,\tfrac28,\tfrac58)$: softmax undoes the logarithm and normalizes.

@@ -1,0 +1,25 @@
+# lt-online 45.0
+heading: The objects of this module: the protocol, regret for linear losses, two basic strategies
+There is no probability law in this module at first. The losses may be chosen by an opponent. What can be promised is a comparison with the best fixed decision.
+:def prot | Online protocol
+In every round $t=1,\dots,T$ the learner chooses $\theta_t\in C$, then a loss function $f_t:C\to\R$ is revealed, and the learner pays $f_t(\theta_t)$. The choice $\theta_t$ may use $f_1,\dots,f_{t-1}$ only.
+:prop linz | Linear losses are the hardest convex losses
+Let $C$ be convex, $f_t$ convex and $g_t$ a subgradient of $f_t$ at $\theta_t$. For every $\theta\in C$, $\sum_t\big(f_t(\theta_t)-f_t(\theta)\big)\le\sum_t\ip{g_t}{\theta_t-\theta}$.
+:proof
+$f_t(\theta)\ge f_t(\theta_t)+\ip{g_t}{\theta-\theta_t}$. Add over $t$.
+:def ftl | Follow the leader
+**Follow the leader** chooses $\theta_t\in\argmin_{\theta\in C}\sum_{s<t}f_s(\theta)$.
+:prop ftlfail | Following the leader can fail
+On $C=[-1,1]$ let $f_t(\theta)=c_t\theta$ with $c_1=\tfrac12$ and then $c_t=-1,1,-1,1,\dots$ for $t=2,3,\dots$. Follow the leader has regret at least $T-2$.
+:proof
+After round 1 the sum of the coefficients is $\tfrac12$, so $\theta_2=-1$ and the loss in round 2 is $(-1)(-1)=1$. The sum is now $-\tfrac12$, so $\theta_3=1$ with loss 1, and so on: every round from 2 on costs 1. The fixed decision $\theta=0$ pays 0. In round 1 the loss is at least $-\tfrac12$. So the regret is at least $T-1-\tfrac12$.
+:text
+The strategy jumps because the sum has no preference strong enough to resist one new term. Online gradient descent moves only a small step per round, and exponential weights change probabilities by small factors. This stability is what makes their regret grow like $\sqrt T$.
+:def mix | Randomized decision over experts
+With $K$ **experts** the decision set is the simplex $\Delta$, the loss is $\ip{p_t}{\ell_t}$ with $\ell_t\in[0,1]^K$, and the comparison is with the best corner, $\min_k\sum_t\ell_{t,k}$.
+:prop det | Without randomization regret is linear
+For two experts and a learner who must choose a corner, an opponent can force regret at least $T/2$.
+:proof
+Give loss 1 to the expert that the learner chooses and 0 to the other. The learner pays $T$. The two experts together pay $T$, so the better one pays at most $T/2$.
+:check Three experts have total losses 12, 9, 15 after 20 rounds and the learner has paid 11.5. What is the regret?
+:answer $11.5-9=2.5$.

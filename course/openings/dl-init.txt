@@ -1,0 +1,25 @@
+# dl-init 51.0
+heading: The objects of this module: random weights, homogeneous functions
+At initialization a network is a random function. The scale of its weights decides whether signals grow, vanish or keep their size on the way through the layers. This section computes the effect of one linear layer and of the rectifier.
+:def init | Independent initialization, fan-in
+The weights of a layer $h=Wx$ with $W\in\R^{m\times n}$ are **initialized independently** with variance $s^2$ if the entries are independent with mean 0 and variance $s^2$. The number $n$ of inputs of a unit is its **fan-in** and $m$ the **fan-out**. We write $s^2=\tfrac vn$, so $v$ is the variance multiplied by the fan-in.
+:prop lin | One linear layer
+For fixed $x$, $\E h=0$, $\E hh^T=\tfrac vn\norm x^2I_m$, and so $\tfrac1m\E\norm h^2=v\cdot\tfrac1n\norm x^2$.
+:proof
+$\E h_ih_k=\sum_{j,l}\E[W_{ij}W_{kl}]x_jx_l$. Only $i=k$, $j=l$ contributes, with $\tfrac vnx_j^2$.
+:text
+So $v=1$ keeps the mean square of the entries constant through a linear layer. Fan-in is the right normalization for the forward pass. For the backward pass the same calculation with $W^T$ gives the factor $s^2m$, the fan-out.
+:prop halfl | The rectifier halves the mean square
+Let $g$ have a law that is symmetric about 0 with finite second moment. Then $\E\max(g,0)^2=\tfrac12\E g^2$. So a rectifier layer after a layer with symmetric weights keeps the mean square for $v=2$.
+:proof
+$g^2=\max(g,0)^2+\max(-g,0)^2$, and both terms have the same mean by symmetry.
+:def homo | Homogeneous function
+A function $f$ is **homogeneous of degree $k$** if $f(\alpha w)=\alpha^kf(w)$ for all $\alpha>0$.
+:prop euler | Euler's identity
+If $f$ is differentiable and homogeneous of degree $k$, then $\ip{\nabla f(w)}w=k\,f(w)$, and $\nabla f$ is homogeneous of degree $k-1$.
+:proof
+Differentiate $f(\alpha w)=\alpha^kf(w)$ with respect to $\alpha$ at $\alpha=1$. Differentiate with respect to $w$: $\alpha\nabla f(\alpha w)=\alpha^k\nabla f(w)$.
+:ex relu | Networks are homogeneous
+$\max(\alpha t,0)=\alpha\max(t,0)$ for $\alpha>0$. So a rectifier network without biases with $L$ weight matrices is homogeneous of degree $L$ in all weights together. A normalized layer is homogeneous of degree 0 in its weights, so its gradient is orthogonal to them.
+:check A 20-layer rectifier network uses $v=1$ instead of 2. By what factor does the mean square shrink?
+:answer By $2^{-20}\approx10^{-6}$.

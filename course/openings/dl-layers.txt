@@ -1,0 +1,23 @@
+# dl-layers 48.0
+heading: The objects of this module: networks, activations, the chain of adjoints
+A neural network is a composition of simple maps with parameters. Backpropagation is the chain rule read from the output to the input. This section defines the composition and proves the chain once, so that every later result has to treat only one layer.
+:def net | Feedforward network
+Given layers $F_l(x,\theta_l)$ with matching sizes, the **network** with parameters $\theta=(\theta_1,\dots,\theta_L)$ maps $x$ to $h_L$ where $h_0=x$ and $h_l=F_l(h_{l-1},\theta_l)$. The $h_l$ are the **hidden states** or **activations of layer $l$**. A **loss layer** maps $h_L$ to a number.
+:def act | Activation function, elementwise layer
+An **activation function** is a function $\sigma:\R\to\R$ applied to every entry of a vector or matrix, written $\sigma(x)$. Examples: the rectifier $\max(0,t)$, $\tanh t$, the logistic function $\frac1{1+e^{-t}}$.
+:prop elem | Derivative and adjoint of an elementwise layer
+If $\sigma$ is differentiable at the entries of $x$, then $d\sigma(x)=\sigma'(x)\odot dx$. The Jacobian is $\diag(\sigma'(x))$, a symmetric matrix, so the backward map is $\bar x=\sigma'(x)\odot\bar y$.
+:proof
+Entry $i$ of $\sigma(x)$ depends only on $x_i$. For the adjoint, $\ip{\bar y}{\sigma'(x)\odot dx}=\ip{\sigma'(x)\odot\bar y}{dx}$ ([[m0-i7]]).
+:prop chain | Backpropagation
+Let $f(\theta)=\ell(h_L)$ and $\bar h_L=\nabla\ell(h_L)$. Going backward, let $(\bar h_{l-1},\bar\theta_l)$ be the output of the backward map of layer $l$ applied to $\bar h_l$, that is
+$$\bar h_{l-1}=\big(\partial_hF_l\big)^*[\bar h_l],\qquad\bar\theta_l=\big(\partial_\theta F_l\big)^*[\bar h_l].$$
+Then $\bar\theta_l=\nabla_{\theta_l}f$ and $\bar h_l=\nabla_{h_l}f$ for every $l$.
+:proof
+We show by going backward that $df=\ip{\bar h_l}{dh_l}+\sum_{k>l}\ip{\bar\theta_k}{d\theta_k}$. For $l=L$ this is the definition of $\bar h_L$. For the step insert $dh_l=\partial_hF_l[dh_{l-1}]+\partial_\theta F_l[d\theta_l]$ and move both operators to the other side of the inner product by their adjoints. At $l=0$ with $dx=0$ the formula reads $df=\sum_k\ip{\bar\theta_k}{d\theta_k}$.
+:text
+The proof uses only the adjoint of each layer. So to add a new layer to a network it is enough to find its backward map.
+:ex one | One rectifier unit
+$f=\tfrac12(h_2-y)^2$, $h_1=wx$, $h_2=\max(0,h_1)$ with $w=2$, $x=3$, $y=4$. Forward: $h_1=6$, $h_2=6$. Backward: $\bar h_2=2$, $\bar h_1=1\cdot2=2$, $\bar w=\bar h_1x=6$. Check: $f(w)=\tfrac12(3w-4)^2$ has $f'(2)=3\cdot2=6$.
+:check What are $\bar h_1$ and $\bar w$ in the example when $w=-2$?
+:answer $h_1=-6$ and $\sigma'(h_1)=0$, so both are 0. An inactive rectifier passes no gradient.

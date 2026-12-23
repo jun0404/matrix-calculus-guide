@@ -1,0 +1,23 @@
+# lieb 38.0
+heading: The objects of this module: the positive cone, joint convexity, trace functions
+Lieb's theorem is a statement about a function of two positive definite matrices. This section fixes the domain, the notion of joint convexity, and the two elementary facts that reduce matrix statements to scalar ones.
+:def joint | Joint convexity
+Let $\mathcal P$ be the set of positive definite $d\times d$ matrices, a convex cone. A function $F:\mathcal P\times\mathcal P\to\R$ is **jointly convex** if $F(\tau A_1+(1-\tau)A_2,\,\tau B_1+(1-\tau)B_2)\le\tau F(A_1,B_1)+(1-\tau)F(A_2,B_2)$ for all arguments and $\tau\in[0,1]$. For values in symmetric matrices the inequality is read in the Loewner order.
+:text
+Convexity in each variable separately is weaker. On numbers $F(a,b)=ab$ is linear in each variable, but not jointly convex: at $(1,0)$ and $(0,1)$ the values are 0, and at the midpoint $\tfrac14$.
+:prop homog | Homogeneous functions
+Let $F$ satisfy $F(cA,cB)=cF(A,B)$ for $c>0$. Then $F$ is jointly convex if and only if it is subadditive: $F(A_1+A_2,B_1+B_2)\le F(A_1,B_1)+F(A_2,B_2)$.
+:proof
+If $F$ is convex, use the midpoint of $(2A_1,2B_1)$ and $(2A_2,2B_2)$. If it is subadditive, apply it to $(\tau A_1,\tau B_1)$ and $((1-\tau)A_2,(1-\tau)B_2)$.
+:prop scalar | The scalar model
+The function $f(a,b)=a\log\tfrac ab-a+b$ on positive numbers is nonnegative, homogeneous and jointly convex.
+:proof
+With $t=a/b$, $f=b\,\varphi(t)$ and $\varphi(t)=t\log t-t+1$, which is convex with minimum $\varphi(1)=0$. For $b=b_1+b_2$, $\frac{a_1+a_2}{b_1+b_2}=\frac{b_1}b\cdot\frac{a_1}{b_1}+\frac{b_2}b\cdot\frac{a_2}{b_2}$, and convexity of $\varphi$ gives $b\,\varphi\big(\tfrac ab\big)\le b_1\varphi\big(\tfrac{a_1}{b_1}\big)+b_2\varphi\big(\tfrac{a_2}{b_2}\big)$. This is subadditivity.
+:text
+The construction $b\,\varphi(a/b)$ is the **perspective** of $\varphi$. The module repeats this proof for matrices, where $a/b$ must be replaced by a product in the right order.
+:lem trace | Trace inequalities from quadratic forms
+If $A\preceq B$, then $\tr A\le\tr B$ and $\tr(CA)\le\tr(CB)$ for every $C\succeq0$. If $F$ is convex with values in symmetric matrices (Loewner order), then $\tr F$ is a convex function.
+:proof
+$\tr(C(B-A))=\tr\big(C^{1/2}(B-A)C^{1/2}\big)\ge0$, the trace of a positive semidefinite matrix. Take traces in the convexity inequality.
+:check Is $F(A,B)=\tr(A^2B^{-1})$ homogeneous? What is its scalar form?
+:answer $\tr(c^2A^2c^{-1}B^{-1})=cF$, yes. For numbers $a^2/b=b\,(a/b)^2$, the perspective of $t^2$, jointly convex.

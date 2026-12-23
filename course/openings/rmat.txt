@@ -1,0 +1,23 @@
+# rmat 35.0
+heading: The objects of this module: random matrices, the largest singular value as a supremum, volumes
+A random matrix is a random linear map, and its size is the largest stretch over all directions. A supremum over infinitely many directions must be reduced to finitely many before a union bound can be used. This section prepares both sides.
+:def rm | Gaussian random matrix
+A **Gaussian random matrix** $G\in\R^{m\times n}$ has independent $N(0,1)$ entries. For a random matrix $A$ the operator norm is $\norm A=\sup_{\norm x=1,\norm y=1}y^TAx$.
+:prop inv | Rotations do not change a Gaussian matrix
+For orthogonal $U,V$ the matrix $UGV$ has the law of $G$. For fixed $x\in\R^n$, $Gx$ has the law of $\norm x\,g$ with $g$ standard Gaussian in $\R^m$, so $\E\norm{Gx}^2=m\norm x^2$.
+:proof
+The columns of $G$ are independent standard Gaussian vectors, and so are the columns of $UG$, by [[st-gauss-o-rot]]. The same applies to the rows. For $Gx$ choose $V$ with $V^Tx=\norm xe_1$: then $Gx=(GV)V^Tx=\norm x\cdot(\text{first column of }GV)$.
+:prop meas | The norm is a random variable
+$\norm A=\sup y^TAx$ over unit vectors with rational directions, a countable set. So $\norm A$ is measurable, and $A\mapsto\norm A$ is Lipschitz with constant 1 for the Frobenius norm.
+:proof
+The function $(x,y)\mapsto y^TAx$ is continuous, so the supremum over a dense countable set of unit vectors is the same, and [[mp-events-ops]] applies. $\big|\norm A-\norm B\big|\le\norm{A-B}\le\norm{A-B}_F$.
+:def iso | Isotropic vector, second moment
+For a random vector $x$ with finite second moments the **second moment matrix** is $\E xx^T$. $x$ is **isotropic** if it is $I$, that is $\E\ip xu^2=1$ for every unit vector $u$.
+:prop vol | Volumes of balls scale like powers
+Let $B_r$ be the ball of radius $r$ in $\R^n$. Its volume is $r^n\operatorname{vol}(B_1)$. So the shell $\{(1-\eps)\le\norm x\le1\}$ contains the fraction $1-(1-\eps)^n$ of the unit ball.
+:proof
+[[mp-joint-lin]] with $A=rI$, $\det A=r^n$.
+:text
+For $n=100$ and $\eps=0.05$ the shell holds $99.4\%$ of the volume. High dimension puts almost everything near the boundary. The same scaling counts how many small balls are needed to cover a large one ([[rmat-lem-cover]]).
+:check How large is $\norm{Gx}$ typically for a unit vector $x$ and $m=400$?
+:answer $\E\norm{Gx}^2=400$, so about 20.
