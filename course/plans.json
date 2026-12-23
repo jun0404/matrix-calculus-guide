@@ -2557,11 +2557,11 @@
 ]
 },
 "conc": {
-"minutes": 750,
-"core": 536,
+"minutes": 765,
+"core": 552,
 "sessions": [
 {
-"min": 69,
+"min": 72,
 "do": [
 "conc-bk-p2",
 "conc-p6"
@@ -2591,7 +2591,7 @@
 "text": "Recall <a class=\"ref\" href=\"#conc-thm-hoeffding\">Theorem 34.4</a> (Hoeffding's inequality) from memory. Practice: <a class=\"ref\" href=\"#conc-basic-dr1\">Drills 34.1</a> to <a class=\"ref\" href=\"#conc-basic-dr7\">34.7</a>. Then <a class=\"ref\" href=\"#conc-bk-ex1\">Example 34.11</a>, <a class=\"ref\" href=\"#conc-bk-ex2\">Example 34.12</a> and Problems <a class=\"ref\" href=\"#conc-p1\">34.1</a> and <a class=\"ref\" href=\"#conc-bk-p3\">34.14</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "conc-bk-p8",
 "conc-bk-p1"
@@ -2631,40 +2631,40 @@
 "min": 73,
 "do": [
 "conc-bk-p5",
-"conc-bk-p9"
-],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#conc-o-cher\">Proposition 34.0.4</a> (One bound for every sum) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p5\">34.16</a> and <a class=\"ref\" href=\"#conc-bk-p9\">34.20</a>."
-},
-{
-"min": 69,
-"do": [
 "conc-bern-dr1",
 "conc-bern-dr2",
 "conc-bern-dr3",
 "conc-bern-dr4",
 "conc-bern-dr5",
-"conc-bern-dr6",
-"conc-bern-dr7",
-"conc-p3",
-"conc-bk-p4"
+"conc-bern-dr6"
 ],
 "read": [
 "conc-bern"
 ],
-"text": "Recall <a class=\"ref\" href=\"#conc-o-mgfrules\">Proposition 34.0.2</a> (Properties) from memory. Read <a class=\"ref\" href=\"#conc-bern\">Bernstein's inequality</a>. Practice: <a class=\"ref\" href=\"#conc-bern-dr1\">Drills 34.15</a> to <a class=\"ref\" href=\"#conc-bern-dr7\">34.21</a>. Then Problems <a class=\"ref\" href=\"#conc-p3\">34.3</a> and <a class=\"ref\" href=\"#conc-bk-p4\">34.15</a>."
+"text": "Recall <a class=\"ref\" href=\"#conc-o-cher\">Proposition 34.0.4</a> (One bound for every sum) from memory. Read <a class=\"ref\" href=\"#conc-bern\">Bernstein's inequality</a>. Practice: <a class=\"ref\" href=\"#conc-bern-dr1\">Drills 34.15</a> to <a class=\"ref\" href=\"#conc-bern-dr6\">34.20</a>. Then <a class=\"ref\" href=\"#conc-bk-p5\">Problem 34.16</a>."
+},
+{
+"min": 72,
+"do": [
+"conc-bern-dr7",
+"conc-p3",
+"conc-bk-p4",
+"conc-bk-p7"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#conc-thm-bernstein\">Theorem 34.8</a> (Bernstein's inequality) from memory. Practice: <a class=\"ref\" href=\"#conc-bern-dr7\">Drill 34.21</a>. Then Problems <a class=\"ref\" href=\"#conc-p3\">34.3</a>, <a class=\"ref\" href=\"#conc-bk-p4\">34.15</a> and <a class=\"ref\" href=\"#conc-bk-p7\">34.18</a>."
 },
 {
 "min": 65,
 "do": [
-"conc-bk-p7",
+"conc-bk-p10",
 "conc-bk-p13"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#conc-thm-bernstein\">Theorem 34.8</a> (Bernstein's inequality) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p7\">34.18</a> and <a class=\"ref\" href=\"#conc-bk-p13\">34.24</a>."
+"text": "Recall <a class=\"ref\" href=\"#conc-o-mgfrules\">Proposition 34.0.2</a> (Properties) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p10\">34.21</a> and <a class=\"ref\" href=\"#conc-bk-p13\">34.24</a>."
 },
 {
-"min": 69,
+"min": 75,
 "do": [
 "conc-mcd-dr1",
 "conc-mcd-dr2",
@@ -2691,22 +2691,22 @@
 {
 "min": 65,
 "do": [
-"conc-bk-p12",
+"conc-bk-p9",
 "conc-p7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#conc-thm-mom\">Theorem 34.10</a> (Median of means) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p12\">34.23</a> and <a class=\"ref\" href=\"#conc-p7\">34.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#conc-thm-mom\">Theorem 34.10</a> (Median of means) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p9\">34.20</a> and <a class=\"ref\" href=\"#conc-p7\">34.7</a>."
 },
 {
 "min": 70,
 "do": [
-"conc-bk-p10",
+"conc-bk-p12",
 "conc-c1",
 "conc-c3",
 "conc-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#conc-thm-mcdiarmid\">Theorem 34.9</a> (McDiarmid's bounded differences inequality) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p10\">34.21</a>, <a class=\"ref\" href=\"#conc-c1\">34.9</a>, <a class=\"ref\" href=\"#conc-c3\">34.11</a> and <a class=\"ref\" href=\"#conc-c2\">34.10</a>."
+"text": "Recall <a class=\"ref\" href=\"#conc-thm-mcdiarmid\">Theorem 34.9</a> (McDiarmid's bounded differences inequality) from memory. Solve Problems <a class=\"ref\" href=\"#conc-bk-p12\">34.23</a>, <a class=\"ref\" href=\"#conc-c1\">34.9</a>, <a class=\"ref\" href=\"#conc-c3\">34.11</a> and <a class=\"ref\" href=\"#conc-c2\">34.10</a>."
 }
 ]
 },
@@ -4857,11 +4857,11 @@
 ]
 },
 "gen": {
-"minutes": 587,
-"core": 418,
+"minutes": 598,
+"core": 430,
 "sessions": [
 {
-"min": 61,
+"min": 62,
 "do": [
 "gen-setup-dr1",
 "gen-setup-dr2",
@@ -4874,20 +4874,20 @@
 "gen-finite-dr2",
 "gen-finite-dr3",
 "gen-finite-dr4",
-"gen-finite-dr5",
-"gen-finite-dr6",
-"gen-finite-dr7"
+"gen-finite-dr5"
 ],
 "read": [
 "gen-o",
 "gen-setup",
 "gen-finite"
 ],
-"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr7\">41.14</a>."
+"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr5\">41.12</a>."
 },
 {
-"min": 65,
+"min": 62,
 "do": [
+"gen-finite-dr6",
+"gen-finite-dr7",
 "gen-p4",
 "gen-rad-dr1",
 "gen-rad-dr2",
@@ -4896,24 +4896,24 @@
 "gen-rad-dr5",
 "gen-rad-dr6",
 "gen-rad-dr7",
-"gen-bk-ex1",
-"gen-p1"
+"gen-bk-ex1"
 ],
 "read": [
 "gen-rad"
 ],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-rad-dr1\">Drills 41.15</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and Problems <a class=\"ref\" href=\"#gen-p4\">41.4</a> and <a class=\"ref\" href=\"#gen-p1\">41.1</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-finite-dr6\">Drills 41.13</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and <a class=\"ref\" href=\"#gen-p4\">Problem 41.4</a>."
 },
 {
-"min": 60,
+"min": 70,
 "do": [
+"gen-p1",
 "gen-bk-p4",
 "gen-bk-p7",
 "gen-bk-p9",
 "gen-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p2\">41.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p1\">41.1</a>, <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p2\">41.2</a>."
 },
 {
 "min": 70,
@@ -4935,7 +4935,7 @@
 "text": "Recall <a class=\"ref\" href=\"#gen-thm-decomp\">Theorem 41.2</a> (Error decomposition) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p5\">41.15</a> and <a class=\"ref\" href=\"#gen-bk-p2\">41.12</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "gen-bk-p6",
 "gen-linear-dr1",
@@ -4982,11 +4982,11 @@
 ]
 },
 "kern": {
-"minutes": 469,
-"core": 387,
+"minutes": 484,
+"core": 403,
 "sessions": [
 {
-"min": 68,
+"min": 74,
 "do": [
 "kern-p1",
 "kern-pd-dr1",
@@ -5001,9 +5001,10 @@
 ],
 "read": [
 "kern-o",
-"kern-pd"
+"kern-pd",
+"kern-krr"
 ],
-"text": "Read <a class=\"ref\" href=\"#kern-o\">The objects of this module: feature maps and the function space of a kernel</a> and <a class=\"ref\" href=\"#kern-pd\">Positive definite kernels</a>. Practice: <a class=\"ref\" href=\"#kern-pd-dr1\">Drills 47.1</a> to <a class=\"ref\" href=\"#kern-pd-dr7\">47.7</a>. Then <a class=\"ref\" href=\"#kern-bk-ex1\">Example 47.9</a> and Problems <a class=\"ref\" href=\"#kern-p1\">47.1</a> and <a class=\"ref\" href=\"#kern-bk-p3\">47.14</a>."
+"text": "Read <a class=\"ref\" href=\"#kern-o\">The objects of this module: feature maps and the function space of a kernel</a>, <a class=\"ref\" href=\"#kern-pd\">Positive definite kernels</a> and <a class=\"ref\" href=\"#kern-krr\">The representer theorem and kernel ridge regression</a>. Practice: <a class=\"ref\" href=\"#kern-pd-dr1\">Drills 47.1</a> to <a class=\"ref\" href=\"#kern-pd-dr7\">47.7</a>. Then <a class=\"ref\" href=\"#kern-bk-ex1\">Example 47.9</a> and Problems <a class=\"ref\" href=\"#kern-p1\">47.1</a> and <a class=\"ref\" href=\"#kern-bk-p3\">47.14</a>."
 },
 {
 "min": 72,
@@ -5021,10 +5022,10 @@
 "read": [
 "kern-krr"
 ],
-"text": "Recall <a class=\"ref\" href=\"#kern-thm-gauss\">Theorem 47.2</a> (Building kernels, and the Gaussian kernel) from memory. Read <a class=\"ref\" href=\"#kern-krr\">The representer theorem and kernel ridge regression</a>. Practice: <a class=\"ref\" href=\"#kern-krr-dr1\">Drills 47.8</a> to <a class=\"ref\" href=\"#kern-krr-dr7\">47.14</a>. Then Problems <a class=\"ref\" href=\"#kern-p2\">47.2</a> and <a class=\"ref\" href=\"#kern-p3\">47.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#kern-thm-gauss\">Theorem 47.2</a> (Building kernels, and the Gaussian kernel) from memory. Read <a class=\"ref\" href=\"#kern-krr\">The representer theorem and kernel ridge regression</a> from <a class=\"ref\" href=\"#kern-thm-rep\">Theorem 47.3</a> on. Practice: <a class=\"ref\" href=\"#kern-krr-dr1\">Drills 47.8</a> to <a class=\"ref\" href=\"#kern-krr-dr7\">47.14</a>. Then Problems <a class=\"ref\" href=\"#kern-p2\">47.2</a> and <a class=\"ref\" href=\"#kern-p3\">47.3</a>."
 },
 {
-"min": 69,
+"min": 72,
 "do": [
 "kern-rf-dr1",
 "kern-rf-dr2",
@@ -5042,16 +5043,18 @@
 "text": "Recall <a class=\"ref\" href=\"#kern-thm-krr\">Theorem 47.4</a> (Kernel ridge regression) from memory. Read <a class=\"ref\" href=\"#kern-rf\">Random features</a>. Practice: <a class=\"ref\" href=\"#kern-rf-dr1\">Drills 47.15</a> to <a class=\"ref\" href=\"#kern-rf-dr7\">47.21</a>. Then Problems <a class=\"ref\" href=\"#kern-p4\">47.4</a> and <a class=\"ref\" href=\"#kern-bk-p1\">47.12</a>."
 },
 {
-"min": 65,
+"min": 74,
 "do": [
 "kern-bk-p2",
 "kern-p7"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#kern-thm-rff\">Theorem 47.5</a> (Random Fourier features for the Gaussian kernel) from memory. Solve Problems <a class=\"ref\" href=\"#kern-bk-p2\">47.13</a> and <a class=\"ref\" href=\"#kern-p7\">47.7</a>."
+"read": [
+"kern-ntk"
+],
+"text": "Recall <a class=\"ref\" href=\"#kern-thm-rff\">Theorem 47.5</a> (Random Fourier features for the Gaussian kernel) from memory. Read <a class=\"ref\" href=\"#kern-ntk\">Linearized networks and the neural tangent kernel</a>. Solve Problems <a class=\"ref\" href=\"#kern-bk-p2\">47.13</a> and <a class=\"ref\" href=\"#kern-p7\">47.7</a>."
 },
 {
-"min": 70,
+"min": 67,
 "do": [
 "kern-ntk-dr1",
 "kern-ntk-dr2",
@@ -5070,10 +5073,9 @@
 "kern-bias-dr7"
 ],
 "read": [
-"kern-ntk",
 "kern-bias"
 ],
-"text": "Recall <a class=\"ref\" href=\"#kern-thm-rep\">Theorem 47.3</a> (Representer theorem) from memory. Read <a class=\"ref\" href=\"#kern-ntk\">Linearized networks and the neural tangent kernel</a> and <a class=\"ref\" href=\"#kern-bias\">The implicit bias of gradient descent</a>. Practice: <a class=\"ref\" href=\"#kern-ntk-dr1\">Drills 47.22</a> to <a class=\"ref\" href=\"#kern-bias-dr7\">47.35</a>. Then <a class=\"ref\" href=\"#kern-p5\">Problem 47.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#kern-thm-flow\">Theorem 47.7</a> (Gradient flow on the linearized model) from memory. Read <a class=\"ref\" href=\"#kern-bias\">The implicit bias of gradient descent</a>. Practice: <a class=\"ref\" href=\"#kern-ntk-dr1\">Drills 47.22</a> to <a class=\"ref\" href=\"#kern-bias-dr7\">47.35</a>. Then <a class=\"ref\" href=\"#kern-p5\">Problem 47.5</a>."
 },
 {
 "min": 65,
@@ -5092,16 +5094,16 @@
 "kern-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#kern-thm-flow\">Theorem 47.7</a> (Gradient flow on the linearized model) from memory. Solve Problems <a class=\"ref\" href=\"#kern-c1\">47.9</a>, <a class=\"ref\" href=\"#kern-c2\">47.10</a> and <a class=\"ref\" href=\"#kern-c3\">47.11</a>."
+"text": "Recall <a class=\"ref\" href=\"#kern-thm-rep\">Theorem 47.3</a> (Representer theorem) from memory. Solve Problems <a class=\"ref\" href=\"#kern-c1\">47.9</a>, <a class=\"ref\" href=\"#kern-c2\">47.10</a> and <a class=\"ref\" href=\"#kern-c3\">47.11</a>."
 }
 ]
 },
 "lc": {
-"minutes": 708,
-"core": 584,
+"minutes": 726,
+"core": 603,
 "sessions": [
 {
-"min": 64,
+"min": 66,
 "do": [
 "lc-def-dr1",
 "lc-def-dr2",
@@ -5119,7 +5121,7 @@
 "text": "Read <a class=\"ref\" href=\"#lc-o\">The objects of this module: variance and entropy of a function</a> and <a class=\"ref\" href=\"#lc-def\">Log-concave and strongly log-concave measures</a>. Practice: <a class=\"ref\" href=\"#lc-def-dr1\">Drills 36.1</a> to <a class=\"ref\" href=\"#lc-def-dr8\">36.8</a>."
 },
 {
-"min": 63,
+"min": 66,
 "do": [
 "lc-p1",
 "lc-dist-dr4",
@@ -5139,31 +5141,31 @@
 {
 "min": 62,
 "do": [
-"lc-bk-p6",
-"lc-bk-p5"
+"lc-bk-p5",
+"lc-poinc-dr6",
+"lc-poinc-dr7",
+"lc-poinc-dr8"
 ],
 "read": [
 "lc-poinc"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-dist\">Theorem 36.8</a> (Relations between the distances) from memory. Read <a class=\"ref\" href=\"#lc-poinc\">The Poincaré inequality</a>. Solve Problems <a class=\"ref\" href=\"#lc-bk-p6\">36.17</a> and <a class=\"ref\" href=\"#lc-bk-p5\">36.16</a>."
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-dist\">Theorem 36.8</a> (Relations between the distances) from memory. Read <a class=\"ref\" href=\"#lc-poinc\">The Poincaré inequality</a>. Practice: <a class=\"ref\" href=\"#lc-poinc-dr6\">Drills 36.16</a> to <a class=\"ref\" href=\"#lc-poinc-dr8\">36.18</a>. Then <a class=\"ref\" href=\"#lc-bk-p5\">Problem 36.16</a>."
 },
 {
-"min": 64,
+"min": 61,
 "do": [
-"lc-poinc-dr6",
-"lc-poinc-dr7",
-"lc-poinc-dr8",
 "lc-poinc-dr9",
 "lc-poinc-dr10",
 "lc-poinc-dr11",
 "lc-poinc-dr12",
 "lc-poinc-dr13",
+"lc-p2",
 "lc-p5"
 ],
 "read": [
 "lc-lsi"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-dirichlet\">Theorem 36.16</a> (Integration by parts against the measure) from memory. Read <a class=\"ref\" href=\"#lc-lsi\">The log-Sobolev inequality and Gaussian concentration</a> up to <a class=\"ref\" href=\"#lc-cor-gconc\">Corollary 36.21</a>. Practice: <a class=\"ref\" href=\"#lc-poinc-dr6\">Drills 36.16</a> to <a class=\"ref\" href=\"#lc-poinc-dr13\">36.23</a>. Then <a class=\"ref\" href=\"#lc-p5\">Problem 36.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-dirichlet\">Theorem 36.16</a> (Integration by parts against the measure) from memory. Read <a class=\"ref\" href=\"#lc-lsi\">The log-Sobolev inequality and Gaussian concentration</a> up to <a class=\"ref\" href=\"#lc-thm-gross\">Theorem 36.18</a>. Practice: <a class=\"ref\" href=\"#lc-poinc-dr9\">Drills 36.19</a> to <a class=\"ref\" href=\"#lc-poinc-dr13\">36.23</a>. Then Problems <a class=\"ref\" href=\"#lc-p2\">36.2</a> and <a class=\"ref\" href=\"#lc-p5\">36.5</a>."
 },
 {
 "min": 63,
@@ -5175,36 +5177,34 @@
 "lc-lsi-dr13",
 "lc-lsi-dr14",
 "lc-lsi-dr15",
-"lc-bk-ex1",
-"lc-bk-p4"
+"lc-bk-ex1"
 ],
 "read": [
 "lc-lsi"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-herbst\">Theorem 36.20</a> (Concentration from a log-Sobolev inequality (Herbst's argument)) from memory. Read <a class=\"ref\" href=\"#lc-lsi\">The log-Sobolev inequality and Gaussian concentration</a> from <a class=\"ref\" href=\"#lc-ex-norm\">Example 36.22</a> on. Practice: <a class=\"ref\" href=\"#lc-lsi-dr9\">Drills 36.24</a> to <a class=\"ref\" href=\"#lc-lsi-dr15\">36.30</a>. Then <a class=\"ref\" href=\"#lc-bk-ex1\">Example 36.35</a> and <a class=\"ref\" href=\"#lc-bk-p4\">Problem 36.15</a>."
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-gross\">Theorem 36.18</a> (Gaussian log-Sobolev inequality (Gross, 1975)) from memory. Read <a class=\"ref\" href=\"#lc-lsi\">The log-Sobolev inequality and Gaussian concentration</a> from <a class=\"ref\" href=\"#lc-thm-lsip\">Theorem 36.19</a> on. Practice: <a class=\"ref\" href=\"#lc-lsi-dr9\">Drills 36.24</a> to <a class=\"ref\" href=\"#lc-lsi-dr15\">36.30</a>. Then <a class=\"ref\" href=\"#lc-bk-ex1\">Example 36.35</a>."
+},
+{
+"min": 65,
+"do": [
+"lc-bk-p4",
+"lc-bk-p6",
+"lc-p7"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-tal\">Theorem 36.24</a> (Talagrand's transport inequality (Otto and Villani, 2000)) from memory. Solve Problems <a class=\"ref\" href=\"#lc-bk-p4\">36.15</a>, <a class=\"ref\" href=\"#lc-bk-p6\">36.17</a> and <a class=\"ref\" href=\"#lc-p7\">36.7</a>."
 },
 {
 "min": 73,
 "do": [
 "lc-bk-p2",
-"lc-p7"
-],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-tal\">Theorem 36.24</a> (Talagrand's transport inequality (Otto and Villani, 2000)) from memory. Solve Problems <a class=\"ref\" href=\"#lc-bk-p2\">36.13</a> and <a class=\"ref\" href=\"#lc-p7\">36.7</a>."
-},
-{
-"min": 60,
-"do": [
-"lc-p2",
 "lc-p8"
 ],
-"read": [
-"lc-iso"
-],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-lsip\">Theorem 36.19</a> (Log-Sobolev implies Poincaré) from memory. Read <a class=\"ref\" href=\"#lc-iso\">Isoperimetry, the Cheeger constant and the KLS conjecture</a> up to <a class=\"ref\" href=\"#lc-thm-cheeger\">Theorem 36.26</a>. Solve Problems <a class=\"ref\" href=\"#lc-p2\">36.2</a> and <a class=\"ref\" href=\"#lc-p8\">36.8</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-herbst\">Theorem 36.20</a> (Concentration from a log-Sobolev inequality (Herbst's argument)) from memory. Solve Problems <a class=\"ref\" href=\"#lc-bk-p2\">36.13</a> and <a class=\"ref\" href=\"#lc-p8\">36.8</a>."
 },
 {
-"min": 60,
+"min": 68,
 "do": [
 "lc-iso-dr11",
 "lc-iso-dr12",
@@ -5218,7 +5218,7 @@
 "read": [
 "lc-iso"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lc-thm-cheeger\">Theorem 36.26</a> (Cheeger's inequality) from memory. Read <a class=\"ref\" href=\"#lc-iso\">Isoperimetry, the Cheeger constant and the KLS conjecture</a> from <a class=\"ref\" href=\"#lc-thm-gauss-iso\">Theorem 36.27</a> on. Practice: <a class=\"ref\" href=\"#lc-iso-dr11\">Drills 36.31</a> to <a class=\"ref\" href=\"#lc-iso-dr17\">36.37</a>. Then <a class=\"ref\" href=\"#lc-p3\">Problem 36.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#lc-thm-lsip\">Theorem 36.19</a> (Log-Sobolev implies Poincaré) from memory. Read <a class=\"ref\" href=\"#lc-iso\">Isoperimetry, the Cheeger constant and the KLS conjecture</a>. Practice: <a class=\"ref\" href=\"#lc-iso-dr11\">Drills 36.31</a> to <a class=\"ref\" href=\"#lc-iso-dr17\">36.37</a>. Then <a class=\"ref\" href=\"#lc-p3\">Problem 36.3</a>."
 },
 {
 "min": 70,
@@ -5231,7 +5231,7 @@
 "text": "Recall <a class=\"ref\" href=\"#lc-thm-thinshell\">Theorem 36.29</a> (Thin shell from a Poincaré inequality) from memory. Solve Problems <a class=\"ref\" href=\"#lc-p6\">36.6</a>, <a class=\"ref\" href=\"#lc-bk-p1\">36.12</a> and <a class=\"ref\" href=\"#lc-bk-p3\">36.14</a>."
 },
 {
-"min": 64,
+"min": 67,
 "do": [
 "lc-bl-dr13",
 "lc-bl-dr14",
@@ -5259,11 +5259,11 @@
 ]
 },
 "lieb": {
-"minutes": 396,
-"core": 315,
+"minutes": 412,
+"core": 330,
 "sessions": [
 {
-"min": 83,
+"min": 73,
 "do": [
 "lieb-entropy-dr1",
 "lieb-entropy-dr2",
@@ -5272,18 +5272,6 @@
 "lieb-entropy-dr5",
 "lieb-entropy-dr6",
 "lieb-entropy-dr7",
-"lieb-p5"
-],
-"read": [
-"lieb-o",
-"lieb-entropy"
-],
-"text": "Read <a class=\"ref\" href=\"#lieb-o\">The objects of this module: the positive cone, joint convexity, trace functions</a> and <a class=\"ref\" href=\"#lieb-entropy\">Step 1: the matrix relative entropy</a>. Practice: <a class=\"ref\" href=\"#lieb-entropy-dr1\">Drills 38.1</a> to <a class=\"ref\" href=\"#lieb-entropy-dr7\">38.7</a>. Then <a class=\"ref\" href=\"#lieb-p5\">Problem 38.5</a>."
-},
-{
-"min": 64,
-"do": [
-"lieb-p6",
 "lieb-jensen-dr1",
 "lieb-jensen-dr2",
 "lieb-jensen-dr3",
@@ -5293,14 +5281,26 @@
 "lieb-jensen-dr7"
 ],
 "read": [
+"lieb-o",
+"lieb-entropy",
 "lieb-jensen"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lieb-thm-Dpos\">Theorem 38.2</a> (The relative entropy is nonnegative) from memory. Read <a class=\"ref\" href=\"#lieb-jensen\">Step 2: the operator Jensen inequality</a>. Practice: <a class=\"ref\" href=\"#lieb-jensen-dr1\">Drills 38.8</a> to <a class=\"ref\" href=\"#lieb-jensen-dr7\">38.14</a>. Then <a class=\"ref\" href=\"#lieb-p6\">Problem 38.6</a>."
+"text": "Read <a class=\"ref\" href=\"#lieb-o\">The objects of this module: the positive cone, joint convexity, trace functions</a>, <a class=\"ref\" href=\"#lieb-entropy\">Step 1: the matrix relative entropy</a> and <a class=\"ref\" href=\"#lieb-jensen\">Step 2: the operator Jensen inequality</a>. Practice: <a class=\"ref\" href=\"#lieb-entropy-dr1\">Drills 38.1</a> to <a class=\"ref\" href=\"#lieb-jensen-dr7\">38.14</a>."
 },
 {
-"min": 66,
+"min": 72,
 "do": [
-"lieb-p3",
+"lieb-p5",
+"lieb-p3"
+],
+"read": [
+"lieb-persp"
+],
+"text": "Recall <a class=\"ref\" href=\"#lieb-thm-jensen\">Theorem 38.5</a> (Operator Jensen inequality) from memory. Read <a class=\"ref\" href=\"#lieb-persp\">Step 3: the matrix perspective</a>. Solve Problems <a class=\"ref\" href=\"#lieb-p5\">38.5</a> and <a class=\"ref\" href=\"#lieb-p3\">38.3</a>."
+},
+{
+"min": 70,
+"do": [
 "lieb-persp-dr1",
 "lieb-persp-dr2",
 "lieb-persp-dr3",
@@ -5308,16 +5308,14 @@
 "lieb-persp-dr5",
 "lieb-persp-dr6",
 "lieb-persp-dr7",
-"lieb-p1"
+"lieb-p1",
+"lieb-p6"
 ],
-"read": [
-"lieb-persp",
-"lieb-kron"
-],
-"text": "Recall <a class=\"ref\" href=\"#lieb-thm-jensen\">Theorem 38.5</a> (Operator Jensen inequality) from memory. Read <a class=\"ref\" href=\"#lieb-persp\">Step 3: the matrix perspective</a> and <a class=\"ref\" href=\"#lieb-kron\">Step 4: Kronecker products make the arguments commute</a>. Practice: <a class=\"ref\" href=\"#lieb-persp-dr1\">Drills 38.15</a> to <a class=\"ref\" href=\"#lieb-persp-dr7\">38.21</a>. Then Problems <a class=\"ref\" href=\"#lieb-p3\">38.3</a> and <a class=\"ref\" href=\"#lieb-p1\">38.1</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#lieb-thm-persp\">Theorem 38.7</a> (The matrix perspective is jointly operator convex) from memory. Practice: <a class=\"ref\" href=\"#lieb-persp-dr1\">Drills 38.15</a> to <a class=\"ref\" href=\"#lieb-persp-dr7\">38.21</a>. Then Problems <a class=\"ref\" href=\"#lieb-p1\">38.1</a> and <a class=\"ref\" href=\"#lieb-p6\">38.6</a>."
 },
 {
-"min": 64,
+"min": 75,
 "do": [
 "lieb-kron-dr1",
 "lieb-kron-dr2",
@@ -5329,11 +5327,13 @@
 "lieb-p2",
 "lieb-p4"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#lieb-thm-convex\">Theorem 38.9</a> (The matrix relative entropy is jointly convex) from memory. Practice: <a class=\"ref\" href=\"#lieb-kron-dr1\">Drills 38.22</a> to <a class=\"ref\" href=\"#lieb-kron-dr7\">38.28</a>. Then Problems <a class=\"ref\" href=\"#lieb-p2\">38.2</a> and <a class=\"ref\" href=\"#lieb-p4\">38.4</a>."
+"read": [
+"lieb-kron"
+],
+"text": "Recall <a class=\"ref\" href=\"#lieb-thm-Dpos\">Theorem 38.2</a> (The relative entropy is nonnegative) from memory. Read <a class=\"ref\" href=\"#lieb-kron\">Step 4: Kronecker products make the arguments commute</a>. Practice: <a class=\"ref\" href=\"#lieb-kron-dr1\">Drills 38.22</a> to <a class=\"ref\" href=\"#lieb-kron-dr7\">38.28</a>. Then Problems <a class=\"ref\" href=\"#lieb-p2\">38.2</a> and <a class=\"ref\" href=\"#lieb-p4\">38.4</a>."
 },
 {
-"min": 61,
+"min": 64,
 "do": [
 "lieb-finish-dr1",
 "lieb-finish-dr2",
@@ -5347,7 +5347,7 @@
 "read": [
 "lieb-finish"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lieb-thm-persp\">Theorem 38.7</a> (The matrix perspective is jointly operator convex) from memory. Read <a class=\"ref\" href=\"#lieb-finish\">Lieb's theorem and its corollary</a>. Practice: <a class=\"ref\" href=\"#lieb-finish-dr1\">Drills 38.29</a> to <a class=\"ref\" href=\"#lieb-finish-dr7\">38.35</a>. Then <a class=\"ref\" href=\"#lieb-c1\">Problem 38.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#lieb-thm-convex\">Theorem 38.9</a> (The matrix relative entropy is jointly convex) from memory. Read <a class=\"ref\" href=\"#lieb-finish\">Lieb's theorem and its corollary</a>. Practice: <a class=\"ref\" href=\"#lieb-finish-dr1\">Drills 38.29</a> to <a class=\"ref\" href=\"#lieb-finish-dr7\">38.35</a>. Then <a class=\"ref\" href=\"#lieb-c1\">Problem 38.7</a>."
 },
 {
 "min": 58,
@@ -5361,11 +5361,11 @@
 ]
 },
 "lt-local": {
-"minutes": 336,
-"core": 335,
+"minutes": 342,
+"core": 341,
 "sessions": [
 {
-"min": 69,
+"min": 72,
 "do": [
 "lt-local-setting-dr1",
 "lt-local-setting-dr2",
@@ -5394,7 +5394,7 @@
 "text": "Recall <a class=\"ref\" href=\"#lt-local-thm-part\">Theorem 42.2</a> (Risk of the partition estimator) from memory. Solve Problems <a class=\"ref\" href=\"#lt-local-p-cube\">42.2</a>, <a class=\"ref\" href=\"#lt-local-p-smoother\">42.3</a> and <a class=\"ref\" href=\"#lt-local-bk-p1\">42.9</a>."
 },
 {
-"min": 62,
+"min": 65,
 "do": [
 "lt-local-p-smooth",
 "lt-local-bk-p3"
@@ -5433,11 +5433,11 @@
 ]
 },
 "lt-margin": {
-"minutes": 500,
-"core": 419,
+"minutes": 529,
+"core": 447,
 "sessions": [
 {
-"min": 74,
+"min": 61,
 "do": [
 "lt-margin-surr-dr1",
 "lt-margin-surr-dr2",
@@ -5446,44 +5446,55 @@
 "lt-margin-surr-dr5",
 "lt-margin-surr-dr6",
 "lt-margin-surr-dr7",
-"lt-margin-p1",
-"lt-margin-calib-dr1",
-"lt-margin-calib-dr2",
-"lt-margin-calib-dr3"
+"lt-margin-p1"
 ],
 "read": [
 "lt-margin-o",
 "lt-margin-surr",
 "lt-margin-calib"
 ],
-"text": "Read <a class=\"ref\" href=\"#lt-margin-o\">The objects of this module: hyperplanes, margins, convex replacements of the error</a>, <a class=\"ref\" href=\"#lt-margin-surr\">Surrogate losses and conditional risks</a> and <a class=\"ref\" href=\"#lt-margin-calib\">Calibration and the transfer of excess risk</a>. Practice: <a class=\"ref\" href=\"#lt-margin-surr-dr1\">Drills 43.1</a> to <a class=\"ref\" href=\"#lt-margin-calib-dr3\">43.10</a>. Then <a class=\"ref\" href=\"#lt-margin-p1\">Problem 43.1</a>."
+"text": "Read <a class=\"ref\" href=\"#lt-margin-o\">The objects of this module: hyperplanes, margins, convex replacements of the error</a>, <a class=\"ref\" href=\"#lt-margin-surr\">Surrogate losses and conditional risks</a> and <a class=\"ref\" href=\"#lt-margin-calib\">Calibration and the transfer of excess risk</a>. Practice: <a class=\"ref\" href=\"#lt-margin-surr-dr1\">Drills 43.1</a> to <a class=\"ref\" href=\"#lt-margin-surr-dr7\">43.7</a>. Then <a class=\"ref\" href=\"#lt-margin-p1\">Problem 43.1</a>."
 },
 {
-"min": 74,
+"min": 61,
 "do": [
+"lt-margin-calib-dr1",
+"lt-margin-calib-dr2",
+"lt-margin-calib-dr3",
 "lt-margin-calib-dr4",
 "lt-margin-calib-dr5",
 "lt-margin-calib-dr6",
 "lt-margin-calib-dr7",
-"lt-margin-p3",
-"lt-margin-p4",
+"lt-margin-p3"
+],
+"read": [
+"lt-margin-calib",
+"lt-margin-bound"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-margin-o-scale\">Proposition 43.0.5</a> (Why margins need a norm) from memory. Read <a class=\"ref\" href=\"#lt-margin-calib\">Calibration and the transfer of excess risk</a> from <a class=\"ref\" href=\"#lt-margin-thm-transfer\">Theorem 43.3</a> on and <a class=\"ref\" href=\"#lt-margin-bound\">A margin bound for linear classifiers</a>. Practice: <a class=\"ref\" href=\"#lt-margin-calib-dr1\">Drills 43.8</a> to <a class=\"ref\" href=\"#lt-margin-calib-dr7\">43.14</a>. Then <a class=\"ref\" href=\"#lt-margin-p3\">Problem 43.3</a>."
+},
+{
+"min": 61,
+"do": [
 "lt-margin-bound-dr1",
 "lt-margin-bound-dr2",
 "lt-margin-bound-dr3",
-"lt-margin-bound-dr4"
-],
-"read": [
-"lt-margin-bound"
-],
-"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-transfer\">Theorem 43.3</a> (Convex surrogates transfer excess risk) from memory. Read <a class=\"ref\" href=\"#lt-margin-bound\">A margin bound for linear classifiers</a>. Practice: <a class=\"ref\" href=\"#lt-margin-calib-dr4\">Drills 43.11</a> to <a class=\"ref\" href=\"#lt-margin-bound-dr4\">43.18</a>. Then Problems <a class=\"ref\" href=\"#lt-margin-p3\">43.3</a> and <a class=\"ref\" href=\"#lt-margin-p4\">43.4</a>."
-},
-{
-"min": 73,
-"do": [
+"lt-margin-bound-dr4",
 "lt-margin-bound-dr5",
 "lt-margin-bound-dr6",
 "lt-margin-bound-dr7",
-"lt-margin-perc-dr1",
+"lt-margin-p4",
+"lt-margin-perc-dr1"
+],
+"read": [
+"lt-margin-bound",
+"lt-margin-perc"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-transfer\">Theorem 43.3</a> (Convex surrogates transfer excess risk) from memory. Read <a class=\"ref\" href=\"#lt-margin-bound\">A margin bound for linear classifiers</a> from <a class=\"ref\" href=\"#lt-margin-thm-margin\">Theorem 43.5</a> on and <a class=\"ref\" href=\"#lt-margin-perc\">The perceptron</a>. Practice: <a class=\"ref\" href=\"#lt-margin-bound-dr1\">Drills 43.15</a> to <a class=\"ref\" href=\"#lt-margin-perc-dr1\">43.22</a>. Then <a class=\"ref\" href=\"#lt-margin-p4\">Problem 43.4</a>."
+},
+{
+"min": 64,
+"do": [
 "lt-margin-perc-dr2",
 "lt-margin-perc-dr3",
 "lt-margin-perc-dr4",
@@ -5500,13 +5511,12 @@
 "lt-margin-svm-dr7"
 ],
 "read": [
-"lt-margin-perc",
 "lt-margin-svm"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-margin\">Theorem 43.5</a> (Margin bound) from memory. Read <a class=\"ref\" href=\"#lt-margin-perc\">The perceptron</a> and <a class=\"ref\" href=\"#lt-margin-svm\">The hard-margin support vector machine</a>. Practice: <a class=\"ref\" href=\"#lt-margin-bound-dr5\">Drills 43.19</a> to <a class=\"ref\" href=\"#lt-margin-svm-dr7\">43.35</a>. Then <a class=\"ref\" href=\"#lt-margin-p2\">Problem 43.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-perc\">Theorem 43.7</a> (Perceptron mistake bound, Novikoff 1962) from memory. Read <a class=\"ref\" href=\"#lt-margin-svm\">The hard-margin support vector machine</a>. Practice: <a class=\"ref\" href=\"#lt-margin-perc-dr2\">Drills 43.23</a> to <a class=\"ref\" href=\"#lt-margin-svm-dr7\">43.35</a>. Then <a class=\"ref\" href=\"#lt-margin-p2\">Problem 43.2</a>."
 },
 {
-"min": 71,
+"min": 74,
 "do": [
 "lt-margin-p5",
 "lt-margin-pb-dr1",
@@ -5548,16 +5558,16 @@
 "lt-margin-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-perc\">Theorem 43.7</a> (Perceptron mistake bound, Novikoff 1962) from memory. Solve Problems <a class=\"ref\" href=\"#lt-margin-c1\">43.10</a>, <a class=\"ref\" href=\"#lt-margin-c2\">43.11</a> and <a class=\"ref\" href=\"#lt-margin-c3\">43.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-margin-thm-margin\">Theorem 43.5</a> (Margin bound) from memory. Solve Problems <a class=\"ref\" href=\"#lt-margin-c1\">43.10</a>, <a class=\"ref\" href=\"#lt-margin-c2\">43.11</a> and <a class=\"ref\" href=\"#lt-margin-c3\">43.12</a>."
 }
 ]
 },
 "lt-online": {
-"minutes": 350,
-"core": 298,
+"minutes": 372,
+"core": 320,
 "sessions": [
 {
-"min": 77,
+"min": 60,
 "do": [
 "lt-online-regret-dr1",
 "lt-online-regret-dr2",
@@ -5566,18 +5576,27 @@
 "lt-online-regret-dr5",
 "lt-online-regret-dr6",
 "lt-online-regret-dr7",
-"lt-online-p-ftl",
-"lt-online-p-doubling"
+"lt-online-p-ftl"
 ],
 "read": [
 "lt-online-o",
-"lt-online-regret",
-"lt-online-batch"
+"lt-online-regret"
 ],
-"text": "Read <a class=\"ref\" href=\"#lt-online-o\">The objects of this module: the protocol, regret for linear losses, two basic strategies</a>, <a class=\"ref\" href=\"#lt-online-regret\">Regret</a> and <a class=\"ref\" href=\"#lt-online-batch\">From regret to risk</a>. Practice: <a class=\"ref\" href=\"#lt-online-regret-dr1\">Drills 45.1</a> to <a class=\"ref\" href=\"#lt-online-regret-dr7\">45.7</a>. Then Problems <a class=\"ref\" href=\"#lt-online-p-ftl\">45.1</a> and <a class=\"ref\" href=\"#lt-online-p-doubling\">45.5</a>."
+"text": "Read <a class=\"ref\" href=\"#lt-online-o\">The objects of this module: the protocol, regret for linear losses, two basic strategies</a> and <a class=\"ref\" href=\"#lt-online-regret\">Regret</a>. Practice: <a class=\"ref\" href=\"#lt-online-regret-dr1\">Drills 45.1</a> to <a class=\"ref\" href=\"#lt-online-regret-dr7\">45.7</a>. Then <a class=\"ref\" href=\"#lt-online-p-ftl\">Problem 45.1</a>."
 },
 {
-"min": 75,
+"min": 61,
+"do": [
+"lt-online-p-o2b",
+"lt-online-p-doubling"
+],
+"read": [
+"lt-online-batch"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-online-thm-sc\">Theorem 45.3</a> (Strongly convex losses) from memory. Read <a class=\"ref\" href=\"#lt-online-batch\">From regret to risk</a>. Solve Problems <a class=\"ref\" href=\"#lt-online-p-o2b\">45.3</a> and <a class=\"ref\" href=\"#lt-online-p-doubling\">45.5</a>."
+},
+{
+"min": 64,
 "do": [
 "lt-online-batch-dr1",
 "lt-online-batch-dr2",
@@ -5586,25 +5605,24 @@
 "lt-online-batch-dr5",
 "lt-online-batch-dr6",
 "lt-online-batch-dr7",
-"lt-online-p-o2b",
 "lt-online-experts-dr1",
 "lt-online-experts-dr2",
 "lt-online-experts-dr3",
 "lt-online-experts-dr4",
-"lt-online-experts-dr5"
+"lt-online-experts-dr5",
+"lt-online-experts-dr6",
+"lt-online-experts-dr7",
+"lt-online-p-hedge"
 ],
 "read": [
 "lt-online-batch",
 "lt-online-experts"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-online-thm-sc\">Theorem 45.3</a> (Strongly convex losses) from memory. Read <a class=\"ref\" href=\"#lt-online-batch\">From regret to risk</a> from <a class=\"ref\" href=\"#lt-online-thm-o2b\">Theorem 45.4</a> on and <a class=\"ref\" href=\"#lt-online-experts\">Expert advice</a>. Practice: <a class=\"ref\" href=\"#lt-online-batch-dr1\">Drills 45.8</a> to <a class=\"ref\" href=\"#lt-online-experts-dr5\">45.19</a>. Then <a class=\"ref\" href=\"#lt-online-p-o2b\">Problem 45.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-online-thm-ogd\">Theorem 45.2</a> (Online gradient descent) from memory. Read <a class=\"ref\" href=\"#lt-online-batch\">From regret to risk</a> from <a class=\"ref\" href=\"#lt-online-thm-o2b\">Theorem 45.4</a> on and <a class=\"ref\" href=\"#lt-online-experts\">Expert advice</a>. Practice: <a class=\"ref\" href=\"#lt-online-batch-dr1\">Drills 45.8</a> to <a class=\"ref\" href=\"#lt-online-experts-dr7\">45.21</a>. Then <a class=\"ref\" href=\"#lt-online-p-hedge\">Problem 45.2</a>."
 },
 {
-"min": 75,
+"min": 64,
 "do": [
-"lt-online-experts-dr6",
-"lt-online-experts-dr7",
-"lt-online-p-hedge",
 "lt-online-bandit-dr1",
 "lt-online-bandit-dr2",
 "lt-online-bandit-dr3",
@@ -5617,7 +5635,7 @@
 "read": [
 "lt-online-bandit"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-online-thm-hedge\">Theorem 45.5</a> (Exponential weights) from memory. Read <a class=\"ref\" href=\"#lt-online-bandit\">Bandits: learning from the chosen arm only</a>. Practice: <a class=\"ref\" href=\"#lt-online-experts-dr6\">Drills 45.20</a> to <a class=\"ref\" href=\"#lt-online-bandit-dr7\">45.28</a>. Then Problems <a class=\"ref\" href=\"#lt-online-p-hedge\">45.2</a> and <a class=\"ref\" href=\"#lt-online-p-etc\">45.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-online-thm-hedge\">Theorem 45.5</a> (Exponential weights) from memory. Read <a class=\"ref\" href=\"#lt-online-bandit\">Bandits: learning from the chosen arm only</a>. Practice: <a class=\"ref\" href=\"#lt-online-bandit-dr1\">Drills 45.22</a> to <a class=\"ref\" href=\"#lt-online-bandit-dr7\">45.28</a>. Then <a class=\"ref\" href=\"#lt-online-p-etc\">Problem 45.4</a>."
 },
 {
 "min": 63,
@@ -5641,11 +5659,11 @@
 ]
 },
 "lt-rd": {
-"minutes": 530,
-"core": 439,
+"minutes": 548,
+"core": 455,
 "sessions": [
 {
-"min": 70,
+"min": 63,
 "do": [
 "lt-rd-chernoff-dr1",
 "lt-rd-chernoff-dr2",
@@ -5654,18 +5672,18 @@
 "lt-rd-chernoff-dr5",
 "lt-rd-chernoff-dr6",
 "lt-rd-chernoff-dr7",
-"lt-rd-p-expect"
+"lt-rd-p-coins"
 ],
 "read": [
 "lt-rd-o",
 "lt-rd-chernoff"
 ],
-"text": "Read <a class=\"ref\" href=\"#lt-rd-o\">The objects of this module: random design, whitening, angles between eigenvectors</a> and <a class=\"ref\" href=\"#lt-rd-chernoff\">Matrix Chernoff bounds</a>. Practice: <a class=\"ref\" href=\"#lt-rd-chernoff-dr1\">Drills 46.1</a> to <a class=\"ref\" href=\"#lt-rd-chernoff-dr7\">46.7</a>. Then <a class=\"ref\" href=\"#lt-rd-p-expect\">Problem 46.4</a>."
+"text": "Read <a class=\"ref\" href=\"#lt-rd-o\">The objects of this module: random design, whitening, angles between eigenvectors</a> and <a class=\"ref\" href=\"#lt-rd-chernoff\">Matrix Chernoff bounds</a>. Practice: <a class=\"ref\" href=\"#lt-rd-chernoff-dr1\">Drills 46.1</a> to <a class=\"ref\" href=\"#lt-rd-chernoff-dr7\">46.7</a>. Then <a class=\"ref\" href=\"#lt-rd-p-coins\">Problem 46.1</a>."
 },
 {
-"min": 63,
+"min": 62,
 "do": [
-"lt-rd-p-coins",
+"lt-rd-p-expect",
 "lt-rd-cov-dr1",
 "lt-rd-cov-dr2",
 "lt-rd-cov-dr3",
@@ -5673,34 +5691,33 @@
 "lt-rd-cov-dr5",
 "lt-rd-cov-dr6",
 "lt-rd-cov-dr7",
-"lt-rd-bk-ex1",
+"lt-rd-bk-ex1"
+],
+"read": [
+"lt-rd-cov"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-chernoff\">Theorem 46.3</a> (Matrix Chernoff) from memory. Read <a class=\"ref\" href=\"#lt-rd-cov\">The smallest eigenvalue of a sample covariance</a>. Practice: <a class=\"ref\" href=\"#lt-rd-cov-dr1\">Drills 46.8</a> to <a class=\"ref\" href=\"#lt-rd-cov-dr7\">46.14</a>. Then <a class=\"ref\" href=\"#lt-rd-bk-ex1\">Example 46.15</a> and <a class=\"ref\" href=\"#lt-rd-p-expect\">Problem 46.4</a>."
+},
+{
+"min": 71,
+"do": [
+"lt-rd-p-designs",
 "lt-rd-ols-dr1",
 "lt-rd-ols-dr2",
 "lt-rd-ols-dr3",
-"lt-rd-ols-dr4"
-],
-"read": [
-"lt-rd-cov",
-"lt-rd-ols"
-],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-chernoff\">Theorem 46.3</a> (Matrix Chernoff) from memory. Read <a class=\"ref\" href=\"#lt-rd-cov\">The smallest eigenvalue of a sample covariance</a> and <a class=\"ref\" href=\"#lt-rd-ols\">Random-design least squares</a>. Practice: <a class=\"ref\" href=\"#lt-rd-cov-dr1\">Drills 46.8</a> to <a class=\"ref\" href=\"#lt-rd-ols-dr4\">46.18</a>. Then <a class=\"ref\" href=\"#lt-rd-bk-ex1\">Example 46.15</a> and <a class=\"ref\" href=\"#lt-rd-p-coins\">Problem 46.1</a>."
-},
-{
-"min": 62,
-"do": [
+"lt-rd-ols-dr4",
 "lt-rd-ols-dr5",
 "lt-rd-ols-dr6",
 "lt-rd-ols-dr7",
-"lt-rd-p-designs",
 "lt-rd-p-never"
 ],
 "read": [
-"lt-rd-dk"
+"lt-rd-ols"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-ols\">Theorem 46.7</a> (Least squares under bounded leverage) from memory. Read <a class=\"ref\" href=\"#lt-rd-dk\">Eigenvectors under perturbation: Davis-Kahan</a> up to <a class=\"ref\" href=\"#lt-rd-thm-daviskahan\">Theorem 46.9</a>. Practice: <a class=\"ref\" href=\"#lt-rd-ols-dr5\">Drills 46.19</a> to <a class=\"ref\" href=\"#lt-rd-ols-dr7\">46.21</a>. Then Problems <a class=\"ref\" href=\"#lt-rd-p-designs\">46.2</a> and <a class=\"ref\" href=\"#lt-rd-p-never\">46.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-cor-mineig\">Corollary 46.5</a> (Smallest eigenvalue of an average and of a sample covariance) from memory. Read <a class=\"ref\" href=\"#lt-rd-ols\">Random-design least squares</a>. Practice: <a class=\"ref\" href=\"#lt-rd-ols-dr1\">Drills 46.15</a> to <a class=\"ref\" href=\"#lt-rd-ols-dr7\">46.21</a>. Then Problems <a class=\"ref\" href=\"#lt-rd-p-designs\">46.2</a> and <a class=\"ref\" href=\"#lt-rd-p-never\">46.5</a>."
 },
 {
-"min": 61,
+"min": 72,
 "do": [
 "lt-rd-dk-dr1",
 "lt-rd-dk-dr2",
@@ -5714,37 +5731,37 @@
 "read": [
 "lt-rd-dk"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-daviskahan\">Theorem 46.9</a> (Davis-Kahan for the top eigenvector) from memory. Read <a class=\"ref\" href=\"#lt-rd-dk\">Eigenvectors under perturbation: Davis-Kahan</a> from <a class=\"ref\" href=\"#lt-rd-ex-plane\">Example 46.10</a> on. Practice: <a class=\"ref\" href=\"#lt-rd-dk-dr1\">Drills 46.22</a> to <a class=\"ref\" href=\"#lt-rd-dk-dr7\">46.28</a>. Then <a class=\"ref\" href=\"#lt-rd-p-pca\">Problem 46.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-ols\">Theorem 46.7</a> (Least squares under bounded leverage) from memory. Read <a class=\"ref\" href=\"#lt-rd-dk\">Eigenvectors under perturbation: Davis-Kahan</a>. Practice: <a class=\"ref\" href=\"#lt-rd-dk-dr1\">Drills 46.22</a> to <a class=\"ref\" href=\"#lt-rd-dk-dr7\">46.28</a>. Then <a class=\"ref\" href=\"#lt-rd-p-pca\">Problem 46.6</a>."
 },
 {
-"min": 74,
+"min": 62,
 "do": [
-"lt-rd-p-sin2",
+"lt-rd-p-sin2"
+],
+"read": [
+"lt-rd-lev"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-daviskahan\">Theorem 46.9</a> (Davis-Kahan for the top eigenvector) from memory. Read <a class=\"ref\" href=\"#lt-rd-lev\">Sampling rows by leverage scores</a>. Solve <a class=\"ref\" href=\"#lt-rd-p-sin2\">Problem 46.8</a>."
+},
+{
+"min": 75,
+"do": [
 "lt-rd-lev-dr1",
 "lt-rd-lev-dr2",
 "lt-rd-lev-dr3",
 "lt-rd-lev-dr4",
 "lt-rd-lev-dr5",
 "lt-rd-lev-dr6",
-"lt-rd-lev-dr7"
-],
-"read": [
-"lt-rd-lev"
-],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-lem-proj\">Lemma 46.8</a> (Two rank-one projectors) from memory. Read <a class=\"ref\" href=\"#lt-rd-lev\">Sampling rows by leverage scores</a>. Practice: <a class=\"ref\" href=\"#lt-rd-lev-dr1\">Drills 46.29</a> to <a class=\"ref\" href=\"#lt-rd-lev-dr7\">46.35</a>. Then <a class=\"ref\" href=\"#lt-rd-p-sin2\">Problem 46.8</a>."
-},
-{
-"min": 60,
-"do": [
+"lt-rd-lev-dr7",
 "lt-rd-p-scores",
 "lt-rd-p-rows",
 "lt-rd-bk-p1"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-leverage\">Theorem 46.13</a> (Leverage-score sampling embeds the column space) from memory. Solve Problems <a class=\"ref\" href=\"#lt-rd-p-scores\">46.3</a>, <a class=\"ref\" href=\"#lt-rd-p-rows\">46.7</a> and <a class=\"ref\" href=\"#lt-rd-bk-p1\">46.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-thm-leverage\">Theorem 46.13</a> (Leverage-score sampling embeds the column space) from memory. Practice: <a class=\"ref\" href=\"#lt-rd-lev-dr1\">Drills 46.29</a> to <a class=\"ref\" href=\"#lt-rd-lev-dr7\">46.35</a>. Then Problems <a class=\"ref\" href=\"#lt-rd-p-scores\">46.3</a>, <a class=\"ref\" href=\"#lt-rd-p-rows\">46.7</a> and <a class=\"ref\" href=\"#lt-rd-bk-p1\">46.13</a>."
 },
 {
-"min": 66,
+"min": 69,
 "do": [
 "lt-rd-effdim-dr1",
 "lt-rd-effdim-dr2",
@@ -5758,7 +5775,7 @@
 "read": [
 "lt-rd-effdim"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-rd-cor-mineig\">Corollary 46.5</a> (Smallest eigenvalue of an average and of a sample covariance) from memory. Read <a class=\"ref\" href=\"#lt-rd-effdim\">Effective dimension</a>. Practice: <a class=\"ref\" href=\"#lt-rd-effdim-dr1\">Drills 46.36</a> to <a class=\"ref\" href=\"#lt-rd-effdim-dr7\">46.42</a>. Then <a class=\"ref\" href=\"#lt-rd-p-ridge\">Problem 46.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-rd-lem-proj\">Lemma 46.8</a> (Two rank-one projectors) from memory. Read <a class=\"ref\" href=\"#lt-rd-effdim\">Effective dimension</a>. Practice: <a class=\"ref\" href=\"#lt-rd-effdim-dr1\">Drills 46.36</a> to <a class=\"ref\" href=\"#lt-rd-effdim-dr7\">46.42</a>. Then <a class=\"ref\" href=\"#lt-rd-p-ridge\">Problem 46.9</a>."
 },
 {
 "min": 74,
@@ -5773,11 +5790,11 @@
 ]
 },
 "lt-stab": {
-"minutes": 526,
-"core": 444,
+"minutes": 545,
+"core": 464,
 "sessions": [
 {
-"min": 69,
+"min": 62,
 "do": [
 "lt-stab-def-dr1",
 "lt-stab-def-dr2",
@@ -5787,120 +5804,120 @@
 "lt-stab-def-dr6",
 "lt-stab-def-dr7",
 "lt-stab-bk-ex1",
-"lt-stab-p1",
-"lt-stab-p2"
+"lt-stab-p1"
 ],
 "read": [
 "lt-stab-o",
 "lt-stab-def"
 ],
-"text": "Read <a class=\"ref\" href=\"#lt-stab-o\">The objects of this module: algorithms as maps, exchangeable samples, nonexpansive maps</a> and <a class=\"ref\" href=\"#lt-stab-def\">Uniform stability</a>. Practice: <a class=\"ref\" href=\"#lt-stab-def-dr1\">Drills 44.1</a> to <a class=\"ref\" href=\"#lt-stab-def-dr7\">44.7</a>. Then <a class=\"ref\" href=\"#lt-stab-bk-ex1\">Example 44.14</a> and Problems <a class=\"ref\" href=\"#lt-stab-p1\">44.1</a> and <a class=\"ref\" href=\"#lt-stab-p2\">44.2</a>."
+"text": "Read <a class=\"ref\" href=\"#lt-stab-o\">The objects of this module: algorithms as maps, exchangeable samples, nonexpansive maps</a> and <a class=\"ref\" href=\"#lt-stab-def\">Uniform stability</a>. Practice: <a class=\"ref\" href=\"#lt-stab-def-dr1\">Drills 44.1</a> to <a class=\"ref\" href=\"#lt-stab-def-dr7\">44.7</a>. Then <a class=\"ref\" href=\"#lt-stab-bk-ex1\">Example 44.14</a> and <a class=\"ref\" href=\"#lt-stab-p1\">Problem 44.1</a>."
 },
 {
-"min": 68,
+"min": 67,
 "do": [
+"lt-stab-p2",
 "lt-stab-bk-p2",
-"lt-stab-bk-p1",
+"lt-stab-bk-p1"
+],
+"read": [
+"lt-stab-erm"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-gen\">Theorem 44.3</a> (Stability implies generalization) from memory. Read <a class=\"ref\" href=\"#lt-stab-erm\">Regularization makes empirical risk minimization stable</a>. Solve Problems <a class=\"ref\" href=\"#lt-stab-p2\">44.2</a>, <a class=\"ref\" href=\"#lt-stab-bk-p2\">44.14</a> and <a class=\"ref\" href=\"#lt-stab-bk-p1\">44.13</a>."
+},
+{
+"min": 65,
+"do": [
 "lt-stab-erm-dr1",
 "lt-stab-erm-dr2",
 "lt-stab-erm-dr3",
 "lt-stab-erm-dr4",
 "lt-stab-erm-dr5",
 "lt-stab-erm-dr6",
-"lt-stab-erm-dr7"
-],
-"read": [
-"lt-stab-erm"
-],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-gen\">Theorem 44.3</a> (Stability implies generalization) from memory. Read <a class=\"ref\" href=\"#lt-stab-erm\">Regularization makes empirical risk minimization stable</a>. Practice: <a class=\"ref\" href=\"#lt-stab-erm-dr1\">Drills 44.8</a> to <a class=\"ref\" href=\"#lt-stab-erm-dr7\">44.14</a>. Then Problems <a class=\"ref\" href=\"#lt-stab-bk-p2\">44.14</a> and <a class=\"ref\" href=\"#lt-stab-bk-p1\">44.13</a>."
-},
-{
-"min": 65,
-"do": [
+"lt-stab-erm-dr7",
 "lt-stab-p3",
-"lt-stab-p8"
+"lt-stab-p4"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-erm\">Theorem 44.4</a> (Regularized ERM is stable) from memory. Solve Problems <a class=\"ref\" href=\"#lt-stab-p3\">44.3</a> and <a class=\"ref\" href=\"#lt-stab-p8\">44.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-erm\">Theorem 44.4</a> (Regularized ERM is stable) from memory. Practice: <a class=\"ref\" href=\"#lt-stab-erm-dr1\">Drills 44.8</a> to <a class=\"ref\" href=\"#lt-stab-erm-dr7\">44.14</a>. Then Problems <a class=\"ref\" href=\"#lt-stab-p3\">44.3</a> and <a class=\"ref\" href=\"#lt-stab-p4\">44.4</a>."
 },
 {
-"min": 69,
+"min": 67,
 "do": [
-"lt-stab-p4",
+"lt-stab-p8",
 "lt-stab-step-dr1",
 "lt-stab-step-dr2",
 "lt-stab-step-dr3",
 "lt-stab-step-dr4",
 "lt-stab-step-dr5",
 "lt-stab-step-dr6",
-"lt-stab-step-dr7",
-"lt-stab-p5"
+"lt-stab-step-dr7"
 ],
 "read": [
 "lt-stab-step"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-cor-excess\">Corollary 44.6</a> (Excess risk of regularized ERM) from memory. Read <a class=\"ref\" href=\"#lt-stab-step\">Gradient steps do not expand distances</a>. Practice: <a class=\"ref\" href=\"#lt-stab-step-dr1\">Drills 44.15</a> to <a class=\"ref\" href=\"#lt-stab-step-dr7\">44.21</a>. Then Problems <a class=\"ref\" href=\"#lt-stab-p4\">44.4</a> and <a class=\"ref\" href=\"#lt-stab-p5\">44.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-cor-excess\">Corollary 44.6</a> (Excess risk of regularized ERM) from memory. Read <a class=\"ref\" href=\"#lt-stab-step\">Gradient steps do not expand distances</a>. Practice: <a class=\"ref\" href=\"#lt-stab-step-dr1\">Drills 44.15</a> to <a class=\"ref\" href=\"#lt-stab-step-dr7\">44.21</a>. Then <a class=\"ref\" href=\"#lt-stab-p8\">Problem 44.8</a>."
 },
 {
-"min": 61,
+"min": 64,
 "do": [
+"lt-stab-p5",
 "lt-stab-sgd-dr1",
 "lt-stab-sgd-dr2",
 "lt-stab-sgd-dr3",
 "lt-stab-sgd-dr4",
 "lt-stab-sgd-dr5",
 "lt-stab-sgd-dr6",
-"lt-stab-sgd-dr7",
-"lt-stab-p7"
+"lt-stab-sgd-dr7"
 ],
 "read": [
 "lt-stab-sgd"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-lem-step\">Lemma 44.8</a> (Gradient steps and distances) from memory. Read <a class=\"ref\" href=\"#lt-stab-sgd\">Stability of stochastic gradient descent</a>. Practice: <a class=\"ref\" href=\"#lt-stab-sgd-dr1\">Drills 44.22</a> to <a class=\"ref\" href=\"#lt-stab-sgd-dr7\">44.28</a>. Then <a class=\"ref\" href=\"#lt-stab-p7\">Problem 44.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-lem-step\">Lemma 44.8</a> (Gradient steps and distances) from memory. Read <a class=\"ref\" href=\"#lt-stab-sgd\">Stability of stochastic gradient descent</a>. Practice: <a class=\"ref\" href=\"#lt-stab-sgd-dr1\">Drills 44.22</a> to <a class=\"ref\" href=\"#lt-stab-sgd-dr7\">44.28</a>. Then <a class=\"ref\" href=\"#lt-stab-p5\">Problem 44.5</a>."
 },
 {
-"min": 65,
+"min": 73,
 "do": [
-"lt-stab-p9",
+"lt-stab-p7",
+"lt-stab-p9"
+],
+"read": [
+"lt-stab-early"
+],
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-nonconvex\">Theorem 44.10</a> (Stability of SGD, nonconvex case) from memory. Read <a class=\"ref\" href=\"#lt-stab-early\">Early stopping as regularization</a>. Solve Problems <a class=\"ref\" href=\"#lt-stab-p7\">44.7</a> and <a class=\"ref\" href=\"#lt-stab-p9\">44.9</a>."
+},
+{
+"min": 73,
+"do": [
 "lt-stab-early-dr1",
 "lt-stab-early-dr2",
 "lt-stab-early-dr3",
 "lt-stab-early-dr4",
 "lt-stab-early-dr5",
 "lt-stab-early-dr6",
-"lt-stab-early-dr7"
-],
-"read": [
-"lt-stab-early"
-],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-nonconvex\">Theorem 44.10</a> (Stability of SGD, nonconvex case) from memory. Read <a class=\"ref\" href=\"#lt-stab-early\">Early stopping as regularization</a>. Practice: <a class=\"ref\" href=\"#lt-stab-early-dr1\">Drills 44.29</a> to <a class=\"ref\" href=\"#lt-stab-early-dr7\">44.35</a>. Then <a class=\"ref\" href=\"#lt-stab-p9\">Problem 44.9</a>."
-},
-{
-"min": 61,
-"do": [
+"lt-stab-early-dr7",
 "lt-stab-p6",
 "lt-stab-loo-dr1",
 "lt-stab-loo-dr2",
 "lt-stab-loo-dr3",
-"lt-stab-loo-dr4",
-"lt-stab-loo-dr5",
-"lt-stab-loo-dr6",
-"lt-stab-loo-dr7"
+"lt-stab-loo-dr4"
 ],
 "read": [
 "lt-stab-loo"
 ],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-early\">Theorem 44.11</a> (Optimization error against stability) from memory. Read <a class=\"ref\" href=\"#lt-stab-loo\">Leave-one-out error</a>. Practice: <a class=\"ref\" href=\"#lt-stab-loo-dr1\">Drills 44.36</a> to <a class=\"ref\" href=\"#lt-stab-loo-dr7\">44.42</a>. Then <a class=\"ref\" href=\"#lt-stab-p6\">Problem 44.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-early\">Theorem 44.11</a> (Optimization error against stability) from memory. Read <a class=\"ref\" href=\"#lt-stab-loo\">Leave-one-out error</a>. Practice: <a class=\"ref\" href=\"#lt-stab-early-dr1\">Drills 44.29</a> to <a class=\"ref\" href=\"#lt-stab-loo-dr4\">44.39</a>. Then <a class=\"ref\" href=\"#lt-stab-p6\">Problem 44.6</a>."
 },
 {
-"min": 68,
+"min": 74,
 "do": [
+"lt-stab-loo-dr5",
+"lt-stab-loo-dr6",
+"lt-stab-loo-dr7",
 "lt-stab-c1",
 "lt-stab-c2",
 "lt-stab-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-loo\">Theorem 44.12</a> (Leave-one-out is almost unbiased) from memory. Solve Problems <a class=\"ref\" href=\"#lt-stab-c1\">44.10</a>, <a class=\"ref\" href=\"#lt-stab-c2\">44.11</a> and <a class=\"ref\" href=\"#lt-stab-c3\">44.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#lt-stab-thm-loo\">Theorem 44.12</a> (Leave-one-out is almost unbiased) from memory. Practice: <a class=\"ref\" href=\"#lt-stab-loo-dr5\">Drills 44.40</a> to <a class=\"ref\" href=\"#lt-stab-loo-dr7\">44.42</a>. Then Problems <a class=\"ref\" href=\"#lt-stab-c1\">44.10</a>, <a class=\"ref\" href=\"#lt-stab-c2\">44.11</a> and <a class=\"ref\" href=\"#lt-stab-c3\">44.12</a>."
 }
 ]
 },
@@ -7570,11 +7587,11 @@
 ]
 },
 "mcon": {
-"minutes": 510,
-"core": 379,
+"minutes": 531,
+"core": 399,
 "sessions": [
 {
-"min": 67,
+"min": 62,
 "do": [
 "mcon-lt-dr1",
 "mcon-lt-dr2",
@@ -7584,84 +7601,91 @@
 "mcon-lt-dr6",
 "mcon-lt-dr7",
 "mcon-rad-dr1",
-"mcon-rad-dr2",
-"mcon-rad-dr3",
-"mcon-rad-dr4",
-"mcon-rad-dr5",
-"mcon-rad-dr6",
-"mcon-rad-dr7"
+"mcon-rad-dr2"
 ],
 "read": [
 "mcon-o",
 "mcon-lt",
 "mcon-rad"
 ],
-"text": "Read <a class=\"ref\" href=\"#mcon-o\">The objects of this module: expectations and generating functions of random matrices</a>, <a class=\"ref\" href=\"#mcon-lt\">The matrix Laplace transform method</a> and <a class=\"ref\" href=\"#mcon-rad\">Matrix Rademacher and Gaussian series</a>. Practice: <a class=\"ref\" href=\"#mcon-lt-dr1\">Drills 39.1</a> to <a class=\"ref\" href=\"#mcon-rad-dr7\">39.14</a>."
+"text": "Read <a class=\"ref\" href=\"#mcon-o\">The objects of this module: expectations and generating functions of random matrices</a>, <a class=\"ref\" href=\"#mcon-lt\">The matrix Laplace transform method</a> and <a class=\"ref\" href=\"#mcon-rad\">Matrix Rademacher and Gaussian series</a>. Practice: <a class=\"ref\" href=\"#mcon-lt-dr1\">Drills 39.1</a> to <a class=\"ref\" href=\"#mcon-rad-dr2\">39.9</a>."
 },
 {
-"min": 81,
+"min": 60,
 "do": [
-"mcon-bk-p4",
-"mcon-p6",
-"mcon-bern-dr1",
-"mcon-bern-dr2"
+"mcon-rad-dr3",
+"mcon-rad-dr4",
+"mcon-rad-dr5",
+"mcon-rad-dr6",
+"mcon-rad-dr7",
+"mcon-p4",
+"mcon-bk-p4"
 ],
-"read": [
-"mcon-bern"
-],
-"text": "Recall <a class=\"ref\" href=\"#mcon-thm-rad\">Theorem 39.3</a> (Matrix Rademacher series) from memory. Read <a class=\"ref\" href=\"#mcon-bern\">The matrix Bernstein inequality</a>. Practice: <a class=\"ref\" href=\"#mcon-bern-dr1\">Drills 39.15</a> to <a class=\"ref\" href=\"#mcon-bern-dr2\">39.16</a>. Then Problems <a class=\"ref\" href=\"#mcon-bk-p4\">39.14</a> and <a class=\"ref\" href=\"#mcon-p6\">39.6</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#mcon-thm-rad\">Theorem 39.3</a> (Matrix Rademacher series) from memory. Practice: <a class=\"ref\" href=\"#mcon-rad-dr3\">Drills 39.10</a> to <a class=\"ref\" href=\"#mcon-rad-dr7\">39.14</a>. Then Problems <a class=\"ref\" href=\"#mcon-p4\">39.4</a> and <a class=\"ref\" href=\"#mcon-bk-p4\">39.14</a>."
 },
 {
 "min": 74,
 "do": [
+"mcon-p6",
+"mcon-bern-dr1",
+"mcon-bern-dr2",
 "mcon-bern-dr3",
 "mcon-bern-dr4",
 "mcon-bern-dr5",
 "mcon-bern-dr6",
-"mcon-bern-dr7",
-"mcon-bk-ex1",
-"mcon-p1",
-"mcon-p2",
-"mcon-p3"
+"mcon-bern-dr7"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#mcon-thm-bern\">Theorem 39.6</a> (Matrix Bernstein inequality) from memory. Practice: <a class=\"ref\" href=\"#mcon-bern-dr3\">Drills 39.17</a> to <a class=\"ref\" href=\"#mcon-bern-dr7\">39.21</a>. Then <a class=\"ref\" href=\"#mcon-bk-ex1\">Example 39.10</a> and Problems <a class=\"ref\" href=\"#mcon-p1\">39.1</a>, <a class=\"ref\" href=\"#mcon-p2\">39.2</a> and <a class=\"ref\" href=\"#mcon-p3\">39.3</a>."
+"read": [
+"mcon-bern"
+],
+"text": "Recall <a class=\"ref\" href=\"#mcon-thm-subadd\">Theorem 39.2</a> (Subadditivity of matrix cumulant generating functions) from memory. Read <a class=\"ref\" href=\"#mcon-bern\">The matrix Bernstein inequality</a>. Practice: <a class=\"ref\" href=\"#mcon-bern-dr1\">Drills 39.15</a> to <a class=\"ref\" href=\"#mcon-bern-dr7\">39.21</a>. Then <a class=\"ref\" href=\"#mcon-p6\">Problem 39.6</a>."
 },
 {
-"min": 72,
+"min": 74,
 "do": [
-"mcon-p4",
-"mcon-bk-p3",
+"mcon-bk-ex1",
+"mcon-p2",
+"mcon-p3",
+"mcon-bk-p3"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#mcon-thm-bern\">Theorem 39.6</a> (Matrix Bernstein inequality) from memory. Solve <a class=\"ref\" href=\"#mcon-bk-ex1\">Example 39.10</a> and Problems <a class=\"ref\" href=\"#mcon-p2\">39.2</a>, <a class=\"ref\" href=\"#mcon-p3\">39.3</a> and <a class=\"ref\" href=\"#mcon-bk-p3\">39.13</a>."
+},
+{
+"min": 63,
+"do": [
 "mcon-apps-dr1",
 "mcon-apps-dr2",
 "mcon-apps-dr3",
 "mcon-apps-dr4",
 "mcon-apps-dr5",
 "mcon-apps-dr6",
-"mcon-apps-dr7"
+"mcon-apps-dr7",
+"mcon-bk-p1"
 ],
 "read": [
 "mcon-apps"
 ],
-"text": "Recall <a class=\"ref\" href=\"#mcon-thm-subadd\">Theorem 39.2</a> (Subadditivity of matrix cumulant generating functions) from memory. Read <a class=\"ref\" href=\"#mcon-apps\">Applications: sampling and covariance estimation</a>. Practice: <a class=\"ref\" href=\"#mcon-apps-dr1\">Drills 39.22</a> to <a class=\"ref\" href=\"#mcon-apps-dr7\">39.28</a>. Then Problems <a class=\"ref\" href=\"#mcon-p4\">39.4</a> and <a class=\"ref\" href=\"#mcon-bk-p3\">39.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#mcon-thm-lt\">Theorem 39.1</a> (Laplace transform bounds for the largest eigenvalue) from memory. Read <a class=\"ref\" href=\"#mcon-apps\">Applications: sampling and covariance estimation</a>. Practice: <a class=\"ref\" href=\"#mcon-apps-dr1\">Drills 39.22</a> to <a class=\"ref\" href=\"#mcon-apps-dr7\">39.28</a>. Then <a class=\"ref\" href=\"#mcon-bk-p1\">Problem 39.11</a>."
 },
 {
-"min": 73,
+"min": 65,
 "do": [
-"mcon-bk-p1",
+"mcon-p5",
 "mcon-p7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#mcon-thm-cov\">Theorem 39.8</a> (Sample covariance of bounded vectors) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-bk-p1\">39.11</a> and <a class=\"ref\" href=\"#mcon-p7\">39.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#mcon-thm-cov\">Theorem 39.8</a> (Sample covariance of bounded vectors) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-p5\">39.5</a> and <a class=\"ref\" href=\"#mcon-p7\">39.7</a>."
 },
 {
-"min": 73,
+"min": 63,
 "do": [
-"mcon-bk-p2",
-"mcon-p5"
+"mcon-p1",
+"mcon-bk-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#mcon-thm-lt\">Theorem 39.1</a> (Laplace transform bounds for the largest eigenvalue) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-bk-p2\">39.12</a> and <a class=\"ref\" href=\"#mcon-p5\">39.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#mcon-cor-rect\">Corollary 39.7</a> (Rectangular matrices via the Hermitian dilation) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-p1\">39.1</a> and <a class=\"ref\" href=\"#mcon-bk-p2\">39.12</a>."
 },
 {
 "min": 70,
@@ -7671,7 +7695,7 @@
 "mcon-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#mcon-cor-rect\">Corollary 39.7</a> (Rectangular matrices via the Hermitian dilation) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-c1\">39.8</a>, <a class=\"ref\" href=\"#mcon-c2\">39.9</a> and <a class=\"ref\" href=\"#mcon-c3\">39.10</a>."
+"text": "Recall <a class=\"ref\" href=\"#mcon-lem-mgf\">Lemma 39.5</a> (A matrix Bernstein bound on the cumulant generating function) from memory. Solve Problems <a class=\"ref\" href=\"#mcon-c1\">39.8</a>, <a class=\"ref\" href=\"#mcon-c2\">39.9</a> and <a class=\"ref\" href=\"#mcon-c3\">39.10</a>."
 }
 ]
 },
@@ -8150,11 +8174,11 @@
 ]
 },
 "rmat": {
-"minutes": 610,
-"core": 527,
+"minutes": 625,
+"core": 542,
 "sessions": [
 {
-"min": 66,
+"min": 69,
 "do": [
 "rmat-bk-p1",
 "rmat-norm-dr1",
@@ -8172,7 +8196,7 @@
 "text": "Read <a class=\"ref\" href=\"#rmat-o\">The objects of this module: random matrices, the largest singular value as a supremum, volumes</a> and <a class=\"ref\" href=\"#rmat-norm\">The norm of a random vector</a>. Practice: <a class=\"ref\" href=\"#rmat-norm-dr1\">Drills 35.1</a> to <a class=\"ref\" href=\"#rmat-norm-dr7\">35.7</a>. Then <a class=\"ref\" href=\"#rmat-bk-p1\">Problem 35.12</a>."
 },
 {
-"min": 65,
+"min": 68,
 "do": [
 "rmat-bk-ex1",
 "rmat-p1",
@@ -8192,7 +8216,7 @@
 "text": "Recall <a class=\"ref\" href=\"#rmat-thm-shell\">Theorem 35.2</a> (Gaussian vectors live on a thin shell) from memory. Read <a class=\"ref\" href=\"#rmat-jl\">The Johnson-Lindenstrauss lemma</a>. Practice: <a class=\"ref\" href=\"#rmat-jl-dr1\">Drills 35.8</a> to <a class=\"ref\" href=\"#rmat-jl-dr7\">35.14</a>. Then <a class=\"ref\" href=\"#rmat-bk-ex1\">Example 35.13</a> and Problems <a class=\"ref\" href=\"#rmat-p1\">35.1</a>, <a class=\"ref\" href=\"#rmat-p2\">35.2</a> and <a class=\"ref\" href=\"#rmat-bk-p4\">35.15</a>."
 },
 {
-"min": 62,
+"min": 65,
 "do": [
 "rmat-p3",
 "rmat-bk-p2"
@@ -8230,7 +8254,7 @@
 "text": "Recall <a class=\"ref\" href=\"#rmat-lem-netnorm\">Lemma 35.7</a> (Norms through nets) from memory. Solve Problems <a class=\"ref\" href=\"#rmat-bk-p3\">35.14</a>, <a class=\"ref\" href=\"#rmat-bk-p7\">35.18</a> and <a class=\"ref\" href=\"#rmat-bk-p9\">35.20</a>."
 },
 {
-"min": 69,
+"min": 72,
 "do": [
 "rmat-cov-dr1",
 "rmat-cov-dr2",
@@ -8248,7 +8272,7 @@
 "text": "Recall <a class=\"ref\" href=\"#rmat-lem-cover\">Lemma 35.6</a> (Small nets exist) from memory. Read <a class=\"ref\" href=\"#rmat-cov\">Covariance estimation and singular values</a>. Practice: <a class=\"ref\" href=\"#rmat-cov-dr1\">Drills 35.22</a> to <a class=\"ref\" href=\"#rmat-cov-dr7\">35.28</a>. Then Problems <a class=\"ref\" href=\"#rmat-p6\">35.6</a> and <a class=\"ref\" href=\"#rmat-bk-p6\">35.17</a>."
 },
 {
-"min": 68,
+"min": 71,
 "do": [
 "rmat-sketch-dr1",
 "rmat-sketch-dr2",
@@ -8286,11 +8310,11 @@
 ]
 },
 "rmt-mp": {
-"minutes": 420,
-"core": 370,
+"minutes": 428,
+"core": 379,
 "sessions": [
 {
-"min": 62,
+"min": 65,
 "do": [
 "rmt-mp-res-dr1",
 "rmt-mp-res-dr2",
@@ -8308,58 +8332,58 @@
 "text": "Read <a class=\"ref\" href=\"#rmt-mp-o\">The objects of this module: the spectral distribution and its resolvent</a> and <a class=\"ref\" href=\"#rmt-mp-res\">The resolvent and its trace</a>. Practice: <a class=\"ref\" href=\"#rmt-mp-res-dr1\">Drills 37.1</a> to <a class=\"ref\" href=\"#rmt-mp-res-dr7\">37.7</a>. Then <a class=\"ref\" href=\"#rmt-mp-bk-ex1\">Example 37.7</a>."
 },
 {
-"min": 75,
+"min": 73,
 "do": [
 "rmt-mp-p-moments",
 "rmt-mp-p-sm",
 "rmt-mp-ridge-dr1",
 "rmt-mp-ridge-dr2",
-"rmt-mp-ridge-dr3",
-"rmt-mp-ridge-dr4",
-"rmt-mp-ridge-dr5"
+"rmt-mp-ridge-dr3"
 ],
 "read": [
 "rmt-mp-ridge"
 ],
-"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-eq\">Theorem 37.1</a> (Marchenko-Pastur) from memory. Read <a class=\"ref\" href=\"#rmt-mp-ridge\">Ridge regression in the proportional regime</a>. Practice: <a class=\"ref\" href=\"#rmt-mp-ridge-dr1\">Drills 37.8</a> to <a class=\"ref\" href=\"#rmt-mp-ridge-dr5\">37.12</a>. Then Problems <a class=\"ref\" href=\"#rmt-mp-p-moments\">37.2</a> and <a class=\"ref\" href=\"#rmt-mp-p-sm\">37.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-eq\">Theorem 37.1</a> (Marchenko-Pastur) from memory. Read <a class=\"ref\" href=\"#rmt-mp-ridge\">Ridge regression in the proportional regime</a>. Practice: <a class=\"ref\" href=\"#rmt-mp-ridge-dr1\">Drills 37.8</a> to <a class=\"ref\" href=\"#rmt-mp-ridge-dr3\">37.10</a>. Then Problems <a class=\"ref\" href=\"#rmt-mp-p-moments\">37.2</a> and <a class=\"ref\" href=\"#rmt-mp-p-sm\">37.3</a>."
 },
 {
-"min": 74,
+"min": 75,
 "do": [
+"rmt-mp-ridge-dr4",
+"rmt-mp-ridge-dr5",
 "rmt-mp-ridge-dr6",
 "rmt-mp-ridge-dr7",
 "rmt-mp-p-opt",
 "rmt-mp-spike-dr1",
 "rmt-mp-spike-dr2",
 "rmt-mp-spike-dr3",
-"rmt-mp-spike-dr4",
-"rmt-mp-spike-dr5",
-"rmt-mp-spike-dr6",
-"rmt-mp-spike-dr7"
+"rmt-mp-spike-dr4"
 ],
 "read": [
 "rmt-mp-spike"
 ],
-"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-ridge\">Theorem 37.3</a> (Exact ridge risk and the optimal penalty) from memory. Read <a class=\"ref\" href=\"#rmt-mp-spike\">When can PCA see a signal?</a>. Practice: <a class=\"ref\" href=\"#rmt-mp-ridge-dr6\">Drills 37.13</a> to <a class=\"ref\" href=\"#rmt-mp-spike-dr7\">37.21</a>. Then <a class=\"ref\" href=\"#rmt-mp-p-opt\">Problem 37.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-ridge\">Theorem 37.3</a> (Exact ridge risk and the optimal penalty) from memory. Read <a class=\"ref\" href=\"#rmt-mp-spike\">When can PCA see a signal?</a>. Practice: <a class=\"ref\" href=\"#rmt-mp-ridge-dr4\">Drills 37.11</a> to <a class=\"ref\" href=\"#rmt-mp-spike-dr4\">37.18</a>. Then <a class=\"ref\" href=\"#rmt-mp-p-opt\">Problem 37.4</a>."
+},
+{
+"min": 74,
+"do": [
+"rmt-mp-spike-dr5",
+"rmt-mp-spike-dr6",
+"rmt-mp-spike-dr7",
+"rmt-mp-p-edges",
+"rmt-mp-p-spike",
+"rmt-mp-bk-p1"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-bbp\">Theorem 37.6</a> (Phase transition for one spike) from memory. Practice: <a class=\"ref\" href=\"#rmt-mp-spike-dr5\">Drills 37.19</a> to <a class=\"ref\" href=\"#rmt-mp-spike-dr7\">37.21</a>. Then Problems <a class=\"ref\" href=\"#rmt-mp-p-edges\">37.1</a>, <a class=\"ref\" href=\"#rmt-mp-p-spike\">37.5</a> and <a class=\"ref\" href=\"#rmt-mp-bk-p1\">37.10</a>."
 },
 {
 "min": 73,
 "do": [
-"rmt-mp-bk-p1",
-"rmt-mp-p-gcv"
-],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#rmt-mp-thm-bbp\">Theorem 37.6</a> (Phase transition for one spike) from memory. Solve Problems <a class=\"ref\" href=\"#rmt-mp-bk-p1\">37.10</a> and <a class=\"ref\" href=\"#rmt-mp-p-gcv\">37.6</a>."
-},
-{
-"min": 68,
-"do": [
-"rmt-mp-p-edges",
-"rmt-mp-p-spike",
+"rmt-mp-p-gcv",
 "rmt-mp-bk-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#rmt-mp-cor-dd\">Corollary 37.4</a> (Double descent, and its cure) from memory. Solve Problems <a class=\"ref\" href=\"#rmt-mp-p-edges\">37.1</a>, <a class=\"ref\" href=\"#rmt-mp-p-spike\">37.5</a> and <a class=\"ref\" href=\"#rmt-mp-bk-p2\">37.11</a>."
+"text": "Recall <a class=\"ref\" href=\"#rmt-mp-cor-dd\">Corollary 37.4</a> (Double descent, and its cure) from memory. Solve Problems <a class=\"ref\" href=\"#rmt-mp-p-gcv\">37.6</a> and <a class=\"ref\" href=\"#rmt-mp-bk-p2\">37.11</a>."
 },
 {
 "min": 68,
