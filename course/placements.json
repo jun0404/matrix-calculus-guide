@@ -38,7 +38,7 @@
 "m0-colrow~ex1": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 1. What does a vector next to a matrix do?",
 "group": "01"
 },
 "m0-colrow~thm3": {
@@ -56,7 +56,7 @@
 "m0-colrow~ex2": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 1. What does a vector next to a matrix do?",
 "group": "01"
 },
 "m0-colrow-dr1": {
@@ -110,7 +110,7 @@
 "m0-colrow~ex3": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 2. Where do the columns and rows of a product come from?",
 "group": "01"
 },
 "m0-colrow~thm5": {
@@ -128,7 +128,7 @@
 "m0-colrow~ex4": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 2. Where do the columns and rows of a product come from?",
 "group": "01"
 },
 "m0-colrow~warn1": {
@@ -230,7 +230,7 @@
 "m0-colrow~ex5": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
 "group": "01"
 },
 "m0-product~prose1": {
@@ -248,7 +248,7 @@
 "m0-product~ex1": {
 "module": "tk-products",
 "module_label": "Module T1",
-"session": "Session 4. How do you read one entry of a long product?",
+"session": "Session 3. Can a product be taken apart into simple pieces?",
 "group": "01"
 },
 "m0-product-dr1": {
@@ -1035,7 +1035,7 @@
 "lsp-map~study1": {
 "module": "la-sym",
 "module_label": "Module L3",
-"session": "Session 4. Which subspace forces which eigenvalue?",
+"session": "Orientation. A map of the spectral modules",
 "group": "02"
 },
 "lsp-map-dr1": {
@@ -1137,13 +1137,13 @@
 "lsp-normal~ex2": {
 "module": "la-sym",
 "module_label": "Module L3",
-"session": "Session 4. Which subspace forces which eigenvalue?",
+"session": "Session 3. What does the spectral decomposition compute?",
 "group": "02"
 },
 "lsp-normal~ex3": {
 "module": "la-sym",
 "module_label": "Module L3",
-"session": "Session 4. Which subspace forces which eigenvalue?",
+"session": "Session 3. What does the spectral decomposition compute?",
 "group": "02"
 },
 "lsp-normal-dr5": {
@@ -1419,7 +1419,7 @@
 "lsp-eig~study1": {
 "module": "la-schur",
 "module_label": "Module L5",
-"session": "Session 4. Which matrices have an orthonormal basis of eigenvectors?",
+"session": "Session 3. Can every matrix be made triangular?",
 "group": "02"
 },
 "lsp-def-normal": {
@@ -1623,19 +1623,19 @@
 "lsp-svd~ex4": {
 "module": "la-svd",
 "module_label": "Module L6",
-"session": "Session 4. How large can the trace of a product be?",
+"session": "Session 3. Which matrix of lower rank is closest?",
 "group": "02"
 },
 "lsp-svd~ex5": {
 "module": "la-svd",
 "module_label": "Module L6",
-"session": "Session 4. How large can the trace of a product be?",
+"session": "Session 3. Which matrix of lower rank is closest?",
 "group": "02"
 },
 "lsp-svd~ex6": {
 "module": "la-svd",
 "module_label": "Module L6",
-"session": "Session 4. How large can the trace of a product be?",
+"session": "Session 3. Which matrix of lower rank is closest?",
 "group": "02"
 },
 "lsp-svd-dr8": {
@@ -1659,7 +1659,7 @@
 "lsp-svd~study1": {
 "module": "la-svd",
 "module_label": "Module L6",
-"session": "Session 4. How large can the trace of a product be?",
+"session": "Session 3. Which matrix of lower rank is closest?",
 "group": "02"
 },
 "lsp-trace~prose1": {
@@ -1798,6 +1798,540 @@
 "module": "la-svd",
 "module_label": "Module L6",
 "session": "Session 4. How large can the trace of a product be?",
+"group": "02"
+},
+"lsp-dk~prose1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 1. How do you measure the angle between two subspaces?",
+"group": "02"
+},
+"lsp-bk-p2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 1. How do you measure the angle between two subspaces?",
+"group": "02"
+},
+"lsp-bk-p1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 1. How do you measure the angle between two subspaces?",
+"group": "02"
+},
+"lsp-thm-dk": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-thm-dk~proof": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk~prose2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-cor-dk": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-cor-dk~proof": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-ex-dk": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk~rmk2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk~ex2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk~rmk1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-map-dr6": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr3": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr4": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr5": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr6": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk-dr7": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-p-dktight": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-dk~study1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 2. How far can noise turn an eigenvector?",
+"group": "02"
+},
+"lsp-maj~prose1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-def-maj": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj~prose2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-thm-schurmaj": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-thm-schurmaj~proof": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj~prose3": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj-dr1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj-dr2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj-dr3": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj-dr4": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-maj-dr7": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-p-maj": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 3. Which numbers can stand on the diagonal?",
+"group": "02"
+},
+"lsp-thm-concave": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-thm-concave~proof": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-ex-maj": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj~rmk2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj~ex2": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj~rmk1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj-dr5": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj-dr6": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-p-entropy": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-maj~study1": {
+"module": "la-pert",
+"module_label": "Module L7",
+"session": "Session 4. What does an average do to a sum of concave functions?",
+"group": "02"
+},
+"lsp-graph~prose1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-def-lap": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-thm-lap": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-thm-lap~proof": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph~ex2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph~rmk2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr3": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr4": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr5": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph-dr7": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 1. What does a Laplacian know about its graph?",
+"group": "02"
+},
+"lsp-graph~prose2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-thm-ratiocut": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-thm-ratiocut~proof": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-graph~prose3": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-ex-lap": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-graph~rmk1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-bk-ex1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-graph-dr6": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-p-path": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-p-complete": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-graph~study1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 2. Where should a graph be cut?",
+"group": "02"
+},
+"lsp-mc~prose1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-def-rev": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-mc~prose2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-mc-dr3": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-bk-p3": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-p-twostate": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 3. Where does a Markov chain settle?",
+"group": "02"
+},
+"lsp-thm-mix": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-thm-mix~proof": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-ex-mc": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~ex2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~rmk2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~rmk1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~rmk3": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr2": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr4": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr5": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr6": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc-dr7": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-p-cycle": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~study1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
+"group": "02"
+},
+"lsp-mc~take1": {
+"module": "la-graph",
+"module_label": "Module L8",
+"session": "Session 4. How fast does a chain forget its start?",
 "group": "02"
 },
 "thm-dct": {

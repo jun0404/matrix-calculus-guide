@@ -1,7 +1,22 @@
 # State of the revision and the exact next unit
 
-Branch `course-revision`, built on `main` at `c41a604`. Nothing here is published. Update this file at the end of
+Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull request 27 (`f13cf69`). Update this file at the end of
 every batch.
+
+## Batch of 2026-12-24, second part: Modules L7 and L8 (not published yet)
+
+| Unit | Where | Checks passed |
+|---|---|---|
+| Module L7, perturbation and majorization: principal angles, Davis-Kahan, majorization as averaging (Hardy, Littlewood, Polya), Schur and Horn, Jensen for finite sums, concave functions, Lidskii. 44 original items, 4 new problems, 2 figures | `course/lessons/la-pert.src.html` | build, preservation, formulas, render, site test, `tools/numcheck/l7.py`, 4 of 4 sessions in range |
+| Module L8, graphs and Markov chains: Laplacian as a Gram matrix, filling in missing labels, ratio cuts, stationary distributions (existence, uniqueness), detailed balance, spectral convergence. 45 original items, 4 new problems, 2 figures | `course/lessons/la-graph.src.html` | same, `tools/numcheck/l8.py`, 4 of 4 sessions in range |
+| Module 1 is now the spectral practice: Example 1.12, Drill 1.28, Problems 1.10, 1.13 to 1.15, 1.18, 1.20, 1.21, 1.23 to 1.25, 1.27 to 1.29, 1.33, with a table "which theorem answers which question" | `course/intros/lsp.src.html` | same |
+| The opening of Module 1 (`lsp-o-...`) moved into the two lessons. The items kept their addresses and got the labels L7.x and L8.x | `tools/course.py` registers such ids | label check |
+| Links to the sections of old Module 1 lead to the lessons | `SECTION` in `tools/arrange.py`, `course/fixes/intro.txt`, `lnm.txt`, `dl-linear.txt`, `sp-proc.txt` | label check |
+| Overview boxes (`ov.json`): the boxes of Module 1 and of the Toolkit described sections that had moved and were rewritten. The six section boxes of old Module 1 are now closing summaries ("Looking back") in L3, L5, L6, L7 and L8. The introduction now gives the counted number of memorize lists (386, it said 330) and says that most research statements are proved | `course/intros/overviews.json` | build fails if a text does not apply exactly once |
+
+All spectral sections of old Module 1 are placed. **Next unit:** group 02 continues with old Module 2 (norms, duality, conditioning) as
+timed sessions, then old Module 3 (semidefinite order, Schur complements). After that S1 (filtrations and martingales) from the opening
+and the proofs of Module 65, and session plans for M1 to M3 and M5 to M9.
 
 ## Batch of 2026-12-24: order of the whole course, openings from definitions, measure theory
 
@@ -42,7 +57,7 @@ Still open from this batch:
   term). That equation is quoted, not derived, and its use for residual rectifier networks beyond leading order is an extrapolation.
 - Final renumbering is not planned any more: numbers are names, the list gives the order.
 
-**Next unit:** Module L7 below, then S1 (filtrations and martingales) as a module of four sessions from the openings and proofs of Module 65.
+**Next unit:** see the batch above.
 
 ## Done and tested before
 
@@ -80,18 +95,8 @@ Drill 0.93 (backward rule of a layer), Drill 0.29 and the
 second part of Example 0.8 (expectation), and everything the brief assigns to group 03 (notation, shapes, cheat sheet,
 proofs, little-o, the workshop on gradients, Problems 0.1, 0.4 to 0.7, 0.10, 0.14). Problem 0.8 is in Module L2 (first visit).
 
-1. **Group 02, Module L7: perturbation of eigenvectors, majorization, graphs and Markov chains** (id `la-pert`). Old
-   Module 1 sections lsp-dk (Davis-Kahan, Theorem 1.27, Corollary 1.28, Example 1.29, Drills 1.48 to 1.54), lsp-maj
-   (Definition 1.30, Theorems 1.31, 1.32, Example 1.33, Drills 1.55 to 1.61), lsp-graph (Definition 1.34, Theorems 1.35,
-   1.36, Example 1.37, Drills 1.62 to 1.68) and lsp-mc (Definition 1.38, Theorem 1.39, Example 1.40, Drills 1.69 to 1.75,
-   key takeaways), map Drill 1.6, Problems 1.5, 1.6 and those of the remaining problems that fit. This is more than
-   one module of four sessions: plan two (perturbation and majorization, then graphs and Markov chains). Check the
-   Markov chain section for probability before placing it. L6 promises by name that Lidskii's theorem and
-   majorization come in the next spectral module.
-2. Then the practice of the spectral modules, which must contain Problems 1.10, 1.15, 1.23 and 1.27 (promised by
-   name in the plan notes of L3 and L6), the opening of old Module 1 (three prose units and the note on how to read
-   it), its cumulative problems and its book section, then old Modules 2 (norms, duality, conditioning) and 3 (semidefinite order, Schur
-   complements) in the order of the brief. Items of old Modules 1 and 2 that need probability (Example 1.12, Drill
+1. Done: Modules L7 and L8, and the spectral practice (Module 1). See the batch at the top.
+2. Now old Modules 2 (norms, duality, conditioning) and 3 (semidefinite order, Schur complements) in the order of the brief. Items of old Modules 1 and 2 that need probability (Example 1.12, Drill
    1.28, Problems 1.13, 1.21, 1.24, 1.25, the sections on norm balls and random matrices) or subgradients (lnm-sub)
    wait for groups 04, 05 and 07. M1 to M3 before any further use of M4. S1 to S3 before any further use of S4. Old
    Module 84 is rebuilt around R1 when group 10 is reached.

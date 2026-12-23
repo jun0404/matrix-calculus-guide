@@ -1,0 +1,10 @@
+<<<<
+building on the singular value decomposition of <a class="ref" href="#lsp">Module 1</a>
+====
+building on the singular value decomposition of <a class="ref" href="#la-svd">Module L6</a>
+>>>>
+<<<<
+are statements about singular values (<a class="ref" href="#lsp">Module 1</a>
+====
+are statements about singular values (<a class="ref" href="#la-svd">Module L6</a>
+>>>>

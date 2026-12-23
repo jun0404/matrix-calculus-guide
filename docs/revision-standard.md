@@ -11,7 +11,7 @@ What changed with the brief:
 - **Preservation.** Every original item keeps its full content. Items are moved, never summarized. A moved item
   keeps its id, so its old address, its solved mark and its memo page keep working.
 - **Structure.** A section is one study session of 60 to 75 minutes. A module is four sessions.
-- **Publication.** Left to the owner. All work is on the branch `course-revision`. Nothing is pushed to `main`.
+- **Publication.** Left to the owner. Work happens on the branch `course-revision`. The owner approved the first merge on 2026-12-24 (pull request 27).
 
 House style of the site, unchanged: no semicolons, en dashes or em dashes in prose. `\lt` and `\gt` inside formulas.
 New ids start with the id of their module.
@@ -24,13 +24,14 @@ the older numbers never move. Openings and new modules are written in the compac
 The study order is `course/order.json`.
 
 Added proofs are in `course/proofs/<module>.txt`, one block `:for <statement id> | label` each. A label that starts with `part:` marks a
-partial proof, and the badge on the site says so. A false statement is corrected in `course/fixes/<module>.txt` with the old and the new
-text, and recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`.
+partial proof, and the badge on the site says so. A false statement, or a pointer that is out of date, is
+corrected in `course/fixes/<module>.txt` with the old and the new text. False statements are recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`. The overview boxes
+(`ov.json`) are corrected in `course/intros/overviews.json`.
 
 ## How the revised course is built
 
 ```
-python3 tools/inventory.py --ref main     # course/inventory.json: every original unit, with fingerprints
+python3 tools/inventory.py --ref c41a604  # course/inventory.json: every original unit, with fingerprints
 python3 tools/course.py build             # builds course/lessons/*.src.html, moves units, registers modules
 python3 tools/preserve.py                 # every original unit must still be present (0 lost)
 python3 tools/labels.py                   # every printed label matches its target

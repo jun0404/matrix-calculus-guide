@@ -1,13 +1,27 @@
-<p class="lead">The spectral theorem and the singular value decomposition describe one matrix exactly. This module uses them for four questions about matrices that come from data. How far does an eigenvector move when the matrix is measured with noise? What do the eigenvalues say about the diagonal? How do the eigenvectors of a graph find its clusters? How fast does a Markov chain forget its starting point?</p>
+<p class="lead">The spectral modules proved their results one at a time. This module mixes them. It has the first uses in statistics, problems that combine two or three theorems, problems that also use earlier parts of the course, and one from a book. Use it as a review after Modules L3 to L8, and come back to the marked problems once you know expectation and covariance.</p>
 <div class="box goal"><div class="label">In this module</div>
 <ul>
-<li>Measure the angle between two subspaces and bound it by the Davis-Kahan theorem.</li>
-<li>Prove that majorization is averaging, that the diagonal is majorized by the spectrum, and that every majorized vector is a diagonal.</li>
-<li>Read connected components and cuts off a graph Laplacian.</li>
-<li>Bound the distance of a reversible Markov chain to its stationary distribution by its second eigenvalue.</li>
+<li>See why the variance of data along a direction is a Rayleigh quotient, the reason for principal component analysis.</li>
+<li>Choose the right tool among Weyl, Courant-Fischer, Davis-Kahan, Ky Fan and the singular value decomposition when a problem does not name it.</li>
+<li>Apply the theory to noisy covariance matrices, planted clusters, deep linear layers and correlated samples.</li>
 </ul>
 </div>
-<div class="box note"><div class="label">Note: what you need, and where the first sections are</div>
-<p><strong>From earlier modules.</strong> The spectral theorem, Rayleigh quotients and Weyl's inequality (<a class="ref" href="#la-sym">Module L3</a>), Schur's theorem (<a class="ref" href="#la-schur">Module L5</a>), the singular value decomposition and Ky Fan's principle (<a class="ref" href="#la-svd">Module L6</a>). These were the first six sections of this module. They keep their old numbers, so Theorem 1.9 is now found in Module L5. A list of all moved items is at the end of this page.</p>
-<p><strong>Conventions.</strong> Matrices are real. The eigenvalues of a symmetric matrix are listed in decreasing order, except for Laplacians, where the smallest comes first.</p>
+<div class="box note"><div class="label">Note: what you need</div>
+<p><strong>From earlier modules.</strong> <a class="ref" href="#la-sym">L3</a> (spectral theorem, Weyl, interlacing), <a class="ref" href="#la-svd">L6</a> (singular values, Ky Fan, trace inequalities), <a class="ref" href="#la-pert">L7</a> (Davis-Kahan, majorization) and <a class="ref" href="#la-graph">L8</a> (Laplacians, reversible chains).</p>
+<p><strong>For later.</strong> Example 1.12, Drill 1.28 and Problems 1.13, 1.18, 1.21 and 1.25 speak of random vectors, covariance matrices or expectations. The words are explained where they appear, and Part VII builds them from the start. A first pass can skip these items.</p>
+<p>This was the first module of the course. Its sections are now Modules L3 and L5 to L8. All items kept their old numbers and addresses, and a list of them is at the end of this page.</p>
 </div>
+<h4>Which theorem answers which question</h4>
+<div class="tablewrap"><table>
+<tr><th>Question</th><th>Tool</th></tr>
+<tr><td>How large or small can ⟦x^TAx⟧ be for unit ⟦x⟧?</td><td>Rayleigh quotients, <a class="ref" href="#lsp-thm-rayleigh">Theorem 1.11</a></td></tr>
+<tr><td>What is the ⟦k⟧-th eigenvalue without solving an equation?</td><td>Courant-Fischer, <a class="ref" href="#lsp-thm-cf">Theorem 1.13</a></td></tr>
+<tr><td>How far do eigenvalues move under noise ⟦E⟧?</td><td>At most ⟦\norm E_2⟧ each: Weyl, <a class="ref" href="#lsp-thm-weyl">Theorem 1.15</a>. All together: Lidskii, <a class="ref" href="#la-pert-thm-lidskii">Theorem L7.7</a></td></tr>
+<tr><td>How far do eigenvectors turn?</td><td>Noise over gap: Davis-Kahan, <a class="ref" href="#lsp-thm-dk">Theorem 1.27</a></td></tr>
+<tr><td>How much can ⟦k⟧ orthonormal directions capture?</td><td>The ⟦k⟧ largest eigenvalues: Ky Fan, <a class="ref" href="#lsp-thm-kyfan">Theorem 1.24</a></td></tr>
+<tr><td>How large is ⟦\tr(AB)⟧?</td><td>Fan's inequality, <a class="ref" href="#lsp-thm-fan">Theorem 1.25</a></td></tr>
+<tr><td>Which matrix of rank ⟦k⟧ is closest?</td><td>The truncated SVD, <a class="ref" href="#lsp-thm-ey">Theorem 1.22</a></td></tr>
+<tr><td>What do the eigenvalues say about the diagonal?</td><td>Majorization, <a class="ref" href="#lsp-thm-schurmaj">Theorem 1.31</a></td></tr>
+<tr><td>How many clusters, and where is the cut?</td><td>The Laplacian, <a class="ref" href="#lsp-thm-lap">Theorem 1.35</a> and <a class="ref" href="#lsp-thm-ratiocut">Theorem 1.36</a></td></tr>
+<tr><td>How fast does a reversible chain mix?</td><td>Its second eigenvalue, <a class="ref" href="#lsp-thm-mix">Theorem 1.39</a></td></tr>
+</table></div>

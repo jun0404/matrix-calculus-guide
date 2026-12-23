@@ -17,10 +17,10 @@
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>Does every matrix only stretch, in the right coordinates?</td><td>The opening of the section, Theorem 1.18, Example 1.19, Drills 1.33 to 1.37, 1.5, Problem 1.4</td><td>63 minutes</td></tr>
 <tr><td>2</td><td>What does the SVD say about a matrix?</td><td>Theorem 1.20, the symmetric case, the quick check, Example 1.21, Drills 1.38, 1.39, Problem 1.11</td><td>66 minutes</td></tr>
-<tr><td>3</td><td>Which matrix of lower rank is closest?</td><td>Theorem 1.22, the insight, Example 1.23, master idea 4 at work, three checks with numbers, Drills 1.40, 1.2, Problem 1.12, the study notes</td><td>69 minutes</td></tr>
+<tr><td>3</td><td>Which matrix of lower rank is closest?</td><td>Theorem 1.22, the insight, Example 1.23, master idea 4 at work, three checks with numbers, Drills 1.40, 1.2, Problem 1.12, the study notes</td><td>70 minutes</td></tr>
 <tr><td>4</td><td>How large can the trace of a product be?</td><td>The section on trace inequalities: Theorems 1.24, 1.25, Corollary 1.26 with the text between them, the quick check, master idea 3 at work, two checks with numbers, Drills 1.41 to 1.47, the study notes, Problem 1.9</td><td>73 minutes</td></tr>
 </table></div>
-<p><strong>What waits.</strong> The remaining sections of Module 1, on perturbation of eigenvectors, majorization, graphs and Markov chains, come in the next spectral module. Problems 1.10, 1.15, 1.23 and 1.27 come in the practice of the spectral modules. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+<p><strong>What waits.</strong> The remaining sections of old Module 1, on perturbation of eigenvectors and majorization, are in <a class="ref" href="#la-pert">Module L7</a>, those on graphs and Markov chains in <a class="ref" href="#la-graph">Module L8</a>. Problems 1.10, 1.15, 1.23 and 1.27 are in the spectral practice, <a class="ref" href="#lsp">Module 1</a>. The times are editorial estimates from the length and kind of each item, not measurements.</p>
 </div>
 
 @@block i=la-svd-s1
@@ -132,7 +132,7 @@
 @@block i=la-svd-s3
 @@title Session 3. Which matrix of lower rank is closest?
 <h3 id="la-svd-s3">Session 3. Which matrix of lower rank is closest?</h3>
-<p class="uses">Session plan, 69 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 17, practice 33, correction 5.</p>
+<p class="uses">Session plan, 70 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 17, practice 34, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State Theorem 1.20 and the Courant-Fischer theorem 1.13. Why do a subspace of dimension ⟦n-k⟧ and a subspace of dimension ⟦k+1⟧ of ⟦\R^n⟧ share a vector other than 0?</p>
 <p><strong>A question to answer first.</strong> The layer ⟦W=\begin{pmatrix}3&1&2\\1&3&2\end{pmatrix}⟧ is to be replaced by a matrix of rank one, a column times a row, as close to ⟦W⟧ as possible. Guess the best choice. Will it keep the large entries 3?</p>
 <p>It will not. The best matrix of rank one is ⟦\begin{pmatrix}2&2&2\\2&2&2\end{pmatrix}⟧, computed in Example 1.23 below. It averages the pattern of ⟦W⟧ instead of copying its largest entries, and it is the truncated SVD. Eckart-Young-Mirsky proves that no matrix of the same rank does better, in either norm.</p>
@@ -162,6 +162,10 @@
 <p>(c) ⟦\det A_\varepsilon=\varepsilon⟧ and the distance is ⟦\varepsilon⟧. ⟦\det B_\varepsilon=\varepsilon^2⟧, much smaller, but the distance is also ⟦\varepsilon⟧. The determinant multiplies all singular values, so it mixes the size of the matrix into the answer. Only ⟦\sigma_n⟧, or the ratio ⟦\sigma_n/\sigma_1⟧ for a matrix of any size, measures how close a matrix is to having no inverse, as Problem L4.8 warned.</p>
 </div></details>
 </div>
+<div class="box note ovw"><div class="label">Looking back: the last three sessions in one paragraph</div>
+<p>Theorem 1.18 constructs the decomposition ⟦A=U\Sigma V^T⟧ of any real matrix by applying the spectral theorem to ⟦A^TA⟧. Theorem 1.20 lists what the decomposition gives: rank, range, null space, norms and the pseudoinverse. Theorem 1.22 (Eckart-Young-Mirsky) states that <b class="k">keeping the ⟦k⟧ largest singular values gives the best approximation of rank ⟦k⟧.</b></p>
+<p>The examples computed a decomposition by hand, obtained principal components from a data matrix, and compressed a weight matrix. One symmetric matrix built from ⟦A⟧ transfers results about eigenvalues to singular values.</p>
+</div>
 {{UNIT:lsp-svd~study1}}
 
 @@block i=la-svd-s4
@@ -182,7 +186,7 @@
 {{UNIT:lsp-trace~rmk1}}
 {{UNIT:lsp-trace~ex1}}
 {{UNIT:lsp-trace~ex2}}
-<p>The second check names Lidskii's theorem and majorization, which the next spectral module proves.</p>
+<p>The second check names Lidskii's theorem and majorization, which <a class="ref" href="#la-pert">Module L7</a> proves.</p>
 <p><strong>Positive semidefinite matrices.</strong> A symmetric matrix whose eigenvalues are all at least 0 is called <strong>positive semidefinite</strong>, written ⟦B\succeq0⟧. Gram matrices ⟦X^TX⟧ are examples (Problem L4.15). The modules on semidefinite matrices study them in depth. Two drills below need one consequence of Fan's inequality: if ⟦B\succeq0⟧, then ⟦\tr(AB)\le\sum_i\lambda_i(A)\lambda_i(B)\le\lambda_{\max}(A)\sum_i\lambda_i(B)=\lambda_{\max}(A)\tr B⟧, because every ⟦\lambda_i(B)\ge0⟧.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> For ⟦A=\diag(5,3,1)⟧, what is the largest value of ⟦\tr(V^TAV)⟧ over ⟦V\in\R^{3\times2}⟧ with orthonormal columns, and what is the smallest?</p>
 <details class="ans"><summary>Answer</summary><div><p>The largest is ⟦5+3=8⟧ by Ky Fan. The smallest is ⟦3+1=4⟧, by Ky Fan applied to ⟦-A⟧, whose top two eigenvalues are ⟦-1⟧ and ⟦-3⟧.</p></div></details></div>

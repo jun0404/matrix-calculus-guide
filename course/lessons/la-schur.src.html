@@ -17,7 +17,7 @@
 <tr><th>Session</th><th>Question</th><th>Original items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>Which numbers make every polynomial factor?</td><td>None. All items are new.</td><td>63 minutes</td></tr>
 <tr><td>2</td><td>What becomes of eigenvalues, lengths and angles over the complex numbers?</td><td>Definition 1.1, Example 1.2, Theorem 1.3, Drills 1.9, 1.10, 1.11, 1.12, 1.14, 1.16, 1.8</td><td>63 minutes</td></tr>
-<tr><td>3</td><td>Can every matrix be made triangular?</td><td>Theorem 1.4, Example 1.5, Corollary 1.6, Example 1.7, the quick check, Drills 1.13, 1.15, the study notes</td><td>65 minutes</td></tr>
+<tr><td>3</td><td>Can every matrix be made triangular?</td><td>Theorem 1.4, Example 1.5, Corollary 1.6, Example 1.7, the quick check, Drills 1.13, 1.15, the study notes</td><td>66 minutes</td></tr>
 <tr><td>4</td><td>Which matrices have an orthonormal basis of eigenvectors?</td><td>Definition 1.8, Theorem 1.9, the quick check, Drills 1.18, 1.22, the study notes, Problems 1.1, 1.8</td><td>71 minutes</td></tr>
 </table></div>
 <p><strong>A correction.</strong> The study notes of the section on triangular forms showed two asterisks around a phrase instead of bold type. The asterisks are replaced by bold type, and nothing else changes. The change is recorded in the list of corrections.</p>
@@ -211,7 +211,7 @@
 @@block i=la-schur-s3
 @@title Session 3. Can every matrix be made triangular?
 <h3 id="la-schur-s3">Session 3. Can every matrix be made triangular?</h3>
-<p class="uses">Session plan, 65 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 12, practice 34, correction 5.</p>
+<p class="uses">Session plan, 66 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 12, practice 35, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State Theorem 1.3 and part 5 of Lemma L5.7. Why does every complex square matrix have at least one eigenvalue? Then recall how the proof of Theorem L3.5 split off one eigenvector at a time.</p>
 <p><strong>A question to answer first.</strong> The matrix ⟦A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}⟧ has the single eigenvalue 2, and its eigenvectors are the multiples of ⟦(1,-1)⟧. Can a change to an orthonormal basis make ⟦A⟧ diagonal? Can it make ⟦A⟧ triangular?</p>
 <p>Diagonal is impossible: the diagonal would be ⟦\diag(2,2)=2I⟧, and ⟦U^*AU=2I⟧ gives ⟦A=U(2I)U^*=2I⟧, which is false. Triangular is possible, and Example 1.5 does it. The proof of Theorem L3.5 split off one eigenvector and continued on its orthogonal complement. For a matrix that is not symmetric the complement is not mapped into itself, so entries remain in the first row: the result is triangular instead of diagonal. That is Schur's theorem.</p>
@@ -260,6 +260,10 @@
 <p>(c) ⟦x_1=We_2=(10,\tfrac12)⟧ and ⟦x_2=(10,\tfrac14)⟧, of length about ⟦10.01⟧ and ⟦10.003⟧, ten times the start. Both eigenvalues are ⟦\tfrac12⟧, which predicts that lengths shrink by half in each step. They do in the long run, by (b), but only after a large transient growth.</p>
 <p><strong>Where this returns.</strong> Eigenvalues describe long horizons. When the eigenvectors are far from orthogonal, as here, a matrix can amplify for a while. Normal matrices, the subject of Session 4, cannot: for them ⟦\norm{W^kx}\le(\max_i|\lambda_i|)^k\norm x⟧ (Problem L5.10).</p>
 </div></details>
+</div>
+<div class="box note ovw"><div class="label">Looking back: the session in one paragraph</div>
+<p>Eigenvalues are the roots of the characteristic polynomial, and similar matrices have the same eigenvalues (Session 2). Schur's theorem adds the main fact: <b class="k">every square matrix is unitarily similar to an upper triangular matrix whose diagonal holds the eigenvalues.</b> Corollary 1.6 follows. The trace is the sum of the eigenvalues, the determinant is their product, and a polynomial of the matrix has the corresponding polynomial values as eigenvalues.</p>
+<p>Schur's theorem is the result to retain. It holds for every square matrix, including those that cannot be diagonalized, and the next session derives the spectral theorem for normal matrices from it.</p>
 </div>
 {{UNIT:lsp-eig~study1}}
 

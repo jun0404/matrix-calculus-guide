@@ -46,23 +46,31 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L2 | Session 2. What does the hat matrix do? | 1407 | 4 | 9 | 4 (2) | 35 (5) | 15 | **67** | 67 | yes |
 | Module L2 | Session 3. How should the fit be computed, and which weights are chosen when the columns are dependent? | 1696 | 4 | 15 | 8 (4) | 31 (5) | 15 | **74** | 74 | yes |
 | Module L2 | Session 4. What does a penalty change? | 1634 | 4 | 10 | 4 (2) | 36 (5) | 15 | **69** | 69 | yes |
-| Module L3 | Orientation. A map of the spectral modules | 860 | 7 | 0 | 0 (0) | 0 (0) | 0 | **7** | | orientation |
+| Module L3 | Orientation. A map of the spectral modules | 863 | 7 | 0 | 0 (0) | 0 (0) | 0 | **7** | | orientation |
 | Module L3 | Session 1. Does every symmetric matrix have an eigenvector? | 1680 | 6 | 11 | 7 (3) | 34 (5) | 15 | **72** | 72 | yes |
 | Module L3 | Session 2. How does a symmetric matrix act on space? | 1962 | 6 | 13 | 15 (7) | 23 (3) | 15 | **73** | 73 | yes |
 | Module L3 | Session 3. What does the spectral decomposition compute? | 1524 | 6 | 13 | 7 (3) | 29 (3) | 15 | **70** | 70 | yes |
-| Module L3 | Session 4. Which subspace forces which eigenvalue? | 2078 | 7 | 24 | 9 (4) | 15 (2) | 17 | **72** | 72 | yes |
+| Module L3 | Session 4. Which subspace forces which eigenvalue? | 2172 | 8 | 24 | 9 (4) | 15 (2) | 17 | **73** | 73 | yes |
 | Module L4 | Session 1. Which number measures how a matrix changes area and volume? | 1712 | 7 | 12 | 0 (0) | 26 (4) | 18 | **63** | 63 | yes |
 | Module L4 | Session 2. Does such a number exist, and how does it treat products? | 1404 | 4 | 13 | 0 (0) | 29 (5) | 15 | **61** | 61 | yes |
 | Module L4 | Session 3. How can a determinant be computed and used? | 1237 | 5 | 12 | 0 (0) | 28 (4) | 18 | **63** | 63 | yes |
 | Module L4 | Session 4. Which polynomial has the eigenvalues as its roots? | 1351 | 4 | 10 | 0 (0) | 38 (5) | 15 | **67** | 67 | yes |
 | Module L5 | Session 1. Which numbers make every polynomial factor? | 1386 | 5 | 17 | 0 (0) | 25 (4) | 15 | **63** | 63 | yes |
 | Module L5 | Session 2. What becomes of eigenvalues, lengths and angles over the complex numbers? | 1394 | 6 | 10 | 15 (7) | 14 (2) | 18 | **63** | 63 | yes |
-| Module L5 | Session 3. Can every matrix be made triangular? | 1736 | 6 | 12 | 4 (2) | 26 (3) | 17 | **65** | 65 | yes |
+| Module L5 | Session 3. Can every matrix be made triangular? | 1843 | 6 | 12 | 4 (2) | 26 (3) | 17 | **66** | 66 | yes |
 | Module L5 | Session 4. Which matrices have an orthonormal basis of eigenvectors? | 1185 | 5 | 6 | 5 (2) | 39 (3) | 17 | **71** | 71 | yes |
 | Module L6 | Session 1. Does every matrix only stretch, in the right coordinates? | 1152 | 4 | 6 | 13 (6) | 25 (3) | 15 | **63** | 63 | yes |
 | Module L6 | Session 2. What does the SVD say about a matrix? | 1053 | 3 | 7 | 4 (2) | 35 (3) | 17 | **66** | 66 | yes |
-| Module L6 | Session 3. Which matrix of lower rank is closest? | 1405 | 6 | 17 | 4 (2) | 28 (2) | 15 | **69** | 69 | yes |
-| Module L6 | Session 4. How large can the trace of a product be? | 1186 | 6 | 15 | 15 (7) | 20 (1) | 17 | **73** | 73 | yes |
+| Module L6 | Session 3. Which matrix of lower rank is closest? | 1493 | 6 | 17 | 4 (2) | 28 (2) | 15 | **70** | 70 | yes |
+| Module L6 | Session 4. How large can the trace of a product be? | 1184 | 6 | 15 | 15 (7) | 20 (1) | 17 | **73** | 73 | yes |
+| Module L7 | Session 1. How do you measure the angle between two subspaces? | 1242 | 5 | 6 | 0 (0) | 47 (4) | 15 | **73** | 73 | yes |
+| Module L7 | Session 2. How far can noise turn an eigenvector? | 1628 | 7 | 12 | 19 (8) | 20 (1) | 15 | **73** | 73 | yes |
+| Module L7 | Session 3. Which numbers can stand on the diagonal? | 1363 | 5 | 15 | 11 (5) | 23 (2) | 15 | **68** | 68 | yes |
+| Module L7 | Session 4. What does an average do to a sum of concave functions? | 1285 | 7 | 15 | 4 (2) | 32 (2) | 15 | **73** | 73 | yes |
+| Module L8 | Session 1. What does a Laplacian know about its graph? | 1408 | 5 | 16 | 13 (6) | 16 (2) | 15 | **64** | 64 | yes |
+| Module L8 | Session 2. Where should a graph be cut? | 1609 | 7 | 9 | 2 (1) | 37 (3) | 15 | **70** | 70 | yes |
+| Module L8 | Session 3. Where does a Markov chain settle? | 1133 | 4 | 9 | 2 (1) | 40 (3) | 15 | **70** | 70 | yes |
+| Module L8 | Session 4. How fast does a chain forget its start? | 1584 | 8 | 10 | 13 (6) | 28 (1) | 15 | **73** | 73 | yes |
 | Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
 | Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
 | Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
@@ -90,13 +98,15 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L2 | Least squares | 3 | **285** | yes |
 | Module L3 | Symmetric eigenproblems | 4 | **298** | yes |
 | Module L4 | Determinants | 3 | **255** | yes |
-| Module L5 | Complex eigenvalues and Schur | 3 | **265** | yes |
-| Module L6 | SVD and trace inequalities | 3 | **274** | yes |
+| Module L5 | Complex eigenvalues and Schur | 3 | **266** | yes |
+| Module L6 | SVD and trace inequalities | 3 | **275** | yes |
+| Module L7 | Perturbation and majorization | 3 | **290** | yes |
+| Module L8 | Graphs and Markov chains | 3 | **281** | yes |
 | Module M4 | Interchanging limits | 3 | **217** | no |
 | Module S4 | The stochastic integral | 4 | **298** | yes |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 57 of 66. Modules in range: 15 of 17.
+Sessions in range: 65 of 74. Modules in range: 17 of 19.
 
 ## Probability modules in one text (`course/core`)
 

@@ -30,7 +30,7 @@ import arrange
 import fold
 
 C = os.path.join(ROOT, 'course')
-BASE = 'main'
+BASE = 'c41a604d52b45d4794bc3262bc7c21df94cd8e14'      # the course before the revision (merged on 2026-12-24). Not 'main', which now holds the result
 TAGS = {'Theorem': 'T', 'Definition': 'D', 'Example': 'E', 'Problem': 'P', 'Drill': 'P', 'Exercise': 'P', 'Lemma': 'L', 'Corollary': 'C', 'Proposition': 'R'}
 
 
@@ -118,6 +118,7 @@ def main():
                 used.append(uid); out.append(raw)
             return '\n'.join(out)
         text = re.sub(r'\{\{UNIT:([^}]+)\}\}', fill, src)
+        text = arrange.relink(text)
         obj = build_chapter(text)
         if obj['id'] != mod['id']:
             errors.append('%s: @@id mismatch' % mod['id'])
@@ -132,7 +133,8 @@ def main():
                 errors.append('%s: %d pieces of %s are missing after the move, first: %r' % (mod['id'], len(miss), uid, miss[0][:80]))
             sec = None
             for b in obj['blocks']:
-                if U[uid]['_raw'][:60] in to_text(b['c']):
+                t = to_text(b['c'])                              # the whole unit, or its first words if an edit changed it
+                if arrange.relink(U[uid]['_raw']) in t or (sec is None and U[uid]['_raw'][:60] in t):
                     sec = b.get('t'); anchors[uid] = b.get('i')
             placements[uid] = {'module': mod['id'], 'module_label': mod['label'], 'session': sec or '', 'group': mod['group']}
             if uid in splits:
@@ -242,7 +244,21 @@ def main():
     bad = arrange.check_fixes()
     if bad:
         print('\n'.join('  FAIL ' + e for e in bad)); return 1
-    open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))
+    ov = json.loads(arrange.relabel(inventory.git_show(BASE, 'ov.json'), 'ov'))     # overview boxes: they follow their sections into the lessons
+    new_ov = json.load(open(os.path.join(C, 'intros', 'overviews.json'), encoding='utf-8'))
+    for old, new in new_ov['sections'].items():                              # these six became a closing summary, so that the session still opens with its question
+        if 'Looking back: ' not in json.dumps([b for o in new_objs.values() for b in o['blocks'] if b.get('i') == new], ensure_ascii=False):
+            print('  FAIL overviews.json: no closing summary in', new); return 1
+        del ov['sec'][old]
+    memo = sum(open(os.path.join(ROOT, 'ch', f), encoding='utf-8').read().count('<strong>Memorize.</strong>') for f in os.listdir(os.path.join(ROOT, 'ch')))
+    for kind, key, a, b in new_ov['text']:                                     # each correction applies exactly once
+        t = json.dumps(ov[kind][key], ensure_ascii=False)
+        if t.count(a) != 1:
+            print('  FAIL overview %s: %s' % (key, a)); return 1
+        ov[kind][key] = json.loads(t.replace(a, b.replace('{memo}', str(memo))))
+    for cid, html in new_ov['modules'].items():
+        ov['ch'][cid] = to_tokens(html)
+    open(os.path.join(ROOT, 'ov.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(ov, ensure_ascii=False, separators=(',', ':')))
     json.dump(placements, open(os.path.join(C, 'placements.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # ---- register in index.html ----
     page = inventory.git_show(BASE, 'index.html')
@@ -271,6 +287,12 @@ def main():
             moved_map.setdefault(mod['id'], [])
             if U[uid]['chapter'] not in moved_map[mod['id']]:
                 moved_map[mod['id']].append(U[uid]['chapter'])
+    for cid, obj in new_objs.items():                    # an item of an earlier opening that moved into a lesson keeps its address
+        ci = [k for k, c in enumerate(D['ch']) if c['id'] == cid][0]
+        for b in obj['blocks']:
+            for i in re.findall(r'<div class="box [^"]*" id="([^"]+)"', to_text(b['c'])):
+                if not i.startswith(cid + '-') and i not in D['ids']:
+                    D['ids'][i] = ci
     place = dict((c['id'], k) for k, c in enumerate(D['ch']))
     for cid, (sid, title, html) in opened.items():
         c = D['ch'][place[cid]]; c['secs'].insert(0, [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])
