@@ -1102,40 +1102,45 @@
 "lesson": true
 },
 "mp-limits": {
-"minutes": 216,
-"core": 216,
+"minutes": 274,
+"core": 274,
 "sessions": [
 {
-"min": 36,
+"min": 62,
 "read": [
 "mp-limits-s1"
 ],
 "title": "Session 1. Which inequality always holds?",
 "do": [
 "mp-limits-n1",
-"mp-limits-n2"
+"mp-limits-n2",
+"mp-limits-n9",
+"mp-limits-n10"
 ]
 },
 {
-"min": 44,
+"min": 62,
 "read": [
 "mp-limits-s2"
 ],
 "title": "Session 2. What stops the spike?",
 "do": [
 "mp-limits-n3",
-"mp-limits-n4"
+"mp-limits-n4",
+"mp-limits-n11",
+"mp-limits-n12"
 ]
 },
 {
-"min": 49,
+"min": 63,
 "read": [
 "mp-limits-s3"
 ],
 "title": "Session 3. What is the weakest condition that stops the spike?",
 "do": [
 "mp-limits-n5",
-"mp-limits-n6"
+"mp-limits-n6",
+"mp-limits-n13"
 ]
 },
 {
@@ -1154,11 +1159,11 @@
 "lesson": true
 },
 "sc-integral": {
-"minutes": 293,
-"core": 293,
+"minutes": 327,
+"core": 327,
 "sessions": [
 {
-"min": 45,
+"min": 61,
 "read": [
 "sc-integral-s1"
 ],
@@ -1167,11 +1172,12 @@
 "sp-ito-why-dr1",
 "sp-ito-why-dr4",
 "sc-integral-n1",
-"sc-integral-n2"
+"sc-integral-n2",
+"sc-integral-n8"
 ]
 },
 {
-"min": 52,
+"min": 62,
 "read": [
 "sc-integral-s2"
 ],
@@ -1180,11 +1186,12 @@
 "sp-ito-integral-dr1",
 "sp-ito-integral-dr8",
 "sp-ito-p-iso",
-"sc-integral-n3"
+"sc-integral-n3",
+"sc-integral-n9"
 ]
 },
 {
-"min": 89,
+"min": 64,
 "read": [
 "sc-integral-s3"
 ],
@@ -1195,12 +1202,11 @@
 "sp-ito-integral-dr2",
 "sp-ito-integral-dr5",
 "sp-ito-integral-dr3",
-"sp-ito-integral-dr6",
-"sc-integral-n5"
+"sp-ito-integral-dr6"
 ]
 },
 {
-"min": 57,
+"min": 65,
 "read": [
 "sc-integral-s4"
 ],
@@ -1212,16 +1218,18 @@
 "sp-ito-why-dr7",
 "sp-ito-integral-dr7",
 "sp-ito-why-dr6",
-"sc-integral-n6"
+"sc-integral-n6",
+"sc-integral-n10"
 ]
 },
 {
-"min": 50,
+"min": 75,
 "read": [
 "sc-integral-lab"
 ],
 "title": "Extra session. Does a computer agree?",
 "do": [
+"sc-integral-n5",
 "sc-integral-n7"
 ]
 }

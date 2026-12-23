@@ -17,19 +17,19 @@
 <p><strong>Notation of the original items.</strong> The items taken from Module 66 write ⟦B_t⟧ for the same Brownian motion and ⟦\Delta_i⟧ for its increments.</p>
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Items, in order</th><th>Estimated time</th></tr>
-<tr><td>1</td><td>Which endpoint may we use?</td><td>Definition S4.1, Lemma S4.2, Drills 66.1, 66.4, Problems S4.1, S4.2</td><td>65 minutes</td></tr>
-<tr><td>2</td><td>Why is the isometry true?</td><td>Lemma S4.3, Drills 66.8, 66.15, Problem 66.1, Problem S4.3</td><td>65 minutes</td></tr>
-<tr><td>3</td><td>Why does the choice of approximation disappear?</td><td>Definition 66.3, Theorem S4.4, Lemma S4.5, Theorems 66.4, 66.5, Example 66.6, Problem S4.4, Drills 66.11, 66.9, 66.12, 66.10, 66.13, Problem S4.5</td><td>75 minutes</td></tr>
-<tr><td>4</td><td>Where does the correction come from?</td><td>Theorem S4.6, Theorem 66.1, Example 66.2, Drills 66.2, 66.5, 66.3, 66.7, 66.14, 66.6, Problem S4.6, study notes</td><td>70 minutes</td></tr>
-<tr><td>Extra</td><td>Does a computer agree?</td><td>Laboratory S4.7</td><td>45 minutes</td></tr>
+<tr><td>1</td><td>Which endpoint may we use?</td><td>Definition S4.1, Lemma S4.2, Drills 66.1, 66.4, Problems S4.1, S4.2, S4.8</td><td>61 minutes</td></tr>
+<tr><td>2</td><td>Why is the isometry true?</td><td>Lemma S4.3, Drills 66.8, 66.15, Problem 66.1, Problems S4.3, S4.9</td><td>62 minutes</td></tr>
+<tr><td>3</td><td>Why does the choice of approximation disappear?</td><td>Definition 66.3, Theorem S4.4, Lemma S4.5, Theorems 66.4, 66.5, Example 66.6, Problem S4.4, Drills 66.11, 66.9, 66.12, 66.10, 66.13</td><td>64 minutes</td></tr>
+<tr><td>4</td><td>Where does the correction come from?</td><td>Theorem S4.6, Theorem 66.1, Example 66.2, Drills 66.2, 66.5, 66.3, 66.7, 66.14, 66.6, Problems S4.6, S4.10, study notes</td><td>65 minutes</td></tr>
+<tr><td>Extra</td><td>Does a computer agree?</td><td>Problem S4.5, Laboratory S4.7</td><td>75 minutes</td></tr>
 </table></div>
-<p><strong>Why this order.</strong> Theorem 66.1 opened the old module. It now comes last, because its proof uses both the definition of the integral and the quadratic variation of the path, and here both are in place when it is stated. Problem 66.1 is assigned in session 2, where its step versions can be computed, and is finished in session 3. Drills 66.14 and 66.6 moved to session 4, since their integrand is ⟦W⟧ itself. Each practice block runs from recall and calculation to a proof and then to a case where an assumption fails. The times are editorial estimates, not measurements.</p>
+<p><strong>Why this order.</strong> Theorem 66.1 opened the old module. It now comes last, because its proof uses both the definition of the integral and the quadratic variation of the path, and here both are in place when it is stated. Problem 66.1 is assigned in session 2, where its step versions can be computed, and is finished in session 3. Problem S4.5 is long and stands in the extra session. Drills 66.14 and 66.6 moved to session 4, since their integrand is ⟦W⟧ itself. Each practice block runs from recall and calculation to a proof and then to a case where an assumption fails. The times are editorial estimates, not measurements.</p>
 </div>
 
 @@block i=sc-integral-s1
 @@title Session 1. Which endpoint may we use?
 <h3 id="sc-integral-s1">Session 1. Which endpoint may we use?</h3>
-<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p class="uses">Session plan, 61 minutes: one prediction 3, reading 5, worked examples and proofs 3, practice 45, correction 5.</p>
 {{UNIT:sp-ito-why~prose1}}
 <p><strong>A question to answer first.</strong> Replace the smooth function by the simplest random path. Toss two fair coins: ⟦\xi_1⟧ and ⟦\xi_2⟧ are independent and equal ⟦+1⟧ or ⟦-1⟧ with probability ⟦\tfrac12⟧ each. The walk is ⟦S_0=0⟧, ⟦S_1=\xi_1⟧, ⟦S_2=\xi_1+\xi_2⟧. Form two sums of "walk times next step":</p>
 ⟪L=S_0\,\xi_1+S_1\,\xi_2,\qquad R=S_1\,\xi_1+S_2\,\xi_2.⟫
@@ -67,7 +67,7 @@
 </div>
 <div class="qc"><p><strong>Retrieval question.</strong> On ⟦[0,2]⟧ let ⟦H_t=1⟧ for ⟦0\lt t\le1⟧ and ⟦H_t=W_1⟧ for ⟦1\lt t\le2⟧. Is ⟦H⟧ simple predictable? Write ⟦I(H)⟧. Would it still be predictable with ⟦W_2⟧ in place of ⟦W_1⟧?</p>
 <details class="ans"><summary>Answer</summary><div><p>Yes. The value 1 is known at time 0 and the value ⟦W_1⟧ is known at time 1, the left end of its interval, and ⟦\E W_1^2=1⟧ is finite. The integral is ⟦I(H)=W_1+W_1(W_2-W_1)⟧. With ⟦W_2⟧ the process would not be predictable: ⟦W_2⟧ is not known at time 1.</p></div></details></div>
-<h4 class="drillh" id="sc-integral-s1-practice">Independent practice, about 26 minutes</h4>
+<h4 class="drillh" id="sc-integral-s1-practice">Independent practice, about 42 minutes</h4>
 <p class="uses">Order: two calculations on given paths, the coin model with any number of steps, then a stake that looks ahead.</p>
 <p>The two drills ask for a left endpoint sum and an averaged sum. The averaged sum uses ⟦\tfrac12(B_{t_i}+B_{t_{i+1}})⟧ as the coefficient of each increment. Session 4 studies it.</p>
 {{UNIT:sp-ito-why-dr1}}
@@ -98,10 +98,21 @@
 </div></details>
 </div>
 
+<div class="box exer" id="sc-integral-n8"><div class="label">Problem S4.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The absolute value of a walk)</span></div>
+<p class="uses">Skill: writing a function of a walk as a discrete integral plus a correction. About 16 minutes.</p>
+<p>Let ⟦S_k=\xi_1+\cdots+\xi_k⟧ be the walk of the coin model, ⟦S_0=0⟧, and let ⟦\operatorname{sgn}(0)=0⟧. (a) Show that ⟦|S_{k+1}|-|S_k|=\operatorname{sgn}(S_k)\,\xi_{k+1}⟧ if ⟦S_k\ne0⟧, and ⟦=1⟧ if ⟦S_k=0⟧. (b) Deduce that ⟦|S_n|=\sum_{k\lt n}\operatorname{sgn}(S_k)\,\xi_{k+1}+N_n⟧, where ⟦N_n⟧ is the number of times ⟦k\lt n⟧ with ⟦S_k=0⟧. (c) Take expectations. Check the result for ⟦n=4⟧. (d) Which of the two terms can be traded without risk of cheating, and why?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If ⟦S_k\ne0⟧, the walk keeps its sign during the next step or reaches 0, so ⟦|S_{k+1}|=\operatorname{sgn}(S_k)S_{k+1}⟧. If ⟦S_k=0⟧, then ⟦|S_{k+1}|=1⟧.</p>
+<p>(b) Add over ⟦k=0,\dots,n-1⟧.</p>
+<p>(c) The stake ⟦\operatorname{sgn}(S_k)⟧ is known before toss ⟦k+1⟧, so the sum has the mean 0, and ⟦\E|S_n|=\E N_n⟧. For ⟦n=4⟧: ⟦|S_4|⟧ is ⟦0,2,4⟧ with probabilities ⟦\tfrac6{16},\tfrac8{16},\tfrac2{16}⟧, so the mean is ⟦\tfrac{24}{16}=1.5⟧. The walk is at 0 at time 0 always and at time 2 with probability ⟦\tfrac12⟧, together ⟦1.5⟧.</p>
+<p>(d) The sum. It is the gain of a strategy that uses only the past, so it is a fair game. The second term only grows. Itô's formula will have the same structure: a fair integral plus a correction. Here the correction lives at the kink of the absolute value.</p>
+</div></details>
+</div>
+
 @@block i=sc-integral-s2
 @@title Session 2. Why is the isometry true?
 <h3 id="sc-integral-s2">Session 2. Why is the isometry true?</h3>
-<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p class="uses">Session plan, 62 minutes: recall 5, one prediction 3, reading 4, worked examples and proofs 4, practice 41, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> Without looking back, define a simple predictable process and write its integral. Say in one sentence why the left sum in the coin model has mean zero.</p>
 <p><strong>A question to answer first.</strong> Take two intervals of length 1 and the integrand with ⟦H_0=1⟧ and ⟦H_1=\Delta W_0⟧. Then ⟦I(H)=\Delta W_0+\Delta W_0\,\Delta W_1⟧. The second term is large exactly when the first one is large in size, so the two terms are not independent. Predict: is the variance of the sum still the sum of the two variances?</p>
 <p>It is. ⟦\E(\Delta W_0)^2=1⟧, and ⟦\E(\Delta W_0\Delta W_1)^2=\E(\Delta W_0)^2\,\E(\Delta W_1)^2=1⟧ by independence of the two increments. The cross term is ⟦\E[\Delta W_0\cdot\Delta W_0\Delta W_1]=\E(\Delta W_0)^2\cdot\E\Delta W_1=0⟧. So ⟦\E I(H)^2=1+1+0=2⟧. Adding variances does not need independent terms. It needs cross terms with mean zero, and the lemma shows that predictability provides exactly that.</p>
@@ -125,7 +136,7 @@
 <p><strong>What fails without predictability.</strong> For ⟦H_t=W_T⟧ on ⟦(0,T]⟧ the sum is ⟦W_T\cdot W_T⟧, with mean ⟦T⟧, not 0. Step 2 fails: the coefficient is not independent of the increment.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> For the process of the retrieval question in session 1, ⟦H=1⟧ on ⟦(0,1]⟧ and ⟦H=W_1⟧ on ⟦(1,2]⟧, compute ⟦\E\,I(H)^2⟧ with the lemma.</p>
 <details class="ans"><summary>Answer</summary><div><p>⟦\E[H_0^2]\Delta t_0+\E[H_1^2]\Delta t_1=1\cdot1+\E[W_1^2]\cdot1=2⟧. This is the opening example of this session.</p></div></details></div>
-<h4 class="drillh" id="sc-integral-s2-practice">Independent practice, about 27 minutes</h4>
+<h4 class="drillh" id="sc-integral-s2-practice">Independent practice, about 39 minutes</h4>
 <p class="uses">Order: two calculations with step integrands, step versions of Problem 66.1, then terms that are uncorrelated but dependent.</p>
 {{UNIT:sp-ito-integral-dr1}}
 {{UNIT:sp-ito-integral-dr8}}
@@ -145,10 +156,20 @@
 </div></details>
 </div>
 
+<div class="box exer" id="sc-integral-n9"><div class="label">Problem S4.9 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Two integrands, one path)</span></div>
+<p class="uses">Skill: getting a covariance from a variance. About 10 minutes.</p>
+<p>Let ⟦H⟧ and ⟦K⟧ be simple predictable processes with finite second moments. (a) Use the isometry for ⟦H+K⟧, ⟦H⟧ and ⟦K⟧ to show ⟦\E\big[\int_0^TH\,dW\int_0^TK\,dW\big]=\E\int_0^TH_tK_t\,dt⟧. (b) Compute the covariance of ⟦W_1⟧ and ⟦W_2-W_{0.5}⟧ with this formula. (c) When are ⟦\int H\,dW⟧ and ⟦\int K\,dW⟧ uncorrelated? Give an example with integrands that are not 0 at the same times, and one with integrands that overlap.</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦2ab=(a+b)^2-a^2-b^2⟧ holds for the random variables on the left and for the integrands on the right, and the integral is linear.</p>
+<p>(b) ⟦H=\mathbf 1_{(0,1]}⟧ and ⟦K=\mathbf 1_{(0.5,2]}⟧. The product is ⟦\mathbf 1_{(0.5,1]}⟧ with the integral ⟦0.5⟧.</p>
+<p>(c) When ⟦\E\int HK\,dt=0⟧. Disjoint time intervals, such as ⟦(0,1]⟧ and ⟦(1,2]⟧, are one case. The deterministic integrands ⟦1⟧ on ⟦(0,1]⟧ and ⟦\mathbf 1_{(0,1/2]}-\mathbf 1_{(1/2,1]}⟧ overlap everywhere, and the integral of the product is still 0. Uncorrelated Gaussian integrals of this kind are even independent.</p>
+</div></details>
+</div>
+
 @@block i=sc-integral-s3
 @@title Session 3. Why does the choice of approximation disappear?
 <h3 id="sc-integral-s3">Session 3. Why does the choice of approximation disappear?</h3>
-<p class="uses">Session plan, 75 minutes: recall 5, new ideas 20, worked derivation 15, independent practice 30, correction 5.</p>
+<p class="uses">Session plan, 64 minutes: recall 5, one prediction 3, reading 7, worked examples and proofs 15, practice 29, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State Lemma S4.3 and name the step of its proof that uses square integrability.</p>
 <p><strong>A question to answer first.</strong> The integrand ⟦W_t⟧ is not a step process. It can be approximated by step processes in many ways: on equal intervals, on unequal ones, with ⟦n⟧ or with ⟦2n⟧ intervals. Each gives a different random sum. Predict: must these sums approach one common limit, and if so, in what sense?</p>
 <p><strong>The decisive idea.</strong> The isometry says that two step integrands that are close have integrals that are close: ⟦\E(I(H)-I(K))^2=\E\int_0^T(H_t-K_t)^2\,dt⟧, by linearity and Lemma S4.3. So if step integrands close in on ⟦H⟧, their integrals close in on each other. The space ⟦L^2(\Omega)⟧ is complete: a sequence whose members close in on each other has a limit in the space. That limit is the integral. The original definition states the result of this construction.</p>
@@ -193,7 +214,7 @@
 {{UNIT:sp-ito-wnum}}
 <div class="qc"><p><strong>Retrieval question.</strong> Return to Problem 66.1. Which two results of this session turn the step computations of session 2 into a statement about ⟦\int_0^2(1+t)\,dB_t⟧ itself, and what do they give?</p>
 <details class="ans"><summary>Answer</summary><div><p>Lemma S4.5 applies, because a continuous deterministic function is continuous in mean square, so the step integrals converge in ⟦L^2⟧. Theorem S4.4 then gives mean 0 and second moment ⟦\int_0^2(1+t)^2\,dt=\tfrac{26}3⟧. Theorem 66.5 adds that the integral is normal.</p></div></details></div>
-<h4 class="drillh" id="sc-integral-s3-practice">Independent practice, about 30 minutes</h4>
+<h4 class="drillh" id="sc-integral-s3-practice">Independent practice, about 25 minutes</h4>
 <p class="uses">Order: the distance between two approximations, five calculations with deterministic integrands, then an integrand that cannot be sampled.</p>
 <div class="box exer" id="sc-integral-n4"><div class="label">Problem S4.4 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Two grids, one limit)</span></div>
 <p class="uses">Skill: measuring the distance between two approximations with the isometry. About 15 minutes.</p>
@@ -212,25 +233,10 @@
 {{UNIT:sp-ito-integral-dr5}}
 {{UNIT:sp-ito-integral-dr3}}
 {{UNIT:sp-ito-integral-dr6}}
-<div class="box exer" id="sc-integral-n5"><div class="label">Problem S4.5 <span class="stars" title="difficulty 3 of 3">★★★</span> <span class="bname">(An integrand that cannot be sampled on a grid)</span></div>
-<p class="uses">Skill: separating an integrand from its values at particular times. About 25 minutes.</p>
-<p>On ⟦[0,1]⟧ let ⟦H_t=1⟧ if ⟦t=k/2^m⟧ for some whole numbers ⟦k,m⟧, and ⟦H_t=0⟧ otherwise. This ⟦H⟧ is deterministic. (a) Show ⟦\int_0^1H_t^2\,dt=0⟧ and find ⟦\int_0^1H_t\,dW_t⟧. (b) Sample ⟦H⟧ at the left endpoints of the grid with ⟦2^m⟧ equal intervals and form the step sum. What is it? (c) Do the same on the grid with ⟦3^m⟧ equal intervals. (d) Why is there no contradiction with Theorem S4.4, and which hypothesis of Lemma S4.5 fails?</p>
-<details class="hint"><summary>Hint 1</summary><div><p>The times ⟦k/2^m⟧ can be listed one after another, so they form a countable set. A countable set has length zero.</p></div></details>
-<details class="hint"><summary>Hint 2</summary><div><p>For (b) every grid time is of the form ⟦k/2^m⟧. For (c) ask which fractions ⟦k/3^m⟧ in ⟦[0,1)⟧ can also be written as ⟦j/2^l⟧.</p></div></details>
-<details class="hint"><summary>Hint 3</summary><div><p>For (d) compute the distance ⟦\E\int_0^1(H_t-H^n_t)^2\,dt⟧ between ⟦H⟧ and the sampled step process of (b).</p></div></details>
-<details class="sol"><summary>Show solution</summary><div>
-<p><strong>(a)</strong> The set of times where ⟦H=1⟧ is countable, so it has Lebesgue measure zero and ⟦\int_0^1H_t^2\,dt=0⟧. As an integrand, ⟦H⟧ is the zero process. The step processes ⟦H^n=0⟧ approximate it, so ⟦\int_0^1H_t\,dW_t=0⟧.</p>
-<p><strong>(b)</strong> Every left endpoint ⟦k/2^m⟧ is one of the special times, so every sampled value is 1. The sampled step process is 1 on ⟦(0,1]⟧, and its sum is ⟦\sum_i\Delta W_i=W_1⟧, for every ⟦m⟧.</p>
-<p><strong>(c)</strong> A fraction ⟦k/3^m⟧ in lowest terms has a power of 3 as its denominator, so it equals some ⟦j/2^l⟧ only if it is a whole number. In ⟦[0,1)⟧ that leaves the time 0. So only the first sampled value is 1, and the step sum is ⟦W_{1/3^m}⟧, which tends to 0 in ⟦L^2⟧.</p>
-<p><strong>(d)</strong> Theorem S4.4 speaks about step processes that approximate ⟦H⟧ in the size ⟦\norm{\cdot}_*⟧. The sampled process of (b) does not: its distance from ⟦H⟧ is ⟦\int_0^1(1-H_t)^2\,dt=1⟧ for every ⟦m⟧. The theorem makes no promise about it. Lemma S4.5 would justify sampling, but its hypothesis fails: ⟦t\mapsto H_t⟧ jumps between 0 and 1 near every time, so it is continuous nowhere.</p>
-<p><strong>What to remember.</strong> Two grids gave ⟦W_1⟧ and 0 for the same integrand. "Sample at grid times" is not a definition of the integral. It is a method that works for integrands with enough regularity.</p>
-</div></details>
-</div>
-
 @@block i=sc-integral-s4
 @@title Session 4. Where does the correction come from?
 <h3 id="sc-integral-s4">Session 4. Where does the correction come from?</h3>
-<p class="uses">Session plan, 70 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 30, correction 5.</p>
+<p class="uses">Session plan, 65 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 9, practice 37, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> From Problem S4.1, write the identity that expresses the left sum of the coin model through ⟦S_n^2⟧. From module S3, recall what the sum of the squared increments of a Brownian path does as the partition gets finer.</p>
 <p><strong>A question to answer first.</strong> For a function ⟦g⟧ with a continuous derivative and ⟦g(0)=0⟧, ordinary calculus gives ⟦\int_0^Tg\,dg=\tfrac12g(T)^2⟧. Predict: is ⟦\int_0^TW_t\,dW_t=\tfrac12W_T^2⟧? Use the mean of both sides to test your prediction before reading on.</p>
 <p>The test settles it. By Theorem S4.4 the left side has mean 0. The right side has mean ⟦\tfrac12T⟧. So the formula of ordinary calculus must be wrong for ⟦W⟧, by a term with mean ⟦\tfrac12T⟧. The theorem finds the term exactly. Write</p>
@@ -262,7 +268,7 @@
 {{UNIT:sp-ito-twonum}}
 <div class="qc"><p><strong>Retrieval question.</strong> A simulated path on ⟦[0,4]⟧ ends at ⟦W_4=1⟧. What are the limits of the left, right and averaged sums for this path?</p>
 <details class="ans"><summary>Answer</summary><div><p>Left: ⟦\tfrac12(1-4)=-1.5⟧. Right: ⟦\tfrac12(1+4)=2.5⟧. Averaged: ⟦\tfrac12\cdot1=0.5⟧, exactly on every grid. The three differ by ⟦T/2=2⟧ from one to the next.</p></div></details></div>
-<h4 class="drillh" id="sc-integral-s4-practice">Independent practice, about 30 minutes</h4>
+<h4 class="drillh" id="sc-integral-s4-practice">Independent practice, about 35 minutes</h4>
 <p class="uses">Order: four calculations with the two limits, two second moments computed in two ways, then the reason the chain rule fails.</p>
 {{UNIT:sp-ito-why-dr2}}
 {{UNIT:sp-ito-why-dr5}}
@@ -285,13 +291,37 @@
 </div></details>
 </div>
 <p><strong>Review notes.</strong> The two boxes below are the original study guides for the material of this module.</p>
+<div class="box exer" id="sc-integral-n10"><div class="label">Problem S4.10 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Any point between the ends)</span></div>
+<p class="uses">Skill: following the correction as the evaluation point moves. About 8 minutes.</p>
+<p>For ⟦0\le\alpha\le1⟧ let ⟦A_\alpha=\lim\sum_i\big((1-\alpha)W_{t_i}+\alpha W_{t_{i+1}}\big)\Delta W_i⟧, the limit in mean square as the grid gets finer. (a) Express ⟦A_\alpha⟧ by ⟦W_T⟧, ⟦T⟧ and ⟦\alpha⟧. (b) For which ⟦\alpha⟧ is ⟦\E A_\alpha=0⟧, and for which does the ordinary chain rule hold? (c) Why is there no such family of different limits for a path with a continuous derivative?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) The sum is the left sum plus ⟦\alpha\sum(\Delta W_i)^2⟧, so ⟦A_\alpha=\tfrac12(W_T^2-T)+\alpha T⟧.</p>
+<p>(b) ⟦\E A_\alpha=\alpha T⟧, which is 0 only for ⟦\alpha=0⟧. The value ⟦\tfrac12W_T^2⟧ of the chain rule appears for ⟦\alpha=\tfrac12⟧. No choice gives both.</p>
+<p>(c) Then ⟦\sum(\Delta x_i)^2\le\max|\Delta x_i|\sum|\Delta x_i|\to0⟧, so ⟦\alpha⟧ has no influence.</p>
+</div></details>
+</div>
 {{UNIT:sp-ito-why~study1}}
 {{UNIT:sp-ito-integral~study1}}
 
 @@block i=sc-integral-lab
 @@title Extra session. Does a computer agree?
 <h3 id="sc-integral-lab">Extra session. Does a computer agree?</h3>
-<p class="uses">Laboratory, 45 minutes: prediction 5, code and run 20, reading the output 15, correction 5. It can be stopped after the first table.</p>
+<p class="uses">Session plan, 75 minutes: practice 70, correction 5.</p>
+<p>First an integrand that no grid can sample, 25 minutes. Then the laboratory, 45 minutes: prediction 5, code and run 20, reading the output 20. It can be stopped after the first table.</p>
+<div class="box exer" id="sc-integral-n5"><div class="label">Problem S4.5 <span class="stars" title="difficulty 3 of 3">★★★</span> <span class="bname">(An integrand that cannot be sampled on a grid)</span></div>
+<p class="uses">Skill: separating an integrand from its values at particular times. About 25 minutes.</p>
+<p>On ⟦[0,1]⟧ let ⟦H_t=1⟧ if ⟦t=k/2^m⟧ for some whole numbers ⟦k,m⟧, and ⟦H_t=0⟧ otherwise. This ⟦H⟧ is deterministic. (a) Show ⟦\int_0^1H_t^2\,dt=0⟧ and find ⟦\int_0^1H_t\,dW_t⟧. (b) Sample ⟦H⟧ at the left endpoints of the grid with ⟦2^m⟧ equal intervals and form the step sum. What is it? (c) Do the same on the grid with ⟦3^m⟧ equal intervals. (d) Why is there no contradiction with Theorem S4.4, and which hypothesis of Lemma S4.5 fails?</p>
+<details class="hint"><summary>Hint 1</summary><div><p>The times ⟦k/2^m⟧ can be listed one after another, so they form a countable set. A countable set has length zero.</p></div></details>
+<details class="hint"><summary>Hint 2</summary><div><p>For (b) every grid time is of the form ⟦k/2^m⟧. For (c) ask which fractions ⟦k/3^m⟧ in ⟦[0,1)⟧ can also be written as ⟦j/2^l⟧.</p></div></details>
+<details class="hint"><summary>Hint 3</summary><div><p>For (d) compute the distance ⟦\E\int_0^1(H_t-H^n_t)^2\,dt⟧ between ⟦H⟧ and the sampled step process of (b).</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p><strong>(a)</strong> The set of times where ⟦H=1⟧ is countable, so it has Lebesgue measure zero and ⟦\int_0^1H_t^2\,dt=0⟧. As an integrand, ⟦H⟧ is the zero process. The step processes ⟦H^n=0⟧ approximate it, so ⟦\int_0^1H_t\,dW_t=0⟧.</p>
+<p><strong>(b)</strong> Every left endpoint ⟦k/2^m⟧ is one of the special times, so every sampled value is 1. The sampled step process is 1 on ⟦(0,1]⟧, and its sum is ⟦\sum_i\Delta W_i=W_1⟧, for every ⟦m⟧.</p>
+<p><strong>(c)</strong> A fraction ⟦k/3^m⟧ in lowest terms has a power of 3 as its denominator, so it equals some ⟦j/2^l⟧ only if it is a whole number. In ⟦[0,1)⟧ that leaves the time 0. So only the first sampled value is 1, and the step sum is ⟦W_{1/3^m}⟧, which tends to 0 in ⟦L^2⟧.</p>
+<p><strong>(d)</strong> Theorem S4.4 speaks about step processes that approximate ⟦H⟧ in the size ⟦\norm{\cdot}_*⟧. The sampled process of (b) does not: its distance from ⟦H⟧ is ⟦\int_0^1(1-H_t)^2\,dt=1⟧ for every ⟦m⟧. The theorem makes no promise about it. Lemma S4.5 would justify sampling, but its hypothesis fails: ⟦t\mapsto H_t⟧ jumps between 0 and 1 near every time, so it is continuous nowhere.</p>
+<p><strong>What to remember.</strong> Two grids gave ⟦W_1⟧ and 0 for the same integrand. "Sample at grid times" is not a definition of the integral. It is a method that works for integrands with enough regularity.</p>
+</div></details>
+</div>
 <div class="box exer" id="sc-integral-n7"><div class="label">Problem S4.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Laboratory: the rate of convergence on nested grids)</span></div>
 <p class="uses">Skill: testing a proved rate by simulation, with an honest error bar. About 45 minutes.</p>
 <p>Simulate 20000 Brownian paths on ⟦[0,1]⟧ on a grid of 1024 equal steps. From the same paths, form the increments on the coarser grids with ⟦n=16,64,256⟧ steps by adding neighboring increments. For each ⟦n⟧ estimate ⟦\E(Q_n-T)^2⟧ and ⟦\E\big(L_n-\tfrac12(W_T^2-T)\big)^2⟧, where ⟦Q_n⟧ is the sum of squared increments and ⟦L_n⟧ the left sum, and give a standard error for the first. (a) Before running anything, write down the two values that Theorem S4.6 predicts for each ⟦n⟧. (b) Compare. (c) Which line of the proof produces the factor ⟦1/n⟧? (d) Why use the same paths for all grids?</p>
