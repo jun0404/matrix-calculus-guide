@@ -262,7 +262,7 @@ class Proofs:
         for part in re.split(r'^(?=:for )', body, flags=re.M):
             if not part.strip():
                 continue
-            m = re.match(r':for ([\w-]+)(?: \| (.*))?\n(.*)$', part, re.S)
+            m = re.match(r':for ([\w-]+)(?: \| ([^\n]*))?\n(.*)$', part, re.S)
             assert m, (path, part[:80])
             self.items.append((m.group(1), m.group(2), m.group(3).strip()))
 

@@ -1,0 +1,19 @@
+# sp-ml
+:for sp-ml-gen | Proof
+The forward process $dX=-\tfrac12X\,dt+dB$ has the drift $a(x)=-\tfrac12x$ and $\sigma=1$. By [[sp-anal-rev]] the process $X_{T-t}$ has the drift $-a(y)+\nabla\log p_{T-t}(y)=\tfrac12y+\nabla\log p_\tau(y)$ and unit noise. Started from $Y_0\sim p_T$, the stochastic equation has the law of this process, because the solution of an equation with Lipschitz coefficients is determined by its start and its noise ([[sp-ito-exist]]). So $Y_T$ has the law of $X_0$.
+
+By [[sp-anal-pf]] the equation $\dot x=-\tfrac12x-\tfrac12\nabla\log p_t(x)$, run forward from $x_0\sim p_0$, has the marginal $p_t$ at every time. Its flow is invertible, by uniqueness for ordinary differential equations ([[m9-o-picard]]). So running it backward from $p_T$ gives $p_0$ at the end. Backward in time means that the right side changes its sign.
+
+Starting from $N(0,I)$ and not from $p_T$ introduces an error. [[fr-diff-o-flow]] computes it for Gaussian data.
+:for sp-ml-path | Proof for the simulated equation
+Let $X_{n+1}=X_n+h\,f_\theta(X_n)+\sqrt h\,g_\theta(X_n)\,\xi_n$ for $n<N$ in one dimension, with a fixed start. Let $f,g$ be continuously differentiable in $(x,\theta)$ with bounded derivatives, and let $\ell$ have a bounded continuous derivative. (More dimensions change only the notation.)
+
+**The derivative along a path.** For fixed $\xi_1,\dots,\xi_N$ the value $X_N$ is a composition of continuously differentiable maps, and $D_n=\partial_\theta X_n$ satisfies $D_0=0$ and
+$$D_{n+1}=\big(1+h\,\partial_xf_\theta+\sqrt h\,\partial_xg_\theta\,\xi_n\big)D_n+h\,\partial_\theta f_\theta+\sqrt h\,\partial_\theta g_\theta\,\xi_n ,$$
+with all derivatives evaluated at $X_n$. If $K$ bounds the derivatives, then $\E D_{n+1}^2\le(1+Ch)\,\E D_n^2+Ch$ with $C$ depending on $K$ only, because $\xi_n$ is independent of $D_n$ and has mean 0. So $\E D_N^2\le e^{CNh}=e^{CT}$, uniformly in $\theta$ and in $h\le1$.
+
+**Exchange.** Let $H(\theta)=\ell'(X_N(\theta))\,D_N(\theta)$. For fixed noise $\ell(X_N(\theta+s))-\ell(X_N(\theta))=\int_0^sH(\theta+r)\,dr$. The bound on $\E D_N^2$ makes $|H|$ integrable over the noise and $r$, so Fubini gives
+$$\frac1s\Big(\E\,\ell(X_N(\theta+s))-\E\,\ell(X_N(\theta))\Big)=\frac1s\int_0^s\E H(\theta+r)\,dr .$$
+As $r\to0$, $H(\theta+r)\to H(\theta)$ for every noise, and these variables are uniformly integrable, because their second moments are bounded ([[mp-limits-ui-suff]]). So $\E H(\theta+r)\to\E H(\theta)$ by [[mp-limits-vitali]], and the right side tends to $\E H(\theta)$.
+
+**Continuous time.** The bound does not depend on $h$. The pair $(X,D)$ of the scheme converges in mean square to the solution of the pair of stochastic equations ([[sp-ito-order]]), and the formula passes to the limit.

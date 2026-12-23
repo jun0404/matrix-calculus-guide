@@ -1,0 +1,3 @@
+# fr-icl
+:for fr-icl-r2 | Proof
+The first claim is [[mp-cond-best]] with the prompt $P$ in the place of $X$ and $y_{n+1}$ in the place of $Y$. For linear regression $y_{n+1}=\ip\beta{x_{n+1}}+\text{noise}$, and the new noise has mean 0 and is independent of the prompt. So $\E[y_{n+1}\mid P]=\ip{\E[\beta\mid P]}{x_{n+1}}$, and [[fr-icl-o-bayes]] with $\tau=1$ gives $\E[\beta\mid P]=(X^TX+\sigma^2I)^{-1}X^Ty$.

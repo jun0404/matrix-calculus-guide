@@ -1,0 +1,15 @@
+# fr-conf
+:for fr-conf-t2 | Proof
+Let the procedure use $n$ data points, let $P$ be a law of $(X,Y)$ with $Y\in\R$ whose marginal law of $X$ has no atoms, and fix $M>0$ and $\eps>0$.
+
+**A second law.** Let $A$ be a set with $P(X\in A)\le\eps$. Let $Q$ agree with $P$ in the law of $X$ and, for $x\notin A$, in the conditional law of $Y$. For $x\in A$ let $Y$ be uniform on $[-M,M]$ under $Q$. The two laws of the $n$ data points can be coupled so that they differ only if some $X_i$ lies in $A$. So their total variation distance is at most $n\eps$.
+
+**Coverage under $Q$ forces a long set.** The procedure must cover under $Q$ too. For almost every $x\in A$ the new label is uniform and independent of the data, so
+$$1-\alpha\le Q\big(Y_{n+1}\in C(x)\big)=\frac{\E_Q\,\lambda(C(x)\cap[-M,M])}{2M}.$$
+The variable $\lambda(C(x)\cap[-M,M])/2M$ lies in $[0,1]$, so its means under the two data laws differ by at most $n\eps$. Hence $\E_P\,\lambda(C(x))\ge2M(1-\alpha-n\eps)$ for almost every $x\in A$.
+
+**Every $x$.** Since the law of $X$ has no atoms, the space is a countable union of sets $A$ of probability at most $\eps$. So the bound holds for almost every $x$. Let $\eps\to0$ along a sequence and then $M\to\infty$: $\E_P\,\lambda(C(x))=\infty$ for almost every $x$.
+:for fr-conf-r4 | Proof
+Let $V=\Var f(X)$ and $c=\Cov(Y,f(X))$. The two averages of $f$ have the same mean, so $\E\hat\theta_\lambda=\E Y$. Write $\hat\theta_\lambda=\frac1n\sum_i(Y_i-\lambda f(X_i))+\frac\lambda N\sum_jf(\tilde X_j)$. The two sums are independent, so
+$$\Var\hat\theta_\lambda=\frac1n\big(\Var Y-2\lambda c+\lambda^2V\big)+\frac{\lambda^2V}N=\frac1n\Big(\Var Y-2\lambda c+\lambda^2\big(1+\tfrac nN\big)V\Big).$$
+This is a parabola in $\lambda$ with its minimum at $\lambda^*=\frac c{(1+n/N)V}$. The value there is $\frac1n\big(\Var Y-\frac{c^2}{(1+n/N)V}\big)$, and $c^2=\rho^2\,V\,\Var Y$.

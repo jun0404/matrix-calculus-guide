@@ -1,0 +1,5 @@
+# fr-diff
+:for fr-diff-r4 | Proof
+**The minimizer.** The empirical denoising objective is the expected squared error $\E\norm{s(X_t)-\nabla_x\log p_{t\mid0}(X_t\mid X_0)}^2$ with $X_0$ uniform on the training points. By [[mp-cond-best]] its minimizer over all functions is the conditional expectation of the target given $X_t$. In the proof of [[sp-ml-o-smooth]] this conditional expectation is computed: it is the score of the law of $X_t$. Here $X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}Z$ has the density $\frac1n\sum_i\phi_t(x-e^{-t}x_i)$.
+
+**The end of the reverse process.** Started from the exact law at time $T$, the reverse process has at time $t$ the law of $e^{-t}X_0+\sqrt{1-e^{-2t}}\,Z$ with $X_0$ uniform on $\{x_1,\dots,x_n\}$ ([[sp-ml-gen]], in the time scale of this module). The mean squared distance between this variable and $X_0$ is $(1-e^{-t})^2\,\E\norm{X_0}^2+(1-e^{-2t})d\to0$ as $t\to0$. So the output converges to a training point chosen uniformly.

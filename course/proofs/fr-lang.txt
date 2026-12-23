@@ -1,0 +1,13 @@
+# fr-lang
+:for fr-lang-t2 | Proof for the example
+Let the collection contain all finite languages and an infinite language $K=\{a_1,a_2,\dots\}$, and suppose that an algorithm identifies every member. The adversary lists $a_1,a_1,a_1,\dots$ until the algorithm answers $\{a_1\}$. This must happen, since the listing could go on forever and would then be a listing of $\{a_1\}$. Next it lists $a_2,a_2,\dots$ until the algorithm answers $\{a_1,a_2\}$, and so on. The result is a listing of $K$, on which the algorithm gives infinitely many different answers. So it does not identify $K$. [[fr-lang-o-gold]] gives an example in which all languages are infinite.
+:for fr-lang-t3
+Let the collection be $L_1,L_2,\dots$, let the target be $K=L_z$, and let $S_t$ be the set of strings listed up to step $t$. We may assume that every $L_i$ is infinite. At step $t$ call $L_n$ with $n\le t$ *critical* if $S_t\subset L_n$ and $L_n\subset L_i$ for every $i<n$ with $S_t\subset L_i$.
+
+**(1) Critical languages are nested.** Let $L_m,L_n$ be critical at step $t$ with $m<n$. Then $S_t\subset L_m$, and the definition for $L_n$ with $i=m$ gives $L_n\subset L_m$.
+
+**(2) The target becomes critical.** Always $S_t\subset L_z$. For $i<z$ with $L_z\not\subset L_i$ there is a string of $K$ that is not in $L_i$. It is listed at some step $t_i$, and from then on $S_t\not\subset L_i$. For $t\ge\max(z,\max_it_i)$ every $i<z$ with $S_t\subset L_i$ satisfies $L_z\subset L_i$. So $L_z$ is critical at all these steps.
+
+**(3) The algorithm.** At step $t$ let $n(t)$ be the largest $n\le t$ for which $L_n$ is critical, and output a string of $L_{n(t)}$ that has not been listed. (If no language is critical, output any string.) For $t$ as in (2), $n(t)\ge z$, and by (1) $L_{n(t)}\subset L_z=K$. So the output is a new string of $K$ from this step on.
+
+The definition of critical compares infinite sets, so this proof gives a rule and not a program. The paper shows how to carry it out with the question "is the string $s$ in $L_i$?" only.

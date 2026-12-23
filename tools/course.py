@@ -197,6 +197,8 @@ def main():
     for f in proofs:
         for i, lab, html in f.html(LAB):
             parse(html, errors, i + ' proof'); p = prose(html)
+            if '$' in html or '[[' in html or ' | ' in (lab or '') or len(lab or '') > 90:
+                errors.append('%s proof: text that was not compiled' % i)
             for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
                 if ch in p:
                     k = p.find(ch); errors.append('%s proof: %s near %r' % (i, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))

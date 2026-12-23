@@ -1,0 +1,5 @@
+# fr-eval
+:for fr-eval-t2 | Proof
+The first claim is [[fr-eval-o-mark]], applied to each $P\in\mathcal P$. For the second, an e-process is bounded, for each $P\in\mathcal P$, by a process $M^P$ that is a test supermartingale under $P$. So $P(\exists t:E_t\ge\tfrac1\alpha)\le P(\sup_tM^P_t\ge\tfrac1\alpha)\le\alpha$ by [[fr-eval-o-ville]]. If one rejects at a stopping time $\tau$ with $E_\tau\ge\tfrac1\alpha$, this event is contained in the one just bounded.
+:for fr-eval-t3 | Proof for a simple null hypothesis
+This is [[fr-eval-o-lr]]. For the composite case we rely on the cited papers. One part is short: if $E^*$ satisfies $\E_Q[E/E^*]\le1$ for every e-variable $E$, then it is log-optimal, because Jensen's inequality gives $\E_Q\log\tfrac E{E^*}\le\log\E_Q\tfrac E{E^*}\le0$. It is unique: if $E$ has the same property, then $R=E/E^*$ satisfies $\E_QR\le1$ and $\E_Q\tfrac1R\le1$. Since $R+\tfrac1R\ge2$ with equality only for $R=1$, $R=1$ almost surely.

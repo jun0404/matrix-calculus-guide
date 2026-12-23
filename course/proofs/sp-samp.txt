@@ -1,0 +1,35 @@
+# sp-samp
+:for sp-samp-thm-vw | Proof
+Write $C=C_{LS}$ and $K_0=\KL(\rho_0\|\pi)$, which we take to be finite. Two preliminary facts.
+
+**(a) $LC\ge1$.** By [[lc-thm-lsip]] $\Var_\pi(x_1)\le C$. Integration by parts gives $\E_\pi[(x_1-\E x_1)\partial_1U]=1$ and $\E_\pi(\partial_1U)^2=\E_\pi\partial_{11}U\le L$. By Cauchy-Schwarz $1\le\Var_\pi(x_1)\,L\le CL$.
+
+**(b) $\E_\rho\norm{\nabla U}^2\le2dL+4L^2C\,\KL(\rho\|\pi)$ for every $\rho$.** Couple $x\sim\rho$ with $x^*\sim\pi$ optimally. Then $\norm{\nabla U(x)}^2\le2\norm{\nabla U(x^*)}^2+2L^2\norm{x-x^*}^2$. The first term has mean $2\,\E_\pi\Delta U\le2dL$ and the second $2L^2W_2(\rho,\pi)^2\le4L^2C\,\KL(\rho\|\pi)$ by [[lc-thm-tal]].
+
+**One step as a continuous process.** Let $x_t=x_0-t\nabla U(x_0)+\sqrt2\,B_t$ for $0\le t\le h$, so $x_h$ is the next iterate, and let $\rho_t$ be the law of $x_t$. Conditionally on $x_0$ the density satisfies a Fokker-Planck equation with constant drift. Averaging over $x_0$,
+$$\partial_t\rho_t=\nabla\cdot\big(\rho_t\,\E[\nabla U(x_0)\mid x_t=x]\big)+\Delta\rho_t=\nabla\cdot\Big(\rho_t\nabla\log\frac{\rho_t}\pi\Big)+\nabla\cdot\big(\rho_t\,\E[\nabla U(x_0)-\nabla U(x_t)\mid x_t=x]\big).$$
+Let $K(t)=\KL(\rho_t\|\pi)$ and $\mathrm{FI}(t)=\E\norm{\nabla\log\tfrac{\rho_t}\pi(x_t)}^2$. Integration by parts and $|\ip ab|\le\tfrac14\norm a^2+\norm b^2$ give
+$$K'(t)=\int\partial_t\rho_t\,\log\frac{\rho_t}\pi=-\mathrm{FI}(t)-\E\Big\langle\nabla\log\tfrac{\rho_t}\pi(x_t),\,\nabla U(x_0)-\nabla U(x_t)\Big\rangle\le-\tfrac34\mathrm{FI}(t)+L^2\,\E\norm{x_t-x_0}^2 .$$
+The log-Sobolev inequality is $\mathrm{FI}\ge\tfrac2CK$. With (b), $\E\norm{x_t-x_0}^2=t^2\,\E\norm{\nabla U(x_0)}^2+2td\le2hd+h^2(2dL+4L^2CK_0)$.
+
+**Collect.** The step condition and (a) give $hL\le\tfrac1{4LC}\le\tfrac14$, so $2h^2dL\le\tfrac12hd$, and $4L^4Ch^2=\tfrac4C(hL^2C)^2\le\tfrac1{4C}$. So
+$$K'(t)\le-\frac3{2C}K(t)+\frac52hdL^2+\frac1{4C}K_0 .$$
+Integrate over $[0,h]$ and put $r=h/C\le\tfrac1{4L^2C^2}\le\tfrac14$: $K(h)\le\big(e^{-3r/2}+\tfrac r4\big)K_0+\tfrac52h^2dL^2$. Finally $e^{-r}-e^{-3r/2}\ge e^{-3r/2}\,\tfrac r2\ge\tfrac12e^{-3/8}r\ge\tfrac r4$. So
+$$\KL(\rho_{k+1}\|\pi)\le e^{-h/C}\,\KL(\rho_k\|\pi)+\tfrac52h^2dL^2 .$$
+**Iterate** with [[sgd-o-rec]]: the noise floor is $\frac{5h^2dL^2/2}{1-e^{-r}}$, and $1-e^{-r}\ge r(1-\tfrac r2)\ge\tfrac78r$. So it is at most $\tfrac{20}7hdL^2C\le8hdL^2C$.
+:for sp-samp-thm-prox | Proof
+**Both half steps are one equation.** Let $p_t$ and $q_t$ be positive smooth densities that solve the same Fokker-Planck equation $\partial_tp=-\nabla\cdot(vp)+\tfrac12\Delta p$ with the same drift $v(x,t)$. For a smooth convex $\phi$,
+$$\frac d{dt}\int\phi\Big(\frac{p_t}{q_t}\Big)q_t\,dx=-\frac12\int\phi''\Big(\frac{p_t}{q_t}\Big)\Big\|\nabla\frac{p_t}{q_t}\Big\|^2q_t\,dx .$$
+To see this, put $w=p/q$ and insert the equations in $\int(\phi'(w)\,\partial_tp+(\phi(w)-w\phi'(w))\,\partial_tq)$. After integration by parts the drift terms are $\int\ip v{q\phi''(w)w\nabla w-q\phi''(w)w\nabla w}=0$, and the terms with $\Delta$ are $-\tfrac12\int\phi''(w)\ip{\nabla w}{\nabla p-w\nabla q}=-\tfrac12\int\phi''(w)\norm{\nabla w}^2q$.
+
+*Forward step.* Adding $N(0,tI)$ to $\rho_k$ and to $\pi$ solves the heat equation, $v=0$. At $t=h$ the laws are $\rho_k^Y$ and $\pi^Y$.
+
+*Backward step.* Let $X_t=X_0+B_t$ with $X_0\sim\pi$ and $\pi_t$ the law of $X_t$. By [[sp-anal-rev]] the reversed process solves $dY=\nabla\log\pi_{h-t}(Y)\,dt+d\tilde B$. Started from the point $y$ at time 0 its value at time $h$ has the law of $X_0$ given $X_h=y$, which is the law of the backward step. So the backward step, applied to $\rho_k^Y$ and to $\pi^Y$, is the solution of one Fokker-Planck equation with two different starts. At time $t$ the second law is $\pi_{h-t}$, and at time $h$ the first is $\rho_{k+1}$.
+
+**The constants of the intermediate laws.** If $\pi$ satisfies the inequality with constant $C$, then $\pi_t$ satisfies it with $C+t$. For the variance let $X\sim\pi$, $Z\sim N(0,tI)$ and $g(z)=\E f(X+z)$. Then
+$$\Var f(X+Z)=\E_Z\Var_Xf(X+Z)+\Var g(Z)\le C\,\E\norm{\nabla f}^2+t\,\E\norm{\nabla g(Z)}^2\le(C+t)\,\E\norm{\nabla f(X+Z)}^2 ,$$
+since $\norm{\nabla g}^2\le\E_X\norm{\nabla f(X+z)}^2$. For the entropy put $g(z)^2=\E f(X+z)^2$. Then $\mathrm{Ent}(f^2)=\E_Z\mathrm{Ent}_X(f^2)+\mathrm{Ent}(g^2)$, and $\norm{\nabla g}=\norm{\E f\nabla f}/g\le(\E_X\norm{\nabla f}^2)^{1/2}$, so the same calculation gives $2(C+t)\E\norm{\nabla f}^2$.
+
+**Chi-square.** Take $\phi(w)=(w-1)^2$, $\phi''=2$. In the forward step $\frac d{dt}\chi^2(\rho_t\|\pi_t)=-\E_{\pi_t}\norm{\nabla w}^2\le-\frac{\chi^2}{C_P+t}$. Integrating from 0 to $h$ gives the factor $\exp\big(-\int_0^h\frac{dt}{C_P+t}\big)=\frac{C_P}{C_P+h}=\frac1{1+h/C_P}$. In the backward step the reference laws are $\pi_{h-t}$, and the same integral appears. Each iteration has two factors.
+
+**KL.** Take $\phi(w)=w\log w$, $\phi''=\tfrac1w$. Then $\frac d{dt}\KL=-\tfrac12\,\mathrm{FI}\le-\frac{\KL}{C_{LS}+t}$ by [[lc-def-lsi]], with the same two factors.

@@ -1,0 +1,15 @@
+# lt-margin
+:for lt-margin-thm-mcallester | Proof
+Write $\mathrm{kl}(a\|b)=a\log\tfrac ab+(1-a)\log\tfrac{1-a}{1-b}$.
+
+**Step 1, an exponential moment.** Let $X_1,\dots,X_n\in[0,1]$ be independent with mean $r$, and $n\ge8$. Then $\E\,e^{n\,\mathrm{kl}(\bar X\|r)}\le2\sqrt n$.
+
+*Reduction to coins.* $\mathrm{kl}(\cdot\|r)$ is convex, so $\Phi(x)=e^{n\,\mathrm{kl}(\bar x\|r)}$ is a convex function of $x\in[0,1]^n$. Given $X$ let $B_1,\dots,B_n$ be independent coins with $P(B_i=1\mid X)=X_i$. Then $\E[B\mid X]=X$, and conditional Jensen gives $\Phi(X)\le\E[\Phi(B)\mid X]$. Without conditioning the $B_i$ are independent coins with success probability $r$.
+
+*The sum.* For coins the factors with $r$ cancel:
+$$\E\,\Phi(B)=\sum_{k=0}^n\binom nkr^k(1-r)^{n-k}\,\frac{(k/n)^k(1-k/n)^{n-k}}{r^k(1-r)^{n-k}}=\sum_{k=0}^n\binom nk\Big(\frac kn\Big)^k\Big(1-\frac kn\Big)^{n-k}.$$
+The terms $k=0,n$ are 1. For $0<k<n$ Stirling's bounds $\sqrt{2\pi k}\,(k/e)^k\le k!\le\sqrt{2\pi k}\,(k/e)^ke^{1/12k}$ show that the term is at most $e^{1/12n}\sqrt{\frac n{2\pi k(n-k)}}$. The function $x\mapsto(x(n-x))^{-1/2}$ is convex on $(0,n)$, so its value at $k$ is at most its integral over $[k-\tfrac12,k+\tfrac12]$. Hence $\sum_{k=1}^{n-1}(k(n-k))^{-1/2}\le\int_0^n\frac{dx}{\sqrt{x(n-x)}}=\pi$. Together $\E\,\Phi(B)\le2+e^{1/12n}\sqrt{\tfrac{\pi n}2}$. For $n\ge8$ the factor $e^{1/12n}\sqrt{\pi/2}$ is at most $1.267$, and $2\le0.733\sqrt n$. So the sum is at most $2\sqrt n$.
+
+**Step 2, all posteriors at once.** The prior $\pi$ does not depend on the sample, so by Tonelli and step 1 $\E_S\,\E_{\theta\sim\pi}\,e^{n\,\mathrm{kl}(\hat R(\theta)\|R(\theta))}\le2\sqrt n$. By Markov's inequality, with probability at least $1-\delta$ the inner mean is at most $2\sqrt n/\delta$. On this event [[lt-margin-lem-dv]] gives for every $q$
+$$n\,\E_q\,\mathrm{kl}\big(\hat R(\theta)\|R(\theta)\big)\le\KL(q\|\pi)+\log\frac{2\sqrt n}\delta .$$
+**Step 3, back to the risks.** $\mathrm{kl}$ is jointly convex ([[lieb-o-scalar]], used for both terms), so $\mathrm{kl}(\E_q\hat R\|\E_qR)\le\E_q\,\mathrm{kl}(\hat R\|R)$. Pinsker's inequality for coins, $\mathrm{kl}(a\|b)\ge2(a-b)^2$, holds because $a\mapsto\mathrm{kl}(a\|b)-2(a-b)^2$ has second derivative $\tfrac1{a(1-a)}-4\ge0$ and vanishes with its first derivative at $a=b$. So $2\big(\E_qR-\E_q\hat R\big)^2\le\tfrac1n\big(\KL(q\|\pi)+\log\tfrac{2\sqrt n}\delta\big)$. Take the square root.
