@@ -1,0 +1,29 @@
+# fr-other 88.0
+heading: Build it from definitions: first results for four of the lines
+Each of the short topics below has a definition and a first theorem that can be proved in a few lines. Here they are for robust estimation, privacy, causal inference and design of experiments.
+:def cont | Contamination
+A law $Q$ is an **$\eps$-contamination** of $P$ if $Q=(1-\eps)P+\eps R$ for some law $R$.
+:prop robust | A limit that no sample size removes
+Let $P_1=N(0,1)$ and $P_2=N(\mu,1)$ with $\mathrm{TV}(P_1,P_2)=\frac\eps{1-\eps}$, $\eps<\tfrac12$. There is one law $Q$ that is an $\eps$-contamination of both. So from data with law $Q$ no estimator can tell which mean is true, and the error is at least $\tfrac\mu2$ for one of them, with $\mu\approx2.5\,\eps$ for small $\eps$.
+:proof
+Let $p_1,p_2$ be the densities and $t=\mathrm{TV}(P_1,P_2)$. The densities $r_1=\tfrac1t(p_2-p_1)^+$ and $r_2=\tfrac1t(p_1-p_2)^+$ integrate to 1. $(1-\eps)p_1+\eps r_1=(1-\eps)\big[p_1+(p_2-p_1)^+\big]=(1-\eps)\max(p_1,p_2)$, because $\tfrac\eps t=1-\eps$. The same holds with 1 and 2 exchanged. For small $\mu$, $t\approx\tfrac\mu{\sqrt{2\pi}}$.
+:def dp | Differential privacy
+A randomized algorithm $M$ is **$\eps$-differentially private** if $P(M(S)\in B)\le e^\eps P(M(S')\in B)$ for all data sets $S,S'$ that differ in one person and all $B$.
+:prop lap | The Laplace mechanism
+Let $q(S)\in\R$ change by at most $\Delta$ when one person changes. Then $M(S)=q(S)+\xi$ with $\xi$ of density $\tfrac\eps{2\Delta}e^{-\eps|u|/\Delta}$ is $\eps$-differentially private, with squared error $\tfrac{2\Delta^2}{\eps^2}$.
+:proof
+The ratio of the densities at $u$ is $\exp\big(\tfrac\eps\Delta(|u-q(S')|-|u-q(S)|)\big)\le e^{\eps|q(S)-q(S')|/\Delta}\le e^\eps$. Integrate over $B$. The variance of the Laplace law with scale $b=\Delta/\eps$ is $2b^2$.
+:def po | Potential outcomes
+Each unit has two **potential outcomes** $Y(1),Y(0)$, with and without treatment, features $X$ and a treatment $A\in\{0,1\}$. Only $Y=Y(A)$ is observed. The **average treatment effect** is $\tau=\E[Y(1)-Y(0)]$.
+:prop ident | When the effect can be computed from the data
+Suppose $A$ is independent of $(Y(0),Y(1))$ given $X$, and $0<e(X)<1$ with $e(x)=P(A=1\mid X=x)$. Then $\tau=\E\big[\E[Y\mid A=1,X]-\E[Y\mid A=0,X]\big]=\E\Big[\frac{AY}{e(X)}-\frac{(1-A)Y}{1-e(X)}\Big]$, if the expectations exist.
+:proof
+$\E[Y\mid A=1,X]=\E[Y(1)\mid A=1,X]=\E[Y(1)\mid X]$ by independence. Average over $X$. For the second form, $\E[AY\mid X]=\E[A\,Y(1)\mid X]=e(X)\,\E[Y(1)\mid X]$.
+:def design | Optimal design
+Given vectors $a_1,\dots,a_m$ spanning $\R^d$, a **design** is a probability $p$ on $\{1,\dots,m\}$ with information matrix $M(p)=\sum_ip_ia_ia_i^T$. A **D-optimal** design maximizes $\log\det M(p)$.
+:prop kw | The largest prediction variance is at least $d$
+For every design with invertible $M(p)$, $\max_ia_i^TM(p)^{-1}a_i\ge d$. A D-optimal design has equality.
+:proof
+$\sum_ip_i\,a_i^TM^{-1}a_i=\tr(M^{-1}M)=d$, and the maximum is at least the average. At a maximizer $p$ of the concave function $\log\det M$, moving toward the point mass at $i$ cannot increase it: the derivative is $\tr\big(M^{-1}(a_ia_i^T-M)\big)=a_i^TM^{-1}a_i-d\le0$ for every $i$.
+:check In the treatment example half of the patients are treated at random. Which formula for $\tau$ results?
+:answer $e(X)=\tfrac12$, so $\tau=\E[2AY-2(1-A)Y]=\E[Y\mid A=1]-\E[Y\mid A=0]$, the difference of the group means.

@@ -1,0 +1,25 @@
+# sp-erg 68.0
+heading: The objects of this module: invariant laws, reversibility, distance to equilibrium
+The law of a diffusion approaches a limit. To say how fast, we need the limit, a distance to it, and a differential inequality for that distance. This section provides the three.
+:def inv | Invariant law, reversible
+A probability $\pi$ is **invariant** for the semigroup $(P_t)$ if $\int P_tf\,d\pi=\int f\,d\pi$ for all bounded $f$ and $t$. The process is **reversible** with respect to $\pi$ if $\int f\,P_tg\,d\pi=\int g\,P_tf\,d\pi$ for all bounded $f,g$ and $t$.
+:prop revinv | Reversible implies invariant
+If the process is reversible with respect to $\pi$, then $\pi$ is invariant, and started from $\pi$ the pairs $(X_0,X_t)$ and $(X_t,X_0)$ have the same law.
+:proof
+Take $f=1$: $\int P_tg\,d\pi=\int g\,P_t1\,d\pi=\int g\,d\pi$. Both sides of the definition are $\E f(X_0)g(X_t)$ and $\E g(X_0)f(X_t)$ with $X_0\sim\pi$. Products $f(x)g(y)$ determine a joint law.
+:def dist | Distance to equilibrium
+For a law $\mu\ll\pi$ with $h=\frac{d\mu}{d\pi}$, the **chi-square divergence** is $\chi^2(\mu\|\pi)=\E_\pi(h-1)^2=\Var_\pi(h)$. The **total variation distance** is $\mathrm{TV}(\mu,\pi)=\tfrac12\E_\pi|h-1|$.
+:prop comp | Comparison
+$2\,\mathrm{TV}(\mu,\pi)\le\sqrt{\chi^2(\mu\|\pi)}$, $\KL(\mu\|\pi)\le\log\big(1+\chi^2(\mu\|\pi)\big)$, and $|\E_\mu f-\E_\pi f|\le\sqrt{\Var_\pi(f)\,\chi^2(\mu\|\pi)}$.
+:proof
+The first is Cauchy-Schwarz for $\E_\pi|h-1|$. For the second, Jensen's inequality for the logarithm gives $\E_\mu\log h\le\log\E_\mu h=\log\E_\pi h^2=\log(1+\chi^2)$. For the third, $\E_\mu f-\E_\pi f=\E_\pi[(f-\E_\pi f)(h-1)]$.
+:prop decay | How an inequality becomes a rate
+Let $u(t)\ge0$ be differentiable with $\dot u\le-2cu$. Then $u(t)\le e^{-2ct}u(0)$. So if along the evolution the divergence $u$ decreases at the rate $D$, $\dot u=-D$, and $D\ge2cu$ for all laws, the divergence decays exponentially.
+:proof
+$\frac d{dt}\big(e^{2ct}u\big)\le0$.
+:text
+This is the plan of the whole module. For the variance the needed inequality is Poincaré's, for the entropy it is the log-Sobolev inequality.
+:ex two | Two states
+A chain on $\{0,1\}$ that switches with probability $a\in(0,1)$ in each step has $\pi=(\tfrac12,\tfrac12)$ and $P^t f-\E_\pi f=(1-2a)^t(f-\E_\pi f)$. So $\chi^2(\mu_t\|\pi)=(1-2a)^{2t}\chi^2(\mu_0\|\pi)$. For $a=\tfrac12$ equilibrium is reached in one step.
+:check Started at state 0 in the example with $a=0.1$, how large is the total variation distance after 10 steps?
+:answer $\tfrac12\cdot0.8^{10}\approx0.054$.

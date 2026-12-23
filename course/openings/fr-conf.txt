@@ -1,0 +1,25 @@
+# fr-conf 82.0
+heading: Build it from definitions: exchangeability and coverage
+Conformal prediction gives a set that contains the next label with a chosen probability, for any prediction rule and any law of the data. The proof uses one symmetry and nothing else.
+:def exch | Exchangeable
+Random variables $S_1,\dots,S_m$ are **exchangeable** if every reordering has the same joint law. I.i.d. variables are exchangeable.
+:lem rank | The rank is uniform
+Let $S_1,\dots,S_{n+1}$ be exchangeable and $k\in\{1,\dots,n\}$. Let $\hat q$ be the $k$-th smallest of $S_1,\dots,S_n$. Then $P(S_{n+1}\le\hat q)\ge\frac k{n+1}$, and if there are no ties almost surely, the probability is exactly $\frac k{n+1}$.
+:proof
+$S_{n+1}\le\hat q$ holds if and only if $S_{n+1}$ is at most the $k$-th smallest of all $n+1$ values: adding $S_{n+1}$ to the list changes the $k$-th smallest value only if $S_{n+1}<\hat q$. Let $q$ be the $k$-th smallest of all $n+1$ values. At least $k$ of the values are at most $q$, so $\sum_{i=1}^{n+1}\mathbf 1_{\{S_i\le q\}}\ge k$. By exchangeability all terms have the same expectation, so each is at least $\frac k{n+1}$. Without ties the sum is exactly $k$.
+:def split | Split conformal set
+Let $\hat f$ be fitted on data that are not used below. For calibration points $(X_i,Y_i)$, $i\le n$, let $S_i=|Y_i-\hat f(X_i)|$, and let $\hat q$ be the $k$-th smallest score with $k=\lceil(1-\alpha)(n+1)\rceil\le n$. The **split conformal set** is $C(x)=[\hat f(x)-\hat q,\ \hat f(x)+\hat q]$.
+:thm cov | Coverage without assumptions on the model
+If the calibration points and $(X_{n+1},Y_{n+1})$ are exchangeable given $\hat f$, then $P(Y_{n+1}\in C(X_{n+1}))\ge1-\alpha$.
+:proof
+$Y_{n+1}\in C(X_{n+1})$ means $S_{n+1}\le\hat q$. The scores are exchangeable, so the lemma gives at least $\frac k{n+1}\ge1-\alpha$.
+:ex marg | Marginal is not conditional
+Two groups of equal size may have coverage $0.8$ and $1$, with average $0.9$. The theorem promises the average only. Let $Z=\mathbf 1_{\{Y\in C(X)\}}$ and $p(X)=\E[Z\mid X]$.
+:prop gap | Measuring the conditional error
+For $R(h)=\E(Z-h(X))^2$, $R(0.9)-R(p)=\E(p(X)-0.9)^2$. In the example this is $\tfrac12(0.1^2+0.1^2)=0.01$. For any fitted $\hat p$, $R(0.9)-R(\hat p)\le R(0.9)-R(p)$.
+:proof
+[[mp-cond-best]] with $Y$ replaced by $Z$ and $g=0.9$. The last claim says that $p$ minimizes $R$.
+:text
+So a fitted predictor of $Z$ gives a lower bound for the conditional error. If no predictor improves on the constant $0.9$, this does not prove that the conditional coverage is right: a better predictor may exist. (This is the idea behind the diagnostics studied by Braun and coauthors, ICML 2026. The calculation here is a course derivation.)
+:check With $n=99$ calibration points and $\alpha=0.1$, which score is $\hat q$?
+:answer $k=\lceil0.9\cdot100\rceil=90$, the 90th smallest.

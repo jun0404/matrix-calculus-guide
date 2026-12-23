@@ -1,0 +1,27 @@
+# sp-samp 69.0
+heading: The objects of this module: target, Markov kernel, invariance
+We want samples from a density that is known only up to a constant. The idea is to build a Markov chain that leaves the target unchanged and forgets where it started.
+:def target | Unnormalized target
+The **target** is $\pi(x)=\frac1Ze^{-U(x)}$ on $\R^d$. The **potential** $U$ can be evaluated, the **normalizing constant** $Z=\int e^{-U}$ is unknown.
+:text
+A method may use $U(x)-U(y)$ and $\nabla U(x)=-\nabla\log\pi(x)$. The constant $Z$ does not appear in either.
+:def kernel | Markov kernel
+A **Markov kernel** $P(x,dy)$ gives for each $x$ a probability on $\R^d$, measurable in $x$. It moves laws, $(\mu P)(B)=\int P(x,B)\,\mu(dx)$, and functions, $(Pf)(x)=\int f(y)P(x,dy)$. $\pi$ is **invariant** if $\pi P=\pi$.
+:prop db | Detailed balance implies invariance
+If $\pi(dx)P(x,dy)=\pi(dy)P(y,dx)$ as measures on pairs, then $\pi P=\pi$. If $\pi$ is invariant for $P_1$ and for $P_2$, it is invariant for $P_1P_2$ and for $\tfrac12(P_1+P_2)$.
+:proof
+Integrate over $x$: $\int\pi(dx)P(x,B)=\int_B\pi(dy)\int P(y,dx)=\pi(B)$. For the composition $\pi P_1P_2=\pi P_2=\pi$, and mixtures are linear.
+:prop tv | A step never increases the distance
+$\mathrm{TV}(\mu P,\nu P)\le\mathrm{TV}(\mu,\nu)$. If $P(x,\cdot)\ge\delta\,\rho(\cdot)$ for all $x$ with one probability $\rho$ and $\delta>0$, then $\mathrm{TV}(\mu P,\nu P)\le(1-\delta)\,\mathrm{TV}(\mu,\nu)$.
+:proof
+For $0\le f\le1$ also $0\le Pf\le1$, and $\int f\,d(\mu P)-\int f\,d(\nu P)=\int Pf\,d\mu-\int Pf\,d\nu\le\mathrm{TV}(\mu,\nu)$. Under the second assumption write $P=\delta\rho+(1-\delta)P'$ with a Markov kernel $P'$. The first part gives the same law for both starts.
+:text
+So a chain that satisfies the condition with $\delta$ converges to its unique invariant law at the rate $(1-\delta)^t$. In high dimension $\delta$ is usually tiny, and the finer tools of this module are needed.
+:def mc | Error of an average along the chain
+For a stationary chain with $f_t=f(X_t)$ and correlations $\rho_k=\mathrm{Corr}(f_0,f_k)$, the **integrated autocorrelation time** is $\tau=1+2\sum_{k\ge1}\rho_k$.
+:prop ess | Dependent samples count less
+If $\sum_k|\rho_k|<\infty$, then $n\,\Var\big(\tfrac1n\sum_{t=1}^nf_t\big)\to\tau\,\Var_\pi(f)$. So $n$ steps are worth about $n/\tau$ independent samples.
+:proof
+$\Var(\sum_tf_t)=\Var_\pi(f)\big(n+2\sum_{k=1}^{n-1}(n-k)\rho_k\big)$. Divide by $n$ and use dominated convergence for the series.
+:check A chain has $\rho_k=0.9^k$. How many steps give the accuracy of 100 independent samples?
+:answer $\tau=1+2\cdot\tfrac{0.9}{0.1}=19$, so about 1900.

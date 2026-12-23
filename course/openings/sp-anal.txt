@@ -1,0 +1,29 @@
+# sp-anal 67.0
+heading: The objects of this module: semigroups, test functions, integration by parts
+A diffusion can be followed in two ways: path by path, or through the averages of functions along it. The second view leads to differential operators. This section defines the averages and the rule that moves an operator from a function to a density.
+:def semi | Transition semigroup
+For a Markov process in $\R^d$ whose law does not depend on the starting time, let $(P_tf)(x)=\E[f(X_t)\mid X_0=x]$ for bounded measurable $f$.
+:prop semip | Three properties
+$P_0f=f$, $P_{s+t}f=P_s(P_tf)$, and $\sup|P_tf|\le\sup|f|$. If $f\ge0$ then $P_tf\ge0$, and $P_t1=1$.
+:proof
+By the tower rule and the Markov property $\E[f(X_{s+t})\mid X_0=x]=\E\big[(P_tf)(X_s)\mid X_0=x\big]$. The rest are properties of averages.
+:text
+This is the rule $e^{(s+t)A}=e^{sA}e^{tA}$ for operators. The generator is the derivative of $P_t$ at $t=0$, as $A$ is the derivative of $e^{tA}$.
+:def test | Test function, divergence, Laplacian
+A **test function** is a smooth function on $\R^d$ that vanishes outside a bounded set. For a vector field $v$ the **divergence** is $\nabla\cdot v=\sum_i\partial_iv_i$, and the **Laplacian** is $\Delta f=\nabla\cdot\nabla f=\sum_i\partial_{ii}f$.
+:prop ibp | Integration by parts
+For a test function $f$ and continuously differentiable $v$ and $p$,
+$$\int\ip{\nabla f}v\,dx=-\int f\,\nabla\cdot v\,dx,\qquad\int(\partial_{ij}f)\,p\,dx=\int f\,\partial_{ij}p\,dx,$$
+the second for twice continuously differentiable $p$.
+:proof
+Integrate $\partial_i(fv_i)$ over $x_i$ first (Fubini). The integral is 0, because $f$ vanishes for large $|x_i|$. So $\int(\partial_if)v_i=-\int f\,\partial_iv_i$. Add over $i$. Apply it twice for the second formula.
+:def adjop | Formal adjoint
+For a differential operator $\mathcal L$ the **formal adjoint** $\mathcal L^*$ is the operator with $\int(\mathcal Lf)\,p\,dx=\int f\,(\mathcal L^*p)\,dx$ for all test functions $f$ and smooth $p$.
+:prop weak | From averages to an equation for the density
+Let $X_t$ have a density $p_t$ that is smooth in $(t,x)$, and suppose $\frac d{dt}\E f(X_t)=\E(\mathcal Lf)(X_t)$ for all test functions $f$. Then $\partial_tp_t=\mathcal L^*p_t$.
+:proof
+The assumption reads $\int f\,\partial_tp_t\,dx=\int(\mathcal Lf)\,p_t\,dx=\int f\,\mathcal L^*p_t\,dx$. So $\int f\,(\partial_tp_t-\mathcal L^*p_t)\,dx=0$ for all test functions. If the continuous bracket were positive at a point, it would be positive on a small ball, and a test function that is positive exactly there would give a positive integral.
+:ex drift | Pure transport
+For $\dot x=v(x)$ the operator is $\mathcal Lf=\ip v{\nabla f}$ and $\mathcal L^*p=-\nabla\cdot(vp)$. The equation $\partial_tp+\nabla\cdot(vp)=0$ is the **continuity equation**: probability is moved, not created.
+:check Find $\mathcal L^*$ for $\mathcal Lf=-xf'+f''$ on $\R$.
+:answer $\mathcal L^*p=(xp)'+p''$.

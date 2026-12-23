@@ -1,0 +1,21 @@
+# fr-index 75.0
+heading: Build it from definitions: Hermite polynomials and the size of the first signal
+How hard is it to find the direction $w_\ast$ in $y=\sigma_\ast(\ip{w_\ast}x)$? The answer is read off an expansion of $\sigma_\ast$ in polynomials that are orthogonal for the Gaussian law.
+:def her | Hermite polynomials
+$\mathrm{He}_k(z)=(-1)^k\frac{\phi^{(k)}(z)}{\phi(z)}$ with the Gaussian density $\phi$. So $\mathrm{He}_0=1$, $\mathrm{He}_1=z$, $\mathrm{He}_2=z^2-1$, $\mathrm{He}_3=z^3-3z$.
+:prop orth | Orthogonality and derivatives
+For $Z\sim N(0,1)$, $\E[\mathrm{He}_j(Z)\mathrm{He}_k(Z)]=k!\,\mathbf 1_{\{j=k\}}$. If $g$ has $k$ derivatives of at most polynomial growth, $\E[g(Z)\mathrm{He}_k(Z)]=\E\,g^{(k)}(Z)$.
+:proof
+$\E[g\,\mathrm{He}_k]=(-1)^k\int g\,\phi^{(k)}=\int g^{(k)}\phi$ after $k$ integrations by parts. With $g=\mathrm{He}_j$, a polynomial of degree $j$ with leading coefficient 1, the $k$-th derivative is 0 for $j<k$ and $k!$ for $j=k$. By symmetry the case $j>k$ is 0 too.
+:prop corr | Correlated Gaussians
+Let $(Z,Z')$ be Gaussian with variances 1 and covariance $\rho$. Then $\E[\mathrm{He}_j(Z)\mathrm{He}_k(Z')]=\rho^kk!\,\mathbf 1_{\{j=k\}}$.
+:proof
+The generating function $\sum_k\frac{s^k}{k!}\mathrm{He}_k(z)=\frac{\phi(z-s)}{\phi(z)}=e^{sz-s^2/2}$ is Taylor's formula. So $\sum_{j,k}\frac{s^jt^k}{j!k!}\E[\mathrm{He}_j(Z)\mathrm{He}_k(Z')]=e^{-(s^2+t^2)/2}\E e^{sZ+tZ'}=e^{\rho st}$. Compare coefficients of $s^jt^k$.
+:thm land | The correlation with the truth as a power series
+Let $x\sim N(0,I_d)$, let $w,w_\ast$ be unit vectors with $m=\ip w{w_\ast}$, and let $f,g$ be polynomials with $f=\sum_k\frac{a_k}{k!}\mathrm{He}_k$, $g=\sum_k\frac{c_k}{k!}\mathrm{He}_k$. Then $\E[f(\ip wx)\,g(\ip{w_\ast}x)]=\sum_k\frac{a_kc_k}{k!}m^k$.
+:proof
+$\ip wx$ and $\ip{w_\ast}x$ are Gaussian with covariance $m$. Insert the expansions and use the previous result.
+:text
+**The decisive number.** A random start in dimension $d$ has $m\approx d^{-1/2}$. If $k$ is the first index with $a_kc_k\ne0$, $k\ge1$, the gradient of the correlation with respect to $m$ is of order $m^{k-1}\approx d^{-(k-1)/2}$. For $k=1$ the signal is there from the start. For $k=2$ it is weak, and for $k\ge3$ it is so weak that many more samples are needed. This index is the information exponent of [[fr-index-d1]].
+:check Find the first nonzero index $k\ge1$ for $\sigma_\ast(z)=z^2$, $z^3$ and $z^3-3z$.
+:answer 2, 1 and 3, since $z^3=\mathrm{He}_3+3\mathrm{He}_1$.

@@ -1,0 +1,23 @@
+# fr-scaling 76.0
+heading: Build it from definitions: how a power law arises
+Losses of large models fall like powers of the training time and of the size. One linear calculation produces such powers from a power law in the data.
+:def pl | Power law, exponent
+$r(t)$ follows a **power law with exponent $\beta$** if $c_1t^{-\beta}\le r(t)\le c_2t^{-\beta}$ for large $t$, written $r(t)\asymp t^{-\beta}$. On a plot with logarithmic axes it is a line of slope $-\beta$.
+:def modes | Linear model in modes
+Gradient flow on a quadratic loss with eigenvalues $\lambda_k$ and initial loss $s_k$ in mode $k$ has the loss $r(t)=\sum_ks_ke^{-2\lambda_kt}$.
+:thm time | Training time
+Let $\lambda_k=k^{-a}$ and $s_k=k^{-b}$ for $k\ge1$, with $a>0$ and $b>1$. Then $r(t)\asymp t^{-(b-1)/a}$.
+:proof
+Let $K=t^{1/a}$, so that $\lambda_kt=(K/k)^a$. **Lower bound:** for $k\ge K$ the exponential factor is at least $e^{-2}$, and $\sum_{k\ge K}k^{-b}\ge\int_{K+1}^\infty x^{-b}dx=\frac{(K+1)^{-(b-1)}}{b-1}$. **Upper bound:** the modes $k>K$ contribute at most $\sum_{k>K}k^{-b}\le K^{-b}+\frac{K^{-(b-1)}}{b-1}$. For $k\le K$ use $e^{-2y}\le C_my^{-m}$ with $y=(K/k)^a$ and $m$ so large that $am>b$: $\sum_{k\le K}k^{-b}C_m(k/K)^{am}\le C_mK^{-am}\sum_{k\le K}k^{am-b}\le C_m'K^{-am}K^{am-b+1}=C_m'K^{-(b-1)}$. Finally $K^{-(b-1)}=t^{-(b-1)/a}$.
+:text
+At time $t$ the modes up to $K=t^{1/a}$ have been learned and the others have not. The loss is the tail of the signal beyond $K$. That picture explains the exponent without the calculation.
+:cor size | Model size
+A model that can represent only the first $N$ modes has the final loss $\sum_{k>N}k^{-b}\asymp N^{-(b-1)}$. So training beyond the time $t\asymp N^a$ brings no further gain.
+:proof
+The same tail sum, and $K=N$ at $t=N^a$.
+:ex num | Reading exponents
+For $a=1.5$, $b=1.75$ the loss falls like $t^{-0.5}$ and like $N^{-0.75}$. Four times the training time halves the loss. Four times the size reduces the floor by $4^{-0.75}\approx0.35$.
+:text
+**Limits of this model.** The eigenvalues are fixed, so there is no feature learning. The labels have no noise and the data are not finite. The solvable models below add these effects one at a time.
+:check Two runs with 10 times the time differ in loss by a factor 2. Estimate the exponent.
+:answer $\log_{10}2\approx0.30$.

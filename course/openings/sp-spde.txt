@@ -1,0 +1,27 @@
+# sp-spde 70.0
+heading: The objects of this module: orthonormal bases of functions, trace class, the heat semigroup
+A stochastic partial differential equation is a system of infinitely many ordinary stochastic equations, one for each Fourier mode. This section makes the word "infinitely many" safe.
+:def onb | Orthonormal basis of a Hilbert space
+A sequence $e_1,e_2,\dots$ in a Hilbert space $H$ is an **orthonormal basis** if $\ip{e_j}{e_k}=\mathbf 1_{\{j=k\}}$ and only $u=0$ is orthogonal to all $e_k$.
+:thm pars | Expansion and Parseval
+For $u\in H$ let $u_k=\ip u{e_k}$. Then $\sum_ku_k^2=\norm u^2$ and $\sum_{k\le n}u_ke_k\to u$. Conversely, if $\sum_kc_k^2<\infty$, then $\sum_kc_ke_k$ converges in $H$.
+:proof
+Let $s_n=\sum_{k\le n}u_ke_k$. $u-s_n$ is orthogonal to $s_n$, so $\norm u^2=\norm{s_n}^2+\norm{u-s_n}^2$ and $\sum_{k\le n}u_k^2\le\norm u^2$. So $\norm{s_n-s_m}^2=\sum_{m<k\le n}u_k^2$ is small, the sequence is Cauchy, and it converges to some $s$. $u-s$ is orthogonal to every $e_k$, so $u=s$. The converse uses the same Cauchy argument.
+:ex sine | Sine functions
+In $L^2(0,\pi)$ the functions $e_k(x)=\sqrt{2/\pi}\sin(kx)$ are orthonormal, because $\int_0^\pi\sin(jx)\sin(kx)dx=\tfrac\pi2\mathbf 1_{\{j=k\}}$. They form a basis (Fourier's theorem, quoted). They vanish at both ends, and $e_k''=-k^2e_k$.
+:def tr | Trace class
+A symmetric operator with $Qe_k=q_ke_k$, $q_k\ge0$, is of **trace class** if $\tr Q=\sum_kq_k<\infty$.
+:prop rand | When a random series is an element of the space
+Let $\xi_k$ be independent $N(0,1)$ and $q_k\ge0$. If $\sum_kq_k<\infty$, then $\sum_k\sqrt{q_k}\,\xi_ke_k$ converges in $L^2(\Omega;H)$, and its squared norm has mean $\tr Q$. If $q_k=1$ for all $k$, then $\sum_{k\le n}\xi_k^2\to\infty$ almost surely, so the series defines no element of $H$.
+:proof
+$\E\norm{\sum_{m<k\le n}\sqrt{q_k}\xi_ke_k}^2=\sum_{m<k\le n}q_k$. This gives a Cauchy sequence in the complete space $L^2(\Omega;H)$. In the second case the law of large numbers gives $\tfrac1n\sum_{k\le n}\xi_k^2\to1$ almost surely.
+:def heat | Heat semigroup
+For $u=\sum_ku_ke_k\in L^2(0,\pi)$ let $S(t)u=\sum_ke^{-k^2t}u_ke_k$.
+:prop heatp | Properties
+$S(0)=I$, $S(s+t)=S(s)S(t)$, $\norm{S(t)u}\le e^{-t}\norm u$, and for $t>0$ the function $v(t,x)=(S(t)u)(x)$ is smooth and solves $\partial_tv=\partial_{xx}v$ with zero boundary values.
+:proof
+The first three are read off the coefficients. For $t>0$ the factors $e^{-k^2t}$ decrease faster than any power of $k$, so the series may be differentiated term by term, and each term satisfies the equation.
+:text
+High modes are damped like $e^{-k^2t}$. This smoothing competes with the roughness of the noise. In one dimension the smoothing wins, in two it does not ([[sp-spde-dim]]).
+:check For which exponents $a$ is $q_k=k^{-a}$ of trace class?
+:answer $a>1$.
