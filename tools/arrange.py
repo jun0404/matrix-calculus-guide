@@ -158,6 +158,13 @@ def arrange(page, D, searches):
     note = '<p class="keylegend">%s</p>\n' % order['note']
     page = page[:a] + note + '\n'.join(cards) + page[b:]
     page = page.replace('numbered modules in 13 parts', 'modules in %d parts' % len(order['parts']))
+    # the badge next to a statement looks at every proof box that follows it, not only at the first
+    old = """        if (/^Stated without proof/i.test(pl)) { kind = 'cited'; txt = 'Cited'; }"""
+    new = """        for (var q = nx, best = ''; q && q.classList.contains('prf'); q = q.nextElementSibling) { var dk = q.getAttribute('data-kind'); if (dk === 'full') { best = 'full'; break; } if (dk) best = dk; }
+        if (best) { kind = best === 'full' ? 'full' : 'sketch'; txt = best === 'full' ? 'Full proof' : 'Sketch or partial proof'; }
+        else if (/^(Stated without proof|Source)/i.test(pl)) { kind = 'cited'; txt = 'Cited'; }"""
+    assert page.count(old) == 1
+    page = page.replace(old, new)
     n = len(placed)
     for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
                  ('and every section ends with study notes.', 'and most sections end with study notes.'),

@@ -24,7 +24,7 @@ $$-\Lambda'(t)\le e^{-2t}\,\E_\gamma P_t\frac{\norm{\nabla g}^2}g=e^{-2t}\,\E_\g
 **Conclusion.** For $f$ smooth and bounded with bounded derivatives take $g=f^2+\eps$. Then $\frac{\norm{\nabla g}^2}g=\frac{4f^2\norm{\nabla f}^2}{f^2+\eps}\le4\norm{\nabla f}^2$, so $\mathrm{Ent}_\gamma(f^2+\eps)\le2\,\E_\gamma\norm{\nabla f}^2$. Let $\eps\to0$. A general $f$ is approximated by $f_n=f\chi(\cdot/n)$ with a smooth cutoff $\chi$ and by truncating large values.
 :for lc-cor-gconc | Proof
 By [[lc-thm-gross]] the constant is $C=1$. Apply [[lc-thm-herbst]] to $F$ and to $-F$ and add the two probabilities. For the variance, a function with Lipschitz constant 1 is a uniform limit of smooth functions with $\norm{\nabla F}\le1$ (average it over small Gaussian shifts), and [[lc-thm-gpoinc]] gives $\Var F(g)\le1$ for these.
-:for lc-thm-tal | Proof, with two facts from analysis quoted
+:for lc-thm-tal | part: Proof, with two facts from analysis quoted
 This is the proof of Bobkov, Gentil and Ledoux (2001). It uses the duality formula of optimal transport and the Hopf-Lax formula.
 
 **The two facts.** For bounded Lipschitz $f$ and $t>0$ let $Q_tf(x)=\inf_y\big(f(y)+\tfrac1{2t}\norm{x-y}^2\big)$. (1) $Q_tf\to f$ as $t\to0$, and for almost every $(t,x)$ it is differentiable with $\partial_tQ_tf=-\tfrac12\norm{\nabla Q_tf}^2$ (Evans, <em>Partial Differential Equations</em>, Section 3.3). (2) $\tfrac12W_2(\nu,\pi)^2=\sup_f\big(\int Q_1f\,d\nu-\int f\,d\pi\big)$ over bounded Lipschitz $f$ (Kantorovich duality, Villani, <em>Topics in Optimal Transportation</em>, Theorem 1.3).

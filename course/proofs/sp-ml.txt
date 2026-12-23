@@ -5,7 +5,7 @@ The forward process $dX=-\tfrac12X\,dt+dB$ has the drift $a(x)=-\tfrac12x$ and $
 By [[sp-anal-pf]] the equation $\dot x=-\tfrac12x-\tfrac12\nabla\log p_t(x)$, run forward from $x_0\sim p_0$, has the marginal $p_t$ at every time. Its flow is invertible, by uniqueness for ordinary differential equations ([[m9-o-picard]]). So running it backward from $p_T$ gives $p_0$ at the end. Backward in time means that the right side changes its sign.
 
 Starting from $N(0,I)$ and not from $p_T$ introduces an error. [[fr-diff-o-flow]] computes it for Gaussian data.
-:for sp-ml-path | Proof for the simulated equation
+:for sp-ml-path | part: Proof for the simulated equation
 Let $X_{n+1}=X_n+h\,f_\theta(X_n)+\sqrt h\,g_\theta(X_n)\,\xi_n$ for $n<N$ in one dimension, with a fixed start. Let $f,g$ be continuously differentiable in $(x,\theta)$ with bounded derivatives, and let $\ell$ have a bounded continuous derivative. (More dimensions change only the notation.)
 
 **The derivative along a path.** For fixed $\xi_1,\dots,\xi_N$ the value $X_N$ is a composition of continuously differentiable maps, and $D_n=\partial_\theta X_n$ satisfies $D_0=0$ and

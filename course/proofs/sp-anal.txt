@@ -9,7 +9,7 @@ $$\frac{u(t,x)-u(t+h,x)}h=\frac1h\int_t^{t+h}\E\big[(\mathcal Lu(t+h,\cdot))(X^{
 So $-\partial_tu=\mathcal Lu$.
 
 **Forward equation.** Dynkin's formula ([[sp-anal-dynkin]]) says that $\frac d{dt}\E f(X_t)=\E(\mathcal Lf)(X_t)$ for test functions $f$. By [[sp-anal-o-weak]] a smooth density satisfies $\partial_tp=\mathcal L^*p$, and $\mathcal L^*$ is computed with [[sp-anal-o-ibp]]: one integration by parts for each first derivative and two for each second derivative.
-:for sp-anal-gir | Proof for bounded integrands
+:for sp-anal-gir | part: Proof for bounded integrands
 Let $\norm{\theta_t}\le K$. (Under Novikov's condition one more limit argument is needed, for which see Revuz and Yor, <em>Continuous Martingales and Brownian Motion</em>, Chapter VIII.)
 
 **$Z$ is a martingale with mean 1.** By Itô's formula for the exponential, $dZ_t=Z_t\theta_t^TdB_t$, up to a stopping time that keeps $Z$ bounded. So $\E Z_{t\wedge\tau}=1$. The process $Z_t^2=\exp\big(\int2\theta^TdB-\tfrac12\int\norm{2\theta}^2dt\big)\,e^{\int\norm\theta^2dt}$ is of the same form up to a factor of at most $e^{K^2T}$, so $\E Z_{t\wedge\tau}^2\le e^{K^2T}$ for all these stopping times. Hence the stopped variables are uniformly integrable, the stopping can be removed, and $\E\int_0^TZ_t^2\norm{\theta_t}^2dt<\infty$. So $Z$ is a true martingale by [[sp-ito-itoprop]], and $Q$ is a probability.

@@ -1,0 +1,13 @@
+# dl-linear
+:for dl-linear-thm-soudry | part: Proof of the direction and of the leading term
+We prove $w_k=\hat w\log k+o(\log k)$, which contains the last sentence of the theorem. The sharper remainder $O(\log\log k)$ is in the source. As there, $\phi'<0$ everywhere. Let $\hat u$ be the unit vector of largest margin $\rho^\star=\min_iz_i^T\hat u>0$, $R=\max_i\norm{z_i}$, $L_k=L(w_k)$, $g_k=\norm{\nabla L(w_k)}$ and $G_k=\sum_i-\phi'(z_i^Tw_k)$. Since $-\nabla L(w_k)=\sum_i-\phi'(z_i^Tw_k)z_i$,
+$$\rho^\star G_k\le\ip{-\nabla L(w_k)}{\hat u}\le g_k\le R\,G_k .$$
+**Step 1, all margins tend to infinity.** $\nabla L$ is Lipschitz with constant $\beta\norm Z^2$. By the descent lemma ([[gd-thm-smooth]]) $L_{k+1}\le L_k-\gamma\big(1-\tfrac{\gamma\beta\norm Z^2}2\big)g_k^2$, so $\sum_kg_k^2<\infty$, $g_k\to0$ and $G_k\to0$. So $\phi'(z_i^Tw_k)\to0$ for every $i$. On bounded sets $\phi'$ stays away from 0 by continuity, and near $-\infty$ by assumption. Hence $z_i^Tw_k\to\infty$, $L_k\to0$ and $\norm{w_k}\to\infty$.
+
+**Step 2, the tail.** The hypothesis gives $-\phi'(a)e^a\to1$, and integration gives $\phi(a)e^a\to1$ as $a\to\infty$. So $G_k/L_k\to1$. Moreover $\phi'(a+s)/\phi'(a)\to1$ when $a\to\infty$ and $s\to0$. On the segment from $w_k$ to $w_{k+1}$ every margin changes by at most $R\gamma g_k\to0$, so the gradient changes by at most $o(1)\,G_k=o(1)\,g_k$. Integrating along the segment,
+$$L_{k+1}=L_k-(1+o(1))\,\gamma\,g_k^2 .$$
+**Step 3, the direction.** By step 2 and $g_k\ge\rho^\star G_k$, $\log L_{k+1}\le\log L_k-(1-o(1))\gamma\frac{g_k^2}{L_k}\le\log L_k-(1-o(1))\,\rho^\star\,\gamma g_k$. Let $S_k=\sum_{j<k}\gamma g_j$. Then $\norm{w_k}\le\norm{w_0}+S_k$, so $S_k\to\infty$, and adding up
+$$-\log L_k\ge(1-o(1))\,\rho^\star S_k\ge(1-o(1))\,\rho^\star\norm{w_k}.$$
+On the other hand $L_k\ge\phi\big(\min_iz_i^Tw_k\big)$, so $\min_iz_i^Tw_k\ge-\log L_k-o(1)$. Together $\liminf_k\min_i\frac{z_i^Tw_k}{\norm{w_k}}\ge\rho^\star$. No unit vector has a margin above $\rho^\star$, and only $\hat u$ reaches it. By compactness every convergent subsequence of $w_k/\norm{w_k}$ tends to $\hat u$, so the whole sequence does.
+
+**Step 4, the length.** By step 2 and $\rho^\star G_k\le g_k\le RG_k$ there are $0<c<C$ with $L_k-CL_k^2\le L_{k+1}\le L_k-cL_k^2$ for large $k$. So $\frac1{L_{k+1}}-\frac1{L_k}$ stays between two positive constants, $\frac1{L_k}$ grows like $k$, and $-\log L_k=\log k+O(1)$. Since $\phi(\min_iz_i^Tw_k)\le L_k\le n\,\phi(\min_iz_i^Tw_k)$, the smallest margin is $\log k+O(1)$. By step 3 it is also $(1+o(1))\rho^\star\norm{w_k}$. So $\norm{w_k}=(1+o(1))\frac{\log k}{\rho^\star}$ and $w_k=\frac{\hat u}{\rho^\star}\log k+o(\log k)=\hat w\log k+o(\log k)$.

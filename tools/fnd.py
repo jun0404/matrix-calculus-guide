@@ -8,7 +8,8 @@ Two kinds of files use it:
     course/core/<module id>.txt         a complete new module.
 
 Format. The first line is "# <chapter id> <number>". A blank line separates paragraphs. A line that starts with
-"- " or "1. " makes a list. $...$ is an inline formula, $$...$$ a displayed one. **...** is a key term.
+"- " or "1. " makes a list. $...$ is an inline formula, $$...$$ a displayed one. **...** is a key term, *...* is
+emphasis.
 [[id]] links to an item and prints its label, looked up in the course, so a reference can never name the wrong
 number. [[.slug]] is an item of the same file, [[id|text]] prints the given text. Commands, each on its own line:
 
@@ -115,13 +116,18 @@ class Src:
                     return '<a class="ref" href="#%s">%s</a>' % (i, t)
                 seg = re.sub(r'\[\[([^\]]+)\]\]', link, seg)
                 seg = seg.replace(' < ', ' &lt; ')
-                out.append(re.sub(r'\*\*', '\u0001', seg))
+                out.append(seg.replace('**', '\u0001').replace('*', '\u0002'))
         t = ''.join(out)
         while '\u0001' in t:
             t = t.replace('\u0001', '<strong>', 1)
             if '\u0001' not in t:
                 raise SystemExit('%s: unbalanced ** near %r' % (self.path, t[-80:]))
             t = t.replace('\u0001', '</strong>', 1)
+        while '\u0002' in t:                                                  # *text* is emphasis
+            t = t.replace('\u0002', '<em>', 1)
+            if '\u0002' not in t:
+                raise SystemExit('%s: unbalanced * near %r' % (self.path, t[-80:]))
+            t = t.replace('\u0002', '</em>', 1)
         return t
 
     def body(self, s, L):
@@ -252,6 +258,9 @@ class Proofs:
 
         :for <id of the statement> | optional label (default "Proof", "Complete proof" after an idea of proof)
 
+    A label that starts with "part: " marks a proof that covers a part of the statement or quotes a tool. All others
+    count as complete, and the badge next to the statement says so.
+
     followed by the text in the format above. The proof is placed after the statement, or after the box with the idea
     of the proof or the source that already follows it.
     """
@@ -300,7 +309,8 @@ def place_proofs(p, blocks, L, to_text, to_tokens):
                 if not n:
                     break
                 idea = True; at = box_end(t, at + n.group(0).index('<div'))
-            t = t[:at] + '\n<div class="box prf" id="%s-proof"><div class="label">%s</div>\n%s\n</div>' % (i, lab or ('Complete proof' if idea else 'Proof'), b) + t[at:]
+            t = t[:at] + '\n<div class="box prf" id="%s-proof" data-kind="%s"><div class="label">%s</div>\n%s\n</div>' % (
+                i, 'part' if (lab or '').startswith('part: ') else 'full', (lab or ('Complete proof' if idea else 'Proof')).replace('part: ', ''), b) + t[at:]
             bl['c'] = to_tokens(t); ids.append(i + '-proof'); break
         else:
             raise SystemExit('%s: no statement %s' % (p.path, i))

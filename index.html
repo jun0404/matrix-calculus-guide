@@ -1231,7 +1231,9 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
       var nx = b.nextElementSibling, kind = 'cited', txt = 'Cited';
       if (nx && nx.classList.contains('prf')) {
         var pl = ($('.label', nx) || nx).textContent.replace(/\s+/g, ' ').trim();
-        if (/^Stated without proof/i.test(pl)) { kind = 'cited'; txt = 'Cited'; }
+        for (var q = nx, best = ''; q && q.classList.contains('prf'); q = q.nextElementSibling) { var dk = q.getAttribute('data-kind'); if (dk === 'full') { best = 'full'; break; } if (dk) best = dk; }
+        if (best) { kind = best === 'full' ? 'full' : 'sketch'; txt = best === 'full' ? 'Full proof' : 'Sketch or partial proof'; }
+        else if (/^(Stated without proof|Source)/i.test(pl)) { kind = 'cited'; txt = 'Cited'; }
         else if (pl === 'Proof' || /^Proof \d+:/.test(pl)) { kind = 'full'; txt = 'Full proof'; }
         else { kind = 'sketch'; txt = 'Sketch or partial proof'; }
       }
