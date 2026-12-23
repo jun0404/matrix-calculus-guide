@@ -1,0 +1,89 @@
+=== s1
+:drill d1 | Average on cells
+On $\{1,2,3,4\}$ with equal probabilities let $Y=(3,5,0,8)$ and let $\mathcal G$ have the cells $\{1,2\}$ and $\{3,4\}$. Find $\E[Y\mid\mathcal G]$ and its mean.
+:hint
+One average for each cell.
+:sol
+$(4,4,4,4)$. The two cell averages agree, so here the information does not change the prediction. The mean is $4=\E Y$.
+:drill d2 | Unequal weights
+The same $Y$ and $\mathcal G$ with $P=(0.1,0.3,0.2,0.4)$.
+:hint
+$\E[Y\mathbf 1_C]/P(C)$.
+:sol
+First cell: $\tfrac{0.3+1.5}{0.4}=4.5$. Second: $\tfrac{0+3.2}{0.6}=\tfrac{16}3$. The mean is $0.4\cdot4.5+0.6\cdot\tfrac{16}3=1.8+3.2=5=\E Y$.
+:drill d3 | A table of counts
+In a test set, 30 images show cats, of which 24 are labeled cat, and 70 show dogs, of which 7 are labeled cat. Find $P(\text{cat}\mid\text{labeled cat})$.
+:hint
+Count the images that are labeled cat.
+:sol
+$\tfrac{24}{24+7}=\tfrac{24}{31}\approx0.774$.
+=== s2
+:drill d4 | Two versions
+Let $U$ be uniform on $(0,1)$ and $Y=U$. Which of these are versions of $\E[Y\mid U]$: $g_1(u)=u$, $g_2(u)=u$ for irrational $u$ and $0$ for fractions, $g_3(u)=u\mathbf 1_{\{u<1/2\}}$?
+:hint
+Versions may differ on a set of probability 0.
+:sol
+$g_1$ and $g_2$, because the fractions have length 0. $g_3$ differs from $g_1$ on a set of probability $\tfrac12$.
+:drill d5 | Check the definition
+$U$ is uniform on $(0,1)$, $\mathcal G=\sigma(\mathbf 1_{\{U<1/2\}})$ and $Y=U$. Find $\E[Y\mid\mathcal G]$ and verify the identity for $G=\{U<\tfrac12\}$.
+:hint
+Averages on the two halves.
+:sol
+$\tfrac14$ on $U<\tfrac12$ and $\tfrac34$ on $U\ge\tfrac12$. $\E[Y\mathbf 1_G]=\int_0^{1/2}u\,du=\tfrac18=\tfrac14\cdot\tfrac12$.
+=== s3
+:drill d6 | Rules in action
+$X$ and $Z$ are independent, $\E Z=0$, $\E Z^2=1$. Compute $\E[(X+Z)^2\mid X]$, $\E[XZ\mid X]$ and $\E[e^XZ^2\mid X]$.
+:hint
+Known factors come out, independent factors are averaged.
+:sol
+$X^2+1$, $0$ and $e^X$.
+:drill d7 | Tower rule with a random count
+A page receives $N$ visits with $\E N=200$, and each visitor clicks with probability $0.03$, independently of everything else. Find the mean number of clicks.
+:hint
+Condition on $N$.
+:sol
+$\E[\text{clicks}\mid N]=0.03N$, and the average of averages gives $6$.
+:drill d8 | A martingale step
+$S_n=\xi_1+\cdots+\xi_n$ with independent $\xi_i$ of mean 0 and variance 1. Find $\E[S_{n+1}\mid\xi_1,\dots,\xi_n]$ and $\E[S_{n+1}^2\mid\xi_1,\dots,\xi_n]$.
+:hint
+$S_{n+1}=S_n+\xi_{n+1}$ and freeze $S_n$.
+:sol
+$S_n$ and $S_n^2+1$. So $S_n^2-n$ has the same property as $S_n$: its conditional mean is its current value.
+=== s4
+:drill d9 | A regression function
+$X$ is uniform on $\{1,2\}$. Given $X=1$, $Y$ is uniform on $(0,2)$, and given $X=2$ it is uniform on $(2,8)$. Find $m(x)$, $\Var(Y\mid X)$ and $\Var Y$.
+:hint
+A uniform law on an interval of length $l$ has variance $\tfrac{l^2}{12}$.
+:sol
+$m(1)=1$, $m(2)=5$. Conditional variances $\tfrac13$ and $3$, with mean $\tfrac53$. $\Var m(X)=4$. So $\Var Y=\tfrac{17}3\approx5.667$.
+:drill d10 | Excess risk
+In the setting of the previous drill find the squared error of the best predictor and of $g(x)=3x-2$, and the difference.
+:hint
+Use [[.best]].
+:sol
+The best error is $\tfrac53$. $g(1)=1$ and $g(2)=4$, so $\E(m-g)^2=\tfrac12\cdot1=\tfrac12$. The error of $g$ is $\tfrac{13}6\approx2.167$.
+=== s5
+:drill d11 | A medical test
+A disease has prevalence $0.01$. The test is positive with probability $0.95$ for the sick and $0.05$ for the healthy. Find the probability of disease after a positive test.
+:hint
+Bayes' rule with two cases.
+:sol
+$\tfrac{0.0095}{0.0095+0.0495}=\tfrac{0.0095}{0.059}\approx0.161$.
+:drill d12 | Beta and coin
+The prior of $p$ is uniform on $(0,1)$. After 3 heads in 4 tosses find the posterior density and mean.
+:hint
+Proportional to $p^3(1-p)$.
+:sol
+$\int_0^1p^3(1-p)dp=\tfrac1{20}$, so the density is $20p^3(1-p)$. The mean is $20\int_0^1p^4(1-p)dp=\tfrac{20}{30}=\tfrac23$.
+:drill d13 | A denoiser
+In [[.sign]] take $\alpha=1$, $\sigma=2$. Find $m(0)$, $m(2)$ and $m(-4)$.
+:hint
+$\tanh(y/4)$.
+:sol
+$0$, $\tanh(0.5)\approx0.4621$ and $\tanh(-1)\approx-0.7616$.
+:drill d14 | From a joint density
+$p(x,y)=x+y$ on $(0,1)^2$. Find $p(y\mid x)$ and $\E[Y\mid X=x]$.
+:hint
+$p_X(x)=x+\tfrac12$.
+:sol
+$p(y\mid x)=\tfrac{x+y}{x+1/2}$ and $\E[Y\mid X=x]=\tfrac{x/2+1/3}{x+1/2}=\tfrac{3x+2}{6x+3}$.

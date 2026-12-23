@@ -1,0 +1,82 @@
+=== s1
+:drill d1 | A projection in three coordinates
+In $\R^3$ project $x=(1,2,6)$ onto $V=\{(a,a,b)\}$ and check the orthogonality.
+:hint
+Average the first two coordinates.
+:sol
+$v=(1.5,1.5,6)$ and $x-v=(-0.5,0.5,0)$, which is orthogonal to $(1,1,0)$ and $(0,0,1)$.
+:drill d2 | The best line in $L^2$
+Let $X$ be uniform on $(0,1)$. Find the projection of $Y=X^2$ onto the span of $1$ and $X$ in $L^2$.
+:hint
+Two equations: $\E(Y-a-bX)=0$ and $\E(Y-a-bX)X=0$.
+:sol
+$\tfrac13=a+\tfrac b2$ and $\tfrac14=\tfrac a2+\tfrac b3$ give $b=1$, $a=-\tfrac16$. So the best line is $x-\tfrac16$.
+:drill d3 | Riesz in $L^2$
+On $L^2(0,1)$ find $h$ with $\ip fh=\int_0^{1/2}f(x)\,dx$ for all $f$. What is the smallest $C$ with $|\ell(f)|\le C\norm f$?
+:hint
+$h$ is an indicator.
+:sol
+$h=\mathbf 1_{(0,1/2)}$, and $C=\norm h=\tfrac1{\sqrt2}$, reached for $f=h$.
+=== s2
+:drill d4 | Which way is absolute continuity?
+Let $\mu=U(0,1)$, $\nu=U(0,2)$, $\rho=\delta_{1/2}$. Decide for each ordered pair whether the first is absolutely continuous with respect to the second.
+:hint
+Look for a set that one measure misses.
+:sol
+$\mu\ll\nu$, with density 2 on $(0,1)$. $\nu\not\ll\mu$, because $\mu((1,2))=0$. $\rho$ is singular to both, in both directions, since a point has length 0.
+:drill d5 | Densities of Gaussians
+Find $\frac{dQ}{dP}(x)$ for $P=N(0,1)$ and $Q=N(1,1)$, and its value at $x=0,\tfrac12,1$.
+:hint
+Divide the two densities.
+:sol
+$e^{x-1/2}$. The values are $e^{-1/2}\approx0.607$, $1$ and $e^{1/2}\approx1.649$.
+:drill d6 | A decomposition
+Let $\nu=\tfrac13\delta_2+\tfrac23N(0,1)$. Find its Lebesgue decomposition with respect to $\lambda$.
+:hint
+The null set is one point.
+:sol
+$p(x)=\tfrac23\phi(x)$ and $N=\{2\}$, with $\nu(N)=\tfrac13$.
+:drill d7 | The chain of densities
+$\mu$ has density $2x$ on $(0,1)$ with respect to $\lambda$, and $\nu$ has density $\tfrac32\sqrt x$ on $(0,1)$. Find $\frac{d\nu}{d\mu}$ and check its integral against $\mu$.
+:hint
+Divide.
+:sol
+$\frac{d\nu}{d\mu}=\tfrac34x^{-1/2}$, and $\int_0^1\tfrac34x^{-1/2}\cdot2x\,dx=\tfrac32\int_0^1\sqrt x\,dx=1$.
+=== s3
+:drill d8 | A divergence of coins
+Compute $\KL(\mathrm{Ber}(0.9)\,\|\,\mathrm{Ber}(0.5))$ and the divergence in the other order.
+:hint
+$\log1.8\approx0.5878$ and $\log0.2\approx-1.6094$.
+:sol
+$0.9\log1.8+0.1\log0.2\approx0.5290-0.1609=0.3681$. The other order: $0.5\log\tfrac{0.5}{0.9}+0.5\log\tfrac{0.5}{0.1}\approx-0.2939+0.8047=0.5108$.
+:drill d9 | Many small shifts
+$Q$ and $P$ are laws of 100 independent Gaussian measurements with variance 1 and means $0.2$ and $0$. Find $\KL(Q\|P)$.
+:hint
+The divergence adds over products.
+:sol
+Each measurement contributes $\tfrac{0.04}2=0.02$, so the total is $2$.
+:drill d10 | A uniform law inside another
+Find $\KL(U(0,1)\,\|\,U(0,4))$ and $\KL(U(0,4)\,\|\,U(0,1))$.
+:hint
+In the second case there is no density.
+:sol
+The ratio is 4 on $(0,1)$, so the first is $\log4\approx1.386$. The second is $\infty$.
+=== s4
+:drill d11 | Weights by hand
+$P=(\tfrac12,\tfrac12)$ and $Q=(\tfrac15,\tfrac45)$ on $\{0,1\}$. Find the weights $L$, $\E_PL$ and $\E_PL^2$.
+:hint
+$L=Q/P$ at each point.
+:sol
+$L(0)=\tfrac25$, $L(1)=\tfrac85$. $\E_PL=\tfrac12(\tfrac25+\tfrac85)=1$ and $\E_PL^2=\tfrac12\cdot\tfrac{4+64}{25}=1.36$.
+:drill d12 | Effective sample size
+Find $n_{\mathrm{eff}}$ for the weights (a) $1,1,1,1$, (b) $4,0,0,0$, (c) $2,1,1,0$.
+:hint
+$(\sum w)^2/\sum w^2$.
+:sol
+(a) $\tfrac{16}4=4$. (b) $\tfrac{16}{16}=1$. (c) $\tfrac{16}6\approx2.67$.
+:drill d13 | A tail probability
+To estimate $q=P(Z>4)\approx3.17\cdot10^{-5}$ for $Z\sim N(0,1)$, plain sampling averages indicators. What is the relative standard error for $n=10^6$? Which proposal is better?
+:hint
+The variance of an indicator is $q(1-q)$.
+:sol
+$\sqrt{q/n}/q=\tfrac1{\sqrt{nq}}=\tfrac1{\sqrt{31.7}}\approx0.18$, that is 18 percent. Sampling from $N(4,1)$ with weights $e^{-4x+8}$ puts half of the samples into the event, and the weights there are at most $e^{-8}$.

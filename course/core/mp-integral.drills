@@ -1,0 +1,94 @@
+=== s1
+:drill d1 | Integral of a step function
+Let $f=3\cdot\mathbf 1_{[0,2]}+5\cdot\mathbf 1_{[1,4]}$ on $\R$. Compute $\int f\,d\lambda$ by linearity and from the distinct values.
+:hint
+On $[1,2]$ the value is 8.
+:sol
+By linearity $3\cdot2+5\cdot3=21$. By values: 3 on $[0,1)$, 8 on $[1,2]$, 5 on $(2,4]$, which gives $3+8+10=21$.
+:drill d2 | One dyadic step
+Let $f(x)=x$ on $[0,1]$. Find $f_1$ and $f_2$ of [[.dyadic]] and their integrals.
+:hint
+$f_n=2^{-n}\lfloor2^nx\rfloor$ for $x<1$.
+:sol
+$f_1=\tfrac12\mathbf 1_{[1/2,1)}$ up to the point 1, with integral $\tfrac14$. $f_2$ takes $0,\tfrac14,\tfrac12,\tfrac34$ on quarters, with integral $\tfrac14\cdot\tfrac{6}{4}=\tfrac38$. The integrals $\tfrac12-2^{-n-1}$ increase to $\tfrac12$.
+:drill d3 | Integration as summation
+Let $\mu$ be counting measure on $\{1,2,3,\dots\}$ and $f(k)=2^{-k}$. What is $\int f\,d\mu$? What is $\int f\mathbf 1_{\{k\text{ odd}\}}d\mu$?
+:hint
+Every point has measure 1.
+:sol
+$\sum_k2^{-k}=1$. Odd: $\tfrac12+\tfrac18+\cdots=\tfrac{1/2}{1-1/4}=\tfrac23$.
+=== s2
+:drill d4 | Monotone convergence with numbers
+Let $f_n(x)=x^{-1/2}\mathbf 1_{[1/n,1]}(x)$. Compute $\int f_n$ and the integral of the limit.
+:hint
+$\int x^{-1/2}dx=2\sqrt x$.
+:sol
+$\int f_n=2-\tfrac2{\sqrt n}\to2$. The functions increase to $x^{-1/2}$ on $(0,1]$, so $\int_0^1x^{-1/2}dx=2$.
+:drill d5 | Exchange a sum and an integral
+Compute $\int_0^\infty\sum_{n\ge1}e^{-nx}2^{-n}\,dx$.
+:hint
+All terms are nonnegative. $\sum_n\tfrac{2^{-n}}n=\log2$.
+:sol
+$\sum_n2^{-n}\int_0^\infty e^{-nx}dx=\sum_n\tfrac{2^{-n}}n=\log2\approx0.6931$.
+:drill d6 | The order of limit and integral
+Let $f_n=\mathbf 1_{[n,n+1]}$. Find $\lim_nf_n$ and $\lim_n\int f_n$. Why does [[.mct]] not apply?
+:hint
+Is the sequence increasing?
+:sol
+$f_n(x)\to0$ for every $x$, but $\int f_n=1$ for all $n$. The sequence is not monotone.
+:drill d7 | A random number of terms
+Let $N$ be the number of heads among infinitely many independent tosses where toss $n$ shows heads with probability $n^{-2}$. Find $\E N$. Is $N$ finite almost surely?
+:hint
+$N=\sum_n\mathbf 1_{A_n}$ and $\sum n^{-2}=\tfrac{\pi^2}6$.
+:sol
+$\E N=\sum_nP(A_n)=\tfrac{\pi^2}6\approx1.645$. A nonnegative variable with a finite mean is finite almost surely by [[.zero]].
+=== s3
+:drill d8 | Positive and negative part
+Let $X$ take the values $-2,1,3$ with probabilities $\tfrac12,\tfrac14,\tfrac14$. Find $\E X^+$, $\E X^-$, $\E X$ and $\E|X|$.
+:hint
+$X^-=2$ with probability $\tfrac12$.
+:sol
+$\E X^+=\tfrac14+\tfrac34=1$, $\E X^-=1$, so $\E X=0$ and $\E|X|=2$.
+:drill d9 | Two ways to the same mean
+Let $U$ be uniform on $(0,1)$ and $Y=U^2$. Compute $\E Y$ from the law of $U$ and from the density $\tfrac1{2\sqrt y}$ of $Y$.
+:hint
+Change of law.
+:sol
+$\int_0^1u^2du=\tfrac13$, and $\int_0^1y\,\tfrac1{2\sqrt y}\,dy=\tfrac12\int_0^1\sqrt y\,dy=\tfrac13$.
+:drill d10 | An activation with noise
+Let $X$ be uniform on $(-1,2)$ and $Y=\max(X,0)$. Find $P(Y=0)$, $\E Y$ and $\Var Y$.
+:hint
+The density of $X$ is $\tfrac13$.
+:sol
+$P(Y=0)=\tfrac13$. $\E Y=\tfrac13\int_0^2x\,dx=\tfrac23$. $\E Y^2=\tfrac13\cdot\tfrac83=\tfrac89$, so $\Var Y=\tfrac89-\tfrac49=\tfrac49$.
+:drill d11 | No mean
+Let $P(X=2^k)=2^{-k}$ for $k=1,2,\dots$. Find $\E X$ and $\E\sqrt X$.
+:hint
+Each term of the first sum is 1.
+:sol
+$\E X=\sum_k1=\infty$. $\E\sqrt X=\sum_k2^{-k/2}=\tfrac{1}{\sqrt2-1}=\sqrt2+1\approx2.414$.
+=== s4
+:drill d12 | Variance of a coin
+Let $P(X=1)=p$ and $P(X=0)=1-p$. Find $\Var X$ and its largest value.
+:hint
+$X^2=X$.
+:sol
+$\Var X=p-p^2=p(1-p)$, at most $\tfrac14$, reached at $p=\tfrac12$.
+:drill d13 | Covariance of a linear image
+Let $\Cov(X)=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $Y=(X_1-X_2,\ X_1+X_2)$. Find $\Cov(Y)$.
+:hint
+$A\Cov(X)A^T$ with $A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
+:sol
+$A\Cov(X)=\begin{pmatrix}1&-1\\3&3\end{pmatrix}$, and $\Cov(Y)=\begin{pmatrix}2&0\\0&6\end{pmatrix}$. The two combinations are uncorrelated.
+:drill d14 | Jensen with numbers
+Let $X$ be 1 or 9 with probability $\tfrac12$ each. Compare $\E\sqrt X$ with $\sqrt{\E X}$ and $\E\tfrac1X$ with $\tfrac1{\E X}$.
+:hint
+The square root is concave and $1/x$ is convex on $(0,\infty)$.
+:sol
+$\E\sqrt X=2\le\sqrt5\approx2.236$. $\E\tfrac1X=\tfrac12\cdot\tfrac{10}9=\tfrac59\ge\tfrac15$.
+:drill d15 | Bias and variance of a constant guess
+$X$ has mean 3 and variance 4. What is $\E(X-c)^2$ for $c=5$, and for which $c$ is it 13?
+:hint
+$\E(X-c)^2=\Var X+(\E X-c)^2$.
+:sol
+$4+4=8$. For 13 we need $(3-c)^2=9$, so $c=0$ or $c=6$.

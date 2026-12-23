@@ -17,6 +17,9 @@ number. [[.slug]] is an item of the same file, [[id|text]] prints the given text
     :proof                          the end sign is added
     :check question                 followed by :answer
     :problem slug | Name | stars    followed by the statement, :hint (any number), :sol
+    :drill slug | Name              the same for a short calculation. The drills of a core module stand in their own
+                                    file course/core/<module id>.drills, under "=== slug" of the section they belong
+                                    to, and are placed at the end of that section, before the study notes
     :goal  :note Title  :memo       boxes: goals, a note, what to memorize
     :text                           back to ordinary text
 """
@@ -50,12 +53,42 @@ class Src:
                 cur[2].append(ln)
         self.items.append(cur)
         self.items = [(a, b, '\n'.join(c).strip()) for a, b, c in self.items]
-        self.labels, n, p = {}, 0, 0
+        if not self.opening and os.path.exists(path[:-4] + '.drills'):
+            self.add_drills(path[:-4] + '.drills')
+        self.labels, n, p, q = {}, 0, 0, 0
         for c, a, _ in self.items:
             if c in KIND:
                 n += 1; self.labels[self.iid(a.split('|')[0].strip())] = '%s %s.%d' % (KIND[c][1], self.num, n)
             elif c == 'problem':
                 p += 1; self.labels[self.iid(a.split('|')[0].strip())] = 'Problem %s.%d' % (self.num, p)
+            elif c == 'drill':
+                q += 1; self.labels[self.iid(a.split('|')[0].strip())] = 'Drill %s.%d' % (self.num, q)
+
+    def add_drills(self, path):
+        sec, groups = None, {}
+        for ln in open(path, encoding='utf-8').read().split('\n'):
+            m = CMD.match(ln)
+            if m and m.group(3) is not None:
+                sec = m.group(3).strip(); groups[sec] = []
+            elif m:
+                groups[sec].append([m.group(1), m.group(2).strip(), []])
+            elif ln.strip() or (sec and groups[sec]):
+                groups[sec][-1][2].append(ln)
+        out, sec = [], None
+
+        def close():
+            g = groups.pop(sec, None)
+            if g:
+                at = next((k for k in range(len(out) - 1, -1, -1) if out[k][0] == 'memo'), len(out)) if out and any(x[0] == 'memo' for x in out[self._start:]) else len(out)
+                out[at:at] = [('drills', sec, '')] + [(a, b, '\n'.join(c).strip()) for a, b, c in g]
+        self._start = 0
+        for x in self.items:
+            if x[0] == '===':
+                close(); sec = x[1].split('|')[0].strip(); self._start = len(out)
+            out.append(x)
+        close()
+        assert not groups, (path, 'sections not found', list(groups))
+        self.items = out
 
     def iid(self, slug):
         return '%s-%s%s' % (self.ch, 'o-' if self.opening else '', slug)
@@ -168,15 +201,19 @@ class Src:
                 cur[2].append('<div class="qc"><p><strong>Quick check.</strong> %s</p>\n<details class="ans"><summary>Answer</summary><div>%s</div></details></div>' % (
                     self.inline(q, L), self.body((ans[1] + '\n' + ans[2]).strip(), L)))
                 i += 1
-            elif c == 'problem':
+            elif c == 'drills':
+                cur[2].append('<h4 class="drillh" id="%s-%s-drills">Calculation practice</h4>' % (self.ch, a))
+            elif c in ('problem', 'drill'):
                 iid = self.iid(parts[0]); st = int(parts[2]) if len(parts) > 2 else 1
-                h = ['<div class="box exer" id="%s"><div class="label">%s <span class="stars" title="difficulty %d of 3">%s</span> <span class="bname">(%s)</span></div>' % (
-                    iid, self.labels[iid], st, '\u2605' * st + '\u2606' * (3 - st), parts[1]), self.body(t, L)]
+                stars = '' if c == 'drill' else ' <span class="stars" title="difficulty %d of 3">%s</span>' % (st, '\u2605' * st + '\u2606' * (3 - st))
+                h = ['<div class="box exer" id="%s"><div class="label">%s%s <span class="bname">(%s)</span></div>' % (
+                    iid, self.labels[iid], stars, parts[1]), self.body(t, L)]
                 k = 0
+                many = sum(1 for x in it[i + 1:i + 1 + next((j for j, y in enumerate(it[i + 1:]) if y[0] not in ('hint', 'sol')), len(it))] if x[0] == 'hint') > 1
                 while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):
                     i += 1; cc, aa, tt = it[i]; bb = self.body((aa + '\n' + tt).strip(), L)
                     if cc == 'hint':
-                        k += 1; h.append('<details class="hint"><summary>Hint %d</summary><div>%s</div></details>' % (k, bb))
+                        k += 1; h.append('<details class="hint"><summary>Hint%s</summary><div>%s</div></details>' % (' %d' % k if many or c == 'problem' else '', bb))
                     else:
                         h.append('<details class="sol"><summary>Show solution</summary><div>\n%s\n</div></details>' % bb)
                 assert 'class="sol"' in h[-1], (self.path, 'problem without solution', iid)

@@ -1,0 +1,94 @@
+=== s1
+:drill d1 | A double integral both ways
+Compute $\int_0^1\int_0^2xy^2\,dy\,dx$ in both orders.
+:hint
+The integrand is a product.
+:sol
+$\int_0^1x\,dx\cdot\int_0^2y^2dy=\tfrac12\cdot\tfrac83=\tfrac43$ in either order.
+:drill d2 | Exchange the limits
+Write $\int_0^1\int_0^{x^2}f(x,y)\,dy\,dx$ for $f\ge0$ with the integral over $x$ inside, and evaluate it for $f=1$.
+:hint
+$y\le x^2$ means $x\ge\sqrt y$.
+:sol
+$\int_0^1\int_{\sqrt y}^1f(x,y)\,dx\,dy$. For $f=1$: $\int_0^1(1-\sqrt y)\,dy=\tfrac13=\int_0^1x^2dx$.
+:drill d3 | A nested average
+A dataset has two groups with 10 and 30 points and group means 4 and 8. Write the mean of all points as a nested average with the right weights, and compare with the plain average of the two group means.
+:hint
+The weight of a group is its share of the points.
+:sol
+$\tfrac{10}{40}\cdot4+\tfrac{30}{40}\cdot8=7$. The plain average is 6. It would be the mean of a point drawn by first choosing a group with probability $\tfrac12$.
+:drill d4 | A section
+Let $E=\{(x,y)\in[0,1]^2:\ y\le x\}$. Find the section $E_x$, the number $\lambda(E_x)$ and the area of $E$.
+:hint
+For fixed $x$, $y$ runs over $[0,x]$.
+:sol
+$E_x=[0,x]$, of length $x$, and the area is $\int_0^1x\,dx=\tfrac12$.
+=== s2
+:drill d5 | Check independence from a table
+$P(X=0,Y=0)=0.12$, $P(X=0,Y=1)=0.28$, $P(X=1,Y=0)=0.18$, $P(X=1,Y=1)=0.42$. Are $X$ and $Y$ independent?
+:hint
+Find the marginals first.
+:sol
+$P(X=0)=0.4$ and $P(Y=0)=0.3$, product $0.12$. The other three products $0.28$, $0.18$, $0.42$ agree as well, so they are independent.
+:drill d6 | Variance of an average
+$X_1,\dots,X_{25}$ are independent with variance 9. Find the variance and the standard deviation of $\bar X$, and of $X_1-X_2$.
+:hint
+Constants come out squared.
+:sol
+$\Var\bar X=\tfrac9{25}=0.36$, standard deviation $0.6$. $\Var(X_1-X_2)=18$, standard deviation $4.243$.
+:drill d7 | A product mean
+$X,Y$ are independent, $\E X=2$, $\Var X=1$, $\E Y=-1$, $\Var Y=4$. Find $\E XY$ and $\Var(XY)$.
+:hint
+$\E X^2Y^2=\E X^2\,\E Y^2$.
+:sol
+$\E XY=-2$. $\E X^2=5$ and $\E Y^2=5$, so $\Var(XY)=25-4=21$.
+:drill d8 | The largest of several
+$U_1,\dots,U_n$ are independent and uniform on $(0,1)$ and $M=\max_iU_i$. Find the distribution function and density of $M$ and $\E M$.
+:hint
+$M\le t$ means that all of them are at most $t$.
+:sol
+$P(M\le t)=t^n$, density $nt^{n-1}$, and $\E M=\int_0^1nt^n\,dt=\tfrac n{n+1}$.
+=== s3
+:drill d9 | A marginal density
+Let $p(x,y)=x+y$ on $(0,1)^2$. Check that it is a density, find $p_X$ and decide whether $X,Y$ are independent.
+:hint
+Integrate out $y$.
+:sol
+$\int\int(x+y)=\tfrac12+\tfrac12=1$. $p_X(x)=x+\tfrac12$. The product $(x+\tfrac12)(y+\tfrac12)$ is not $x+y$, so they are not independent.
+:drill d10 | The sum of two exponentials
+$X,Y$ are independent with density $e^{-x}$ on $(0,\infty)$. Find the density of $X+Y$.
+:hint
+In the convolution $0<x<z$.
+:sol
+$\int_0^ze^{-x}e^{-(z-x)}dx=ze^{-z}$ for $z>0$.
+:drill d11 | A probability from a joint density
+$X,Y$ are independent and uniform on $(0,1)$. Find $P(X+Y\le\tfrac12)$ and $P(XY\le\tfrac12)$.
+:hint
+Areas in the unit square. For the second integrate over $x$ and cut at $x=\tfrac12$.
+:sol
+The first is a triangle of area $\tfrac18$. The second is $\tfrac12+\int_{1/2}^1\tfrac1{2x}dx=\tfrac12+\tfrac12\log2\approx0.8466$.
+=== s4
+:drill d12 | Volume of a parallelogram
+Let $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and let $X$ be uniform on the unit square. What is the density of $Y=AX$?
+:hint
+$\det A=6$.
+:sol
+$Y$ is uniform on the parallelogram $A[0,1]^2$, with density $\tfrac16$ there.
+:drill d13 | Logarithm of a positive variable
+$X$ has density $p$ on $(0,\infty)$ and $Y=\log X$. Find the density of $Y$, and apply it to $p(x)=e^{-x}$.
+:hint
+$T^{-1}(y)=e^y$.
+:sol
+$p_Y(y)=p(e^y)e^y$. For the exponential law, $p_Y(y)=e^{y-e^y}$.
+:drill d14 | A radius
+$X,Y$ are independent $N(0,1)$. Use polar coordinates to find $P(\sqrt{X^2+Y^2}>r)$.
+:hint
+The joint density is $\tfrac1{2\pi}e^{-r^2/2}$ and the determinant is $r$.
+:sol
+$\int_r^\infty e^{-s^2/2}s\,ds=e^{-r^2/2}$. So $\tfrac12(X^2+Y^2)$ has the exponential law.
+:drill d15 | A shear changes no volume
+Let $T(x_1,x_2)=(x_1,\ x_2+h(x_1))$ with a differentiable $h$. Find $\det DT$ and the density of $T(X)$.
+:hint
+$DT$ is triangular.
+:sol
+$DT=\begin{pmatrix}1&0\\h'(x_1)&1\end{pmatrix}$ has determinant 1, so $p_Y(y)=p_X(y_1,\ y_2-h(y_1))$. Coupling layers of normalizing flows are built from this map.

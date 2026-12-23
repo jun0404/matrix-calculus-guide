@@ -1,0 +1,88 @@
+=== s1
+:drill d1 | Inclusion and exclusion
+Let $P(A)=0.5$, $P(B)=0.4$ and $P(A\cap B)=0.2$. Find $P(A\cup B)$, $P(A\setminus B)$ and $P(A^c\cap B^c)$. Compare the first with the union bound.
+:hint
+Cut $A\cup B$ into three disjoint pieces.
+:sol
+$P(A\setminus B)=0.3$ and $P(B\setminus A)=0.2$, so $P(A\cup B)=0.3+0.2+0.2=0.7$, below the union bound $0.9$. $P(A^c\cap B^c)=0.3$.
+:drill d2 | A discrete law with infinitely many atoms
+Let $P(\{k\})=c\,3^{-k}$ for $k=1,2,\dots$. Find $c$, $P(k\text{ is even})$ and $P(k\ge4)$.
+:hint
+Geometric series.
+:sol
+$\sum_{k\ge1}3^{-k}=\tfrac12$, so $c=2$. Even: $2\sum_{j\ge1}9^{-j}=2\cdot\tfrac18=\tfrac14$. $P(k\ge4)=2\cdot\tfrac{3^{-4}}{1-1/3}=3^{-3}=\tfrac1{27}$.
+:drill d3 | Continuity in use
+Let $U$ have the law $\lambda$ on $(0,1)$ and $A_n=\{U<\tfrac12-\tfrac1n\}$, $B_n=\{U<\tfrac12+\tfrac1n\}$, $n\ge3$. Find the limits of $P(A_n)$ and $P(B_n)$ and the events that they belong to.
+:hint
+One sequence increases, the other decreases.
+:sol
+$A_n\uparrow\{U<\tfrac12\}$ and $B_n\downarrow\{U\le\tfrac12\}$. Both probabilities tend to $\tfrac12$. The two events differ by the point $\tfrac12$, which has measure 0.
+:drill d4 | How many tests are allowed?
+Each of $N$ tests has false alarm probability $\alpha$. How small must $\alpha$ be for the union bound to give at most $0.05$ for $N=20$ and $N=10^6$?
+:hint
+$N\alpha\le0.05$.
+:sol
+$\alpha\le0.05/N$: $0.0025$ and $5\cdot10^{-8}$. This choice is called the Bonferroni correction.
+=== s2
+:drill d5 | Pi-system or not?
+Which are pi-systems on $\R$: (a) all intervals $(a,b]$ with $a\le b$, (b) all intervals of length 1, (c) all finite sets, (d) all sets with at least two points?
+:hint
+Intersect two members.
+:sol
+(a) Yes, with $(a,a]=\emptyset$. (b) No: $(0,1]\cap(\tfrac12,\tfrac32]$ has length $\tfrac12$. (c) Yes. (d) No: $\{1,2\}\cap\{2,3\}$ has one point.
+:drill d6 | A Dynkin system that is not a sigma-algebra
+On $\{1,2,3,4\}$ let $\mathcal D$ contain the sets with an even number of points. Verify the three rules and show that $\mathcal D$ is not a sigma-algebra.
+:hint
+Intersect $\{1,2\}$ and $\{2,3\}$.
+:sol
+$\Omega$ has 4 points. The complement of an even set is even, and a disjoint union of even sets is even. But $\{1,2\}\cap\{2,3\}=\{2\}$ is not in $\mathcal D$.
+:drill d7 | How many numbers fix a law?
+On $\{1,2,3\}$ a probability $P$ is known on $\{1\}$ and $\{1,2\}$. Is it determined?
+:hint
+Is $\{\{1\},\{1,2\}\}$ a pi-system that generates all subsets?
+:sol
+Yes. The intersection is $\{1\}$, and $\{2\}=\{1,2\}\setminus\{1\}$, $\{3\}=\{1,2\}^c$ are generated. Directly: $P(\{2\})=P(\{1,2\})-P(\{1\})$ and $P(\{3\})=1-P(\{1,2\})$.
+=== s3
+:drill d8 | Lengths
+Find $\lambda$ of (a) $[0,1]\cup[3,5)$, (b) $\bigcup_{n\ge1}(n,n+2^{-n})$, (c) the irrational numbers in $[2,5]$.
+:hint
+The pieces in (b) are disjoint.
+:sol
+(a) $1+2=3$. (b) $\sum_n2^{-n}=1$. (c) $3-0=3$, because the fractions form a countable set.
+:drill d9 | A cover of the fractions
+List the fractions in $[0,1]$ as $q_1,q_2,\dots$ and put an interval of length $\eps2^{-n}$ around $q_n$. Bound the total length. Do these intervals cover $[0,1]$ for $\eps=\tfrac12$?
+:hint
+Union bound.
+:sol
+The total length is at most $\eps$. For $\eps=\tfrac12$ the union has measure at most $\tfrac12$, so it misses a set of length at least $\tfrac12$, although it contains every fraction and is open.
+:drill d10 | Scaling
+Use the uniqueness of Lebesgue measure to show $\lambda(cA)=c\,\lambda(A)$ for $c>0$ and Borel $A$.
+:hint
+Consider $\mu(A)=\tfrac1c\lambda(cA)$.
+:sol
+$\mu$ is a measure, since $A\mapsto cA$ respects disjoint unions, and $\mu((a,b])=\tfrac1c(cb-ca)=b-a$. So $\mu=\lambda$ by [[.leb]].
+=== s4
+:drill d11 | Read a distribution function
+$F(t)=0$ for $t<0$, $F(t)=\tfrac14+\tfrac t4$ for $0\le t<2$, $F(t)=1$ for $t\ge2$. Find $P(X=0)$, $P(X=2)$, $P(0<X<2)$ and $P(X\le1)$.
+:hint
+Jumps are probabilities of points.
+:sol
+$P(X=0)=\tfrac14$. At 2 the function jumps from $\tfrac34$ to 1, so $P(X=2)=\tfrac14$. $P(0<X<2)=\tfrac34-\tfrac14=\tfrac12$. $P(X\le1)=\tfrac12$.
+:drill d12 | Simulate an exponential variable
+Let $F(t)=1-e^{-2t}$ for $t\ge0$. Find $Q(u)$ and the value produced by $u=0.5$.
+:hint
+Solve $F(t)=u$.
+:sol
+$Q(u)=-\tfrac12\log(1-u)$. For $u=0.5$ it is $\tfrac12\log2\approx0.3466$, the median.
+:drill d13 | Simulate a coin
+Let $X$ be 1 with probability $p$ and 0 otherwise. Find $Q(u)$.
+:hint
+$F$ jumps to $1-p$ at 0 and to 1 at 1.
+:sol
+$Q(u)=0$ for $u\le1-p$ and $Q(u)=1$ for $u>1-p$. So a coin toss is $\mathbf 1_{\{U>1-p\}}$.
+:drill d14 | Discrete, density or neither?
+Classify the laws of (a) the number of wrong predictions among 100, (b) $U^2$ with $U$ uniform on $(0,1)$, (c) $\min(U,\tfrac12)$.
+:hint
+Find the distribution function of each.
+:sol
+(a) Discrete, values $0,\dots,100$. (b) $P(U^2\le t)=\sqrt t$, density $\tfrac1{2\sqrt t}$ on $(0,1)$. (c) Neither: the value $\tfrac12$ has probability $\tfrac12$, and on $(0,\tfrac12)$ the law has density 1.
