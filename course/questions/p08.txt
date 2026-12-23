@@ -1,0 +1,210 @@
+# ls
+=== ls-ols
+You fit a line to 3 points with noise, and the fitted values are closer to the data than the true line is. Is this good news?
+:a No, it is a warning. The fit has used part of the noise. For $d$ fitted parameters the noise that is absorbed is $\sigma^2d$ in total, and the same amount appears as an error of the fitted line.
+=== ls-ridge
+You estimate a mean by $\bar y$, with the variance 1. Would you ever prefer $0.8\,\bar y$, which is wrong on average?
+:a Yes, if the true mean $\theta$ is small. Its error is $0.04\,\theta^2+0.64$, below 1 whenever $|\theta|\lt3$. A little bias can buy a larger drop of the variance, and ridge regression makes this trade in every direction.
+:c abs(.04*9+.64-1)<1e-12
+=== ls-loo
+You fit a model to 1000 points. To test it you want to leave out each point once and predict it. Do you have to fit 1000 models?
+:a No, one is enough. The error for a left out point is its ordinary residual divided by $1-h_i$, where $h_i$ says how much the point pulls the fit toward itself. A point with $h_i=0.5$ is predicted twice as badly as its residual suggests.
+=== ls-random
+With $d=50$ features and noise variance 1, compare $n=100$ and $n=60$ random data points. The simple formula $d/n$ gives the errors $0.5$ and $0.83$. Is the real error on new points similar?
+:a No. It is $d/(n-d-1)$, that is $50/49\approx1.02$ and $50/9\approx5.6$. When $n$ comes close to $d$ the matrix $X^TX$ is almost singular in some direction, and the error explodes.
+:c abs(50/49-1.02)<.01 and abs(50/9-5.56)<.01
+=== ls-dd
+With $n=d$ the error explodes. Now add even more features, $d\gt n$, and take the shortest solution that fits the data exactly. Does the error get even worse?
+:a It falls again. With more features the same data can be fitted by a shorter vector, so the noise is amplified less. The price is a bias, because only $n$ directions of the truth can be seen. This is the second descent.
+# st-gauss
+=== st-gauss-square
+What is the most likely value of $x$ under the density proportional to $e^{-x^2+6x}$, and what is its variance?
+:a $-x^2+6x=-(x-3)^2+9$, so the mean is 3 and the variance $\tfrac12$. The factor $e^9$ disappears in the normalization. Completing the square is the only trick in most Gaussian calculations.
+=== st-gauss-cond
+Height and weight are jointly Gaussian with the correlation $0.6$, both in standard units. Somebody has the height $+2$. What do you expect for the weight, and how uncertain are you?
+:a The mean is $0.6\cdot2=1.2$, less extreme than the height, and the variance is $1-0.36=0.64$. The mean depends on the observed value. The variance does not. Both facts hold for every Gaussian vector.
+=== st-gauss-bayes
+Before the measurement you believe $\theta\sim N(0,1)$. One measurement with noise variance 1 shows $2$. What do you believe now?
+:a $\theta\sim N(1,\tfrac12)$. Precisions add up, $1+1=2$, and the mean is the average of 0 and 2 weighted by the precisions. With $d$ parameters the precisions are matrices and still add up.
+=== st-gauss-kl
+How different are $N(0,1)$ and $N(1,1)$? And $N(0,100)$ and $N(1,100)$? The means differ by 1 in both cases.
+:a The divergences are $\tfrac12$ and $\tfrac1{200}$. A shift counts only relative to the spread. The formula has the squared shift divided by the variance, and further terms if the variances differ.
+=== st-gauss-stein
+Let $Z$ be standard normal. Compute $\E[Z\cdot Z^3]$ without an integral, if you are told that $\E[Zh(Z)]=\E[h'(Z)]$.
+:a With $h(z)=z^3$ it is $\E[3Z^2]=3$. The rule trades a factor $Z$ for a derivative. It comes from one integration by parts, because the density satisfies $\phi'(z)=-z\phi(z)$.
+=== st-gauss-sure
+You observe $Y=(1.2,-0.3,2.5)$, the truth $\theta$ plus standard normal noise. You use a shrunken estimate. Can you estimate its error without knowing $\theta$?
+:a Yes. The error is $\E\norm{\hat\theta-\theta}^2$, and Stein's lemma replaces the unknown $\theta$ by a derivative of the estimator with respect to the data. The result can be computed from $Y$ alone, and it is right on average.
+=== st-gauss-tweedie
+Many people take a test. The scores contain noise of variance 1. You see the histogram of all scores, but no true value. Somebody scored 3. Is the best guess of the true value 3?
+:a Usually less extreme. The best guess is $3+(\log f)'(3)$, where $f$ is the density of all scores. In the tail $f$ falls, so the correction is negative. The slope of the logarithm of the observed density is all one needs.
+# st-lik
+=== st-lik-loglik
+A coin shows 7 heads in 10 tosses. Which $p$ makes this result most probable? How sharply does the likelihood fall if you move away from it?
+:a $p=0.7$. The second derivative of the log-likelihood there is $-\tfrac{7}{0.49}-\tfrac3{0.09}\approx-47.6$. The curvature measures how much the data say about $p$, and $1/\sqrt{47.6}\approx0.145$ is the usual standard error.
+:c abs(7/.49+3/.09-47.6)<.05 and abs(47.6**-.5-.145)<1e-3
+=== st-lik-fisher
+At the true parameter, what is the average slope of the log-likelihood over many data sets?
+:a Zero. A single data set may pull the parameter up or down, but the pulls cancel on average. Their variance is the Fisher information, and it equals the average curvature. Both facts come from differentiating $\int p_\theta=1$.
+=== st-lik-repar
+You know the information about the variance $v$ of a normal variable, $\tfrac1{2v^2}$. What is the information about the standard deviation $s=\sqrt v$?
+:a Multiply by the square of $dv/ds=2s$: $\tfrac{4s^2}{2s^4}=\tfrac2{s^2}$. Information transforms like a squared slope, because the score gets one factor $dv/ds$ from the chain rule.
+=== st-lik-crb
+You average $n$ measurements with the variance $\sigma^2$. Could a clever unbiased formula have a smaller variance than $\sigma^2/n$ for normal data?
+:a No. Every unbiased estimator has at least the variance 1 over the information, and for the normal mean this is $\sigma^2/n$. The proof is the Cauchy-Schwarz inequality for the estimator and the score.
+=== st-lik-nuis
+You want the effect of $x_1$ in a regression, but you must also estimate the effect of a correlated $x_2$. Does the extra unknown make your estimate of the first effect worse?
+:a Yes, unless the two are uncorrelated. With the correlation $0.9$ the variance grows by $\tfrac1{1-0.81}\approx5.3$. The part of the information that both parameters share is lost. A Schur complement computes what remains.
+:c abs(1/(1-.81)-5.26)<.01
+=== st-lik-kl
+How well can one tell $N(0,1)$ from $N(0.1,1)$? The divergence is $0.005$. What is it for a shift of $0.2$?
+:a $0.02$, four times as much. For small shifts the divergence is quadratic, with the Fisher information as the curvature. So halving a difference makes it four times as hard to detect.
+# ad2
+=== ad2-hvp
+The gradient of a loss with a million parameters takes one second. How long does the product of its Hessian with one vector take?
+:a A few seconds. It is the derivative of the gradient in one direction. The Hessian itself would need a million such products, about 12 days, and $10^{12}$ numbers of memory.
+=== ad2-gn
+Fit $e^{\theta x}$ to data by least squares. The Hessian of the loss has a term with the residuals, which can be negative. What happens if you simply drop this term?
+:a What remains, $J^TJ$, is never negative, so a step with it always goes downhill. When the residuals are small the dropped term is small too. This is the Gauss-Newton method.
+=== ad2-fisher
+Two students describe the same coin, one by $p$ and one by the log-odds. Both take a gradient step of the same length. Do they arrive at the same coin?
+:a No. The gradient depends on the coordinates. If each gradient is multiplied by the inverse Fisher matrix in its own coordinates, the small steps agree. The Fisher matrix measures how much the distribution changes, not how much the numbers change.
+=== ad2-random
+You can multiply a $10000\times10000$ matrix by vectors, but you cannot look at its entries. How can you find the trace with a few products?
+:a Take a vector $z$ of random signs and compute $z^TAz$. The mean is $\sum_iA_{ii}$, because $z_i^2=1$ and the products $z_iz_j$ average to 0. A few dozen such numbers often give one or two correct digits.
+=== ad2-memory
+Backpropagation through 10000 steps must know every intermediate state. You can store only 200. Is there a way?
+:a Store every hundredth state, 100 of them. For the backward sweep recompute one block of 100 steps at a time and store it. This needs 200 states and one extra forward run. The square root of the length is enough memory.
+# st-exp
+=== st-exp-family
+The normal, the Poisson and the Bernoulli law look very different. Take the logarithm of their probabilities. What do the three have in common?
+:a Each is a product of a parameter and a statistic, minus a function of the parameter, plus a function of the data. For the Poisson law it is $y\log\lambda-\lambda-\log y!$. All theorems of this module use only this form.
+=== st-exp-logpartition
+For the Poisson law with $\theta=\log\lambda$ the function that is subtracted is $A(\theta)=e^\theta$. What are its first two derivatives, and what do they remind you of?
+:a Both are $e^\theta=\lambda$, the mean and the variance of the Poisson law. The normalizing constant knows all moments. This is no accident, and the proof is one differentiation of $\int p_\theta=1$.
+=== st-exp-mle
+You fit a normal law, a Poisson law or a biased coin by maximum likelihood. Why is the answer always an average of the data?
+:a Because the derivative of the log-likelihood is the observed mean of the statistic minus its mean under the model. The best parameter makes the two equal. Maximum likelihood is moment matching in these families.
+=== st-exp-dual
+One can describe a coin by the log-odds $\theta=0.847$ or by the mean $\mu=0.7$. Is one of the two better?
+:a Neither. They are two coordinate systems for the same family, and the map between them is the gradient of the convex function $A$. Some formulas are simple in one system, others in the other.
+:c abs(np.log(.7/.3)-.847)<1e-3
+=== st-exp-glm
+Logistic, Poisson and linear regression: what is the gradient of the negative log-likelihood in the weights?
+:a Each time it is $X^T(\mu-y)$, the predicted means minus the data, multiplied by the inputs. Only the function that turns $Xw$ into $\mu$ differs. Three models need one derivation.
+=== st-exp-separable
+Fit a logistic curve to $x=-1$ with the label 0 and $x=1$ with the label 1. What does the best slope look like?
+:a It does not exist. Every larger slope fits better, so the estimate runs to infinity. This happens whenever a line separates the classes. The numbers returned by a program then only show when it stopped.
+=== st-exp-multi
+A classifier has three classes with one weight vector each. Add the same vector to all three. What changes in the predictions?
+:a Nothing, because the softmax depends only on differences of the scores. So the best weights are not unique, and the Hessian has directions of curvature 0. The predictions are unique.
+# st-suff
+=== st-suff-def
+Somebody tosses a coin 10 times and tells you only the number of heads, 7. What did you lose for the estimation of $p$?
+:a Nothing. Given 7 heads, all orders are equally likely, whatever $p$ is. The order contains no information about $p$. A statistic with this property is called sufficient.
+=== st-suff-rb
+To estimate $P(X=0)$ for Poisson data you use "1 if the first value is 0, else 0". This is unbiased and very noisy. How can you improve it without any new data?
+:a Average it over all data sets with the same total. The result is $(1-\tfrac1n)^{T}$, where $T$ is the sum of the data. The mean stays the same and the variance falls, because an average over a condition removes noise.
+=== st-suff-complete
+Two different unbiased estimators are both functions of the number of heads $T$. Then their difference has the mean 0 for every $p$. Can the difference be anything but 0?
+:a No. Its mean is a polynomial in $p$ that vanishes for all $p$ in $(0,1)$, so all coefficients are 0. A statistic with this property is complete, and it makes the best unbiased estimator unique.
+=== st-suff-basu
+For normal data, are the sample mean and the sample variance independent? Both are computed from the same numbers.
+:a Yes. For a fixed variance the mean carries all information about the center, while the sample variance does not depend on the center at all. Basu's theorem turns this into independence without a single integral.
+# st-asym
+=== st-asym-tools
+An average has the error $\sigma/\sqrt n$, but $\sigma$ is unknown and is replaced by an estimate. Does the limit law change?
+:a No. The estimate converges to $\sigma$, and a factor that converges to 1 does not disturb a limit law. This is Slutsky's theorem. Together with the central limit theorem it carries most of large-sample statistics.
+=== st-asym-delta
+$\hat p=0.5$ has the standard error $0.05$. What is the standard error of $\hat p^2$? And of $(\hat p-0.5)^2$?
+:a The first is about $2\cdot0.5\cdot0.05=0.05$. For the second the slope at $0.5$ is 0, so the linear formula gives 0, which is not useful. The error is then of the order $0.05^2$ and not normal.
+=== st-asym-z
+The median, the mean and a maximum likelihood estimate all solve an equation $\sum_i\psi(x_i,\theta)=0$. Which two numbers decide how accurate the solution is?
+:a The variance of $\psi$ and the slope of its mean. A noisy equation makes the solution uncertain, a steep equation makes it accurate. The variance of the solution is variance over slope squared, divided by $n$. For vectors this becomes the sandwich formula.
+=== st-asym-sgd
+Stochastic gradient descent with a fixed step wanders around the minimum. Is the average of all iterates better than the last one?
+:a Much better. The wandering has the mean 0 and is not strongly correlated over long times, so the average has the error $1/\sqrt n$. It is even as accurate as the best estimator for a quadratic loss, whatever the step.
+=== st-asym-if
+One of 1000 observations is replaced by a gross error. How much does the mean change, and how much the median?
+:a The mean changes by the size of the error divided by 1000, without a bound. The median changes at most to a neighboring value. The influence function is the change per unit of weight of one observation. It is unbounded for the mean and bounded for the median.
+# st-test
+=== st-test-def
+A test for a rare disease calls everybody healthy. Its error rate among healthy people is 0. Why is it still useless?
+:a Because it never finds a sick person. There are two kinds of error. A test is judged by the probability of finding an effect, with the probability of a false alarm held at a fixed level.
+=== st-test-np
+Two hypotheses give the four outcomes $a,b,c,d$ the probabilities $(0.1,0.2,0.3,0.4)$ and $(0.4,0.1,0.4,0.1)$. You may reject the first with a false alarm rate of $0.1$. Which outcome do you choose?
+:a Outcome $a$: it costs $0.1$ and gives the power $0.4$, the ratio 4. The other ratios are $0.5$, $1.33$ and $0.25$. Buying the best ratio first is optimal, and this is the lemma of Neyman and Pearson.
+=== st-test-mlr
+The best test of $\mu=0$ against $\mu=1$ rejects when the mean of the data is large. What is the best test against $\mu=2$?
+:a The same one. The ratio of the likelihoods increases with the mean for every $\mu\gt0$. So one test is best against all alternatives on one side. Against alternatives on both sides no such test exists.
+=== st-test-lrt
+A model with one more parameter always fits at least as well. The log-likelihood rises by $0.5$ when you add a useless parameter to a large sample. Is this surprising?
+:a No, this is the average. Twice the gain follows a chi-square law with one degree of freedom, and its mean is 1. One rejects at the level 5 percent only if the gain exceeds $1.92$.
+:c abs(st.chi2.ppf(.95,1)/2-1.92)<.005
+=== st-test-p
+You test 20 true null hypotheses, each at the level $0.05$. How likely is at least one small p-value?
+:a $1-0.95^{20}\approx0.64$. A p-value is uniform if the null hypothesis is true, so small ones turn up regularly. It is not the probability that the hypothesis is true.
+:c abs(1-.95**20-.6415)<1e-3
+# st-int
+=== st-int-def
+From the data you compute the 95 percent interval $[2.1,3.4]$. Is the probability that $\theta$ lies in it 95 percent?
+:a Not in this sense. $\theta$ is a fixed number, and it lies in $[2.1,3.4]$ or not. The 95 percent belong to the method: it covers the truth in 95 of 100 repetitions of the experiment.
+=== st-int-pivot
+For normal data with unknown mean and variance, which expression has a law that does not depend on either of them?
+:a $\sqrt n(\bar X-\mu)/S$. Shifting and scaling the data changes nothing in it. So its quantiles are known once and for all, and solving for $\mu$ gives an interval.
+=== st-int-large
+In 20 trials you count 20 successes. The usual interval $\hat p\pm1.96\sqrt{\hat p(1-\hat p)/n}$ gives what?
+:a The interval from 1 to 1, which claims certainty after 20 trials. The approximation fails near the boundary. Inverting a better test gives an interval from about $0.84$ to 1.
+:c abs(20/(20+1.96**2)-.839)<1e-3
+=== st-int-bayes
+Before the data all values of $p$ are equally likely. You see 1 success in 1 trial. What is your estimate of $p$: 1, or something else?
+:a The posterior density is $2p$, with the mean $\tfrac23$. The prior acts like one success and one failure seen before. The estimate 1 maximizes the likelihood, but it is a bad bet for the next trial.
+# st-multi
+=== st-multi-est
+You estimate the covariance matrix of 100 variables from 50 observations. What is its determinant?
+:a Zero. Fifty centered vectors span at most 49 directions, so the matrix has at least 51 eigenvalues equal to 0. Every single entry may be estimated well, and still the matrix as a whole is useless for an inverse.
+=== st-multi-pca
+You may keep one number for each two-dimensional data point. Which direction should you project on to lose as little as possible? And which one to keep as much variance as possible?
+:a The same direction. By Pythagoras, the squared length is the kept part plus the lost part, and the total is fixed. So the largest variance and the smallest loss are one problem, and the top eigenvector solves it.
+=== st-multi-white
+Two variables are strongly correlated. Is there a linear map that makes them uncorrelated with variance 1? Is there only one?
+:a Yes, $S^{-1/2}$, and there are infinitely many, because any rotation of white data is still white. So "the whitened data" is not defined until one adds a condition, for example to stay as close as possible to the original.
+=== st-multi-ppca
+PCA is a rule for computing directions. Is there a probability model whose maximum likelihood estimate is PCA?
+:a Yes: a few hidden normal variables, mapped linearly to the data, plus equal noise in all directions. The model also gives a likelihood, handles missing values and tells how many directions are more than noise.
+# mm-lmm
+=== mm-lmm-why
+You measure 10 pupils in each of 20 schools. Are these 200 independent measurements for the mean of all pupils?
+:a No, if pupils of one school resemble each other. With a correlation of $0.2$ inside a school, the variance of the mean is $1+9\cdot0.2=2.8$ times larger. The 200 measurements are worth about 71.
+:c abs(200/2.8-71.4)<.1
+=== mm-lmm-model
+Some groups have 2 observations, others 50. For the overall mean, should each observation count the same, or each group?
+:a Something in between. If the groups hardly differ, each observation counts the same. If they differ a lot, each group counts the same, because more observations of one group do not tell more about the others. The covariance matrix finds the right weights.
+=== mm-lmm-blup
+A new hospital has 2 deaths in 5 operations, while the average is 10 percent. Is your best guess for its true rate 40 percent?
+:a No. Five operations say little, so the guess is pulled strongly toward 10 percent. The larger the group, the weaker the pull. The factor is $\tau^2/(\tau^2+\sigma^2/n)$, the share of the variance that is real.
+=== mm-lmm-henderson
+The direct formulas need the inverse of an $N\times N$ covariance matrix with $N=100000$ observations. The model has 3 fixed and 500 random effects. Is there a smaller system?
+:a Yes, one with 503 unknowns. It is least squares with a penalty on the random effects only. Its solution gives both the generalized least squares estimate and the predictions of the random effects.
+=== mm-lmm-fixed
+You give each of 500 patients an own baseline. Should the baselines be 500 free parameters, or draws from one distribution?
+:a If you only care about these patients and have many measurements of each, free parameters are fine. If you want to speak about new patients, or have few measurements of each, model the distribution. It has two parameters instead of 500.
+# mm-var
+=== mm-var-lik
+Two pupils of the same class have the scores 7 and 8, two of another class 3 and 4. Which part of the variation is between the classes, and which inside?
+:a Inside a class the scores differ by 1, between the classes the means differ by 4. The likelihood of the model depends on the two variances through the covariance matrix, and its gradient compares the observed spread with the expected one.
+=== mm-var-anova
+The variance of the group means is not the variance between the groups. Why is it too large?
+:a A group mean contains the noise of its $n$ members, with the variance $\sigma^2/n$. So $\Var(\bar y_i)=\tau^2+\sigma^2/n$, and one must subtract. The difference can come out negative, although a variance cannot.
+=== mm-var-reml
+Maximum likelihood estimates the variance of a sample by dividing by $n$, and everybody divides by $n-1$. Which likelihood gives $n-1$?
+:a The likelihood of the differences between the observations. They do not contain the unknown mean, and there are $n-1$ independent ones. With $p$ fixed effects one gets $n-p$. This is the idea of restricted maximum likelihood.
+=== mm-var-em
+If you knew the group effects, the variances would be easy to estimate. If you knew the variances, the effects would be easy to predict. How can you use this circle?
+:a Start with some variances, predict the effects, estimate the variances again, and repeat. One must add the uncertainty of the predictions, or the variance comes out too small. No step ever lowers the likelihood.
+=== mm-var-test
+You test whether the variance between groups is 0. The estimate cannot be negative. If the variance really is 0, how often is its estimate exactly 0?
+:a About half of the time, because noise pushes the estimate below 0 as often as above, and negative values are cut off. So the usual chi-square law is wrong here. The correct p-value is about half of the usual one.
+=== mm-var-glmm
+Each patient has a steep curve from healthy to sick, but the curves are shifted against each other. What does the average curve over all patients look like?
+:a Flatter than each single one. The slope for the population is smaller than the slope for a person. A model with random effects and a model for averages answer different questions, even with the same data.

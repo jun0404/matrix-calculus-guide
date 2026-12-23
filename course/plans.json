@@ -1954,11 +1954,11 @@
 ]
 },
 "ls": {
-"minutes": 493,
-"core": 411,
+"minutes": 517,
+"core": 435,
 "sessions": [
 {
-"min": 71,
+"min": 64,
 "do": [
 "ls-ols-dr2",
 "ls-ols-dr6",
@@ -1966,59 +1966,67 @@
 "ls-ridge-dr4",
 "ls-ridge-dr5",
 "ls-ridge-dr6",
-"ls-ridge-dr7",
-"ls-bk-ex1",
-"ls-bk-p4"
+"ls-ridge-dr7"
 ],
 "read": [
 "ls-o",
 "ls-ols",
 "ls-ridge"
 ],
-"text": "Read <a class=\"ref\" href=\"#ls-o\">The objects of this module: noise model, estimator, risk</a>, <a class=\"ref\" href=\"#ls-ols\">Ordinary least squares</a> and <a class=\"ref\" href=\"#ls-ridge\">Ridge regression: bias and variance</a>. Practice: <a class=\"ref\" href=\"#ls-ols-dr2\">Drill 40.2</a>, <a class=\"ref\" href=\"#ls-ols-dr6\">Drill 40.6</a>, <a class=\"ref\" href=\"#ls-ridge-dr2\">Drill 40.9</a> and <a class=\"ref\" href=\"#ls-ridge-dr4\">Drills 40.11</a> to <a class=\"ref\" href=\"#ls-ridge-dr7\">40.14</a>. Then <a class=\"ref\" href=\"#ls-bk-ex1\">Example 40.9</a> and <a class=\"ref\" href=\"#ls-bk-p4\">Problem 40.14</a>."
+"text": "Read <a class=\"ref\" href=\"#ls-o\">The objects of this module: noise model, estimator, risk</a>, <a class=\"ref\" href=\"#ls-ols\">Ordinary least squares</a> and <a class=\"ref\" href=\"#ls-ridge\">Ridge regression: bias and variance</a>. Practice: <a class=\"ref\" href=\"#ls-ols-dr2\">Drill 40.2</a>, <a class=\"ref\" href=\"#ls-ols-dr6\">Drill 40.6</a>, <a class=\"ref\" href=\"#ls-ridge-dr2\">Drill 40.9</a> and <a class=\"ref\" href=\"#ls-ridge-dr4\">Drills 40.11</a> to <a class=\"ref\" href=\"#ls-ridge-dr7\">40.14</a>."
 },
 {
-"min": 68,
+"min": 61,
 "do": [
+"ls-bk-ex1",
+"ls-bk-p4",
 "ls-bk-p5",
-"ls-p2",
-"ls-p3"
+"ls-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-ridge\">Theorem 40.3</a> (Exact risk of ridge regression) from memory. Solve Problems <a class=\"ref\" href=\"#ls-bk-p5\">40.15</a>, <a class=\"ref\" href=\"#ls-p2\">40.2</a> and <a class=\"ref\" href=\"#ls-p3\">40.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-ridge\">Theorem 40.3</a> (Exact risk of ridge regression) from memory. Solve <a class=\"ref\" href=\"#ls-bk-ex1\">Example 40.9</a> and Problems <a class=\"ref\" href=\"#ls-bk-p4\">40.14</a>, <a class=\"ref\" href=\"#ls-bk-p5\">40.15</a> and <a class=\"ref\" href=\"#ls-p2\">40.2</a>."
 },
 {
 "min": 70,
 "do": [
+"ls-p3",
 "ls-bk-p1",
-"ls-bk-p2",
-"ls-bk-p3"
+"ls-bk-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-fixed\">Theorem 40.2</a> (Fixed-design risk of least squares) from memory. Solve Problems <a class=\"ref\" href=\"#ls-bk-p1\">40.11</a>, <a class=\"ref\" href=\"#ls-bk-p2\">40.12</a> and <a class=\"ref\" href=\"#ls-bk-p3\">40.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-fixed\">Theorem 40.2</a> (Fixed-design risk of least squares) from memory. Solve Problems <a class=\"ref\" href=\"#ls-p3\">40.3</a>, <a class=\"ref\" href=\"#ls-bk-p1\">40.11</a> and <a class=\"ref\" href=\"#ls-bk-p2\">40.12</a>."
 },
 {
-"min": 74,
+"min": 65,
 "do": [
-"ls-bk-p6",
-"ls-p7",
-"ls-loo-dr1",
-"ls-loo-dr2"
+"ls-bk-p3",
+"ls-p7"
 ],
-"read": [
-"ls-loo"
-],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-ols\">Theorem 40.1</a> (The least squares estimator and its hat matrix) from memory. Read <a class=\"ref\" href=\"#ls-loo\">Leave-one-out without refitting</a>. Practice: <a class=\"ref\" href=\"#ls-loo-dr1\">Drills 40.15</a> to <a class=\"ref\" href=\"#ls-loo-dr2\">40.16</a>. Then Problems <a class=\"ref\" href=\"#ls-bk-p6\">40.16</a> and <a class=\"ref\" href=\"#ls-p7\">40.7</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-ols\">Theorem 40.1</a> (The least squares estimator and its hat matrix) from memory. Solve Problems <a class=\"ref\" href=\"#ls-bk-p3\">40.13</a> and <a class=\"ref\" href=\"#ls-p7\">40.7</a>."
 },
 {
 "min": 73,
 "do": [
+"ls-bk-p6",
+"ls-loo-dr1",
+"ls-loo-dr2",
 "ls-loo-dr3",
 "ls-loo-dr4",
 "ls-loo-dr5",
 "ls-loo-dr6",
 "ls-loo-dr7",
-"ls-p1",
+"ls-p1"
+],
+"read": [
+"ls-loo",
+"ls-random"
+],
+"text": "Recall <a class=\"ref\" href=\"#ls-o-gm\">Theorem 40.0.5</a> (Gauss-Markov) from memory. Read <a class=\"ref\" href=\"#ls-loo\">Leave-one-out without refitting</a> and <a class=\"ref\" href=\"#ls-random\">Random design: Gaussian data</a>. Practice: <a class=\"ref\" href=\"#ls-loo-dr1\">Drills 40.15</a> to <a class=\"ref\" href=\"#ls-loo-dr7\">40.21</a>. Then Problems <a class=\"ref\" href=\"#ls-bk-p6\">40.16</a> and <a class=\"ref\" href=\"#ls-p1\">40.1</a>."
+},
+{
+"min": 64,
+"do": [
 "ls-random-dr1",
 "ls-random-dr2",
 "ls-random-dr3",
@@ -2026,36 +2034,34 @@
 "ls-random-dr5",
 "ls-random-dr6",
 "ls-random-dr7",
-"ls-p4"
+"ls-p4",
+"ls-p5"
 ],
-"read": [
-"ls-random"
-],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-loo\">Theorem 40.5</a> (Leave-one-out residuals) from memory. Read <a class=\"ref\" href=\"#ls-random\">Random design: Gaussian data</a>. Practice: <a class=\"ref\" href=\"#ls-loo-dr3\">Drills 40.17</a> to <a class=\"ref\" href=\"#ls-random-dr7\">40.28</a>. Then Problems <a class=\"ref\" href=\"#ls-p1\">40.1</a> and <a class=\"ref\" href=\"#ls-p4\">40.4</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-randrisk\">Theorem 40.7</a> (Random-design risk of least squares) from memory. Practice: <a class=\"ref\" href=\"#ls-random-dr1\">Drills 40.22</a> to <a class=\"ref\" href=\"#ls-random-dr7\">40.28</a>. Then Problems <a class=\"ref\" href=\"#ls-p4\">40.4</a> and <a class=\"ref\" href=\"#ls-p5\">40.5</a>."
 },
 {
-"min": 72,
+"min": 60,
 "do": [
-"ls-p5",
 "ls-dd-dr2",
 "ls-dd-dr4",
 "ls-dd-dr5",
-"ls-c1",
-"ls-c2"
+"ls-p6"
 ],
 "read": [
 "ls-dd"
 ],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-randrisk\">Theorem 40.7</a> (Random-design risk of least squares) from memory. Read <a class=\"ref\" href=\"#ls-dd\">Beyond the interpolation threshold</a>. Practice: <a class=\"ref\" href=\"#ls-dd-dr2\">Drill 40.30</a> and <a class=\"ref\" href=\"#ls-dd-dr4\">Drills 40.32</a> to <a class=\"ref\" href=\"#ls-dd-dr5\">40.33</a>. Then Problems <a class=\"ref\" href=\"#ls-p5\">40.5</a>, <a class=\"ref\" href=\"#ls-c1\">40.8</a> and <a class=\"ref\" href=\"#ls-c2\">40.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-loo\">Theorem 40.5</a> (Leave-one-out residuals) from memory. Read <a class=\"ref\" href=\"#ls-dd\">Beyond the interpolation threshold</a>. Practice: <a class=\"ref\" href=\"#ls-dd-dr2\">Drill 40.30</a> and <a class=\"ref\" href=\"#ls-dd-dr4\">Drills 40.32</a> to <a class=\"ref\" href=\"#ls-dd-dr5\">40.33</a>. Then <a class=\"ref\" href=\"#ls-p6\">Problem 40.6</a>."
 },
 {
-"min": 65,
+"min": 60,
 "do": [
-"ls-p6",
+"ls-c1",
+"ls-c2",
 "ls-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#ls-thm-minnorm\">Theorem 40.8</a> (Risk of the minimum-norm interpolant) from memory. Solve Problems <a class=\"ref\" href=\"#ls-p6\">40.6</a> and <a class=\"ref\" href=\"#ls-c3\">40.10</a>."
+"text": "Recall <a class=\"ref\" href=\"#ls-thm-minnorm\">Theorem 40.8</a> (Risk of the minimum-norm interpolant) from memory. Solve Problems <a class=\"ref\" href=\"#ls-c1\">40.8</a>, <a class=\"ref\" href=\"#ls-c2\">40.9</a> and <a class=\"ref\" href=\"#ls-c3\">40.10</a>."
 }
 ]
 },
@@ -2436,11 +2442,11 @@
 ]
 },
 "ad2": {
-"minutes": 465,
-"core": 383,
+"minutes": 479,
+"core": 398,
 "sessions": [
 {
-"min": 67,
+"min": 62,
 "do": [
 "ad2-hvp-dr1",
 "ad2-hvp-dr2",
@@ -2453,13 +2459,12 @@
 ],
 "read": [
 "ad2-o",
-"ad2-hvp",
-"ad2-gn"
+"ad2-hvp"
 ],
-"text": "Read <a class=\"ref\" href=\"#ad2-o\">The objects of this module: matrix-free products and random probe vectors</a>, <a class=\"ref\" href=\"#ad2-hvp\">Hessian-vector products</a> and <a class=\"ref\" href=\"#ad2-gn\">Gauss-Newton matrices</a>. Practice: <a class=\"ref\" href=\"#ad2-hvp-dr1\">Drills 13.1</a> to <a class=\"ref\" href=\"#ad2-hvp-dr7\">13.7</a>. Then <a class=\"ref\" href=\"#ad2-p1\">Problem 13.1</a>."
+"text": "Read <a class=\"ref\" href=\"#ad2-o\">The objects of this module: matrix-free products and random probe vectors</a> and <a class=\"ref\" href=\"#ad2-hvp\">Hessian-vector products</a>. Practice: <a class=\"ref\" href=\"#ad2-hvp-dr1\">Drills 13.1</a> to <a class=\"ref\" href=\"#ad2-hvp-dr7\">13.7</a>. Then <a class=\"ref\" href=\"#ad2-p1\">Problem 13.1</a>."
 },
 {
-"min": 63,
+"min": 69,
 "do": [
 "ad2-gn-dr1",
 "ad2-gn-dr2",
@@ -2471,12 +2476,13 @@
 "ad2-p2"
 ],
 "read": [
+"ad2-gn",
 "ad2-fisher"
 ],
-"text": "Recall <a class=\"ref\" href=\"#ad2-thm-gn\">Theorem 13.4</a> (Properties of the Gauss-Newton matrix) from memory. Read <a class=\"ref\" href=\"#ad2-fisher\">The Fisher information matrix</a>. Practice: <a class=\"ref\" href=\"#ad2-gn-dr1\">Drills 13.8</a> to <a class=\"ref\" href=\"#ad2-gn-dr7\">13.14</a>. Then <a class=\"ref\" href=\"#ad2-p2\">Problem 13.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#ad2-prop-cost\">Proposition 13.2</a> (A Hessian-vector product costs a few gradients) from memory. Read <a class=\"ref\" href=\"#ad2-gn\">Gauss-Newton matrices</a> and <a class=\"ref\" href=\"#ad2-fisher\">The Fisher information matrix</a> up to <a class=\"ref\" href=\"#ad2-ex-logreg\">Example 13.9</a>. Practice: <a class=\"ref\" href=\"#ad2-gn-dr1\">Drills 13.8</a> to <a class=\"ref\" href=\"#ad2-gn-dr7\">13.14</a>. Then <a class=\"ref\" href=\"#ad2-p2\">Problem 13.2</a>."
 },
 {
-"min": 65,
+"min": 72,
 "do": [
 "ad2-fisher-dr1",
 "ad2-fisher-dr2",
@@ -2488,11 +2494,13 @@
 "ad2-p3",
 "ad2-p6"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#ad2-thm-natural\">Theorem 13.10</a> (Natural gradients do not depend on the parameterization) from memory. Practice: <a class=\"ref\" href=\"#ad2-fisher-dr1\">Drills 13.15</a> to <a class=\"ref\" href=\"#ad2-fisher-dr7\">13.21</a>. Then Problems <a class=\"ref\" href=\"#ad2-p3\">13.3</a> and <a class=\"ref\" href=\"#ad2-p6\">13.6</a>."
+"read": [
+"ad2-fisher"
+],
+"text": "Recall <a class=\"ref\" href=\"#ad2-thm-fishergn\">Theorem 13.8</a> (For exponential-family outputs, Fisher equals Gauss-Newton) from memory. Read <a class=\"ref\" href=\"#ad2-fisher\">The Fisher information matrix</a> from <a class=\"ref\" href=\"#ad2-thm-natural\">Theorem 13.10</a> on. Practice: <a class=\"ref\" href=\"#ad2-fisher-dr1\">Drills 13.15</a> to <a class=\"ref\" href=\"#ad2-fisher-dr7\">13.21</a>. Then Problems <a class=\"ref\" href=\"#ad2-p3\">13.3</a> and <a class=\"ref\" href=\"#ad2-p6\">13.6</a>."
 },
 {
-"min": 72,
+"min": 75,
 "do": [
 "ad2-p7",
 "ad2-random-dr1",
@@ -2506,7 +2514,7 @@
 "read": [
 "ad2-random"
 ],
-"text": "Recall <a class=\"ref\" href=\"#ad2-thm-fishergn\">Theorem 13.8</a> (For exponential-family outputs, Fisher equals Gauss-Newton) from memory. Read <a class=\"ref\" href=\"#ad2-random\">Randomized estimators</a>. Practice: <a class=\"ref\" href=\"#ad2-random-dr1\">Drills 13.22</a> to <a class=\"ref\" href=\"#ad2-random-dr7\">13.28</a>. Then <a class=\"ref\" href=\"#ad2-p7\">Problem 13.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#ad2-thm-natural\">Theorem 13.10</a> (Natural gradients do not depend on the parameterization) from memory. Read <a class=\"ref\" href=\"#ad2-random\">Randomized estimators</a>. Practice: <a class=\"ref\" href=\"#ad2-random-dr1\">Drills 13.22</a> to <a class=\"ref\" href=\"#ad2-random-dr7\">13.28</a>. Then <a class=\"ref\" href=\"#ad2-p7\">Problem 13.7</a>."
 },
 {
 "min": 63,
@@ -2520,7 +2528,7 @@
 "text": "Recall <a class=\"ref\" href=\"#ad2-thm-fwdgrad\">Theorem 13.14</a> (Gradients from forward mode alone) from memory. Solve <a class=\"ref\" href=\"#ad2-bk-ex1\">Example 13.16</a> and Problems <a class=\"ref\" href=\"#ad2-bk-p1\">13.12</a>, <a class=\"ref\" href=\"#ad2-p4\">13.4</a> and <a class=\"ref\" href=\"#ad2-p5\">13.5</a>."
 },
 {
-"min": 65,
+"min": 68,
 "do": [
 "ad2-memory-dr1",
 "ad2-memory-dr2",
@@ -7803,11 +7811,11 @@
 ]
 },
 "mm-lmm": {
-"minutes": 401,
-"core": 310,
+"minutes": 416,
+"core": 325,
 "sessions": [
 {
-"min": 61,
+"min": 64,
 "do": [
 "mm-lmm-why-dr1",
 "mm-lmm-why-dr2",
@@ -7825,7 +7833,7 @@
 "text": "Read <a class=\"ref\" href=\"#mm-lmm-o\">The objects of this module: groups, hierarchical models, exchangeable covariance</a> and <a class=\"ref\" href=\"#mm-lmm-why\">Grouped data and the random intercept</a>. Practice: <a class=\"ref\" href=\"#mm-lmm-why-dr1\">Drills 63.1</a> to <a class=\"ref\" href=\"#mm-lmm-why-dr7\">63.7</a>. Then <a class=\"ref\" href=\"#mm-lmm-p-icc\">Problem 63.1</a>."
 },
 {
-"min": 65,
+"min": 68,
 "do": [
 "mm-lmm-p-shrink",
 "mm-lmm-model-dr1",
@@ -7843,7 +7851,7 @@
 "text": "Recall <a class=\"ref\" href=\"#mm-lmm-rimom\">Theorem 63.2</a> (Moments of the random intercept model) from memory. Read <a class=\"ref\" href=\"#mm-lmm-model\">The linear mixed model</a>. Practice: <a class=\"ref\" href=\"#mm-lmm-model-dr1\">Drills 63.8</a> to <a class=\"ref\" href=\"#mm-lmm-model-dr7\">63.14</a>. Then Problems <a class=\"ref\" href=\"#mm-lmm-p-shrink\">63.2</a> and <a class=\"ref\" href=\"#mm-lmm-p-sm\">63.5</a>."
 },
 {
-"min": 63,
+"min": 66,
 "do": [
 "mm-lmm-blup-dr1",
 "mm-lmm-blup-dr2",
@@ -7869,7 +7877,7 @@
 "text": "Recall <a class=\"ref\" href=\"#mm-lmm-shrink\">Theorem 63.9</a> (The predicted group effect is a shrunken group mean) from memory. Solve Problems <a class=\"ref\" href=\"#mm-lmm-p-limits\">63.4</a> and <a class=\"ref\" href=\"#mm-lmm-c2\">63.9</a>."
 },
 {
-"min": 69,
+"min": 72,
 "do": [
 "mm-lmm-henderson-dr1",
 "mm-lmm-henderson-dr2",
@@ -7886,7 +7894,7 @@
 "text": "Recall <a class=\"ref\" href=\"#mm-lmm-blp\">Theorem 63.8</a> (Best linear prediction needs no Gaussian assumption) from memory. Read <a class=\"ref\" href=\"#mm-lmm-henderson\">Henderson's mixed model equations</a>. Practice: <a class=\"ref\" href=\"#mm-lmm-henderson-dr1\">Drills 63.22</a> to <a class=\"ref\" href=\"#mm-lmm-henderson-dr7\">63.28</a>. Then <a class=\"ref\" href=\"#mm-lmm-p-ridge\">Problem 63.6</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "mm-lmm-c1",
 "mm-lmm-fixed-dr1",
@@ -7906,11 +7914,11 @@
 ]
 },
 "mm-var": {
-"minutes": 417,
-"core": 335,
+"minutes": 446,
+"core": 362,
 "sessions": [
 {
-"min": 70,
+"min": 61,
 "do": [
 "mm-var-lik-dr1",
 "mm-var-lik-dr2",
@@ -7918,36 +7926,47 @@
 "mm-var-lik-dr4",
 "mm-var-lik-dr5",
 "mm-var-lik-dr6",
-"mm-var-lik-dr7",
-"mm-var-anova-dr1",
-"mm-var-anova-dr2",
-"mm-var-anova-dr3",
-"mm-var-anova-dr4",
-"mm-var-anova-dr5",
-"mm-var-anova-dr6",
-"mm-var-anova-dr7"
+"mm-var-lik-dr7"
 ],
 "read": [
 "mm-var-o",
 "mm-var-lik",
 "mm-var-anova"
 ],
-"text": "Read <a class=\"ref\" href=\"#mm-var-o\">The objects of this module: profile likelihood, error contrasts, chi-square laws</a>, <a class=\"ref\" href=\"#mm-var-lik\">The marginal likelihood and its gradient</a> and <a class=\"ref\" href=\"#mm-var-anova\">The balanced one-way model in closed form</a>. Practice: <a class=\"ref\" href=\"#mm-var-lik-dr1\">Drills 64.1</a> to <a class=\"ref\" href=\"#mm-var-anova-dr7\">64.14</a>."
+"text": "Read <a class=\"ref\" href=\"#mm-var-o\">The objects of this module: profile likelihood, error contrasts, chi-square laws</a>, <a class=\"ref\" href=\"#mm-var-lik\">The marginal likelihood and its gradient</a> and <a class=\"ref\" href=\"#mm-var-anova\">The balanced one-way model in closed form</a> up to <a class=\"ref\" href=\"#mm-var-balnum\">Example 64.3</a>. Practice: <a class=\"ref\" href=\"#mm-var-lik-dr1\">Drills 64.1</a> to <a class=\"ref\" href=\"#mm-var-lik-dr7\">64.7</a>."
 },
 {
-"min": 65,
+"min": 61,
 "do": [
-"mm-var-c2",
-"mm-var-p-anova",
-"mm-var-p-zero"
+"mm-var-anova-dr1",
+"mm-var-anova-dr2",
+"mm-var-anova-dr3",
+"mm-var-anova-dr4",
+"mm-var-anova-dr5",
+"mm-var-anova-dr6",
+"mm-var-anova-dr7",
+"mm-var-c2"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#mm-var-bal\">Theorem 64.2</a> (Balanced one-way model) from memory. Solve Problems <a class=\"ref\" href=\"#mm-var-c2\">64.9</a>, <a class=\"ref\" href=\"#mm-var-p-anova\">64.1</a> and <a class=\"ref\" href=\"#mm-var-p-zero\">64.2</a>."
+"read": [
+"mm-var-anova"
+],
+"text": "Recall <a class=\"ref\" href=\"#mm-var-bal\">Theorem 64.2</a> (Balanced one-way model) from memory. Read the rest of <a class=\"ref\" href=\"#mm-var-anova\">The balanced one-way model in closed form</a>. Practice: <a class=\"ref\" href=\"#mm-var-anova-dr1\">Drills 64.8</a> to <a class=\"ref\" href=\"#mm-var-anova-dr7\">64.14</a>. Then <a class=\"ref\" href=\"#mm-var-c2\">Problem 64.9</a>."
 },
 {
-"min": 75,
+"min": 63,
 "do": [
-"mm-var-p-balreml",
+"mm-var-p-anova",
+"mm-var-p-zero",
+"mm-var-p-balreml"
+],
+"read": [
+"mm-var-reml"
+],
+"text": "Recall <a class=\"ref\" href=\"#mm-var-grad\">Theorem 64.1</a> (Gradient of the profile likelihood) from memory. Read <a class=\"ref\" href=\"#mm-var-reml\">Restricted maximum likelihood</a>. Solve Problems <a class=\"ref\" href=\"#mm-var-p-anova\">64.1</a>, <a class=\"ref\" href=\"#mm-var-p-zero\">64.2</a> and <a class=\"ref\" href=\"#mm-var-p-balreml\">64.4</a>."
+},
+{
+"min": 64,
+"do": [
 "mm-var-reml-dr1",
 "mm-var-reml-dr2",
 "mm-var-reml-dr3",
@@ -7955,51 +7974,50 @@
 "mm-var-reml-dr5",
 "mm-var-reml-dr6",
 "mm-var-reml-dr7",
-"mm-var-p-ols"
-],
-"read": [
-"mm-var-reml"
-],
-"text": "Recall <a class=\"ref\" href=\"#mm-var-grad\">Theorem 64.1</a> (Gradient of the profile likelihood) from memory. Read <a class=\"ref\" href=\"#mm-var-reml\">Restricted maximum likelihood</a>. Practice: <a class=\"ref\" href=\"#mm-var-reml-dr1\">Drills 64.15</a> to <a class=\"ref\" href=\"#mm-var-reml-dr7\">64.21</a>. Then Problems <a class=\"ref\" href=\"#mm-var-p-balreml\">64.4</a> and <a class=\"ref\" href=\"#mm-var-p-ols\">64.3</a>."
-},
-{
-"min": 63,
-"do": [
+"mm-var-p-ols",
 "mm-var-em-dr1",
 "mm-var-em-dr2",
 "mm-var-em-dr3",
-"mm-var-em-dr4",
+"mm-var-em-dr4"
+],
+"read": [
+"mm-var-em"
+],
+"text": "Recall <a class=\"ref\" href=\"#mm-var-contrasts\">Theorem 64.5</a> (REML is the likelihood of error contrasts) from memory. Read <a class=\"ref\" href=\"#mm-var-em\">The EM algorithm for random effects</a>. Practice: <a class=\"ref\" href=\"#mm-var-reml-dr1\">Drills 64.15</a> to <a class=\"ref\" href=\"#mm-var-em-dr4\">64.25</a>. Then <a class=\"ref\" href=\"#mm-var-p-ols\">Problem 64.3</a>."
+},
+{
+"min": 65,
+"do": [
 "mm-var-em-dr5",
 "mm-var-em-dr6",
 "mm-var-em-dr7",
-"mm-var-p-em"
-],
-"read": [
-"mm-var-em",
-"mm-var-test"
-],
-"text": "Recall <a class=\"ref\" href=\"#mm-var-contrasts\">Theorem 64.5</a> (REML is the likelihood of error contrasts) from memory. Read <a class=\"ref\" href=\"#mm-var-em\">The EM algorithm for random effects</a> and <a class=\"ref\" href=\"#mm-var-test\">Testing a variance component</a>. Practice: <a class=\"ref\" href=\"#mm-var-em-dr1\">Drills 64.22</a> to <a class=\"ref\" href=\"#mm-var-em-dr7\">64.28</a>. Then <a class=\"ref\" href=\"#mm-var-p-em\">Problem 64.5</a>."
-},
-{
-"min": 70,
-"do": [
+"mm-var-p-em",
 "mm-var-test-dr1",
 "mm-var-test-dr2",
 "mm-var-test-dr3",
 "mm-var-test-dr4",
 "mm-var-test-dr5",
 "mm-var-test-dr6",
-"mm-var-test-dr7",
+"mm-var-test-dr7"
+],
+"read": [
+"mm-var-test"
+],
+"text": "Recall <a class=\"ref\" href=\"#mm-var-emstep\">Theorem 64.7</a> (EM for the random intercept model) from memory. Read <a class=\"ref\" href=\"#mm-var-test\">Testing a variance component</a>. Practice: <a class=\"ref\" href=\"#mm-var-em-dr5\">Drills 64.26</a> to <a class=\"ref\" href=\"#mm-var-test-dr7\">64.35</a>. Then <a class=\"ref\" href=\"#mm-var-p-em\">Problem 64.5</a>."
+},
+{
+"min": 67,
+"do": [
 "mm-var-p-pval",
 "mm-var-c1"
 ],
 "read": [
 "mm-var-glmm"
 ],
-"text": "Recall <a class=\"ref\" href=\"#mm-var-half\">Theorem 64.9</a> (Half of the time the estimate is zero) from memory. Read <a class=\"ref\" href=\"#mm-var-glmm\">Generalized linear mixed models</a> up to <a class=\"ref\" href=\"#mm-var-laplace\">Theorem 64.12</a>. Practice: <a class=\"ref\" href=\"#mm-var-test-dr1\">Drills 64.29</a> to <a class=\"ref\" href=\"#mm-var-test-dr7\">64.35</a>. Then Problems <a class=\"ref\" href=\"#mm-var-p-pval\">64.6</a> and <a class=\"ref\" href=\"#mm-var-c1\">64.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#mm-var-half\">Theorem 64.9</a> (Half of the time the estimate is zero) from memory. Read <a class=\"ref\" href=\"#mm-var-glmm\">Generalized linear mixed models</a> up to <a class=\"ref\" href=\"#mm-var-probit\">Theorem 64.14</a>. Solve Problems <a class=\"ref\" href=\"#mm-var-p-pval\">64.6</a> and <a class=\"ref\" href=\"#mm-var-c1\">64.8</a>."
 },
 {
-"min": 74,
+"min": 65,
 "do": [
 "mm-var-glmm-dr1",
 "mm-var-glmm-dr2",
@@ -8013,7 +8031,7 @@
 "read": [
 "mm-var-glmm"
 ],
-"text": "Recall <a class=\"ref\" href=\"#mm-var-laplace\">Theorem 64.12</a> (Laplace approximation of the marginal likelihood) from memory. Read <a class=\"ref\" href=\"#mm-var-glmm\">Generalized linear mixed models</a> from <a class=\"ref\" href=\"#mm-var-lapnum\">Example 64.13</a> on. Practice: <a class=\"ref\" href=\"#mm-var-glmm-dr1\">Drills 64.36</a> to <a class=\"ref\" href=\"#mm-var-glmm-dr7\">64.42</a>. Then <a class=\"ref\" href=\"#mm-var-p-probit\">Problem 64.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#mm-var-probit\">Theorem 64.14</a> (Marginal effects are attenuated: the probit case) from memory. Read <a class=\"ref\" href=\"#mm-var-glmm\">Generalized linear mixed models</a> from <a class=\"ref\" href=\"#mm-var-logitnum\">Example 64.15</a> on. Practice: <a class=\"ref\" href=\"#mm-var-glmm-dr1\">Drills 64.36</a> to <a class=\"ref\" href=\"#mm-var-glmm-dr7\">64.42</a>. Then <a class=\"ref\" href=\"#mm-var-p-probit\">Problem 64.7</a>."
 }
 ]
 },
@@ -9329,11 +9347,11 @@
 ]
 },
 "st-asym": {
-"minutes": 436,
-"core": 355,
+"minutes": 461,
+"core": 379,
 "sessions": [
 {
-"min": 70,
+"min": 62,
 "do": [
 "st-asym-tools-dr1",
 "st-asym-tools-dr2",
@@ -9341,36 +9359,34 @@
 "st-asym-tools-dr4",
 "st-asym-tools-dr5",
 "st-asym-tools-dr6",
-"st-asym-tools-dr7",
-"st-asym-delta-dr1",
-"st-asym-delta-dr2",
-"st-asym-delta-dr3",
-"st-asym-delta-dr4",
-"st-asym-delta-dr5",
-"st-asym-delta-dr6",
-"st-asym-delta-dr7"
+"st-asym-tools-dr7"
 ],
 "read": [
 "st-asym-o",
 "st-asym-tools",
 "st-asym-delta"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-asym-o\">The objects of this module: stochastic orders, consistency, estimating equations</a>, <a class=\"ref\" href=\"#st-asym-tools\">Four tools</a> and <a class=\"ref\" href=\"#st-asym-delta\">The delta method</a>. Practice: <a class=\"ref\" href=\"#st-asym-tools-dr1\">Drills 30.1</a> to <a class=\"ref\" href=\"#st-asym-delta-dr7\">30.14</a>."
+"text": "Read <a class=\"ref\" href=\"#st-asym-o\">The objects of this module: stochastic orders, consistency, estimating equations</a>, <a class=\"ref\" href=\"#st-asym-tools\">Four tools</a> and <a class=\"ref\" href=\"#st-asym-delta\">The delta method</a>. Practice: <a class=\"ref\" href=\"#st-asym-tools-dr1\">Drills 30.1</a> to <a class=\"ref\" href=\"#st-asym-tools-dr7\">30.7</a>."
 },
 {
-"min": 73,
+"min": 75,
 "do": [
+"st-asym-delta-dr1",
+"st-asym-delta-dr2",
+"st-asym-delta-dr3",
+"st-asym-delta-dr4",
+"st-asym-delta-dr5",
+"st-asym-delta-dr6",
+"st-asym-delta-dr7",
 "st-asym-p-logit",
 "st-asym-p-var",
 "st-asym-bk-p1"
 ],
-"read": [
-"st-asym-z"
-],
-"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-delta\">Theorem 30.2</a> (Delta method) from memory. Read <a class=\"ref\" href=\"#st-asym-z\">Estimators defined by an equation</a> up to <a class=\"ref\" href=\"#st-asym-ex-sandwich\">Example 30.6</a>. Solve Problems <a class=\"ref\" href=\"#st-asym-p-logit\">30.1</a>, <a class=\"ref\" href=\"#st-asym-p-var\">30.3</a> and <a class=\"ref\" href=\"#st-asym-bk-p1\">30.10</a>."
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-delta\">Theorem 30.2</a> (Delta method) from memory. Practice: <a class=\"ref\" href=\"#st-asym-delta-dr1\">Drills 30.8</a> to <a class=\"ref\" href=\"#st-asym-delta-dr7\">30.14</a>. Then Problems <a class=\"ref\" href=\"#st-asym-p-logit\">30.1</a>, <a class=\"ref\" href=\"#st-asym-p-var\">30.3</a> and <a class=\"ref\" href=\"#st-asym-bk-p1\">30.10</a>."
 },
 {
-"min": 74,
+"min": 61,
 "do": [
 "st-asym-z-dr1",
 "st-asym-z-dr2",
@@ -9380,34 +9396,41 @@
 "st-asym-z-dr6",
 "st-asym-z-dr7",
 "st-asym-bk-ex1",
-"st-asym-p-rate",
-"st-asym-p-wrong"
+"st-asym-p-rate"
 ],
 "read": [
 "st-asym-z"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-z\">Theorem 30.4</a> (Asymptotic normality of Z-estimators) from memory. Read <a class=\"ref\" href=\"#st-asym-z\">Estimators defined by an equation</a> from <a class=\"ref\" href=\"#st-asym-thm-wilks\">Theorem 30.7</a> on. Practice: <a class=\"ref\" href=\"#st-asym-z-dr1\">Drills 30.15</a> to <a class=\"ref\" href=\"#st-asym-z-dr7\">30.21</a>. Then <a class=\"ref\" href=\"#st-asym-bk-ex1\">Example 30.11</a> and Problems <a class=\"ref\" href=\"#st-asym-p-rate\">30.2</a> and <a class=\"ref\" href=\"#st-asym-p-wrong\">30.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-tools\">Theorem 30.1</a> (Limit theorems used in this module) from memory. Read <a class=\"ref\" href=\"#st-asym-z\">Estimators defined by an equation</a>. Practice: <a class=\"ref\" href=\"#st-asym-z-dr1\">Drills 30.15</a> to <a class=\"ref\" href=\"#st-asym-z-dr7\">30.21</a>. Then <a class=\"ref\" href=\"#st-asym-bk-ex1\">Example 30.11</a> and <a class=\"ref\" href=\"#st-asym-p-rate\">Problem 30.2</a>."
 },
 {
 "min": 73,
 "do": [
-"st-asym-p-wilks",
+"st-asym-p-wrong",
+"st-asym-p-wilks"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-wilks\">Theorem 30.7</a> (Wilks) from memory. Solve Problems <a class=\"ref\" href=\"#st-asym-p-wrong\">30.4</a> and <a class=\"ref\" href=\"#st-asym-p-wilks\">30.6</a>."
+},
+{
+"min": 63,
+"do": [
 "st-asym-sgd-dr1",
 "st-asym-sgd-dr2",
 "st-asym-sgd-dr3",
 "st-asym-sgd-dr4",
 "st-asym-sgd-dr5",
 "st-asym-sgd-dr6",
-"st-asym-sgd-dr7"
+"st-asym-sgd-dr7",
+"st-asym-p-sgd"
 ],
 "read": [
-"st-asym-sgd",
-"st-asym-if"
+"st-asym-sgd"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-wilks\">Theorem 30.7</a> (Wilks) from memory. Read <a class=\"ref\" href=\"#st-asym-sgd\">Averaged stochastic gradient descent</a> and <a class=\"ref\" href=\"#st-asym-if\">Influence functions</a>. Practice: <a class=\"ref\" href=\"#st-asym-sgd-dr1\">Drills 30.22</a> to <a class=\"ref\" href=\"#st-asym-sgd-dr7\">30.28</a>. Then <a class=\"ref\" href=\"#st-asym-p-wilks\">Problem 30.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-z\">Theorem 30.4</a> (Asymptotic normality of Z-estimators) from memory. Read <a class=\"ref\" href=\"#st-asym-sgd\">Averaged stochastic gradient descent</a>. Practice: <a class=\"ref\" href=\"#st-asym-sgd-dr1\">Drills 30.22</a> to <a class=\"ref\" href=\"#st-asym-sgd-dr7\">30.28</a>. Then <a class=\"ref\" href=\"#st-asym-p-sgd\">Problem 30.5</a>."
 },
 {
-"min": 73,
+"min": 62,
 "do": [
 "st-asym-if-dr1",
 "st-asym-if-dr2",
@@ -9416,29 +9439,30 @@
 "st-asym-if-dr5",
 "st-asym-if-dr6",
 "st-asym-if-dr7",
-"st-asym-c1",
-"st-asym-c3"
+"st-asym-c1"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-avg\">Theorem 30.8</a> (Averaging on a quadratic) from memory. Practice: <a class=\"ref\" href=\"#st-asym-if-dr1\">Drills 30.29</a> to <a class=\"ref\" href=\"#st-asym-if-dr7\">30.35</a>. Then Problems <a class=\"ref\" href=\"#st-asym-c1\">30.7</a> and <a class=\"ref\" href=\"#st-asym-c3\">30.9</a>."
+"read": [
+"st-asym-if"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-avg\">Theorem 30.8</a> (Averaging on a quadratic) from memory. Read <a class=\"ref\" href=\"#st-asym-if\">Influence functions</a>. Practice: <a class=\"ref\" href=\"#st-asym-if-dr1\">Drills 30.29</a> to <a class=\"ref\" href=\"#st-asym-if-dr7\">30.35</a>. Then <a class=\"ref\" href=\"#st-asym-c1\">Problem 30.7</a>."
 },
 {
-"min": 73,
+"min": 65,
 "do": [
-"st-asym-p-sgd",
+"st-asym-c3",
 "st-asym-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-asym-thm-tools\">Theorem 30.1</a> (Limit theorems used in this module) from memory. Solve Problems <a class=\"ref\" href=\"#st-asym-p-sgd\">30.5</a> and <a class=\"ref\" href=\"#st-asym-c2\">30.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-asym-o-cons\">Theorem 30.0.4</a> (Consistency of M-estimators) from memory. Solve Problems <a class=\"ref\" href=\"#st-asym-c3\">30.9</a> and <a class=\"ref\" href=\"#st-asym-c2\">30.8</a>."
 }
 ]
 },
 "st-exp": {
-"minutes": 609,
-"core": 481,
+"minutes": 629,
+"core": 503,
 "sessions": [
 {
-"min": 63,
+"min": 73,
 "do": [
 "st-exp-family-dr1",
 "st-exp-family-dr2",
@@ -9446,51 +9470,53 @@
 "st-exp-family-dr4",
 "st-exp-family-dr5",
 "st-exp-family-dr6",
-"st-exp-family-dr7"
+"st-exp-family-dr7",
+"st-exp-logpartition-dr1",
+"st-exp-logpartition-dr2"
 ],
 "read": [
 "st-exp-o",
 "st-exp-family",
 "st-exp-logpartition"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-exp-o\">The objects of this module: natural parameters, minimal families, links</a>, <a class=\"ref\" href=\"#st-exp-family\">One form, five families</a> and <a class=\"ref\" href=\"#st-exp-logpartition\">The log-partition function generates the moments</a>. Practice: <a class=\"ref\" href=\"#st-exp-family-dr1\">Drills 27.1</a> to <a class=\"ref\" href=\"#st-exp-family-dr7\">27.7</a>."
+"text": "Read <a class=\"ref\" href=\"#st-exp-o\">The objects of this module: natural parameters, minimal families, links</a>, <a class=\"ref\" href=\"#st-exp-family\">One form, five families</a> and <a class=\"ref\" href=\"#st-exp-logpartition\">The log-partition function generates the moments</a>. Practice: <a class=\"ref\" href=\"#st-exp-family-dr1\">Drills 27.1</a> to <a class=\"ref\" href=\"#st-exp-logpartition-dr2\">27.9</a>."
 },
 {
-"min": 70,
+"min": 72,
 "do": [
-"st-exp-logpartition-dr1",
-"st-exp-logpartition-dr2",
 "st-exp-logpartition-dr3",
 "st-exp-logpartition-dr4",
 "st-exp-logpartition-dr5",
 "st-exp-logpartition-dr6",
 "st-exp-logpartition-dr7",
 "st-exp-p-expdist",
-"st-exp-p-maxent"
-],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-logpartition\">Theorem 27.3</a> (Derivatives of the log-partition function) from memory. Practice: <a class=\"ref\" href=\"#st-exp-logpartition-dr1\">Drills 27.8</a> to <a class=\"ref\" href=\"#st-exp-logpartition-dr7\">27.14</a>. Then Problems <a class=\"ref\" href=\"#st-exp-p-expdist\">27.1</a> and <a class=\"ref\" href=\"#st-exp-p-maxent\">27.7</a>."
-},
-{
-"min": 65,
-"do": [
 "st-exp-p-gauss2",
 "st-exp-mle-dr1",
 "st-exp-mle-dr2",
 "st-exp-mle-dr3",
-"st-exp-mle-dr4",
-"st-exp-mle-dr5",
-"st-exp-mle-dr6",
-"st-exp-mle-dr7",
-"st-exp-p-poisson"
+"st-exp-mle-dr4"
 ],
 "read": [
 "st-exp-mle"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-o-strict\">Proposition 27.0.3</a> (Minimal means strictly convex and identifiable) from memory. Read <a class=\"ref\" href=\"#st-exp-mle\">Maximum likelihood is moment matching</a>. Practice: <a class=\"ref\" href=\"#st-exp-mle-dr1\">Drills 27.15</a> to <a class=\"ref\" href=\"#st-exp-mle-dr7\">27.21</a>. Then Problems <a class=\"ref\" href=\"#st-exp-p-gauss2\">27.3</a> and <a class=\"ref\" href=\"#st-exp-p-poisson\">27.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-logpartition\">Theorem 27.3</a> (Derivatives of the log-partition function) from memory. Read <a class=\"ref\" href=\"#st-exp-mle\">Maximum likelihood is moment matching</a>. Practice: <a class=\"ref\" href=\"#st-exp-logpartition-dr3\">Drills 27.10</a> to <a class=\"ref\" href=\"#st-exp-mle-dr4\">27.18</a>. Then Problems <a class=\"ref\" href=\"#st-exp-p-expdist\">27.1</a> and <a class=\"ref\" href=\"#st-exp-p-gauss2\">27.3</a>."
 },
 {
-"min": 69,
+"min": 74,
+"do": [
+"st-exp-mle-dr5",
+"st-exp-mle-dr6",
+"st-exp-mle-dr7",
+"st-exp-p-maxent",
+"st-exp-p-poisson"
+],
+"read": [
+"st-exp-dual"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-mle\">Theorem 27.5</a> (Maximum likelihood is moment matching) from memory. Read <a class=\"ref\" href=\"#st-exp-dual\">Mean parameters, the conjugate, and divergences</a>. Practice: <a class=\"ref\" href=\"#st-exp-mle-dr5\">Drills 27.19</a> to <a class=\"ref\" href=\"#st-exp-mle-dr7\">27.21</a>. Then Problems <a class=\"ref\" href=\"#st-exp-p-maxent\">27.7</a> and <a class=\"ref\" href=\"#st-exp-p-poisson\">27.2</a>."
+},
+{
+"min": 71,
 "do": [
 "st-exp-dual-dr1",
 "st-exp-dual-dr2",
@@ -9499,35 +9525,34 @@
 "st-exp-dual-dr5",
 "st-exp-dual-dr6",
 "st-exp-dual-dr7",
+"st-exp-bk-p2",
 "st-exp-glm-dr1",
 "st-exp-glm-dr2",
-"st-exp-glm-dr3",
+"st-exp-glm-dr3"
+],
+"read": [
+"st-exp-glm"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-dual\">Theorem 27.7</a> (Mean parameters and duality) from memory. Read <a class=\"ref\" href=\"#st-exp-glm\">Generalized linear models</a>. Practice: <a class=\"ref\" href=\"#st-exp-dual-dr1\">Drills 27.22</a> to <a class=\"ref\" href=\"#st-exp-glm-dr3\">27.31</a>. Then <a class=\"ref\" href=\"#st-exp-bk-p2\">Problem 27.14</a>."
+},
+{
+"min": 71,
+"do": [
 "st-exp-glm-dr4",
 "st-exp-glm-dr5",
 "st-exp-glm-dr6",
 "st-exp-glm-dr7",
-"st-exp-bk-ex1"
-],
-"read": [
-"st-exp-dual",
-"st-exp-glm"
-],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-mle\">Theorem 27.5</a> (Maximum likelihood is moment matching) from memory. Read <a class=\"ref\" href=\"#st-exp-dual\">Mean parameters, the conjugate, and divergences</a> and <a class=\"ref\" href=\"#st-exp-glm\">Generalized linear models</a>. Practice: <a class=\"ref\" href=\"#st-exp-dual-dr1\">Drills 27.22</a> to <a class=\"ref\" href=\"#st-exp-glm-dr7\">27.35</a>. Then <a class=\"ref\" href=\"#st-exp-bk-ex1\">Example 27.16</a>."
-},
-{
-"min": 70,
-"do": [
+"st-exp-bk-ex1",
+"st-exp-bk-p1",
 "st-exp-p-poisreg",
-"st-exp-p-newton",
-"st-exp-bk-p2"
+"st-exp-p-newton"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-irls\">Theorem 27.10</a> (Newton's method is iteratively reweighted least squares) from memory. Solve Problems <a class=\"ref\" href=\"#st-exp-p-poisreg\">27.4</a>, <a class=\"ref\" href=\"#st-exp-p-newton\">27.5</a> and <a class=\"ref\" href=\"#st-exp-bk-p2\">27.14</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-irls\">Theorem 27.10</a> (Newton's method is iteratively reweighted least squares) from memory. Practice: <a class=\"ref\" href=\"#st-exp-glm-dr4\">Drills 27.32</a> to <a class=\"ref\" href=\"#st-exp-glm-dr7\">27.35</a>. Then <a class=\"ref\" href=\"#st-exp-bk-ex1\">Example 27.16</a> and Problems <a class=\"ref\" href=\"#st-exp-bk-p1\">27.13</a>, <a class=\"ref\" href=\"#st-exp-p-poisreg\">27.4</a> and <a class=\"ref\" href=\"#st-exp-p-newton\">27.5</a>."
 },
 {
-"min": 69,
+"min": 62,
 "do": [
-"st-exp-bk-p1",
 "st-exp-bk-p3",
 "st-exp-separable-dr1",
 "st-exp-separable-dr2",
@@ -9540,7 +9565,7 @@
 "read": [
 "st-exp-separable"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-glm\">Theorem 27.9</a> (Gradient and Hessian of a generalized linear model) from memory. Read <a class=\"ref\" href=\"#st-exp-separable\">When does the logistic estimate exist?</a>. Practice: <a class=\"ref\" href=\"#st-exp-separable-dr1\">Drills 27.36</a> to <a class=\"ref\" href=\"#st-exp-separable-dr7\">27.42</a>. Then Problems <a class=\"ref\" href=\"#st-exp-bk-p1\">27.13</a> and <a class=\"ref\" href=\"#st-exp-bk-p3\">27.15</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-glm\">Theorem 27.9</a> (Gradient and Hessian of a generalized linear model) from memory. Read <a class=\"ref\" href=\"#st-exp-separable\">When does the logistic estimate exist?</a>. Practice: <a class=\"ref\" href=\"#st-exp-separable-dr1\">Drills 27.36</a> to <a class=\"ref\" href=\"#st-exp-separable-dr7\">27.42</a>. Then <a class=\"ref\" href=\"#st-exp-bk-p3\">Problem 27.15</a>."
 },
 {
 "min": 73,
@@ -9552,7 +9577,7 @@
 "text": "Recall <a class=\"ref\" href=\"#st-exp-thm-separable\">Theorem 27.13</a> (Existence of the logistic maximum likelihood estimate) from memory. Solve Problems <a class=\"ref\" href=\"#st-exp-p-tiny\">27.6</a> and <a class=\"ref\" href=\"#st-exp-p-stiemke\">27.8</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "st-exp-multi-dr1",
 "st-exp-multi-dr2",
@@ -9566,7 +9591,7 @@
 "read": [
 "st-exp-multi"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-exp-thm-dual\">Theorem 27.7</a> (Mean parameters and duality) from memory. Read <a class=\"ref\" href=\"#st-exp-multi\">Multinomial logistic regression</a>. Practice: <a class=\"ref\" href=\"#st-exp-multi-dr1\">Drills 27.43</a> to <a class=\"ref\" href=\"#st-exp-multi-dr7\">27.49</a>. Then <a class=\"ref\" href=\"#st-exp-p-null\">Problem 27.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-exp-o-strict\">Proposition 27.0.3</a> (Minimal means strictly convex and identifiable) from memory. Read <a class=\"ref\" href=\"#st-exp-multi\">Multinomial logistic regression</a>. Practice: <a class=\"ref\" href=\"#st-exp-multi-dr1\">Drills 27.43</a> to <a class=\"ref\" href=\"#st-exp-multi-dr7\">27.49</a>. Then <a class=\"ref\" href=\"#st-exp-p-null\">Problem 27.9</a>."
 },
 {
 "min": 60,
@@ -9581,24 +9606,24 @@
 ]
 },
 "st-gauss": {
-"minutes": 606,
-"core": 515,
+"minutes": 628,
+"core": 537,
 "sessions": [
 {
-"min": 65,
+"min": 73,
 "do": [
 "st-gauss-bk-p1",
 "st-gauss-bk-p2"
 ],
 "read": [
-"st-gauss-o"
+"st-gauss-o",
+"st-gauss-square"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-gauss-o\">The objects of this module: the standard Gaussian vector and its linear images</a>. Solve Problems <a class=\"ref\" href=\"#st-gauss-bk-p1\">29.13</a> and <a class=\"ref\" href=\"#st-gauss-bk-p2\">29.14</a>."
+"text": "Read <a class=\"ref\" href=\"#st-gauss-o\">The objects of this module: the standard Gaussian vector and its linear images</a> and <a class=\"ref\" href=\"#st-gauss-square\">Completing the square and the Gaussian integral</a>. Solve Problems <a class=\"ref\" href=\"#st-gauss-bk-p1\">29.13</a> and <a class=\"ref\" href=\"#st-gauss-bk-p2\">29.14</a>."
 },
 {
-"min": 64,
+"min": 71,
 "do": [
-"st-gauss-bk-p3",
 "st-gauss-square-dr1",
 "st-gauss-square-dr2",
 "st-gauss-square-dr3",
@@ -9606,21 +9631,21 @@
 "st-gauss-square-dr5",
 "st-gauss-square-dr6",
 "st-gauss-square-dr7",
-"st-gauss-p-integral"
-],
-"read": [
-"st-gauss-square",
-"st-gauss-cond"
-],
-"text": "Recall <a class=\"ref\" href=\"#st-gauss-o-indep\">Proposition 29.0.4</a> (Uncorrelated parts of a Gaussian vector are independent) from memory. Read <a class=\"ref\" href=\"#st-gauss-square\">Completing the square and the Gaussian integral</a> and <a class=\"ref\" href=\"#st-gauss-cond\">Conditioning: covariance form and precision form</a>. Practice: <a class=\"ref\" href=\"#st-gauss-square-dr1\">Drills 29.1</a> to <a class=\"ref\" href=\"#st-gauss-square-dr7\">29.7</a>. Then Problems <a class=\"ref\" href=\"#st-gauss-bk-p3\">29.15</a> and <a class=\"ref\" href=\"#st-gauss-p-integral\">29.1</a>."
-},
-{
-"min": 74,
-"do": [
+"st-gauss-bk-p3",
+"st-gauss-p-integral",
 "st-gauss-cond-dr1",
 "st-gauss-cond-dr2",
 "st-gauss-cond-dr3",
-"st-gauss-cond-dr4",
+"st-gauss-cond-dr4"
+],
+"read": [
+"st-gauss-cond"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-integral\">Theorem 29.1</a> (Completing the square and the Gaussian integral) from memory. Read <a class=\"ref\" href=\"#st-gauss-cond\">Conditioning: covariance form and precision form</a>. Practice: <a class=\"ref\" href=\"#st-gauss-square-dr1\">Drills 29.1</a> to <a class=\"ref\" href=\"#st-gauss-cond-dr4\">29.11</a>. Then Problems <a class=\"ref\" href=\"#st-gauss-bk-p3\">29.15</a> and <a class=\"ref\" href=\"#st-gauss-p-integral\">29.1</a>."
+},
+{
+"min": 71,
+"do": [
 "st-gauss-cond-dr5",
 "st-gauss-cond-dr6",
 "st-gauss-cond-dr7",
@@ -9634,9 +9659,10 @@
 "st-gauss-bayes-dr7"
 ],
 "read": [
-"st-gauss-bayes"
+"st-gauss-bayes",
+"st-gauss-kl"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-cond\">Theorem 29.3</a> (Conditioning a Gaussian) from memory. Read <a class=\"ref\" href=\"#st-gauss-bayes\">Bayesian linear regression and the Woodbury identity</a>. Practice: <a class=\"ref\" href=\"#st-gauss-cond-dr1\">Drills 29.8</a> to <a class=\"ref\" href=\"#st-gauss-bayes-dr7\">29.21</a>. Then <a class=\"ref\" href=\"#st-gauss-p-precision\">Problem 29.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-cond\">Theorem 29.3</a> (Conditioning a Gaussian) from memory. Read <a class=\"ref\" href=\"#st-gauss-bayes\">Bayesian linear regression and the Woodbury identity</a> and <a class=\"ref\" href=\"#st-gauss-kl\">Quadratic forms, entropy and the KL divergence</a>. Practice: <a class=\"ref\" href=\"#st-gauss-cond-dr5\">Drills 29.12</a> to <a class=\"ref\" href=\"#st-gauss-bayes-dr7\">29.21</a>. Then <a class=\"ref\" href=\"#st-gauss-p-precision\">Problem 29.3</a>."
 },
 {
 "min": 73,
@@ -9654,10 +9680,10 @@
 "read": [
 "st-gauss-kl"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-woodbury\">Theorem 29.5</a> (Woodbury identity) from memory. Read <a class=\"ref\" href=\"#st-gauss-kl\">Quadratic forms, entropy and the KL divergence</a>. Practice: <a class=\"ref\" href=\"#st-gauss-kl-dr1\">Drills 29.22</a> to <a class=\"ref\" href=\"#st-gauss-kl-dr7\">29.28</a>. Then Problems <a class=\"ref\" href=\"#st-gauss-p-norm\">29.2</a> and <a class=\"ref\" href=\"#st-gauss-p-vae\">29.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-woodbury\">Theorem 29.5</a> (Woodbury identity) from memory. Read <a class=\"ref\" href=\"#st-gauss-kl\">Quadratic forms, entropy and the KL divergence</a> from <a class=\"ref\" href=\"#st-gauss-lem-quadform\">Lemma 29.6</a> on. Practice: <a class=\"ref\" href=\"#st-gauss-kl-dr1\">Drills 29.22</a> to <a class=\"ref\" href=\"#st-gauss-kl-dr7\">29.28</a>. Then Problems <a class=\"ref\" href=\"#st-gauss-p-norm\">29.2</a> and <a class=\"ref\" href=\"#st-gauss-p-vae\">29.4</a>."
 },
 {
-"min": 64,
+"min": 67,
 "do": [
 "st-gauss-stein-dr1",
 "st-gauss-stein-dr2",
@@ -9675,21 +9701,21 @@
 "text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-kl\">Theorem 29.7</a> (Entropy and KL divergence of Gaussians) from memory. Read <a class=\"ref\" href=\"#st-gauss-stein\">Stein's lemma and Gaussian moments</a>. Practice: <a class=\"ref\" href=\"#st-gauss-stein-dr1\">Drills 29.29</a> to <a class=\"ref\" href=\"#st-gauss-stein-dr7\">29.35</a>. Then <a class=\"ref\" href=\"#st-gauss-bk-ex1\">Example 29.17</a> and <a class=\"ref\" href=\"#st-gauss-p-relu\">Problem 29.5</a>."
 },
 {
-"min": 61,
+"min": 71,
 "do": [
-"st-gauss-p-heat"
+"st-gauss-p-heat",
+"st-gauss-sure-dr1",
+"st-gauss-sure-dr2",
+"st-gauss-sure-dr3"
 ],
 "read": [
 "st-gauss-sure"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-isserlis\">Theorem 29.10</a> (Isserlis' formula) from memory. Read <a class=\"ref\" href=\"#st-gauss-sure\">Stein's unbiased risk estimate and James-Stein shrinkage</a>. Solve <a class=\"ref\" href=\"#st-gauss-p-heat\">Problem 29.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-isserlis\">Theorem 29.10</a> (Isserlis' formula) from memory. Read <a class=\"ref\" href=\"#st-gauss-sure\">Stein's unbiased risk estimate and James-Stein shrinkage</a>. Practice: <a class=\"ref\" href=\"#st-gauss-sure-dr1\">Drills 29.36</a> to <a class=\"ref\" href=\"#st-gauss-sure-dr3\">29.38</a>. Then <a class=\"ref\" href=\"#st-gauss-p-heat\">Problem 29.9</a>."
 },
 {
-"min": 73,
+"min": 70,
 "do": [
-"st-gauss-sure-dr1",
-"st-gauss-sure-dr2",
-"st-gauss-sure-dr3",
 "st-gauss-sure-dr4",
 "st-gauss-sure-dr5",
 "st-gauss-sure-dr6",
@@ -9699,7 +9725,7 @@
 "read": [
 "st-gauss-tweedie"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-js\">Theorem 29.14</a> (James-Stein) from memory. Read <a class=\"ref\" href=\"#st-gauss-tweedie\">Tweedie's formula</a>. Practice: <a class=\"ref\" href=\"#st-gauss-sure-dr1\">Drills 29.36</a> to <a class=\"ref\" href=\"#st-gauss-sure-dr7\">29.42</a>. Then <a class=\"ref\" href=\"#st-gauss-p-eb\">Problem 29.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-gauss-thm-js\">Theorem 29.14</a> (James-Stein) from memory. Read <a class=\"ref\" href=\"#st-gauss-tweedie\">Tweedie's formula</a>. Practice: <a class=\"ref\" href=\"#st-gauss-sure-dr4\">Drills 29.39</a> to <a class=\"ref\" href=\"#st-gauss-sure-dr7\">29.42</a>. Then <a class=\"ref\" href=\"#st-gauss-p-eb\">Problem 29.8</a>."
 },
 {
 "min": 72,
@@ -9730,11 +9756,11 @@
 ]
 },
 "st-int": {
-"minutes": 433,
-"core": 383,
+"minutes": 455,
+"core": 405,
 "sessions": [
 {
-"min": 74,
+"min": 62,
 "do": [
 "st-int-def-dr1",
 "st-int-def-dr2",
@@ -9743,26 +9769,36 @@
 "st-int-def-dr5",
 "st-int-def-dr6",
 "st-int-def-dr7",
-"st-int-p-t",
-"st-int-pivot-dr1",
-"st-int-pivot-dr2",
-"st-int-pivot-dr3",
-"st-int-pivot-dr4"
+"st-int-p-t"
 ],
 "read": [
 "st-int-o",
 "st-int-def",
 "st-int-pivot"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-int-o\">The objects of this module: pivots, posterior laws, credible sets</a>, <a class=\"ref\" href=\"#st-int-def\">Confidence sets</a> and <a class=\"ref\" href=\"#st-int-pivot\">Pivots</a>. Practice: <a class=\"ref\" href=\"#st-int-def-dr1\">Drills 32.1</a> to <a class=\"ref\" href=\"#st-int-pivot-dr4\">32.11</a>. Then <a class=\"ref\" href=\"#st-int-p-t\">Problem 32.1</a>."
+"text": "Read <a class=\"ref\" href=\"#st-int-o\">The objects of this module: pivots, posterior laws, credible sets</a>, <a class=\"ref\" href=\"#st-int-def\">Confidence sets</a> and <a class=\"ref\" href=\"#st-int-pivot\">Pivots</a>. Practice: <a class=\"ref\" href=\"#st-int-def-dr1\">Drills 32.1</a> to <a class=\"ref\" href=\"#st-int-def-dr7\">32.7</a>. Then <a class=\"ref\" href=\"#st-int-p-t\">Problem 32.1</a>."
 },
 {
-"min": 75,
+"min": 61,
 "do": [
+"st-int-pivot-dr1",
+"st-int-pivot-dr2",
+"st-int-pivot-dr3",
+"st-int-pivot-dr4",
 "st-int-pivot-dr5",
 "st-int-pivot-dr6",
 "st-int-pivot-dr7",
-"st-int-p-unif",
+"st-int-p-unif"
+],
+"read": [
+"st-int-pivot",
+"st-int-large"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-int-thm-invert\">Theorem 32.2</a> (Tests and confidence sets are the same thing) from memory. Read <a class=\"ref\" href=\"#st-int-pivot\">Pivots</a> from <a class=\"ref\" href=\"#st-int-thm-pivots\">Proposition 32.3</a> on and <a class=\"ref\" href=\"#st-int-large\">Large-sample intervals</a>. Practice: <a class=\"ref\" href=\"#st-int-pivot-dr1\">Drills 32.8</a> to <a class=\"ref\" href=\"#st-int-pivot-dr7\">32.14</a>. Then <a class=\"ref\" href=\"#st-int-p-unif\">Problem 32.2</a>."
+},
+{
+"min": 63,
+"do": [
 "st-int-large-dr1",
 "st-int-large-dr2",
 "st-int-large-dr3",
@@ -9770,17 +9806,17 @@
 "st-int-large-dr5",
 "st-int-large-dr6",
 "st-int-large-dr7",
+"st-int-bk-p2",
 "st-int-p-cover"
 ],
 "read": [
-"st-int-large"
+"st-int-bayes"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-int-thm-invert\">Theorem 32.2</a> (Tests and confidence sets are the same thing) from memory. Read <a class=\"ref\" href=\"#st-int-large\">Large-sample intervals</a>. Practice: <a class=\"ref\" href=\"#st-int-pivot-dr5\">Drills 32.12</a> to <a class=\"ref\" href=\"#st-int-large-dr7\">32.21</a>. Then Problems <a class=\"ref\" href=\"#st-int-p-unif\">32.2</a> and <a class=\"ref\" href=\"#st-int-p-cover\">32.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-int-thm-pivots\">Proposition 32.3</a> (Three pivots) from memory. Read <a class=\"ref\" href=\"#st-int-bayes\">The Bayesian view</a> up to <a class=\"ref\" href=\"#st-int-prop-conj\">Proposition 32.6</a>. Practice: <a class=\"ref\" href=\"#st-int-large-dr1\">Drills 32.15</a> to <a class=\"ref\" href=\"#st-int-large-dr7\">32.21</a>. Then Problems <a class=\"ref\" href=\"#st-int-bk-p2\">32.11</a> and <a class=\"ref\" href=\"#st-int-p-cover\">32.3</a>."
 },
 {
-"min": 67,
+"min": 62,
 "do": [
-"st-int-bk-p2",
 "st-int-bayes-dr1",
 "st-int-bayes-dr2",
 "st-int-bayes-dr3",
@@ -9789,22 +9825,22 @@
 "st-int-bayes-dr6",
 "st-int-bayes-dr7",
 "st-int-bk-ex1",
-"st-int-bk-p4"
+"st-int-p-beta"
 ],
 "read": [
 "st-int-bayes"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-int-thm-pivots\">Proposition 32.3</a> (Three pivots) from memory. Read <a class=\"ref\" href=\"#st-int-bayes\">The Bayesian view</a>. Practice: <a class=\"ref\" href=\"#st-int-bayes-dr1\">Drills 32.22</a> to <a class=\"ref\" href=\"#st-int-bayes-dr7\">32.28</a>. Then <a class=\"ref\" href=\"#st-int-bk-ex1\">Example 32.10</a> and Problems <a class=\"ref\" href=\"#st-int-bk-p2\">32.11</a> and <a class=\"ref\" href=\"#st-int-bk-p4\">32.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-int-prop-conj\">Proposition 32.6</a> (Two conjugate pairs) from memory. Read <a class=\"ref\" href=\"#st-int-bayes\">The Bayesian view</a> from <a class=\"ref\" href=\"#st-int-thm-bayes\">Theorem 32.7</a> on. Practice: <a class=\"ref\" href=\"#st-int-bayes-dr1\">Drills 32.22</a> to <a class=\"ref\" href=\"#st-int-bayes-dr7\">32.28</a>. Then <a class=\"ref\" href=\"#st-int-bk-ex1\">Example 32.10</a> and <a class=\"ref\" href=\"#st-int-p-beta\">Problem 32.4</a>."
 },
 {
-"min": 70,
+"min": 60,
 "do": [
-"st-int-p-beta",
+"st-int-bk-p4",
 "st-int-p-median",
 "st-int-bk-p1"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-int-thm-short\">Theorem 32.8</a> (Shortest interval for a unimodal density) from memory. Solve Problems <a class=\"ref\" href=\"#st-int-p-beta\">32.4</a>, <a class=\"ref\" href=\"#st-int-p-median\">32.5</a> and <a class=\"ref\" href=\"#st-int-bk-p1\">32.10</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-int-thm-short\">Theorem 32.8</a> (Shortest interval for a unimodal density) from memory. Solve Problems <a class=\"ref\" href=\"#st-int-bk-p4\">32.13</a>, <a class=\"ref\" href=\"#st-int-p-median\">32.5</a> and <a class=\"ref\" href=\"#st-int-bk-p1\">32.10</a>."
 },
 {
 "min": 73,
@@ -9823,16 +9859,16 @@
 "st-int-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-int-prop-conj\">Proposition 32.6</a> (Two conjugate pairs) from memory. Solve Problems <a class=\"ref\" href=\"#st-int-c1\">32.7</a>, <a class=\"ref\" href=\"#st-int-c2\">32.8</a> and <a class=\"ref\" href=\"#st-int-c3\">32.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-int-o-expconj\">Proposition 32.0.7</a> (Exponential families have conjugate priors) from memory. Solve Problems <a class=\"ref\" href=\"#st-int-c1\">32.7</a>, <a class=\"ref\" href=\"#st-int-c2\">32.8</a> and <a class=\"ref\" href=\"#st-int-c3\">32.9</a>."
 }
 ]
 },
 "st-lik": {
-"minutes": 524,
-"core": 429,
+"minutes": 542,
+"core": 447,
 "sessions": [
 {
-"min": 68,
+"min": 61,
 "do": [
 "st-lik-loglik-dr1",
 "st-lik-loglik-dr2",
@@ -9842,18 +9878,18 @@
 "st-lik-loglik-dr6",
 "st-lik-loglik-dr7",
 "st-lik-bk-ex1",
-"st-lik-p-geom",
-"st-lik-bk-p1"
+"st-lik-p-geom"
 ],
 "read": [
 "st-lik-o",
 "st-lik-loglik"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-lik-o\">The objects of this module: model, statistic, identifiability</a> and <a class=\"ref\" href=\"#st-lik-loglik\">Likelihood, score and information</a>. Practice: <a class=\"ref\" href=\"#st-lik-loglik-dr1\">Drills 26.1</a> to <a class=\"ref\" href=\"#st-lik-loglik-dr7\">26.7</a>. Then <a class=\"ref\" href=\"#st-lik-bk-ex1\">Example 26.14</a> and Problems <a class=\"ref\" href=\"#st-lik-p-geom\">26.1</a> and <a class=\"ref\" href=\"#st-lik-bk-p1\">26.13</a>."
+"text": "Read <a class=\"ref\" href=\"#st-lik-o\">The objects of this module: model, statistic, identifiability</a> and <a class=\"ref\" href=\"#st-lik-loglik\">Likelihood, score and information</a>. Practice: <a class=\"ref\" href=\"#st-lik-loglik-dr1\">Drills 26.1</a> to <a class=\"ref\" href=\"#st-lik-loglik-dr7\">26.7</a>. Then <a class=\"ref\" href=\"#st-lik-bk-ex1\">Example 26.14</a> and <a class=\"ref\" href=\"#st-lik-p-geom\">Problem 26.1</a>."
 },
 {
-"min": 60,
+"min": 69,
 "do": [
+"st-lik-bk-p1",
 "st-lik-bk-p2",
 "st-lik-fisher-dr1",
 "st-lik-fisher-dr2",
@@ -9864,13 +9900,12 @@
 "st-lik-fisher-dr7"
 ],
 "read": [
-"st-lik-fisher",
-"st-lik-repar"
+"st-lik-fisher"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-lik-o-invar\">Proposition 26.0.5</a> (Maximum likelihood follows a change of parameter) from memory. Read <a class=\"ref\" href=\"#st-lik-fisher\">Regular models and the information identity</a> and <a class=\"ref\" href=\"#st-lik-repar\">Changing the parameterization</a> up to <a class=\"ref\" href=\"#st-lik-thm-repar\">Theorem 26.6</a>. Practice: <a class=\"ref\" href=\"#st-lik-fisher-dr1\">Drills 26.8</a> to <a class=\"ref\" href=\"#st-lik-fisher-dr7\">26.14</a>. Then <a class=\"ref\" href=\"#st-lik-bk-p2\">Problem 26.14</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-lik-o-invar\">Proposition 26.0.5</a> (Maximum likelihood follows a change of parameter) from memory. Read <a class=\"ref\" href=\"#st-lik-fisher\">Regular models and the information identity</a>. Practice: <a class=\"ref\" href=\"#st-lik-fisher-dr1\">Drills 26.8</a> to <a class=\"ref\" href=\"#st-lik-fisher-dr7\">26.14</a>. Then Problems <a class=\"ref\" href=\"#st-lik-bk-p1\">26.13</a> and <a class=\"ref\" href=\"#st-lik-bk-p2\">26.14</a>."
 },
 {
-"min": 60,
+"min": 67,
 "do": [
 "st-lik-repar-dr1",
 "st-lik-repar-dr2",
@@ -9885,10 +9920,10 @@
 "read": [
 "st-lik-repar"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-lik-thm-repar\">Theorem 26.6</a> (Information under a change of parameters) from memory. Read <a class=\"ref\" href=\"#st-lik-repar\">Changing the parameterization</a> from <a class=\"ref\" href=\"#st-lik-ex-scale\">Example 26.7</a> on. Practice: <a class=\"ref\" href=\"#st-lik-repar-dr1\">Drills 26.15</a> to <a class=\"ref\" href=\"#st-lik-repar-dr7\">26.21</a>. Then Problems <a class=\"ref\" href=\"#st-lik-p-logit\">26.2</a> and <a class=\"ref\" href=\"#st-lik-p-corr\">26.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-lik-thm-gauss\">Theorem 26.5</a> (Information of the Gaussian family) from memory. Read <a class=\"ref\" href=\"#st-lik-repar\">Changing the parameterization</a>. Practice: <a class=\"ref\" href=\"#st-lik-repar-dr1\">Drills 26.15</a> to <a class=\"ref\" href=\"#st-lik-repar-dr7\">26.21</a>. Then Problems <a class=\"ref\" href=\"#st-lik-p-logit\">26.2</a> and <a class=\"ref\" href=\"#st-lik-p-corr\">26.3</a>."
 },
 {
-"min": 69,
+"min": 75,
 "do": [
 "st-lik-crb-dr1",
 "st-lik-crb-dr2",
@@ -9903,7 +9938,7 @@
 "st-lik-crb",
 "st-lik-nuis"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-lik-thm-gauss\">Theorem 26.5</a> (Information of the Gaussian family) from memory. Read <a class=\"ref\" href=\"#st-lik-crb\">The Cramér-Rao bound</a> and <a class=\"ref\" href=\"#st-lik-nuis\">Nuisance parameters</a>. Practice: <a class=\"ref\" href=\"#st-lik-crb-dr1\">Drills 26.22</a> to <a class=\"ref\" href=\"#st-lik-crb-dr7\">26.28</a>. Then <a class=\"ref\" href=\"#st-lik-p-shrink\">Problem 26.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-lik-thm-repar\">Theorem 26.6</a> (Information under a change of parameters) from memory. Read <a class=\"ref\" href=\"#st-lik-crb\">The Cramér-Rao bound</a> and <a class=\"ref\" href=\"#st-lik-nuis\">Nuisance parameters</a>. Practice: <a class=\"ref\" href=\"#st-lik-crb-dr1\">Drills 26.22</a> to <a class=\"ref\" href=\"#st-lik-crb-dr7\">26.28</a>. Then <a class=\"ref\" href=\"#st-lik-p-shrink\">Problem 26.4</a>."
 },
 {
 "min": 64,
@@ -9921,7 +9956,7 @@
 "text": "Recall <a class=\"ref\" href=\"#st-lik-thm-nuis\">Theorem 26.11</a> (Bound with nuisance parameters) from memory. Practice: <a class=\"ref\" href=\"#st-lik-nuis-dr1\">Drills 26.29</a> to <a class=\"ref\" href=\"#st-lik-nuis-dr7\">26.35</a>. Then <a class=\"ref\" href=\"#st-lik-p-equal\">Problem 26.8</a>."
 },
 {
-"min": 70,
+"min": 73,
 "do": [
 "st-lik-p-slope",
 "st-lik-kl-dr1",
@@ -9960,11 +9995,11 @@
 ]
 },
 "st-multi": {
-"minutes": 483,
-"core": 402,
+"minutes": 494,
+"core": 413,
 "sessions": [
 {
-"min": 66,
+"min": 69,
 "do": [
 "st-multi-est-dr1",
 "st-multi-est-dr2",
@@ -9974,103 +10009,103 @@
 "st-multi-est-dr6",
 "st-multi-est-dr7",
 "st-multi-bk-ex1",
-"st-multi-p-bias",
-"st-multi-bk-p2"
+"st-multi-bk-p1"
 ],
 "read": [
 "st-multi-o",
 "st-multi-est"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-multi-o\">The objects of this module: sample covariance, directions of variance, latent variables</a> and <a class=\"ref\" href=\"#st-multi-est\">The sample mean and covariance as estimators</a>. Practice: <a class=\"ref\" href=\"#st-multi-est-dr1\">Drills 33.1</a> to <a class=\"ref\" href=\"#st-multi-est-dr7\">33.7</a>. Then <a class=\"ref\" href=\"#st-multi-bk-ex1\">Example 33.6</a> and Problems <a class=\"ref\" href=\"#st-multi-p-bias\">33.1</a> and <a class=\"ref\" href=\"#st-multi-bk-p2\">33.11</a>."
+"text": "Read <a class=\"ref\" href=\"#st-multi-o\">The objects of this module: sample covariance, directions of variance, latent variables</a> and <a class=\"ref\" href=\"#st-multi-est\">The sample mean and covariance as estimators</a>. Practice: <a class=\"ref\" href=\"#st-multi-est-dr1\">Drills 33.1</a> to <a class=\"ref\" href=\"#st-multi-est-dr7\">33.7</a>. Then <a class=\"ref\" href=\"#st-multi-bk-ex1\">Example 33.6</a> and <a class=\"ref\" href=\"#st-multi-bk-p1\">Problem 33.10</a>."
 },
 {
-"min": 65,
+"min": 75,
 "do": [
-"st-multi-bk-p1",
-"st-multi-bk-p3"
+"st-multi-p-bias",
+"st-multi-bk-p4",
+"st-multi-pca-dr1",
+"st-multi-pca-dr2",
+"st-multi-pca-dr3",
+"st-multi-pca-dr4"
 ],
 "read": [
 "st-multi-pca"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-unbiased\">Theorem 33.1</a> (Mean, covariance and bias) from memory. Read <a class=\"ref\" href=\"#st-multi-pca\">Principal component analysis</a>. Solve Problems <a class=\"ref\" href=\"#st-multi-bk-p1\">33.10</a> and <a class=\"ref\" href=\"#st-multi-bk-p3\">33.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-unbiased\">Theorem 33.1</a> (Mean, covariance and bias) from memory. Read <a class=\"ref\" href=\"#st-multi-pca\">Principal component analysis</a>. Practice: <a class=\"ref\" href=\"#st-multi-pca-dr1\">Drills 33.8</a> to <a class=\"ref\" href=\"#st-multi-pca-dr4\">33.11</a>. Then Problems <a class=\"ref\" href=\"#st-multi-p-bias\">33.1</a> and <a class=\"ref\" href=\"#st-multi-bk-p4\">33.13</a>."
 },
 {
-"min": 63,
+"min": 74,
 "do": [
-"st-multi-pca-dr1",
-"st-multi-pca-dr2",
-"st-multi-pca-dr3",
-"st-multi-pca-dr4",
 "st-multi-pca-dr5",
 "st-multi-pca-dr6",
 "st-multi-pca-dr7",
-"st-multi-bk-p4",
-"st-multi-p-hand"
+"st-multi-bk-p3",
+"st-multi-p-hand",
+"st-multi-p-units"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-pca\">Theorem 33.2</a> (Two optimality properties of PCA) from memory. Practice: <a class=\"ref\" href=\"#st-multi-pca-dr1\">Drills 33.8</a> to <a class=\"ref\" href=\"#st-multi-pca-dr7\">33.14</a>. Then Problems <a class=\"ref\" href=\"#st-multi-bk-p4\">33.13</a> and <a class=\"ref\" href=\"#st-multi-p-hand\">33.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-pca\">Theorem 33.2</a> (Two optimality properties of PCA) from memory. Practice: <a class=\"ref\" href=\"#st-multi-pca-dr5\">Drills 33.12</a> to <a class=\"ref\" href=\"#st-multi-pca-dr7\">33.14</a>. Then Problems <a class=\"ref\" href=\"#st-multi-bk-p3\">33.12</a>, <a class=\"ref\" href=\"#st-multi-p-hand\">33.2</a> and <a class=\"ref\" href=\"#st-multi-p-units\">33.3</a>."
 },
 {
-"min": 66,
+"min": 70,
 "do": [
-"st-multi-p-units",
-"st-multi-p-ppca"
-],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-o-emmono\">Theorem 33.0.6</a> (Each EM step increases the likelihood) from memory. Solve Problems <a class=\"ref\" href=\"#st-multi-p-units\">33.3</a> and <a class=\"ref\" href=\"#st-multi-p-ppca\">33.4</a>."
-},
-{
-"min": 71,
-"do": [
+"st-multi-p-ppca",
 "st-multi-white-dr1",
 "st-multi-white-dr2",
 "st-multi-white-dr3",
 "st-multi-white-dr4",
 "st-multi-white-dr5",
 "st-multi-white-dr6",
-"st-multi-white-dr7",
-"st-multi-bk-p5",
+"st-multi-white-dr7"
+],
+"read": [
+"st-multi-white",
+"st-multi-ppca"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-multi-o-emmono\">Theorem 33.0.6</a> (Each EM step increases the likelihood) from memory. Read <a class=\"ref\" href=\"#st-multi-white\">Whitening</a> and <a class=\"ref\" href=\"#st-multi-ppca\">A latent variable model behind PCA</a>. Practice: <a class=\"ref\" href=\"#st-multi-white-dr1\">Drills 33.15</a> to <a class=\"ref\" href=\"#st-multi-white-dr7\">33.21</a>. Then <a class=\"ref\" href=\"#st-multi-p-ppca\">Problem 33.4</a>."
+},
+{
+"min": 72,
+"do": [
 "st-multi-ppca-dr1",
 "st-multi-ppca-dr2",
 "st-multi-ppca-dr3",
 "st-multi-ppca-dr4",
 "st-multi-ppca-dr5",
 "st-multi-ppca-dr6",
-"st-multi-ppca-dr7"
-],
-"read": [
-"st-multi-white",
-"st-multi-ppca"
-],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-o-dirmax\">Proposition 33.0.3</a> (The direction of largest variance) from memory. Read <a class=\"ref\" href=\"#st-multi-white\">Whitening</a> and <a class=\"ref\" href=\"#st-multi-ppca\">A latent variable model behind PCA</a>. Practice: <a class=\"ref\" href=\"#st-multi-white-dr1\">Drills 33.15</a> to <a class=\"ref\" href=\"#st-multi-ppca-dr7\">33.28</a>. Then <a class=\"ref\" href=\"#st-multi-bk-p5\">Problem 33.14</a>."
-},
-{
-"min": 73,
-"do": [
+"st-multi-ppca-dr7",
 "st-multi-p-cov",
-"st-multi-p-auto"
+"st-multi-bk-p5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-ppca\">Theorem 33.5</a> (Probabilistic PCA) from memory. Solve Problems <a class=\"ref\" href=\"#st-multi-p-cov\">33.5</a> and <a class=\"ref\" href=\"#st-multi-p-auto\">33.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-multi-thm-ppca\">Theorem 33.5</a> (Probabilistic PCA) from memory. Practice: <a class=\"ref\" href=\"#st-multi-ppca-dr1\">Drills 33.22</a> to <a class=\"ref\" href=\"#st-multi-ppca-dr7\">33.28</a>. Then Problems <a class=\"ref\" href=\"#st-multi-p-cov\">33.5</a> and <a class=\"ref\" href=\"#st-multi-bk-p5\">33.14</a>."
 },
 {
-"min": 79,
+"min": 69,
 "do": [
-"st-multi-c1",
+"st-multi-bk-p2",
+"st-multi-p-auto",
+"st-multi-c1"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#st-multi-prop-white\">Proposition 33.4</a> (All whitening maps) from memory. Solve Problems <a class=\"ref\" href=\"#st-multi-bk-p2\">33.11</a>, <a class=\"ref\" href=\"#st-multi-p-auto\">33.6</a> and <a class=\"ref\" href=\"#st-multi-c1\">33.7</a>."
+},
+{
+"min": 65,
+"do": [
 "st-multi-c2",
 "st-multi-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-multi-prop-white\">Proposition 33.4</a> (All whitening maps) from memory. Solve Problems <a class=\"ref\" href=\"#st-multi-c1\">33.7</a>, <a class=\"ref\" href=\"#st-multi-c2\">33.8</a> and <a class=\"ref\" href=\"#st-multi-c3\">33.9</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-multi-o-dirmax\">Proposition 33.0.3</a> (The direction of largest variance) from memory. Solve Problems <a class=\"ref\" href=\"#st-multi-c2\">33.8</a> and <a class=\"ref\" href=\"#st-multi-c3\">33.9</a>."
 }
 ]
 },
 "st-suff": {
-"minutes": 402,
-"core": 353,
+"minutes": 415,
+"core": 365,
 "sessions": [
 {
-"min": 61,
+"min": 64,
 "do": [
 "st-suff-def-dr1",
 "st-suff-def-dr2",
@@ -10087,7 +10122,7 @@
 "text": "Read <a class=\"ref\" href=\"#st-suff-o\">The objects of this module: conditional laws free of the parameter, and convex losses</a> and <a class=\"ref\" href=\"#st-suff-def\">Sufficient statistics</a>. Practice: <a class=\"ref\" href=\"#st-suff-def-dr1\">Drills 28.1</a> to <a class=\"ref\" href=\"#st-suff-def-dr7\">28.7</a>."
 },
 {
-"min": 65,
+"min": 71,
 "do": [
 "st-suff-p-fact",
 "st-suff-rb-dr1",
@@ -10121,22 +10156,22 @@
 "text": "Recall <a class=\"ref\" href=\"#st-suff-thm-ls\">Theorem 28.10</a> (Lehmann-Scheffé) from memory. Practice: <a class=\"ref\" href=\"#st-suff-complete-dr1\">Drills 28.15</a> to <a class=\"ref\" href=\"#st-suff-complete-dr7\">28.21</a>. Then Problems <a class=\"ref\" href=\"#st-suff-p-bern\">28.2</a> and <a class=\"ref\" href=\"#st-suff-p-unif\">28.3</a>."
 },
 {
-"min": 64,
+"min": 61,
 "do": [
 "st-suff-p-mse",
-"st-suff-p-basu",
-"st-suff-basu-dr1",
-"st-suff-basu-dr2",
-"st-suff-basu-dr3"
+"st-suff-p-basu"
 ],
 "read": [
 "st-suff-basu"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-suff-thm-expfam\">Theorem 28.9</a> (Completeness in exponential families) from memory. Read <a class=\"ref\" href=\"#st-suff-basu\">Basu's theorem</a>. Practice: <a class=\"ref\" href=\"#st-suff-basu-dr1\">Drills 28.22</a> to <a class=\"ref\" href=\"#st-suff-basu-dr3\">28.24</a>. Then Problems <a class=\"ref\" href=\"#st-suff-p-mse\">28.4</a> and <a class=\"ref\" href=\"#st-suff-p-basu\">28.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-suff-thm-expfam\">Theorem 28.9</a> (Completeness in exponential families) from memory. Read <a class=\"ref\" href=\"#st-suff-basu\">Basu's theorem</a>. Solve Problems <a class=\"ref\" href=\"#st-suff-p-mse\">28.4</a> and <a class=\"ref\" href=\"#st-suff-p-basu\">28.5</a>."
 },
 {
-"min": 66,
+"min": 73,
 "do": [
+"st-suff-basu-dr1",
+"st-suff-basu-dr2",
+"st-suff-basu-dr3",
 "st-suff-basu-dr4",
 "st-suff-basu-dr5",
 "st-suff-basu-dr6",
@@ -10145,7 +10180,7 @@
 "st-suff-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-suff-thm-basu\">Theorem 28.11</a> (Basu) from memory. Practice: <a class=\"ref\" href=\"#st-suff-basu-dr4\">Drills 28.25</a> to <a class=\"ref\" href=\"#st-suff-basu-dr7\">28.28</a>. Then Problems <a class=\"ref\" href=\"#st-suff-c1\">28.7</a> and <a class=\"ref\" href=\"#st-suff-c2\">28.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-suff-thm-basu\">Theorem 28.11</a> (Basu) from memory. Practice: <a class=\"ref\" href=\"#st-suff-basu-dr1\">Drills 28.22</a> to <a class=\"ref\" href=\"#st-suff-basu-dr7\">28.28</a>. Then Problems <a class=\"ref\" href=\"#st-suff-c1\">28.7</a> and <a class=\"ref\" href=\"#st-suff-c2\">28.8</a>."
 },
 {
 "min": 73,
@@ -10159,11 +10194,11 @@
 ]
 },
 "st-test": {
-"minutes": 382,
-"core": 341,
+"minutes": 398,
+"core": 357,
 "sessions": [
 {
-"min": 66,
+"min": 63,
 "do": [
 "st-test-def-dr1",
 "st-test-def-dr2",
@@ -10174,22 +10209,22 @@
 "st-test-def-dr7",
 "st-test-np-dr1",
 "st-test-np-dr2",
-"st-test-np-dr3",
-"st-test-np-dr4",
-"st-test-np-dr5",
-"st-test-np-dr6",
-"st-test-np-dr7"
+"st-test-np-dr3"
 ],
 "read": [
 "st-test-o",
 "st-test-def",
 "st-test-np"
 ],
-"text": "Read <a class=\"ref\" href=\"#st-test-o\">The objects of this module: hypotheses, two kinds of error, randomized decisions</a>, <a class=\"ref\" href=\"#st-test-def\">Tests and their errors</a> and <a class=\"ref\" href=\"#st-test-np\">The most powerful test between two distributions</a>. Practice: <a class=\"ref\" href=\"#st-test-def-dr1\">Drills 31.1</a> to <a class=\"ref\" href=\"#st-test-np-dr7\">31.14</a>."
+"text": "Read <a class=\"ref\" href=\"#st-test-o\">The objects of this module: hypotheses, two kinds of error, randomized decisions</a>, <a class=\"ref\" href=\"#st-test-def\">Tests and their errors</a> and <a class=\"ref\" href=\"#st-test-np\">The most powerful test between two distributions</a>. Practice: <a class=\"ref\" href=\"#st-test-def-dr1\">Drills 31.1</a> to <a class=\"ref\" href=\"#st-test-np-dr3\">31.10</a>."
 },
 {
 "min": 64,
 "do": [
+"st-test-np-dr4",
+"st-test-np-dr5",
+"st-test-np-dr6",
+"st-test-np-dr7",
 "st-test-p-size",
 "st-test-mlr-dr1",
 "st-test-mlr-dr2",
@@ -10198,46 +10233,47 @@
 "st-test-mlr-dr5",
 "st-test-mlr-dr6",
 "st-test-mlr-dr7",
-"st-test-p-exp",
-"st-test-lrt-dr1",
-"st-test-lrt-dr2",
-"st-test-lrt-dr3"
+"st-test-p-exp"
 ],
 "read": [
-"st-test-mlr",
-"st-test-lrt"
+"st-test-mlr"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-test-thm-np\">Theorem 31.2</a> (Neyman-Pearson lemma) from memory. Read <a class=\"ref\" href=\"#st-test-mlr\">One-sided hypotheses</a> and <a class=\"ref\" href=\"#st-test-lrt\">Likelihood ratio tests</a>. Practice: <a class=\"ref\" href=\"#st-test-mlr-dr1\">Drills 31.15</a> to <a class=\"ref\" href=\"#st-test-lrt-dr3\">31.24</a>. Then Problems <a class=\"ref\" href=\"#st-test-p-size\">31.2</a> and <a class=\"ref\" href=\"#st-test-p-exp\">31.1</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-test-thm-np\">Theorem 31.2</a> (Neyman-Pearson lemma) from memory. Read <a class=\"ref\" href=\"#st-test-mlr\">One-sided hypotheses</a>. Practice: <a class=\"ref\" href=\"#st-test-np-dr4\">Drills 31.11</a> to <a class=\"ref\" href=\"#st-test-mlr-dr7\">31.21</a>. Then Problems <a class=\"ref\" href=\"#st-test-p-size\">31.2</a> and <a class=\"ref\" href=\"#st-test-p-exp\">31.1</a>."
 },
 {
-"min": 66,
+"min": 61,
 "do": [
+"st-test-p-binom",
+"st-test-lrt-dr1",
+"st-test-lrt-dr2",
+"st-test-lrt-dr3",
 "st-test-lrt-dr4",
 "st-test-lrt-dr5",
 "st-test-lrt-dr6",
-"st-test-lrt-dr7",
-"st-test-p-binom",
-"st-test-p-three"
+"st-test-lrt-dr7"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-test-thm-kr\">Theorem 31.6</a> (Karlin-Rubin) from memory. Practice: <a class=\"ref\" href=\"#st-test-lrt-dr4\">Drills 31.25</a> to <a class=\"ref\" href=\"#st-test-lrt-dr7\">31.28</a>. Then Problems <a class=\"ref\" href=\"#st-test-p-binom\">31.3</a> and <a class=\"ref\" href=\"#st-test-p-three\">31.4</a>."
+"read": [
+"st-test-lrt"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-test-thm-kr\">Theorem 31.6</a> (Karlin-Rubin) from memory. Read <a class=\"ref\" href=\"#st-test-lrt\">Likelihood ratio tests</a>. Practice: <a class=\"ref\" href=\"#st-test-lrt-dr1\">Drills 31.22</a> to <a class=\"ref\" href=\"#st-test-lrt-dr7\">31.28</a>. Then <a class=\"ref\" href=\"#st-test-p-binom\">Problem 31.3</a>."
 },
 {
-"min": 60,
+"min": 72,
 "do": [
-"st-test-p-lrt",
-"st-test-p-dr1",
-"st-test-p-dr2",
-"st-test-p-dr3"
+"st-test-p-three",
+"st-test-p-lrt"
 ],
 "read": [
 "st-test-p"
 ],
-"text": "Recall <a class=\"ref\" href=\"#st-test-o-exact\">Proposition 31.0.4</a> (Every level can be reached) from memory. Read <a class=\"ref\" href=\"#st-test-p\">P-values</a>. Practice: <a class=\"ref\" href=\"#st-test-p-dr1\">Drills 31.29</a> to <a class=\"ref\" href=\"#st-test-p-dr3\">31.31</a>. Then <a class=\"ref\" href=\"#st-test-p-lrt\">Problem 31.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#st-test-o-exact\">Proposition 31.0.4</a> (Every level can be reached) from memory. Read <a class=\"ref\" href=\"#st-test-p\">P-values</a> up to <a class=\"ref\" href=\"#st-test-thm-p\">Theorem 31.10</a>. Solve Problems <a class=\"ref\" href=\"#st-test-p-three\">31.4</a> and <a class=\"ref\" href=\"#st-test-p-lrt\">31.6</a>."
 },
 {
-"min": 62,
+"min": 74,
 "do": [
+"st-test-p-dr1",
+"st-test-p-dr2",
+"st-test-p-dr3",
 "st-test-p-dr4",
 "st-test-p-dr5",
 "st-test-p-dr6",
@@ -10245,8 +10281,10 @@
 "st-test-p-multi",
 "st-test-bk-p1"
 ],
-"read": [],
-"text": "Recall <a class=\"ref\" href=\"#st-test-thm-p\">Theorem 31.10</a> (P-values are valid) from memory. Practice: <a class=\"ref\" href=\"#st-test-p-dr4\">Drills 31.32</a> to <a class=\"ref\" href=\"#st-test-p-dr7\">31.35</a>. Then Problems <a class=\"ref\" href=\"#st-test-p-multi\">31.5</a> and <a class=\"ref\" href=\"#st-test-bk-p1\">31.10</a>."
+"read": [
+"st-test-p"
+],
+"text": "Recall <a class=\"ref\" href=\"#st-test-thm-p\">Theorem 31.10</a> (P-values are valid) from memory. Read <a class=\"ref\" href=\"#st-test-p\">P-values</a> from <a class=\"ref\" href=\"#st-test-ex-coin\">Example 31.11</a> on. Practice: <a class=\"ref\" href=\"#st-test-p-dr1\">Drills 31.29</a> to <a class=\"ref\" href=\"#st-test-p-dr7\">31.35</a>. Then Problems <a class=\"ref\" href=\"#st-test-p-multi\">31.5</a> and <a class=\"ref\" href=\"#st-test-bk-p1\">31.10</a>."
 },
 {
 "min": 64,
