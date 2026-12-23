@@ -1,0 +1,275 @@
+# m0
+=== m0-notation
+For $f(x)=x^2$ take $x=3$ and $\delta x=0.1$. Which of the numbers $6$, $0.6$ and $0.61$ is the derivative, which is the differential, and which is the finite change?
+:a The derivative at 3 is 6, a slope. The differential is $df=6\cdot0.1=0.6$, the prediction of the linear part. The finite change is $3.1^2-3^2=0.61$. The three differ, so they need three symbols.
+:c abs(3.1**2-9-.61)<1e-12
+=== m0-shapes
+Let $f(x)=x_1^2+3x_2$ on $\R^2$. Is its derivative at $(1,0)$ a row or a column? Which of the two can you subtract from $x$ in a step of gradient descent?
+:a The derivative takes a small vector $dx$ to the number $2dx_1+3dx_2$, so as a matrix it is the row $(2\ \ 3)$. The gradient is the column $(2,3)^T$. Only the gradient has the shape of $x$, so only the gradient can be subtracted from $x$.
+=== m0-algebra
+A random number $x$ has mean 0 and variance 4. What is $\E[5x^2]$? Is it $5(\E x)^2=0$?
+:a It is $5\cdot4=20$. The mean of a square is the variance plus the square of the mean. For vectors the number 5 becomes a matrix $A$ and the variance a covariance matrix $\Sigma$, and the product becomes a trace.
+=== m0-colrow
+Two data points give the residuals $r_1=1$ and $r_2=-2$, with the inputs $x_1=(1,0)$ and $x_2=(1,1)$. The gradient of $\tfrac12\sum_kr_k^2$ in the weights is a sum over the data. What is it?
+:a $r_1x_1+r_2x_2=(1,0)+(-2,-2)=(-1,-2)$. With the inputs as the rows of $X$ this is $X^Tr$. A product with a transposed data table is always such a sum over the data points.
+:c (np.array([[1,0],[1,1]]).T@np.array([1,-2])==np.array([-1,-2])).all()
+=== m0-cheat
+What is the gradient of $x^TAx$ for $A=\begin{pmatrix}1&4\\0&1\end{pmatrix}$ at $x=(1,1)$: is it $2Ax=(10,2)$?
+:a No. $x^TAx=x_1^2+4x_1x_2+x_2^2$ has the gradient $(2x_1+4x_2,\ 4x_1+2x_2)=(6,6)$. The rule is $(A+A^T)x$. It becomes $2Ax$ only for a symmetric $A$.
+:c ((np.array([[1,4],[0,1.]])+np.array([[1,4],[0,1.]]).T)@np.ones(2)==6).all()
+=== m0-proofs
+A product of two numbers changes from $3\cdot5$ to $3.01\cdot5.02$. Which part of the change does the product rule keep, and which part does it drop?
+:a The change is $0.1102$. The rule keeps $0.01\cdot5+3\cdot0.02=0.11$. It drops $0.01\cdot0.02=0.0002$, the product of the two small changes. Every formula of the list is proved by this one step.
+:c abs(3.01*5.02-15-.1102)<1e-9
+=== m0-littleo
+Let $\delta x$ go to 0. Which of $\delta x^2$, $|\delta x|^{1.5}$ and $\delta x/100$ are negligible next to $\delta x$?
+:a The first two, because $\delta x^2/\delta x$ and $|\delta x|^{1.5}/|\delta x|$ go to 0. The third is not, because its ratio stays at $1/100$. Negligible means that the ratio goes to 0. It does not mean that the number is small.
+=== m0-gjh
+A function takes a vector with 3 entries to a vector with 2 entries. How many numbers are in its Jacobian? How many are in the Hessian of a scalar function of 3 variables, and how many of those must you compute?
+:a The Jacobian has $2\cdot3=6$ entries. The Hessian has $3\cdot3=9$ entries, but it is symmetric, so 6 of them determine the rest.
+# lsp
+=== lsp-var
+Data points in the plane have the covariance matrix $\Sigma=\diag(9,1)$. How large is their variance along the direction $(1,1)/\sqrt2$: is it $9+1=10$, the average 5, or something else?
+:a It is the average, $w^T\Sigma w=\tfrac12\cdot9+\tfrac12\cdot1=5$. Along any unit vector the variance is an average of 9 and 1 with the weights $w_1^2$ and $w_2^2$. So it never leaves the interval from 1 to 9.
+# lnm
+=== lnm-vec
+Which of the vectors $(3,4)$ and $(5,0)$ is longer?
+:a That depends on the norm. In the 2-norm both have length 5. In the 1-norm the lengths are 7 and 5, and in the maximum norm 4 and 5. Each of the two vectors wins once.
+=== lnm-dual
+You may choose any $x$ with $|x_1|+|x_2|\le1$ and want to make $y^Tx$ large for $y=(3,-4)$. What is the best value? What is it if the constraint is $|x_1|\le1$, $|x_2|\le1$ instead?
+:a With the 1-norm constraint put everything on the largest entry: $x=(0,-1)$ gives 4, the maximum norm of $y$. With the maximum norm constraint every entry can be used fully: $x=(1,-1)$ gives 7, the 1-norm of $y$. The two norms exchange their roles.
+=== lnm-matrix
+The matrix $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ has entries at most 1. Can it make a vector longer, measured in the 2-norm? By which factor at most?
+:a Yes. It sends $(1,1)$, of length $\sqrt2$, to $(2,0)$, of length 2. The factor is $\sqrt2$, and this is the largest singular value. In the maximum norm the factor is 2, the largest row sum, and in the 1-norm it is 1, the largest column sum.
+:c abs(np.linalg.norm([[1,1],[0,0]],2)-2**.5)<1e-12
+=== lnm-radius
+Both eigenvalues of $N=\begin{pmatrix}0.5&100\\0&0.5\end{pmatrix}$ are $0.5$. Does $N^k$ go to 0? Is $\norm{N^2}$ smaller than 1?
+:a The powers do go to 0, because the eigenvalues are below 1 in absolute value. But $N^2=\begin{pmatrix}0.25&100\\0&0.25\end{pmatrix}$ is still large. Eigenvalues tell what happens in the long run, norms tell what happens in one step.
+:c abs(np.linalg.matrix_power(np.array([[.5,100],[0,.5]]),2)[0,1]-100)<1e-9
+=== lnm-neumann
+For a number $e$ with $|e|\lt1$ we have $1/(1-e)=1+e+e^2+\cdots$. Try the same for $E=\begin{pmatrix}0&0.5\\0&0\end{pmatrix}$. What is $(I-E)^{-1}$, and how many terms of the series are needed?
+:a $E^2=0$, so the series stops: $(I-E)^{-1}=I+E=\begin{pmatrix}1&0.5\\0&1\end{pmatrix}$. Check by multiplying: $(I-E)(I+E)=I-E^2=I$. In general all terms are needed, and they form a convergent series when $\norm E\lt1$.
+=== lnm-cond
+Solve $x+y=2$, $x+1.01y=2.01$. Then change the last number to $2.02$, a change of half a percent. How much does the solution move?
+:a From $(1,1)$ to $(0,2)$. A tiny change of the data changed every digit of the answer. The two lines are almost parallel, so a small shift moves their intersection far. The condition number measures this.
+:c np.allclose(np.linalg.solve([[1,1],[1,1.01]],[2,2.02]),[0,2])
+=== lnm-loc
+Without computing a determinant: can the matrix $\begin{pmatrix}10&1&-2\\0.5&5&1\\1&0&-4\end{pmatrix}$ have the eigenvalue 0?
+:a No. In every row the diagonal entry is larger in absolute value than the sum of the others: $10\gt3$, $5\gt1.5$, $4\gt1$. If $Av=0$, look at the row of the largest entry of $v$: the diagonal term there cannot be cancelled by the rest.
+=== lnm-svlip
+You round every entry of a $100\times100$ matrix to two decimals. By how much can its largest singular value change at most?
+:a The error matrix $E$ has entries of size at most $0.005$. So $\norm E_2\le\norm E_F\le100\cdot0.005=0.5$, and no singular value moves by more than $\norm E_2$. Singular values have no bad cases: each one is a Lipschitz function of the matrix with the constant 1.
+=== lnm-sub
+Minimize $\tfrac12(b-3)^2+|b|$ over the number $b$, then $\tfrac12(b-0.4)^2+|b|$. Where are the two minimizers?
+:a At $b=2$ and at $b=0$. For $b\gt0$ the slope is $b-3+1$, which vanishes at 2. In the second case the slope is $b+0.6\gt0$ on the right of 0 and $b-1.4\lt0$ on the left, so the kink itself is the minimizer. A penalty with a kink produces exact zeros.
+:c all(abs(min(np.linspace(-1,4,50001),key=lambda b:.5*(b-t)**2+abs(b))-s)<2e-4 for t,s in((3,2),(.4,0)))
+=== lnm-rad
+Random signs $\sigma_i=\pm1$ are attached to 100 numbers equal to 1. How large is the typical absolute value of the sum: about 100, about 10, or about 0?
+:a About 10. The square of the sum has the mean $\sum_i1=100$, because the products $\sigma_i\sigma_j$ average to 0. So a linear predictor can fit pure noise only at the rate $1/\sqrt n$, and this controls how much it can overfit.
+=== lnm-randmat
+A $100\times100$ matrix has independent standard normal entries. Its Frobenius norm is about 100. How large is its spectral norm: about 100, about 20, or about 1?
+:a About 20, that is $\sqrt{100}+\sqrt{100}$. The squared Frobenius norm is the sum of 100 squared singular values. If the spectral norm were 100, one direction would carry everything. In a random matrix the size is spread over all directions.
+:c abs(np.linalg.norm(np.random.default_rng(0).normal(size=(100,100)),2)-20)<1.5
+# lpd
+=== lpd-def
+All entries of $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ are positive. Is $x^TAx\ge0$ for all $x$? And for $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, which has negative entries?
+:a For the first take $x=(1,-1)$: the value is $1-4+1=-2$. For the second, $x^TAx=x_1^2+x_2^2+(x_1-x_2)^2\ge0$. The signs of the entries do not decide it. What counts is whether the form is a sum of squares.
+:c min(np.linalg.eigvalsh([[1,2],[2,1.]]))<0<min(np.linalg.eigvalsh([[2,-1],[-1,2.]]))
+=== lpd-schur
+Write $2x^2+4xy+5y^2$ as a sum of two squares by completing the square in $x$. Which number is left in front of $y^2$?
+:a $2(x+y)^2+3y^2$. The number left is $5-2\cdot\tfrac12\cdot2=3$, that is $c-b\,a^{-1}b$ for $\begin{pmatrix}2&2\\2&5\end{pmatrix}$. This is the Schur complement. The form is positive exactly because both 2 and 3 are.
+=== lpd-loewner
+For numbers, $a\ge b\ge0$ implies $a^2\ge b^2$. Let $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ and $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Then $A-B\succeq0$. Is $A^2-B^2\succeq0$?
+:a $A-B$ has all entries 1 and the eigenvalues 0 and 2. But $A^2-B^2=\begin{pmatrix}4&3\\3&2\end{pmatrix}$ has the determinant $-1$, so one eigenvalue is negative. Squaring does not respect the order of matrices.
+:c min(np.linalg.eigvalsh([[4,3],[3,2.]]))<0
+=== lpd-products
+The box spanned by two vectors of lengths 2 and 3 has an area. What is the largest possible area, and what does this say about $|\det B|$ for a matrix with these two columns?
+:a The largest area is 6, for perpendicular vectors. So $|\det B|\le6$, the product of the lengths of the columns. Hadamard's inequality says this in every dimension.
+# m1
+=== m1-why
+For numbers, $d(a^2)=2a\,da$. Test the same rule for matrices with $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and the change $H=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Compare $(A+H)^2-A^2$ with $2AH$.
+:a $(A+H)^2-A^2=I$, because $A+H$ swaps the coordinates and $A^2=0$. But $2AH=\begin{pmatrix}2&0\\0&0\end{pmatrix}$. The correct linear part is $AH+HA=I$. The order of the factors matters, so a rule for numbers cannot simply be copied.
+:c (lambda A,H:((A+H)@(A+H)-A@A==np.eye(2)).all() and (A@H+H@A==np.eye(2)).all())(np.array([[0,1],[0,0]]),np.array([[0,0],[1,0]]))
+=== m1-linearization
+Estimate $\sqrt{4.1}$ without a calculator. How large is the error of your estimate, roughly?
+:a The slope of the square root at 4 is $\tfrac14$, so the estimate is $2+0.1/4=2.025$. The exact value is $2.02485$, so the error is about $0.00015$. It is of the size $0.1^2/64$, much smaller than the step $0.1$. That is what a good linear prediction means.
+:c abs(2.025-4.1**.5-.1**2/64)<3e-6
+=== m1-product
+The sides of a rectangle are 3 and 4. The first grows by $0.1$ and the second by $0.2$. How much of the new area do you miss if you only count the two thin strips along the sides?
+:a The strips have the area $0.1\cdot4+3\cdot0.2=1.0$. The new area is $3.1\cdot4.2=13.02$, so the growth is $1.02$. What is missing is the small corner $0.1\cdot0.2=0.02$. The product rule is the two strips, and for matrices each strip keeps its factors in order.
+:c abs(3.1*4.2-12-1.02)<1e-12
+# m2
+=== m2-def
+At $x=0$ the function $f(x)=x+x^2$ is predicted by $x$, and also by $x+0.001x$. Both errors go to 0 as $x$ goes to 0. Which prediction is the derivative, and what decides?
+:a Only $x$. Its error $x^2$ divided by the size $|x|$ of the step goes to 0. The error of the other one is $x^2-0.001x$, and divided by $|x|$ it stays near $0.001$. The definition asks for an error that is small compared with the step.
+=== m2-linear
+Which of these are linear operators on $2\times2$ matrices: $X\mapsto AX+XA$, $X\mapsto X^T$, $X\mapsto X+I$, $X\mapsto X^2$?
+:a The first two. The third sends the zero matrix to $I$, but a linear operator must send 0 to 0. The fourth fails for scaling, since $(2X)^2=4X^2$. The transpose shows that a linear operator on matrices need not be a multiplication by a matrix from the left.
+=== m2-directional
+The temperature at the point $(x_1,x_2)$ is $x_1x_2$. You stand at $(2,3)$ and walk in the direction $(1,1)$. How fast does the temperature change per unit of the walking parameter? Do you need the gradient for this?
+:a $(2+\alpha)(3+\alpha)=6+5\alpha+\alpha^2$, so the rate is 5. You need only one function of one variable. The gradient $(3,2)$ gives the same number, $3\cdot1+2\cdot1=5$, and answers the question for all directions at once.
+=== m2-scalar
+At a point the gradient is $(3,4)$. In which unit direction does the function grow fastest, and how fast? How fast does it grow in the direction $(1,0)$?
+:a Fastest along $(0.6,0.8)$ with the rate 5, the length of the gradient. Along $(1,0)$ the rate is 3. The rate in a direction $u$ is the dot product with the gradient, so it is largest when both point the same way.
+=== m2-jacobian
+A layer computes $y_i=x_i^2$ for each of 1000 entries. How many entries does its Jacobian have, and how many of them can be different from 0?
+:a It has $1000\cdot1000$ entries, a million. Output $i$ depends only on input $i$, so only the 1000 diagonal entries $2x_i$ can be nonzero. Multiplying by this Jacobian is an elementwise product, and nobody should build the matrix.
+=== m2-rules
+Let $h(x)=x^2$ and $g(y)=\sin y$. The slope of $h$ at 3 is 6. At which point must the slope of $g$ be taken for the derivative of $\sin(x^2)$ at 3?
+:a At $y=9$, the output of $h$, not at 3. The derivative is $\cos(9)\cdot6\approx-5.47$. Taking the outer derivative at the wrong point is the most common error with the chain rule.
+:c abs(np.cos(9)*6+5.47)<.01
+=== m2-cost
+You multiply a $1\times1000$ matrix, a $1000\times1000$ matrix and a $1000\times1000$ matrix. Does it matter whether you begin on the left or on the right?
+:a Very much. From the left each product costs $10^6$ multiplications, together $2\cdot10^6$. From the right the first product costs $10^9$. The results are the same, the times differ by a factor of about 500. A gradient of one output is the left version.
+=== m2-matrix
+For numbers $d(1/a)=-da/a^2$. Guess the formula for the inverse of a matrix. Then test it by differentiating $AA^{-1}=I$.
+:a The product rule gives $dA\,A^{-1}+A\,d(A^{-1})=0$, so $d(A^{-1})=-A^{-1}\,dA\,A^{-1}$. The two factors $1/a$ stand on different sides of $dA$. Neither $-A^{-2}dA$ nor $-dA\,A^{-2}$ is right unless the matrices commute.
+# m3
+=== m3-operators
+The derivative of $A^2$ sends $X$ to $XA+AX$. For $2\times2$ matrices, how large would a matrix be that does the same job on the four entries of $X$ written as a column? And for $100\times100$ matrices?
+:a $4\times4$, and $10000\times10000$, which is $10^8$ entries. The formula $XA+AX$ needs two products of small matrices. The operator is the useful object, and its matrix is mostly a tool for proofs.
+=== m3-vec
+Stack the columns of $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ into one column. At which position does the entry 2 stand? How would the answer change if you stacked the rows?
+:a The stacked columns give $(1,3,2,4)$, so 2 stands at position 3. Stacked rows would give $(1,2,3,4)$ and position 2. Many libraries store matrices by rows, so formulas with $\operatorname{vec}$ must be checked against the convention.
+=== m3-kron
+Is $\begin{pmatrix}1&2\end{pmatrix}\otimes\begin{pmatrix}1\\1\end{pmatrix}$ the same as the product in the other order, $\begin{pmatrix}1\\1\end{pmatrix}\otimes\begin{pmatrix}1&2\end{pmatrix}$? What about $\diag(1,2)\otimes I_2$ and $I_2\otimes\diag(1,2)$?
+:a The first pair agrees: both give $\begin{pmatrix}1&2\\1&2\end{pmatrix}$. The second pair does not: $\diag(1,1,2,2)$ against $\diag(1,2,1,2)$. The order matters in general, although both products have the same entries in a different arrangement.
+:c (np.kron([[1,2]],[[1],[1]])==np.kron([[1],[1]],[[1,2]])).all() and (np.diag(np.kron(np.diag([1,2]),np.eye(2)))==[1,1,2,2]).all()
+=== m3-algebra
+$A$ has the eigenvalues 1 and 2, and $B$ the eigenvalues 3 and 5. What are the four eigenvalues of $A\otimes B$? What is its determinant?
+:a The products $3,5,6,10$. If $Au=\alpha u$ and $Bv=\beta v$, then $u\otimes v$ is an eigenvector with the eigenvalue $\alpha\beta$. The determinant is $900=(1\cdot2)^2(3\cdot5)^2$.
+:c 3*5*6*10==900==(2**2)*(15**2)
+=== m3-commutation
+Which matrix turns the stacked columns of a $2\times2$ matrix $X$ into the stacked columns of $X^T$? How many ones does it have?
+:a $(x_{11},x_{21},x_{12},x_{22})$ must become $(x_{11},x_{12},x_{21},x_{22})$, so positions 2 and 3 are exchanged. It is a $4\times4$ permutation matrix with four ones. A transpose is linear, so it must be some matrix, but it is not of the form $A\otimes B$.
+=== m3-cost
+You want to solve $AX+XB=C$ for a $100\times100$ matrix $X$. Written as one linear system it has 10000 unknowns. Roughly how many operations does elimination need, and is there hope for less?
+:a Elimination needs about $\tfrac23\cdot10^{12}$ operations. Methods that work with $A$ and $B$ directly need a multiple of $100^3=10^6$, about a million times fewer than $10^{12}$. The large matrix has a structure, and using it is the whole gain.
+# m4
+=== m4-why
+You derived a gradient by hand and want to test it. Your formula gives $6.00$ at a point, and the difference quotient with the step $10^{-4}$ gives $6.0001$. Is the formula right? What if the quotient gives $3.0000$?
+:a The first is agreement: the quotient has an error of the size of the step. In the second case the formula is wrong by the factor 2, a typical slip. An approximation that is too crude for training is still a sharp test.
+=== m4-truncation
+Halving the step makes the error of the forward difference about half as large. What happens to the error of the centered difference $\dfrac{f(x+h)-f(x-h)}{2h}$? Try $f(x)=x^3$ at $x=1$ with $h=0.1$ and $h=0.05$.
+:a The errors are $h^2=0.01$ and $0.0025$, a factor of 4. By symmetry the terms with $f''$ cancel, and the next term has the factor $h^2$. One extra evaluation of $f$ buys a second order method.
+:c all(abs(((1+h)**3-(1-h)**3)/(2*h)-3-h*h)<1e-9 for h in(.1,.05))
+=== m4-roundoff
+If smaller steps give smaller errors, why not take $h=10^{-20}$? What does a computer with 16 digits return for $\dfrac{(1+h)^2-1}{h}$?
+:a It returns 0, not 2. The number $1+10^{-20}$ is stored as 1, so the difference is 0. Subtraction loses digits when the two numbers agree in almost all of them. The best step is a compromise, near $10^{-8}$ here.
+:c ((1+1e-20)**2-1)/1e-20==0
+=== m4-better
+The centered difference of some function gives $2.04$ with the step $h=0.2$ and $2.01$ with $h=0.1$. Can you guess a better value without evaluating the function again?
+:a The error is proportional to $h^2$, so it fell from $4e$ to $e$, and the difference $0.03$ is $3e$. Hence $e=0.01$ and the improved value is $2.00$. Two rough answers whose error law is known give one good answer.
+=== m4-highdim
+A model has a million parameters. One evaluation of the loss takes a second. How long does the full gradient by forward differences take? How long does it take to test the gradient in one random direction?
+:a A million and one evaluations, about 11.6 days. One random direction needs two evaluations, two seconds. A test in one random direction finds almost every error, because a wrong gradient is orthogonal to a random direction with probability 0.
+:c abs(1e6/86400-11.6)<.05
+# m5
+=== m5-ip
+Is $\langle A,B\rangle=\tr(AB)$ an inner product on $2\times2$ matrices? Test it with $A=B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$.
+:a No. Here $A^2=-I$, so $\tr(AA)=-2$, but an inner product of a vector with itself cannot be negative. With a transpose it works: $\tr(A^TA)=2$ is the sum of the squared entries.
+=== m5-riesz
+The derivative of $f$ at a point is $df=6\,dx_1+dx_2$. You measure lengths by $\norm v^2=100v_1^2+v_2^2$, because the first coordinate is given in meters and the second in decimeters. Which vector is the gradient now?
+:a The vector $g$ with $100g_1v_1+g_2v_2=6v_1+v_2$ for all $v$, that is $g=(0.06,1)$. The derivative did not change. The gradient did, because it needs an inner product. A step of steepest descent therefore depends on the units.
+=== m5-frobenius
+What is the gradient of $f(X)=X_{12}$, one entry of a matrix, as a matrix?
+:a The matrix with a 1 at position $(1,2)$ and zeros elsewhere, since $\ip{E_{12}}{dX}=dX_{12}$. The gradient has the shape of $X$, and its entry $(i,j)$ is the partial derivative by $X_{ij}$. All matrix gradients can be checked entry by entry in this way.
+=== m5-sym
+Let $f(S)=2s_{12}$ on symmetric $2\times2$ matrices. If only $s_{12}$ may change, but $s_{21}$ must change with it, what is the gradient: $\begin{pmatrix}0&2\\0&0\end{pmatrix}$ or $\begin{pmatrix}0&1\\1&0\end{pmatrix}$?
+:a The second. The gradient must lie in the space of symmetric matrices, and $\ip GH=h_{12}+h_{21}=2h_{12}$ is the change of $f$ for every symmetric $H$. It is the symmetric part of the first matrix.
+=== m5-norms
+Define $f(x,y)=\dfrac{x^2y}{x^4+y^2}$ and $f(0,0)=0$. Along every straight line through the origin $f$ goes to 0. Is $f$ continuous at the origin?
+:a No. Along the parabola $y=x^2$ the value is always $\tfrac12$. Checking all lines is not enough, and all directional derivatives can exist without a derivative. This is why the derivative is defined with a norm and all small steps at once.
+# m7
+=== m7-jacobi
+Take $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ with $\det A=-2$. Raise the entry $a_{11}$ by $0.1$. How much does the determinant change? And if you raise $a_{12}$ by $0.1$ instead?
+:a By $0.1\cdot4=0.4$ and by $-0.1\cdot3=-0.3$. The determinant is linear in each single entry, and the factor is the cofactor. The matrix of cofactors is the gradient.
+=== m7-log
+A model multiplies 1000 numbers that are all $0.1$. What does a computer return for the product, and for the sum of the logarithms?
+:a The product is $10^{-1000}$, far below the smallest number a computer stores, so it returns 0. The sum of the logarithms is $-2302.6$, without any problem. Determinants of large matrices behave the same way, so one works with $\log\det$.
+:c .1**1000==0 and abs(1000*np.log(.1)+2302.6)<.1
+=== m7-inverse
+You know the inverse of a $1000\times1000$ matrix. Now one entry changes. Must you invert again?
+:a No. A change of one entry is $A+t\,e_ie_j^T$, a matrix of rank one added to $A$. The new inverse differs from the old one by a matrix of rank one, and computing it costs about $10^6$ operations instead of $10^9$.
+=== m7-apps
+A Gaussian model for one variable has the average log-likelihood $-\tfrac12\log s-\tfrac{v}{2s}$, where $v$ is the variance of the data and $s$ the variance of the model. What stops the maximizer from taking $s$ very large, and what from taking it very small?
+:a The first term punishes large $s$, the second punishes small $s$. The derivative $-\tfrac1{2s}+\tfrac v{2s^2}$ vanishes at $s=v$. For vectors $\log s$ becomes $\log\det\Sigma$, and the same balance gives the sample covariance.
+# m8
+=== m8-what
+A program computes $y=x$, then repeats $y\leftarrow y\cdot y$ ten times. How long would the written out formula for the derivative be? How many multiplications does a program need that carries the derivative along?
+:a The result is $x^{1024}$. The program carries the pair $(y,y')$ and updates it by $(y^2,2yy')$, so it needs about 20 extra multiplications in all. Automatic differentiation works on the steps of the program. It never writes the formula down.
+=== m8-dual
+Calculate with a symbol $\varepsilon$ that satisfies $\varepsilon^2=0$. What is $(3+\varepsilon)^2$, and what does the part with $\varepsilon$ tell you?
+:a $9+6\varepsilon$. The second part is the derivative of $x^2$ at 3. Multiplying out and dropping $\varepsilon^2$ is the product rule, so a computer that calculates with such pairs gets the derivative without any extra programming.
+=== m8-graph
+Let $y=x^2$ and $z=y+x$ at $x=3$. A change of $x$ reaches $z$ along two paths. What is $dz/dx$?
+:a $2x+1=7$. The path through $y$ contributes 6 and the direct path contributes 1. Contributions of different paths are added, factors along one path are multiplied. Forgetting to add is the classical error in a program that has a branch.
+=== m8-choose
+A function takes 5 inputs to 2000 outputs. You want the whole Jacobian. Is it cheaper to go forward, one input at a time, or in reverse, one output at a time?
+:a Forward: 5 sweeps instead of 2000. For a loss with 2000 inputs and one output it is the other way around. Each sweep costs a small multiple of one run of the program, so the smaller of the two numbers decides.
+=== m8-fwdrev
+A loss has a million parameters. Its Hessian would have $10^{12}$ entries. Can you compute the product of the Hessian with one vector $v$ without the Hessian?
+:a Yes. $Hv$ is the derivative of the gradient along $v$, so it is a directional derivative of a program that you already have. It costs a few times as much as the gradient. A difference quotient of two gradients would also do, with some error.
+# m12
+=== m12-hessian
+At the origin both $x^2+y^2$ and $x^2-y^2$ have the gradient 0. Which numbers distinguish the two?
+:a The second derivatives. The Hessians are $\diag(2,2)$ and $\diag(2,-2)$. In the direction $(0,1)$ the first function curves up and the second curves down. A gradient of 0 alone says nothing about a minimum.
+=== m12-bilinear
+Differentiate $f(A)=A^2$ twice. The first derivative in the direction $X$ is $XA+AX$. What do you get when you now change $A$ in the direction $Y$? Is the result symmetric in $X$ and $Y$?
+:a $XY+YX$. It does not depend on $A$ any more, and exchanging $X$ and $Y$ changes nothing. The second derivative is a rule with two inputs. No table of numbers is needed to write it down.
+=== m12-quadratic
+Approximate $\cos(0.2)$ first by its linear, then by its quadratic Taylor polynomial at 0. How large are the two errors?
+:a The linear approximation is 1 and the quadratic one is $1-0.02=0.98$. The exact value is $0.980067$, so the errors are about $0.02$ and $0.00007$. At a point with slope 0 the second derivative is the first information that you get.
+:c abs(np.cos(.2)-.980067)<1e-6
+=== m12-opt
+Gradient descent on $\tfrac12(x_1^2+100x_2^2)$ needs small steps because of the second coordinate. What step would each coordinate need to reach the minimum at once?
+:a Coordinate 1 needs the factor 1 and coordinate 2 the factor $\tfrac1{100}$, that is, the gradient $(x_1,100x_2)$ divided by the second derivatives. Multiplying the gradient by the inverse Hessian does this in every coordinate system.
+=== m12-classify
+At the origin the Hessian of $f(x,y)=x^2+y^4$ is $\diag(2,0)$. So is the Hessian of $x^2-y^4$. Which of the two has a minimum there?
+:a Only the first. Along the $y$ axis the second one is $-y^4\lt0$. When an eigenvalue of the Hessian is 0, the second derivative is silent and higher terms decide.
+# m13
+=== m13-sphere
+On the unit circle you stand at $x=(1,0)$ and want to increase $f$, whose gradient is $(5,1)$. Which part of the gradient can you use?
+:a Only $(0,1)$. The part $(5,0)$ points away from the circle. Subtracting it, $g-(x^Tg)x$, leaves the direction along the circle. At a maximum on the circle this part vanishes, while $g$ itself need not.
+=== m13-orth
+A rotation by a small angle $t$ is $\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$. What is its linear part at $t=0$, and what is special about this matrix?
+:a $I+t\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. The matrix behind $t$ is antisymmetric. In every dimension a small motion that keeps all lengths starts with an antisymmetric matrix, so it has $n(n-1)/2$ free numbers.
+=== m13-eig
+Add $\varepsilon$ to both off-diagonal entries of $\diag(1,3)$. Do the eigenvalues change in proportion to $\varepsilon$?
+:a No. They are $2\pm\sqrt{1+\varepsilon^2}$, so they change by about $\varepsilon^2/2$. The first-order change is $q^T\,dS\,q$, the diagonal entry of the change, and it is 0 here. The two eigenvalues move apart.
+:c abs(np.linalg.eigvalsh([[1,.1],[.1,3]])[1]-(3+.005))<2e-5
+=== m13-spectral
+$F(S)=\lambda_1(S)^2+\lambda_2(S)^2$ is defined through eigenvalues. Must you differentiate the eigenvalues to find its gradient?
+:a No. $F(S)=\tr(S^2)=\norm S_F^2$ has the gradient $2S$. The derivatives of the eigenvectors, which can be huge, cancel. The same happens for every sum $\sum_i\varphi(\lambda_i)$, and the gradient is $\varphi'(S)$.
+=== m13-trouble
+The eigenvalues of $\begin{pmatrix}t&0\\0&-t\end{pmatrix}$ are $\pm t$. Draw the larger eigenvalue as a function of $t$. Is it differentiable at 0?
+:a It is $|t|$, with a kink at 0. At this point the two eigenvalues meet, and "the larger one" changes from one branch to the other. Eigenvalues are always continuous, but they are smooth only as long as they stay apart.
+# mf
+=== mf-def
+Which matrix deserves the name $\sqrt A$ for $A=\begin{pmatrix}5&4\\4&5\end{pmatrix}$: the matrix of the square roots of the entries?
+:a No, the square of that matrix is not $A$. The eigenvalues are 9 and 1 with the eigenvectors $(1,1)$ and $(1,-1)$. Taking the square roots 3 and 1 of the eigenvalues gives $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, and its square is $A$.
+:c (np.array([[2,1],[1,2]])@np.array([[2,1],[1,2]])==np.array([[5,4],[4,5]])).all()
+=== mf-exp
+For numbers $e^{a+b}=e^ae^b$. Take $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=A^T$. Then $e^A=I+A$ and $e^B=I+B$. Is $e^Ae^B=e^{A+B}$?
+:a $e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, while $e^{A+B}=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}$ has two equal diagonal entries. They differ. The rule for numbers needs matrices that commute.
+:c (np.array([[1,1],[0,1]])@np.array([[1,0],[1,1]])==np.array([[2,1],[1,1]])).all()
+=== mf-dk
+Let $A=\diag(1,4)$ and change it by $\varepsilon$ in both off-diagonal places. How much does the off-diagonal entry of $\sqrt A$ change: by $\varepsilon$ times the slope of the square root at 1, or at 4, or something in between?
+:a In between: by $\varepsilon\cdot\dfrac{\sqrt4-\sqrt1}{4-1}=\dfrac\varepsilon3$, the slope of the chord between the two eigenvalues. The slopes at the ends are $\tfrac12$ and $\tfrac14$. Diagonal entries use slopes, off-diagonal entries use chords.
+:c (lambda w,Q:abs((Q*np.sqrt(w)@Q.T)[0,1]/1e-4-1/3)<1e-4)(*np.linalg.eigh(np.array([[1,1e-4],[1e-4,4]])))
+=== mf-trace
+For a convex function of numbers the graph lies above each tangent line. Take $f(t)=t^2$ and matrices. Is $\tr(B^2)\ge\tr(A^2)+\tr(2A(B-A))$ for symmetric $A$ and $B$ that do not commute?
+:a Yes. The difference is $\tr(B^2)-2\tr(AB)+\tr(A^2)=\norm{B-A}_F^2\ge0$. Under the trace the order of the factors loses its bite, and Klein's inequality says that every convex $f$ works like the square.
+=== mf-op
+The function $t^2$ is increasing for $t\ge0$, and so is $\sqrt t$. If $A\preceq B$ for positive semidefinite matrices, does $A^2\preceq B^2$ follow? Does $\sqrt A\preceq\sqrt B$ follow?
+:a The first fails and the second is true. For $B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ and $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ the matrix $B^2-A^2$ has a negative determinant. Being increasing for numbers is not enough. This section finds out which functions keep the order.
+# m14
+=== m14-rules
+A program solves $Ax=b$ by 50 steps of some iteration. You need the gradient of a loss in $b$. Must the reverse sweep go back through all 50 steps?
+:a No. Whatever the method, $x=A^{-1}b$, so the sensitivity of $b$ solves one more linear system, $A^T\bar b=\bar x$. A custom rule replaces the history of the solver by one equation, and it saves the memory for the 50 steps.
+=== m14-complex
+The function $f(z)=|z|^2$ is as smooth as a function can be. Does it have a derivative in the sense of complex numbers at $z=1$? Compare the difference quotients for the steps $h$ and $ih$ with a small real $h$.
+:a For the step $h$ the quotient is $\tfrac{(1+h)^2-1}h\approx2$. For the step $ih$ it is $\tfrac{1+h^2-1}{ih}\approx0$. The limit depends on the direction, so there is no complex derivative. Real functions of complex variables need a different bookkeeping.
+=== m14-factorizations
+For numbers the Cholesky factor of $s\gt0$ is $l=\sqrt s$, with $dl=\tfrac{ds}{2l}$. For matrices $dS=dL\,L^T+L\,dL^T$. How can one equation determine $dL$, when two unknown terms are added?
+:a Because $dL$ is lower triangular. Multiplied by the inverses on both sides, the equation says that $L^{-1}dL$ plus its transpose is a known symmetric matrix. A lower triangular matrix is fixed by that: take the entries below the diagonal and half of the diagonal.
