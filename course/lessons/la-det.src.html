@@ -1,5 +1,5 @@
 @@id la-det
-@@src New bridge module of the revised course, group 02. It defines the determinant by three rules on the columns, proves that exactly one function obeys them, and derives the product rule, the transpose rule, the expansions along rows and columns, the adjugate and Cramer's rule, block triangular matrices and the characteristic polynomial of every size. Old Module 1 and the modules on matrix calculus use all of these. Problem 1.2 of old Module 1 is placed in Session 4.
+@@src New bridge module of the revised course, group 02. It defines the determinant by three rules on the columns, proves that exactly one function obeys them, and derives the product rule, the transpose rule, the expansions along rows and columns, the adjugate and Cramer's rule, block triangular matrices and the characteristic polynomial of every size. Module 1 and the modules on matrix calculus use all of these. Problem 1.2 of Module 1 is placed in Session 4.
 @@block
 <p class="lead">A square matrix sends the unit square, or the unit cube, to a slanted box spanned by its columns. The determinant is the volume of that box, with a sign that records whether the matrix flips orientation. One number then decides whether the matrix has an inverse, multiplies when matrices multiply, and gives the polynomial whose roots are the eigenvalues. This module builds the determinant from three rules on the columns and proves every property that the later modules use. Module L3 used the ⟦2\times2⟧ case through Lemma L3.6. Here it becomes a special case of the general theory.</p>
 <div class="box goal"><div class="label">In this module</div>
@@ -20,7 +20,7 @@
 <tr><td>3</td><td>How can a determinant be computed and used?</td><td>None. All items are new.</td><td>63 minutes</td></tr>
 <tr><td>4</td><td>Which polynomial has the eigenvalues as its roots?</td><td>Problem 1.2</td><td>67 minutes</td></tr>
 </table></div>
-<p><strong>Why a bridge module.</strong> Old Module 1 uses determinants without proving their rules: the characteristic polynomial, the product rule for similar matrices, the expansion along a row. Old Module 7 differentiates determinants and inverses. This module proves what they use, and nothing in it depends on a later module. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+<p><strong>Why a bridge module.</strong> Module 1 uses determinants without proving their rules: the characteristic polynomial, the product rule for similar matrices, the expansion along a row. Module 7 differentiates determinants and inverses. This module proves what they use, and nothing in it depends on a later module. The times are editorial estimates from the length and kind of each item, not measurements.</p>
 </div>
 
 @@block i=la-det-s1
@@ -380,7 +380,7 @@
 <div class="qc"><p><strong>Retrieval question.</strong> A ⟦3\times3⟧ matrix has the characteristic polynomial ⟦t^3-6t^2+11t-6⟧. What are its trace, its determinant and its eigenvalues?</p>
 <details class="ans"><summary>Answer</summary><div><p>By Theorem L4.14 the trace is 6 and ⟦(-1)^3\det A=-6⟧, so ⟦\det A=6⟧. The polynomial is ⟦(t-1)(t-2)(t-3)⟧, so the eigenvalues are 1, 2 and 3. Check: ⟦1+2+3=6⟧ and ⟦1\cdot2\cdot3=6⟧.</p></div></details></div>
 <h4 class="drillh" id="la-det-s4-practice">Independent practice, about 38 minutes</h4>
-<p class="uses">Order: characteristic polynomials by hand, Problem 1.2 of old Module 1, Gram determinants of any size, a converse that fails, then a test for a bowl-shaped loss.</p>
+<p class="uses">Order: characteristic polynomials by hand, Problem 1.2 of Module 1, Gram determinants of any size, a converse that fails, then a test for a bowl-shaped loss.</p>
 <div class="box exer" id="la-det-p14"><div class="label">Problem L4.14 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Characteristic polynomials by hand)</span></div>
 <p class="uses">Skill: Definition L4.12 with block and triangular shortcuts. About 6 minutes.</p>
 <p>Find the characteristic polynomial, the real eigenvalues and their multiplicities of (a) ⟦\begin{pmatrix}2&1&0\\1&2&0\\0&0&5\end{pmatrix}⟧, (b) ⟦\begin{pmatrix}1&4&7\\0&2&5\\0&0&3\end{pmatrix}⟧, (c) ⟦\begin{pmatrix}0&-1\\1&0\end{pmatrix}⟧. Check the trace and the determinant in each case.</p>

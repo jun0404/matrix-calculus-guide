@@ -16,14 +16,24 @@ What changed with the brief:
 House style of the site, unchanged: no semicolons, en dashes or em dashes in prose. `\lt` and `\gt` inside formulas.
 New ids start with the id of their module.
 
+## Every module starts from definitions
+
+A module opens with its objects: definitions first, then the lemmas and propositions that follow from them, each with a full proof, then one
+example or check with an answer. A definition uses only words defined earlier in the study order. Items of an opening are numbered N.0.k, so
+the older numbers never move. Openings and new modules are written in the compact form of `tools/fnd.py` (`course/openings`, `course/core`).
+The study order is `course/order.json`.
+
 ## How the revised course is built
 
 ```
 python3 tools/inventory.py --ref main     # course/inventory.json: every original unit, with fingerprints
 python3 tools/course.py build             # builds course/lessons/*.src.html, moves units, registers modules
 python3 tools/preserve.py                 # every original unit must still be present (0 lost)
+python3 tools/labels.py                   # every printed label matches its target
+python3 tools/numcheck/openings.py        # numerical tests of the new statements
 python3 tools/audit.py                    # course/map.json, where-did-it-go.md, reports/audit.md
 node tools/katex-check.js                 # every formula must render
+KATEX_JS=.../katex.min.js python3 tools/render_test.py   # every chapter at two widths
 KATEX_JS=.../katex.min.js python3 tools/site_test.py     # browser test: rendering, old addresses, saved data
 python3 tools/sim/s4_quadratic_variation.py              # recorded simulation of Module S4
 ```

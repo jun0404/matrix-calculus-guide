@@ -1,6 +1,6 @@
 # mp-events M1
 label: Module M1
-title: Events and Information: Sigma-Algebras, Measurable Maps and Laws
+title: Events and Information: Sigma-Algebras and Measurable Maps
 short: Events and information
 src: New module of the measure and probability sequence (M1), built from definitions.
 A probability is a number attached to an event, so before any probability can be defined we must say what an event is. This module builds the answer from sets alone. It defines which collections of events are closed under the operations that a statement about data can use, shows how such a collection is generated from a few simple events, and then uses it for a second purpose that runs through the whole course: a collection of events is a precise description of what an observer knows.
@@ -101,10 +101,6 @@ Let $\mathcal G=\{B\subset S:X^{-1}(B)\in\mathcal F\}$. Inverse images respect t
 5. If $X_1,X_2,\dots$ are random variables and $\sup_nX_n$, $\inf_nX_n$, $\limsup_nX_n$, $\lim_nX_n$ exist as real numbers at every point, they are random variables.
 :proof
 (1) $(g\circ X)^{-1}(B)=X^{-1}(g^{-1}(B))$. (2) $g^{-1}$ of an open interval is an open set, and an open set of $\R^d$ is a countable union of boxes with fractional corners. Apply [[.check]]. (3) If $X$ is a random vector, $X_i$ is $X$ followed by a continuous coordinate function. Conversely $\{X\in(a_1,b_1)\times\cdots\times(a_d,b_d)\}=\bigcap_i\{a_i < X_i < b_i\}$. (4) Each is a continuous function of the random vector $(X,Y)$, so (1), (2) and (3) apply. (5) $\{\sup_nX_n\le t\}=\bigcap_n\{X_n\le t\}$, $\inf_nX_n=-\sup_n(-X_n)$, and $\limsup_nX_n=\inf_m\sup_{n\ge m}X_n$. A limit equals the upper limit.
-:def law | Law of a random variable, pushforward
-Suppose a probability $P$ is given on $(\Omega,\mathcal F)$ (defined in [[mp-measures]]). The **law** of a measurable map $X:\Omega\to S$ is the function $P_X(B)=P(X\in B)$ on $\mathcal S$. It is also called the **pushforward** of $P$ by $X$ and written $X_\#P$.
-:text
-The law forgets the sample space. Two random variables on different spaces can have the same law, and every statement of the form "the probability that $X$ lies in $B$" depends only on the law.
 === s5 | Information is a sigma-algebra
 Let an observer see the value of $X$ and nothing else. Which events can the observer decide? Exactly those of the form $\{X\in B\}$.
 :def sigx | Sigma-algebra of a random variable

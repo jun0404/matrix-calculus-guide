@@ -274,6 +274,8 @@ def main():
     for e in s1:
         if e[2] in D['ids'] and e[2] in moved_ids:
             e[1] = D['ids'][e[2]]
+        if e[2] == 'parts-overview':
+            e[4] = 'The fourteen parts'
     # Appendix F, the list of all definitions and results, needs every chapter in its final form
     order = json.load(open(arrange.ORDER, encoding='utf-8'))
     app = build_chapter(arrange.spine(D, order))

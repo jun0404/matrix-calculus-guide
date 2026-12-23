@@ -87,6 +87,10 @@ By [[.carath]] the measurable sets form a sigma-algebra, it contains the half-li
 :text
 Lebesgue measure on $\R^d$ is built in the same way from boxes, or as a product in [[mp-joint]]. A single point has length 0, because $\{x\}\subset(x-\eps,x]$, so every countable set has length 0. In particular the fractions in $[0,1]$ have total length 0 although they are dense.
 === s4 | Distribution functions and laws on the line
+:def law | Law of a random variable, pushforward
+Let $(\Omega,\mathcal F,P)$ be a probability space. The **law** of a measurable map $X:\Omega\to S$ is $P_X(B)=P(X\in B)$ for $B\in\mathcal S$. It is also called the **pushforward** of $P$ by $X$ and written $X_\#P$. It is a probability on $S$, because inverse images of disjoint sets are disjoint and $X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)$.
+:text
+The law forgets the sample space. Two random variables on different spaces can have the same law, and the probability that $X$ lies in $B$ depends only on the law.
 :def cdf | Distribution function
 The **distribution function** of a random variable $X$, or of its law, is $F(t)=P(X\le t)$, $t\in\R$.
 :prop cdfprop | What a distribution function looks like

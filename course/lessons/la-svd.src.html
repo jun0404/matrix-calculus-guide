@@ -1,5 +1,5 @@
 @@id la-svd
-@@src New module of the revised course, group 02. It places the sections of old Module 1 on the singular value decomposition and on trace inequalities, with their examples, checks, drills and study notes, map Drills 1.2 and 1.5, and Problems 1.4, 1.9, 1.11 and 1.12. New text connects them to Modules L2 to L5, adds a figure and five problems, and defines positive semidefinite matrices where the drills first need them.
+@@src New module of the revised course, group 02. It places the sections of Module 1 on the singular value decomposition and on trace inequalities, with their examples, checks, drills and study notes, map Drills 1.2 and 1.5, and Problems 1.4, 1.9, 1.11 and 1.12. New text connects them to Modules L2 to L5, adds a figure and five problems, and defines positive semidefinite matrices where the drills first need them.
 @@block
 <p class="lead">The spectral theorem says that a symmetric matrix only stretches, along perpendicular directions. Every matrix does the same once the input and the output get their own perpendicular directions: that is the singular value decomposition. It gives the rank, the size of a matrix, the shortest least squares solution and the best approximation of lower rank, all from one factorization. Principal components, compression of weight matrices and the analysis of least squares rest on it. The last session uses the same eigenvalues to bound traces of products, which measure how well two symmetric matrices align.</p>
 <div class="box goal"><div class="label">In this module</div>
@@ -20,7 +20,7 @@
 <tr><td>3</td><td>Which matrix of lower rank is closest?</td><td>Theorem 1.22, the insight, Example 1.23, master idea 4 at work, three checks with numbers, Drills 1.40, 1.2, Problem 1.12, the study notes</td><td>69 minutes</td></tr>
 <tr><td>4</td><td>How large can the trace of a product be?</td><td>The section on trace inequalities: Theorems 1.24, 1.25, Corollary 1.26 with the text between them, the quick check, master idea 3 at work, two checks with numbers, Drills 1.41 to 1.47, the study notes, Problem 1.9</td><td>73 minutes</td></tr>
 </table></div>
-<p><strong>What waits.</strong> The remaining sections of old Module 1, on perturbation of eigenvectors, majorization, graphs and Markov chains, come in the next spectral module. Problems 1.10, 1.15, 1.23 and 1.27 come in the practice of the spectral modules. The times are editorial estimates from the length and kind of each item, not measurements.</p>
+<p><strong>What waits.</strong> The remaining sections of Module 1, on perturbation of eigenvectors, majorization, graphs and Markov chains, come in the next spectral module. Problems 1.10, 1.15, 1.23 and 1.27 come in the practice of the spectral modules. The times are editorial estimates from the length and kind of each item, not measurements.</p>
 </div>
 
 @@block i=la-svd-s1
@@ -51,7 +51,7 @@
 </svg>
 <figcaption>The unit circle (blue) and its image under ⟦A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}⟧ (orange). The perpendicular inputs ⟦v_1,v_2⟧ go to the ends of the half-axes, of lengths about 2.83 and 1.41. These are the singular values, the square roots of the eigenvalues 8 and 2 of ⟦A^TA⟧.</figcaption>
 </figure>
-<p><strong>The decisive idea.</strong> The lengths ⟦\norm{Ax}^2=x^TA^TAx⟧ are the Rayleigh quotients of the symmetric matrix ⟦A^TA⟧, times ⟦\norm x^2⟧. So its eigenvectors are the inputs that are stretched most and least, and the spectral theorem for ⟦A^TA⟧ hands over the whole decomposition. The section of old Module 1 follows this idea.</p>
+<p><strong>The decisive idea.</strong> The lengths ⟦\norm{Ax}^2=x^TA^TAx⟧ are the Rayleigh quotients of the symmetric matrix ⟦A^TA⟧, times ⟦\norm x^2⟧. So its eigenvectors are the inputs that are stretched most and least, and the spectral theorem for ⟦A^TA⟧ hands over the whole decomposition. The section of Module 1 follows this idea.</p>
 {{UNIT:lsp-svd~prose1}}
 {{UNIT:lsp-thm-svd+proof}}
 <p><strong>Two steps of the proof, in the terms of this course.</strong> The spectral theorem for ⟦A^TA⟧ is Theorem L3.5, and its eigenvalues are at least 0 by Problem L4.15. The extension of ⟦u_1,\dots,u_r⟧ to an orthonormal basis of ⟦\R^m⟧ is part 5 of Lemma L5.7 with real vectors, where every inner product is a dot product.</p>
@@ -59,7 +59,7 @@
 <div class="qc"><p><strong>Retrieval question.</strong> For an ⟦m\times n⟧ matrix ⟦A⟧, how are the singular values connected to the eigenvalues of ⟦A^TA⟧ and of ⟦AA^T⟧? Which of the two matrices is smaller when ⟦m\ll n⟧?</p>
 <details class="ans"><summary>Answer</summary><div><p>⟦\sigma_i^2=\lambda_i(A^TA)⟧, and the positive eigenvalues of ⟦AA^T⟧ are the same numbers, since ⟦AA^T=U\Sigma\Sigma^TU^T⟧. For ⟦m\ll n⟧ the ⟦m\times m⟧ matrix ⟦AA^T⟧ is the smaller one, as Example 1.23 below uses.</p></div></details></div>
 <h4 class="drillh" id="la-svd-s1-practice">Independent practice, about 38 minutes</h4>
-<p class="uses">Order: five drills and map Drill 1.5 of old Module 1, Problem 1.4, an SVD of a tall matrix, then what keeps the singular values.</p>
+<p class="uses">Order: five drills and map Drill 1.5 of Module 1, Problem 1.4, an SVD of a tall matrix, then what keeps the singular values.</p>
 {{UNIT:lsp-svd-dr1}}
 {{UNIT:lsp-svd-dr2}}
 {{UNIT:lsp-svd-dr3}}
@@ -105,7 +105,7 @@
 <div class="qc"><p><strong>Retrieval question.</strong> A square matrix has the singular values 10, 1 and 0.01. What are its rank, ⟦\norm A_2⟧ and ⟦\norm A_F⟧, and by how much can an error in ⟦b⟧ be amplified in the solution of ⟦Ax=b⟧?</p>
 <details class="ans"><summary>Answer</summary><div><p>Rank 3, ⟦\norm A_2=10⟧ and ⟦\norm A_F=\sqrt{100+1+0.0001}\approx10.05⟧. An error along ⟦u_3⟧ is divided by ⟦\sigma_3=0.01⟧, that is, multiplied by 100 (part 3 of Theorem 1.20).</p></div></details></div>
 <h4 class="drillh" id="la-svd-s2-practice">Independent practice, about 39 minutes</h4>
-<p class="uses">Order: two drills from old Module 1, a short proof on the size of products, ridge regression in the coordinates of the SVD, then Problem 1.11.</p>
+<p class="uses">Order: two drills from Module 1, a short proof on the size of products, ridge regression in the coordinates of the SVD, then Problem 1.11.</p>
 {{UNIT:lsp-svd-dr6}}
 {{UNIT:lsp-svd-dr7}}
 <div class="box exer" id="la-svd-p3"><div class="label">Problem L6.3 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The spectral norm of a product)</span></div>
@@ -138,9 +138,9 @@
 <p>It will not. The best matrix of rank one is ⟦\begin{pmatrix}2&2&2\\2&2&2\end{pmatrix}⟧, computed in Example 1.23 below. It averages the pattern of ⟦W⟧ instead of copying its largest entries, and it is the truncated SVD. Eckart-Young-Mirsky proves that no matrix of the same rank does better, in either norm.</p>
 {{UNIT:lsp-thm-ey+proof}}
 {{UNIT:lsp-svd~rmk1}}
-<p>The insight mentions condition numbers in old Module 2, whose sections come after this module. <a class="ref" href="#la-svd-p5">Problem L6.5</a> proves the statement about the nearest singular matrix.</p>
+<p>The insight mentions condition numbers in Module 2, whose sections come after this module. <a class="ref" href="#la-svd-p5">Problem L6.5</a> proves the statement about the nearest singular matrix.</p>
 {{UNIT:lsp-ex-lowrank}}
-<p>Example 1.23 points to old Modules 50 and 52, which come with the modules on deep learning.</p>
+<p>Example 1.23 points to Modules 50 and 52, which come with the modules on deep learning.</p>
 {{UNIT:lsp-svd~rmk2}}
 {{UNIT:lsp-svd~ex4}}
 {{UNIT:lsp-svd~ex5}}
@@ -148,7 +148,7 @@
 <div class="qc"><p><strong>Retrieval question.</strong> A matrix has the singular values 5, 3, 1 and 0.5. What are the errors of its best approximation of rank 2, in the spectral and in the Frobenius norm? And of rank 0?</p>
 <details class="ans"><summary>Answer</summary><div><p>Rank 2: ⟦\sigma_3=1⟧ and ⟦\sqrt{1+0.25}\approx1.118⟧. Rank 0 is the zero matrix: ⟦\sigma_1=5⟧ and ⟦\sqrt{25+9+1+0.25}\approx5.94⟧, the norms of the matrix itself.</p></div></details></div>
 <h4 class="drillh" id="la-svd-s3-practice">Independent practice, about 32 minutes</h4>
-<p class="uses">Order: Drill 1.40, map Drill 1.2, Problem 1.12 of old Module 1, then the distance to the nearest singular matrix. The study notes of the section close the session.</p>
+<p class="uses">Order: Drill 1.40, map Drill 1.2, Problem 1.12 of Module 1, then the distance to the nearest singular matrix. The study notes of the section close the session.</p>
 {{UNIT:lsp-svd-dr8}}
 {{UNIT:lsp-map-dr2}}
 {{UNIT:lsp-p6}}
@@ -187,7 +187,7 @@
 <div class="qc"><p><strong>Retrieval question.</strong> For ⟦A=\diag(5,3,1)⟧, what is the largest value of ⟦\tr(V^TAV)⟧ over ⟦V\in\R^{3\times2}⟧ with orthonormal columns, and what is the smallest?</p>
 <details class="ans"><summary>Answer</summary><div><p>The largest is ⟦5+3=8⟧ by Ky Fan. The smallest is ⟦3+1=4⟧, by Ky Fan applied to ⟦-A⟧, whose top two eigenvalues are ⟦-1⟧ and ⟦-3⟧.</p></div></details></div>
 <h4 class="drillh" id="la-svd-s4-practice">Independent practice, about 35 minutes</h4>
-<p class="uses">Order: seven drills on trace inequalities and Problem 1.9 from old Module 1. The study notes of the section close the session.</p>
+<p class="uses">Order: seven drills on trace inequalities and Problem 1.9 from Module 1. The study notes of the section close the session.</p>
 {{UNIT:lsp-trace-dr1}}
 {{UNIT:lsp-trace-dr2}}
 {{UNIT:lsp-trace-dr3}}

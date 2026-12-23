@@ -1,5 +1,5 @@
 @@id mp-limits
-@@src New module of the measure and probability sequence (M4). It leads into old Module 19 and takes over its Theorem 19.6 and Problem 19.8.
+@@src New module of the measure and probability sequence (M4). It leads into Module 19 and takes over its Theorem 19.6 and Problem 19.8.
 @@block
 <p class="lead">Machine learning swaps limits and averages all the time: the gradient of an expected loss is computed as the expectation of a gradient, and a limit of sample averages is treated as the average of a limit. Sometimes the swap gives a wrong number. This module finds out exactly when it is allowed. It starts from one picture, a spike that gets taller and thinner, proves the three theorems that govern every such swap, and ends with the rule for differentiating an expectation, tested on a case where it works and a case where it fails.</p>
 <div class="box goal"><div class="label">In this module</div>
@@ -12,7 +12,7 @@
 </div>
 <div class="box note" id="mp-limits-plan"><div class="label">Four sessions, their order and what they need</div>
 <p><strong>Setting.</strong> ⟦(\Omega,\mathcal F,\mu)⟧ is a measure space, all functions are measurable, and "almost everywhere" means outside a set of measure zero. When ⟦\mu=P⟧ is a probability we write ⟦\E⟧ for the integral and say "almost surely". The running example is the interval ⟦(0,1)⟧ with Lebesgue measure, which is a probability space.</p>
-<p><strong>From earlier modules of the revised order</strong> (not rebuilt yet, recorded as open dependencies): the lower and upper limits ⟦\liminf⟧ and ⟦\limsup⟧ of a sequence of numbers, the integral of a nonnegative function and its linearity (M3), and the <strong>monotone convergence theorem</strong> (M3): if ⟦0\le g_1\le g_2\le\dots⟧ and ⟦g_k\to g⟧ pointwise, then ⟦\int g_k\,d\mu\to\int g\,d\mu⟧.</p>
+<p><strong>From earlier modules:</strong> the lower and upper limits ⟦\liminf⟧ and ⟦\limsup⟧ of a sequence of numbers (<a class="ref" href="#br-seq-def-limsup">Definition B4.10</a>), the integral of a nonnegative function and its linearity (<a class="ref" href="#mp-integral-nonneg">Definition M3.5</a>, <a class="ref" href="#mp-integral-linear">Theorem M3.7</a>), and the <strong>monotone convergence theorem</strong> (<a class="ref" href="#mp-integral-mct">Theorem M3.6</a>): if ⟦0\le g_1\le g_2\le\dots⟧ and ⟦g_k\to g⟧ pointwise, then ⟦\int g_k\,d\mu\to\int g\,d\mu⟧.</p>
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Items, in order</th><th>Estimated time</th></tr>
 <tr><td>1</td><td>Which inequality between the two sides always holds?</td><td>Lemma M4.1, Problems M4.1, M4.2</td><td>60 minutes</td></tr>
@@ -20,7 +20,7 @@
 <tr><td>3</td><td>What is the weakest condition that stops it?</td><td>Definition M4.3, Proposition M4.4, Theorem M4.5, Problems M4.5, M4.6</td><td>65 minutes</td></tr>
 <tr><td>4</td><td>When may a derivative go inside an expectation?</td><td>Theorem M4.6, Theorem 19.6, Problem M4.7, Problem 19.8, Problem M4.8</td><td>70 minutes</td></tr>
 </table></div>
-<p><strong>Why this order.</strong> Each theorem is proved from the one before: monotone convergence gives Fatou, Fatou gives dominated convergence, and dominated convergence gives the rule for derivatives. Theorem 19.6 and Problem 19.8 come from old Module 19, where the theorem was used before dominated convergence had been taught. Problem 19.6 stays with the estimators of that module, which the next module of the sequence rebuilds. The times are editorial estimates, not measurements.</p>
+<p><strong>Why this order.</strong> Each theorem is proved from the one before: monotone convergence gives Fatou, Fatou gives dominated convergence, and dominated convergence gives the rule for derivatives. Theorem 19.6 and Problem 19.8 come from Module 19, where the theorem was used before dominated convergence had been taught. Problem 19.6 stays with the estimators of that module, which the next module of the sequence rebuilds. The times are editorial estimates, not measurements.</p>
 </div>
 
 @@block i=mp-limits-s1
@@ -214,7 +214,7 @@
 </ol>
 <p>The dominator is needed for the difference quotients themselves, for all small ⟦h⟧. A bound on the limit ⟦D⟧ alone is not enough: in the coin example ⟦D=0⟧. <span class="qed">∎</span></p>
 </div>
-<p><strong>The form used in old Module 19.</strong> When each sample path is differentiable on a whole interval and its derivative is dominated there, the mean value theorem transfers the bound from the derivative to the difference quotients. That is the theorem below, with its original proof.</p>
+<p><strong>The form used in Module 19.</strong> When each sample path is differentiable on a whole interval and its derivative is dominated there, the mean value theorem transfers the bound from the derivative to the difference quotients. That is the theorem below, with its original proof.</p>
 {{UNIT:thm-dct+proof}}
 <p><strong>A case where the swap is valid: the Gaussian reparameterization.</strong> Let ⟦Z⟧ be standard normal, ⟦\sigma\gt0⟧ fixed, and ⟦X(\mu)=(\mu+\sigma Z)^2⟧. Every sample path is differentiable in ⟦\mu⟧ with ⟦\partial_\mu X=2(\mu+\sigma Z)⟧. On the interval ⟦I=(\mu_0-1,\mu_0+1)⟧,</p>
 ⟪|\partial_\mu X(\mu)|\le2\big(|\mu_0|+1+\sigma|Z|\big)=:Y,\qquad\E Y=2\big(|\mu_0|+1\big)+2\sigma\,\E|Z|\lt\infty.⟫
@@ -232,7 +232,7 @@
 <p><strong>Typical error.</strong> Offering ⟦2|\mu+\sigma Z||Z|⟧ itself as the dominator. A dominator must not depend on the parameter. It has to bound the derivative for all ⟦\sigma⟧ of the interval at once.</p>
 </div></details>
 </div>
-<p><strong>Now the problem from old Module 19.</strong> It asks for the precise reason the coin example escapes Theorem 19.6. Its last sentence mentions stochastic triples, an estimator that the next module introduces. Nothing in the solution depends on them.</p>
+<p><strong>Now the problem from Module 19.</strong> It asks for the precise reason the coin example escapes Theorem 19.6. Its last sentence mentions stochastic triples, an estimator that the next module introduces. Nothing in the solution depends on them.</p>
 {{UNIT:m11-p8}}
 <div class="box exer" id="mp-limits-n8"><div class="label">Problem M4.8 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A kink is harmless, a jump is not)</span><span class="chip dl">Deep learning</span></div>
 <p class="uses">Skill: auditing a derivative of an expectation through its difference quotients. About 15 minutes.</p>

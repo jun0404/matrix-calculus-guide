@@ -19,7 +19,11 @@ PLAIN = {
     'et-gauss': [('Part X follows one program', 'Part XII follows one program'), ('the plan of Part X in', 'the plan of Part XII in')],
     'fr-map': [('modules of Parts VI to X.', 'modules of Parts VIII to XII.')],
     'gen': [('all of Part VIII:', 'all of Part X:')],
-    'intro': [('Research Frontiers (Part XIII)', 'Research Frontiers (Part XIV)'), ('Parts I to V need very little probability.', 'Parts I to VI need very little probability, and Part VII teaches it from the start.')],
+    'intro': [
+        ('start at Module 0 and continue.', 'start at <a class="ref" href="#br-proofs">Module B1</a> and follow the contents list.'),
+        ('The rest of <a class="ref" href="#part-found">Part II</a> develops the matrix facts', '<a class="ref" href="#part-base">Part I</a> and <a class="ref" href="#part-found">Part II</a> build the matrix facts'),
+        ('<tr><td>Mathematical statistics</td>', '<tr><td>Proofs and probability from the ground up</td><td><a class="ref" href="#br-proofs">B1</a>, <a class="ref" href="#br-rank">B2</a>, <a class="ref" href="#br-proj">B3</a>, <a class="ref" href="#br-seq">B4</a>, <a class="ref" href="#br-compact">B5</a>, <a class="ref" href="#la-sys">L1</a>, <a class="ref" href="#la-sym">L3</a>, <a class="ref" href="#mp-events">M1</a>, <a class="ref" href="#mp-measures">M2</a>, <a class="ref" href="#mp-integral">M3</a>, <a class="ref" href="#mp-limits">M4</a>, <a class="ref" href="#mp-joint">M5</a>, <a class="ref" href="#mp-modes">M6</a>, <a class="ref" href="#mp-change">M7</a>, <a class="ref" href="#mp-cond">M8</a>, <a class="ref" href="#mp-lln">M9</a></td></tr>\n<tr><td>Mathematical statistics</td>'),
+        ('Research Frontiers (Part XIII)', 'Research Frontiers (Part XIV)'), ('Parts I to V need very little probability.', 'Parts I to VI need very little probability, and Part VII teaches it from the start.')],
     'mf': [('throughout Part VII.', 'throughout Part IX.')],
     'st-lik': [('in Part VI starts with it', 'in Part VIII starts with it')],
     'next': [('Part VIII</a> returned to statistics with models', 'Part VIII</a> also covered models')],
@@ -131,6 +135,11 @@ def arrange(page, D, searches):
     page = page[:a] + note + '\n'.join(cards) + page[b:]
     page = page.replace('numbered modules in 13 parts', 'modules in %d parts' % len(order['parts']))
     n = len(placed)
+    for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
+                 ('and every section ends with study notes.', 'and most sections end with study notes.'),
+                 ('</style>', '.box.prf{display:flow-root}\n</style>')):               # the end sign of a proof stays inside its box
+        assert a in page, a
+        page = page.replace(a, b, 1)
     page = re.sub(r'(<b data-count="modules">)\d+', r'\g<1>%d' % n, page)
     for k, v in D['counts'].items():
         page = re.sub(r'(data-count="%s">)\d+' % k, r'\g<1>%d' % v, page)

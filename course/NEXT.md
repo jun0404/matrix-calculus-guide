@@ -3,7 +3,33 @@
 Branch `course-revision`, built on `main` at `c41a604`. Nothing here is published. Update this file at the end of
 every batch.
 
-## Done and tested
+## Batch of 2026-12-24: order of the whole course, openings from definitions, measure theory
+
+What the owner asked for: "much more constructive, starting from definitions, propositions, reorder, revise, add contents".
+
+| Unit | Where | Checks passed |
+|---|---|---|
+| New order: 14 parts, 116 modules in the order in which they can be built. Module numbers are permanent names. | `course/order.json`, `tools/arrange.py` (contents, home page, previous and next, search, counts, part numerals inside the text) | render test, label check |
+| Opening section "The objects of this module" (or "Build it from definitions" in Part XIV) for 83 modules, numbered N.0.k: definitions, lemmas and propositions with full proofs, an example, a check | `course/openings/*.txt`, compiled by `tools/fnd.py` | formulas, labels, `tools/numcheck/openings.py`, render test |
+| Modules M1, M2, M3, M5, M6, M7, M8, M9 (events, measures with the construction of Lebesgue measure, integral, joint laws, modes of convergence, change of measure with Radon-Nikodym, conditioning, limit theorems with a full proof of the central limit theorem). 6 solved problems each | `course/core/*.txt` | same |
+| Appendix F, every definition and result in logical order, generated | `tools/arrange.py` (`spine`) | render test |
+| Start here: the fourteen parts with a new roadmap figure (replaces "The thirteen parts" on purpose, listed in `tools/preserve.py`) | `course/intro-parts.src.html` | checked by eye |
+
+New checks: `python3 tools/labels.py` (every printed label matches its target), `tools/render_test.py` (all chapters, two widths),
+`tools/numcheck/openings.py`.
+
+Still open from this batch:
+
+- The new measure modules have their full theory and 6 problems each, but fewer drills than the four sessions of 60 to 75 minutes that the
+  brief asks for. They are not in the workload table yet.
+- Modules S1 to S3, S5 to S15 of the brief are not separate modules. Module 65 now constructs Brownian motion, and Modules 65 to 71
+  have openings, but their practice has not been split into sessions.
+- `fr-map`, `fr-bayes`, `fr-ai` and `fr-synth` have no opening. Modules 1 to 3 and the rebuilt lessons start with definitions already.
+- Final renumbering is not planned any more: numbers are names, the list gives the order.
+- Quoted, not proved: the general strong law (M9), Fourier's theorem for the sine basis (70.0), Weierstrass approximation (37.0),
+  "a moment generating function determines the law" (29.2).
+
+## Done and tested before
 
 | Unit | Where | Checks passed |
 |---|---|---|
