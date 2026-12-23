@@ -1,9 +1,10 @@
 # State of the revision and the exact next unit
 
-Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull request 27 (`f13cf69`). Update this file at the end of
+Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull requests 27 (`f13cf69`)
+and 28 (`ae00456`). Update this file at the end of
 every batch.
 
-## Batch of 2026-12-24, second part: Modules L7 and L8 (not published yet)
+## Batch of 2026-12-24, second part: Modules L7 and L8 (published)
 
 | Unit | Where | Checks passed |
 |---|---|---|
