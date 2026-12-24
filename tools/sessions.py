@@ -204,7 +204,7 @@ def plan(cid, obj, fixes=None):
     if not a:
         return None
     if cid == 'g-exam':                                        # one half of a paper: 90 minutes of writing and 30 of marking
-        return secs, [{'items': a[i:i + 2], 'minutes': 120} for i in range(0, len(a), 2)]
+        return secs, [{'items': [(x[0], x[1], 55.0, x[3]) for x in a[i:i + 2]], 'minutes': 120} for i in range(0, len(a), 2)]
     if cid in BYSEC:                                           # sets and seminars: a session never mixes two of them
         out = []
         for k in range(len(secs)):

@@ -242,7 +242,7 @@ def check(cid, ref):
                 if not n.children or n.children[0].tag != 'summary':
                     errors.append('%s: a <details> without a <summary> first' % where)
                 body = prose(tn[n.children[0].end:n.close_start]) if n.children else ''
-                has_math = bool(MATH.search(tn[n.open_end:n.close_start]))
+                has_math = bool(MATH.search(tn[n.open_end:n.close_start])) or '<pre' in tn[n.open_end:n.close_start]
                 if not body.strip() and not has_math:
                     errors.append('%s: an empty hint, answer or solution' % where)
         # 7. links
