@@ -2310,6 +2310,91 @@
 }
 ]
 },
+"g-mini": {
+"minutes": 298,
+"core": 204,
+"sessions": [
+{
+"min": 82,
+"core": 82,
+"act": [
+35,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-mini-d1",
+"g-mini-d2",
+"g-mini-d3",
+"g-mini-d4",
+"g-mini-p-known"
+],
+"read": [
+"g-mini-tests",
+"g-mini-sparsemean"
+],
+"text": "Read <a class=\"ref\" href=\"#g-mini-tests\">From estimation to testing</a> and <a class=\"ref\" href=\"#g-mini-sparsemean\">The sparse mean: both bounds</a>. Practice: <a class=\"ref\" href=\"#g-mini-d1\">Drills G7.1</a> to <a class=\"ref\" href=\"#g-mini-d4\">G7.4</a>. Then <a class=\"ref\" href=\"#g-mini-p-known\">Problem G7.2</a>."
+},
+{
+"min": 69,
+"core": 69,
+"act": [
+3,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-mini-p-adapt",
+"g-mini-p-privacy"
+],
+"read": [
+"g-mini-cube"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-sparse\">Theorem G7.5</a> (Minimax risk of a sparse mean) from memory. Read <a class=\"ref\" href=\"#g-mini-cube\">Many independent decisions: smooth functions</a>. Solve Problems <a class=\"ref\" href=\"#g-mini-p-adapt\">G7.3</a> and <a class=\"ref\" href=\"#g-mini-p-privacy\">G7.5</a>."
+},
+{
+"min": 72,
+"core": 25,
+"act": [
+11,
+4,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-mini-p-assess\">Problem G7.6</a>"
+],
+"do": [
+"g-mini-d5",
+"g-mini-d6",
+"g-mini-p-assess"
+],
+"read": [
+"g-mini-cube"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-pack\">Lemma G7.4</a> (Many sparse sets with small overlap) from memory. Read <a class=\"ref\" href=\"#g-mini-cube\">Many independent decisions: smooth functions</a> from <a class=\"ref\" href=\"#g-mini-assouad\">Proposition G7.6</a> on. Practice: <a class=\"ref\" href=\"#g-mini-d5\">Drills G7.5</a> to <a class=\"ref\" href=\"#g-mini-d6\">G7.6</a>. Then <a class=\"ref\" href=\"#g-mini-p-assess\">Problem G7.6</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-mini-p-class\">Problem G7.4</a>"
+],
+"do": [
+"g-mini-p-two",
+"g-mini-p-class"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-lip\">Theorem G7.7</a> (Lipschitz regression has the rate ⟦n^{-2/3}⟧) from memory. Solve Problems <a class=\"ref\" href=\"#g-mini-p-two\">G7.1</a> and <a class=\"ref\" href=\"#g-mini-p-class\">G7.4</a>."
+}
+]
+},
 "g-place": {
 "minutes": 139,
 "core": 139,

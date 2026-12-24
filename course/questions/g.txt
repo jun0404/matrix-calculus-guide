@@ -63,3 +63,13 @@ You add a small amount $\eps$ of mass at the point $x$ to a law and rescale. How
 === g-func-score
 You estimate a slope $\theta$ and need two regression functions first. Each has an error of 10 percent. Must the error in $\theta$ be of the size 10 percent?
 :a Not if the equation for $\theta$ contains the errors only as products. Then it is of the size 1 percent. The unit constructs such an equation.
+# g-mini
+=== g-mini-tests
+A colleague shows that three well-known estimators have an error of at least $c/n$. Is this a lower bound for the problem?
+:a No. It says something about three estimators. A lower bound for the problem must cover every function of the data, so it cannot look at estimators one by one. It looks at the laws of the data.
+=== g-mini-sparsemean
+You observe $10^6$ noisy numbers. Ten of them have a mean different from 0, and you do not know which ones. How large must these means be, in units of the noise, so that you can see them?
+:a About 5. The largest of a million pure noise values is about $\sqrt{2\log10^6}\approx5.3$. An effect of size 2 disappears in the crowd. This is the origin of the logarithm.
+=== g-mini-cube
+A smooth curve may have many small bumps. Which bumps are the worst ones for an estimator: many tiny ones or a few large ones?
+:a The ones that are just invisible in the noise. Larger bumps would be detected, smaller ones would cost little. The lower bound is found by looking for this size.
