@@ -1,10 +1,10 @@
 # State of the revision and the exact next unit
 
-Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull requests 27 (`f13cf69`)
-and 28 (`ae00456`). Update this file at the end of
+Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull requests 27 (`f13cf69`),
+28 (`ae00456`) and 29 (`2c51ef6`). Update this file at the end of
 every batch.
 
-## Batch of 2026-12-24, third part: times, questions, research problems, stochastic modules, calendars (on the branch, not published)
+## Batch of 2026-12-24, third part: times, questions, research problems, stochastic modules, calendars (published)
 
 What the owner asked for: "continue until finish". The four course-wide gaps against the brief are closed.
 
