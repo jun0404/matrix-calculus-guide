@@ -1,0 +1,209 @@
+# g-flow G10
+label: Module G10
+title: Kernel Gradient Flow: Lazy Training, Feature Learning and the Order of Limits
+short: Kernel flow, lazy or feature learning
+src: New graduate module. It continues Modules 47, 53, 57, 60 and 62.
+"In the infinite-width limit a network is a kernel method." Behind this sentence stand a scaling of the output, a scaling of time, a fixed training horizon and an order of limits. If one of them is changed, the sentence can become false for the same architecture. This unit derives the kernel dynamics exactly, bounds the effect of a moving kernel, and then solves one two-layer model completely in both regimes.
+:unit
+question: Which behavior of a wide network follows from the architecture, and which from the way it is scaled and trained?
+target: A bound for the effect of kernel drift on a finite time interval ([[.drift]]) and the exact kernel of a two-layer model in both regimes ([[.exactk]]).
+needs: Tangent kernel ([[kern-def-ntk]]), gradient flow of least squares ([[dl-linear-thm-ridge]]), Grönwall ([[m9-o-gron]]), spectral theorem ([[la-sym]]).
+later: Seminars on scaling laws and representation learning.
+counter: A null direction of the limiting kernel: small drift, large difference after a long time ([[.null]]).
+use: Reading a statement about infinite width and listing what was held fixed.
+ready: You can compute for a new scaling how far features move during a fixed training time ([[.p-assess]]).
+next: [[.p-mode]]
+:goal
+- Derive the residual equation with a declared normalization of the loss.
+- Solve it mode by mode, with the null space.
+- Compare a moving kernel with a fixed one by Duhamel's formula.
+- Decide between lazy training and feature learning from two exponents.
+:gloss
+$r_t$ | vector in $\R^n$ | loss $\tfrac1{2n}\norm{r}^2$ | [[.res]] | residual $f_t(X)-y$
+$K_t$ | psd $n\times n$ matrix | contains the factor $\tfrac1n$ | [[.res]] | tangent kernel at the training points at time $t$
+$\bar K$ | psd matrix | as $K_t$ | [[.drift]] | fixed kernel for comparison
+$m$ | integer | none | [[.model]] | width
+$a$ | number | output scale $m^{-a}$ | [[.model]] | $a=\tfrac12$ or $a=1$
+$c$ | number | $c=m^{2a-2}$ | [[.exactk]] | size of the feedback of the output on the kernel
+=== flow | Residuals and a moving kernel
+:prop res | The residual equation
+Let $f_w(x)$ be differentiable in $w\in\R^p$, let $L(w)=\tfrac1{2n}\sum_i(f_w(x_i)-y_i)^2$ and let $\dot w=-\nabla L(w)$. With $J_t\in\R^{n\times p}$, the rows $\nabla_wf_{w_t}(x_i)^T$, and $K_t=\tfrac1nJ_tJ_t^T$,
+$$\dot r_t=-K_tr_t .$$
+For a test point $\tfrac d{dt}f_t(x)=-\tfrac1n\sum_i\ip{\nabla_wf_t(x)}{\nabla_wf_t(x_i)}\,r_{t,i}$.
+:proof
+$\dot w=-\tfrac1nJ_t^Tr_t$. By the chain rule $\dot r_t=J_t\dot w=-\tfrac1nJ_tJ_t^Tr_t$. The second formula is the same with one row for $x$.
+:text
+Nothing was approximated. The equation holds for every architecture. But $K_t$ depends on $w_t$, so the equation alone does not determine $r_t$. With the loss $\tfrac12\norm r^2$ the factor $\tfrac1n$ moves into the clock: the same curve is traversed $n$ times as fast. A statement about time is meaningless without the normalization of the loss.
+:prop modes | A fixed kernel, mode by mode
+Let $\bar K=\sum_i\lambda_iv_iv_i^T$ be positive semidefinite. The solution of $\dot{\bar r}=-\bar K\bar r$ is $\bar r_t=\sum_ie^{-\lambda_it}\ip{r_0}{v_i}v_i$. For $t\to\infty$ it converges to the projection of $r_0$ on the null space of $\bar K$.
+:proof
+Each coefficient $\ip{\bar r_t}{v_i}$ satisfies $\dot u=-\lambda_iu$. For $\lambda_i=0$ it is constant.
+:text
+So a null direction of the kernel at the training points means a part of the labels that is never learned, however long one trains. Small eigenvalues mean parts that are learned late. Early stopping at time $t$ keeps the modes with $\lambda_i\gg\tfrac1t$.
+:thm drift | A moving kernel on a finite interval
+Let $\dot r_t=-K_tr_t$ and $\dot{\bar r}_t=-\bar K\bar r_t$ with $\bar r_0=r_0$, where $\bar K$ and all $K_t$ are positive semidefinite and $K_t$ is continuous in $t$. Then
+$$r_t-\bar r_t=-\int_0^te^{-(t-s)\bar K}(K_s-\bar K)\,r_s\,ds .$$
+(i) If ‹h1|$\norm{K_s-\bar K}_{op}\le\delta$ for $s\le T$›, then $\norm{r_t-\bar r_t}\le\delta t\,\norm{r_0}$ for $t\le T$. (ii) If in addition ‹h2|$K_s\succeq\mu I$ and $\bar K\succeq\mu I$ with $\mu\gt0$ for all $s$›, then $\norm{r_t-\bar r_t}\le\delta\,te^{-\mu t}\norm{r_0}\le\tfrac{\delta}{e\mu}\norm{r_0}$ for all $t$.
+:proof
+%step Duhamel's formula
+%gap Derive the integral formula. Which function of $s$ has the derivative $-e^{-(t-s)\bar K}(K_s-\bar K)r_s$? | Look at $e^{-(t-s)\bar K}r_s$, which is $r_t$ at $s=t$ and $\bar r_t$ at $s=0$. | "Subtract the two equations and integrate: $r_t-\bar r_t=-\int(K_sr_s-\bar K\bar r_s)ds$." This is correct, but it contains the difference $r_s-\bar r_s$ again under the integral with the factor $\bar K$. Grönwall's inequality would then give the factor $e^{\norm{\bar K}t}$, which is exponentially worse than the truth.
+Let $u(s)=e^{-(t-s)\bar K}r_s$. Then $u'(s)=e^{-(t-s)\bar K}(\bar Kr_s-K_sr_s)$. Integrate from 0 to $t$.
+%end
+%step The finite interval
+%use h1
+$\tfrac d{ds}\norm{r_s}^2=-2r_s^TK_sr_s\le0$, so $\norm{r_s}\le\norm{r_0}$. And $\norm{e^{-(t-s)\bar K}}_{op}\le1$. The integrand is at most $\delta\norm{r_0}$.
+%step All times
+%use h1 h2
+Now $\norm{r_s}\le e^{-\mu s}\norm{r_0}$ and $\norm{e^{-(t-s)\bar K}}_{op}\le e^{-\mu(t-s)}$. The integrand is at most $\delta e^{-\mu t}\norm{r_0}$, and $te^{-\mu t}\le\tfrac1{e\mu}$.
+:hyps
+h1 | setting | It is a hypothesis on the whole path up to the time $T$, not on the initialization. For a network it has to be proved, as in [[.lazy]].
+h2 | needed | For a bound that is uniform in time one needs control in all directions that carry a residual. See [[.null]].
+:ex null | Small drift, large difference
+$\bar K=\operatorname{diag}(1,0)$ and $K_t=\operatorname{diag}(1,\delta)$ with $r_0=(0,1)$. Then $\bar r_t=(0,1)$ for all $t$ and $r_t=(0,e^{-\delta t})$. For $t\ll\tfrac1\delta$ the difference is about $\delta t$, as in (i). For $t\gg\tfrac1\delta$ it is about 1, although $\norm{K_t-\bar K}=\delta$ is as small as one likes. The limits $\delta\to0$ and $t\to\infty$ cannot be exchanged.
+:check A paper shows $\sup_{t\le T}\norm{K_t-K_0}\to0$ for width $m\to\infty$ and every fixed $T$. Then it says "hence the trained network converges to kernel regression with $K_0$". What is missing?
+:answer "Trained" means $t\to\infty$. The exchange of $m\to\infty$ and $t\to\infty$ needs a lower bound on the spectrum of $K_t$ along the path, uniformly in $m$, as in part (ii). For a smallest eigenvalue $\mu$ that shrinks with $n$ the required width grows accordingly.
+:memo
+- **Exact.** $\dot r_t=-K_tr_t$ with $K_t=\tfrac1nJ_tJ_t^T$ for the loss $\tfrac1{2n}\norm r^2$.
+- **Modes.** $e^{-\lambda_it}$. Null directions are never learned.
+- **Drift.** $\norm{r_t-\bar r_t}\le\delta t\norm{r_0}$. Uniform in time only with a spectral gap.
+=== regimes | One two-layer model in two regimes
+:def model | Model, scaling and clock
+Let $x\in\R^d$ with $\norm x\le1$, $d$ and the number $n$ of data fixed, and
+$$f(x)=m^{-a}\sum_{j=1}^mb_j\,\sigma(\ip{w_j}x),$$
+with fixed signs $b_j=\pm1$ (independent, fair), independent initial weights $w_j(0)\sim N(0,I_d)$, and $|\sigma'|,|\sigma''|\le1$. Training: $\dot w_j=-m^{2a-1}\nabla_{w_j}L$ with $L=\tfrac1{2n}\sum r_i^2$. The two standard choices are $a=\tfrac12$ (**kernel scaling**) and $a=1$ (**mean-field scaling**).
+:text
+**Why this clock?** The gradient with respect to $w_j$ contains the factor $m^{-a}$. The kernel $\sum_j\ip{\nabla_{w_j}f(x)}{\nabla_{w_j}f(x')}$ is therefore of order $m\cdot m^{-2a}$. Multiplying the speed by $m^{2a-1}$ makes the kernel
+$$K_t(x,x')=\frac1m\sum_j\sigma'(\ip{w_j}x)\sigma'(\ip{w_j}{x'})\ip x{x'}$$
+of order 1 in both cases. So both regimes learn at the same speed at the start, and only the motion of the features differs. (At the training points the matrix is $\tfrac1nK_t(x_i,x_j)$.)
+:prop move | How far does one feature move?
+Along the training, $\dot w_j=-m^{a-1}\,b_j\,\tfrac1n\sum_ir_i\,\sigma'(\ip{w_j}{x_i})\,x_i$. So $\norm{w_j(t)-w_j(0)}\le m^{a-1}\rho_t$ with $\rho_t=\int_0^t\tfrac{\norm{r_s}}{\sqrt n}ds\le t\,\tfrac{\norm{r_0}}{\sqrt n}$.
+:proof
+$\nabla_{w_j}L=\tfrac1n\sum_ir_i\,m^{-a}b_j\sigma'(\ip{w_j}{x_i})x_i$. Multiply by $-m^{2a-1}$. The mean of $|r_i|$ is at most $\norm r/\sqrt n$, and the loss does not increase.
+:text
+The exponent $a-1$ decides everything. For $a=\tfrac12$ each feature moves by $O(m^{-1/2})$, although the output changes by an amount of order 1: $m$ small changes add up coherently. For $a=1$ each feature moves by an amount of order 1.
+:thm lazy | Kernel scaling stays close to its kernel on a finite interval
+For the model of [[.model]] and the kernel matrix $K_t$ at the training points, ‹h1|with any $a$›,
+$$\norm{K_t-K_0}_{op}\le2\,m^{a-1}\rho_t,\qquad\norm{r_t-\bar r_t}\le2\,m^{a-1}\,\frac{t^2\norm{r_0}^2}{\sqrt n},$$
+where $\bar r$ solves the equation with the fixed kernel $K_0$. For $a=\tfrac12$ and ‹h2|fixed $t$, $n$› the difference tends to 0 for $m\to\infty$.
+:proof
+%step The kernel is Lipschitz in the features
+$|\sigma'(\ip wx)\sigma'(\ip w{x'})-\sigma'(\ip{\tilde w}x)\sigma'(\ip{\tilde w}{x'})|\le2\norm{w-\tilde w}$, since $|\sigma'|,|\sigma''|\le1$ and $\norm x\le1$. Average over $j$ and use [[.move]]: every entry of $K_t(x_i,x_j)$ changes by at most $2m^{a-1}\rho_t$. A matrix $\tfrac1n(E_{ij})$ with $|E_{ij}|\le e$ has operator norm at most $e$.
+%step Duhamel
+%use h1
+[[.drift]] with $\delta=2m^{a-1}\rho_t$ gives $\norm{r_t-\bar r_t}\le2m^{a-1}\rho_t\,t\norm{r_0}$, and $\rho_t\le t\norm{r_0}/\sqrt n$.
+%step The initial residual
+%use h2
+For $a=\tfrac12$, $f_0(x)=m^{-1/2}\sum b_j\sigma(\cdot)$ has mean 0 and a variance that does not depend on $m$. So $\norm{r_0}$ is bounded in probability, and the bound is of order $m^{-1/2}$.
+:hyps
+h1 | setting | For $a=1$ the bound does not go to 0. This does not yet prove that the kernel moves. That needs a calculation, as in the next theorem.
+h2 | needed | The bound grows like $t^2$. For $t\to\infty$ one needs part (ii) of [[.drift]], and a width that depends on the smallest eigenvalue, see [[dl-ntk-cor-lazy]].
+:thm exactk | The kernel of a linear two-layer model, exactly
+Let $f=m^{-a}\sum_{j=1}^mu_jw_j$ with $u,w\in\R^m$ (one input $x=1$, linear activation, both layers trained), one label $y$, $L=\tfrac12(f-y)^2$ and the clock $m^{2a-1}$. Let $K=\tfrac1m(\norm u^2+\norm w^2)$ and $c=m^{2a-2}$. Then
+$$\dot f=-K(f-y),\qquad\dot K=-4c\,f(f-y),$$
+and $K^2-4cf^2$ is constant. If training converges to $f=y$, the final kernel is $K_\infty=\sqrt{K_0^2+4c(y^2-f_0^2)}$.
+:proof
+%step The equations
+%gap Compute $\dot u,\dot w$ and then $\dot f$ and $\dot K$. | $\ip uw=m^af$. | "The kernel is constant because $f$ is linear in each layer." $f$ is linear in $u$ for fixed $w$ and in $w$ for fixed $u$. In both together it is quadratic, and the kernel is $\norm u^2+\norm w^2$, which moves.
+$\dot u=-m^{2a-1}\cdot m^{-a}w\,(f-y)=-m^{a-1}w(f-y)$ and $\dot w=-m^{a-1}u(f-y)$. So $\dot f=m^{-a}(\ip{\dot u}w+\ip u{\dot w})=-\tfrac1m(\norm w^2+\norm u^2)(f-y)$, and $\dot K=\tfrac2m(\ip u{\dot u}+\ip w{\dot w})=-4m^{a-2}\ip uw(f-y)=-4m^{2a-2}f(f-y)$.
+%end
+%step A conserved quantity
+$\tfrac d{dt}K^2=-8cKf(f-y)$ and $\tfrac d{dt}4cf^2=8cf\dot f=-8cKf(f-y)$. They are equal.
+%step The end
+Insert $f=y$ at the end.
+:text
+**Read off both regimes.** Let the initial entries be independent $N(0,1)$. Then $K_0\to2$ for $m\to\infty$.
+- $a=\tfrac12$: $c=\tfrac1m$, $f_0$ is of order 1, and $K_\infty=K_0+O(\tfrac1m)$. The kernel is frozen. *Proved here, for fixed $y$.*
+- $a=1$: $c=1$, $f_0=\tfrac1m\ip uw\to0$, and $K_\infty\to\sqrt{4+4y^2}$. For $y=2$ the kernel grows from 2 to $\sqrt{20}=4.47$. *Proved here, in the limit $m\to\infty$.*
+
+It is the same architecture, the same data and the same initial kernel. The regimes differ in the scale of the output, and therefore in how far each feature must move to change the output by 1.
+:check In the kernel scaling with width $m$ the label is changed from $y$ to $y\sqrt m$. Is training still lazy?
+:answer No. $K_\infty^2-K_0^2\approx\tfrac4m\cdot my^2=4y^2$, as in the mean-field scaling. Lazy means that the required change of the output is small compared with $\sqrt m$ times the size of the features. It is a statement about scales and not only about width.
+:memo
+- **Two exponents.** Output $m^{-a}$, clock $m^{2a-1}$. The kernel is of order 1, one feature moves by $m^{a-1}$.
+- **Kernel scaling.** $a=\tfrac12$: movement $m^{-1/2}$, kernel fixed for fixed time.
+- **Mean-field scaling.** $a=1$: movement of order 1.
+- **Exact example.** $K^2-4cf^2$ is constant with $c=m^{2a-2}$.
+=== order | Which limit was taken first?
+Expansions in $\tfrac1m$ are often calculated for fixed depth $\ell$. Deep networks have a large depth as well. Here is a model in which the exact answer is known.
+:prop depth | Depth against width in a random linear network
+Let $h_0\in\R^m$ be a unit vector and $h_{l}=\tfrac1{\sqrt m}W_lh_{l-1}$, $l=1,\dots,\ell$, with independent $m\times m$ matrices with $N(0,1)$ entries. Then $\E\norm{h_\ell}^2=1$ and
+$$\E\norm{h_\ell}^4=\Big(1+\frac2m\Big)^\ell .$$
+:proof
+Given $h_{l-1}$, the entries of $W_lh_{l-1}$ are independent $N(0,\norm{h_{l-1}}^2)$. So $\norm{h_l}^2=\norm{h_{l-1}}^2\cdot\tfrac{\chi_l^2}m$ with a $\chi^2_m$ variable that is independent of the earlier layers. $\E\tfrac{\chi^2}m=1$ and $\E\big(\tfrac{\chi^2}m\big)^2=\tfrac{m^2+2m}{m^2}$. Multiply.
+:text
+**What a first-order correction says.** For fixed $\ell$ and $m\to\infty$, $\E\norm{h_\ell}^4=1+\tfrac{2\ell}m+O(\tfrac1{m^2})$. This is true. It does not say how the constant in $O(\cdot)$ depends on $\ell$: the next term is $\tfrac{2\ell(\ell-1)}{m^2}$. If depth and width grow together, $\tfrac\ell m\to\gamma$, the exact value tends to $e^{2\gamma}$ and not to $1+2\gamma$.
+
+- For $\ell\ll m$ the first-order term is a good approximation.
+- For $\ell\approx m$ all orders contribute equally.
+- For $\ell\gg m$ the fourth moment explodes while the second moment stays 1: $\norm{h_\ell}^2$ is typically close to 0 and very rarely huge ([[.p-log]]).
+
+**So a first-order correction alone cannot establish a limit that is uniform in depth and width.** It can suggest the right variable, here $\tfrac\ell m$. A uniform statement needs either all orders or a bound of the remainder that is explicit in $\ell$. The effective theory of Part XII works with $\tfrac\ell m$ as expansion parameter for this reason ([[et-flow-recur]]).
+:text
+**Labels for the claims of this unit.**
+
+- *Proved:* [[.res]], [[.drift]], [[.move]], [[.lazy]] for the stated activation and fixed second layer, [[.exactk]], [[.depth]].
+- *Asymptotic, under stated assumptions:* the frozen kernel for $a=\tfrac12$, fixed $t,n,d$, $m\to\infty$ (this order). For the general case with all layers trained see Jacot, Gabriel and Hongler 2018, where the limit is taken layer by layer for a fixed training time under an integrability assumption on the training direction.
+- *Empirical:* whether networks used in practice are closer to one regime or to the other. This depends on width, learning rate, initialization and training time, and has to be measured, for example through the change of the kernel during training.
+:check A report plots the relative change of the tangent kernel during training for widths 128, 256 and 512 and finds $0.31$, $0.22$, $0.16$. Which statement is supported?
+:answer The change decreases like about $m^{-1/2}$ in this range, for this setup and this training time. That is consistent with the bound of [[.lazy]]. It does not show that the kernel limit describes the trained network at width 512, where the change is still 16 percent, and nothing about longer training or other learning rates.
+:memo
+- **Exact.** $\E\norm{h_\ell}^4=(1+\tfrac2m)^\ell$. The variable is $\tfrac\ell m$.
+- **Order of limits.** $m\to\infty$ at fixed $\ell$ and $t$ is one statement. Joint limits need their own proof.
+- **Reading rule.** For every infinite-width claim write down: output scale, clock, what is fixed, which limit comes first, proved or measured.
+=== practice | Problems and assessment
+:practice
+:problem p-mode | Two modes and a null direction | 1
+$K=\tfrac13\begin{pmatrix}2&1&0\\1&2&0\\0&0&0\end{pmatrix}$ and $r_0=(1,0,1)$. (a) Find $\bar r_t$. (b) What remains for $t\to\infty$? (c) At which time is the first part of the residual (modes with positive eigenvalue) reduced to 10 percent in the slower mode?
+:sol
+(a) Eigenvalues $1$ with $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac13$ with $\tfrac1{\sqrt2}(1,-1,0)$, $0$ with $e_3$. $\bar r_t=\tfrac12e^{-t}(1,1,0)+\tfrac12e^{-t/3}(1,-1,0)+(0,0,1)$.
+
+(b) $(0,0,1)$.
+
+(c) $e^{-t/3}=0.1$, $t=6.9$.
+:problem p-norm | The clock | 1
+Two codes train the same model. Code A uses the loss $\tfrac1{2n}\norm r^2$ with step $0.1$, code B uses $\tfrac12\norm r^2$ with step $0.1$, $n=1000$. (a) Which step in A corresponds to B? (b) B diverges. Why is this expected? (c) In which code does "early stopping at step 100" mean the same for data sets of different size?
+:sol
+(a) $100$. (b) Stability needs a step below $2/\lambda_{\max}(\tfrac1nJJ^T)$ in A. The equivalent step 100 is above this bound unless the kernel is tiny. (c) In A, because $\tfrac1nJJ^T$ has a limit for growing $n$ ([[g-hilb-kernel]]).
+:problem p-tent | A uniform bound needs a gap | 2
+Suppose $\norm{K_t-\bar K}\le\delta$ for all $t$ and $\bar K\succeq\mu I$ with $\delta\lt\mu$. (a) Show $K_t\succeq(\mu-\delta)I$. (b) Derive $\norm{r_t-\bar r_t}\le\tfrac{\delta}{e(\mu-\delta)}\norm{r_0}$ for all $t$. (c) How does the test prediction $f_t(x)$ differ if the kernel between test and training points changes by at most $\delta'$ (in the norm that includes the factor $\tfrac1n$, that is $\norm{\kappa_t(x)-\bar\kappa(x)}\le\delta'$ with $\dot f_t(x)=-\ip{\kappa_t(x)}{r_t}$)?
+:sol
+(a) Weyl's inequality.
+
+(b) [[.drift]] (ii) with $\mu-\delta$ in place of $\mu$, since both kernels are at least $(\mu-\delta)I$.
+
+(c) $|f_t(x)-\bar f_t(x)|\le\int_0^t\big(\norm{\kappa_s-\bar\kappa}\norm{r_s}+\norm{\bar\kappa}\norm{r_s-\bar r_s}\big)ds\le\Big(\tfrac{\delta'}{\mu-\delta}+\tfrac{\delta\norm{\bar\kappa}}{(\mu-\delta)^2}\Big)\norm{r_0}$, using $\int_0^\infty se^{-(\mu-\delta)s}ds=(\mu-\delta)^{-2}$.
+:problem p-one | One step, one feature | 2
+In [[.model]] take one training point $x$, $\norm x=1$, residual $r$, and one gradient step of size $\eta$ (in the clock of the model). (a) Compute the change of the feature $h_j=\ip{w_j}x$. (b) Compute the change of the output to first order in $\eta$, and the size of its second-order part. (c) Compare for $a=\tfrac12$ and $a=1$ which part of the change of the output comes from a changed feature map.
+:sol
+(a) $\delta h_j=-\eta m^{a-1}b_jr\sigma'(h_j)$.
+
+(b) $\delta f=m^{-a}\sum_jb_j\big[\sigma'(h_j)\delta h_j+\tfrac12\sigma''(h_j)\delta h_j^2+\dots\big]$. First order: $-\eta r\tfrac1m\sum\sigma'(h_j)^2$. Second order: $m^{-a}\cdot\tfrac12\eta^2m^{2a-2}r^2\sum_jb_j\sigma''(h_j)\sigma'(h_j)^2$. At initialization the signs are independent of $h_j$, so the sum is of order $\sqrt m$, together $\eta^2r^2m^{a-3/2}$.
+
+(c) For $a=\tfrac12$ the second-order part is of order $\tfrac1m$. For $a=1$ it is of order $m^{-1/2}$ in the *first* step, because the random signs cancel. After the first step the features $h_j$ are correlated with $b_j$, the signs no longer cancel, and the effect is of order 1. Feature learning in this model shows up at second order in time.
+:problem p-log | Typical and mean size | 2
+In [[.depth]] let $S_\ell=\log\norm{h_\ell}^2$. (a) Write $S_\ell$ as a sum of independent terms. (b) Use $\E\log\tfrac{\chi^2_m}m\approx-\tfrac1m$ and $\Var\log\tfrac{\chi_m^2}m\approx\tfrac2m$ for large $m$ to describe $S_\ell$ for $\tfrac\ell m\to\gamma$. (c) Check $\E e^{S_\ell}$ and $\E e^{2S_\ell}$ in this approximation. (d) For $\gamma=5$ compare the median of $\norm{h_\ell}^2$ with its mean.
+:sol
+(a) $S_\ell=\sum_l\log\tfrac{\chi_l^2}m$.
+
+(b) Approximately $N(-\gamma,2\gamma)$ by the central limit theorem.
+
+(c) $e^{-\gamma+\gamma}=1$ and $e^{-2\gamma+4\gamma}=e^{2\gamma}$, as in the proposition.
+
+(d) The median is $e^{-5}=0.0067$, the mean is 1. The mean comes from rare large values.
+:problem p-assess | Assessment: "wide networks are kernel machines" | 3
+A thesis contains: "By the theorem of Jacot et al. the tangent kernel is constant at infinite width. Our network has width 4096, depth 48 and was trained for $10^6$ steps to zero loss. Therefore it is equivalent to kernel regression with its initial kernel, and it cannot learn features." (a) List the quantities that the infinite-width statement holds fixed and those that are large here. (b) Use [[.lazy]] and [[.null]] to explain why the training time matters, with a formula for the smallest width that the bound of [[.lazy]] would require for an error $\eps$ (set $\norm{r_0}=\sqrt n$). (c) Use [[.exactk]] to construct a network of width 4096 whose kernel doubles during training. (d) Use [[.depth]] to say what depth 48 at width 4096 does to the fourth moment, and whether the first-order term is enough here. (e) Which measurement would test the claim, and what would you conclude from a kernel change of 40 percent?
+:hint In (c) choose the label for $a=\tfrac12$.
+:sol
+(a) Fixed: depth, number of data, input dimension, training time, output scale and learning rate as in the theorem. Large here: depth, training time, and presumably the number of data. "Zero loss" means a limit $t\to\infty$.
+
+(b) The bound is $2m^{-1/2}t^2\norm{r_0}^2/\sqrt n=2m^{-1/2}t^2\sqrt n$, relative to $\norm{r_0}=\sqrt n$: $2m^{-1/2}t^2\le\eps$ requires $m\ge\tfrac{4t^4}{\eps^2}$. For long training this is astronomically large. Example [[.null]] shows that a small kernel change can have a large effect after a long time if some directions of the initial kernel are (nearly) null. A bound for all times needs a lower bound of the spectrum.
+
+(c) $K_\infty^2=K_0^2+\tfrac4m(y^2-f_0^2)$ with $K_0\approx2$. $K_\infty=4$ needs $\tfrac4my^2\approx12$, $y\approx\sqrt{3m}=111$. A label of this size doubles the kernel at width 4096.
+
+(d) $(1+\tfrac2{4096})^{48}=1.0237$, and the first-order term is $1.0234$. Here the first-order term is enough for this quantity, in this linear model at initialization. This says nothing about training.
+
+(e) Measure $\norm{K_t-K_0}/\norm{K_0}$ on training and test points, and compare the trained network with kernel regression with $K_0$ on test data. A change of 40 percent contradicts the premise "constant kernel" for this run. The conclusion of the thesis is then not supported. It does not show that features were learned in a useful way. That needs a comparison of the test errors.
+:rubric
+**10 points.** (a) 2. (b) 3: bound with time (1), width formula (1), role of null directions (1). (c) 2: use of the conserved quantity (1), size of the label (1). (d) 1. (e) 2: a measurement (1), a limited conclusion (1).
+:wrong
+For (e): "The kernel changed by 40 percent, so the network is in the feature learning regime and will generalize better than the kernel." Movement of the kernel is one fact, better generalization another. A kernel can move and become worse.

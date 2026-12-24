@@ -218,7 +218,8 @@
     "dl-init",
     "dl-linear",
     "dl-curv",
-    "dl-ntk"
+    "dl-ntk",
+    "g-flow"
    ]
   },
   {

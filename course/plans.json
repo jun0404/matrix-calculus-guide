@@ -1931,6 +1931,88 @@
 }
 ]
 },
+"g-flow": {
+"minutes": 275,
+"core": 214,
+"sessions": [
+{
+"min": 70,
+"core": 70,
+"act": [
+28,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-flow-d1",
+"g-flow-d2",
+"g-flow-p-tent"
+],
+"read": [
+"g-flow-flow",
+"g-flow-regimes"
+],
+"text": "Read <a class=\"ref\" href=\"#g-flow-flow\">Residuals and a moving kernel</a> and <a class=\"ref\" href=\"#g-flow-regimes\">One two-layer model in two regimes</a> up to <a class=\"ref\" href=\"#g-flow-move\">Proposition G10.6</a>. Practice: <a class=\"ref\" href=\"#g-flow-d1\">Drills G10.1</a> to <a class=\"ref\" href=\"#g-flow-d2\">G10.2</a>. Then <a class=\"ref\" href=\"#g-flow-p-tent\">Problem G10.3</a>."
+},
+{
+"min": 71,
+"core": 71,
+"act": [
+11,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-flow-d3",
+"g-flow-d4",
+"g-flow-p-norm",
+"g-flow-p-one"
+],
+"read": [
+"g-flow-regimes"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-drift\">Theorem G10.3</a> (A moving kernel on a finite interval) from memory. Read <a class=\"ref\" href=\"#g-flow-regimes\">One two-layer model in two regimes</a> from <a class=\"ref\" href=\"#g-flow-lazy\">Theorem G10.7</a> on. Practice: <a class=\"ref\" href=\"#g-flow-d3\">Drills G10.3</a> to <a class=\"ref\" href=\"#g-flow-d4\">G10.4</a>. Then Problems <a class=\"ref\" href=\"#g-flow-p-norm\">G10.2</a> and <a class=\"ref\" href=\"#g-flow-p-one\">G10.4</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+11,
+2,
+50
+],
+"hard": [],
+"do": [
+"g-flow-p-mode",
+"g-flow-d5",
+"g-flow-p-log"
+],
+"read": [
+"g-flow-order"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-exactk\">Theorem G10.8</a> (The kernel of a linear two-layer model, exactly) from memory. Read <a class=\"ref\" href=\"#g-flow-order\">Which limit was taken first?</a>. Practice: <a class=\"ref\" href=\"#g-flow-d5\">Drill G10.5</a>. Then Problems <a class=\"ref\" href=\"#g-flow-p-mode\">G10.1</a> and <a class=\"ref\" href=\"#g-flow-p-log\">G10.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-flow-p-assess\">Problem G10.6</a>"
+],
+"do": [
+"g-flow-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-lazy\">Theorem G10.7</a> (Kernel scaling stays close to its kernel on a finite interval) from memory. Solve <a class=\"ref\" href=\"#g-flow-p-assess\">Problem G10.6</a>."
+}
+]
+},
 "g-func": {
 "minutes": 321,
 "core": 203,

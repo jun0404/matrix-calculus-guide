@@ -93,3 +93,13 @@ The equation $w_1+w_2=2$ has many solutions. Gradient descent on $(w_1+w_2-2)^2$
 === g-opt-noise
 SGD with a constant step does not converge. Is the law of its iterates after a long time a normal law?
 :a For very small steps approximately. For larger steps it keeps the shape of the noise. With random signs and a suitable step it is exactly uniform.
+# g-flow
+=== g-flow-flow
+Two systems of linear equations $\dot r=-Kr$ and $\dot r=-\bar Kr$ have almost the same matrix. Are their solutions close for all times?
+:a For a fixed time yes. For all times only if both decay in every direction that matters. If $\bar K$ has a direction in which nothing decays and $K$ decays there very slowly, the solutions separate after a long time.
+=== g-flow-regimes
+A network of $m$ neurons must change its output by 1. Is it enough that every neuron changes a little, or must every neuron change a lot?
+:a This depends on how the output is scaled. With the factor $\tfrac1{\sqrt m}$ changes of the size $\tfrac1{\sqrt m}$ are enough, if they point in the same direction. With $\tfrac1m$ each neuron must change by about 1.
+=== g-flow-order
+A formula is correct up to an error of order $\tfrac1{m^2}$ for every fixed depth. Is it correct for a network with depth equal to its width?
+:a Not necessarily. The constant in front of $\tfrac1{m^2}$ can grow like the square of the depth, and then the error is of order 1.
