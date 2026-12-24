@@ -1848,6 +1848,102 @@
 ],
 "lesson": true
 },
+"g-hilb": {
+"minutes": 312,
+"core": 251,
+"sessions": [
+{
+"min": 61,
+"core": 61,
+"act": [
+19,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-hilb-d1",
+"g-hilb-d2",
+"g-hilb-p-ridge"
+],
+"read": [
+"g-hilb-adjoint"
+],
+"text": "Read <a class=\"ref\" href=\"#g-hilb-adjoint\">Bounded operators, adjoints and least squares</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d1\">Drills G2.1</a> to <a class=\"ref\" href=\"#g-hilb-d2\">G2.2</a>. Then <a class=\"ref\" href=\"#g-hilb-p-ridge\">Problem G2.2</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+23,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-hilb-d3",
+"g-hilb-d4",
+"g-hilb-p-weaknl"
+],
+"read": [
+"g-hilb-compact"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-ls\">Theorem G2.4</a> (Least squares in Hilbert space) from memory. Read <a class=\"ref\" href=\"#g-hilb-compact\">The unit ball is not compact, and what to do about it</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d3\">Drills G2.3</a> to <a class=\"ref\" href=\"#g-hilb-d4\">G2.4</a>. Then <a class=\"ref\" href=\"#g-hilb-p-weaknl\">Problem G2.4</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+17,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-hilb-d5",
+"g-hilb-d6",
+"g-hilb-p-brown"
+],
+"read": [
+"g-hilb-rkhs"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-spec\">Theorem G2.10</a> (Spectral theorem for compact self-adjoint operators) from memory. Read <a class=\"ref\" href=\"#g-hilb-rkhs\">Kernels: one operator, three appearances</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d5\">Drills G2.5</a> to <a class=\"ref\" href=\"#g-hilb-d6\">G2.6</a>. Then <a class=\"ref\" href=\"#g-hilb-p-brown\">Problem G2.3</a>."
+},
+{
+"min": 60,
+"core": 60,
+"act": [
+0,
+0,
+50
+],
+"hard": [],
+"do": [
+"g-hilb-p-diag",
+"g-hilb-p-eff"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-kernel\">Theorem G2.14</a> (One spectrum, and its estimation) from memory. Solve Problems <a class=\"ref\" href=\"#g-hilb-p-diag\">G2.1</a> and <a class=\"ref\" href=\"#g-hilb-p-eff\">G2.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>"
+],
+"do": [
+"g-hilb-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-rep\">Theorem G2.13</a> (Representer theorem, with existence) from memory. Solve <a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>."
+}
+]
+},
 "g-log": {
 "minutes": 356,
 "core": 266,
@@ -1989,6 +2085,88 @@
 ],
 "read": [],
 "text": "Solve Problems <a class=\"ref\" href=\"#g-place-p-spec\">G0.3</a> and <a class=\"ref\" href=\"#g-place-p-taylor\">G0.4</a>."
+}
+]
+},
+"g-weak": {
+"minutes": 288,
+"core": 227,
+"sessions": [
+{
+"min": 78,
+"core": 78,
+"act": [
+35,
+5,
+28
+],
+"hard": [],
+"do": [
+"g-weak-d1",
+"g-weak-d2",
+"g-weak-p-ratio"
+],
+"read": [
+"g-weak-events",
+"g-weak-bounded"
+],
+"text": "Read <a class=\"ref\" href=\"#g-weak-events\">What convergence in law says about events</a> and <a class=\"ref\" href=\"#g-weak-bounded\">When a subsequence converges</a> up to <a class=\"ref\" href=\"#g-weak-moments\">Proposition G3.9</a>. Practice: <a class=\"ref\" href=\"#g-weak-d1\">Drills G3.1</a> to <a class=\"ref\" href=\"#g-weak-d2\">G3.2</a>. Then <a class=\"ref\" href=\"#g-weak-p-ratio\">Problem G3.2</a>."
+},
+{
+"min": 75,
+"core": 75,
+"act": [
+16,
+8,
+40
+],
+"hard": [],
+"do": [
+"g-weak-d3",
+"g-weak-d4",
+"g-weak-p-ev",
+"g-weak-p-tightfam",
+"g-weak-d5",
+"g-weak-d6"
+],
+"read": [
+"g-weak-bounded",
+"g-weak-w2"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-prok\">Theorem G3.6</a> (Helly and Prokhorov on the line) from memory. Read the rest of <a class=\"ref\" href=\"#g-weak-bounded\">When a subsequence converges</a> and <a class=\"ref\" href=\"#g-weak-w2\">A distance that sees the second moment</a>. Practice: <a class=\"ref\" href=\"#g-weak-d3\">Drills G3.3</a> to <a class=\"ref\" href=\"#g-weak-d6\">G3.6</a>. Then Problems <a class=\"ref\" href=\"#g-weak-p-ev\">G3.1</a> and <a class=\"ref\" href=\"#g-weak-p-tightfam\">G3.5</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+0,
+0,
+64
+],
+"hard": [],
+"do": [
+"g-weak-p-estimator",
+"g-weak-p-tvw"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-main\">Theorem G3.12</a> (⟦W_2⟧-convergence on the line) from memory. Solve Problems <a class=\"ref\" href=\"#g-weak-p-estimator\">G3.4</a> and <a class=\"ref\" href=\"#g-weak-p-tvw\">G3.3</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-weak-p-assess\">Problem G3.6</a>"
+],
+"do": [
+"g-weak-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-port\">Theorem G3.1</a> (Portmanteau theorem) from memory. Solve <a class=\"ref\" href=\"#g-weak-p-assess\">Problem G3.6</a>."
 }
 ]
 },

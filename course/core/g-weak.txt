@@ -1,0 +1,209 @@
+# g-weak G3
+label: Module G3
+title: Weak Convergence: Portmanteau, Tightness and the Distance W2
+short: Weak convergence and W2
+src: New graduate module. It continues Module M6 and Module M9.
+A generated sample can look right in every histogram and still have the wrong variance. An estimator can be asymptotically normal while its own variance is infinite. Both facts have the same cause: convergence in law does not control what happens far out. This unit says exactly what convergence in law gives, what it does not give, and which condition fills the gap.
+:unit
+question: If laws converge, do their second moments converge? If not, which distance notices the difference?
+target: $W_2$-convergence is convergence in law plus convergence of the second moment ([[.main]]).
+needs: Convergence in law ([[mp-modes-law]]), distribution functions ([[mp-modes-cdf]]), uniform integrability ([[mp-limits-ui]]), Fatou's lemma ([[mp-limits-fatou]]).
+later: Contiguity and local asymptotic normality, empirical processes, error bounds for samplers.
+counter: $\mu_n=(1-\tfrac1n)\delta_0+\tfrac1n\delta_{\sqrt n}$ ([[.spike]]).
+use: Deciding which of the distances $W_2$, total variation and KL a theorem about a sampler controls.
+ready: For a mixture with a small moving part you can tell which distances go to 0 ([[.p-assess]]).
+next: [[.p-ev]]
+:goal
+- Use the portmanteau theorem for events and for discontinuous functions.
+- Prove that tight sequences have convergent subsequences.
+- Separate convergence in law, in total variation, in $W_1$ and in $W_2$ with one example.
+:gloss
+$\mu_n\Rightarrow\mu$ | convergence of laws | none | [[mp-modes-law]] | $\int f\,d\mu_n\to\int f\,d\mu$ for all bounded continuous $f$
+$\partial A$ | set | none | [[.port]] | boundary of $A$: closure without interior
+$F^{-1}(u)$ | number for $u\in(0,1)$ | none | [[.skor]] | quantile $\min\{x:F(x)\ge u\}$
+$W_p(\mu,\nu)$ | distance | $p$th root | [[.wp]] | $\inf(\E|X-Y|^p)^{1/p}$ over all couplings
+=== events | What convergence in law says about events
+Convergence in law is defined with bounded continuous functions ([[mp-modes-law]]). An indicator is not continuous. For $\mu_n=\delta_{1/n}$ and $A=(-\infty,0]$ we have $\mu_n\Rightarrow\delta_0$, but $\mu_n(A)=0$ and $\delta_0(A)=1$. The mass sits on the boundary of $A$, and this is the only thing that can go wrong.
+:thm port | Portmanteau theorem
+For laws $\mu_n,\mu$ on $\R^d$ the following are equivalent.
+
+1. $\mu_n\Rightarrow\mu$.
+2. $\limsup\mu_n(C)\le\mu(C)$ for every closed $C$.
+3. $\liminf\mu_n(G)\ge\mu(G)$ for every open $G$.
+4. $\mu_n(A)\to\mu(A)$ for every Borel set $A$ with ‹h1|$\mu(\partial A)=0$›.
+:proof
+%step From functions to closed sets
+%gap Prove 2 from 1. The indicator of $C$ is not continuous. Which continuous functions lie above it and come down to it? | Use the distance $d(x,C)$. | "Approximate $\mathbf 1_C$ uniformly by continuous functions." This is impossible: near a boundary point a continuous function cannot be close to both 0 and 1. The approximation is only pointwise and from above, and therefore one gets an inequality and not a limit.
+Let $f_m(x)=\max(0,1-m\,d(x,C))$. It is bounded and continuous, $f_m\ge\mathbf 1_C$, and $f_m\downarrow\mathbf 1_C$ since $C$ is closed. So $\limsup_n\mu_n(C)\le\lim_n\int f_md\mu_n=\int f_md\mu$, and for $m\to\infty$ the right side tends to $\mu(C)$ by dominated convergence.
+%end
+%step Complements
+2 and 3 are the same statement for $C$ and $G=C^c$.
+%step Sets without mass on the boundary
+%use h1
+Let $G$ be the interior and $C$ the closure of $A$. Then $\mu(G)\le\liminf\mu_n(A)\le\limsup\mu_n(A)\le\mu(C)$ by 2 and 3. If $\mu(\partial A)=0$, the two ends agree.
+%step Back to functions
+Let $0\le f\le1$ be continuous. Then $\int f\,d\mu_n=\int_0^1\mu_n(f\gt u)\,du$. The boundary of $\{f\gt u\}$ is contained in $\{f=u\}$. The sets $\{f=u\}$ are disjoint, so at most countably many have positive $\mu$-mass. For all other $u$, $\mu_n(f\gt u)\to\mu(f\gt u)$ by 4. Dominated convergence gives $\int fd\mu_n\to\int fd\mu$. Every bounded continuous function is $a+bf$ with such an $f$.
+:hyps
+h1 | needed | $A=(-\infty,0]$ and $\mu_n=\delta_{1/n}$, as above.
+:prop cmt | Continuous mapping with exceptions
+Let $\mu_n\Rightarrow\mu$ and let $g$ be a measurable function whose set $D_g$ of discontinuities satisfies $\mu(D_g)=0$. Then the images satisfy $\mu_n\circ g^{-1}\Rightarrow\mu\circ g^{-1}$.
+:proof
+Let $C$ be closed. A point $x$ in the closure of $g^{-1}(C)$ is a limit of points $x_k$ with $g(x_k)\in C$. If $g$ is continuous at $x$, then $g(x)\in C$. So the closure of $g^{-1}(C)$ is contained in $g^{-1}(C)\cup D_g$. By [[.port]] $\limsup\mu_n(g^{-1}(C))\le\mu(g^{-1}(C)\cup D_g)=\mu(g^{-1}(C))$.
+:ex sign | A classifier at its threshold
+Let the scores $T_n$ converge in law to $T$, and predict $\operatorname{sign}(T_n)$. If $P(T=0)=0$, the law of the prediction converges. If the limit score has an atom at the threshold, it can fail: $T_n=\tfrac1n$ and $T_n=-\tfrac1n$ have the same limit and opposite predictions.
+:memo
+- **Portmanteau.** Closed sets: limsup is at most the limit mass. Open sets: liminf is at least. Equality if the boundary has no mass.
+- **Reason.** Mass can move onto a boundary in the limit, but it cannot jump off.
+=== bounded | When a subsequence converges
+On the real line a bounded sequence of numbers has a convergent subsequence. For laws "bounded" becomes "no mass escapes to infinity".
+:def tight | Tight
+A family of laws on $\R^d$ is **tight** if for every $\eps\gt0$ there is an $R$ such that every member gives mass at least $1-\eps$ to the ball of radius $R$.
+:prop tightcond | Two ways to see tightness
+If $\sup_n\E|X_n|^p\lt\infty$ for some $p\gt0$, the laws of $X_n$ are tight. A sequence that converges in law is tight.
+:proof
+$P(|X_n|\gt R)\le R^{-p}\sup_n\E|X_n|^p$ by Markov. For the second claim choose $R$ with $\mu(|x|\ge R)\le\tfrac\eps2$. By [[.port]] $\limsup\mu_n(|x|\ge R)\le\tfrac\eps2$, so $\mu_n(|x|\ge R)\le\eps$ for $n\ge n_0$. Finitely many laws need only a larger $R$.
+:thm prok | Helly and Prokhorov on the line
+Let $\mu_n$ be laws on $\R$ with ‹h1|a tight sequence›. Then a subsequence converges in law to a law on $\R$.
+:proof
+%step Convergence at the rational numbers
+The numbers $F_n(q)\in[0,1]$ are bounded for every rational $q$. By the diagonal argument a subsequence converges at every rational: $F_n(q)\to H(q)$.
+%step A distribution function
+Let $F(x)=\inf\{H(q):q\gt x,\ q\text{ rational}\}$. It is increasing and continuous from the right. If $F$ is continuous at $x$, take rationals $q_1\lt q_2\lt x\lt q_3$ with $F(x)-\eps\le F(q_1)$ and $H(q_3)\le F(x)+\eps$. Since $F(q_1)\le H(q_2)$, the values $F_n(x)$ lie eventually between $F(x)-2\eps$ and $F(x)+2\eps$. So $F_n(x)\to F(x)$.
+%step The limit has mass one
+%gap Show $F(x)\to1$ for $x\to\infty$ and $F(x)\to0$ for $x\to-\infty$. What could happen without tightness? | Look at $\mu_n=\delta_n$. | "A limit of distribution functions is a distribution function." For $\delta_n$ we get $F_n(x)\to0$ for every $x$. The limit is increasing and continuous from the right, but the whole mass has disappeared to infinity.
+%use h1
+Given $\eps$ choose $R$ from the definition. Then $F_n(R)\ge1-\eps$ and $F_n(-R-1)\le\eps$ for all $n$, and the limit inherits both, at continuity points beyond $R$.
+%end
+%step Convergence in law
+The convergence at all continuity points is convergence in law by [[mp-modes-cdf]].
+:hyps
+h1 | needed | $\delta_n$ has no convergent subsequence, because the limit would have mass 0 in every bounded interval.
+:text
+The theorem is true in $\R^d$ and in much larger spaces, with the same idea (quoted). It is used in the following way. To prove $\mu_n\Rightarrow\mu$ show first that the sequence is tight, and then that every convergent subsequence has the limit $\mu$.
+:prop sub | Tightness and one possible limit are enough
+If $(\mu_n)$ is tight and every subsequence that converges in law has the limit $\mu$, then $\mu_n\Rightarrow\mu$.
+:proof
+Otherwise there are a bounded continuous $f$, an $\eps\gt0$ and a subsequence with $|\int fd\mu_n-\int fd\mu|\ge\eps$. This subsequence is tight, so a further one converges in law. By assumption its limit is $\mu$, a contradiction.
+:lem skor | Skorokhod's representation on the line
+Let $\mu_n\Rightarrow\mu$ on $\R$ and let $U$ be uniform on $(0,1)$. Then $X_n=F_n^{-1}(U)$ and $X=F^{-1}(U)$ have the laws $\mu_n$ and $\mu$, and $X_n\to X$ almost surely.
+:proof
+%step The laws
+$F^{-1}(u)\le x$ if and only if $u\le F(x)$. So $P(F^{-1}(U)\le x)=F(x)$.
+%step Convergence at almost every level
+Let $u$ be a point where $F^{-1}$ is continuous. This excludes at most countably many $u$, because $F^{-1}$ is increasing. Let $y\lt F^{-1}(u)$ be a continuity point of $F$. Then $F(y)\lt u$, so $F_n(y)\lt u$ for large $n$, and $F_n^{-1}(u)\ge y$. Hence $\liminf F_n^{-1}(u)\ge F^{-1}(u)$. For $u'\gt u$ let $y\gt F^{-1}(u')$ be a continuity point. Then $F(y)\ge u'\gt u$, so $F_n^{-1}(u)\le y$ for large $n$ and $\limsup F_n^{-1}(u)\le F^{-1}(u')$. Let $u'\downarrow u$.
+:text
+This lemma turns statements about laws into statements about points. The variables $X_n$ are *new* variables with the right laws. Nothing is claimed about the original ones.
+:prop moments | Moments: an inequality, and when it is an equality
+Let $\mu_n\Rightarrow\mu$ on $\R$ and $p\gt0$. Then $\int|x|^pd\mu\le\liminf\int|x|^pd\mu_n$. If the family $|X_n|^p$ is uniformly integrable, then $\int|x|^pd\mu_n\to\int|x|^pd\mu\lt\infty$. This holds in particular if $\sup_n\E|X_n|^{q}\lt\infty$ for some $q\gt p$.
+:proof
+Use the variables of [[.skor]]. The first claim is Fatou's lemma ([[mp-limits-fatou]]), the second is [[mp-limits-vitali]], and the last condition is in [[mp-limits-ui-suff]].
+:check The central limit theorem says $\sqrt n(\bar X-\mu)\Rightarrow N(0,\sigma^2)$. Does it follow that $\sqrt n\,\E|\bar X-\mu|\to\sigma\sqrt{2/\pi}$?
+:answer Not from the theorem alone. Here it is true, because $\E\big(\sqrt n(\bar X-\mu)\big)^2=\sigma^2$ for all $n$, and a bounded second moment makes the first powers uniformly integrable. For $\tfrac1{\bar X}$ in place of $\bar X$ the limit law exists for $\mu\ne0$, while the mean may not exist for any $n$.
+:memo
+- **Tight.** No mass escapes. Bounded moments are enough.
+- **Prokhorov.** Tight sequences have convergent subsequences. Tight plus unique limit gives convergence.
+- **Moments.** In the limit mass can disappear at infinity and take moment with it. So only $\int|x|^pd\mu\le\liminf$, with equality under uniform integrability.
+=== w2 | A distance that sees the second moment
+:def wp | Wasserstein distances
+For laws $\mu,\nu$ on $\R^d$ with finite $p$th moments, $p\ge1$, let
+$$W_p(\mu,\nu)=\inf\big(\E\norm{X-Y}^p\big)^{1/p},$$
+the infimum over all pairs $(X,Y)$ on a common probability space with $X\sim\mu$, $Y\sim\nu$. Such a pair is a **coupling**. ($W_p$ is a metric, see the unit on optimal transport. Here we use only the definition.)
+:ex spike | One example, five distances
+Let $\mu_n=(1-\tfrac1n)\delta_0+\tfrac1n\delta_{\sqrt n}$ and $\mu=\delta_0$. The only coupling with $\delta_0$ is $Y=0$.
+- **In law:** $\mu_n\Rightarrow\delta_0$, since $P(X_n\ne0)=\tfrac1n$.
+- **Total variation:** $\tfrac1n\to0$.
+- **$W_1$:** $\E|X_n|=\tfrac{\sqrt n}n=\tfrac1{\sqrt n}\to0$.
+- **$W_2$:** $\big(\E X_n^2\big)^{1/2}=1$ for every $n$. It does not go to 0.
+- **KL:** $\KL(\delta_0\|\mu_n)=-\log(1-\tfrac1n)\to0$, but $\KL(\mu_n\|\delta_0)=\infty$, because $\mu_n$ gives mass to a point that $\delta_0$ does not charge.
+
+The second moment is 1 for every $n$, and the limit has the second moment 0. A small mass that is far away is invisible for total variation and decisive for $W_2$.
+:thm main | $W_2$-convergence on the line
+Let $\mu_n,\mu$ be laws on $\R$ with finite second moments. Then $W_2(\mu_n,\mu)\to0$ if and only if $\mu_n\Rightarrow\mu$ and ‹h1|the second moments converge, $\int x^2d\mu_n\to\int x^2d\mu$›.
+:proof
+%step From the distance to the law
+Take couplings with $\E(X_n-Y_n)^2\le W_2(\mu_n,\mu)^2+\tfrac1n$. For a bounded function $f$ with Lipschitz constant $K$, $|\int fd\mu_n-\int fd\mu|\le K\,\E|X_n-Y_n|\to0$. Bounded Lipschitz functions decide convergence in law, because the functions $f_m$ in the proof of [[.port]] are of this kind.
+%step From the distance to the second moment
+$\big|(\E X_n^2)^{1/2}-(\E Y_n^2)^{1/2}\big|\le(\E(X_n-Y_n)^2)^{1/2}\to0$ by the triangle inequality in $L^2$.
+%step The other direction
+%gap Assume convergence in law and of the second moments. Construct a coupling with $\E(X_n-X)^2\to0$. | Skorokhod gives $X_n\to X$ almost surely. Then use Fatou's lemma for a nonnegative combination that contains $(X_n-X)^2$ with a minus sign. | "$X_n\to X$ almost surely, so $\E(X_n-X)^2\to0$." This exchange of limit and mean is false in the example [[.spike]]. The assumption on the second moments has to be used.
+%use h1
+Let $X_n,X$ be the variables of [[.skor]]. The variables $Z_n=2X_n^2+2X^2-(X_n-X)^2=(X_n+X)^2$ are nonnegative and converge almost surely to $4X^2$. Fatou's lemma gives
+$$4\E X^2\le\liminf\E Z_n=2\lim\E X_n^2+2\E X^2-\limsup\E(X_n-X)^2=4\E X^2-\limsup\E(X_n-X)^2 .$$
+Since $\E X^2\lt\infty$, $\limsup\E(X_n-X)^2\le0$. This pair is a coupling, so $W_2(\mu_n,\mu)\to0$.
+%end
+:hyps
+h1 | needed | In [[.spike]] the laws converge and $W_2=1$. The condition is equivalent to uniform integrability of $X_n^2$, once convergence in law is known.
+:text
+The theorem holds in $\R^d$ as well (quoted). The proof is the same after Skorokhod's representation has been extended to $\R^d$.
+:text
+**What this means for generative models.** Many guarantees have the form "the output law $p$ satisfies $\mathrm{TV}(p,q)\le\eps$". This controls the probability of every event up to $\eps$. It does not control the variance of the output, and it gives no bound for $W_2$ without a further condition. If both laws live in a ball of radius $R$, then $W_2^2\le4R^2\,\mathrm{TV}$ ([[.p-tvw]]). In the other direction, a small $W_2$ says nothing about total variation: $W_2(\delta_{1/n},\delta_0)=\tfrac1n$ and $\mathrm{TV}=1$. So early stopping, which replaces a target without a density by a smooth law nearby, is harmless in $W_2$ and changes everything in total variation.
+:check A paper reports $\mathrm{TV}(p_n,q)\to0$ and writes "hence the covariance matrices converge". Which additional assumption would make this true?
+:answer Uniform integrability of $\norm X^2$ under the laws $p_n$. It holds for a common bounded support, or for a uniform bound on a moment of order larger than 2.
+:memo
+- **Definition.** $W_2(\mu,\nu)^2$ is the smallest $\E\norm{X-Y}^2$ over couplings.
+- **Theorem.** $W_2\to0$ if and only if convergence in law and convergence of second moments.
+- **Example to remember.** $(1-\tfrac1n)\delta_0+\tfrac1n\delta_{\sqrt n}$: total variation $\tfrac1n$, $W_1=\tfrac1{\sqrt n}$, $W_2=1$.
+=== practice | Problems and assessment
+:practice
+:problem p-ev | Events and boundaries | 1
+Let $\mu_n$ be uniform on $\{\tfrac1n,\tfrac2n,\dots,\tfrac nn\}$. (a) Show $\mu_n\Rightarrow\mu$, the uniform law on $[0,1]$. (b) Compute $\mu_n(A)$ and $\mu(A)$ for $A$ the rational numbers. Why is this no contradiction? (c) For which intervals does $\mu_n(I)\to\mu(I)$ hold?
+:sol
+(a) $F_n(x)=\tfrac{\lfloor nx\rfloor}n\to x$ on $[0,1]$.
+
+(b) $1$ and $0$. The boundary of the rational numbers is the whole line, it has $\mu$-mass 1.
+
+(c) For all, because the boundary of an interval has at most two points and $\mu$ has no atoms.
+:problem p-ratio | A ratio with a dangerous denominator | 2
+Let $(X_n,Y_n)\Rightarrow(X,Y)$ in $\R^2$. (a) Show $\tfrac{X_n}{Y_n}\Rightarrow\tfrac XY$ if $P(Y=0)=0$ (put the ratio equal to 0 where $Y_n=0$). (b) Give an example with $P(Y=0)=1$ in which the ratios converge in law to a limit that depends on the sequence. (c) An instrument is weak if the first-stage coefficient is of order $n^{-1/2}$. Why does the usual normal limit for the ratio estimator fail?
+:hint In (a) name the set of discontinuities.
+:sol
+(a) $g(x,y)=x/y$ is continuous where $y\ne0$, and $\{y=0\}$ has mass 0 under the limit law. Use [[.cmt]].
+
+(b) $X_n=\tfrac an$, $Y_n=\tfrac1n$: the limit $(0,0)$ is the same for all $a$, the ratio is $a$.
+
+(c) After scaling with $\sqrt n$ numerator and denominator converge to a pair of normal variables with a denominator $N(c,\sigma^2)$ that is not degenerate. The ratio converges to the law of a ratio of normal variables, which is not normal and has no mean. The delta method assumes a denominator that converges to a constant different from 0.
+:problem p-tvw | Bounded support | 2
+Let $\mu,\nu$ be laws on a set of diameter $D$ in $\R^d$ and $\tau=\mathrm{TV}(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|$. (a) Construct a coupling with $P(X\ne Y)=\tau$, for laws with densities $f,g$. (b) Show $W_2(\mu,\nu)^2\le D^2\tau$. (c) Show with an example that the power of $\tau$ cannot be improved. (d) For laws on $\R$ with $\E X^4,\E Y^4\le M$ show $W_2^2\le4\sqrt{M\tau}$.
+:hint For (a) let the pair be equal with the density $\min(f,g)$.
+:hint For (d) use $(X-Y)^2\le2X^2+2Y^2$ on the event $X\ne Y$ and Cauchy-Schwarz.
+:sol
+(a) $\int\min(f,g)=1-\tau$. With probability $1-\tau$ draw $X=Y$ from the density $\tfrac{\min(f,g)}{1-\tau}$. Otherwise draw $X$ and $Y$ independently from $\tfrac{(f-g)_+}\tau$ and $\tfrac{(g-f)_+}\tau$. The two have disjoint supports. The marginals are right: $\min(f,g)+(f-g)_+=f$.
+
+(b) $\E\norm{X-Y}^2\le D^2P(X\ne Y)=D^2\tau$.
+
+(c) $\mu=\delta_0$ and $\nu=(1-\tau)\delta_0+\tau\delta_D$ on the line give $W_2^2=\tau D^2$. (The coupling is unique.)
+
+(d) $\E(X-Y)^2\le\E(2X^2+2Y^2)\mathbf 1\{X\ne Y\}\le2\sqrt{\E X^4}\sqrt\tau+2\sqrt{\E Y^4}\sqrt\tau\le4\sqrt{M\tau}$.
+:problem p-estimator | Asymptotic variance is not the variance | 2
+Let $\bar X$ be the mean of $n$ independent variables with mean 1, variance 1 and a bounded density that is positive near 0 for each sample size (for example normal). Let $T_n=\tfrac1{\bar X}$. (a) Find the limit law of $\sqrt n(T_n-1)$. (b) Show $\E|T_n|=\infty$ for every $n$ in the normal case. (c) Which inequality between the limit variance and $\liminf n\E(T_n-1)^2$ holds in general? (d) Repair the estimator so that the variances converge.
+:hint For (b) the density of $\bar X$ is positive at 0.
+:sol
+(a) By the delta method $N(0,1)$, since the derivative of $\tfrac1x$ at 1 is $-1$.
+
+(b) $\bar X\sim N(1,\tfrac1n)$ has a density that is at least $c\gt0$ on $[-\delta,\delta]$. So $\E|T_n|\ge c\int_{-\delta}^\delta\tfrac{dx}{|x|}=\infty$.
+
+(c) $1\le\liminf n\E(T_n-1)^2$ by [[.moments]]. Here the right side is infinite.
+
+(d) $\tilde T_n=\tfrac1{\max(\bar X,1/2)}$. It differs from $T_n$ only if $\bar X\lt\tfrac12$, an event with probability at most $\tfrac4n$ by Chebyshev and exponentially small for normal data. And $|\tilde T_n-1|\le2|\bar X-1|$ holds for all values, because $\big|\tfrac1u-1\big|=\tfrac{|u-1|}u\le2|u-1|$ for $u\ge\tfrac12$. Since $n^2\E(\bar X-1)^4$ is bounded, $n(\tilde T_n-1)^2$ is uniformly integrable, and the variances converge to 1.
+:problem p-tightfam | Is the family tight? | 1
+Decide for each family of laws on $\R$ whether it is tight, and name a limit of a subsequence if there is one: (a) $N(0,\sigma^2)$ with $\sigma\le1$. (b) $N(m,1)$, $m\in\R$. (c) $N(0,n)$, $n\ge1$. (d) $(1-\tfrac1n)N(0,1)+\tfrac1nN(n^2,1)$.
+:sol
+(a) Tight, second moments at most 1. Limits are $N(0,\sigma^2)$, including $\delta_0$ for $\sigma\to0$. (b) Not tight. (c) Not tight, $P(|X|\le R)\to0$ for every $R$. (d) Tight, because the second part has the mass $\tfrac1n$: for given $\eps$ only finitely many laws have a second part with mass above $\eps$. The limit is $N(0,1)$, although the means $n$ go to infinity.
+:problem p-assess | Assessment: a sampler with a rare failure | 3
+A sampler returns $p_n=(1-\eps_n)N(0,1)+\eps_nN(a_n,1)$ with $\eps_n\in(0,1)$, $a_n\gt0$. The target is $q=N(0,1)$. (a) Show $\mathrm{TV}(p_n,q)\le\eps_n$, and that this is the right order if $a_n\ge1$. (b) Find a necessary and sufficient condition on $(\eps_n,a_n)$ for $W_2(p_n,q)\to0$ if $\eps_n\to0$. (c) Give sequences with $\mathrm{TV}\to0$, $W_1\to0$ and $W_2\not\to0$, and explain them with the main theorem. (d) A test compares $\E_{p_n}f$ and $\E_qf$ for all $f$ with $|f|\le1$. A second test uses all $f$ with Lipschitz constant 1. Which of the distances does each test bound from below? (e) A report says: "The variance of 50000 generated samples agrees with the target up to 1 percent, so $W_2$ is small." Give a sequence for which this observation is likely and $W_2\ge1$.
+:hint For (b) compute the second moment of $p_n$.
+:hint For (e) make the failure so rare that it is probably not in the sample.
+:sol
+(a) $p_n-q=\eps_n(N(a_n,1)-N(0,1))$, so $\mathrm{TV}(p_n,q)=\eps_n\,\mathrm{TV}(N(a_n,1),N(0,1))\le\eps_n$. The last factor increases with $a_n$ and is at least $2\Phi(\tfrac12)-1=0.383$ for $a_n\ge1$.
+
+(b) $\int x^2dp_n=1+\eps_na_n^2$. Since $\eps_n\to0$ gives convergence in law, [[.main]] says $W_2\to0$ if and only if $\eps_na_n^2\to0$.
+
+(c) $\eps_n=\tfrac1n$, $a_n=\sqrt n$. $W_1\le\eps_na_n=\tfrac1{\sqrt n}$: couple the two parts by the shift $a_n$. The law converges, the second moment is 2 and not 1.
+
+(d) The first test bounds $2\,\mathrm{TV}$ from below: $\sup_{|f|\le1}|\E_pf-\E_qf|=2\,\mathrm{TV}$, with $f=\pm1$ on the set where one density is larger. The second bounds $W_1$ from below, since $|\E f(X)-\E f(Y)|\le\E|X-Y|$ for every coupling. Neither bounds $W_2$ from above.
+
+(e) $\eps_n=10^{-7}$ and $a_n=10^4$. The probability that a sample of size $50000$ contains a failure is about $0.005$. The second moment is $1+10^{-7}\cdot10^8=11$. By the triangle inequality in $L^2$, $W_2\ge\sqrt{11}-1\gt2$.
+:rubric
+**10 points.** (a) 2: bound (1), order (1). (b) 2: second moment (1), use of the theorem in both directions (1). (c) 2: sequence (1), explanation (1). (d) 2: one point each. (e) 2: a failure probability far below one over the sample size (1), a lower bound for $W_2$ (1).
+:wrong
+For (b): "$W_2(p_n,q)^2\le\eps_na_n^2$ by the shift coupling, so $W_2\to0$ if and only if $\eps_na_n^2\to0$." The coupling proves only one direction. For the other one needs a lower bound for *all* couplings, here $\big|\sqrt{1+\eps_na_n^2}-1\big|\le W_2$.

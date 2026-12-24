@@ -127,6 +127,7 @@
     "mp-change",
     "mp-cond",
     "mp-lln",
+    "g-weak",
     "m11",
     "sgd"
    ]
@@ -192,7 +193,8 @@
     "lt-stab",
     "lt-online",
     "lt-rd",
-    "kern"
+    "kern",
+    "g-hilb"
    ]
   },
   {

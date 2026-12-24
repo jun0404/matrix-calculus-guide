@@ -13,3 +13,23 @@ A union bound over a million almost identical events, and a union bound over a m
 === g-place-set
 You know that $f_n(x)\to f(x)$ for every fixed $x$. You choose a point $x_n$ after you have seen $f_n$. Does $f_n(x_n)-f(x_n)$ go to 0?
 :a Not in general. For $f_n(x)=x^n$ and $x_n=1-\tfrac1n$ the difference goes to $e^{-1}$. In learning theory the point is a predictor that was chosen with the data, and this is why pointwise laws of large numbers are not enough.
+# g-hilb
+=== g-hilb-adjoint
+Minimize $\sum_k(\tfrac{x_k}k-\tfrac1k)^2$ over all sequences with $\sum x_k^2\lt\infty$. What is the smallest value, and which $x$ reaches it?
+:a The infimum is 0, approached by $(1,\dots,1,0,0,\dots)$. No square-summable sequence reaches it. A least squares problem without a solution does not exist in finite dimensions.
+=== g-hilb-compact
+A continuous function on a closed bounded set of $\R^d$ has a maximum. Is there a bounded quadratic form on the unit ball of a Hilbert space without a maximum?
+:a Yes: $\int_0^1tf(t)^2dt$ for $\int f^2\le1$. The supremum is 1. To come close to it, $f$ has to concentrate near $t=1$, and no function sits exactly there.
+=== g-hilb-rkhs
+The kernel matrix of $n$ points has $n$ eigenvalues. After division by $n$, do the largest ones settle down as $n$ grows?
+:a Yes, with an error of order $1/\sqrt n$. The limit is the spectrum of an operator that depends on the kernel and on the law of the data. The size of the matrix grows, but all these matrices approximate the same object.
+# g-weak
+=== g-weak-events
+$X_n=\tfrac1n$ converges to $0$. Does $P(X_n\le0)$ converge to $P(0\le0)$?
+:a No: $P(X_n\le0)=0$ for all $n$, and the limit probability is 1. The event has its boundary exactly where the limit has its mass.
+=== g-weak-bounded
+Every sequence of laws on $[0,1]$ has a subsequence that converges in law. Is this true for laws on the whole line?
+:a No. The point masses $\delta_n$ run away to infinity. If the mass stays in bounded regions up to a small rest, uniformly in $n$, the statement is true again.
+=== g-weak-w2
+A model produces a perfect sample with probability $1-\tfrac1n$ and the value $\sqrt n$ otherwise. The target is the constant 0. Is the model good for large $n$?
+:a In total variation yes, the error is $\tfrac1n$. In mean square no, $\E X^2=1$ for every $n$. "Good" depends on the distance, and the two answers are both correct.
