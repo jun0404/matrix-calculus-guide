@@ -78,6 +78,12 @@ def graduate(page):
       "      Pad.open(padB.getAttribute('data-pad'), padB.getAttribute('data-pad-title') || 'Notes', box ? null : (gotoA ? document.getElementById(gotoA) : null));\n      if (box) GR.exOpen(box);\n")
     r("textContent = solved[id] ? 'Solved' : 'Mark solved';\n      paintDone(); return;", "textContent = solved[id] ? 'Solved' : 'Mark solved';\n      GR.toggled(id); paintDone(); return;")
     r("    function close() { el.classList.remove('open');", "    function close() { document.body.classList.remove('exview'); $('#exq').hidden = true; el.classList.remove('open');")
+    r('<body>\n<header class="appbar">', '<body>\n<button class="skipl" type="button" data-gr="skip">Skip to the text</button>\n<header class="appbar">')
+    # following a link on the same page: the browser scrolls before the address changes. The old place must not be overwritten in this moment
+    r("    scrollMem[histKey] = window.scrollY;\n", "    if (Date.now() - held > 800) scrollMem[histKey] = window.scrollY;\n")
+    r("scrollMem = {}, forceY = null;\n", "scrollMem = {}, forceY = null, held = 0;\n")
+    r("    var st = null; try { st = history.state; } catch (e) { st = null; }\n", "    held = 0;\n    var st = null; try { st = history.state; } catch (e) { st = null; }\n")
+    r("      if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }\n", "      if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }\n      scrollMem[histKey] = window.scrollY; held = Date.now();\n")
     # an address near the end of a page is reached before the rest of the page exists. Go there once more when the page is complete, unless the reader has moved
     r("          if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;\n", "          if (pendingAnchor && goAnchor(pendingAnchor)) { landed = pendingAnchor; landY = window.scrollY; pendingAnchor = null; }\n")
     r("      var data = r[0], blocks = data.blocks, next = 0;\n", "      var data = r[0], blocks = data.blocks, next = 0, landed = null, landY = 0;\n")

@@ -64,3 +64,6 @@ body.exview .pad{height:calc(60vh - var(--bar-h))!important;height:calc(60dvh - 
 @media print{.gx,.ptools,.appbar,.drawer,.tabbar,.tabfab,#pinbox,.lablive,.pager,.donebox,.ch-tools{display:none!important}.gap .gapa,.why{display:block!important}.gapq{display:none!important}details:not([open])>*:not(summary){display:block}.layout{display:block!important}}
 
 @media (max-width:640px){.content [id]{scroll-margin-top:calc(var(--bar-h) + 58px)}}   /* a linked line lands below the round button */
+.skipl{position:fixed;left:12px;top:-60px;z-index:90;font:600 .95rem var(--font-sans);padding:.6rem .9rem;border-radius:8px;border:2px solid var(--accent);background:var(--bg);color:var(--accent)}.skipl:focus{top:8px}#view:focus{outline:none}
+.gxbar,.pnavbar,.ptools,.gapbtn,.box>.label{position:relative;z-index:1}   /* invisible parts of tall formulas must not cover the buttons */
+@media (max-width:1399px){body.pinned .tabfab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}body.pinned .content [id]{scroll-margin-top:calc(var(--bar-h) + 40vh)}}   /* a pinned statement has its close button where the round button is */

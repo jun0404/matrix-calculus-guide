@@ -500,6 +500,9 @@ body.exview .pad{height:calc(60vh - var(--bar-h))!important;height:calc(60dvh - 
 @media print{.gx,.ptools,.appbar,.drawer,.tabbar,.tabfab,#pinbox,.lablive,.pager,.donebox,.ch-tools{display:none!important}.gap .gapa,.why{display:block!important}.gapq{display:none!important}details:not([open])>*:not(summary){display:block}.layout{display:block!important}}
 
 @media (max-width:640px){.content [id]{scroll-margin-top:calc(var(--bar-h) + 58px)}}   /* a linked line lands below the round button */
+.skipl{position:fixed;left:12px;top:-60px;z-index:90;font:600 .95rem var(--font-sans);padding:.6rem .9rem;border-radius:8px;border:2px solid var(--accent);background:var(--bg);color:var(--accent)}.skipl:focus{top:8px}#view:focus{outline:none}
+.gxbar,.pnavbar,.ptools,.gapbtn,.box>.label{position:relative;z-index:1}   /* invisible parts of tall formulas must not cover the buttons */
+@media (max-width:1399px){body.pinned .tabfab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}body.pinned .content [id]{scroll-margin-top:calc(var(--bar-h) + 40vh)}}   /* a pinned statement has its close button where the round button is */
 .sfilters>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.86rem;padding:.3rem 0}.filters.sfilters{display:block}
 .box.prf{display:flow-root}
 details.moved{margin:1.1rem 0 .4rem;border-top:1px solid var(--border);padding-top:.5rem}
@@ -513,6 +516,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
 <link rel="stylesheet" href="katex.css" media="print" onload="this.media='all';window.__kcss=1">
 </head>
 <body>
+<button class="skipl" type="button" data-gr="skip">Skip to the text</button>
 <header class="appbar">
   <button class="ib menu" type="button" data-act="menu" aria-label="Open the contents"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="where" id="where" href="#start"><span class="k" id="where-k">Study guide</span><span class="t" id="where-t">The Mathematics of Machine Learning</span></a>
@@ -1044,7 +1048,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
   }
 
   /* ---------- chapter view ---------- */
-  var cur = -1, gen = 0, pendingAnchor = null, pendingY = null, histKey = 0, scrollMem = {}, forceY = null;
+  var cur = -1, gen = 0, pendingAnchor = null, pendingY = null, histKey = 0, scrollMem = {}, forceY = null, held = 0;
   function setBar(kicker, title, href) {
     $('#where-k').textContent = kicker; $('#where-t').textContent = title; $('#where').setAttribute('href', href);
   }
@@ -1575,7 +1579,8 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
       var vs = t.closest('[data-view-set]'); if (vs) { setView(vs.closest('.prf'), vs.getAttribute('data-view-set')); return; }
       var rd = t.closest('[data-revdone]'); if (rd) { var a = rd.getAttribute('data-revdone'); rev = rev.filter(function (r) { return r.a !== a; }); store.set('rev', rev); if (att[a] && att[a].s === 'r') { att[a].s = 'a'; store.set('att', att); paintAtt(a); } paintRev(); openRev(); return; }
       var g = t.closest('[data-gr]'); if (!g) return; var k = g.getAttribute('data-gr'), b = g.closest('.box');
-      if (k === 'more') moreBar(b);
+      if (k === 'skip') { var vw = $('#view'); vw.tabIndex = -1; vw.focus(); }
+      else if (k === 'more') moreBar(b);
       else if (k === 'pin') { var bar = g.closest('.gxbar'), m = $('.gxm', b); bar.remove(); pin(b, m); }
       else if (k === 'link') copy(location.origin + location.pathname + '#' + b.id, 'Link copied');
       else if (k === 'latex') copy(latex(b), 'Copied as LaTeX');
@@ -1705,6 +1710,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     window.scrollTo(0, restoreY || 0);
   }
   function route() {
+    held = 0;
     var st = null; try { st = history.state; } catch (e) { st = null; }
     var isOld = st && st.k;
     if (!isOld) { histKey = Date.now() + Math.random(); try { history.replaceState({ k: histKey }, ''); } catch (e) { /* ignore */ } }
@@ -1763,7 +1769,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     ticking = false;
     var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
     $('#readbar').style.width = (cur >= 0 && max > 0 ? Math.min(100, 100 * window.scrollY / max) : 0) + '%';
-    scrollMem[histKey] = window.scrollY;
+    if (Date.now() - held > 800) scrollMem[histKey] = window.scrollY;
     var y = window.scrollY;
     var mid = cur >= 0 && y > 120 && y < max - 160 && !document.body.classList.contains('pad-open');
     document.body.classList.toggle('tabhide', mid && !tabPin);
@@ -2618,6 +2624,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
       if (link.id === 'where' && cur >= 0 && window.innerWidth < 1100) { e.preventDefault(); openDrawer(); return; }
       closeOverlays();
       if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }
+      scrollMem[histKey] = window.scrollY; held = Date.now();
       if (!link.closest('.pager, .tabbar, .appbar, .hero') && target && target !== 'start') {
         var ti = chapterOfAnchor(target);
         if (cur >= 0 && ti >= 0) offerBack(ti === cur);

@@ -201,7 +201,8 @@
       var vs = t.closest('[data-view-set]'); if (vs) { setView(vs.closest('.prf'), vs.getAttribute('data-view-set')); return; }
       var rd = t.closest('[data-revdone]'); if (rd) { var a = rd.getAttribute('data-revdone'); rev = rev.filter(function (r) { return r.a !== a; }); store.set('rev', rev); if (att[a] && att[a].s === 'r') { att[a].s = 'a'; store.set('att', att); paintAtt(a); } paintRev(); openRev(); return; }
       var g = t.closest('[data-gr]'); if (!g) return; var k = g.getAttribute('data-gr'), b = g.closest('.box');
-      if (k === 'more') moreBar(b);
+      if (k === 'skip') { var vw = $('#view'); vw.tabIndex = -1; vw.focus(); }
+      else if (k === 'more') moreBar(b);
       else if (k === 'pin') { var bar = g.closest('.gxbar'), m = $('.gxm', b); bar.remove(); pin(b, m); }
       else if (k === 'link') copy(location.origin + location.pathname + '#' + b.id, 'Link copied');
       else if (k === 'latex') copy(latex(b), 'Copied as LaTeX');
