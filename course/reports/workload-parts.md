@@ -18,8 +18,8 @@ Before: the sections of the modules at the base commit, with the exercises that 
 | XI. Deep learning theory | 57 | 25 | 20 | 111 | 222 | 49 | 70 | 60 | 74 | 75 | 100% | 49 | 56 |
 | XII. Effective theory | 51 | 25 | 18 | 99 | 131 | 40 | 68 | 62 | 74 | 76 | 98% | 37 | 46 |
 | XIII. Stochastic calculus | 66 | 28 | 21 | 121 | 202 | 91 | 67 | 61 | 74 | 80 | 99% | 91 | 102 |
-| XIV. Research frontiers | 60 | 2 | 1 | 5 | 10 | 39 | 63 | 60 | 72 | 74 | 97% | 40 | 42 |
-| **All** | 621 | 26 | 13 | 131 | 652 | 722 | 67 | 61 | 74 | 87 | 99.0% | 714 | 812 |
+| XIV. Research frontiers | 60 | 2 | 1 | 5 | 10 | 39 | 63 | 60 | 70 | 77 | 95% | 40 | 42 |
+| **All** | 621 | 26 | 13 | 131 | 652 | 722 | 67 | 61 | 74 | 87 | 98.9% | 714 | 812 |
 
 ## Sessions outside the range
 
@@ -29,4 +29,5 @@ Before: the sections of the modules at the base commit, with the exercises that 
 - Module 38, session 6: 58 minutes
 - Module 60, session 1: 76 minutes
 - Module 68, session 8: 80 minutes
-- Module 74, session 2: 59 minutes
+- Module 79, session 2: 59 minutes
+- Module 88, session 2: 77 minutes

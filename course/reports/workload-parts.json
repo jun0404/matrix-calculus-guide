@@ -232,12 +232,12 @@
 "after": [
 63,
 60,
-72,
-74
+70,
+77
 ],
-"ok": 38,
+"ok": 37,
 "n": 39
 }
 ],
-"text": "715 of 722 sessions are in the range. The exceptions: <a class=\"ref\" href=\"#lsp\">Module 1</a>, session 6 (53 minutes), <a class=\"ref\" href=\"#m14\">Module 16</a>, session 4 (80 minutes), <a class=\"ref\" href=\"#mp-limits\">Module M4</a>, session 4 (87 minutes), <a class=\"ref\" href=\"#lieb\">Module 38</a>, session 6 (58 minutes), <a class=\"ref\" href=\"#et-ntk\">Module 60</a>, session 1 (76 minutes), <a class=\"ref\" href=\"#sp-erg\">Module 68</a>, session 8 (80 minutes), <a class=\"ref\" href=\"#fr-gaps\">Module 74</a>, session 2 (59 minutes)."
+"text": "714 of 722 sessions are in the range. The exceptions: <a class=\"ref\" href=\"#lsp\">Module 1</a>, session 6 (53 minutes), <a class=\"ref\" href=\"#m14\">Module 16</a>, session 4 (80 minutes), <a class=\"ref\" href=\"#mp-limits\">Module M4</a>, session 4 (87 minutes), <a class=\"ref\" href=\"#lieb\">Module 38</a>, session 6 (58 minutes), <a class=\"ref\" href=\"#et-ntk\">Module 60</a>, session 1 (76 minutes), <a class=\"ref\" href=\"#sp-erg\">Module 68</a>, session 8 (80 minutes), <a class=\"ref\" href=\"#fr-icl\">Module 79</a>, session 2 (59 minutes), <a class=\"ref\" href=\"#fr-other\">Module 88</a>, session 2 (77 minutes)."
 }

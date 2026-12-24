@@ -183,7 +183,9 @@ def main():
         for sid, title, html in f.blocks(LAB):
             if sid is None:
                 continue
-            ix = [k for k, b in enumerate(obj['blocks']) if b.get('i') == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice')] or [len(obj['blocks'])]
+            if f.meta.get('before') not in (None, 'end') and not any(b.get('i') == f.meta['before'] for b in obj['blocks']):
+                errors.append('%s: no section %s to stand before' % (f.path, f.meta['before']))
+            ix = [k for k, b in enumerate(obj['blocks']) if 'i' in b and b['i'] == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice') and f.meta.get('before') != 'end'] or [len(obj['blocks'])]
             obj['blocks'].insert(ix[0], {'i': sid, 't': title, 'c': to_tokens(html)})
             nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
             added.setdefault(f.ch, []).append((sid, title, html, nxt))

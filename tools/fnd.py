@@ -7,7 +7,7 @@ Two kinds of files use it:
                                         propositions with full proofs. It is inserted before the first section.
     course/core/<module id>.txt         a complete new module.
     course/extra/<chapter id>.txt       new sections for an existing module ("problems: 12" continues its problem numbers after 12,
-                                        "items: 65.A" numbers new statements 65.A.1, "before: <section id>" gives the place)
+                                        "items: 65.A" numbers new statements 65.A.1, "before: <section id>" gives the place, "before: end" means the end)
 
 Format. The first line is "# <chapter id> <number>". A blank line separates paragraphs. A line that starts with
 "- " or "1. " makes a list. $...$ is an inline formula, $$...$$ a displayed one. **...** is a key term, *...* is

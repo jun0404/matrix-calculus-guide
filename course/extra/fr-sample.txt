@@ -1,4 +1,5 @@
 # fr-sample 78
+before: end
 === problems | Problems with solutions
 Tilts of a law with two points, how fast the covariance shrinks, what happens without log-concavity, the link to diffusion models, and a variance split in a case that can be computed.
 :problem set1 | Tilting a coin | 1
