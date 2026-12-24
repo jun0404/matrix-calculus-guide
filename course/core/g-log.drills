@@ -1,0 +1,75 @@
+=== walk
+:drill d1 | Prefix sums
+The signs in sorted order are $(-1,-1,+1,+1,+1)$. Give the prefix sums and the supremum of $\tfrac1n\sum\epsilon_i\mathbf 1\{x_i\le a\}$.
+:hint
+Start with $S_0=0$.
+:sol
+$0,-1,-2,-1,0,1$. The supremum is $\tfrac15$.
+:drill d2 | The sample is not sorted
+$x=(3,1,2)$ and $\epsilon=(+1,-1,+1)$ belong together. Find the supremum.
+:hint
+Sort the points and carry the signs along.
+:sol
+Sorted signs $(-1,+1,+1)$, prefix sums $0,-1,0,1$, supremum $\tfrac13$.
+:drill d3 | Ties
+The sorted points are $1,1,2,2,2,5$. Give the set $K$.
+:hint
+0 and the last index of each block.
+:sol
+$K=\{0,2,5,6\}$.
+:drill d4 | All tied
+All $n$ points are equal. Express the complexity by $\E|S_n|$ and evaluate it for $n=4$.
+:hint
+Only 0 and $n$ are available.
+:sol
+$\tfrac{\E|S_n|}{2n}$, and $\tfrac{1.5}8=\tfrac3{16}$.
+=== sharp
+:drill d5 | Reflect a path
+A path has the signs $(+,+,-,-,-)$. Reflect it after the first visit of level $j=2$.
+:hint
+The first visit is at time 2.
+:sol
+$(+,+,+,+,+)$. The end point $-1$ becomes $2\cdot2-(-1)=5$.
+:drill d6 | Use the principle
+For $n=4$ compute $P(\max_kS_k\ge2)$.
+:hint
+$P(S_4\ge2)+P(S_4\gt2)$.
+:sol
+$\tfrac5{16}+\tfrac1{16}=\tfrac6{16}$.
+:drill d7 | Fourth moment
+Compute $\E S_4^4$ in two ways.
+:hint
+$3n^2-2n$, and the values $\pm4,\pm2,0$ with the probabilities $\tfrac1{16},\tfrac4{16},\tfrac6{16}$.
+:sol
+$40$, and $\tfrac{2\cdot256+8\cdot16}{16}=40$.
+:drill d8 | The bounds in numbers
+Give the lower bound, the upper bound and Massart's bound for $n=100$.
+:hint
+$\tfrac1{2\sqrt{300}}$, $\tfrac1{10}$, $\sqrt{2\log(101)/100}$.
+:sol
+$0.029$, $0.1$, $0.304$.
+=== scales
+:drill d9 | Distance of patterns
+Find $d(t^{(3)},t^{(12)})$ for $n=100$.
+:hint
+$\sqrt{|j-k|/n}$.
+:sol
+$0.3$.
+:drill d10 | A cover by hand
+$n=9$. How many balls of radius $\tfrac13$ with centers among the prefixes are needed?
+:hint
+Each ball covers $|k-c|\le1$, so three consecutive indices. There are 10 indices.
+:sol
+$4$.
+:drill d11 | One level of the chain
+How many links can level $j=2$ have at most, if $N(\tfrac12)=6$ and $N(\tfrac14)=20$? What is the largest distance of a link?
+:hint
+Pairs, and $3\cdot2^{-j}$.
+:sol
+$120$ and $\tfrac34$.
+:drill d12 | Does the integral exist?
+$\log N(\eps)=\eps^{-p}$. For which $p\gt0$ is $\int_0^{1/2}\sqrt{\log N(\eps)}\,d\eps$ finite?
+:hint
+$\int_0\eps^{-p/2}d\eps$.
+:sol
+$p\lt2$.

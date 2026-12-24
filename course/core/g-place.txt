@@ -1,0 +1,64 @@
+# g-place G0
+label: Module G0
+title: Placement: Four Questions Before the Graduate Core
+short: Placement set
+src: New module. Optional. It takes about an hour.
+Four short questions from the four subjects that the graduate units use most. Work on each one with pen and paper before you open the solution. Every solution names the step that people miss most often, with a link to a short lesson on exactly this step. Nothing here is recorded as finished, and you can skip all of it.
+:goal
+- Find out in about an hour which of four basic arguments you can carry out alone.
+- Get a direct link to the lesson that repairs a missing step.
+:note How to use the result
+**All four without help.** Start with [[g-log]]. Use the button "I knew this before" in modules that you do not need to read. This mark is separate from "finished".
+
+**One or two missed steps.** Follow the link in the solution, read that one section and come back. The list "Your route" keeps your place.
+
+**Most steps missed.** Begin with the foundations. Good starting points are [[br-compact]] for limits of functions, [[mp-events]] for probability and [[la-sym]] for spectra.
+=== set | The four questions
+:problem p-unif | Uniform or only pointwise? | 2
+Let $f_n(x)=x^n$ on $[0,1)$ and $g_n(x)=\tfrac{x}{1+nx}$ on $[0,\infty)$. (a) Decide for both sequences whether they converge pointwise and whether they converge uniformly. (b) Let $h_n$ be continuous on $[0,1]$ and $h_n\to h$ uniformly, and let $x_n\to x$ in $[0,1]$. Prove $h_n(x_n)\to h(x)$. (c) Show with $f_n$ that pointwise convergence is not enough in (b).
+:hint For uniform convergence compute $\sup_x|f_n(x)-f(x)|$.
+:hint In (b) insert $h(x_n)$.
+:sol
+(a) $f_n\to0$ pointwise on $[0,1)$. But $\sup_{x\lt1}x^n=1$ for every $n$, so the convergence is not uniform. For $x\gt0$, $g_n(x)\le\tfrac1n$, and $g_n(0)=0$. So $\sup g_n\le\tfrac1n\to0$: uniform.
+
+(b) $|h_n(x_n)-h(x)|\le|h_n(x_n)-h(x_n)|+|h(x_n)-h(x)|\le\sup|h_n-h|+|h(x_n)-h(x)|$. The first term goes to 0 by uniform convergence. The limit $h$ is continuous as a uniform limit of continuous functions, so the second term goes to 0.
+
+(c) $x_n=1-\tfrac1n$ stays in $[0,1)$, and $f_n(x_n)=(1-\tfrac1n)^n\to e^{-1}$. The pointwise limit is 0 everywhere. (Extend $f_n$ continuously by $f_n(1)=1$ to have a sequence on $[0,1]$.)
+
+**The step that is missed most often** is that a point may move with $n$. The supremum over $x$ stands *before* the limit in $n$. If this was the problem, read [[br-compact]], the section on functions, and come back. You need it for the law of large numbers that holds uniformly over a class.
+:problem p-cond | A conditional expectation is a projection | 2
+Let $Y$ have a finite second moment and let $X$ take the values 1, 2, 3 with positive probabilities. Let $H$ be the set of all variables $g(X)$. (a) Show that $H$ is a linear space of dimension 3. (b) Find $g$ such that $Y-g(X)$ is orthogonal to every element of $H$, with respect to $\langle U,V\rangle=\E UV$. (c) Conclude $\E(Y-u(X))^2=\E(Y-g(X))^2+\E(g(X)-u(X))^2$ for every function $u$, and name $g(X)$.
+:hint The indicators $\mathbf 1\{X=j\}$ form a basis of $H$.
+:sol
+(a) $g(X)=\sum_jg(j)\mathbf 1\{X=j\}$. The three indicators are linearly independent because each event has positive probability.
+
+(b) Orthogonality to $\mathbf 1\{X=j\}$ means $\E Y\mathbf 1\{X=j\}=g(j)P(X=j)$. So $g(j)=\tfrac{\E Y\mathbf 1\{X=j\}}{P(X=j)}$, the mean of $Y$ on the event $X=j$.
+
+(c) $Y-u(X)=(Y-g(X))+(g(X)-u(X))$. The second term belongs to $H$, so the mixed term vanishes. $g(X)=\E[Y\mid X]$ is the best prediction of $Y$ from $X$ in squared error.
+
+**The step that is missed most often** is that the residual is orthogonal to *every* function of $X$, not only to $X$ itself. The lesson for this step is [[mp-cond-best]]. The graduate units use it for denoising, for nuisance functions and for martingales.
+:problem p-spec | How far can an eigenvalue move? | 2
+Let $A,E$ be symmetric $d\times d$ matrices with $\norm E_{op}\le\eps$. (a) Prove that the largest eigenvalues satisfy $|\lambda_1(A+E)-\lambda_1(A)|\le\eps$. (b) Let $A=\operatorname{diag}(1,1+\delta)$ and $E=\begin{pmatrix}0&\eps\\\eps&0\end{pmatrix}$. What happens to the leading *eigenvector* of $A+E$ if $\delta\ll\eps$, and if $\delta\gg\eps$? (c) Which quantity must be large for a stable eigenvector?
+:hint $\lambda_1(A)=\max_{\norm v=1}v^TAv$.
+:hint For (b), the angle $\phi$ of the leading eigenvector satisfies $\tan2\phi'=\tfrac{2\eps}\delta$, measured from the second axis.
+:sol
+(a) For every unit vector $v$, $v^T(A+E)v\le v^TAv+\eps\le\lambda_1(A)+\eps$. Take the maximum over $v$: $\lambda_1(A+E)\le\lambda_1(A)+\eps$. Exchange the roles of $A$ and $A+E$ with $-E$ for the other direction.
+
+(b) For $\delta\ll\eps$ the eigenvector is close to $\tfrac1{\sqrt2}(1,1)$: the perturbation decides, and it has turned by $45$ degrees although $E$ is small. For $\delta\gg\eps$ it stays close to the second axis, with an angle of about $\tfrac\eps\delta$.
+
+(c) The gap between the eigenvalues, compared with the size of the perturbation.
+
+**The step that is missed most often** is that eigenvalues are always stable for symmetric matrices, and eigenvectors only with a gap. The lesson is [[la-pert]].
+:problem p-taylor | A remainder that is random | 2
+Let $\sqrt n(T_n-\theta)$ converge in distribution to $Z\sim N(0,\sigma^2)$, and let $g$ be differentiable at $\theta$. (a) Show $T_n\to\theta$ in probability. (b) Write $g(T_n)-g(\theta)=g'(\theta)(T_n-\theta)+r(T_n)(T_n-\theta)$ with a function $r$ that satisfies $r(t)\to0$ for $t\to\theta$ and $r(\theta)=0$. Show $\sqrt n\,r(T_n)(T_n-\theta)\to0$ in probability. (c) Conclude the limit law of $\sqrt n(g(T_n)-g(\theta))$. (d) Is it necessary that $g$ has a second derivative?
+:hint A sequence that converges in distribution is bounded in probability.
+:sol
+(a) $T_n-\theta=\tfrac1{\sqrt n}\cdot\sqrt n(T_n-\theta)$ is a product of a null sequence and a sequence that is bounded in probability.
+
+(b) $r(T_n)\to0$ in probability: for $\eta\gt0$ there is a $\delta\gt0$ with $|r(t)|\le\eta$ for $|t-\theta|\le\delta$, and $P(|T_n-\theta|\gt\delta)\to0$ by (a). Multiply by $\sqrt n(T_n-\theta)$, which is bounded in probability. The product goes to 0.
+
+(c) By Slutsky's theorem the limit is $g'(\theta)Z\sim N(0,g'(\theta)^2\sigma^2)$.
+
+(d) No. Differentiability at the single point $\theta$ is enough. A second derivative gives a *rate* for the remainder.
+
+**The step that is missed most often** is to treat the remainder like a number. It is a random variable, and one has to show that it is small *with high probability after multiplication by* $\sqrt n$. The lesson is [[st-asym]], the section on the delta method. The graduate units use the same step in function spaces.

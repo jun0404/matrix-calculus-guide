@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
 from check import parse, MATH, prose
 import inventory
-import fnd, sessions, studycal
+import fnd, graduate, sessions, studycal
 import arrange
 import fold
 
@@ -412,6 +412,7 @@ def main():
     D['ch'].append({'id': 'appG', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix G', 't': 'Study Calendars for 3, 5 and 10 Hours a Week', 's': 'Study calendars', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
     s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 2, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', ''], ['M', len(D['ch']) - 1, 'appG', 'Appendix G', 'Study Calendars for 3, 5 and 10 Hours a Week', '']]
     s2 += [['S', len(D['ch']) - 1, b['i'], 'Appendix G', b['t'], ''] for b in app['blocks'] if 'i' in b]
+    chapters['appG'] = ''.join(to_text(b['c']) for b in app['blocks']); graduate.build(D, order, chapters)
     page = arrange.arrange(page, D, [s1, s2])
     m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
     page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]

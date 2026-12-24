@@ -1848,6 +1848,150 @@
 ],
 "lesson": true
 },
+"g-log": {
+"minutes": 356,
+"core": 266,
+"sessions": [
+{
+"min": 65,
+"core": 65,
+"act": [
+38,
+17,
+0
+],
+"hard": [],
+"do": [
+"g-log-d1",
+"g-log-d2",
+"g-log-d3",
+"g-log-d4",
+"g-log-d5",
+"g-log-d6",
+"g-log-d7",
+"g-log-d8"
+],
+"read": [
+"g-log-walk",
+"g-log-sharp"
+],
+"text": "Read <a class=\"ref\" href=\"#g-log-walk\">A bound, a question and a first calculation</a> and <a class=\"ref\" href=\"#g-log-sharp\">The exact order: reflection above, moments below</a>. Practice: <a class=\"ref\" href=\"#g-log-d1\">Drills G1.1</a> to <a class=\"ref\" href=\"#g-log-d8\">G1.8</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-log-p-weights",
+"g-log-p-risk"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-main\">Theorem G1.6</a> (The complexity of thresholds) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-weights\">G1.5</a> and <a class=\"ref\" href=\"#g-log-p-risk\">G1.6</a>."
+},
+{
+"min": 77,
+"core": 34,
+"act": [
+0,
+0,
+67
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-log-p-blocks\">Problem G1.4</a>"
+],
+"do": [
+"g-log-p-exact",
+"g-log-p-blocks"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-doob\">Proposition G1.7</a> (A second proof of the upper bound) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-exact\">G1.2</a> and <a class=\"ref\" href=\"#g-log-p-blocks\">G1.4</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-log-p-int\">Problem G1.7</a>"
+],
+"do": [
+"g-log-p-three",
+"g-log-p-int"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-exactmean\">Proposition G1.5</a> (The mean of the maximum) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-three\">G1.1</a> and <a class=\"ref\" href=\"#g-log-p-int\">G1.7</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-log-d9",
+"g-log-d10",
+"g-log-d11",
+"g-log-d12",
+"g-log-p-mono"
+],
+"read": [
+"g-log-scales"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-log-reflect\">Lemma G1.4</a> (Reflection principle) from memory. Read <a class=\"ref\" href=\"#g-log-scales\">What counting ignores: distance between patterns</a>. Practice: <a class=\"ref\" href=\"#g-log-d9\">Drills G1.9</a> to <a class=\"ref\" href=\"#g-log-d12\">G1.12</a>. Then <a class=\"ref\" href=\"#g-log-p-mono\">Problem G1.3</a>."
+}
+]
+},
+"g-place": {
+"minutes": 139,
+"core": 139,
+"sessions": [
+{
+"min": 69,
+"core": 69,
+"act": [
+3,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-place-p-unif",
+"g-place-p-cond"
+],
+"read": [
+"g-place-set"
+],
+"text": "Read <a class=\"ref\" href=\"#g-place-set\">The four questions</a>. Solve Problems <a class=\"ref\" href=\"#g-place-p-unif\">G0.1</a> and <a class=\"ref\" href=\"#g-place-p-cond\">G0.2</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+0,
+0,
+60
+],
+"hard": [],
+"do": [
+"g-place-p-spec",
+"g-place-p-taylor"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-place-p-spec\">G0.3</a> and <a class=\"ref\" href=\"#g-place-p-taylor\">G0.4</a>."
+}
+]
+},
 "mp-change": {
 "minutes": 260,
 "core": 225,

@@ -1,0 +1,7 @@
+{
+ "routes": [
+  {"id": "grad", "name": "Graduate core", "verb": "Start graduate core", "question": "You have proved a bound of order √(log n / n). Did the logarithm come from the problem or from your proof?", "prerequisites": "Proof-based linear algebra, multivariable calculus, real analysis and elementary probability. A short placement set is available.", "weekly": "6 to 8 hours, two semesters of 12 weeks", "first": "g-log", "modules": ["g-place", "g-log"]},
+  {"id": "found", "name": "Foundations", "verb": "Build foundations", "question": "What does it mean to prove a statement, and how do you check a matrix calculation by hand?", "prerequisites": "School algebra and the calculus of one variable.", "weekly": "3, 5 or 10 hours, at your own pace", "first": "br-proofs", "modules": "foundations"},
+  {"id": "sem", "name": "Research seminars", "verb": "Explore seminars", "question": "Which part of a new theorem is proved, which is assumed, and which is only observed?", "prerequisites": "The graduate units of the topic that you choose. Each seminar names them.", "weekly": "2 to 4 hours for one paper", "first": "fr-map", "modules": "part-front"}
+ ]
+}

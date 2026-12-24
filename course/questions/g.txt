@@ -1,0 +1,15 @@
+# g-log
+=== g-log-walk
+You have $n$ random signs in a row and may choose one position. You receive the sum of all signs up to that position, and you choose *after* seeing the signs. Is your expected gain of order $\sqrt n$, or is it larger because you can choose among $n+1$ positions?
+:a It feels as if $n+1$ choices must help more than two. Try it: with $n=4$ the expected gain is $\tfrac{19}{16}\approx1.19$, and with only the two choices "nothing" and "everything" it is $\tfrac34$. Keep your answer for large $n$ in mind. The unit decides the question.
+:c abs(19/16-1.1875)<1e-12
+=== g-log-sharp
+Among all paths of length $n$ that reach the level $j$, do more of them end above $j$ or below $j$?
+:a Equally many. After the first visit of $j$ the future is symmetric: flipping all later signs turns an end point above $j$ into one below $j$, and back.
+=== g-log-scales
+A union bound over a million almost identical events, and a union bound over a million unrelated events, give the same number. For which of the two is it far from the truth?
+:a For the almost identical events. Their union has nearly the probability of one of them. The union bound sees only the number of events, not how much they overlap.
+# g-place
+=== g-place-set
+You know that $f_n(x)\to f(x)$ for every fixed $x$. You choose a point $x_n$ after you have seen $f_n$. Does $f_n(x_n)-f(x_n)$ go to 0?
+:a Not in general. For $f_n(x)=x^n$ and $x_n=1-\tfrac1n$ the difference goes to $e^{-1}$. In learning theory the point is a predictor that was chosen with the data, and this is why pointwise laws of large numbers are not enough.

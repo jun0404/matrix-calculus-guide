@@ -25,6 +25,25 @@ number. [[.slug]] is an item of the same file, [[id|text]] prints the given text
                                     to, and are placed at the end of that section, before the study notes
     :goal  :note Title  :memo       boxes: goals, a note, what to memorize
     :text                           back to ordinary text
+
+Graduate lessons use these too.
+
+    :unit                           the opening box of a graduate unit. One "key: text" per line, keys: question, target,
+                                    needs, later, counter, use, ready, next
+    :gloss                          the symbols of a lesson. One "symbol | type | normalization | first defined | meaning" per line
+    :lab name | Title               an interactive experiment. The text below it is what a reader sees without scripts
+    :rubric  :wrong                 after :sol, a marking guide and a common wrong proof (folded)
+    :hyps                           after a proof. One "h1 | kind | text" per line, kind: needed (a counterexample shows it),
+                                    weaker (a weaker condition is enough), open (necessity is not settled here), setting
+
+In a statement \u2039h1|words\u203a marks an assumption. Inside :proof a line that starts with % is a directive:
+
+    %step Name                      a numbered step with its own address <statement id>-s1, -s2, ...
+    %use h1 h2                      the text up to the next directive uses these assumptions
+    %plain                          ends %use
+    %why text                       shown in the view "Why this step?" (one paragraph, also over several lines)
+    %gap question | hint | wrong    the text up to %end is the decisive step that the view "Reconstruct" hides.
+                                    wrong is a tempting step that fails, with the reason
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -171,6 +190,48 @@ class Src:
                             out.append('<p>%s</p>' % self.inline(seg.strip(), L))
         return '\n'.join(out)
 
+    def mark(self, h):
+        """\u2039h1|words\u203a in a statement: an assumption that can be selected."""
+        return re.sub('\u2039(\\w+)\\|(.*?)\u203a', r'<span class="hyp" data-h="\1">\2</span>', h, flags=re.S)
+
+    def proofbody(self, t, L, iid):
+        """The body of a proof with its directives."""
+        if not re.search(r'^%', t, re.M):
+            return self.body(t, L), False
+        out, buf, use, gap, n = [], [], None, None, 0
+
+        def flush():
+            x = '\n'.join(buf).strip(); buf[:] = []
+            if x:
+                b = self.body(x, L); out.append('<div class="pl" data-h="%s">\n%s\n</div>' % (use, b) if use else b)
+        lines = t.split('\n'); i = 0
+        while i < len(lines):
+            m = re.match(r'^%(\w+)[ \t]*(.*)$', lines[i])
+            if not m:
+                buf.append(lines[i]); i += 1; continue
+            c, a = m.groups(); flush()
+            if c in ('why', 'gap'):                                       # may continue on the next lines, up to a blank line or a directive
+                while i + 1 < len(lines) and lines[i + 1].strip() and not lines[i + 1].startswith('%'):
+                    i += 1; a += '\n' + lines[i]
+            if c == 'step':
+                n += 1; out.append('<p class="pst" id="%s-s%d"><strong>Step %d. %s.</strong></p>' % (iid, n, n, self.inline(a.rstrip('.'), L)))
+            elif c == 'use':
+                use = a.strip()
+            elif c == 'plain':
+                use = None
+            elif c == 'why':
+                out.append('<div class="why"><p><strong>Why?</strong> %s</p></div>' % self.inline(a.strip(), L))
+            elif c == 'gap':
+                q, h, w = [x.strip() for x in re.split(r'\s\|\s', a)]; gap = True
+                out.append('<div class="gap"><div class="gapq"><p><strong>Your turn.</strong> %s</p><details class="hint"><summary>Hint</summary><div><p>%s</p></div></details><details class="hint wrongp"><summary>A tempting step that fails</summary><div><p>%s</p></div></details></div>\n<div class="gapa">' % (self.inline(q, L), self.inline(h, L), self.inline(w, L)))
+            elif c == 'end':
+                assert gap, (self.path, iid, 'end without gap'); gap = None; out.append('</div></div>')
+            else:
+                raise SystemExit('%s: unknown directive %%%s in the proof of %s' % (self.path, c, iid))
+            i += 1
+        flush(); assert not gap, (self.path, iid, 'gap not closed')
+        return '\n'.join(out), True
+
     def blocks(self, L):
         """List of (section id, title, html)."""
         secs, cur, i, n = [], None, 0, 0
@@ -180,7 +241,7 @@ class Src:
             cur = [sid, title, ['<h3 id="%s">%s</h3>' % (sid, title)]]
         else:
             cur = [None, None, []]
-        it = self.items
+        it = self.items; last = None
         while i < len(it):
             c, a, t = it[i]
             parts = [x.strip() for x in a.split('|')] if a else ['']
@@ -196,13 +257,28 @@ class Src:
                         b = b.replace('<p>', '<p class="lead">', 1)
                     cur[2].append(b)
             elif c in KIND:
-                iid = self.iid(parts[0])
+                iid = last = self.iid(parts[0])
                 cur[2].append('<div class="box %s" id="%s"><div class="label">%s%s</div>\n%s\n</div>' % (
-                    KIND[c][0], iid, self.labels[iid], ' <span class="bname">(%s)</span>' % parts[1] if len(parts) > 1 else '', self.body(t, L)))
+                    KIND[c][0], iid, self.labels[iid], ' <span class="bname">(%s)</span>' % self.inline(parts[1], L) if len(parts) > 1 else '', self.mark(self.body(t, L))))
             elif c == 'proof':
-                b = self.body(t, L); q = ' <span class="qed">\u220e</span>'
+                b, nav = self.proofbody(t, L, last); q = ' <span class="qed">\u220e</span>'
                 b = b[:-4] + q + '</p>' if b.endswith('</p>') else (b[:-11] + q + '</li>\n</ol>' if b.endswith('</li>\n</ol>') else b + '\n<p><span class="qed">\u220e</span></p>')
-                cur[2].append('<div class="box prf"><div class="label">Proof</div>\n%s\n</div>' % b)
+                cur[2].append('<div class="box prf%s"%s><div class="label">%s</div>\n%s\n</div>' % (' pnav' if nav else '', ' id="%s-proof"' % last if nav else '', a or 'Proof', b))
+            elif c == 'hyps':
+                K = {'needed': 'Needed: a counterexample', 'weaker': 'Can be weakened', 'open': 'Not settled here', 'setting': 'Part of the setting'}
+                rows = [[x.strip() for x in ln.split(' | ', 2)] for ln in t.split('\n') if ln.strip()]
+                cur[2].append('<div class="box hyps" data-for="%s"><div class="label">What each assumption does</div>\n<ul>\n%s\n</ul>\n</div>' % (
+                    last, '\n'.join('<li data-h="%s"><strong>%s.</strong> %s</li>' % (h, K[k], self.inline(x, L)) for h, k, x in rows)))
+            elif c == 'unit':
+                K = {'question': 'The question', 'target': 'You will prove', 'needs': 'Needed here', 'later': 'Used later', 'counter': 'Where it breaks', 'use': 'In research', 'ready': 'You are ready for the next unit when', 'next': 'First exercise'}
+                rows = [ln.split(': ', 1) for ln in t.split('\n') if ln.strip()]
+                cur[2].append('<div class="box unit"><div class="label">This unit</div>\n<dl>\n%s\n</dl>\n</div>' % '\n'.join('<div data-k="%s"><dt>%s</dt><dd>%s</dd></div>' % (k, K[k], self.inline(x.strip(), L)) for k, x in rows))
+            elif c == 'gloss':
+                rows = [[x.strip() for x in ln.split(' | ')] for ln in t.split('\n') if ln.strip()]
+                assert all(len(x) == 5 for x in rows), (self.path, [x for x in rows if len(x) != 5])
+                cur[2].append('<details class="gloss"><summary>Symbols in this lesson</summary><div class="tablewrap"><table>\n<tr><th>Symbol</th><th>Type</th><th>Normalization</th><th>First defined</th><th>Meaning here</th></tr>\n%s\n</table></div></details>' % '\n'.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % self.inline(x, L) for x in r) for r in rows))
+            elif c == 'lab':
+                cur[2].append('<div class="box lab" id="%s-lab-%s" data-lab="%s"><div class="label">Experiment <span class="bname">(%s)</span></div>\n<div class="labstatic">\n%s\n</div>\n</div>' % (self.ch, parts[0], parts[0], self.inline(parts[1], L), self.body(t, L)))
             elif c == 'check':
                 ans = it[i + 1]; assert ans[0] == 'answer', (self.path, 'check without answer', a)
                 q = (a + '\n' + t).strip()
@@ -217,14 +293,16 @@ class Src:
                 h = ['<div class="box exer" id="%s"><div class="label">%s%s <span class="bname">(%s)</span></div>' % (
                     iid, self.labels[iid], stars, parts[1]), self.body(t, L).replace('<p>Skill: ', '<p class="uses">Skill: ', 1)]
                 k = 0
-                many = sum(1 for x in it[i + 1:i + 1 + next((j for j, y in enumerate(it[i + 1:]) if y[0] not in ('hint', 'sol')), len(it))] if x[0] == 'hint') > 1
-                while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):
+                many = sum(1 for x in it[i + 1:i + 1 + next((j for j, y in enumerate(it[i + 1:]) if y[0] not in ('hint', 'sol', 'rubric', 'wrong')), len(it))] if x[0] == 'hint') > 1
+                while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol', 'rubric', 'wrong'):
                     i += 1; cc, aa, tt = it[i]; bb = self.body((aa + '\n' + tt).strip(), L)
                     if cc == 'hint':
                         k += 1; h.append('<details class="hint"><summary>Hint%s</summary><div>%s</div></details>' % (' %d' % k if many or c == 'problem' else '', bb))
+                    elif cc in ('rubric', 'wrong'):
+                        h.append('<details class="%s"><summary>%s</summary><div>\n%s\n</div></details>' % ('rubric' if cc == 'rubric' else 'hint wrongp', 'Marking guide' if cc == 'rubric' else 'A common wrong proof', bb))
                     else:
                         h.append('<details class="sol"><summary>Show solution</summary><div>\n%s\n</div></details>' % bb)
-                assert 'class="sol"' in h[-1], (self.path, 'problem without solution', iid)
+                assert any('class="sol"' in x for x in h), (self.path, 'problem without solution', iid)
                 cur[2].append('\n'.join(h) + '\n</div>')
             elif c == 'goal':
                 cur[2].append('<div class="box goal"><div class="label">In this module</div>\n%s\n</div>' % self.body(t, L))

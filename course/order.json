@@ -184,7 +184,9 @@
     "This part asks why a model fitted to a sample works on new data. Generalization bounds come from concentration, Rademacher complexity, margins, PAC-Bayes arguments and algorithmic stability. Matrix concentration handles random designs and spectral estimation. Kernels, random features and the neural tangent kernel connect wide networks to linear models through linearization, the first idea of the course."
    ],
    "modules": [
+    "g-place",
     "gen",
+    "g-log",
     "lt-local",
     "lt-margin",
     "lt-stab",
