@@ -33,7 +33,7 @@
         if (SF.pr) { var a = GR.att(e[2]); if (k !== 'P' || (SF.pr === '0' ? a : SF.pr === 'x' ? 'his'.indexOf(a) < 0 || !a : a !== SF.pr)) continue; }
         var label = plain(e[3]), hay = label + ' ' + plain(e[4]) + ' ' + (k === 'M' ? plain(c.t) + ' ' + plain(c.s) : ''), score = -1;
         if (one) { var lm = /([a-z0-9]+(\.[a-z0-9]+)*)$/.exec(label); if (lm && lm[1] === one[3] && (!one[2] || label.indexOf(one[2]) === 0)) score = 100 + (k === 'M' ? 5 : 0); }
-        if (score < 0 && q) alts.forEach(function (al, ai) { var ws = al.split(' '), s = 0; for (var w = 0; w < ws.length; w++) { var p = hay.indexOf(ws[w]); if (p < 0 || (ws[w].length < 3 && !/(^|[^a-z0-9])/.test(hay.charAt(p - 1) || ' '))) return; s += p === 0 ? 3 : hay.charAt(p - 1) === ' ' ? 2 : 1; } score = Math.max(score, s - ai * 0.5 + (k === 'M' ? 4 : k === 'S' ? 1 : 0)); });
+        if (score < 0 && q) alts.forEach(function (al, ai) { if (ai && !(' ' + hay).match(new RegExp('[^a-z0-9]' + al.replace(/[^a-z0-9 ]/g, '.')))) return; var ws = al.split(' '), s = ai ? -3 : 0; for (var w = 0; w < ws.length; w++) { var p = hay.indexOf(ws[w]); if (p < 0 || (ws[w].length < 3 && !/(^|[^a-z0-9])/.test(hay.charAt(p - 1) || ' '))) return; s += p === 0 ? 3 : hay.charAt(p - 1) === ' ' ? 2 : 1; } score = Math.max(score, s < 0 ? 0 : s + (k === 'M' ? 4 : k === 'S' ? 1 : 0)); });
         if (!q) score = 1; if (score < 0) continue;
         if (seen[e[2]]) continue; seen[e[2]] = 1; res.push([score, i, x]);
       }

@@ -177,12 +177,18 @@ def main():
             proof_ids[i] = f.ch
         old_objs[f.ch] = obj
     # new sections for existing modules
-    added = {}
+    added, behind = {}, {}
     for f in extras:
         obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
         for sid, title, html in f.blocks(LAB):
             if sid is None:
                 continue
+            if sid.startswith('after:'):
+                hit = next((b for b in obj['blocks'] if re.search(r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:]), to_text(b['c']))), None)
+                if hit is None:
+                    errors.append('%s: no box %s' % (f.path, sid[6:])); continue
+                t = to_text(hit['c']); at = fnd.box_end(t, re.search(r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:]), t).start())
+                hit['c'] = to_tokens(t[:at] + '\n' + html.rstrip() + t[at:]); behind.setdefault(f.ch, []).append((sid, title, html, None)); continue
             if f.meta.get('before') not in (None, 'end') and not any(b.get('i') == f.meta['before'] for b in obj['blocks']):
                 errors.append('%s: no section %s to stand before' % (f.path, f.meta['before']))
             ix = [k for k, b in enumerate(obj['blocks']) if 'i' in b and b['i'] == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice') and f.meta.get('before') != 'end'] or [len(obj['blocks'])]
@@ -215,7 +221,7 @@ def main():
         for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
             if ch in p:
                 errors.append('question %s: %s' % (sec, nm))
-    for cid, secs_ in added.items():
+    for cid, secs_ in list(added.items()) + list(behind.items()):
         for sid, title, html, _ in secs_:
             parse(html, errors, sid); p = prose(html)
             if '$' in html or '[[' in html:
@@ -242,7 +248,7 @@ def main():
                 k = p.find(ch); errors.append('%s opening: %s near %r' % (cid, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
     for f in proofs:
         for i, lab, html in f.html(LAB):
-            parse(html, errors, i + ' proof'); p = prose(html)
+            parse('<div>' + html + '</div>', errors, i + ' proof'); p = prose(html)
             if '$' in html or '[[' in html or ' | ' in (lab or '') or len(lab or '') > 90:
                 errors.append('%s proof: text that was not compiled' % i)
             for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):

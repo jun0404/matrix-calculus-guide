@@ -7,6 +7,8 @@
 .rcard{border:1px solid var(--border);border-radius:10px;padding:.8rem .9rem;display:flex;flex-direction:column;background:var(--surface)}
 .rcard.on{border-color:var(--accent)}.home .rcard h2{font-size:1rem;margin:0 0 .35rem;color:var(--accent)}
 .rcard .q{font-family:var(--font-serif);font-size:1rem;line-height:1.4;margin-bottom:.5rem}
+.home .lead2{font-size:1rem;margin-top:1.2rem}
+@media (max-width:699px){.rcard{padding:.7rem .8rem}.rcard .q{font-size:.95rem;margin-bottom:.35rem}.rcard dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin-bottom:.55rem}.rcard dt{margin:0!important}.rcard .btn{width:100%;text-align:center;justify-content:center}}
 .rcard dl{margin:0 0 .6rem;font-size:.82rem;line-height:1.4}.rcard dt{font-weight:700;color:var(--text-muted);margin-top:.3rem}.rcard dd{margin:0}
 .rcard>p:last-child{margin:auto 0 0}.routes3f{font-size:.86rem;margin-top:.7rem}
 #entry .btn,.ptools .btn,.pnavbar .btn,.labbar .btn,.exqh .btn{min-height:40px}
@@ -48,7 +50,7 @@ body.exview .pad{height:calc(60vh - var(--bar-h))!important;height:calc(60dvh - 
 .labbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:.5rem 0}.labbar label{display:flex;flex-direction:column;gap:.2rem;font-size:.8rem;font-weight:600}.labbar input[type=number]{width:6rem}.labbar input[type=text]{width:9rem}
 .labfig{touch-action:pan-y;margin:.3rem 0}.labfig svg{width:100%;height:auto;display:block;font-family:var(--font-sans);font-size:15px}.labfig text{fill:var(--text-secondary)}.labfig .ax{fill:var(--text-muted);font-size:13px}.labfig .gr{stroke:var(--fig-grid);stroke-width:1}
 .labslide{display:block;font-size:.84rem;font-weight:600}.labslide input{width:100%;height:40px;accent-color:var(--accent)}
-.labnow{min-height:1.5em;font-size:.93rem}.lab table{font-size:.88rem;font-variant-numeric:tabular-nums}.lab table th{text-align:left;font-weight:600}.lab tr.cur td,.lab tr.cur th{background:var(--accent-soft)}.lab caption{text-align:left;font-weight:700;font-size:.86rem;padding:.3rem 0}
+.labnow{min-height:1.5em;font-size:.93rem}.lab table{font-size:.88rem;font-variant-numeric:tabular-nums}.lab table th{text-align:left;font-weight:600}.lab tbody th{text-transform:none;letter-spacing:0;font-size:inherit;color:inherit;font-weight:500}.lab tr.cur td,.lab tr.cur th{background:var(--accent-soft)}.lab caption{text-align:left;font-weight:700;font-size:.86rem;padding:.3rem 0}
 .lab summary{cursor:pointer;padding:.45rem 0;color:var(--accent);font-weight:600;font-size:.9rem}.lab fieldset{border:0;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.lab legend{font-weight:600;margin-bottom:.4rem;padding:0}.labhint,.lableg{font-size:.84rem;color:var(--text-muted)}.lableg span{margin-right:1rem;white-space:nowrap}.lableg svg{width:26px;height:8px;margin-right:.35rem;vertical-align:middle}.laberr{color:var(--warn-label);font-weight:600}
 .lab .tgl{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:32px;border:1px solid var(--border);border-radius:6px;background:var(--bg)}.lab label.tgl{border:0;background:none}
 .thrsel{fill:var(--accent-soft)}.thrpt{cursor:pointer}.thrpt.pos circle,.thrpt.pos rect{fill:var(--fig-a)}.thrpt.neg rect{fill:var(--fig-b)}.thrpt rect[fill=transparent]{fill:transparent!important}.labfig .thrpt text{fill:#fff;font-weight:700;font-size:18px}.thrtie{stroke:var(--text-secondary);stroke-width:5}

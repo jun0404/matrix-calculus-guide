@@ -16,6 +16,7 @@ emphasis.
 number. [[.slug]] is an item of the same file, [[id|text]] prints the given text. Commands, each on its own line:
 
     === slug | Section title        a new section (new modules only, the opening has one section)
+    === after:<box id>              (course/extra only) the text stands directly behind that box of the existing module
     :def slug | Name                also :prop :lem :thm :cor :axiom :ex
     :proof                          the end sign is added
     :check question                 followed by :answer
@@ -210,9 +211,6 @@ class Src:
             if not m:
                 buf.append(lines[i]); i += 1; continue
             c, a = m.groups(); flush()
-            if c in ('why', 'gap'):                                       # may continue on the next lines, up to a blank line or a directive
-                while i + 1 < len(lines) and lines[i + 1].strip() and not lines[i + 1].startswith('%'):
-                    i += 1; a += '\n' + lines[i]
             if c == 'step':
                 n += 1; out.append('<p class="pst" id="%s-s%d"><strong>Step %d. %s.</strong></p>' % (iid, n, n, self.inline(a.rstrip('.'), L)))
             elif c == 'use':
@@ -225,12 +223,18 @@ class Src:
                 q, h, w = [x.strip() for x in re.split(r'\s\|\s', a)]; gap = True
                 out.append('<div class="gap"><div class="gapq"><p><strong>Your turn.</strong> %s</p><details class="hint"><summary>Hint</summary><div><p>%s</p></div></details><details class="hint wrongp"><summary>A tempting step that fails</summary><div><p>%s</p></div></details></div>\n<div class="gapa">' % (self.inline(q, L), self.inline(h, L), self.inline(w, L)))
             elif c == 'end':
-                assert gap, (self.path, iid, 'end without gap'); gap = None; out.append('</div></div>')
+                assert gap and not out[-1].endswith('<div class="gapa">'), (self.path, iid, 'gap without an argument'); gap = None; out.append('</div></div>')
             else:
                 raise SystemExit('%s: unknown directive %%%s in the proof of %s' % (self.path, c, iid))
             i += 1
         flush(); assert not gap, (self.path, iid, 'gap not closed')
         return '\n'.join(out), True
+
+    def hypsbox(self, iid, t, L):
+        K = {'needed': 'Needed: a counterexample', 'weaker': 'Can be weakened', 'open': 'Not settled here', 'setting': 'Part of the setting'}
+        rows = [[x.strip() for x in ln.split(' | ', 2)] for ln in t.split('\n') if ln.strip()]
+        return '<div class="box hyps" data-for="%s"><div class="label">What each assumption does</div>\n<ul>\n%s\n</ul>\n</div>' % (
+            iid, '\n'.join('<li data-h="%s"><strong>%s.</strong> %s</li>' % (h, K[k], self.inline(x, L)) for h, k, x in rows))
 
     def blocks(self, L):
         """List of (section id, title, html)."""
@@ -245,7 +249,9 @@ class Src:
         while i < len(it):
             c, a, t = it[i]
             parts = [x.strip() for x in a.split('|')] if a else ['']
-            if c == '===':
+            if c == '===' and parts[0].startswith('after:'):                    # not a section: boxes that stand directly behind the box with this id
+                secs.append(cur); cur = [parts[0], '', [self.body(t, L)] if t else []]
+            elif c == '===':
                 secs.append(cur); sid = self.ch + '-' + parts[0]
                 cur = [sid, parts[1], ['<h3 id="%s">%s</h3>' % (sid, parts[1])]]
                 if t:
@@ -265,10 +271,7 @@ class Src:
                 b = b[:-4] + q + '</p>' if b.endswith('</p>') else (b[:-11] + q + '</li>\n</ol>' if b.endswith('</li>\n</ol>') else b + '\n<p><span class="qed">\u220e</span></p>')
                 cur[2].append('<div class="box prf%s"%s><div class="label">%s</div>\n%s\n</div>' % (' pnav' if nav else '', ' id="%s-proof"' % last if nav else '', a or 'Proof', b))
             elif c == 'hyps':
-                K = {'needed': 'Needed: a counterexample', 'weaker': 'Can be weakened', 'open': 'Not settled here', 'setting': 'Part of the setting'}
-                rows = [[x.strip() for x in ln.split(' | ', 2)] for ln in t.split('\n') if ln.strip()]
-                cur[2].append('<div class="box hyps" data-for="%s"><div class="label">What each assumption does</div>\n<ul>\n%s\n</ul>\n</div>' % (
-                    last, '\n'.join('<li data-h="%s"><strong>%s.</strong> %s</li>' % (h, K[k], self.inline(x, L)) for h, k, x in rows)))
+                cur[2].append(self.hypsbox(last, t, L))
             elif c == 'unit':
                 K = {'question': 'The question', 'target': 'You will prove', 'needs': 'Needed here', 'later': 'Used later', 'counter': 'Where it breaks', 'use': 'In research', 'ready': 'You are ready for the next unit when', 'next': 'First exercise'}
                 rows = [ln.split(': ', 1) for ln in t.split('\n') if ln.strip()]
@@ -299,7 +302,7 @@ class Src:
                     if cc == 'hint':
                         k += 1; h.append('<details class="hint"><summary>Hint%s</summary><div>%s</div></details>' % (' %d' % k if many or c == 'problem' else '', bb))
                     elif cc in ('rubric', 'wrong'):
-                        h.append('<details class="%s"><summary>%s</summary><div>\n%s\n</div></details>' % ('rubric' if cc == 'rubric' else 'hint wrongp', 'Marking guide' if cc == 'rubric' else 'A common wrong proof', bb))
+                        h.append('<details class="%s"><summary>%s</summary><div>\n%s\n</div></details>' % ('hint rubric' if cc == 'rubric' else 'hint wrongp', 'Marking guide' if cc == 'rubric' else 'A common wrong proof', bb))
                     else:
                         h.append('<details class="sol"><summary>Show solution</summary><div>\n%s\n</div></details>' % bb)
                 assert any('class="sol"' in x for x in h), (self.path, 'problem without solution', iid)
@@ -365,13 +368,15 @@ class Proofs:
             self.items.append((m.group(1), m.group(2), m.group(3).strip()))
 
     iid = lambda self, slug: self.ch + '-' + slug
-    inline, body = Src.inline, Src.body
+    inline, body, proofbody, hypsbox = Src.inline, Src.body, Src.proofbody, Src.hypsbox
 
     def html(self, L):
+        """The text may use the directives of a proof in steps, and end with ":hyps" and the list of assumptions."""
         for i, lab, t in self.items:
-            b = self.body(t, L); q = ' <span class="qed">\u220e</span>'
+            t, _, hy = t.partition('\n:hyps\n')
+            b, nav = self.proofbody(t.strip(), L, i); q = ' <span class="qed">\u220e</span>'
             b = b[:-4] + q + '</p>' if b.endswith('</p>') else b + '\n<p>%s</p>' % q.strip()
-            yield i, lab, b
+            yield i, lab, b + ('\n</div>\n' + self.hypsbox(i, hy, L)[:-7] if hy else '')
 
 
 def box_end(t, start):
@@ -398,8 +403,8 @@ def place_proofs(p, blocks, L, to_text, to_tokens):
                 if not n:
                     break
                 idea = True; at = box_end(t, at + n.group(0).index('<div'))
-            t = t[:at] + '\n<div class="box prf" id="%s-proof" data-kind="%s"><div class="label">%s</div>\n%s\n</div>' % (
-                i, 'part' if (lab or '').startswith('part: ') else 'full', (lab or ('Complete proof' if idea else 'Proof')).replace('part: ', ''), b) + t[at:]
+            t = t[:at] + '\n<div class="box prf%s" id="%s-proof" data-kind="%s"><div class="label">%s</div>\n%s\n</div>' % (
+                ' pnav' if 'class="pst"' in b else '', i, 'part' if (lab or '').startswith('part: ') else 'full', (lab or ('Complete proof' if idea else 'Proof')).replace('part: ', ''), b) + t[at:]
             bl['c'] = to_tokens(t); ids.append(i + '-proof'); break
         else:
             raise SystemExit('%s: no statement %s' % (p.path, i))

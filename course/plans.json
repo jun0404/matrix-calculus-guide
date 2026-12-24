@@ -8191,15 +8191,15 @@
 ]
 },
 "gen": {
-"minutes": 598,
-"core": 454,
+"minutes": 609,
+"core": 465,
 "sessions": [
 {
-"min": 62,
-"core": 62,
+"min": 67,
+"core": 67,
 "act": [
 28,
-25,
+29,
 0
 ],
 "hard": [],
@@ -8215,27 +8215,27 @@
 "gen-finite-dr2",
 "gen-finite-dr3",
 "gen-finite-dr4",
-"gen-finite-dr5"
+"gen-finite-dr5",
+"gen-finite-dr6",
+"gen-finite-dr7"
 ],
 "read": [
 "gen-o",
 "gen-setup",
 "gen-finite"
 ],
-"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr5\">41.12</a>."
+"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr7\">41.14</a>."
 },
 {
-"min": 62,
-"core": 62,
+"min": 68,
+"core": 68,
 "act": [
-14,
-19,
+23,
+15,
 20
 ],
 "hard": [],
 "do": [
-"gen-finite-dr6",
-"gen-finite-dr7",
 "gen-p4",
 "gen-rad-dr1",
 "gen-rad-dr2",
@@ -8249,7 +8249,7 @@
 "read": [
 "gen-rad"
 ],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-finite-dr6\">Drills 41.13</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and <a class=\"ref\" href=\"#gen-p4\">Problem 41.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-rad-dr1\">Drills 41.15</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and <a class=\"ref\" href=\"#gen-p4\">Problem 41.4</a>."
 },
 {
 "min": 70,
@@ -8265,10 +8265,10 @@
 "gen-bk-p4",
 "gen-bk-p7",
 "gen-bk-p9",
-"gen-p2"
+"gen-p3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p1\">41.1</a>, <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p2\">41.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p1\">41.1</a>, <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p3\">41.3</a>."
 },
 {
 "min": 70,
@@ -8280,12 +8280,12 @@
 ],
 "hard": [],
 "do": [
-"gen-p3",
 "gen-bk-p1",
-"gen-bk-p3"
+"gen-bk-p3",
+"gen-bk-p5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-symm\">Theorem 41.5</a> (Symmetrization) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p3\">41.3</a>, <a class=\"ref\" href=\"#gen-bk-p1\">41.11</a> and <a class=\"ref\" href=\"#gen-bk-p3\">41.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-symm\">Theorem 41.5</a> (Symmetrization) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p1\">41.11</a>, <a class=\"ref\" href=\"#gen-bk-p3\">41.13</a> and <a class=\"ref\" href=\"#gen-bk-p5\">41.15</a>."
 },
 {
 "min": 65,
@@ -8299,11 +8299,11 @@
 "<a class=\"ref\" href=\"#gen-bk-p2\">Problem 41.12</a>"
 ],
 "do": [
-"gen-bk-p5",
+"gen-bk-p8",
 "gen-bk-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-decomp\">Theorem 41.2</a> (Error decomposition) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p5\">41.15</a> and <a class=\"ref\" href=\"#gen-bk-p2\">41.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-decomp\">Theorem 41.2</a> (Error decomposition) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p8\">41.18</a> and <a class=\"ref\" href=\"#gen-bk-p2\">41.12</a>."
 },
 {
 "min": 73,
@@ -8343,11 +8343,11 @@
 "gen-linear-dr5",
 "gen-linear-dr6",
 "gen-linear-dr7",
-"gen-p5",
+"gen-p2",
 "gen-p6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-contract\">Theorem 41.8</a> (Contraction principle) from memory. Practice: <a class=\"ref\" href=\"#gen-linear-dr5\">Drills 41.26</a> to <a class=\"ref\" href=\"#gen-linear-dr7\">41.28</a>. Then Problems <a class=\"ref\" href=\"#gen-p5\">41.5</a> and <a class=\"ref\" href=\"#gen-p6\">41.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-contract\">Theorem 41.8</a> (Contraction principle) from memory. Practice: <a class=\"ref\" href=\"#gen-linear-dr5\">Drills 41.26</a> to <a class=\"ref\" href=\"#gen-linear-dr7\">41.28</a>. Then Problems <a class=\"ref\" href=\"#gen-p2\">41.2</a> and <a class=\"ref\" href=\"#gen-p6\">41.6</a>."
 },
 {
 "min": 65,
@@ -8361,11 +8361,11 @@
 "<a class=\"ref\" href=\"#gen-p7\">Problem 41.7</a>"
 ],
 "do": [
-"gen-bk-p8",
+"gen-p5",
 "gen-p7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-linear\">Theorem 41.7</a> (Rademacher complexity of norm-bounded linear predictors) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p8\">41.18</a> and <a class=\"ref\" href=\"#gen-p7\">41.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-linear\">Theorem 41.7</a> (Rademacher complexity of norm-bounded linear predictors) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p5\">41.5</a> and <a class=\"ref\" href=\"#gen-p7\">41.7</a>."
 },
 {
 "min": 60,

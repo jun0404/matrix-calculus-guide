@@ -85,7 +85,10 @@ def graduate(page):
     r('<p><a class="btn small" id="peek-go" href="#start">Open it</a></p>', '<p><a class="btn small" id="peek-go" href="#start">Open it</a> <button class="btn small" type="button" data-gr="peekpin">Pin it beside the text</button></p>')
     r('  <div class="sheet-body">\n    <ul class="results" id="results"></ul>', '  <details class="filters sfilters" id="sfilters"></details>\n  <div class="sheet-body">\n    <ul class="results" id="results"></ul>')
     i = page.index('  <div class="cta">\n    <a class="btn primary" id="resume"'); j = page.index('</header>', i)
-    page = page[:i] + '  <div id="entry"><p><a class="btn primary" href="#intro">Start here</a></p></div>\n  <div class="cta"><button class="btn" type="button" data-act="search">Search the guide</button></div>\n' + page[j:]
+    k = page.index('  <p class="sub">'); lead = page[k:page.index('</p>', k) + 4]                     # the long lead stands below the entries, so that a phone shows them first
+    page = page.replace(lead, '  <p class="sub">Proof-based mathematics for reading and writing machine learning theory. Three ways in:</p>');
+    i = page.index('  <div class="cta">\n    <a class="btn primary" id="resume"'); j = page.index('</header>', i)
+    page = page[:i] + '  <div id="entry"><p><a class="btn primary" href="#intro">Start here</a></p></div>\n  <div class="cta"><button class="btn" type="button" data-act="search">Search the guide</button></div>\n' + lead.replace('class="sub"', 'class="sub lead2"') + '\n' + page[j:]
     r('<button class="backpill" id="backpill"', '<aside id="pinbox" aria-label="Pinned statements" hidden></aside>\n<section id="exq" aria-label="Exercise" hidden></section>\n<section class="sheet" id="review" aria-label="Review list">\n  <div class="sheet-head"><span class="ttl">Review list</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>\n  <div class="sheet-body" id="review-body"></div>\n</section>\n<button class="backpill" id="backpill"')
     k = page.index('</style>'); page = page[:k] + ui('grad.css') + '.sfilters>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.86rem;padding:.3rem 0}.filters.sfilters{display:block}\n' + page[k:]
     return page

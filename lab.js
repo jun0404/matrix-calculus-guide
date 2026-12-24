@@ -88,7 +88,7 @@
     else window.prompt('Copy this link', u);
   }
   function lines(box, series, o) {                            // a line chart. series: {y:[..], x:[..], c:color, d:dash, t:name}
-    var W = 640, Hh = o.h || 220, l = 46, r = 12, t = 12, b = 30, xs = [], ys = [];
+    var W = wide(box), Hh = o.h || 220, l = 46, r = 12, t = 12, b = 30, xs = [], ys = [];
     series.forEach(function (s) { s.y.forEach(function (v, i) { if (isFinite(v)) { ys.push(v); xs.push(s.x ? s.x[i] : i); } }); });
     if (o.yin) ys = ys.concat(o.yin);
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys); if (y1 - y0 < 1e-9) { y0 -= 1; y1 += 1; } if (x1 === x0) x1 = x0 + 1; var p = (y1 - y0) * 0.07; y0 -= p; y1 += p;
@@ -103,6 +103,9 @@
   function ticks(a, b, n) { var s = Math.pow(10, Math.floor(Math.log10((b - a) / n))), e = (b - a) / n / s; s *= e > 5 ? 10 : e > 2 ? 5 : e > 1 ? 2 : 1; var o = []; for (var v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) o.push(Math.abs(v) < 1e-12 ? 0 : v); return o; }
   function legend(items) { return '<p class="lableg">' + items.map(function (i) { return '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke="' + i[0] + '" stroke-width="2.4" stroke-dasharray="' + (i[1] || 'none') + '"/></svg>' + i[2] + '</span>'; }).join('') + '</p>'; }
 
+  function wide(e) { return Math.max(290, Math.min(760, Math.round(e.clientWidth || 640))); }
+  function onWidth(e, f) { var w = e.clientWidth; if (window.ResizeObserver) new ResizeObserver(function () { if (e.clientWidth && Math.abs(e.clientWidth - w) > 4) { w = e.clientWidth; f(); } }).observe(e); }
+
   function mount(host, H) {
     var name = host.getAttribute('data-lab'), f = root.LAB.reg[name];
     if (!f || host._lab) return; host._lab = 1;
@@ -116,7 +119,7 @@
 
   /* ---------- 1. thresholds ---------- */
   root.LAB.reg.thr = function (box, host, H) {
-    var q = query('thr') || {}, S0 = [1, -1, 1, 1], st, stop = null;
+    var q = query('thr') || {}, S0 = [1, -1, 1, 1], st, stop = null, Wd = 640;
     function start(o) { o = o || {}; var s = o.s ? o.s.split('').map(function (c) { return c === '-' ? -1 : 1; }) : S0.slice(), n = s.length; if (n < 2 || n > 200) { s = S0.slice(); n = 4; } var t = (o.t || '').split('').map(function (c) { return c === '1'; }); st = { s: s, tie: s.map(function (_, i) { return i > 0 && !!t[i]; }), k: Math.min(n, Math.max(0, o.k === undefined ? 0 : +o.k || 0)), seed: +o.seed || 1 }; }
     start(q); var guess = H.store.get('lab:thr:guess', null);
     box.innerHTML = '<p>Drag the line or use the slider. A threshold takes all points on its left. Tap a sign to change it.</p>' +
@@ -129,7 +132,7 @@
     function K() { return M.ends(st.tie); }
     function xs() { var x = [], v = 0; st.s.forEach(function (_, i) { if (!st.tie[i]) v++; x.push(v); }); return x; }
     function draw() {
-      var n = st.s.length, k0 = K(), S = M.prefix(st.s), W = 640, l = 30, w = (W - 2 * l) / n, X = function (k) { return l + k * w; }, big = n <= 16;
+      var n = st.s.length, k0 = K(), S = M.prefix(st.s), W = Wd = wide(R.fig), l = 30, w = (W - 2 * l) / n, X = function (k) { return l + k * w; }, big = n <= 16;
       if (k0.indexOf(st.k) < 0) st.k = k0.reduce(function (a, b) { return Math.abs(b - st.k) < Math.abs(a - st.k) ? b : a; });
       var hi = Math.max.apply(null, S), lo = Math.min.apply(null, S), m = M.maxOver(S, k0), Hh = 250, y0 = 92, y1 = 236, Y = function (v) { return hi === lo ? (y0 + y1) / 2 : y1 - (y1 - y0) * (v - lo) / (hi - lo); };
       R.fig.innerHTML = ''; var g = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': 'Points with signs above, prefix sums below. The table below has all numbers.' }, R.fig);
@@ -190,12 +193,12 @@
     R.tab.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (!b) return; var i = +b.getAttribute('data-i'); st.s[i] = -st.s[i]; own(); draw(); means(); var x = R.tab.querySelector('button[data-i="' + i + '"]'); if (x) x.focus(); });
     R.tab.addEventListener('change', function (e) { var b = e.target.closest('input[data-t]'); if (!b) return; var i = +b.getAttribute('data-t'); st.tie[i] = b.checked; own(); all(); var x = R.tab.querySelector('input[data-t="' + i + '"]'); if (x) x.focus(); });
     var drag = false, moved = false, down = null;
-    function near(e) { var r = R.fig.querySelector('svg').getBoundingClientRect(), n = st.s.length, x = (e.clientX - r.left) / r.width * 640, k = (x - 30) / (580 / n); return K().reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); }
+    function near(e) { var r = R.fig.querySelector('svg').getBoundingClientRect(), n = st.s.length, x = (e.clientX - r.left) / r.width * Wd, k = (x - 30) / ((Wd - 60) / n); return K().reduce(function (a, b) { return Math.abs(b - k) < Math.abs(a - k) ? b : a; }); }
     R.fig.addEventListener('pointerdown', function (e) { down = e.target.closest('.thrpt'); drag = !!e.target.closest('.thrgrab') || !down; moved = false; if (drag) { R.fig.setPointerCapture(e.pointerId); } });
     R.fig.addEventListener('pointermove', function (e) { if (!drag) return; var k = near(e); if (k !== st.k) { moved = true; setK(k); } });
     R.fig.addEventListener('pointerup', function (e) { if (!drag && down) { var i = +down.getAttribute('data-i'); st.s[i] = -st.s[i]; own(); draw(); means(); } else if (drag && !moved) setK(near(e)); drag = false; down = null; });
     R.fig.addEventListener('pointercancel', function () { drag = false; });
     var ts = st.tie.map(Number).join(''); R.pre.value = st.s.length === 4 && st.s.join() === S0.join() ? (ts === '0000' ? '0' : ts === '0100' ? '1' : ts === '0111' ? '2' : '3') : '3';
-    all();
+    all(); onWidth(R.fig, draw);
   };
 })(typeof window === 'undefined' ? globalThis : window);
