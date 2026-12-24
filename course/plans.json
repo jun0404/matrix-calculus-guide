@@ -2693,6 +2693,89 @@
 }
 ]
 },
+"g-rev": {
+"minutes": 270,
+"core": 209,
+"sessions": [
+{
+"min": 70,
+"core": 70,
+"act": [
+10,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-rev-d1",
+"g-rev-d2",
+"g-rev-p-tweedie",
+"g-rev-p-dsm"
+],
+"read": [
+"g-rev-denoise"
+],
+"text": "Read <a class=\"ref\" href=\"#g-rev-denoise\">The score is a projection</a>. Practice: <a class=\"ref\" href=\"#g-rev-d1\">Drills G11.1</a> to <a class=\"ref\" href=\"#g-rev-d2\">G11.2</a>. Then Problems <a class=\"ref\" href=\"#g-rev-p-tweedie\">G11.1</a> and <a class=\"ref\" href=\"#g-rev-p-dsm\">G11.5</a>."
+},
+{
+"min": 69,
+"core": 69,
+"act": [
+23,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-rev-d3",
+"g-rev-d4",
+"g-rev-p-family"
+],
+"read": [
+"g-rev-generators",
+"g-rev-measure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-score\">Theorem G11.1</a> (Score, denoiser and the regression that finds them) from memory. Read <a class=\"ref\" href=\"#g-rev-generators\">Forward equation, probability flow, reversed generator</a> and <a class=\"ref\" href=\"#g-rev-measure\">A change of measure that is really one</a> up to <a class=\"ref\" href=\"#g-rev-crit\">Theorem G11.5</a>. Practice: <a class=\"ref\" href=\"#g-rev-d3\">Drills G11.3</a> to <a class=\"ref\" href=\"#g-rev-d4\">G11.4</a>. Then <a class=\"ref\" href=\"#g-rev-p-family\">Problem G11.2</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+10,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-rev-d5",
+"g-rev-d6",
+"g-rev-p-novikov",
+"g-rev-p-ou"
+],
+"read": [
+"g-rev-measure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-crit\">Theorem G11.5</a> (When the exponential has mean 1) from memory. Read <a class=\"ref\" href=\"#g-rev-measure\">A change of measure that is really one</a> from <a class=\"ref\" href=\"#g-rev-bessel\">Example G11.6</a> on. Practice: <a class=\"ref\" href=\"#g-rev-d5\">Drills G11.5</a> to <a class=\"ref\" href=\"#g-rev-d6\">G11.6</a>. Then Problems <a class=\"ref\" href=\"#g-rev-p-novikov\">G11.3</a> and <a class=\"ref\" href=\"#g-rev-p-ou\">G11.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-rev-p-assess\">Problem G11.6</a>"
+],
+"do": [
+"g-rev-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-klpath\">Proposition G11.7</a> (Path divergence with the direction) from memory. Solve <a class=\"ref\" href=\"#g-rev-p-assess\">Problem G11.6</a>."
+}
+]
+},
 "g-weak": {
 "minutes": 288,
 "core": 227,

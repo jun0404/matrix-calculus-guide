@@ -103,3 +103,13 @@ A network of $m$ neurons must change its output by 1. Is it enough that every ne
 === g-flow-order
 A formula is correct up to an error of order $\tfrac1{m^2}$ for every fixed depth. Is it correct for a network with depth equal to its width?
 :a Not necessarily. The constant in front of $\tfrac1{m^2}$ can grow like the square of the depth, and then the error is of order 1.
+# g-rev
+=== g-rev-denoise
+A network is asked to predict the noise that was added to an image. Can it ever reach loss 0?
+:a No. The same noisy image can come from different pairs of image and noise. The best prediction is the average of the possible noises, and the rest of the loss stays.
+=== g-rev-generators
+A film of diffusing particles is played backward. Does it look like a diffusion?
+:a Yes, but with an additional drift toward the regions of high density. Without this drift the particles in the backward film would not find their way back.
+=== g-rev-measure
+A positive random process has no drift, so each small step has mean 0 given the past. Must its mean stay constant?
+:a Not always. The steps can become so large that the mean is lost in rare events that escape. Then the process is a local martingale and not a martingale, and it is useless as a density.
