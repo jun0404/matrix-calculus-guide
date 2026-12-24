@@ -151,17 +151,23 @@ async def layouts(b):
     pages = ['', 'g-log-main', 'gen-bk-p6', 'fr-icl-lab-attn', 'fr-diff-lab-samp', 'g-sem-inf', 'appG-sem1']
     wide = "()=>document.documentElement.scrollWidth-document.documentElement.clientWidth"
     small = "()=>[...document.querySelectorAll('#entry .btn,.ptools .btn,.pnavbar .btn,.labbar .btn,.tabbar a,.tabbar button,.appbar button')].filter(e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden').map(e=>[e.textContent.trim().slice(0,20)||e.getAttribute('aria-label'),Math.round(e.getBoundingClientRect().height)]).filter(x=>x[1]<%d)"
+    contrast = """()=>{const P=c=>{const v=(c.match(/[\\d.]+(e-?\\d+)?/g)||[0,0,0,0]).map(Number),m=/^color/.test(c)?255:1;return [v[0]*m,v[1]*m,v[2]*m,v.length>3?v[3]:/transparent/.test(c)?0:1]};
+      const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3])).concat(1), f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}, L=v=>.2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2]);
+      const bg=e=>{const s=[];for(;e;e=e.parentElement){const c=P(getComputedStyle(e).backgroundColor);if(c[3]>0)s.push(c);if(c[3]===1)break}let r=[255,255,255,1];while(s.length)r=over(s.pop(),r);return r};
+      const bad=[];document.querySelectorAll('#entry *,.box .label,.gx .btn,.labbar *,.labnow,.labhint,.unit dt,.unit dd,.hyp,.pst,details.rubric>summary,details.wrongp>summary,.gapq,.rpos,.deps summary').forEach(e=>{if(!e.offsetParent||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||e.disabled||e.closest('.katex'))return;const g=bg(e),a=L(over(P(getComputedStyle(e).color),g)),b=L(g),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<4.5)bad.push(e.className+' '+e.textContent.trim().slice(0,24)+' '+r.toFixed(2))});return bad}"""
     for name, w, k, st in [('360', 360, {}, {}), ('390', 390, {}, {}), ('768', 768, {}, {}), ('1024', 1024, {}, {}), ('1440', 1440, {}, {}), ('zoom 200%', 640, {'device_scale_factor': 2}, {}), ('reduced motion', 390, {'reduced_motion': 'reduce'}, {}),
                            ('dark 390', 390, {'color_scheme': 'dark'}, {}), ('dark 1440', 1440, {'color_scheme': 'dark'}, {}), ('large text 390', 390, {}, {'fs': 1}), ('large text 1024', 1024, {}, {'fs': 1})]:
-        p = await fresh(b, w, 800, w < 700); worst, sm = 0, []
+        p = await fresh(b, w, 800, w < 700, {'mcg:settings': json.dumps({'theme': 'auto', 'size': 2})} if st else None, **k); worst, sm, low = 0, [], []
         for h in pages:
             await go(p, h)
             if st:
                 await p.evaluate("()=>{document.documentElement.style.fontSize='130%'}"); await p.wait_for_timeout(250)
-            worst = max(worst, await p.evaluate(wide)); sm += await p.evaluate(small % (40 if w < 700 else 30))
+            if 'color_scheme' in k:
+                lum = await p.evaluate("()=>getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g).slice(0,3).reduce((a,x)=>a+Number(x),0)"); ok(lum < 200, '%s %s: the page is dark (%d)' % (name, h or 'start', lum))
+            worst = max(worst, await p.evaluate(wide)); sm += await p.evaluate(small % (40 if w < 700 else 30)); low += await p.evaluate(contrast)
             if OUT and name in ('360', 'dark 390', 'dark 1440', '768', 'large text 390') and h in ('', 'g-log-main', 'fr-diff-lab-samp'):
                 await p.screenshot(path=os.path.join(OUT, 'layout-%s-%s.png' % (name.replace(' ', '-'), h or 'start')))
-        ok(worst <= 0, '%s: no sideways scrolling (%d)' % (name, worst)); ok(not sm, '%s: controls are large enough %s' % (name, sm[:3])); ok(not p.errs, '%s: no script errors %s' % (name, p.errs[:1])); await p.context.close()
+        ok(worst <= 0, '%s: no sideways scrolling (%d)' % (name, worst)); ok(not sm, '%s: controls are large enough %s' % (name, sm[:3])); ok(not low, '%s: text contrast at least 4.5 %s' % (name, sorted(set(low))[:4])); ok(not p.errs, '%s: no script errors %s' % (name, p.errs[:1])); await p.context.close()
 
 
 async def main():
