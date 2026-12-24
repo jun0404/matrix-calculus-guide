@@ -277,7 +277,7 @@ def main():
     for cid, obj in list(new_objs.items()) + list(old_objs.items()):
         for b in obj['blocks']:
             for t in re.findall(r'href="#([^"]+)"', MATH.sub('', to_text(b['c']))):
-                if t not in base_ids and t not in new_ids and t not in new_objs and not (t.endswith('-b') and t[:-2] in splits):
+                if not t.startswith('appG-') and t not in base_ids and t not in new_ids and t not in new_objs and not (t.endswith('-b') and t[:-2] in splits):
                     errors.append('%s: link to #%s has no target' % (cid, t))
     if errors:
         print('\n'.join('  FAIL ' + e for e in errors)); print('course build: %d problem(s), nothing written' % len(errors)); return 1

@@ -1,0 +1,33 @@
+# appA A
+before: end
+=== grad | Graduate units
+Every line names the statement with its assumptions. A formula without its assumptions is not a result.
+:table Analysis, empirical processes and inference
+Quantity | Formula | Assumptions and proof
+Complexity of thresholds | $\tfrac1{2\sqrt{3n}}\le\widehat{\mathfrak R}_n\le\tfrac1{\sqrt n}$ | one-sided convention, any sample, [[g-log-main]]
+Reflection | $P(\max_{k\le n}S_k\ge j)=P(S_n\ge j)+P(S_n\gt j)$ | simple symmetric walk, integer $j\ge1$, [[g-log-reflect]]
+Convergence in $W_2$ | weak convergence and convergence of second moments | laws on the line, [[g-weak-main]]
+Fast rate, finite class | excess risk of order $\tfrac{(B+1)\log(\lvert\mathcal F\rvert/\delta)}n$ | Bernstein condition with constant $B$, bounded losses, [[g-emp-fast]]
+Fixed point | $\E\norm{\hat f-f^\star}_n^2\le2r_\star^2+\tfrac{4\sigma^2}n$ if $G(r_\star)\le\tfrac12r_\star^2$ | convex class, Gaussian noise, fixed design, [[g-emp-local]]
+Local expansion | $\log\tfrac{dP^n_{\theta+h/\sqrt n}}{dP^n_\theta}=h\Delta_n-\tfrac12h^2I+o_P(1)$ | differentiable in quadratic mean, [[g-lan-lan]]
+End point of a uniform law | $n(1-X_{(n)}/\theta)\Rightarrow\mathrm{Exp}(1)$ | [[g-lan-unif]]
+Quantile derivative | $-h(q)/f(q)$ in the direction $h$ | unique quantile, continuous positive density at $q$, [[g-func-quant]]
+Partialled-out score | $\E\psi=\E[\delta m\,\delta\ell]-\theta_0\E(\delta m)^2$ | partially linear model, [[g-func-exact]]
+Third-order score | $\E\chi=\E[(\theta_0\delta m-\delta\ell)(\delta m)^2]$ | noise of $D$ independent of $X$ with known variance, [[g-sem-p-skew]]
+:table High dimensions, optimization and networks
+Quantity | Formula | Assumptions and proof
+Sparse mean | minimax risk of order $\tfrac{\sigma^2s\log(ed/s)}n$ | $1\le s\le d$, squared $\ell_2$ loss, [[g-mini-sparse]]
+Lipschitz regression | minimax risk of order $n^{-2/3}$ | dimension 1, squared loss, [[g-mini-lip]]
+Interpolation with a tail | $\big(\tfrac{9\gamma^2}{n^2}+\tfrac{2\gamma}p\big)\norm{\theta^\star}^2+\tfrac{6\sigma^2k}n+\tfrac{4\sigma^2n}p$ | $k$ useful directions, tail close to a multiple of the identity, [[g-lasso-benign]]
+Interpolation on a line | variance $\sigma^2\big(\tfrac{x_1}3+\tfrac23(x_n-x_1)+1-x_n\big)$ | kernel $\min(s,t)$, [[g-sem-one]]
+Residual flow | $\dot r_t=-K_tr_t$ | squared loss with the normalization of the unit, [[g-flow-res]]
+Kernel drift | $\norm{r_t-\bar r_t}\le\delta t\norm{r_0}$ | $\norm{K_s-\bar K}\le\delta$ up to time $t$, [[g-flow-drift]]
+Error after $k$ steps | product of the factors $1-\eta_j\lambda$ in every mode | least squares, [[fr-icl-poly]]
+New task | $\E(y_q-\ip a{x_q})^2+\tfrac1M\tr(A^T\Lambda'A\Sigma)+\norm{\Lambda'^{1/2}(A\Lambda'-I)a}^2$ | one preconditioned step, [[g-sem-newtask]]
+:table Diffusion and transport
+Quantity | Formula | Assumptions and proof
+Reverse equation, Gaussian data | $dY=(1-2/v_{T-s})Y\,ds+\sqrt2\,dB$, $\ \dot Z=(1-1/v_{T-s})Z$ | $X_0\sim N(0,v_0)$, exact start, [[fr-diff-two]]
+Frozen score, one step | $e^hY+2(e^h-1)b+\sqrt{e^{2h}-1}\,\xi$ | [[fr-diff-frozen]]
+Steady variance of three solvers | $e^{2h}$ (DDPM), $\tfrac{e^h+1}{3-e^h}$ (frozen), $\tfrac1{1-h/2}$ (Euler) | data $N(0,I)$, exact score, [[g-sem-solvers]]
+Distance of Gaussians | $\norm{m_1-m_2}^2+\tr\big(\Sigma_1+\Sigma_2-2(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2})^{1/2}\big)$ | squared $W_2$, [[g-ot-gauss]]
+Smoothing | $\KL(q_T\|\gamma)\le\tfrac{W_2(q_0,\gamma)^2}{2(e^{2T}-1)}$ | second moments, [[g-ot-smooth]]

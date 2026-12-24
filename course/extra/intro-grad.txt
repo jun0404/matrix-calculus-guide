@@ -1,0 +1,9 @@
+# intro 0
+before: paths
+=== graduate | The graduate core
+Do you know proofs in linear algebra, multivariable calculus, real analysis and elementary probability? Then you need not start at the beginning. The **graduate core** is a second way into the same course. It asks one question in every unit and answers it with a complete proof, for example [[g-log|whether a logarithm belongs to the problem or to the proof]].
+
+- **Where to start.** The [[g-place|placement set]] has four problems and repair lessons. It is optional.
+- **What it contains.** Sixteen modules, G0 to G15, stand in the contents at the places where they are needed. They have assessments with marking guides, seven cumulative sets, two examinations, five research seminars and a capstone.
+- **How to plan.** [[appG-sem|Two semesters of 12 weeks]] name the theorem, the proof assignment, the problems and the time of every week. Slower versions stand below them.
+- **How to switch.** Choose a route in the contents panel. "Previous" and "Next" then follow this route. Your notes, marks and drawings belong to the lessons and not to the route, so nothing is lost when you change it.
