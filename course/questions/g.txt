@@ -113,3 +113,13 @@ A film of diffusing particles is played backward. Does it look like a diffusion?
 === g-rev-measure
 A positive random process has no drift, so each small step has mean 0 given the past. Must its mean stay constant?
 :a Not always. The steps can become so large that the mean is lost in rare events that escape. Then the process is a local martingale and not a martingale, and it is useless as a density.
+# g-ot
+=== g-ot-plans
+Two heaps of sand lie on a line. How do you move one into the shape of the other with the smallest mean squared distance per grain?
+:a Keep the order: the leftmost grain goes to the leftmost place, and so on. If two grains cross, exchanging their goals never makes the cost larger.
+=== g-ot-maps
+There are many ways to turn one Gaussian cloud into another one of the same shape, for example with an additional rotation. Which one moves the points least?
+:a The one without rotation, more precisely a symmetric positive definite matrix. It is the gradient of a convex function, and this is the general test for the best way.
+=== g-ot-distances
+The true law sits on two points. The model returns these points with a tiny blur. Is the model good?
+:a For the eye and for the transport distance it is almost perfect. For total variation it is as bad as possible, because it never hits the two points exactly.

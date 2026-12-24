@@ -2653,6 +2653,102 @@
 }
 ]
 },
+"g-ot": {
+"minutes": 326,
+"core": 265,
+"sessions": [
+{
+"min": 75,
+"core": 75,
+"act": [
+29,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-ot-d1",
+"g-ot-d2",
+"g-ot-d3",
+"g-ot-d4",
+"g-ot-p-gaussproc"
+],
+"read": [
+"g-ot-plans",
+"g-ot-maps"
+],
+"text": "Read <a class=\"ref\" href=\"#g-ot-plans\">Couplings and the line</a> and <a class=\"ref\" href=\"#g-ot-maps\">When is a map optimal?</a>. Practice: <a class=\"ref\" href=\"#g-ot-d1\">Drills G12.1</a> to <a class=\"ref\" href=\"#g-ot-d4\">G12.4</a>. Then <a class=\"ref\" href=\"#g-ot-p-gaussproc\">Problem G12.2</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-ot-p-fid",
+"g-ot-p-dual"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-gauss\">Theorem G12.6</a> (The distance of two Gaussian laws) from memory. Solve Problems <a class=\"ref\" href=\"#g-ot-p-fid\">G12.3</a> and <a class=\"ref\" href=\"#g-ot-p-dual\">G12.4</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+22,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-ot-d5",
+"g-ot-d6",
+"g-ot-p-start"
+],
+"read": [
+"g-ot-distances"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-line\">Theorem G12.3</a> (On the line the quantile coupling is optimal) from memory. Read <a class=\"ref\" href=\"#g-ot-distances\">Atoms, early stopping and a rate by coupling</a>. Practice: <a class=\"ref\" href=\"#g-ot-d5\">Drills G12.5</a> to <a class=\"ref\" href=\"#g-ot-d6\">G12.6</a>. Then <a class=\"ref\" href=\"#g-ot-p-start\">Problem G12.5</a>."
+},
+{
+"min": 60,
+"core": 60,
+"act": [
+0,
+0,
+50
+],
+"hard": [],
+"do": [
+"g-ot-p-line",
+"g-ot-p-well"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-smooth\">Theorem G12.9</a> (From transport distance to divergence) from memory. Solve Problems <a class=\"ref\" href=\"#g-ot-p-line\">G12.1</a> and <a class=\"ref\" href=\"#g-ot-p-well\">G12.6</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-ot-p-assess\">Problem G12.7</a>"
+],
+"do": [
+"g-ot-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-contract\">Proposition G12.10</a> (Convergence by coupling for a convex potential) from memory. Solve <a class=\"ref\" href=\"#g-ot-p-assess\">Problem G12.7</a>."
+}
+]
+},
 "g-place": {
 "minutes": 139,
 "core": 139,
