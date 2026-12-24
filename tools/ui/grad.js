@@ -134,6 +134,7 @@
     function proofNav(p) {
       var d = document.createElement('div'); d.className = 'gx pnavbar'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How to show this proof');
       var has = { read: 1, why: !!$('.why', p), rec: !!$('.gap', p) };
+      if (!has.why && !has.rec) return;                       // one view only: no choice to offer
       d.innerHTML = VIEWS.filter(function (v) { return has[v[0]]; }).map(function (v) { return '<button class="btn small" type="button" data-view-set="' + v[0] + '">' + v[1] + '</button>'; }).join('');
       $('.label', p).insertAdjacentElement('afterend', d);
       $$('.gap', p).forEach(function (g) { var b = document.createElement('p'); b.className = 'gx gapbtn'; b.innerHTML = '<button class="btn small" type="button" data-gr="gapshow">Show the missing argument</button> <button class="btn small" type="button" data-gr="gapflag">Review later</button>'; $('.gapq', g).appendChild(b); });

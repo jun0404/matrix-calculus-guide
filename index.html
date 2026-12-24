@@ -498,6 +498,8 @@ body.exview .pad{height:calc(60vh - var(--bar-h))!important;height:calc(60dvh - 
 @media (pointer:coarse){.labtabs .btn,.lab .btn{min-height:44px}}
 .revl{padding-left:1.1rem}.revl li{margin-bottom:.9rem;line-height:1.5}
 @media print{.gx,.ptools,.appbar,.drawer,.tabbar,.tabfab,#pinbox,.lablive,.pager,.donebox,.ch-tools{display:none!important}.gap .gapa,.why{display:block!important}.gapq{display:none!important}details:not([open])>*:not(summary){display:block}.layout{display:block!important}}
+
+@media (max-width:640px){.content [id]{scroll-margin-top:calc(var(--bar-h) + 58px)}}   /* a linked line lands below the round button */
 .sfilters>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.86rem;padding:.3rem 0}.filters.sfilters{display:block}
 .box.prf{display:flow-root}
 details.moved{margin:1.1rem 0 .4rem;border-top:1px solid var(--border);padding-top:.5rem}
@@ -1334,7 +1336,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     function mount(host) {
       if (host._cal) return; host._cal = 1;
       load().then(function (J) {
-        var o = store.get('cal', {}) || {}, shown = 4;
+        var o = store.get('cal', {}) || {}, shown = 4, nx0 = (host.closest('section') || host).nextElementSibling || host, y0 = nx0.getBoundingClientRect().top;
         host.innerHTML = '<div class="label">Planner</div><div class="calbar">' +
           '<label>Route <select data-c="r" aria-label="Route">' + J.routes.map(function (r, i) { return '<option value="' + i + '">' + r[0] + '</option>'; }).join('') + '</select></label>' +
           '<label>Hours a week <select data-c="h" aria-label="Hours a week">' + Object.keys(J.rates).map(function (h) { return '<option>' + h + '</option>'; }).join('') + '</select></label>' +
@@ -1365,6 +1367,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
         host.addEventListener('change', function () { shown = 4; store.set('cal', { r: Number(S.r.value), h: S.h.value, c: S.c.value === '1', d: S.d.value === '1' }); draw(); });
         more.addEventListener('click', function () { shown += 8; draw(); });
         draw();
+        if (window.scrollY > 0 && y0 < window.innerHeight && nx0 !== host) window.scrollBy(0, nx0.getBoundingClientRect().top - y0);   // the planner grows above the reader: keep the reader's line in place
       }).catch(function () { host._cal = 0; host.innerHTML = '<p>The planner did not load. Check your connection and open the page again. The tables below work without it.</p>'; });
     }
     return { mount: mount, weeks: weeks };
@@ -1505,6 +1508,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     function proofNav(p) {
       var d = document.createElement('div'); d.className = 'gx pnavbar'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'How to show this proof');
       var has = { read: 1, why: !!$('.why', p), rec: !!$('.gap', p) };
+      if (!has.why && !has.rec) return;                       // one view only: no choice to offer
       d.innerHTML = VIEWS.filter(function (v) { return has[v[0]]; }).map(function (v) { return '<button class="btn small" type="button" data-view-set="' + v[0] + '">' + v[1] + '</button>'; }).join('');
       $('.label', p).insertAdjacentElement('afterend', d);
       $$('.gap', p).forEach(function (g) { var b = document.createElement('p'); b.className = 'gx gapbtn'; b.innerHTML = '<button class="btn small" type="button" data-gr="gapshow">Show the missing argument</button> <button class="btn small" type="button" data-gr="gapflag">Review later</button>'; $('.gapq', g).appendChild(b); });
@@ -1663,7 +1667,7 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
     if (!pendingAnchor && !restoreY) window.scrollTo(0, 0);
     Promise.all([loadChapter(c.id), katexReady]).then(function (r) {
       if (my !== gen) return;
-      var data = r[0], blocks = data.blocks, next = 0;
+      var data = r[0], blocks = data.blocks, next = 0, landed = null, landY = 0;
       chap.innerHTML = headerHTML(c, data) + '<div class="content" id="content"></div>' + pagerHTML(i);
       var content = $('#content');
       function pump() {
@@ -1673,12 +1677,13 @@ details.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--te
           var sec = document.createElement('section'); sec.className = 'blk';
           sec.innerHTML = tokensHTML(blocks[next].c); ovInject(sec, c.id, blocks[next], next);
           content.appendChild(sec); enhance(sec); HL.paintBlock(sec, next); next++;
-          if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;
+          if (pendingAnchor && goAnchor(pendingAnchor)) { landed = pendingAnchor; landY = window.scrollY; pendingAnchor = null; }
           if (pendingY !== null && pendingY !== undefined && document.documentElement.scrollHeight >= pendingY + window.innerHeight) { window.scrollTo(0, pendingY); pendingY = null; }
           if (!pendingAnchor && (pendingY === null || pendingY === undefined) && performance.now() - t0 > 12) break;
         }
         if (next < blocks.length) { requestAnimationFrame(pump); return; }
         chap.setAttribute('data-ready', '1');
+        if (landed && Math.abs(window.scrollY - landY) < 3) goAnchor(landed);
         if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }
         if (pendingY) { window.scrollTo(0, pendingY); pendingY = null; }
         HL.paintLate(); spy(); checkFonts();

@@ -62,3 +62,5 @@ body.exview .pad{height:calc(60vh - var(--bar-h))!important;height:calc(60dvh - 
 @media (pointer:coarse){.labtabs .btn,.lab .btn{min-height:44px}}
 .revl{padding-left:1.1rem}.revl li{margin-bottom:.9rem;line-height:1.5}
 @media print{.gx,.ptools,.appbar,.drawer,.tabbar,.tabfab,#pinbox,.lablive,.pager,.donebox,.ch-tools{display:none!important}.gap .gapa,.why{display:block!important}.gapq{display:none!important}details:not([open])>*:not(summary){display:block}.layout{display:block!important}}
+
+@media (max-width:640px){.content [id]{scroll-margin-top:calc(var(--bar-h) + 58px)}}   /* a linked line lands below the round button */

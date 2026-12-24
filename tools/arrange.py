@@ -78,6 +78,10 @@ def graduate(page):
       "      Pad.open(padB.getAttribute('data-pad'), padB.getAttribute('data-pad-title') || 'Notes', box ? null : (gotoA ? document.getElementById(gotoA) : null));\n      if (box) GR.exOpen(box);\n")
     r("textContent = solved[id] ? 'Solved' : 'Mark solved';\n      paintDone(); return;", "textContent = solved[id] ? 'Solved' : 'Mark solved';\n      GR.toggled(id); paintDone(); return;")
     r("    function close() { el.classList.remove('open');", "    function close() { document.body.classList.remove('exview'); $('#exq').hidden = true; el.classList.remove('open');")
+    # an address near the end of a page is reached before the rest of the page exists. Go there once more when the page is complete, unless the reader has moved
+    r("          if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;\n", "          if (pendingAnchor && goAnchor(pendingAnchor)) { landed = pendingAnchor; landY = window.scrollY; pendingAnchor = null; }\n")
+    r("      var data = r[0], blocks = data.blocks, next = 0;\n", "      var data = r[0], blocks = data.blocks, next = 0, landed = null, landY = 0;\n")
+    r("        if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }\n        if (pendingY)", "        if (landed && Math.abs(window.scrollY - landY) < 3) goAnchor(landed);\n        if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }\n        if (pendingY)")
     r("  applySettings();\n  paintDone();\n  route();\n", "  GR.toc();\n  applySettings();\n  paintDone();\n  route();\n")
     r("var txt = b.c.map(function (t) { return typeof t === 'string' ? t.replace(/<[^>]+>/g, ' ') : ' ' + t[0] + (t[2] || '') + ' '; }).join('')",
       "var txt = b.c.map(function (t) { return typeof t === 'string' ? t : ' ' + t[0].replace(/</g, '&lt;') + (t[2] || '') + ' '; }).join('').replace(/<details class=\"(sol|ans|rubric|hint)[^>]*>[^]*?<\\/details>/g, ' [solution hidden] ').replace(/<[^>]+>/g, ' ')")
