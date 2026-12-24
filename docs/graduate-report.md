@@ -153,7 +153,7 @@ Reference values of the brief, recomputed: 19/64, 17/64, 3/16 by enumeration (ex
 
 ## 7. What is still open
 
-1. **No second reader.** All proofs were written and read twice by the same author, with numerical tests. The main proofs of G2 to G12 and of the section on Theorem 77.2 had this second reading, the drills and the shorter problems only the numerical tests.
+1. **No second reader.** Nobody except the author has read the new proofs. The author read a second time the main proofs of G2 (compact operators, kernels), a part of G3, the main proofs of G4 to G12 and the section on Theorem 77.2. All other new proofs, the drills and the shorter problems were read once. The numerical programs test many of the results, not every step of a proof.
 2. **Times are estimates.** Hard proofs may take twice as long.
 3. **One source at the level of the abstract** carries a seminar: Bartlett, Long, Lugosi and Tsigler (2020). The seminar says so and asks the reader to open the theorem. The lecture notes of Berkeley and MIT were checked by their tables of contents and titles.
 4. **Quoted, not proved,** and marked so in the text: Donsker's theorem and its entropy condition, Skorokhod's theorem in function spaces, Brenier's theorem, the sharp constant for sparse means, the general theorem on benign overfitting, the training part of Theorem 79.3.
