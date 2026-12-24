@@ -14123,8 +14123,8 @@
 ]
 },
 "sp-ml": {
-"minutes": 401,
-"core": 366,
+"minutes": 458,
+"core": 423,
 "sessions": [
 {
 "min": 69,
@@ -14153,10 +14153,10 @@
 "text": "Read <a class=\"ref\" href=\"#sp-ml-o\">The objects of this module: noise schedule, score, signal-to-noise ratio</a> and <a class=\"ref\" href=\"#sp-ml-diff\">Diffusion models by hand</a>. Practice: <a class=\"ref\" href=\"#sp-ml-diff-dr1\">Drills 71.1</a> to <a class=\"ref\" href=\"#sp-ml-diff-dr8\">71.8</a>. Then <a class=\"ref\" href=\"#sp-ml-p-marg\">Problem 71.1</a>."
 },
 {
-"min": 63,
-"core": 63,
+"min": 66,
+"core": 66,
 "act": [
-13,
+16,
 0,
 40
 ],
@@ -14166,23 +14166,40 @@
 "sp-ml-p-two"
 ],
 "read": [
-"sp-ml-flow"
+"sp-ml-signal"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-ml-gen\">Theorem 71.3</a> (Two ways to generate) from memory. Read <a class=\"ref\" href=\"#sp-ml-flow\">Flow matching and bridges</a>. Solve Problems <a class=\"ref\" href=\"#sp-ml-p-tweedie\">71.2</a> and <a class=\"ref\" href=\"#sp-ml-p-two\">71.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-ml-gen\">Theorem 71.3</a> (Two ways to generate) from memory. Read <a class=\"ref\" href=\"#sp-ml-signal\">One binary signal, from the first average to a generated sample</a>. Solve Problems <a class=\"ref\" href=\"#sp-ml-p-tweedie\">71.2</a> and <a class=\"ref\" href=\"#sp-ml-p-two\">71.3</a>."
 },
 {
-"min": 69,
-"core": 69,
+"min": 61,
+"core": 61,
+"act": [
+13,
+6,
+32
+],
+"hard": [],
+"do": [
+"sp-ml-p-signal",
+"sp-ml-flow-dr1",
+"sp-ml-flow-dr2",
+"sp-ml-flow-dr3"
+],
+"read": [
+"sp-ml-flow"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-ml-dsm\">Theorem 71.2</a> (Denoising score matching) from memory. Read <a class=\"ref\" href=\"#sp-ml-flow\">Flow matching and bridges</a>. Practice: <a class=\"ref\" href=\"#sp-ml-flow-dr1\">Drills 71.9</a> to <a class=\"ref\" href=\"#sp-ml-flow-dr3\">71.11</a>. Then <a class=\"ref\" href=\"#sp-ml-p-signal\">Problem 71.10</a>."
+},
+{
+"min": 62,
+"core": 62,
 "act": [
 10,
-29,
+23,
 20
 ],
 "hard": [],
 "do": [
-"sp-ml-flow-dr1",
-"sp-ml-flow-dr2",
-"sp-ml-flow-dr3",
 "sp-ml-flow-dr4",
 "sp-ml-flow-dr5",
 "sp-ml-flow-dr6",
@@ -14199,7 +14216,7 @@
 "read": [
 "sp-ml-sgldyn"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-ml-fmthm\">Theorem 71.7</a> (The flow transports noise to data) from memory. Read <a class=\"ref\" href=\"#sp-ml-sgldyn\">Langevin sampling with minibatch gradients</a>. Practice: <a class=\"ref\" href=\"#sp-ml-flow-dr1\">Drills 71.9</a> to <a class=\"ref\" href=\"#sp-ml-sgldyn-dr6\">71.22</a>. Then <a class=\"ref\" href=\"#sp-ml-p-fm\">Problem 71.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-ml-fmthm\">Theorem 71.7</a> (The flow transports noise to data) from memory. Read <a class=\"ref\" href=\"#sp-ml-sgldyn\">Langevin sampling with minibatch gradients</a>. Practice: <a class=\"ref\" href=\"#sp-ml-flow-dr4\">Drills 71.12</a> to <a class=\"ref\" href=\"#sp-ml-sgldyn-dr6\">71.22</a>. Then <a class=\"ref\" href=\"#sp-ml-p-fm\">Problem 71.4</a>."
 },
 {
 "min": 67,
@@ -14224,7 +14241,7 @@
 "read": [
 "sp-ml-sgd"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-ml-dsm\">Theorem 71.2</a> (Denoising score matching) from memory. Read <a class=\"ref\" href=\"#sp-ml-sgd\">Stochastic gradient descent as a diffusion</a>. Practice: <a class=\"ref\" href=\"#sp-ml-sgd-dr1\">Drills 71.23</a> to <a class=\"ref\" href=\"#sp-ml-sgd-dr7\">71.29</a>. Then Problems <a class=\"ref\" href=\"#sp-ml-p-ula\">71.5</a> and <a class=\"ref\" href=\"#sp-ml-p-sgd\">71.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-ml-quant\">Proposition 71.A.2</a> (The flow moves quantiles) from memory. Read <a class=\"ref\" href=\"#sp-ml-sgd\">Stochastic gradient descent as a diffusion</a>. Practice: <a class=\"ref\" href=\"#sp-ml-sgd-dr1\">Drills 71.23</a> to <a class=\"ref\" href=\"#sp-ml-sgd-dr7\">71.29</a>. Then Problems <a class=\"ref\" href=\"#sp-ml-p-ula\">71.5</a> and <a class=\"ref\" href=\"#sp-ml-p-sgd\">71.6</a>."
 },
 {
 "min": 62,

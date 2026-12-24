@@ -38,10 +38,20 @@ async def main():
                     if r['sketch'] : fails.append('%s at %d: %d new results without a proof label' % (c['id'], width, r['sketch']))
                     if [s[0] for s in c['secs']] != [i for i in r['h'] if i in [s[0] for s in c['secs']]]: fails.append('%s: section list differs from the page' % c['id'])
                 if errs: fails.append('script errors at %d: %s' % (width, errs[:3]))
-                for a in ('gd-o-epi', 'mp-change-rn', 'kern-o-moore', 'fr-slt-o-ab', 'appF-stoch', 'part-mixed', 'part-found'):
+                for a in ('gd-o-epi', 'mp-change-rn', 'kern-o-moore', 'fr-slt-o-ab', 'appF-stoch', 'appG-ito', 'sp-num-bias', 'sp-exit-feller', 'sp-ml-signal', 'part-mixed', 'part-found'):
                     await page.goto('http://127.0.0.1:%d/?x=%s#%s' % (PORT, a, a), wait_until='load'); await page.wait_for_timeout(1500)
                     v = await page.evaluate("id=>{const e=document.getElementById(id); if(!e) return null; const r=e.getBoundingClientRect(); return [r.top, innerHeight]}", a)
                     if not v or not -60 <= v[0] < v[1]: fails.append('address #%s at %d opens at %s' % (a, width, v))
+                # the planner of Appendix G gives the numbers of its table, for every route and speed, and leaves out finished modules
+                await page.goto('http://127.0.0.1:%d/?x=cal#appG-make' % PORT, wait_until='load'); await page.wait_for_selector('.calapp select', timeout=30000)
+                v = await page.evaluate("""()=>{const h=document.querySelector('.calapp'),S={};h.querySelectorAll('select').forEach(s=>S[s.dataset.c]=s);
+                    const set=(k,x)=>{S[k].value=x;S[k].dispatchEvent(new Event('change',{bubbles:true}))},wk=()=>parseInt(h.querySelector('.calsum').textContent),bad=[];
+                    const rows=[...document.querySelectorAll('#appG-routes')].map(e=>e.closest('section').querySelector('table'))[0].querySelectorAll('tr');
+                    for(let r=0;r<S.r.options.length;r++){const c=[...rows[r+1].children].slice(4).map(e=>e.textContent.match(/\\d+/g).map(Number));set('r',r);
+                      ['3','5','10'].forEach((x,j)=>{set('h',x);['0','1'].forEach((y,i)=>{set('c',y);if(wk()!==c[j][i])bad.push([r,x,y,wk(),c[j][i]])})});set('c','0')}
+                    set('r',0);set('h','5');const n=h.querySelectorAll('.calw').length;h.querySelector('[data-c=more]').click();
+                    return {bad,n,m:h.querySelectorAll('.calw').length,links:h.querySelectorAll('.calw a.ref').length,raw:/\\[\\[|undefined|NaN/.test(h.textContent),o:document.documentElement.scrollWidth-innerWidth}}""")
+                if v['bad'] or v['n'] != 4 or v['m'] != 12 or v['raw'] or v['o'] > 0 or v['links'] < 40: fails.append('planner at %d: %s' % (width, v))
                 await ctx.close()
             await b.close()
     finally:

@@ -37,6 +37,8 @@ for u in units:
     if u['section'] in REPLACED:
         count['replaced on purpose'] = count.get('replaced on purpose', 0) + 1; continue
     u['_raw'] = arrange.relabel(u['_raw'], u['chapter'])          # part numerals follow the new order
+    if '{{mincore}}' in u['_raw']:                                # the corrected duration of the minimal core, computed by tools/studycal.py
+        u['_raw'] = u['_raw'].replace('{{mincore}}', re.search(r'A minimal core, (\d+ sessions: \d+ weeks at 5 hours, \d+ weeks at 10 hours)</td>', chapter('intro')[0]).group(1))
     raw = norm(u['_raw'])
     if raw in chapter(u['chapter'])[0]:
         count['in place, unchanged'] += 1

@@ -172,4 +172,18 @@ bd = lambda b, m: b * sqrt(2 * log(m)) - log(m); nd = lambda c, m: (log(m) + log
 Z = rng.standard_normal((4000, 1000)); lm_ = Z.max(1) - np.log(np.exp(Z).sum(1)); ok('bound holds', 0, max(0, lm_.mean() - bd(1, 1000)), 0)
 q_ = rng.standard_normal((20000, 8)) * 1.3; s2_ = .7 ** 2 * (q_ ** 2).sum(1) / 8; ok('Gaussian query', s2_.mean(), 1.3 ** 2 * .7 ** 2, 2e-2)
 m = 50; s0 = log(m - 1); p0 = sm(np.append(s0, np.zeros(m - 1))); ok('one relevant token', [p0[0], D(p0)], [.5, sqrt(m - 1) / m * s0])
+# ---- Module 71, one binary signal
+al, sg2 = exp(-1), 1 - exp(-2); ok('signal', [al, sg2, tanh(al / sg2), (1 + tanh(al / sg2)) / 2], [.368, .865, .402, .70], 1.3e-3)
+Fm = lambda x, t: .5 * st.norm.cdf((x - exp(-t / 2)) / sqrt(1 - exp(-t))) + .5 * st.norm.cdf((x + exp(-t / 2)) / sqrt(1 - exp(-t)))
+from scipy.optimize import brentq
+ok('quantile', [Fm(1, 2), brentq(lambda x: Fm(x, .01) - Fm(1, 2), .5, 1.5)], [.840, 1.042], 8e-4); ok('early stop', sqrt((1 - exp(-.005)) ** 2 + 1 - exp(-.01)), .0999, 5e-5)
+def sampler(n_, seed):
+    ts = np.exp(np.linspace(log(2), log(.01), n_ + 1)); g_ = np.random.default_rng(seed); y = np.ones(20000); x = 1.
+    s = lambda y, t: (exp(-t / 2) * np.tanh(exp(-t / 2) * y / (1 - exp(-t))) - y) / (1 - exp(-t))
+    for i in range(n_):
+        t = ts[i]; h = t - ts[i + 1]; y = y + (y / 2 + s(y, t)) * h + sqrt(h) * g_.standard_normal(20000); x = x + (x / 2 + s(x, t) / 2) * h
+    return (y < 0).mean(), x
+a_, b_ = sampler(600, 1); ok('two samplers', [a_, b_], [.291, 1.042], 6e-4)
+y0, t0 = .7, .9; dn = lambda y: .5 * st.norm.pdf(y, exp(-t0 / 2), sqrt(1 - exp(-t0))) + .5 * st.norm.pdf(y, -exp(-t0 / 2), sqrt(1 - exp(-t0))); m0 = tanh(exp(-t0 / 2) * y0 / (1 - exp(-t0)))
+ok('score of the signal', (log(dn(y0 + 1e-6)) - log(dn(y0 - 1e-6))) / 2e-6, (exp(-t0 / 2) * m0 - y0) / (1 - exp(-t0)), 1e-6)
 print('%d checks, %s' % (n, 'ALL OK' if not bad else '%d FAILED' % bad)); raise SystemExit(bool(bad))

@@ -115,9 +115,9 @@ def week_html(name, w, items, rev, used, B, Q, lab, need, nxt):
         n2 = Q[k + 1] if k + 1 < len(Q) else None
         out.append('<li><strong>%s. <a class="ref" href="#%s">%s</a>, session %d, %d minutes.</strong> %s <span class="calact">%s. Uses %s. Stop after %s.%s</span></li>' % (
             DAY[day], m, lab[m], i, mn, s['text'], act(s), nd, last_task(s), ' Next: %s, session %d.' % (lab[n2[0]], n2[1]) if n2 else ''))
-    left = B - used
+    used = int(used + 0.5); left = B - used
     out.append('<li><strong>Reviews.</strong> %d minutes in this week: for each session the Memorize list and one exercise again after 1, 3, 7 and 30 days.</li>' % round(rev))
-    out.append('</ul>\n<p>Planned: %d of %d minutes. %s</p>' % (round(used), B, 'Free: %d minutes. Use them for an exercise that did not work.' % round(left) if left >= 0.5 else 'The week is full.' if left > -0.5 else 'The %d minutes above the budget come from a week that ended early.' % round(-left)))
+    out.append('</ul>\n<p>Planned: %d of %d minutes. %s</p>' % (used, B, 'Free: %d minutes. Use them for an exercise that did not work.' % left if left > 0 else 'The week is full.' if left == 0 else 'The %d minutes above the budget come from a week that ended early.' % -left))
     return '\n'.join(out)
 
 
@@ -197,7 +197,7 @@ def page(D, order, plans, chapters, load):
         a, b = at[m]; o.append('<li><strong>%s, %s.</strong> %s</li>' % (A(m), 'week %d' % a if a == b else 'weeks %d to %d' % (a, b), t))
     o.append('</ol>')
     cal = {'rev': REV, 'gaps': GAPS, 'slack': SLACK, 'rates': dict((str(h), {'b': b, 'd': d, 'm': MOST[h]}) for h, (b, d) in RATES.items()), 'day': DAY,
-           'mods': dict((m, {'l': lab[m], 's': short[m], 'n': need[m], 'x': [[s['min'], s['core'], s['act'], re.sub(r'<a class="ref" href="#([^"]+)">(.*?)</a>', r'[[\1|\2]]', s['text']), [re.sub(r'<a class="ref" href="#([^"]+)">(.*?)</a>', r'[[\1|\2]]', y) for y in s['hard']]] for s in plans[m]['sessions']]}) for m in allm),
+           'mods': dict((m, {'l': lab[m], 's': short[m], 'n': need[m], 'x': [[s['min'], s['core'], s['act'], re.sub(r'<a class="ref" href="#([^"]+)">(.*?)</a>', r'[[\1|\2]]', s['text']), [re.sub(r'<a class="ref" href="#([^"]+)">(.*?)</a>', r'[[\1|\2]]', y) for y in s['hard']], re.sub(r'<a class="ref" href="#([^"]+)">(.*?)</a>', r'[[\1|\2]]', last_task(s))] for s in plans[m]['sessions']]}) for m in allm),
            'routes': [[n, ms] for n, ms in R]}
     return '\n'.join(o) + '\n', cal, wk
 

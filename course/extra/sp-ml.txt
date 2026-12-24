@@ -1,0 +1,48 @@
+# sp-ml 71
+items: 71.A
+problems: 9
+before: sp-ml-flow
+=== signal | One binary signal, from the first average to a generated sample
+One small example goes through the whole course: a sign that is hidden in normal noise. Here all its appearances come together, and it shows why two very different sampling methods produce the same law.
+:text
+**Setting.** $X_0=\pm1$ with probability $\tfrac12$ each. The forward process is $dX=-\tfrac12X\,dt+dB$, so $X_t=\alpha_tX_0+\sigma_tZ$ with $\alpha_t=e^{-t/2}$, $\sigma_t^2=1-e^{-t}$ and an independent standard normal $Z$. Time $t$ runs from the data at 0 to the noise at $T$. The density of $X_t$ is $p_t$.
+:prop four | Four names for one function
+For $t\gt0$ let $m_t(y)=\tanh\big(\tfrac{\alpha_ty}{\sigma_t^2}\big)$.
+
+(a) $m_t(y)=\E[X_0\mid X_t=y]$ is the best guess of the sign in squared error, and its error is $1-m_t(y)^2$.
+
+(b) $P(X_0=1\mid X_t=y)=\tfrac12(1+m_t(y))$.
+
+(c) The best guess of the noise is $\E[Z\mid X_t=y]=\tfrac{y-\alpha_tm_t(y)}{\sigma_t}$.
+
+(d) The score is $\partial_y\log p_t(y)=\tfrac{\alpha_tm_t(y)-y}{\sigma_t^2}$, which is $-\tfrac1{\sigma_t}$ times the function in (c).
+:proof
+(b) By Bayes' rule the ratio of the two probabilities is $\exp\big(-\tfrac{(y-\alpha_t)^2}{2\sigma_t^2}+\tfrac{(y+\alpha_t)^2}{2\sigma_t^2}\big)=e^{2\alpha_ty/\sigma_t^2}$. With $u=\tfrac{\alpha_ty}{\sigma_t^2}$ the probability of $+1$ is $\tfrac{e^u}{e^u+e^{-u}}=\tfrac12(1+\tanh u)$. (a) The conditional mean is $P(+1)-P(-1)=\tanh u$. It is the best guess by [[mp-cond-best]], and the error is the conditional variance $\E X_0^2-m^2$. (c) Solve $X_t=\alpha_tX_0+\sigma_tZ$ for $Z$ and take the conditional mean. (d) $p_t$ is the average of two normal densities, and $p_t'(y)=\tfrac1{2\sigma_t^2}\big[(\alpha_t-y)\varphi_++(-\alpha_t-y)\varphi_-\big]$. Divide by $p_t=\tfrac12(\varphi_++\varphi_-)$: the weights are the probabilities in (b).
+:text
+**Where they were used.** (a) is [[mp-cond-sign]] and [[st-gauss-p-twopoint]], (c) is [[dl-gen-p-dsm]], and (d) is [[sp-ml-twopt]]. A network that is trained to predict the sign, the noise or the score learns the same function in three forms.
+:prop quant | The flow moves quantiles
+In one dimension let $v(x,t)$ be the velocity of the probability flow and $F_t$ the distribution function of $p_t$. Along every solution $x_t$ of $\dot x=v(x,t)$ the value $F_t(x_t)$ is constant.
+:proof
+Integrate the continuity equation $\partial_tp=-\partial_x(pv)$ up to $x$: $\partial_tF_t(x)=-p_t(x)v(x,t)$. So $\tfrac d{dt}F_t(x_t)=-p_tv+p_t\dot x_t=0$.
+:ex paths | Same start, different ends
+Let $T=2$ and start both samplers at $y=1$. Here $\alpha_T=0.368$, $\sigma_T^2=0.865$ and $m_T(1)=\tanh(0.425)=0.402$.
+
+- *Reversed stochastic equation.* The reversed process has the law of the forward process read backward. So from $y=1$ it ends at $+1$ with probability $\tfrac12(1+0.402)=0.70$ and at $-1$ with probability $0.30$.
+- *Probability flow.* By symmetry $F_t(0)=\tfrac12$ for all $t$. So a path that starts at a positive point stays positive, by [[.quant]], and ends at $+1$ always.
+
+For a start drawn from $p_T$ both methods end at $\pm1$ with probability $\tfrac12$ each. The one-time laws agree at every time. The joint laws of start and end do not. A statement about samples cannot tell the two methods apart, a statement about paths can.
+:text
+**Stop before zero.** At $t=0$ the data law sits on two points. It has no density and no score, and for $t\to0$ the function in (d) grows like $\tfrac1{\sigma_t}$. So a program stops at some $\delta\gt0$. Its output then has the law $p_\delta$, not the data law. The distance is small and known: $W_2(p_\delta,p_0)\le\big(\E|X_\delta-X_0|^2\big)^{1/2}=\big((1-\alpha_\delta)^2+\sigma_\delta^2\big)^{1/2}$, which is $0.0999$ for $\delta=0.01$. This error belongs to the choice of $\delta$, not to the solver.
+:check You start both samplers at $y=0$. Where do they end?
+:answer The stochastic sampler ends at $+1$ or $-1$ with probability $\tfrac12$ each. The flow stays at 0 by symmetry, an end point that the data law does not contain. This start has probability 0, so there is no contradiction.
+:problem p-signal | Two samplers in one program | 2
+Simulate both samplers for $T=2$ from the start $y=1$ down to $\delta=0.01$, with 600 steps whose times form a geometric sequence. (a) Write the program. (b) Which fraction of 20000 stochastic paths should end below 0? (c) Where should the flow end? Compute it with [[.quant]]. (d) Compare with the output of the program, with the statistical uncertainty.
+:hint For (c), $F_\delta(x)\approx\tfrac12+\tfrac12\Phi\big(\tfrac{x-\alpha_\delta}{\sigma_\delta}\big)$ for $x$ near 1.
+:sol
+(a) Times `t = exp(linspace(log 2, log 0.01, 601))`, step $h=t_i-t_{i+1}$, score $s$ from [[.four]](d). Stochastic: $y\leftarrow y+(\tfrac12y+s)h+\sqrt h\,\xi$. Flow: $x\leftarrow x+(\tfrac12x+\tfrac12s)h$.
+
+(b) $\tfrac12(1-0.402)=0.299$ for $\delta\to0$. At $\delta=0.01$ the sign of $X_\delta$ agrees with that of $X_0$ up to a negligible probability.
+
+(c) $F_2(1)=\tfrac12\Phi\big(\tfrac{1-0.368}{0.930}\big)+\tfrac12\Phi\big(\tfrac{1+0.368}{0.930}\big)=0.840$. So $\Phi\big(\tfrac{x-0.995}{0.0998}\big)=0.681$ and $x=0.995+0.0998\cdot0.470=1.042$.
+
+(d) With `numpy.random.default_rng(1)` the program gives the fraction $0.291$ and the end point $1.042$. The standard error of the fraction is $\sqrt{0.3\cdot0.7/20000}=0.0032$. The deviation of $0.008$ is $2.4$ standard errors, a little more than chance alone suggests. The Euler steps have a bias of their own, and it becomes smaller with more steps.

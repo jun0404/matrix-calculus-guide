@@ -42,14 +42,14 @@
           var W = weeks(J, Q.map(function (q) { return q.t; }), h, core), tot = Q.reduce(function (a, q) { return a + q.t; }, 0);
           $('.calsum', host).innerHTML = Q.length ? '<strong>' + W.length + ' week' + (W.length === 1 ? '' : 's') + '</strong> at ' + h + ' hours: ' + Q.length + ' sessions, ' + Math.round(tot / 60) + ' hours, reviews not included.' : 'All modules of this route are marked as done.';
           body.innerHTML = W.slice(0, shown).map(function (w, n) {
-            var left = Math.round(J.rates[h].b - w.used);
+            var used = Math.round(w.used), left = J.rates[h].b - used;
             return '<div class="calw"><h4>Week ' + (n + 1) + '</h4><ul class="plan">' + w.items.map(function (it) {
               var q = Q[it[0]], M = J.mods[q.m], nx = Q[it[0] + 1], a = q.x[2], use = M.n.map(function (y) { return '<a class="ref" href="#' + y + '">' + J.mods[y].l + '</a>' + (mods.indexOf(y) < 0 && !done[y] ? ' (look up when needed)' : ''); }).join(', ');
               return '<li><strong>' + J.day[it[1]] + '. <a href="#' + q.m + '">' + M.l + '</a> ' + M.s + ', session ' + q.i + ' of ' + M.x.length + ', ' + q.t + ' minutes.</strong> ' + links(q.x[3]) +
                 (core && q.x[4].length ? ' Leave out ' + links(q.x[4].join(', ')) + '.' : '') +
                 '<span class="calact">' + (core ? '' : [[a[0], ' minutes of reading, examples and proofs'], [a[1], ' of drills'], [a[2], ' of problems'], [q.x[0] - a[0] - a[1] - a[2], ' of recall and correction']].filter(function (y) { return y[0] > 0; }).map(function (y) { return y[0] + y[1]; }).join(', ') + '. ') +
-                (use ? 'Uses ' + use + '. ' : '') + (nx ? 'Next: ' + J.mods[nx.m].l + ', session ' + nx.i + '.' : 'This is the last session of the route.') + '</span></li>';
-            }).join('') + '<li><strong>Reviews.</strong> ' + Math.round(w.rev) + ' minutes.</li></ul><p>Planned: ' + Math.round(w.used) + ' of ' + J.rates[h].b + ' minutes.' + (left > 0 ? ' Free: ' + left + ' minutes.' : '') + '</p></div>';
+                (use ? 'Uses ' + use + '. ' : '') + (!core && q.x[5] ? 'Stop after ' + links(q.x[5]) + '. ' : '') + (nx ? 'Next: ' + J.mods[nx.m].l + ', session ' + nx.i + '.' : 'This is the last session of the route.') + '</span></li>';
+            }).join('') + '<li><strong>Reviews.</strong> ' + Math.round(w.rev) + ' minutes.</li></ul><p>Planned: ' + used + ' of ' + J.rates[h].b + ' minutes.' + (left > 0 ? ' Free: ' + left + ' minutes.' : left < 0 ? ' The ' + (-left) + ' minutes above the budget come from a week that ended early.' : '') + '</p></div>';
           }).join('');
           more.hidden = shown >= W.length;
           if (window.katex) $$('a', body).forEach(function (x) { if (x.innerHTML.indexOf('\\(') >= 0) x.innerHTML = inlineMath(x.innerHTML); });

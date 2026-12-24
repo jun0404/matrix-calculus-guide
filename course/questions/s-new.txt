@@ -75,3 +75,7 @@ A string is shaken by noise with $K$ frequencies of equal strength. If $K$ grows
 === dl-attn-length
 Every token of a prompt is repeated once, so the prompt is twice as long. The largest attention weight falls to one half. What happens to the output of the head?
 :a Nothing. Each value now appears twice with half the weight, and the weighted average is the same. The weights became smaller only because there are more of them. Their ratios, and the spread of their logarithms per token, have not changed.
+# sp-ml
+=== sp-ml-signal
+Two samplers start at the same point $y=1$ and use the same score. One adds noise in every step, the other does not. Both generate the data law with values $\pm1$. Does the first one always end at $+1$ too?
+:a No. For the numbers of this section it ends at $-1$ in 30 percent of the runs, the other one never. Both are correct: started from the right noise law, each gives $+1$ and $-1$ with probability $\tfrac12$. The laws at each time agree, the paths do not.
