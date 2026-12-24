@@ -1753,6 +1753,297 @@
 }
 ]
 },
+"sp-chain": {
+"minutes": 341,
+"core": 341,
+"sessions": [
+{
+"min": 65,
+"do": [
+"sp-chain-d1",
+"sp-chain-d2",
+"sp-chain-d3",
+"sp-chain-d4",
+"sp-chain-p3"
+],
+"read": [
+"sp-chain-s1"
+],
+"text": "Read <a class=\"ref\" href=\"#sp-chain-s1\">How long until it happens?</a>. Practice: <a class=\"ref\" href=\"#sp-chain-d1\">Drills S2.1</a> to <a class=\"ref\" href=\"#sp-chain-d4\">S2.4</a>. Then <a class=\"ref\" href=\"#sp-chain-p3\">Problem S2.3</a>."
+},
+{
+"min": 68,
+"do": [
+"sp-chain-p7",
+"sp-chain-d5",
+"sp-chain-d6",
+"sp-chain-d7",
+"sp-chain-d8"
+],
+"read": [
+"sp-chain-s2"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-chain-fund\">Theorem S2.4</a> (The fundamental matrix) from memory. Read <a class=\"ref\" href=\"#sp-chain-s2\">Returning, and the period</a>. Practice: <a class=\"ref\" href=\"#sp-chain-d5\">Drills S2.5</a> to <a class=\"ref\" href=\"#sp-chain-d8\">S2.8</a>. Then <a class=\"ref\" href=\"#sp-chain-p7\">Problem S2.7</a>."
+},
+{
+"min": 73,
+"do": [
+"sp-chain-p1",
+"sp-chain-p2",
+"sp-chain-d9",
+"sp-chain-d10",
+"sp-chain-d11",
+"sp-chain-d12"
+],
+"read": [
+"sp-chain-s3"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-chain-kac\">Theorem S2.10</a> (Mean return time) from memory. Read <a class=\"ref\" href=\"#sp-chain-s3\">Branching: survival and extinction</a>. Practice: <a class=\"ref\" href=\"#sp-chain-d9\">Drills S2.9</a> to <a class=\"ref\" href=\"#sp-chain-d12\">S2.12</a>. Then Problems <a class=\"ref\" href=\"#sp-chain-p1\">S2.1</a> and <a class=\"ref\" href=\"#sp-chain-p2\">S2.2</a>."
+},
+{
+"min": 70,
+"do": [
+"sp-chain-p4",
+"sp-chain-p5"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-chain-growth\">Theorem S2.15</a> (How a surviving population grows) from memory. Solve Problems <a class=\"ref\" href=\"#sp-chain-p4\">S2.4</a> and <a class=\"ref\" href=\"#sp-chain-p5\">S2.5</a>."
+},
+{
+"min": 65,
+"do": [
+"sp-chain-d13",
+"sp-chain-d14",
+"sp-chain-d15",
+"sp-chain-d16",
+"sp-chain-p6"
+],
+"read": [
+"sp-chain-s4"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-chain-ext\">Theorem S2.14</a> (Extinction) from memory. Read <a class=\"ref\" href=\"#sp-chain-s4\">Waiting times, counts and compensation</a>. Practice: <a class=\"ref\" href=\"#sp-chain-d13\">Drills S2.13</a> to <a class=\"ref\" href=\"#sp-chain-d16\">S2.16</a>. Then <a class=\"ref\" href=\"#sp-chain-p6\">Problem S2.6</a>."
+}
+]
+},
+"sp-exit": {
+"minutes": 357,
+"core": 302,
+"sessions": [
+{
+"min": 72,
+"do": [
+"sp-exit-d1",
+"sp-exit-d2",
+"sp-exit-d3",
+"sp-exit-d4",
+"sp-exit-p1"
+],
+"read": [
+"sp-exit-s1",
+"sp-exit-s2"
+],
+"text": "Read <a class=\"ref\" href=\"#sp-exit-s1\">How long does it stay inside?</a> and <a class=\"ref\" href=\"#sp-exit-s2\">Which side first, and escape from a well</a>. Practice: <a class=\"ref\" href=\"#sp-exit-d1\">Drills S8.1</a> to <a class=\"ref\" href=\"#sp-exit-d4\">S8.4</a>. Then <a class=\"ref\" href=\"#sp-exit-p1\">Problem S8.1</a>."
+},
+{
+"min": 70,
+"do": [
+"sp-exit-d5",
+"sp-exit-d6",
+"sp-exit-d7",
+"sp-exit-d8",
+"sp-exit-p3"
+],
+"read": [
+"sp-exit-s3"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-exit-well\">Theorem S8.7</a> (Mean time to climb out) from memory. Read <a class=\"ref\" href=\"#sp-exit-s3\">Absorbed or reflected: the density with a boundary</a>. Practice: <a class=\"ref\" href=\"#sp-exit-d5\">Drills S8.5</a> to <a class=\"ref\" href=\"#sp-exit-d8\">S8.8</a>. Then <a class=\"ref\" href=\"#sp-exit-p3\">Problem S8.3</a>."
+},
+{
+"min": 74,
+"do": [
+"sp-exit-d9",
+"sp-exit-d10",
+"sp-exit-d11",
+"sp-exit-d12",
+"sp-exit-p6",
+"sp-exit-d13",
+"sp-exit-d14",
+"sp-exit-d15",
+"sp-exit-d16"
+],
+"read": [
+"sp-exit-s4"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-exit-interval\">Theorem S8.11</a> (Survival in an interval) from memory. Read <a class=\"ref\" href=\"#sp-exit-s4\">A square-root diffusion and the boundary at zero</a>. Practice: <a class=\"ref\" href=\"#sp-exit-d9\">Drills S8.9</a> to <a class=\"ref\" href=\"#sp-exit-d16\">S8.16</a>. Then <a class=\"ref\" href=\"#sp-exit-p6\">Problem S8.6</a>."
+},
+{
+"min": 66,
+"do": [
+"sp-exit-p4",
+"sp-exit-p5"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-exit-yw\">Theorem S8.14</a> (Uniqueness with a square root) from memory. Solve Problems <a class=\"ref\" href=\"#sp-exit-p4\">S8.4</a> and <a class=\"ref\" href=\"#sp-exit-p5\">S8.5</a>."
+},
+{
+"min": 75,
+"do": [
+"sp-exit-p2",
+"sp-exit-p7"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-exit-feller\">Theorem S8.13</a> (Does it reach zero?) from memory. Solve Problems <a class=\"ref\" href=\"#sp-exit-p2\">S8.2</a> and <a class=\"ref\" href=\"#sp-exit-p7\">S8.7</a>."
+}
+]
+},
+"sp-mart": {
+"minutes": 358,
+"core": 358,
+"sessions": [
+{
+"min": 74,
+"do": [
+"sp-mart-d1",
+"sp-mart-d2",
+"sp-mart-d3",
+"sp-mart-d4",
+"sp-mart-d5",
+"sp-mart-p1"
+],
+"read": [
+"sp-mart-s1",
+"sp-mart-s2"
+],
+"text": "Read <a class=\"ref\" href=\"#sp-mart-s1\">Information and fair games</a> and <a class=\"ref\" href=\"#sp-mart-s2\">Stopping</a> up to <a class=\"ref\" href=\"#sp-mart-ost\">Theorem S1.8</a>. Practice: <a class=\"ref\" href=\"#sp-mart-d1\">Drills S1.1</a> to <a class=\"ref\" href=\"#sp-mart-d5\">S1.5</a>. Then <a class=\"ref\" href=\"#sp-mart-p1\">Problem S1.1</a>."
+},
+{
+"min": 75,
+"do": [
+"sp-mart-d6",
+"sp-mart-d7",
+"sp-mart-d8",
+"sp-mart-d9",
+"sp-mart-d10",
+"sp-mart-p2",
+"sp-mart-p3"
+],
+"read": [
+"sp-mart-s2"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-mart-ost\">Theorem S1.8</a> (Optional stopping) from memory. Read <a class=\"ref\" href=\"#sp-mart-s2\">Stopping</a> from <a class=\"ref\" href=\"#sp-mart-ruin\">Theorem S1.9</a> on. Practice: <a class=\"ref\" href=\"#sp-mart-d6\">Drills S1.6</a> to <a class=\"ref\" href=\"#sp-mart-d10\">S1.10</a>. Then Problems <a class=\"ref\" href=\"#sp-mart-p2\">S1.2</a> and <a class=\"ref\" href=\"#sp-mart-p3\">S1.3</a>."
+},
+{
+"min": 74,
+"do": [
+"sp-mart-p4",
+"sp-mart-d11",
+"sp-mart-d12",
+"sp-mart-d13",
+"sp-mart-d14",
+"sp-mart-d15"
+],
+"read": [
+"sp-mart-s3"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-mart-ruin\">Theorem S1.9</a> (Leaving an interval) from memory. Read <a class=\"ref\" href=\"#sp-mart-s3\">Maxima and convergence</a>. Practice: <a class=\"ref\" href=\"#sp-mart-d11\">Drills S1.11</a> to <a class=\"ref\" href=\"#sp-mart-d15\">S1.15</a>. Then <a class=\"ref\" href=\"#sp-mart-p4\">Problem S1.4</a>."
+},
+{
+"min": 70,
+"do": [
+"sp-mart-p5",
+"sp-mart-p7"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-mart-l2\">Theorem S1.15</a> (Bounded variance gives convergence in mean square) from memory. Solve Problems <a class=\"ref\" href=\"#sp-mart-p5\">S1.5</a> and <a class=\"ref\" href=\"#sp-mart-p7\">S1.7</a>."
+},
+{
+"min": 65,
+"do": [
+"sp-mart-d16",
+"sp-mart-d17",
+"sp-mart-d18",
+"sp-mart-d19",
+"sp-mart-p6"
+],
+"read": [
+"sp-mart-s4"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-mart-conv\">Theorem S1.14</a> (Convergence of supermartingales) from memory. Read <a class=\"ref\" href=\"#sp-mart-s4\">Three uses in statistics and learning</a>. Practice: <a class=\"ref\" href=\"#sp-mart-d16\">Drills S1.16</a> to <a class=\"ref\" href=\"#sp-mart-d19\">S1.19</a>. Then <a class=\"ref\" href=\"#sp-mart-p6\">Problem S1.6</a>."
+}
+]
+},
+"sp-num": {
+"minutes": 340,
+"core": 340,
+"sessions": [
+{
+"min": 70,
+"do": [
+"sp-num-d1",
+"sp-num-d2",
+"sp-num-d3",
+"sp-num-d4",
+"sp-num-p6"
+],
+"read": [
+"sp-num-s1"
+],
+"text": "Read <a class=\"ref\" href=\"#sp-num-s1\">One step after the other</a>. Practice: <a class=\"ref\" href=\"#sp-num-d1\">Drills S7.1</a> to <a class=\"ref\" href=\"#sp-num-d4\">S7.4</a>. Then <a class=\"ref\" href=\"#sp-num-p6\">Problem S7.6</a>."
+},
+{
+"min": 65,
+"do": [
+"sp-num-d5",
+"sp-num-d6",
+"sp-num-d7",
+"sp-num-d8",
+"sp-num-p7"
+],
+"read": [
+"sp-num-s2"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-num-add\">Theorem S7.4</a> (Path error for a linear equation with constant noise) from memory. Read <a class=\"ref\" href=\"#sp-num-s2\">The same path on two grids</a>. Practice: <a class=\"ref\" href=\"#sp-num-d5\">Drills S7.5</a> to <a class=\"ref\" href=\"#sp-num-d8\">S7.8</a>. Then <a class=\"ref\" href=\"#sp-num-p7\">Problem S7.7</a>."
+},
+{
+"min": 66,
+"do": [
+"sp-num-d9",
+"sp-num-d10",
+"sp-num-d11",
+"sp-num-d12",
+"sp-num-p3"
+],
+"read": [
+"sp-num-s3"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-num-gbm\">Theorem S7.6</a> (The exact path error for geometric Brownian motion) from memory. Read <a class=\"ref\" href=\"#sp-num-s3\">Paths or averages, and what accuracy costs</a>. Practice: <a class=\"ref\" href=\"#sp-num-d9\">Drills S7.9</a> to <a class=\"ref\" href=\"#sp-num-d12\">S7.12</a>. Then <a class=\"ref\" href=\"#sp-num-p3\">Problem S7.3</a>."
+},
+{
+"min": 69,
+"do": [
+"sp-num-p2",
+"sp-num-d13",
+"sp-num-d14",
+"sp-num-d15",
+"sp-num-d16",
+"sp-num-p1"
+],
+"read": [
+"sp-num-s4"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-num-mlmc\">Theorem S7.13</a> (Multilevel simulation) from memory. Read <a class=\"ref\" href=\"#sp-num-s4\">Long times: a stable scheme with the wrong target</a>. Practice: <a class=\"ref\" href=\"#sp-num-d13\">Drills S7.13</a> to <a class=\"ref\" href=\"#sp-num-d16\">S7.16</a>. Then Problems <a class=\"ref\" href=\"#sp-num-p2\">S7.2</a> and <a class=\"ref\" href=\"#sp-num-p1\">S7.1</a>."
+},
+{
+"min": 70,
+"do": [
+"sp-num-p4",
+"sp-num-p5"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-num-bias\">Theorem S7.14</a> (The stationary law of the scheme) from memory. Solve Problems <a class=\"ref\" href=\"#sp-num-p4\">S7.4</a> and <a class=\"ref\" href=\"#sp-num-p5\">S7.5</a>."
+}
+]
+},
 "m0": {
 "minutes": 750,
 "core": 748,
@@ -2837,8 +3128,8 @@
 ]
 },
 "dl-attn": {
-"minutes": 336,
-"core": 337,
+"minutes": 417,
+"core": 417,
 "sessions": [
 {
 "min": 73,
@@ -2850,59 +3141,60 @@
 "dl-attn-def-dr5",
 "dl-attn-def-dr6",
 "dl-attn-def-dr7",
-"dl-attn-p-scale"
+"dl-attn-p-hand",
+"dl-attn-back-dr1",
+"dl-attn-back-dr2"
 ],
 "read": [
 "dl-attn-o",
-"dl-attn-def"
-],
-"text": "Read <a class=\"ref\" href=\"#dl-attn-o\">The objects of this module: token matrices, softmax, averaging matrices</a> and <a class=\"ref\" href=\"#dl-attn-def\">Attention in matrix form</a>. Practice: <a class=\"ref\" href=\"#dl-attn-def-dr1\">Drills 50.1</a> to <a class=\"ref\" href=\"#dl-attn-def-dr7\">50.7</a>. Then <a class=\"ref\" href=\"#dl-attn-p-scale\">Problem 50.3</a>."
-},
-{
-"min": 64,
-"do": [
-"dl-attn-p-hand",
-"dl-attn-p-pool",
-"dl-attn-back-dr1",
-"dl-attn-back-dr2",
-"dl-attn-back-dr3"
-],
-"read": [
+"dl-attn-def",
 "dl-attn-back"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-perm\">Theorem 50.3</a> (Unmasked self-attention is permutation equivariant without positional information) from memory. Read <a class=\"ref\" href=\"#dl-attn-back\">The backward pass</a>. Practice: <a class=\"ref\" href=\"#dl-attn-back-dr1\">Drills 50.8</a> to <a class=\"ref\" href=\"#dl-attn-back-dr3\">50.10</a>. Then Problems <a class=\"ref\" href=\"#dl-attn-p-hand\">50.1</a> and <a class=\"ref\" href=\"#dl-attn-p-pool\">50.5</a>."
+"text": "Read <a class=\"ref\" href=\"#dl-attn-o\">The objects of this module: token matrices, softmax, averaging matrices</a>, <a class=\"ref\" href=\"#dl-attn-def\">Attention in matrix form</a> and <a class=\"ref\" href=\"#dl-attn-back\">The backward pass</a>. Practice: <a class=\"ref\" href=\"#dl-attn-def-dr1\">Drills 50.1</a> to <a class=\"ref\" href=\"#dl-attn-back-dr2\">50.9</a>. Then <a class=\"ref\" href=\"#dl-attn-p-hand\">Problem 50.1</a>."
 },
 {
-"min": 65,
+"min": 71,
 "do": [
+"dl-attn-back-dr3",
 "dl-attn-back-dr4",
 "dl-attn-back-dr5",
 "dl-attn-back-dr6",
 "dl-attn-back-dr7",
+"dl-attn-p-pool",
 "dl-attn-lip-dr1",
 "dl-attn-lip-dr2",
 "dl-attn-lip-dr3",
 "dl-attn-lip-dr4",
 "dl-attn-lip-dr5",
 "dl-attn-lip-dr6",
-"dl-attn-lip-dr7",
-"dl-attn-p-jac"
+"dl-attn-lip-dr7"
 ],
 "read": [
 "dl-attn-lip"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-back\">Theorem 50.4</a> (Differential and adjoints of attention) from memory. Read <a class=\"ref\" href=\"#dl-attn-lip\">No global Lipschitz constant</a>. Practice: <a class=\"ref\" href=\"#dl-attn-back-dr4\">Drills 50.11</a> to <a class=\"ref\" href=\"#dl-attn-lip-dr7\">50.21</a>. Then <a class=\"ref\" href=\"#dl-attn-p-jac\">Problem 50.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-back\">Theorem 50.4</a> (Differential and adjoints of attention) from memory. Read <a class=\"ref\" href=\"#dl-attn-lip\">No global Lipschitz constant</a>. Practice: <a class=\"ref\" href=\"#dl-attn-back-dr3\">Drills 50.10</a> to <a class=\"ref\" href=\"#dl-attn-lip-dr7\">50.21</a>. Then <a class=\"ref\" href=\"#dl-attn-p-pool\">Problem 50.5</a>."
 },
 {
 "min": 66,
 "do": [
+"dl-attn-p-jac",
 "dl-attn-paths-dr1",
 "dl-attn-paths-dr2",
 "dl-attn-paths-dr3",
 "dl-attn-paths-dr4",
 "dl-attn-paths-dr5",
 "dl-attn-paths-dr6",
-"dl-attn-paths-dr7",
+"dl-attn-paths-dr7"
+],
+"read": [
+"dl-attn-paths",
+"dl-attn-lora"
+],
+"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-lip\">Theorem 50.5</a> (The Jacobian of attention grows quadratically) from memory. Read <a class=\"ref\" href=\"#dl-attn-paths\">Paths through a residual stack</a> and <a class=\"ref\" href=\"#dl-attn-lora\">Low-rank adaptation</a>. Practice: <a class=\"ref\" href=\"#dl-attn-paths-dr1\">Drills 50.22</a> to <a class=\"ref\" href=\"#dl-attn-paths-dr7\">50.28</a>. Then <a class=\"ref\" href=\"#dl-attn-p-jac\">Problem 50.4</a>."
+},
+{
+"min": 73,
+"do": [
 "dl-attn-lora-dr1",
 "dl-attn-lora-dr2",
 "dl-attn-lora-dr3",
@@ -2910,13 +3202,22 @@
 "dl-attn-lora-dr5",
 "dl-attn-lora-dr6",
 "dl-attn-lora-dr7",
-"dl-attn-p-count"
+"dl-attn-p-count",
+"dl-attn-p-mix"
 ],
 "read": [
-"dl-attn-paths",
-"dl-attn-lora"
+"dl-attn-length"
 ],
-"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-lip\">Theorem 50.5</a> (The Jacobian of attention grows quadratically) from memory. Read <a class=\"ref\" href=\"#dl-attn-paths\">Paths through a residual stack</a> and <a class=\"ref\" href=\"#dl-attn-lora\">Low-rank adaptation</a>. Practice: <a class=\"ref\" href=\"#dl-attn-paths-dr1\">Drills 50.22</a> to <a class=\"ref\" href=\"#dl-attn-lora-dr7\">50.35</a>. Then <a class=\"ref\" href=\"#dl-attn-p-count\">Problem 50.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-attn-thm-perm\">Theorem 50.3</a> (Unmasked self-attention is permutation equivariant without positional information) from memory. Read <a class=\"ref\" href=\"#dl-attn-length\">Long contexts: the weights shrink, the differences do not</a>. Practice: <a class=\"ref\" href=\"#dl-attn-lora-dr1\">Drills 50.29</a> to <a class=\"ref\" href=\"#dl-attn-lora-dr7\">50.35</a>. Then Problems <a class=\"ref\" href=\"#dl-attn-p-count\">50.2</a> and <a class=\"ref\" href=\"#dl-attn-p-mix\">50.9</a>."
+},
+{
+"min": 66,
+"do": [
+"dl-attn-p-query",
+"dl-attn-p-scale"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#dl-attn-need\">Theorem 50.A.4</a> (Scaling that a sharp weight requires) from memory. Solve Problems <a class=\"ref\" href=\"#dl-attn-p-query\">50.10</a> and <a class=\"ref\" href=\"#dl-attn-p-scale\">50.3</a>."
 },
 {
 "min": 68,
@@ -2926,7 +3227,7 @@
 "dl-attn-c3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#dl-attn-prop-lora\">Proposition 50.7</a> (Gradients and reach of a low-rank update) from memory. Solve Problems <a class=\"ref\" href=\"#dl-attn-c1\">50.6</a>, <a class=\"ref\" href=\"#dl-attn-c2\">50.7</a> and <a class=\"ref\" href=\"#dl-attn-c3\">50.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#dl-attn-scale\">Proposition 50.A.2</a> (Temperature, shifts and copies) from memory. Solve Problems <a class=\"ref\" href=\"#dl-attn-c1\">50.6</a>, <a class=\"ref\" href=\"#dl-attn-c2\">50.7</a> and <a class=\"ref\" href=\"#dl-attn-c3\">50.8</a>."
 }
 ]
 },
@@ -8973,8 +9274,8 @@
 ]
 },
 "sp-anal": {
-"minutes": 600,
-"core": 517,
+"minutes": 718,
+"core": 633,
 "sessions": [
 {
 "min": 67,
@@ -9062,33 +9363,42 @@
 "text": "Recall <a class=\"ref\" href=\"#sp-anal-kolm\">Theorem 67.5</a> (Backward and forward equations) from memory. Read <a class=\"ref\" href=\"#sp-anal-girsanov\">Girsanov's theorem and the divergence between path laws</a>. Practice: <a class=\"ref\" href=\"#sp-anal-girsanov-dr1\">Drills 67.25</a> to <a class=\"ref\" href=\"#sp-anal-girsanov-dr8\">67.32</a>. Then <a class=\"ref\" href=\"#sp-anal-bk-p3\">Problem 67.13</a>."
 },
 {
-"min": 71,
+"min": 61,
 "do": [
-"sp-anal-p-kl",
-"sp-anal-reversal-dr1",
-"sp-anal-reversal-dr2",
-"sp-anal-reversal-dr3",
-"sp-anal-reversal-dr4",
-"sp-anal-reversal-dr5"
+"sp-anal-p-kl"
 ],
 "read": [
 "sp-anal-reversal"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-anal-klpath\">Theorem 67.13</a> (Divergence between two diffusions) from memory. Read <a class=\"ref\" href=\"#sp-anal-reversal\">Time reversal, the probability flow and bridges</a>. Practice: <a class=\"ref\" href=\"#sp-anal-reversal-dr1\">Drills 67.33</a> to <a class=\"ref\" href=\"#sp-anal-reversal-dr5\">67.37</a>. Then <a class=\"ref\" href=\"#sp-anal-p-kl\">Problem 67.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-anal-klpath\">Theorem 67.13</a> (Divergence between two diffusions) from memory. Read <a class=\"ref\" href=\"#sp-anal-reversal\">Time reversal, the probability flow and bridges</a>. Solve <a class=\"ref\" href=\"#sp-anal-p-kl\">Problem 67.5</a>."
 },
 {
-"min": 71,
+"min": 67,
 "do": [
+"sp-anal-reversal-dr1",
+"sp-anal-reversal-dr2",
+"sp-anal-reversal-dr3",
+"sp-anal-reversal-dr4",
+"sp-anal-reversal-dr5",
 "sp-anal-reversal-dr6",
 "sp-anal-reversal-dr7",
 "sp-anal-reversal-dr8",
 "sp-anal-p-rev",
 "sp-anal-p-pf"
 ],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#sp-anal-bridge\">Theorem 67.18</a> (Conditioning on the endpoint: the Brownian bridge) from memory. Practice: <a class=\"ref\" href=\"#sp-anal-reversal-dr1\">Drills 67.33</a> to <a class=\"ref\" href=\"#sp-anal-reversal-dr8\">67.40</a>. Then Problems <a class=\"ref\" href=\"#sp-anal-p-rev\">67.6</a> and <a class=\"ref\" href=\"#sp-anal-p-pf\">67.7</a>."
+},
+{
+"min": 70,
+"do": [
+"sp-anal-p-staterev"
+],
 "read": [
+"sp-anal-state",
 "sp-anal-mall"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-anal-bridge\">Theorem 67.18</a> (Conditioning on the endpoint: the Brownian bridge) from memory. Read <a class=\"ref\" href=\"#sp-anal-mall\">A first look at Malliavin calculus</a>. Practice: <a class=\"ref\" href=\"#sp-anal-reversal-dr6\">Drills 67.38</a> to <a class=\"ref\" href=\"#sp-anal-reversal-dr8\">67.40</a>. Then Problems <a class=\"ref\" href=\"#sp-anal-p-rev\">67.6</a> and <a class=\"ref\" href=\"#sp-anal-p-pf\">67.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-anal-pf\">Theorem 67.16</a> (The probability flow equation) from memory. Read <a class=\"ref\" href=\"#sp-anal-state\">Time reversal when the noise depends on the position</a> and <a class=\"ref\" href=\"#sp-anal-mall\">A first look at Malliavin calculus</a>. Solve <a class=\"ref\" href=\"#sp-anal-p-staterev\">Problem 67.14</a>."
 },
 {
 "min": 62,
@@ -9107,13 +9417,23 @@
 "text": "Recall <a class=\"ref\" href=\"#sp-anal-ibp\">Theorem 67.21</a> (Integration by parts and the Clark-Ocone formula) from memory. Practice: <a class=\"ref\" href=\"#sp-anal-mall-dr1\">Drills 67.41</a> to <a class=\"ref\" href=\"#sp-anal-mall-dr8\">67.48</a>. Then <a class=\"ref\" href=\"#sp-anal-p-mall\">Problem 67.8</a>."
 },
 {
+"min": 62,
+"do": [
+"sp-anal-p-ou"
+],
+"read": [
+"sp-anal-sens"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-anal-staterev\">Theorem 67.A.1</a> (The reversed drift) from memory. Read <a class=\"ref\" href=\"#sp-anal-sens\">Three estimators for one derivative, and their limits</a>. Solve <a class=\"ref\" href=\"#sp-anal-p-ou\">Problem 67.15</a>."
+},
+{
 "min": 65,
 "do": [
 "sp-anal-c1",
 "sp-anal-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#sp-anal-pf\">Theorem 67.16</a> (The probability flow equation) from memory. Solve Problems <a class=\"ref\" href=\"#sp-anal-c1\">67.9</a> and <a class=\"ref\" href=\"#sp-anal-c2\">67.10</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-anal-weight\">Theorem 67.B.2</a> (A weight in place of a derivative) from memory. Solve Problems <a class=\"ref\" href=\"#sp-anal-c1\">67.9</a> and <a class=\"ref\" href=\"#sp-anal-c2\">67.10</a>."
 }
 ]
 },
@@ -9358,8 +9678,8 @@
 ]
 },
 "sp-proc": {
-"minutes": 668,
-"core": 627,
+"minutes": 726,
+"core": 686,
 "sessions": [
 {
 "min": 60,
@@ -9410,7 +9730,6 @@
 {
 "min": 67,
 "do": [
-"sp-proc-bk-p9",
 "sp-proc-poisson-dr1",
 "sp-proc-poisson-dr2",
 "sp-proc-poisson-dr3",
@@ -9419,27 +9738,18 @@
 "sp-proc-poisson-dr6",
 "sp-proc-poisson-dr7",
 "sp-proc-poisson-dr8",
-"sp-proc-p-pp"
+"sp-proc-p-pp",
+"sp-proc-bk-p8"
 ],
 "read": [
 "sp-proc-poisson"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-proc-conv\">Theorem 65.5</a> (Convergence to the stationary distribution) from memory. Read <a class=\"ref\" href=\"#sp-proc-poisson\">The Poisson process</a>. Practice: <a class=\"ref\" href=\"#sp-proc-poisson-dr1\">Drills 65.16</a> to <a class=\"ref\" href=\"#sp-proc-poisson-dr8\">65.23</a>. Then Problems <a class=\"ref\" href=\"#sp-proc-bk-p9\">65.19</a> and <a class=\"ref\" href=\"#sp-proc-p-pp\">65.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-proc-conv\">Theorem 65.5</a> (Convergence to the stationary distribution) from memory. Read <a class=\"ref\" href=\"#sp-proc-poisson\">The Poisson process</a>. Practice: <a class=\"ref\" href=\"#sp-proc-poisson-dr1\">Drills 65.16</a> to <a class=\"ref\" href=\"#sp-proc-poisson-dr8\">65.23</a>. Then Problems <a class=\"ref\" href=\"#sp-proc-p-pp\">65.4</a> and <a class=\"ref\" href=\"#sp-proc-bk-p8\">65.18</a>."
 },
 {
-"min": 66,
+"min": 62,
 "do": [
 "sp-proc-bk-p3",
-"sp-proc-bk-p8"
-],
-"read": [
-"sp-proc-brownian"
-],
-"text": "Recall <a class=\"ref\" href=\"#sp-proc-ppprop\">Theorem 65.10</a> (Properties of the Poisson process) from memory. Read <a class=\"ref\" href=\"#sp-proc-brownian\">Brownian motion</a>. Solve Problems <a class=\"ref\" href=\"#sp-proc-bk-p3\">65.13</a> and <a class=\"ref\" href=\"#sp-proc-bk-p8\">65.18</a>."
-},
-{
-"min": 70,
-"do": [
 "sp-proc-brownian-dr1",
 "sp-proc-brownian-dr2",
 "sp-proc-brownian-dr3",
@@ -9447,14 +9757,34 @@
 "sp-proc-brownian-dr5",
 "sp-proc-brownian-dr6",
 "sp-proc-brownian-dr7",
-"sp-proc-brownian-dr8",
+"sp-proc-brownian-dr8"
+],
+"read": [
+"sp-proc-brownian"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-proc-ppprop\">Theorem 65.10</a> (Properties of the Poisson process) from memory. Read <a class=\"ref\" href=\"#sp-proc-brownian\">Brownian motion</a>. Practice: <a class=\"ref\" href=\"#sp-proc-brownian-dr1\">Drills 65.24</a> to <a class=\"ref\" href=\"#sp-proc-brownian-dr8\">65.31</a>. Then <a class=\"ref\" href=\"#sp-proc-bk-p3\">Problem 65.13</a>."
+},
+{
+"min": 61,
+"do": [
 "sp-proc-p-cov",
 "sp-proc-p-bridge"
 ],
 "read": [
+"sp-proc-scaling"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-proc-rough\">Theorem 65.15</a> (Paths are rough) from memory. Read <a class=\"ref\" href=\"#sp-proc-scaling\">From the walk to Brownian motion: what the central limit theorem proves, and what is missing</a>. Solve Problems <a class=\"ref\" href=\"#sp-proc-p-cov\">65.5</a> and <a class=\"ref\" href=\"#sp-proc-p-bridge\">65.6</a>."
+},
+{
+"min": 71,
+"do": [
+"sp-proc-p-area",
+"sp-proc-bk-p9"
+],
+"read": [
 "sp-proc-martingales"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-proc-rough\">Theorem 65.15</a> (Paths are rough) from memory. Read <a class=\"ref\" href=\"#sp-proc-martingales\">Martingales</a> up to <a class=\"ref\" href=\"#sp-proc-ost\">Theorem 65.20</a>. Practice: <a class=\"ref\" href=\"#sp-proc-brownian-dr1\">Drills 65.24</a> to <a class=\"ref\" href=\"#sp-proc-brownian-dr8\">65.31</a>. Then Problems <a class=\"ref\" href=\"#sp-proc-p-cov\">65.5</a> and <a class=\"ref\" href=\"#sp-proc-p-bridge\">65.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-proc-donsker\">Theorem 65.A.4</a> (Donsker's theorem for Lipschitz functionals) from memory. Read <a class=\"ref\" href=\"#sp-proc-martingales\">Martingales</a> up to <a class=\"ref\" href=\"#sp-proc-ost\">Theorem 65.20</a>. Solve Problems <a class=\"ref\" href=\"#sp-proc-p-area\">65.22</a> and <a class=\"ref\" href=\"#sp-proc-bk-p9\">65.19</a>."
 },
 {
 "min": 71,
@@ -9650,8 +9980,8 @@
 ]
 },
 "sp-spde": {
-"minutes": 423,
-"core": 341,
+"minutes": 481,
+"core": 399,
 "sessions": [
 {
 "min": 71,
@@ -9668,12 +9998,23 @@
 "read": [
 "sp-spde-o",
 "sp-spde-noise",
-"sp-spde-heat"
+"sp-spde-finite"
 ],
-"text": "Read <a class=\"ref\" href=\"#sp-spde-o\">The objects of this module: orthonormal bases of functions, trace class, the heat semigroup</a>, <a class=\"ref\" href=\"#sp-spde-noise\">Noise in space and time</a> and <a class=\"ref\" href=\"#sp-spde-heat\">The stochastic heat equation</a> up to <a class=\"ref\" href=\"#sp-spde-modes\">Theorem 70.5</a>. Practice: <a class=\"ref\" href=\"#sp-spde-noise-dr1\">Drills 70.1</a> to <a class=\"ref\" href=\"#sp-spde-noise-dr7\">70.7</a>. Then <a class=\"ref\" href=\"#sp-spde-p-tr\">Problem 70.1</a>."
+"text": "Read <a class=\"ref\" href=\"#sp-spde-o\">The objects of this module: orthonormal bases of functions, trace class, the heat semigroup</a>, <a class=\"ref\" href=\"#sp-spde-noise\">Noise in space and time</a> and <a class=\"ref\" href=\"#sp-spde-finite\">Finitely many modes first: a complete calculation</a> up to <a class=\"ref\" href=\"#sp-spde-exact\">Theorem 70.A.2</a>. Practice: <a class=\"ref\" href=\"#sp-spde-noise-dr1\">Drills 70.1</a> to <a class=\"ref\" href=\"#sp-spde-noise-dr7\">70.7</a>. Then <a class=\"ref\" href=\"#sp-spde-p-tr\">Problem 70.1</a>."
 },
 {
 "min": 72,
+"do": [
+"sp-spde-p-modes",
+"sp-spde-p-color"
+],
+"read": [
+"sp-spde-finite"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-exact\">Theorem 70.A.2</a> (Everything about K modes) from memory. Read <a class=\"ref\" href=\"#sp-spde-finite\">Finitely many modes first: a complete calculation</a> from <a class=\"ref\" href=\"#sp-spde-two\">Example 70.A.3</a> on. Solve Problems <a class=\"ref\" href=\"#sp-spde-p-modes\">70.9</a> and <a class=\"ref\" href=\"#sp-spde-p-color\">70.3</a>."
+},
+{
+"min": 69,
 "do": [
 "sp-spde-heat-dr1",
 "sp-spde-heat-dr2",
@@ -9683,50 +10024,50 @@
 "sp-spde-heat-dr6",
 "sp-spde-heat-dr7",
 "sp-spde-heat-dr8",
-"sp-spde-p-mode",
-"sp-spde-p-color"
+"sp-spde-p-two"
 ],
 "read": [
 "sp-spde-heat"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-spde-modes\">Theorem 70.5</a> (The equation is a family of Ornstein-Uhlenbeck processes) from memory. Read <a class=\"ref\" href=\"#sp-spde-heat\">The stochastic heat equation</a> from <a class=\"ref\" href=\"#sp-spde-dim\">Theorem 70.6</a> on. Practice: <a class=\"ref\" href=\"#sp-spde-heat-dr1\">Drills 70.8</a> to <a class=\"ref\" href=\"#sp-spde-heat-dr8\">70.15</a>. Then Problems <a class=\"ref\" href=\"#sp-spde-p-mode\">70.2</a> and <a class=\"ref\" href=\"#sp-spde-p-color\">70.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-tr\">Theorem 70.2</a> (Trace class noise lives in the space, white noise does not) from memory. Read <a class=\"ref\" href=\"#sp-spde-heat\">The stochastic heat equation</a>. Practice: <a class=\"ref\" href=\"#sp-spde-heat-dr1\">Drills 70.8</a> to <a class=\"ref\" href=\"#sp-spde-heat-dr8\">70.15</a>. Then <a class=\"ref\" href=\"#sp-spde-p-two\">Problem 70.4</a>."
 },
 {
-"min": 61,
+"min": 70,
 "do": [
-"sp-spde-p-two",
+"sp-spde-p-mode",
 "sp-spde-mildsol-dr1",
 "sp-spde-mildsol-dr2",
 "sp-spde-mildsol-dr3",
 "sp-spde-mildsol-dr4",
 "sp-spde-mildsol-dr5",
 "sp-spde-mildsol-dr6",
-"sp-spde-mildsol-dr7"
-],
-"read": [
-"sp-spde-mildsol"
-],
-"text": "Recall <a class=\"ref\" href=\"#sp-spde-dim\">Theorem 70.6</a> (White noise: one dimension against two) from memory. Read <a class=\"ref\" href=\"#sp-spde-mildsol\">Mild solutions and the general theory</a>. Practice: <a class=\"ref\" href=\"#sp-spde-mildsol-dr1\">Drills 70.16</a> to <a class=\"ref\" href=\"#sp-spde-mildsol-dr7\">70.22</a>. Then <a class=\"ref\" href=\"#sp-spde-p-two\">Problem 70.4</a>."
-},
-{
-"min": 71,
-"do": [
+"sp-spde-mildsol-dr7",
 "sp-spde-sing-dr1",
 "sp-spde-sing-dr2",
 "sp-spde-sing-dr3",
-"sp-spde-sing-dr4",
+"sp-spde-sing-dr4"
+],
+"read": [
+"sp-spde-mildsol",
+"sp-spde-sing"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-dim\">Theorem 70.6</a> (White noise: one dimension against two) from memory. Read <a class=\"ref\" href=\"#sp-spde-mildsol\">Mild solutions and the general theory</a> and <a class=\"ref\" href=\"#sp-spde-sing\">Singular equations and renormalization</a>. Practice: <a class=\"ref\" href=\"#sp-spde-mildsol-dr1\">Drills 70.16</a> to <a class=\"ref\" href=\"#sp-spde-sing-dr4\">70.26</a>. Then <a class=\"ref\" href=\"#sp-spde-p-mode\">Problem 70.2</a>."
+},
+{
+"min": 69,
+"do": [
 "sp-spde-sing-dr5",
 "sp-spde-sing-dr6",
 "sp-spde-sing-dr7",
 "sp-spde-p-scale"
 ],
 "read": [
-"sp-spde-sing"
+"sp-spde-num"
 ],
-"text": "Recall <a class=\"ref\" href=\"#sp-spde-ex\">Theorem 70.10</a> (Existence for Lipschitz nonlinearities) from memory. Read <a class=\"ref\" href=\"#sp-spde-sing\">Singular equations and renormalization</a>. Practice: <a class=\"ref\" href=\"#sp-spde-sing-dr1\">Drills 70.23</a> to <a class=\"ref\" href=\"#sp-spde-sing-dr7\">70.29</a>. Then <a class=\"ref\" href=\"#sp-spde-p-scale\">Problem 70.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-hairer\">Theorem 70.13</a> (Renormalized solution of the KPZ equation) from memory. Read <a class=\"ref\" href=\"#sp-spde-num\">Simulation</a>. Practice: <a class=\"ref\" href=\"#sp-spde-sing-dr5\">Drills 70.27</a> to <a class=\"ref\" href=\"#sp-spde-sing-dr7\">70.29</a>. Then <a class=\"ref\" href=\"#sp-spde-p-scale\">Problem 70.6</a>."
 },
 {
-"min": 75,
+"min": 65,
 "do": [
 "sp-spde-num-dr1",
 "sp-spde-num-dr2",
@@ -9737,26 +10078,25 @@
 "sp-spde-num-dr7",
 "sp-spde-p-exp",
 "sp-spde-ml-dr1",
-"sp-spde-ml-dr2"
-],
-"read": [
-"sp-spde-num",
-"sp-spde-ml"
-],
-"text": "Recall <a class=\"ref\" href=\"#sp-spde-hairer\">Theorem 70.13</a> (Renormalized solution of the KPZ equation) from memory. Read <a class=\"ref\" href=\"#sp-spde-num\">Simulation</a> and <a class=\"ref\" href=\"#sp-spde-ml\">Where these equations meet machine learning</a>. Practice: <a class=\"ref\" href=\"#sp-spde-num-dr1\">Drills 70.30</a> to <a class=\"ref\" href=\"#sp-spde-ml-dr2\">70.38</a>. Then <a class=\"ref\" href=\"#sp-spde-p-exp\">Problem 70.5</a>."
-},
-{
-"min": 73,
-"do": [
+"sp-spde-ml-dr2",
 "sp-spde-ml-dr3",
 "sp-spde-ml-dr4",
 "sp-spde-ml-dr5",
-"sp-spde-ml-dr6",
+"sp-spde-ml-dr6"
+],
+"read": [
+"sp-spde-ml"
+],
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-fd\">Theorem 70.16</a> (Finite differences: the scaling of the noise) from memory. Read <a class=\"ref\" href=\"#sp-spde-ml\">Where these equations meet machine learning</a>. Practice: <a class=\"ref\" href=\"#sp-spde-num-dr1\">Drills 70.30</a> to <a class=\"ref\" href=\"#sp-spde-ml-dr6\">70.42</a>. Then <a class=\"ref\" href=\"#sp-spde-p-exp\">Problem 70.5</a>."
+},
+{
+"min": 65,
+"do": [
 "sp-spde-c1",
 "sp-spde-c2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#sp-spde-fd\">Theorem 70.16</a> (Finite differences: the scaling of the noise) from memory. Practice: <a class=\"ref\" href=\"#sp-spde-ml-dr3\">Drills 70.39</a> to <a class=\"ref\" href=\"#sp-spde-ml-dr6\">70.42</a>. Then Problems <a class=\"ref\" href=\"#sp-spde-c1\">70.7</a> and <a class=\"ref\" href=\"#sp-spde-c2\">70.8</a>."
+"text": "Recall <a class=\"ref\" href=\"#sp-spde-galerkin\">Theorem 70.15</a> (Spectral Galerkin with exact mode updates) from memory. Solve Problems <a class=\"ref\" href=\"#sp-spde-c1\">70.7</a> and <a class=\"ref\" href=\"#sp-spde-c2\">70.8</a>."
 }
 ]
 },

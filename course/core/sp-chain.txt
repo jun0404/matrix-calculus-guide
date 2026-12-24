@@ -1,0 +1,195 @@
+# sp-chain S2
+label: Module S2
+title: Chains and Counts: Hitting Times, Periods, Branching and Waiting
+short: Hitting times and branching
+src: New module of the stochastic sequence (S2), built from definitions.
+Module 65 asks where a chain settles in the long run. This module asks the questions that come first: how long does it take to reach a set of states, how often does the chain return, does a growing population survive, and how long does one wait for the next event? All four answers use the same idea. Look at the first step, and note that afterwards the process starts afresh.
+:goal
+- Set up and solve first-step equations for hitting probabilities and expected times, and choose the right solution.
+- Find the period of a chain, and say which averages converge although the powers do not.
+- Compute the extinction probability of a branching process from its generating function.
+- Turn exponential waiting times into counts, and subtract the right compensator.
+:note What you need and how the module is built
+**From earlier modules.** Markov chains and stationary distributions ([[sp-proc-mc]], [[sp-proc-stat]]), the Poisson process ([[sp-proc-pp]]), martingales and their convergence ([[sp-mart-mart]], [[sp-mart-conv]], [[sp-mart-l2]]).
+
+**Notation.** $P$ is a transition matrix on a finite or countable set $E$. $P_x$ and $\E_x$ refer to the chain that starts in $x$. For a function $f\ge0$ on $E$ we write $(Pf)(x)=\sum_yP_{xy}f(y)=\E_xf(X_1)$.
+=== s1 | How long until it happens?
+:def hit | Hitting time
+For $A\subset E$ let $\tau_A=\min\{n\ge0:X_n\in A\}$, and $\tau_A=\infty$ if the chain never enters $A$. The **hitting probability** is $h(x)=P_x(\tau_A\lt\infty)$ and the **mean hitting time** is $k(x)=\E_x\tau_A\in[0,\infty]$.
+:thm first | First-step equations
+(a) $h$ is the smallest nonnegative solution of $h=1$ on $A$ and $h=Ph$ outside $A$.
+
+(b) $k$ is the smallest nonnegative solution of $k=0$ on $A$ and $k=1+Pk$ outside $A$. The value $\infty$ is allowed.
+:proof
+**They are solutions.** Let $x\notin A$. Given $X_1=y$, the chain starts afresh in $y$. So $h(x)=\sum_yP_{xy}h(y)$. For $k$ one step has been used, so $k(x)=1+\sum_yP_{xy}k(y)$.
+
+**They are the smallest.** Let $h_n(x)=P_x(\tau_A\le n)$. Then $h_0=\mathbf 1_A$, and by the first step $h_{n+1}=1$ on $A$ and $h_{n+1}=Ph_n$ outside. Let $g\ge0$ be any solution. Then $h_0\le g$. If $h_n\le g$, then $Ph_n\le Pg$, since the entries of $P$ are nonnegative, so $h_{n+1}\le g$. As $h_n$ increases to $h$, we get $h\le g$. For $k$ use $k_n(x)=\E_x\min(\tau_A,n)$ in the same way: $k_0=0$ and $k_{n+1}=1+Pk_n$ outside $A$.
+:ex small | Why the smallest solution
+A walk on $\{0,1,2,\dots\}$ goes up with probability $\tfrac23$ and down with probability $\tfrac13$, and $A=\{0\}$. The equations $h(0)=1$, $h(x)=\tfrac23h(x+1)+\tfrac13h(x-1)$ have the solutions $h(x)=1-c+c\,2^{-x}$. They are nonnegative for $0\le c\le1$ and also for $c\lt0$. The smallest one is $h(x)=2^{-x}$, for $c=1$. The solution $h=1$ is formally correct and wrong as a probability: from $x$ the walk escapes to infinity with probability $1-2^{-x}$.
+:thm fund | The fundamental matrix
+Let $E$ be finite, let $F=E\setminus A$, and suppose that $A$ can be reached from every state of $F$. Let $Q$ be the block of $P$ with rows and columns in $F$, and $R$ the block with rows in $F$ and columns in $A$. Then $I-Q$ is invertible, and $N=(I-Q)^{-1}=\sum_{n\ge0}Q^n$ has the entries
+
+$N_{xy}=$ the expected number of visits to $y$ before $\tau_A$, starting in $x$.
+
+Moreover $k=N\mathbf 1$ on $F$, and $P_x(X_{\tau_A}=z)=(NR)_{xz}$ for $z\in A$.
+:proof
+$F$ is finite, so there are $m$ and $\delta\gt0$ such that from every state of $F$ the set $A$ is reached within $m$ steps with probability at least $\delta$. Now $(Q^n)_{xy}=P_x(X_n=y,\ \tau_A\gt n)$. So the row sums of $Q^{jm}$ are at most $(1-\delta)^j$, and the series $\sum_nQ^n$ converges. From $(I-Q)\sum_{n\lt M}Q^n=I-Q^M\to I$ the series is the inverse. Its entry is $\sum_nP_x(X_n=y,\tau_A\gt n)$, the expected number of visits. Adding over $y$ counts all steps before $\tau_A$, which gives $k$. The chain enters $A$ at time $n+1$ in the state $z$ with probability $(Q^nR)_{xz}$. Add over $n$.
+:ex learn | Learning with relapses
+A student is in state 1 (new) or 2 (half known), or done. In each session state 1 stays with probability $0.5$ and moves to 2 with probability $0.5$. State 2 falls back to 1 with probability $0.2$, stays with $0.3$, and is done with $0.5$. Here
+$$Q=\begin{pmatrix}0.5&0.5\\0.2&0.3\end{pmatrix},\qquad N=(I-Q)^{-1}=\frac1{0.25}\begin{pmatrix}0.7&0.5\\0.2&0.5\end{pmatrix}=\begin{pmatrix}2.8&2\\0.8&2\end{pmatrix}.$$
+From the start it takes $2.8+2=4.8$ sessions on average, and $2.8$ of them are spent in state 1.
+:check Remove the relapse: state 2 stays with probability $0.5$ and is done with $0.5$. What are the two expected times now?
+:answer $k(2)=2$ and $k(1)=2+2=4$. The relapse costs $0.8$ sessions from both states.
+:memo
+- **Hitting probability.** $h=1$ on $A$, $h=Ph$ outside, smallest nonnegative solution.
+- **Mean time.** $k=0$ on $A$, $k=1+Pk$ outside.
+- **Fundamental matrix.** $N=(I-Q)^{-1}$ counts visits.
+=== s2 | Returning, and the period
+:def per | Irreducible, period, aperiodic
+A chain is **irreducible** if every state can be reached from every other state. The **period** of a state $x$ is the greatest common divisor of the return times $\{n\ge1:(P^n)_{xx}\gt0\}$. A chain is **aperiodic** if all periods are 1.
+:text
+The chain that jumps between two states in every step has period 2. Its powers $P^n$ alternate and do not converge. A walk on a graph that contains a triangle and is connected has period 1.
+:lem number | All large return times
+Let $S$ be a set of positive integers that is closed under addition and has the greatest common divisor 1. Then $S$ contains all integers from some point on.
+:proof
+Let $S_0=S\cup\{0\}$ and let $g=a-b$ be the smallest positive difference of two elements $a,b$ of $S_0$. Let $n\in S$ and $n=qg+r$ with $0\le r\lt g$. Then $n+qb$ and $qa$ lie in $S_0$, and their difference is $n-qg=r$. As $g$ was smallest, $r=0$. So $g$ divides every element of $S$, and $g=1$. Hence $b$ and $b+1$ lie in $S_0$ for some $b$. If $b=0$, then $1\in S$ and we are done. Otherwise write $n\ge b^2$ as $n=qb+r$ with $0\le r\lt b\le q$. Then $n=(q-r)b+r(b+1)\in S$.
+:prop aper | The period belongs to the chain
+(a) In an irreducible chain all states have the same period.
+
+(b) If a finite chain is irreducible and aperiodic, some power $P^m$ has only positive entries.
+:proof
+(a) Let $j$ be reached from $i$ in $r$ steps and $i$ from $j$ in $s$ steps. Then $r+s$ is a return time of $i$, and so is $r+n+s$ for every return time $n$ of $j$. The period $d_i$ divides both, so it divides $n$. Hence $d_i$ divides $d_j$, and by symmetry they are equal.
+
+(b) The return times of $i$ are closed under addition. By the lemma $(P^n)_{ii}\gt0$ for all $n\ge n_i$. If $j$ is reached from $i$ in $r_{ij}$ steps, then $(P^n)_{ij}\gt0$ for $n\ge n_i+r_{ij}$. Take $m$ to be the largest of these finitely many numbers.
+:text
+So the convergence theorem [[sp-proc-conv]] applies to every finite irreducible aperiodic chain. Without aperiodicity the powers may oscillate, but their averages always converge:
+:thm avg | Averages converge for every period
+Let the finite chain $P$ be irreducible. Then there is exactly one stationary distribution $\pi$, all its entries are positive, and every row of $A_n=\frac1n\sum_{k=0}^{n-1}P^k$ converges to $\pi$.
+:proof
+**Limits are stationary.** $A_nP-A_n=\frac1n(P^n-I)\to0$. The entries of $A_n$ lie in $[0,1]$, so every subsequence has a convergent subsequence. A limit $A$ satisfies $AP=A$, and its rows are probability vectors. So each row is a stationary distribution, and one exists.
+
+**There is only one.** Let $Pu=u$ for a column $u$, and let $u_i$ be the largest entry. Then $u_i=\sum_jP_{ij}u_j$ is an average of numbers that are at most $u_i$, so $u_j=u_i$ whenever $P_{ij}\gt0$. By irreducibility $u$ is constant. So $P-I$ has a null space of dimension 1, and so has its transpose. The equation $\pi P=\pi$ with $\sum\pi_i=1$ has only one solution.
+
+**Positive.** Some $\pi_i\gt0$, and $\pi_j\ge\pi_i(P^r)_{ij}\gt0$ for a suitable $r$. All limits of subsequences agree, so $A_n$ converges.
+:thm kac | Mean return time
+Let the finite chain be irreducible and let $\tau_x^+=\min\{n\ge1:X_n=x\}$. Then $\E_x\tau_x^+=\dfrac1{\pi_x}$.
+:proof
+Let $m(y)$ be the expected number of times $n$ with $0\le n\lt\tau_x^+$ and $X_n=y$, for the start $x$. Then $m(x)=1$ and $\sum_ym(y)=\E_x\tau_x^+$, which is finite by the geometric tail in the proof of [[.fund]]. Moreover
+$$\sum_ym(y)P_{yz}=\sum_{n\ge0}P_x(X_{n+1}=z,\ n\lt\tau_x^+)=\E_x\sum_{n=1}^{\tau_x^+}\mathbf 1\{X_n=z\}=m(z) .$$
+The last step replaces the visit at time 0 by the visit at time $\tau_x^+$, and both are at $x$. So $m/\E_x\tau_x^+$ is a stationary distribution. It equals $\pi$, and $\pi_x=m(x)/\E_x\tau_x^+$.
+:ex knight | A knight in the corner
+A random walk on a connected graph has $\pi_x=\tfrac{d_x}{2|E|}$, where $d_x$ is the degree and $|E|$ the number of edges. The knight's graph on the chessboard has 168 edges, and a corner has the degree 2. So a random knight returns to its corner after $\tfrac{336}2=168$ moves on average. The color of the square changes in every move, so the period is 2, and all return times are even. The average is correct nevertheless.
+:check A chain moves on a cycle with 7 places, one step left or right with probability $\tfrac12$. What is its period, and what is the mean return time?
+:answer It can return in 2 steps and in 7 steps, so the period is 1. All places are equally likely, so the mean return time is 7.
+:memo
+- **Period.** Greatest common divisor of the possible return times, the same for all states of an irreducible chain.
+- **Return time.** $\E_x\tau_x^+=1/\pi_x$.
+- **Averages.** They converge for every irreducible finite chain. The powers need aperiodicity.
+=== s3 | Branching: survival and extinction
+:def gw | Branching process
+Let $\xi_{n,i}$ be independent with $P(\xi_{n,i}=k)=p_k$ for $k=0,1,2,\dots$ A **branching process** has $Z_0=1$ and $Z_{n+1}=\sum_{i=1}^{Z_n}\xi_{n,i}$: every individual of generation $n$ has a random number of children. The mean is $m=\sum_kkp_k$, and the **generating function** is $f(s)=\sum_kp_ks^k=\E s^\xi$ for $0\le s\le1$.
+:prop gf | Generations as iterated functions
+Let $f_n(s)=\E s^{Z_n}$. Then $f_{n+1}(s)=f_n(f(s))=f(f_n(s))$ and $\E Z_n=m^n$. If the variance $\sigma^2$ of the number of children is finite, then $\Var Z_n=\sigma^2m^{n-1}(1+m+\cdots+m^{n-1})$ for $n\ge1$.
+:proof
+Given $Z_n$, the $Z_n$ numbers of children are independent, so $\E[s^{Z_{n+1}}\mid Z_n]=f(s)^{Z_n}$. Take the mean: $f_{n+1}(s)=f_n(f(s))$. So $f_n$ is the $n$-fold composition of $f$, and the order does not matter. Next, $\E[Z_{n+1}\mid Z_n]=mZ_n$ gives $\E Z_n=m^n$. By the formula of total variance $\Var Z_{n+1}=\E[\sigma^2Z_n]+\Var(mZ_n)=\sigma^2m^n+m^2\Var Z_n$. The claimed formula holds for $n=1$ and satisfies this recursion.
+:thm ext | Extinction
+The extinction probability $\eta=P(Z_n=0\text{ for some }n)$ is the smallest solution of $f(s)=s$ in $[0,1]$. If $p_1\lt1$, then $\eta=1$ for $m\le1$ and $\eta\lt1$ for $m\gt1$.
+:proof
+**Fixed point.** $q_n=P(Z_n=0)=f_n(0)$ increases to $\eta$, and $q_{n+1}=f(q_n)$. As $f$ is continuous on $[0,1]$, $f(\eta)=\eta$. If $s\in[0,1]$ is any solution, then $q_0=0\le s$, and $q_n\le s$ implies $q_{n+1}=f(q_n)\le f(s)=s$. So $\eta\le s$.
+
+**Case $m\le1$.** If $p_k=0$ for all $k\ge2$, then $f(s)=p_0+p_1s$ with $p_1\lt1$ has the only fixed point 1. Otherwise $f'$ is strictly increasing, so $f'(s)\lt f'(1)=m\le1$ for $s\lt1$, and $f(s)-s$ is strictly decreasing with the value 0 at $s=1$. So $f(s)\gt s$ for $s\lt1$.
+
+**Case $m\gt1$.** The slope of $f(s)-s$ near $s=1$ is positive, so $f(s)\lt s$ for some $s\lt1$. At $s=0$ we have $f(0)\ge0$. By the intermediate value theorem there is a fixed point below 1.
+:thm growth | How a surviving population grows
+Let $1\lt m\lt\infty$ and $\sigma^2\lt\infty$. Then $W_n=Z_n/m^n$ converges almost surely and in $L^2$ to a variable $W$ with $\E W=1$ and $P(W=0)=\eta$.
+:proof
+$\E[Z_{n+1}\mid\mathcal F_n]=mZ_n$, so $W_n$ is a nonnegative martingale. By [[.gf]] $\Var W_n=\frac{\sigma^2(1-m^{-n})}{m(m-1)}$ is bounded. By [[sp-mart-l2]] it converges almost surely and in $L^2$, and $\E W=1$. Let $r=P(W=0)$. Given $k$ children in the first generation, $mW$ is the sum of $k$ independent copies of $W$, so $W=0$ exactly if all copies vanish: $r=\sum_kp_kr^k=f(r)$. Since $\E W=1$, $r\lt1$. As $m\gt1$, $f$ is strictly convex and has at most two fixed points, $\eta$ and 1. So $r=\eta$.
+:ex binary | Two children or none
+Let $p_2=p$ and $p_0=1-p$. Then $f(s)=1-p+ps^2$, and $f(s)=s$ has the solutions 1 and $\tfrac{1-p}p$. For $p=0.6$: $m=1.2$ and $\eta=\tfrac23$. The mean grows like $1.2^n$, and still two out of three families die out. After 20 generations the mean is $38$. A family that survives has about $3\cdot38=115$ members, because the mean of all families is carried by one third of them.
+:check An automatic pipeline makes a mistake, and each mistake causes on average $0.8$ further mistakes. How many mistakes are there in total on average? What changes at $1.0$?
+:answer $1+0.8+0.8^2+\cdots=5$. At mean 1 the cascade still ends with probability 1, if the number is random at all, but the expected total is infinite.
+:memo
+- **Extinction.** Smallest fixed point of $f$ in $[0,1]$. Certain for $m\le1$, unless every individual has exactly one child.
+- **Growth.** $Z_n\approx W\,m^n$ with a random factor $W$.
+=== s4 | Waiting times, counts and compensation
+:prop race | Competing clocks
+Let $T_1,\dots,T_k$ be independent and exponential with rates $\lambda_1,\dots,\lambda_k$, and $\Lambda=\sum\lambda_i$. The first alarm $M=\min_iT_i$ is exponential with rate $\Lambda$, it comes from clock $i$ with probability $\lambda_i/\Lambda$, and which clock it is does not depend on $M$.
+:proof
+Let $J$ be the index of the first alarm. Then
+$$P(M\gt t,J=i)=\int_t^\infty\lambda_ie^{-\lambda_is}\prod_{j\ne i}e^{-\lambda_js}\,ds=\frac{\lambda_i}\Lambda\,e^{-\Lambda t} .$$
+The right side is a product of a function of $i$ and a function of $t$.
+:thm count | From waiting times to counts
+Let $T_1,T_2,\dots$ be independent and exponential with rate $\lambda$, $S_n=T_1+\cdots+T_n$ and $N_t=\#\{n\ge1:S_n\le t\}$. Then $N_t$ has the Poisson law with mean $\lambda t$, and after each time $t$ the process starts afresh: $(N_{t+u}-N_t)_{u\ge0}$ is independent of the past and has the same law as $(N_u)_{u\ge0}$. So $N$ is a Poisson process.
+:proof
+**The law.** $S_n$ has the density $\lambda^ns^{n-1}e^{-\lambda s}/(n-1)!$, by induction with the convolution formula. So
+$$P(N_t=n)=P(S_n\le t,\ T_{n+1}\gt t-S_n)=\int_0^t\frac{\lambda^ns^{n-1}e^{-\lambda s}}{(n-1)!}\,e^{-\lambda(t-s)}\,ds=\frac{(\lambda t)^n}{n!}\,e^{-\lambda t} .$$
+**The restart.** Let $N_t=n$. The next event is after $t+u$ exactly if $T_{n+1}\gt t-S_n+u$. Given $S_1,\dots,S_n$ with $S_n\le t$, this has the probability $e^{-\lambda(t-S_n)}e^{-\lambda u}$, and $e^{-\lambda(t-S_n)}$ is the conditional probability of $N_t=n$. So, whatever the past looks like, the remaining waiting time is again exponential with rate $\lambda$ and independent of the past, and the later waiting times are independent of all this.
+:thm comp | Compensation
+Let $\mathcal F_t$ be the information of $N$ up to $t$ and $M_t=N_t-\lambda t$. Then $M_t$ and $M_t^2-\lambda t$ are martingales. Let $0=t_0\lt t_1\lt\cdots\lt t_n=t$ and let $H_i$ be bounded and $\mathcal F_{t_i}$-measurable. Then $\E\sum_iH_i(N_{t_{i+1}}-N_{t_i})=\lambda\,\E\sum_iH_i(t_{i+1}-t_i)$.
+:proof
+For $s\lt t$ let $D=N_t-N_s-\lambda(t-s)$. It is independent of $\mathcal F_s$ with mean 0 and variance $\lambda(t-s)$. So $\E[M_t\mid\mathcal F_s]=M_s$ and $\E[M_t^2\mid\mathcal F_s]=M_s^2+2M_s\E D+\E D^2=M_s^2+\lambda(t-s)$. For the last claim, $\E[H_i(M_{t_{i+1}}-M_{t_i})]=\E\big[H_i\,\E[M_{t_{i+1}}-M_{t_i}\mid\mathcal F_{t_i}]\big]=0$. Add over $i$.
+:ex leftright | The value just before the jump
+Add up, at each event, the number of events that came before it: $0+1+\cdots+(N_t-1)=\tfrac{N_t(N_t-1)}2$. Its mean is $\tfrac{\lambda^2t^2}2=\lambda\int_0^t\E N_s\,ds$, as the theorem predicts for fine partitions. Now include the event itself: $1+2+\cdots+N_t=\tfrac{N_t(N_t+1)}2$, with the mean $\tfrac{\lambda^2t^2}2+\lambda t$. The integrand already contains the jump, it is not known just before, and the formula fails by $\lambda t$. The same difference between left and right values will decide the meaning of the stochastic integral in [[sc-integral]].
+:check Requests arrive at two servers with the rates 3 and 1 per second. How long is the mean wait for the next request, and with what probability does it go to the second server? What if you already know that you have waited one second?
+:answer $\tfrac14$ second, and $\tfrac14$. Both answers stay the same after any waiting time.
+:memo
+- **Race.** Rates add, the winner has probability $\lambda_i/\Lambda$ and does not depend on the time.
+- **Counts.** Independent exponential waiting times with rate $\lambda$ give Poisson counts with mean $\lambda t$.
+- **Compensator.** $N_t-\lambda t$ and $(N_t-\lambda t)^2-\lambda t$ are martingales.
+=== practice | Practice problems
+:problem p1 | Across a cube | 1
+A walker on the corners of a cube moves along a random edge in each step. (a) Find the mean time to reach the opposite corner. (b) Find the mean return time to the starting corner in two ways.
+:hint Only the distance from the target matters. Write equations for the distances 1, 2, 3.
+:sol
+(a) Let $k_d$ be the mean time from the distance $d$ to the target. From distance 3 all neighbors have distance 2. From distance 2 two neighbors have distance 1 and one has distance 3. From distance 1 one neighbor is the target and two have distance 2. So $k_3=1+k_2$, $k_2=1+\tfrac23k_1+\tfrac13k_3$, $k_1=1+\tfrac23k_2$. The first two give $k_2=2+k_1$, and then $k_1=7$, $k_2=9$, $k_3=10$.
+
+(b) By [[.kac]] it is $1/\pi=8$. Directly: after one step the distance is 1, so $1+k_1=8$.
+:problem p2 | Which powers converge? | 1
+Give the period, and say whether $P^n$ converges: (a) a walk on a cycle of length 6, (b) a walk on a cycle of length 5, (c) the walk of (a) that stays with probability $\tfrac1{10}$, (d) a chain that moves deterministically $1\to2\to3\to1$ from every state, except that $3$ goes to $1$ or $2$ with probability $\tfrac12$ each.
+:sol
+(a) Period 2, no convergence. The powers alternate between the even and the odd places. (b) Return times 2 and 5, so period 1 and convergence. (c) A return in one step is possible, so period 1 and convergence. (d) Returns to 2 are possible in 2 steps ($2\to3\to2$) and in 3 steps, so period 1 and convergence.
+:problem p3 | A long task with restarts | 2
+An agent must complete $n$ steps in a row. Each step succeeds with probability $p$. After a failure it starts again from the beginning. (a) Show that the expected number of attempted steps is $k_0=\sum_{j=1}^np^{-j}=\dfrac{p^{-n}-1}{1-p}$. (b) Evaluate for $p=0.9$ and $n=10$, $n=50$. (c) Now the work is saved after every 10 steps. Compare for $n=50$.
+:hint Let $k_i$ be the expected number of further steps when $i$ steps are done. $k_i=1+pk_{i+1}+(1-p)k_0$.
+:sol
+(a) $k_n=0$ and $k_i=1+pk_{i+1}+(1-p)k_0$. Let $c=1+(1-p)k_0$. Then $k_0=c(1+p+\cdots+p^{n-1})=c\,\tfrac{1-p^n}{1-p}$. Insert $c$: $k_0=\tfrac{1-p^n}{1-p}+(1-p^n)k_0$, so $p^nk_0=\tfrac{1-p^n}{1-p}$.
+
+(b) $n=10$: $\tfrac{2.868-1}{0.1}=18.7$. $n=50$: $\tfrac{194.0-1}{0.1}=1930$.
+
+(c) Five blocks with $18.7$ each: $93.4$ steps. The cost without saving grows exponentially in $n$, with saving it grows linearly.
+:problem p4 | Random jumps in a web graph | 2
+Let $P$ be any transition matrix on $n$ pages, $v$ a probability vector with positive entries, and $0\lt a\lt1$. In each step the surfer follows $P$ with probability $1-a$ and jumps to a page drawn from $v$ with probability $a$. (a) Show that the new chain is irreducible and aperiodic. (b) Show that its stationary distribution is $\pi=a\,v\,(I-(1-a)P)^{-1}$. (c) Interpret $\pi$ through the law of the position of a surfer at the time of the next jump. (d) What is the mean time between two visits to page $x$?
+:sol
+(a) The new matrix is $(1-a)P+a\mathbf 1v$, where $v$ is a row. All entries are at least $a\min_yv_y\gt0$. So every state is reached in one step, also the state itself.
+
+(b) $\pi=(1-a)\pi P+a\,(\pi\mathbf 1)v=(1-a)\pi P+a\,v$. So $\pi(I-(1-a)P)=a\,v$. The matrix is invertible since the powers of $(1-a)P$ go to 0.
+
+(c) $\pi=\sum_{n\ge0}a(1-a)^n\,vP^n$. A surfer starts from $v$ and makes $n$ steps with $P$ before the next jump with probability $a(1-a)^n$. So $\pi$ is the law of the position just before the next jump.
+
+(d) $1/\pi_x$ by [[.kac]].
+:problem p5 | A family at the critical point | 2
+Every individual has 2 children or none, with probability $\tfrac12$ each. Let $s_n=P(Z_n\gt0)$. (a) Show $s_{n+1}=s_n-\tfrac12s_n^2$ and compute $s_1,s_2,s_3$. (b) Show that $n\,s_n\to2$. (c) How large is a family that is still alive in generation $n$, on average?
+:hint For (b) study $\tfrac1{s_{n+1}}-\tfrac1{s_n}$.
+:sol
+(a) $f(s)=\tfrac12(1+s^2)$, and $1-s_{n+1}=\tfrac12(1+(1-s_n)^2)=1-s_n+\tfrac12s_n^2$. So $s_1=0.5$, $s_2=0.375$, $s_3=0.3047$.
+
+(b) $s_n\to0$ by [[.ext]], and $\tfrac1{s_{n+1}}-\tfrac1{s_n}=\tfrac{s_n-s_{n+1}}{s_ns_{n+1}}=\tfrac{1/2}{1-s_n/2}\to\tfrac12$. Averages of a convergent sequence converge to the same limit, so $\tfrac1{n\,s_n}\to\tfrac12$.
+
+(c) $\E Z_n=1$, so $\E[Z_n\mid Z_n\gt0]=\tfrac1{s_n}\approx\tfrac n2$. The mean 1 is made of many extinct families and few large ones.
+:problem p6 | The gap that you fall into | 2
+Buses come as a Poisson process with rate $\lambda$, starting at time 0. You arrive at time $t$. (a) Find the law of your waiting time. (b) Find the expected length of the gap between the last bus before $t$ (or time 0) and the next bus. (c) The mean gap is $\tfrac1\lambda$. Explain the difference for large $t$.
+:hint Looking back from $t$, the time since the last bus exceeds $u\lt t$ exactly if there is no bus in $(t-u,t]$.
+:sol
+(a) Exponential with rate $\lambda$, by the restart in [[.count]].
+
+(b) The time $A$ since the last bus satisfies $P(A\gt u)=e^{-\lambda u}$ for $u\lt t$, and $A\le t$. So $\E A=\int_0^te^{-\lambda u}du=\tfrac{1-e^{-\lambda t}}\lambda$. The gap has the mean $\tfrac1\lambda+\tfrac{1-e^{-\lambda t}}\lambda=\tfrac{2-e^{-\lambda t}}\lambda$, close to $\tfrac2\lambda$.
+
+(c) A long gap covers more time than a short one, so a fixed time $t$ falls into a long gap with a higher probability. The average over gaps and the average over arrival times are two different averages. The same effect appears when one samples a training example at a random token position: long documents are chosen more often.
+:problem p7 | A walk that comes back, but not soon | 2
+The fair walk on $\{0,1,2,\dots\}$ starts in $x\ge1$. (a) Show with [[.first]] that it hits 0 with probability 1. (b) Show that all solutions of $k(0)=0$, $k(x)=1+\tfrac12k(x-1)+\tfrac12k(x+1)$ with finite values are $k(x)=cx-x^2$, and conclude that the mean hitting time is infinite. (c) How does this fit [[sp-mart-ost]]?
+:sol
+(a) $h(x)=\tfrac12h(x-1)+\tfrac12h(x+1)$ means that $h$ is linear: $h(x)=1+cx$. Nonnegative for all $x$ only if $c\ge0$, and the smallest solution is $h=1$.
+
+(b) The differences $d(x)=k(x+1)-k(x)$ satisfy $d(x)=d(x-1)-2$, so $k$ is a quadratic with leading coefficient $-1$, and $k(0)=0$. For large $x$ it is negative, so there is no finite nonnegative solution. If $k(x)$ were finite for one $x\ge1$, the equation would make it finite at the neighbors, and so everywhere. So $k(x)=\infty$ for all $x\ge1$.
+
+(c) The walk stopped at 0 is a martingale with the start $x$ and the final value 0. The theorem must fail, so $\E\tau=\infty$ also follows from there.

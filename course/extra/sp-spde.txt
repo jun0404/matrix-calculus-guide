@@ -1,0 +1,50 @@
+# sp-spde 70
+items: 70.A
+problems: 8
+before: sp-spde-heat
+=== finite | Finitely many modes first: a complete calculation
+Before we let the number of frequencies go to infinity, we solve the problem with finitely many. In this case every word is defined, every step is a theorem of [[sp-ito]], and one sees exactly what can go wrong in the limit.
+:text
+**Setting.** Space is $(0,\pi)$, $e_k(x)=\sqrt{2/\pi}\sin(kx)$, and time is $t\ge0$. Let $K$ be finite, $q_k\ge0$, $\beta_1,\dots,\beta_K$ independent Brownian motions, and $c_1,\dots,c_K$ real numbers.
+:def gal | The equation with K modes
+$u^K(t,x)=\sum_{k=1}^Ku_k(t)\,e_k(x)$, where $du_k=-k^2u_k\,dt+\sqrt{q_k}\,d\beta_k$ and $u_k(0)=c_k$. The noise is $W^K(t,x)=\sum_{k\le K}\sqrt{q_k}\,\beta_k(t)e_k(x)$.
+:thm exact | Everything about K modes
+(a) For every $x$, $u^K(t,x)=u^K(0,x)+\int_0^t\partial_{xx}u^K(s,x)\,ds+W^K(t,x)$, and $u^K$ vanishes at $x=0$ and $x=\pi$.
+
+(b) $u^K(t,\cdot)$ is Gaussian with the mean $\sum_{k\le K}e^{-k^2t}c_ke_k(x)$ and the covariance
+$$\Cov\big(u^K(t,x),u^K(t,y)\big)=\sum_{k\le K}\frac{q_k}{2k^2}\big(1-e^{-2k^2t}\big)e_k(x)e_k(y) .$$
+(c) With $\norm u^2=\int_0^\pi u^2dx$ and $\tr Q_K=\sum_{k\le K}q_k$ the energy satisfies
+$$d\norm{u^K}^2=\big(-2\norm{\partial_xu^K}^2+\tr Q_K\big)dt+2\sum_{k\le K}\sqrt{q_k}\,u_k\,d\beta_k .$$
+:proof
+(a) $\partial_{xx}e_k=-k^2e_k$ and $e_k(0)=e_k(\pi)=0$. Multiply the equation for $u_k$ by $e_k(x)$ and add $K$ terms.
+
+(b) Each $u_k$ is an Ornstein-Uhlenbeck process, $u_k(t)=e^{-k^2t}c_k+\sqrt{q_k}\int_0^te^{-k^2(t-s)}d\beta_k(s)$, with the variance $\tfrac{q_k}{2k^2}(1-e^{-2k^2t})$ by the isometry. Different $k$ are independent.
+
+(c) $\norm{u^K}^2=\sum u_k^2$, because the $e_k$ are orthonormal, and $\norm{\partial_xu^K}^2=\sum k^2u_k^2$, because the functions $\sqrt{2/\pi}\cos(kx)$ are orthonormal too. By Itô's formula $d(u_k^2)=2u_k\,du_k+q_k\,dt=(-2k^2u_k^2+q_k)\,dt+2\sqrt{q_k}u_k\,d\beta_k$. Add the terms.
+:ex two | Two modes in numbers
+$K=2$, $q_1=q_2=1$, $c=(1,0)$, $t=0.5$. The means are $e^{-0.5}=0.607$ and $0$, the variances $\tfrac12(1-e^{-1})=0.316$ and $\tfrac18(1-e^{-4})=0.123$. At $x=\tfrac\pi2$: $e_1=0.798$ and $e_2=0$, so $u$ is normal with mean $0.484$ and variance $0.201$. At $x=\tfrac\pi4$: $e_1=0.564$, $e_2=0.798$, so mean $0.342$ and variance $0.101+0.078=0.179$. The faster mode has reached its stationary variance $\tfrac18$ already, the slow one has not.
+:prop tail | How much do the next modes add?
+For $K\lt K'$ and all $t\ge0$
+$$\E\norm{u^{K'}(t)-u^K(t)}^2\le\sum_{K\lt k\le K'}\Big(c_k^2+\frac{q_k}{2k^2}\Big) .$$
+If $\sum c_k^2\lt\infty$ and $\sum q_k/k^2\lt\infty$, then $u^K(t)$ converges in mean square, uniformly in $t$, to a random element $u(t)$ of $L^2(0,\pi)$. For $q_k=1$ and $c=0$ the error satisfies $\E\norm{u(t)-u^K(t)}^2\le\tfrac1{2K}$.
+:proof
+The difference is $\sum_{K\lt k\le K'}u_ke_k$, and $\E u_k^2=e^{-2k^2t}c_k^2+\tfrac{q_k}{2k^2}(1-e^{-2k^2t})$. The right side is the tail of a convergent series, so $u^K(t)$ is a Cauchy sequence in the complete space of square integrable random elements of $L^2(0,\pi)$. For the last claim $\sum_{k\gt K}\tfrac1{2k^2}\le\tfrac12\int_K^\infty\tfrac{dk}{k^2}=\tfrac1{2K}$.
+:text
+**Three levels that must not be mixed up**, for $q_k=1$ and $c=0$.
+
+- **Theorem.** For every $K$ all of [[.exact]] holds. The limit $u$ exists in mean square, with $\E\norm{u(t)}^2\le\tfrac{\pi^2}{12}$.
+- **Formal expression.** One writes $du=\partial_{xx}u\,dt+dW$ for the limit. But $\E\norm{W^K(t)}^2=Kt$ and, for the stationary process, $\E\norm{\partial_{xx}u^K}^2=\sum_{k\le K}\tfrac{k^2}2$. Both go to infinity. So neither $W(t)$ nor $\partial_{xx}u(t)$ is an element of $L^2(0,\pi)$. The equation needs a new meaning, the mild solution of the section after the next one.
+- **Simulation.** A computer has a finite $K$. With exact transitions of each mode there is no error in time, and the error in space is at most $\tfrac1{2K}$ in mean square: with $K=100$ the root mean squared error is at most $0.071$, while $\norm u$ has the size $\sqrt{0.822}=0.907$.
+:check For which exponents $\alpha$ does the noise with $q_k=k^\alpha$ give a limit $u(t)$ in $L^2(0,\pi)$? And for which is the noise $W(t)$ itself in $L^2(0,\pi)$?
+:answer $\sum k^{\alpha-2}\lt\infty$ for $\alpha\lt1$, and $\sum k^\alpha\lt\infty$ for $\alpha\lt-1$. The heat equation gains two orders of smoothness.
+:problem p-modes | Energy balance | 2
+Let $q_k=1$ and $c=0$. (a) Compute the stationary energy $\E\norm{u^K}^2$ for $K=1,2,10$. (b) Use the energy equation to find $\E\norm{\partial_xu^K}^2$ in the stationary state. (c) What happens to both for $K\to\infty$? (d) An explicit Euler scheme with the time step $h$ is used for all modes. For which $K$ is it stable at $h=10^{-4}$, and what does that cost?
+:hint For (d) mode $k$ is an Ornstein-Uhlenbeck process with $\lambda=k^2$. Use [[sp-num-bias]].
+:sol
+(a) $\sum_{k\le K}\tfrac1{2k^2}$: $0.5$, $0.625$, $0.775$.
+
+(b) In the stationary state the mean of $\norm{u^K}^2$ is constant, so $2\E\norm{\partial_xu^K}^2=\tr Q_K=K$, and the value is $\tfrac K2$.
+
+(c) The energy converges to $\tfrac{\pi^2}{12}=0.822$, but $\E\norm{\partial_xu^K}^2\to\infty$. The limit is a function without a derivative in $L^2$.
+
+(d) $hK^2\lt2$, so $K\le141$. Ten times more modes need a time step that is a hundred times smaller. Exact transitions of the modes, or the implicit scheme with $\theta=\tfrac12$, have no such restriction.

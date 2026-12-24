@@ -1,0 +1,229 @@
+# sp-mart S1
+label: Module S1
+title: Randomness in Time: Martingales, Stopping Times and Convergence
+short: Martingales and stopping
+src: New module of the stochastic sequence (S1), built from definitions.
+Information arrives step by step, and decisions may use only what has already arrived. This module makes that rule precise and draws its consequences. A fair game stays fair under every strategy that does not see the future, also if one stops at a clever time, as long as the time or the losses are bounded. It then proves that every nonnegative fair game settles down in the long run, and uses this to show that stochastic gradient descent with decreasing steps finds its target.
+:goal
+- Decide whether a process is adapted, predictable or a martingale, and prove it with one conditional expectation.
+- Use a stopped martingale to compute the probability and the expected time of an exit.
+- Say which condition of the stopping theorem fails in a strategy that seems to win.
+- Prove that a stochastic approximation converges with a supermartingale.
+:note What you need and how the module is built
+**From earlier modules.** Conditional expectation and its rules ([[mp-cond-ce]], [[mp-cond-rules]]), dominated convergence and Fatou's lemma ([[mp-limits-dct]], [[mp-limits-fatou]]), completeness of $L^2$ ([[mp-modes-complete]]) and Hoeffding's lemma ([[conc-lem-hoeffding]]).
+
+**Setting.** Time is $n=0,1,2,\dots$ in the whole module. Continuous time follows in Module 65, where the same statements return for continuous paths.
+=== s1 | Information and fair games
+You play a game with several rounds. Before each round you may choose your stake, using everything that has happened so far. The first task is to say what "so far" means.
+:def filt | Filtration, adapted, predictable
+A **filtration** is an increasing sequence of sigma-algebras $\mathcal F_0\subset\mathcal F_1\subset\cdots$. $\mathcal F_n$ is the information at time $n$. A process $(X_n)$ is **adapted** if $X_n$ is $\mathcal F_n$-measurable for every $n$: its value is known at time $n$. A process $(H_n)_{n\ge1}$ is **predictable** if $H_n$ is $\mathcal F_{n-1}$-measurable: its value is known one step before.
+:def mart | Martingale
+An adapted process $(M_n)$ with $\E|M_n|\lt\infty$ is a **martingale** if $\E[M_{n+1}\mid\mathcal F_n]=M_n$ for all $n$. It is a **submartingale** if $\E[M_{n+1}\mid\mathcal F_n]\ge M_n$ and a **supermartingale** if $\E[M_{n+1}\mid\mathcal F_n]\le M_n$.
+:text
+A martingale is a fair game, a supermartingale is unfavorable, a submartingale is favorable.
+:ex walk | Three martingales in one walk
+Let $\xi_1,\xi_2,\dots$ be independent with $P(\xi_i=\pm1)=\tfrac12$, $S_n=\xi_1+\cdots+\xi_n$, and let $\mathcal F_n$ be the information of the first $n$ tosses. Then $S_n$ is a martingale, since $\E[\xi_{n+1}\mid\mathcal F_n]=0$. Next, $S_{n+1}^2=S_n^2+2S_n\xi_{n+1}+1$, so $\E[S_{n+1}^2\mid\mathcal F_n]=S_n^2+1$, and $S_n^2-n$ is a martingale. Finally $\E e^{\theta\xi}=\cosh\theta$, so $e^{\theta S_n}/(\cosh\theta)^n$ is a martingale for every real $\theta$.
+:prop basic | Many steps, and convex functions
+(a) For a martingale, $\E[M_m\mid\mathcal F_n]=M_n$ for all $m\ge n$. In particular $\E M_m=\E M_0$.
+
+(b) If $M$ is a martingale and $\varphi$ is convex with $\E|\varphi(M_n)|\lt\infty$ for all $n$, then $\varphi(M_n)$ is a submartingale.
+
+(c) If $Y\in L^1$, then $M_n=\E[Y\mid\mathcal F_n]$ is a martingale.
+:proof
+(a) By induction on $m$, with the tower rule: $\E[M_{m+1}\mid\mathcal F_n]=\E\big[\E[M_{m+1}\mid\mathcal F_m]\mid\mathcal F_n\big]=\E[M_m\mid\mathcal F_n]=M_n$.
+
+(b) Jensen's inequality for conditional expectations gives $\E[\varphi(M_{n+1})\mid\mathcal F_n]\ge\varphi(\E[M_{n+1}\mid\mathcal F_n])=\varphi(M_n)$.
+
+(c) $\E\big[\E[Y\mid\mathcal F_{n+1}]\mid\mathcal F_n\big]=\E[Y\mid\mathcal F_n]$, again by the tower rule.
+:thm transform | No strategy beats a fair game
+Let $M$ be a martingale and let $H$ be predictable with $|H_n|\le c_n$ for constants $c_n$. Then the gain $(H\cdot M)_n=\sum_{k=1}^nH_k(M_k-M_{k-1})$ is a martingale with mean 0. If $M$ is a supermartingale and $H_n\ge0$, the gain is a supermartingale.
+:proof
+The gain is adapted and integrable, because $H_k$ is bounded. As $H_{n+1}$ is known at time $n$, it can be taken out of the conditional expectation:
+$$\E\big[(H\cdot M)_{n+1}-(H\cdot M)_n\mid\mathcal F_n\big]=H_{n+1}\,\E[M_{n+1}-M_n\mid\mathcal F_n]=0 .$$
+For a supermartingale the last factor is at most 0, and $H_{n+1}\ge0$ keeps the sign.
+:text
+**Where predictability is used.** A stake that sees the coming toss, $H_n=\xi_n$, gives the gain $\sum\xi_k^2=n$. The theorem fails at the step that takes $H_{n+1}$ out of the expectation.
+:check Is $X_n=\max(S_0,\dots,S_n)$ a martingale, a submartingale or neither?
+:answer A submartingale, because it is adapted and never falls. It is not a martingale, since its mean grows.
+:memo
+- **Martingale.** Adapted, integrable, $\E[M_{n+1}\mid\mathcal F_n]=M_n$.
+- **Transform.** Predictable bounded stakes on a martingale give a martingale.
+- **Convex.** A convex function of a martingale is a submartingale.
+=== s2 | Stopping
+You may also decide when to leave the game. The rule must not use the future.
+:def stop | Stopping time
+A random time $\tau$ with values in $\{0,1,2,\dots\}\cup\{\infty\}$ is a **stopping time** if $\{\tau\le n\}\in\mathcal F_n$ for every $n$. The stopped process is $M_{n\wedge\tau}$ with $n\wedge\tau=\min(n,\tau)$.
+:text
+"The first time that $S_n=5$" is a stopping time. "The last time before 100 that $S_n=0$" is not, because at time 60 nobody knows whether the walk will return.
+:thm bounded | Stopping a fair game
+Let $M$ be a martingale and $\tau$ a stopping time. Then the stopped process $M_{n\wedge\tau}$ is a martingale. If $\tau\le N$ for a constant $N$, then $\E M_\tau=\E M_0$.
+:proof
+Let $H_k=\mathbf 1\{\tau\ge k\}$. Since $\{\tau\ge k\}$ is the complement of $\{\tau\le k-1\}\in\mathcal F_{k-1}$, the process $H$ is predictable, and it is bounded. The gain is $\sum_{k\le n}\mathbf 1\{\tau\ge k\}(M_k-M_{k-1})=M_{n\wedge\tau}-M_0$. By [[.transform]] it is a martingale with mean 0. For $n=N$ we have $n\wedge\tau=\tau$.
+:text
+**Bounded is essential.** Let $\tau$ be the first time that the walk is at 1. By [[.ruin]] below, the walk reaches 1 before $-a$ with probability $\tfrac a{a+1}$ for every $a$, so $\tau\lt\infty$ almost surely. So $S_\tau=1$ and $\E S_\tau=1\ne0=\E S_0$. The time $\tau$ is finite but not bounded, and before it the walk can fall arbitrarily low. The following theorem says what is enough.
+:thm ost | Optional stopping
+Let $M$ be a martingale and $\tau$ a stopping time with $\tau\lt\infty$ almost surely. Then $\E M_\tau=\E M_0$ if one of these conditions holds.
+
+(a) $|M_{n\wedge\tau}|\le Y$ for all $n$ with one integrable variable $Y$, for example a constant.
+
+(b) $\E\tau\lt\infty$ and there is a constant $c$ with $\E\big[|M_{n+1}-M_n|\mid\mathcal F_n\big]\le c$ on $\{\tau\gt n\}$ for all $n$.
+:proof
+(a) $\E M_{n\wedge\tau}=\E M_0$ by [[.bounded]], and $M_{n\wedge\tau}\to M_\tau$ almost surely because $\tau$ is finite. Dominated convergence gives $\E M_\tau=\E M_0$.
+
+(b) We find a dominating variable. $|M_{n\wedge\tau}|\le Y=|M_0|+\sum_{k\ge0}|M_{k+1}-M_k|\,\mathbf 1\{\tau\gt k\}$. As $\{\tau\gt k\}\in\mathcal F_k$, the mean of each term is at most $c\,P(\tau\gt k)$, so $\E Y\le\E|M_0|+c\sum_{k\ge0}P(\tau\gt k)=\E|M_0|+c\,\E\tau\lt\infty$. Apply (a).
+:text
+In the example $\tau$ is the first time at 1, the steps are bounded by 1, and the conclusion is false. So (b) shows that $\E\tau=\infty$: the certain win takes an infinite expected time.
+:thm ruin | Leaving an interval
+Let the steps be independent with $P(\xi=1)=p$ and $P(\xi=-1)=q=1-p$, $0\lt p\lt1$, let $a,b\ge1$ be integers and $\tau$ the first time that $S_n=-a$ or $S_n=b$. Then $\E\tau\lt\infty$, and
+
+- for $p=\tfrac12$: $P(S_\tau=b)=\dfrac a{a+b}$ and $\E\tau=ab$.
+- for $p\ne\tfrac12$ and $r=\tfrac qp$: $P(S_\tau=b)=\dfrac{1-r^a}{1-r^{a+b}}$ and $\E\tau=\dfrac{\E S_\tau}{p-q}$.
+:proof
+**The time is integrable.** From every point inside, $a+b$ steps upward in a row lead out. This has a probability of at least $\delta=p^{a+b}\gt0$, so $P(\tau\gt k(a+b))\le(1-\delta)^k$, and $\E\tau=\sum_nP(\tau\gt n)\lt\infty$.
+
+**Fair case.** $S$ is a martingale with bounded values until $\tau$, so $0=\E S_\tau=b\,u-a(1-u)$ for $u=P(S_\tau=b)$, and $u=\tfrac a{a+b}$. $S_n^2-n$ is a martingale. Its increments are $2S_n\xi_{n+1}$, bounded by $2(a+b)$ before $\tau$, so condition (b) gives $\E\tau=\E S_\tau^2=b^2\tfrac a{a+b}+a^2\tfrac b{a+b}=ab$.
+
+**Biased case.** $\E r^{\xi}=p\,\tfrac qp+q\,\tfrac pq=1$, so $r^{S_n}$ is a martingale, bounded until $\tau$. Hence $1=u\,r^b+(1-u)\,r^{-a}$, and solving for $u$ gives the formula. $S_n-(p-q)n$ is a martingale with bounded steps, and (b) gives $\E S_\tau=(p-q)\E\tau$.
+:ex casino | A small disadvantage
+You have 50 euros, bet 1 euro on red each time with $p=\tfrac{18}{37}$, and stop at 100 or 0. Then $r=\tfrac{19}{18}$ and the probability of success is $\tfrac{1-r^{50}}{1-r^{100}}=\tfrac1{1+r^{50}}\approx0.063$, not $\tfrac12$. The game lasts about 1620 rounds on average. A bold player who bets all 50 euros once succeeds with probability $0.486$.
+:check For the fair walk from 0, what is the probability of reaching $1$ before $-999$, and how long does it take on average?
+:answer $\tfrac{999}{1000}$, and $999$ steps. A nearly certain small win is paid for by a rare large loss and a long expected time.
+:memo
+- **Bounded stopping.** $\tau\le N$ implies $\E M_\tau=\E M_0$.
+- **Fair exit.** $P(\text{hit }b\text{ before }-a)=\tfrac a{a+b}$ and $\E\tau=ab$.
+- **Conditions.** Bounded until $\tau$, or integrable $\tau$ with bounded steps.
+=== s3 | Maxima and convergence
+Two questions about whole paths: how large does a process get at any time, and does it settle?
+:thm max | Doob's maximal inequality in discrete time
+Let $X_0,\dots,X_n$ be a nonnegative submartingale and $c\gt0$. Then $P\big(\max_{k\le n}X_k\ge c\big)\le\tfrac1c\,\E X_n$.
+:proof
+Let $A_k$ be the event that $X_k\ge c$ for the first time at $k$. These events are disjoint, $A_k\in\mathcal F_k$, and their union is the event in question. On $A_k$ we have $X_k\ge c$, and $\E[X_n\mid\mathcal F_k]\ge X_k$. So
+$$c\,P(A_k)\le\E[X_k\mathbf 1_{A_k}]\le\E\big[\E[X_n\mid\mathcal F_k]\mathbf 1_{A_k}\big]=\E[X_n\mathbf 1_{A_k}] .$$
+Add over $k$ and use $X_n\ge0$.
+:cor kolm | Kolmogorov's inequality
+For independent $\xi_i$ with mean 0 and finite variance, $P\big(\max_{k\le n}|S_k|\ge c\big)\le\tfrac1{c^2}\Var(S_n)$.
+:proof
+$S$ is a martingale, so $S_k^2$ is a nonnegative submartingale by [[.basic]](b). Apply [[.max]] with $c^2$.
+:text
+Chebyshev's inequality gives the same bound for the single value $S_n$. The maximum over all times costs nothing extra.
+
+A process that does not converge must swing across some interval infinitely often. Doob's idea is to bet against the swings.
+:lem upcross | Upcrossings
+For a supermartingale $X$ and numbers $a\lt b$ let $U_n$ be the number of times that $X$ has risen from a value of at most $a$ to a value of at least $b$ up to time $n$. Then $(b-a)\,\E U_n\le\E\max(a-X_n,0)$.
+:proof
+Bet 1 per step from the moment at which $X\le a$ until $X\ge b$, then pause until $X\le a$ again. The stake $H$ is predictable, with values 0 and 1. Each completed upcrossing wins at least $b-a$. If a phase is unfinished at time $n$, it started at a value of at most $a$, so it loses at most $\max(a-X_n,0)$. Hence $(H\cdot X)_n\ge(b-a)U_n-\max(a-X_n,0)$. By [[.transform]] the mean of the left side is at most 0.
+:thm conv | Convergence of supermartingales
+A supermartingale with $\sup_n\E|X_n|\lt\infty$ converges almost surely to a variable $X_\infty$ with $\E|X_\infty|\lt\infty$. In particular every nonnegative supermartingale converges almost surely, and $\E X_\infty\le\E X_0$.
+:proof
+Let $a\lt b$ be rational. By the lemma $\E U_n\le\tfrac{|a|+\sup_n\E|X_n|}{b-a}$ for all $n$. The number $U_\infty=\lim U_n$ of all upcrossings has a finite mean by monotone convergence, so it is finite almost surely. If $\liminf X_n\lt\limsup X_n$, there are rational numbers $a\lt b$ in between, and $[a,b]$ is crossed infinitely often. There are countably many pairs, so this event has probability 0, and $X_n$ converges in $[-\infty,\infty]$. By Fatou's lemma $\E|X_\infty|\le\liminf\E|X_n|\lt\infty$, so the limit is finite.
+
+For $X_n\ge0$ we have $\E|X_n|=\E X_n\le\E X_0$, and Fatou's lemma gives $\E X_\infty\le\E X_0$.
+:thm l2 | Bounded variance gives convergence in mean square
+A martingale with $\sup_n\E M_n^2\lt\infty$ converges almost surely and in $L^2$, and $\E M_\infty=\E M_0$.
+:proof
+Almost sure convergence follows from [[.conv]], since $\E|M_n|\le\sqrt{\E M_n^2}$. The increments $D_k=M_k-M_{k-1}$ are orthogonal: for $j\lt k$, $\E[D_jD_k]=\E\big[D_j\E[D_k\mid\mathcal F_{k-1}]\big]=0$. So $\E M_n^2=\E M_0^2+\sum_{k\le n}\E D_k^2$, and the series $\sum\E D_k^2$ converges. Then $\E(M_m-M_n)^2=\sum_{n\lt k\le m}\E D_k^2\to0$, so $M_n$ is a Cauchy sequence in $L^2$. The space is complete, and the limit in $L^2$ equals the almost sure limit, because a subsequence converges almost surely to it. Convergence in $L^2$ implies convergence of the means.
+:check $M_n$ is the wealth of a player who bets half of his money on a fair coin in every round. Does $M_n$ converge? To what, and does the mean converge too?
+:answer It is a nonnegative martingale, so it converges almost surely. $\log M_n$ is a sum of independent terms with the mean $\tfrac12(\log1.5+\log0.5)\lt0$, so $M_n\to0$. But $\E M_n=M_0$ for all $n$. The variance is not bounded, and the last theorem does not apply.
+:memo
+- **Maximal inequality.** $P(\max_{k\le n}X_k\ge c)\le\E X_n/c$ for nonnegative submartingales.
+- **Convergence.** Nonnegative supermartingales converge almost surely.
+- **Means.** They converge too if the second moments are bounded.
+=== s4 | Three uses in statistics and learning
+:thm wald | Wald's identity
+Let $X_1,X_2,\dots$ be i.i.d. with $\E|X_1|\lt\infty$ and mean $\mu$, and let $\tau$ be a stopping time with $\E\tau\lt\infty$. Then $\E\sum_{k=1}^\tau X_k=\mu\,\E\tau$.
+:proof
+$M_n=\sum_{k\le n}(X_k-\mu)$ is a martingale, and $\E\big[|X_{n+1}-\mu|\mid\mathcal F_n\big]=\E|X_1-\mu|$ is a constant. By [[.ost]](b) $\E M_\tau=0$. The sums $\sum_{k\le\tau}X_k$ and $\mu\tau$ are integrable, so they can be separated.
+:thm azuma | Azuma-Hoeffding inequality
+Let $M$ be a martingale with $|M_k-M_{k-1}|\le c_k$ for constants $c_k$. Then for $t\ge0$, $P(M_n-M_0\ge t)\le\exp\Big(-\dfrac{t^2}{2\sum_{k\le n}c_k^2}\Big)$.
+:proof
+Given $\mathcal F_{k-1}$ the increment $D_k$ has the mean 0 and lies in $[-c_k,c_k]$. The proof of Hoeffding's lemma ([[conc-lem-hoeffding]]) uses only these two facts, so $\E[e^{\lambda D_k}\mid\mathcal F_{k-1}]\le e^{\lambda^2c_k^2/2}$. Taking out what is known, step by step from the last factor to the first, gives $\E e^{\lambda(M_n-M_0)}\le e^{\lambda^2\sum c_k^2/2}$. Markov's inequality and $\lambda=t/\sum c_k^2$ finish the proof.
+:lem rmlem | A recursion that goes to zero
+Let $a_n\ge0$, $b_n\ge0$ and $\gamma_n\in[0,1]$ with $a_{n+1}\le(1-\gamma_n)a_n+b_n$, $\sum\gamma_n=\infty$ and $\sum b_n\lt\infty$. Then $a_n\to0$.
+:proof
+$a_n+\sum_{k\ge n}b_k$ does not increase, so it converges, and $a_n$ has a limit $L\ge0$. Adding up $\gamma_na_n\le a_n-a_{n+1}+b_n$ gives $\sum\gamma_na_n\lt\infty$. If $L$ were positive, $\sum\gamma_na_n$ would diverge together with $\sum\gamma_n$. So $L=0$.
+:thm rm | Stochastic approximation finds the mean
+Let $x_{n+1}=x_n-\gamma_n(x_n-\theta+\xi_{n+1})$ with constants $\gamma_n\in(0,1]$, and noise with $\E[\xi_{n+1}\mid\mathcal F_n]=0$ and $\E[\xi_{n+1}^2\mid\mathcal F_n]\le\sigma^2$, and let $\E x_0^2\lt\infty$. If $\sum\gamma_n=\infty$ and $\sum\gamma_n^2\lt\infty$, then $x_n\to\theta$ almost surely and in $L^2$.
+:proof
+Let $e_n=x_n-\theta$. Then $e_{n+1}=(1-\gamma_n)e_n-\gamma_n\xi_{n+1}$. The mixed term has the conditional mean 0, so
+$$\E[e_{n+1}^2\mid\mathcal F_n]\le(1-\gamma_n)^2e_n^2+\gamma_n^2\sigma^2\le e_n^2+\gamma_n^2\sigma^2 .$$
+**Almost sure limit.** $Y_n=e_n^2+\sigma^2\sum_{k\ge n}\gamma_k^2$ is a nonnegative supermartingale, so it converges almost surely, and with it $e_n^2$ to some $Z\ge0$.
+
+**The limit is 0.** Taking means and using $(1-\gamma_n)^2\le1-\gamma_n$, the numbers $a_n=\E e_n^2$ satisfy [[.rmlem]] with $b_n=\gamma_n^2\sigma^2$. So $\E e_n^2\to0$, which is the convergence in $L^2$. By Fatou's lemma $\E Z\le\liminf\E e_n^2=0$, hence $Z=0$.
+:text
+This is stochastic gradient descent for $f(x)=\tfrac12(x-\theta)^2$. With $\gamma_n=\tfrac1{n+1}$ and $\xi_{n+1}=\theta-X_{n+1}$, the iterate is the running average of the data, and the theorem contains a strong law of large numbers for finite variances. The two conditions on the steps have clear roles: $\sum\gamma_n=\infty$ makes it possible to reach $\theta$ from every start, and $\sum\gamma_n^2\lt\infty$ makes the noise die out.
+:check Do the steps $\gamma_n=\tfrac1{\sqrt{n+1}}$ and $\gamma_n=\tfrac1{(n+1)^2}$ satisfy the conditions? What goes wrong?
+:answer The first violates the second condition: the noise is damped too slowly for this proof, although the mean squared error still goes to 0. The second violates the first: later data have so little weight that the errors of the first steps never average out, and the iterate settles at a wrong random place.
+:memo
+- **Wald.** $\E\sum_{k\le\tau}X_k=\mu\,\E\tau$ for integrable stopping times.
+- **Azuma.** Bounded martingale steps give a normal tail with $\sum c_k^2$.
+- **Steps of stochastic approximation.** $\sum\gamma_n=\infty$ and $\sum\gamma_n^2\lt\infty$.
+=== practice | Practice problems
+:problem p1 | Fair, favorable, or neither | 1
+$S_n$ is the fair walk. Classify with respect to its own information: (a) $S_n^3$, (b) $S_n^3-3nS_n$, (c) $|S_n|$, (d) $S_{n+1}$, (e) $2^n\,\mathbf 1\{\xi_1=\cdots=\xi_n=1\}$.
+:hint Expand $(S_n+\xi)^3$ and take the conditional mean.
+:sol
+(a) $\E[(S_n+\xi)^3\mid\mathcal F_n]=S_n^3+3S_n$. The change $3S_n$ has no fixed sign, so it is neither a sub- nor a supermartingale.
+
+(b) $\E[S_{n+1}^3-3(n+1)S_{n+1}\mid\mathcal F_n]=S_n^3+3S_n-3(n+1)S_n=S_n^3-3nS_n$. A martingale.
+
+(c) A submartingale, as a convex function of a martingale.
+
+(d) Not adapted, so none of these.
+
+(e) A martingale: given $n$ wins the value is $2^{n+1}$ or 0 with equal chances. It is the wealth of a player who always bets everything. It converges to 0 almost surely, although its mean is 1.
+:problem p2 | A walk with a small drift | 1
+A signal is $+1$ with probability $0.6$ and $-1$ with probability $0.4$. You decide "positive drift" when the sum of the signals first reaches $+5$ and "negative drift" when it reaches $-5$. (a) What is the probability of the wrong decision? (b) How many signals do you need on average? (c) Compare with a fixed number of 25 signals and a majority vote.
+:hint $r=\tfrac23$ in [[.ruin]].
+:sol
+(a) $P(S_\tau=5)=\frac{1-r^5}{1-r^{10}}=\frac1{1+r^5}=\frac1{1+0.1317}=0.884$, so the error is $0.116$.
+
+(b) $\E S_\tau=5(0.884-0.116)=3.84$, and $\E\tau=\tfrac{3.84}{0.2}\approx19.2$.
+
+(c) With 25 signals the error is $P(\text{Bin}(25,0.6)\le12)\approx0.154$. The sequential rule makes fewer errors with fewer signals on average. It stops early when the evidence is clear.
+:problem p3 | Waiting for a pattern | 2
+A fair coin is tossed until the pattern HH appears for the first time, or, in a second experiment, until HT appears. (a) Before each toss a new player arrives with 1 euro and bets it on H. If she wins, she has 2 euros and bets them on the second letter of the pattern. Show that (total winnings) minus (number of tosses) is a martingale. (b) How much do the players hold when HH appears, and when HT appears? (c) Compute the expected number of tosses for both patterns.
+:hint Which players are still in the game when the pattern appears?
+:sol
+(a) Every bet is fair, and one euro of new money comes in per toss. So the money held by the players at time $n$ minus $n$ has the conditional mean change 0. The amounts are bounded, and the waiting time has a finite mean, because in every block of two tosses the pattern appears with probability $\tfrac14$.
+
+(b) For HH: the player who entered at the last but one toss has 4 euros. The one who entered at the last toss has won her first bet and holds 2. Together 6. For HT: the last but one player has 4 euros. The last one bet on H and lost. Together 4.
+
+(c) By [[.ost]](b) the expected number of tosses equals the money: 6 for HH and 4 for HT. The two patterns have the same probability at each fixed place, but HH overlaps with itself, so its occurrences come in clusters and the first one is later.
+:problem p4 | Leaving when ahead, with a deadline | 2
+You play the fair walk and stop when you are 1 ahead, at the latest after 4 rounds. (a) List the probabilities of stopping with the gain 1. (b) What is your average result if you never get ahead? (c) Verify $\E S_\tau=0$. (d) What happens to the answers of (a) and (b) for a later and later deadline?
+:sol
+(a) The gain 1 is reached for the first time at round 1 with probability $\tfrac12$, and at round 3 with the path $-+\,+$, probability $\tfrac18$. Together $\tfrac58$.
+
+(b) The other paths have the probability $\tfrac38$ and never reach 1 within 4 rounds. They end at $0$, $-2$ or $-4$. Of the 16 paths of length 4, these 6 are: $-+-+$ and $--++$ ending at 0, $-+--$, $--+-$ and $---+$ ending at $-2$, and $----$ ending at $-4$. The mean is $\tfrac{0+0-2-2-2-4}6=-\tfrac53$.
+
+(c) $\tfrac58\cdot1+\tfrac38\cdot\big(-\tfrac53\big)=0$.
+
+(d) The probability of success tends to 1, and so the probability of failure tends to 0. By (c) the probability of failure times the average loss always equals the probability of success. So the average loss in the bad cases tends to infinity: a rarer and larger bill.
+:problem p5 | A product that forgets its mean | 2
+Let $Y_i$ be independent with the values $\tfrac12$ and $\tfrac32$, each with probability $\tfrac12$, and $M_n=Y_1\cdots Y_n$. (a) Show that $M$ is a martingale that converges almost surely. (b) Show that the limit is 0 and find the typical size of $M_n$ for $n=100$. (c) Compute $\E M_n^2$. Why does [[.l2]] not apply? (d) What does this say about signals that are multiplied by independent random factors with mean 1 in every layer of a network?
+:sol
+(a) $\E Y_i=1$, so $\E[M_{n+1}\mid\mathcal F_n]=M_n$. It is nonnegative, so [[.conv]] applies.
+
+(b) $\tfrac1n\log M_n\to\E\log Y=\tfrac12\log\tfrac34=-0.144$ by the law of large numbers, so $M_n\to0$. For $n=100$ the typical size is $e^{-14.4}\approx6\cdot10^{-7}$.
+
+(c) $\E Y^2=\tfrac12(\tfrac14+\tfrac94)=\tfrac54$, so $\E M_n^2=(\tfrac54)^n\to\infty$. The second moments are not bounded.
+
+(d) Preserving the mean of the signal in each layer is not enough. The typical signal dies out, while a few huge values keep the mean at 1. What matters is the mean of the logarithm, or a small variance per layer, as in [[dl-init]].
+:problem p6 | A constant step does not converge | 2
+In [[.rm]] let $\gamma_n=\gamma\in(0,1)$ be constant and let the noise be independent of the past with variance exactly $\sigma^2$. (a) Find the limit of $\E(x_n-\theta)^2$. (b) Show that $x_n$ does not converge almost surely if $\sigma\gt0$ and the noise is normal. (c) What do you gain by averaging the iterates?
+:hint For (a) solve $a=(1-\gamma)^2a+\gamma^2\sigma^2$. For (b) look at $x_{n+1}-x_n$.
+:sol
+(a) $a=\dfrac{\gamma^2\sigma^2}{1-(1-\gamma)^2}=\dfrac{\gamma\sigma^2}{2-\gamma}$, and the recursion contracts to it with the factor $(1-\gamma)^2$.
+
+(b) If $x_n$ converged, $x_{n+1}-x_n=-\gamma(e_n+\xi_{n+1})$ would go to 0. But given the past this is a normal variable with variance $\gamma^2\sigma^2$, so $P(|x_{n+1}-x_n|\gt\gamma\sigma\mid\mathcal F_n)\ge P(|Z|\gt1)\gt0.3$ for every $n$. The probability that it never happens in $m$ consecutive steps is at most $0.7^m$, so with probability 1 it happens infinitely often.
+
+(c) Adding up the recursion gives $\tfrac1n\sum_{k\lt n}e_k=-\tfrac1n\sum_{k\lt n}\xi_{k+1}-\tfrac{e_n-e_0}{\gamma n}$. The first term has the variance $\tfrac{\sigma^2}n$ and the second is of smaller order. So the average converges with the best possible rate, whatever $\gamma$ is.
+:problem p7 | Choosing the best of three offers | 2
+Three offers arrive one after the other, independent and uniform on $[0,1]$. After each one you accept it and stop, or decline it forever. The last one must be accepted. (a) Let $v_k$ be the best expected value when $k$ offers are still to come. Show $v_1=\tfrac12$ and $v_{k+1}=\tfrac12(1+v_k^2)$. (b) Compute $v_2$, $v_3$ and the optimal rule. (c) Let $V_0=v_3$, and for $n\ge1$ let $V_n$ be the best expected result of a player who still holds offer $n$, given the first $n$ offers. Show that $V_n$ is a supermartingale, and that $\E[V_{n+1}\mid\mathcal F_n]=V_n$ as long as it is optimal to go on.
+:hint $\E\max(U,v)=v\cdot v+\int_v^1u\,du$.
+:sol
+(a) With one offer left the mean is $\tfrac12$. With $k+1$ offers you accept the next value $U$ exactly if $U\ge v_k$, so $v_{k+1}=\E\max(U,v_k)=v_k^2+\tfrac{1-v_k^2}2$.
+
+(b) $v_2=\tfrac58=0.625$ and $v_3=\tfrac12(1+0.390625)=0.695$. Accept the first offer if it is at least $0.625$, the second if it is at least $0.5$, and the third in any case.
+
+(c) The player accepts or goes on, so $V_n=\max(U_n,v_{3-n})$ for $n=1,2$ and $V_3=U_3$. By (a), $\E[V_{n+1}\mid\mathcal F_n]=v_{3-n}\le V_n$. Going on is optimal exactly if $U_n\le v_{3-n}$, and then $V_n=v_{3-n}$. Waiting costs nothing until the optimal time and something after it. This backward calculation is dynamic programming.

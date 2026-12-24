@@ -1,0 +1,38 @@
+# sp-anal 67
+items: 67.A
+problems: 13
+before: sp-anal-mall
+=== state | Time reversal when the noise depends on the position
+[[sp-anal-rev]] assumes a constant $\sigma$. If the noise coefficient depends on $x$, the reversed drift has one more term. It is easy to forget, and then the reversed process has the wrong law.
+:text
+**Setting.** Time $t$ runs from 0 to $T$. $dX=a(X,t)\,dt+\sigma(X,t)\,dB$ in $\R^d$, $A=\sigma\sigma^T$ with entries $A_{ij}(x,t)$, and $p_t$ is the density of $X_t$. The reversed process is $Y_t=X_{T-t}$.
+:thm staterev | The reversed drift
+Assume that $\sigma(x,t)$ is an invertible matrix with a bounded inverse, that $p_t$ is positive and smooth, that $a,\sigma$ and the function $\bar a$ below are smooth and bounded with bounded derivatives, and that $p_t$ and its derivatives vanish at infinity. Then $Y$ is a diffusion with the noise matrix $A(\cdot,T-t)$ and the drift $\bar a(\cdot,T-t)$,
+$$\bar a_i=-a_i+\frac1{p_t}\sum_j\partial_j(A_{ij}p_t)=-a_i+\sum_j\partial_jA_{ij}+\sum_jA_{ij}\,\partial_j\log p_t .$$
+:proof
+Let $\mathcal L_r$ be the generator of $X$ at time $r$ and $\bar{\mathcal L}_rf=\sum_i\bar a_i\partial_if+\tfrac12\sum_{ij}A_{ij}\partial_{ij}f$ with coefficients at time $r$. We show the identity of step 1 in the proof of [[sp-anal-rev]]:
+$$\frac d{dr}\E[f(X_r)g(X_u)]=-\E\big[(\bar{\mathcal L}_rf)(X_r)\,g(X_u)\big],\qquad r\lt u,$$
+for test functions $f,g$. Let $v(r,x)=\E[g(X_u)\mid X_r=x]$, so $\partial_rv=-\mathcal L_rv$, and $\partial_rp=\mathcal L_r^*p$. Then
+$$\frac d{dr}\int fvp\,dx=\int\big(-fp\,\mathcal L_rv+fv\,\mathcal L_r^*p\big)dx=\int v\,\big(f\mathcal L_r^*p-\mathcal L_r^*(fp)\big)dx .$$
+With $\mathcal L^*q=-\sum_i\partial_i(a_iq)+\tfrac12\sum_{ij}\partial_{ij}(A_{ij}q)$ and the product rule,
+$$\mathcal L^*(fp)-f\mathcal L^*p=-\sum_ia_ip\,\partial_if+\sum_{ij}\partial_if\,\partial_j(A_{ij}p)+\tfrac12\sum_{ij}A_{ij}p\,\partial_{ij}f=p\,\bar{\mathcal L}f .$$
+In the middle term the two mixed terms are equal because $A$ is symmetric. This proves the identity. Step 2 of the earlier proof uses only this identity and the Markov property of $X$. So $f(Y_t)-\int_0^t\bar{\mathcal L}f(Y_r)\,dr$ is a martingale for every test function $f$. Let $M$ be $Y$ minus its integrated drift. Step 3 there, applied to the sums $\sum_k\sigma(Y_{t_k},T-t_k)^{-1}(M_{t_{k+1}}-M_{t_k})$ in place of $\sigma^{-1}(M_t-M_s)$, shows that their limit is a Brownian motion $\tilde B$, and $dY=\bar a\,dt+\sigma\,d\tilde B$.
+:cor flow | Probability flow
+The deterministic equation $\dot x=a-\tfrac12\sum_j\partial_jA_{\cdot j}-\tfrac12A\nabla\log p_t$ with $x_0\sim p_0$ has the same one-time densities $p_t$.
+:proof
+The Fokker-Planck equation is $\partial_tp=-\sum_i\partial_i\big(a_ip-\tfrac12\sum_j\partial_j(A_{ij}p)\big)=-\nabla\cdot(vp)$ with the stated velocity $v$. This is the continuity equation of the deterministic motion.
+:ex gbm | Geometric noise, checked by a second way
+Let $dX=\sigma X\,dB$, $X_0=1$. Then $A=\sigma^2x^2$, and $X_r$ is lognormal, with $\partial_x\log p_r=-\tfrac1x-\tfrac{\log x+\sigma^2r/2}{\sigma^2rx}$. The theorem gives at time $r=T-t$
+$$\bar a=2\sigma^2x-\sigma^2x-\frac{x\,(\log x+\sigma^2r/2)}r=\tfrac12\sigma^2x-\frac{x\log x}r .$$
+**Check.** $Z=\log X=\sigma B_r-\tfrac12\sigma^2r$ has constant noise. By [[sp-anal-rev]] its reversed drift is $\tfrac12\sigma^2+\sigma^2\partial_z\log p^Z_r(z)=\tfrac12\sigma^2-\tfrac{z+\sigma^2r/2}r=-\tfrac zr$. Itô's formula for $e^Z$ adds $\tfrac12\sigma^2$, which gives $x\big(-\tfrac{\log x}r+\tfrac12\sigma^2\big)$, the same. Without the term $\partial_xA=2\sigma^2x$ the drift would be too small by $2\sigma^2x$. (The coefficients are not bounded here, so this is a check of the formula and not an application of the theorem.)
+:check A stationary process with $J=ap-\tfrac12(Ap)'=0$ in one dimension is reversed. What is $\bar a$?
+:answer $\bar a=-a+\tfrac{(Ap)'}p=-a+2a=a$. The film looks the same in both directions. The square-root diffusion with its Gamma density in [[sp-exit-gamma]] is an example.
+:problem p-staterev | Which formula is right? | 2
+A generative model uses the forward noise $dX=-\tfrac12\beta(t)X\,dt+\sqrt{\beta(t)}\,dB$. A colleague changes the noise to $\sqrt{\beta(t)(1+\norm X^2)}\,dB$ and keeps the usual reversed equation with $\beta(1+\norm x^2)\nabla\log p_t$ in place of $\beta\nabla\log p_t$. (a) Which term is missing? (b) How large is it compared with the drift for large $\norm x$? (c) For which kinds of noise is no correction needed?
+:hint $A=\beta(1+\norm x^2)I$.
+:sol
+(a) $\sum_j\partial_jA_{ij}=\beta\,\partial_i(1+\norm x^2)=2\beta x_i$. The reversed drift must contain $2\beta x$.
+
+(b) The forward drift is $-\tfrac12\beta x$, so its negative is $\tfrac12\beta x$. The missing term is four times as large and points outward.
+
+(c) If every row of $A$ has the divergence 0, in particular if $A$ depends only on $t$. That covers the usual diffusion models, whose noise is $\sqrt{\beta(t)}$ times the identity.

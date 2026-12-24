@@ -1,0 +1,54 @@
+# dl-attn 50
+items: 50.A
+problems: 8
+before: dl-attn-practice
+=== length | Long contexts: the weights shrink, the differences do not
+Softmax weights add up to 1. If the context gets longer, the average weight falls like $\tfrac1n$, and the largest weight usually falls too. Does the head see less? To answer this, one needs a measure that does not depend on the number of tokens as such.
+:def clr | Centered log-weights
+Let $p$ be a vector of $n$ positive weights with sum 1, and let $C=I-\tfrac1n\mathbf 1\mathbf 1^T$ be the centering matrix of [[m0-p-center]]. The **centered log-weights** are $C\log p$, with the entries $\log p_i-\tfrac1n\sum_j\log p_j$. Their size per token is $D(p)=\tfrac1{\sqrt n}\norm{C\log p}_2$.
+:text
+$D(p)$ is the standard deviation of the numbers $\log p_1,\dots,\log p_n$. It is 0 exactly for equal weights.
+:prop scale | Temperature, shifts and copies
+Let $z\in\R^n$, $\beta\ge0$ and $p=\softmax(\beta z)$.
+
+(a) $C\log p=\beta\,Cz$. So $D(p)$ is proportional to $\beta$.
+
+(b) Adding the same number to all logits changes neither $p$ nor $D(p)$.
+
+(c) Repeat every token $m$ times, $z'=(z,z,\dots,z)\in\R^{mn}$. Then the largest weight is divided by $m$, and $D(p')=D(p)$.
+:proof
+(a) $\log p=\beta z-c\,\mathbf 1$ with the number $c=\log\sum_je^{\beta z_j}$, and $C\mathbf 1=0$. (b) Follows from (a), and $p$ does not change by [[dl-attn-o-softp]]. (c) The denominator of the softmax is multiplied by $m$, so every weight is divided by $m$. The list of numbers $\log p'_i$ consists of $m$ copies of the list $\log p_i-\log m$. Mean and shift cancel, and the average of the squared deviations is the same.
+:ex copies | Three tokens, then three hundred
+$z=(2,1,0)$ and $\beta=1$ give $p=(0.665,0.245,0.090)$ and $D(p)=\sqrt{2/3}=0.816$. With 100 copies of each token the largest weight is $0.00665$, and still $D=0.816$. The output of the head is the same weighted average in both cases. With $\beta=2$ the weights are $(0.867,0.117,0.016)$ and $D=1.633$.
+:text
+So a small largest weight is not a sign of lost information. But sometimes one wants the head to concentrate on *one* token in a long context. That costs a larger $\beta$. In the simplest random model one can say how much larger:
+:thm need | Scaling that a sharp weight requires
+Let $z_1,\dots,z_n$ be independent $N(0,1)$ and $p=\softmax(\beta z)$ with $\beta\ge0$ and $n\ge2$. Then
+$$\E\log\max_ip_i\le\beta\sqrt{2\log n}-\log n .$$
+So if $\E\log\max_ip_i\ge\log c$ for some $c\in(0,1]$, then $\beta\ge\dfrac{\log n+\log c}{\sqrt{2\log n}}$. For $n\to\infty$ this grows like $\sqrt{\tfrac12\log n}$. For fixed $\beta$, on the other hand, $D(p)\to\beta$ almost surely.
+:proof
+By Jensen's inequality $\tfrac1n\sum_je^{\beta z_j}\ge e^{\beta\bar z}$ with the mean $\bar z$. So $\log\max p=\beta\max z-\log\sum_je^{\beta z_j}\le\beta(\max z-\bar z)-\log n$. Take means: $\E\bar z=0$, and for $t\gt0$
+$$e^{t\,\E\max z}\le\E e^{t\max z}\le\sum_j\E e^{tz_j}=n\,e^{t^2/2},\qquad\text{so}\quad\E\max z\le\frac{\log n}t+\frac t2 .$$
+With $t=\sqrt{2\log n}$ the bound is $\sqrt{2\log n}$. The last claim is the law of large numbers: $D(p)^2=\beta^2\big(\tfrac1n\sum z_j^2-\bar z^2\big)\to\beta^2$.
+:ex numbers | What the bound says for real lengths
+For $\beta=1$ and $n=1000$ the bound is $3.72-6.91=-3.19$: on the logarithmic average the largest weight is at most $0.041$. For $n=10^6$ it is at most $2\cdot10^{-4}$. To keep it at $c=0.5$ one needs $\beta\ge1.67$ for $n=1000$ and $\beta\ge2.50$ for $n=10^6$.
+:text
+**How far does this go?** The condition is necessary. The proof does not show that it is sufficient. And the logits of a trained head are neither normal nor independent. The section follows a recent paper: S. Hilton-Jones, T. J. Norman and Z. Zhu, *Modelling Attention with Aitchison Geometry*, ICML 2026, PMLR 306, pages 43115 to 43142. The authors call $\norm{C\log p}_2$ the Aitchison distance to the uniform weights. They assume that the query and the keys are independent normal vectors. Then the logits of one query are *not* independent, because they share the query. Under this assumption they show that the mean of $D(p)$ has a positive limit for growing length (Corollary 3.3) and that a scaling of the order $\sqrt{\log n}$ is necessary to keep $\E\log\max p$ bounded from below (Proposition 4.1). They also point out that other goals, such as a constant entropy, lead to other orders in the literature. The theorem above is a course version for independent logits. [[.p-query]] shows the step to their assumption.
+:check A head has the largest weight $0.3$ on a text with 100 tokens and $0.003$ on a text with 10000 tokens. Has it lost its focus?
+:answer This cannot be decided from these numbers. If every token were repeated 100 times, one would see exactly this change, and the output would be the same. Compare $D(p)$, or the ratio of the weights of two given tokens.
+:problem p-mix | Relevant tokens in a growing context | 1
+One token has the logit $s$, the other $n-1$ tokens have the logit 0. (a) Find its weight. (b) Which $s$ keeps the weight at $\tfrac12$ when $n$ grows? (c) Compute $D(p)$ for this $s$. Does it grow or fall with $n$?
+:hint For (c) the variance of a list with one entry $s$ and $n-1$ zeros is $\tfrac{s^2(n-1)}{n^2}$.
+:sol
+(a) $\frac{e^s}{e^s+n-1}$. (b) $s=\log(n-1)$. Here the logit of the relevant token must grow like $\log n$, faster than $\sqrt{\log n}$, because no other token is large by chance and the first one has to win against the sum of all. (c) $D=\tfrac{\sqrt{n-1}}n\log(n-1)$, which goes to 0. $D$ measures how different typical tokens are. It is not a measure of the sharpness at a single token. One number does not answer both questions.
+:problem p-query | Gaussian query and keys | 2
+Let $q\sim N(0,\sigma_q^2I_d)$ and $k_1,\dots,k_n\sim N(0,\sigma_k^2I_d)$ be independent and $z_j=\tfrac{q^Tk_j}{\sqrt d}$. (a) Find the law of $z$ for given $q$. (b) Show that $\E D(p)^2\to\beta^2\sigma_q^2\sigma_k^2$ for $n\to\infty$. (c) Derive the necessary condition on $\beta$ in this model. (d) Why are the logits not independent, although they are uncorrelated?
+:hint Given $q$, apply [[.need]] with $\beta s$ in place of $\beta$, where $s^2=\tfrac{\sigma_k^2\norm q^2}d$.
+:sol
+(a) Independent normal variables with mean 0 and variance $s^2=\tfrac{\sigma_k^2\norm q^2}d$.
+
+(b) Given $q$, $\E[D(p)^2\mid q]=\beta^2s^2\tfrac{n-1}n$, since the mean of the sample variance with the factor $\tfrac1n$ is $\tfrac{n-1}ns^2$. And $\E s^2=\tfrac{\sigma_k^2}d\cdot d\,\sigma_q^2$.
+
+(c) $\E[\log\max p\mid q]\le\beta s\sqrt{2\log n}-\log n$. Take the mean over $q$: $\beta\ge\frac{\log n+\log c}{\E s\,\sqrt{2\log n}}$ with $\E s\le\sigma_q\sigma_k$. The order $\sqrt{\log n}$ is the same.
+
+(d) $\E z_iz_j=0$ for $i\ne j$, but $z_i^2$ and $z_j^2$ both contain $\norm q^2$: if one logit is unusually large, the query is probably long, and the others are spread more widely too.

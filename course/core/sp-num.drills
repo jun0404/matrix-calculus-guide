@@ -1,0 +1,100 @@
+=== s1
+:drill d1 | One step
+$dX=(1-X)\,dt+0.5\,dW$, $x_0=3$, $h=0.1$, $\Delta W=0.2$. Find $x_1$.
+:hint
+$x_0+(1-x_0)h+0.5\Delta W$.
+:sol
+$3-0.2+0.1=2.9$.
+:drill d2 | Size of an increment
+What is the standard deviation of $\Delta W$ for $h=0.01$?
+:hint
+$\sqrt h$.
+:sol
+$0.1$.
+:drill d3 | Variance after two steps
+$dX=-X\,dt+dW$, $x_0=0$, $h=0.5$. Find $\Var x_2$ for the scheme and compare with $\Var X_1$.
+:hint
+$h(1+\rho^2)$ with $\rho=0.5$.
+:sol
+$0.5\cdot1.25=0.625$. Exact: $\tfrac12(1-e^{-2})=0.432$.
+:drill d4 | The systematic error of one step
+$\lambda=1$, $h=0.1$, $x=2$. Compute $(e^{-\lambda h}-1+\lambda h)x$ and the bound.
+:hint
+$e^{-0.1}=0.904837$.
+:sol
+$0.00967$, and the bound is $0.01$.
+=== s2
+:drill d5 | Coarsen
+Fine increments: $0.1,-0.2,0.4,0.1,-0.3,0$. Give the increments on the grid that is twice as coarse.
+:hint
+Add pairs.
+:sol
+$-0.1,\ 0.5,\ -0.3$.
+:drill d6 | Refine
+An increment $D=0.6$ over a step of length $2h=0.5$ is to be split with $Z=1.2$. Find the two parts.
+:hint
+$\tfrac D2\pm\sqrt{h/2}\,Z$ with $h=0.25$.
+:sol
+$\sqrt{0.125}=0.3536$, so $0.3\pm0.4243$: $0.7243$ and $-0.1243$.
+:drill d7 | Read off the order
+Errors $0.24$ and $0.17$ for $2h$ and $h$. Which order?
+:hint
+$\log_2(0.24/0.17)$.
+:sol
+$\approx0.5$.
+:drill d8 | Leading error
+$\mu=0$, $\sigma=1$, $T=1$. Use the leading term to estimate the root mean squared path error for $h=0.01$.
+:hint
+$\tfrac12e\,h$.
+:sol
+$\sqrt{0.0136}\approx0.117$.
+=== s3
+:drill d9 | Weak error of a second moment
+For $dS=\sigma S\,dW$, $S_0=1$, find $\E X_N^2$ for the scheme and the exact value for $\sigma=T=1$, $h=0.1$.
+:hint
+$(1+\sigma^2h)^N$.
+:sol
+$1.1^{10}=2.594$ and $e=2.718$.
+:drill d10 | Richardson
+Weak estimates $1.30$ for $2h$ and $1.36$ for $h$. Extrapolate.
+:hint
+$2A_h-A_{2h}$.
+:sol
+$1.42$.
+:drill d11 | Cost
+By which factor does the work of a plain simulation grow if the error is to be halved?
+:hint
+$\eps^{-3}$.
+:sol
+$8$.
+:drill d12 | Samples per level
+In a multilevel simulation the variance of the level differences halves from level to level and the cost of a sample doubles. If level 1 uses 8000 samples, how many does level 4 use when $M_l$ is proportional to $h_l$?
+:hint
+Three halvings.
+:sol
+$1000$.
+=== s4
+:drill d13 | Largest stable step
+$dX=-50X\,dt+dW$. For which $h$ does Euler-Maruyama have a limit law?
+:hint
+$h\lt2/\lambda$.
+:sol
+$h\lt0.04$.
+:drill d14 | Limit variance
+$\lambda=2$, $\sigma=1$, $h=0.5$. Find the limit variance of the scheme and of the equation.
+:hint
+$2\lambda-\lambda^2h=2$.
+:sol
+$\tfrac12$ and $\tfrac14$.
+:drill d15 | Fully implicit
+The same numbers with $\theta=1$.
+:hint
+$2\lambda+\lambda^2h=6$.
+:sol
+$\tfrac16$, too small.
+:drill d16 | Milstein term
+$b(x)=\sqrt x$. Find $\tfrac12b(x)b'(x)(\Delta W^2-h)$.
+:hint
+$bb'=\tfrac12$.
+:sol
+$\tfrac14(\Delta W^2-h)$, for every $x\gt0$.
