@@ -73,3 +73,13 @@ You observe $10^6$ noisy numbers. Ten of them have a mean different from 0, and 
 === g-mini-cube
 A smooth curve may have many small bumps. Which bumps are the worst ones for an estimator: many tiny ones or a few large ones?
 :a The ones that are just invisible in the noise. Larger bumps would be detected, smaller ones would cost little. The lower bound is found by looking for this size.
+# g-lasso
+=== g-lasso-lassobasic
+You have 200 observations and 1000 candidate variables. Least squares has infinitely many solutions with error 0. Can any method predict well?
+:a Yes, if only a few variables matter. The method must prefer simple solutions. The question is how much the variables may overlap.
+=== g-lasso-design
+A variable is entered twice in a data set by mistake. Which results of a regression are damaged: the predictions or the coefficients?
+:a The coefficients of the two copies. Only their sum has a meaning. The predictions do not change.
+=== g-lasso-interpolate
+A model reproduces 100 noisy measurements exactly, including the noise. Must its prediction for a new point be bad?
+:a Not necessarily. If the model has thousands of directions that hardly matter for the prediction, the noise can be hidden there.

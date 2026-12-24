@@ -2206,6 +2206,86 @@
 }
 ]
 },
+"g-lasso": {
+"minutes": 283,
+"core": 222,
+"sessions": [
+{
+"min": 77,
+"core": 77,
+"act": [
+17,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-lasso-d1",
+"g-lasso-d2",
+"g-lasso-p-lambda",
+"g-lasso-p-orth"
+],
+"read": [
+"g-lasso-lassobasic"
+],
+"text": "Read <a class=\"ref\" href=\"#g-lasso-lassobasic\">Two guarantees with different assumptions</a>. Practice: <a class=\"ref\" href=\"#g-lasso-d1\">Drills G8.1</a> to <a class=\"ref\" href=\"#g-lasso-d2\">G8.2</a>. Then Problems <a class=\"ref\" href=\"#g-lasso-p-lambda\">G8.1</a> and <a class=\"ref\" href=\"#g-lasso-p-orth\">G8.2</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+30,
+2,
+32
+],
+"hard": [],
+"do": [
+"g-lasso-p-near",
+"g-lasso-d3"
+],
+"read": [
+"g-lasso-design",
+"g-lasso-interpolate"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-fast\">Theorem G8.5</a> (Prediction and estimation under the restricted eigenvalue condition) from memory. Read <a class=\"ref\" href=\"#g-lasso-design\">What a duplicated column destroys, and what a random design provides</a> and <a class=\"ref\" href=\"#g-lasso-interpolate\">Fitting noise without harm</a>. Practice: <a class=\"ref\" href=\"#g-lasso-d3\">Drill G8.3</a>. Then <a class=\"ref\" href=\"#g-lasso-p-near\">Problem G8.3</a>."
+},
+{
+"min": 71,
+"core": 71,
+"act": [
+0,
+5,
+56
+],
+"hard": [],
+"do": [
+"g-lasso-d4",
+"g-lasso-d5",
+"g-lasso-p-peak",
+"g-lasso-p-conv"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-benign\">Theorem G8.8</a> (A tail that acts as a ridge penalty) from memory. Practice: <a class=\"ref\" href=\"#g-lasso-d4\">Drills G8.4</a> to <a class=\"ref\" href=\"#g-lasso-d5\">G8.5</a>. Then Problems <a class=\"ref\" href=\"#g-lasso-p-peak\">G8.4</a> and <a class=\"ref\" href=\"#g-lasso-p-conv\">G8.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-lasso-p-assess\">Problem G8.6</a>"
+],
+"do": [
+"g-lasso-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-slow\">Theorem G8.3</a> (Prediction without any condition on the design) from memory. Solve <a class=\"ref\" href=\"#g-lasso-p-assess\">Problem G8.6</a>."
+}
+]
+},
 "g-log": {
 "minutes": 356,
 "core": 266,

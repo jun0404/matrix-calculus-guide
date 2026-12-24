@@ -1,0 +1,33 @@
+=== lassobasic
+:drill d1 | A penalty level
+$\sigma=1$, $n=800$, $d=1000$, $\delta=0.05$. Compute $\lambda=2\sigma\sqrt{2\log(2d/\delta)/n}$.
+:hint
+$\log40000=10.60$.
+:sol
+$2\sqrt{0.02649}=0.3255$.
+:drill d2 | In the cone or not
+$S=\{1,2\}$. Is $v=(1,-1,2,2,1,1)$ in $\mathcal C_S$? Is $(1,-1,2,2,2,1)$?
+:hint
+Compare the sum of the last four absolute values with 6.
+:sol
+The first: $6\le6$, yes. The second: $7\gt6$, no.
+=== design
+:drill d3 | All solutions
+The Lasso for the design without the second of two equal columns gives the first coefficient $1.2$. Describe all solutions for the design with both.
+:hint
+The coefficients must have the same sign.
+:sol
+$(t,1.2-t)$ with $0\le t\le1.2$, the other coefficients unchanged.
+=== interpolate
+:drill d4 | The four terms
+$n=100$, $k=2$, $p=10^5$, $\gamma=1$, $\sigma=1$, $\norm{\theta^\star}=1$. Evaluate the bound.
+:hint
+$9\cdot10^{-4}+2\cdot10^{-5}+0.12+0.004$.
+:sol
+About $0.125$. The largest term is the price of the two useful coordinates. (The assumption on the tail holds with high probability for this ratio $p/n=1000$.)
+:drill d5 | Effective ranks
+Eigenvalues: one 10, then 1000 eigenvalues $0.01$. Compute $r_0$, $r_1$ and $R_1$.
+:hint
+The tail sum is 10.
+:sol
+$r_0=\tfrac{20}{10}=2$, $r_1=\tfrac{10}{0.01}=1000$ and $R_1=\tfrac{100}{0.1}=1000$.
