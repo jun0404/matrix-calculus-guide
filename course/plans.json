@@ -2475,6 +2475,102 @@
 }
 ]
 },
+"g-opt": {
+"minutes": 314,
+"core": 253,
+"sessions": [
+{
+"min": 63,
+"core": 63,
+"act": [
+20,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-opt-d1",
+"g-opt-d2",
+"g-opt-p-dualsvm"
+],
+"read": [
+"g-opt-primal"
+],
+"text": "Read <a class=\"ref\" href=\"#g-opt-primal\">A second problem with the same value</a>. Practice: <a class=\"ref\" href=\"#g-opt-d1\">Drills G9.1</a> to <a class=\"ref\" href=\"#g-opt-d2\">G9.2</a>. Then <a class=\"ref\" href=\"#g-opt-p-dualsvm\">Problem G9.2</a>."
+},
+{
+"min": 61,
+"core": 61,
+"act": [
+15,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-opt-p-kink",
+"g-opt-d3",
+"g-opt-d4"
+],
+"read": [
+"g-opt-select"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-fenchel\">Theorem G9.1</a> (Fenchel duality) from memory. Read <a class=\"ref\" href=\"#g-opt-select\">Gradient descent selects by its start and its metric</a>. Practice: <a class=\"ref\" href=\"#g-opt-d3\">Drills G9.3</a> to <a class=\"ref\" href=\"#g-opt-d4\">G9.4</a>. Then <a class=\"ref\" href=\"#g-opt-p-kink\">Problem G9.3</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+0,
+0,
+54
+],
+"hard": [],
+"do": [
+"g-opt-p-null",
+"g-opt-p-precond"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-precond\">Theorem G9.5</a> (Limit of preconditioned gradient descent) from memory. Solve Problems <a class=\"ref\" href=\"#g-opt-p-null\">G9.1</a> and <a class=\"ref\" href=\"#g-opt-p-precond\">G9.4</a>."
+},
+{
+"min": 65,
+"core": 65,
+"act": [
+22,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-opt-d5",
+"g-opt-d6",
+"g-opt-p-lr"
+],
+"read": [
+"g-opt-noise"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-active\">Proposition G9.4</a> (The solution as a function of the data) from memory. Read <a class=\"ref\" href=\"#g-opt-noise\">Constant steps, decreasing steps, averages</a>. Practice: <a class=\"ref\" href=\"#g-opt-d5\">Drills G9.5</a> to <a class=\"ref\" href=\"#g-opt-d6\">G9.6</a>. Then <a class=\"ref\" href=\"#g-opt-p-lr\">Problem G9.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-opt-p-assess\">Problem G9.6</a>"
+],
+"do": [
+"g-opt-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-const\">Theorem G9.7</a> (Constant step on a noisy quadratic) from memory. Solve <a class=\"ref\" href=\"#g-opt-p-assess\">Problem G9.6</a>."
+}
+]
+},
 "g-place": {
 "minutes": 139,
 "core": 139,

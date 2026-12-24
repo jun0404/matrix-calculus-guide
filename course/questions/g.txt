@@ -83,3 +83,13 @@ A variable is entered twice in a data set by mistake. Which results of a regress
 === g-lasso-interpolate
 A model reproduces 100 noisy measurements exactly, including the noise. Must its prediction for a new point be bad?
 :a Not necessarily. If the model has thousands of directions that hardly matter for the prediction, the noise can be hidden there.
+# g-opt
+=== g-opt-primal
+You minimize a cost under a budget. How much is one more unit of budget worth?
+:a The multiplier of the constraint, if it exists. It is the slope of the optimal cost as a function of the budget. At a kink or at a point where the budget is just enough for one plan it may not exist.
+=== g-opt-select
+The equation $w_1+w_2=2$ has many solutions. Gradient descent on $(w_1+w_2-2)^2$ starts at 0. Which solution does it find, and could another method find another one?
+:a $(1,1)$, because both coordinates always receive the same gradient. If the second coordinate has a step size three times as large, the answer is $(0.5,1.5)$. The loss is 0 in both cases.
+=== g-opt-noise
+SGD with a constant step does not converge. Is the law of its iterates after a long time a normal law?
+:a For very small steps approximately. For larger steps it keeps the shape of the noise. With random signs and a suitable step it is exactly uniform.
