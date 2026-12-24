@@ -28,6 +28,14 @@ partial proof, and the badge on the site says so. A false statement, or a pointe
 corrected in `course/fixes/<module>.txt` with the old and the new text. False statements are recorded in `course/reports/corrections.md`. Drills for a module of `course/core` are in `course/core/<id>.drills`. The overview boxes
 (`ov.json`) are corrected in `course/intros/overviews.json`.
 
+## Times, questions and calendars
+
+`tools/sessions.py` divides every module into sessions of 60 to 75 minutes and writes the box "Study plan". A practice problem stands after the last
+section that it needs. A placement that a person has decided is in `course/plan-fixes.json`. Opening questions are in `course/questions/*.txt`
+(`# chapter`, `=== section id`, the question, `:a` the answer, `:c` a Python expression that must be true). New sections of an existing module are in
+`course/extra/<any name>.txt` (first line `# <chapter id> <number>`, then `before:`, `problems:`, `drills:`, `items:` as described in `tools/fnd.py`).
+`tools/studycal.py` turns the sessions into Appendix G and `cal.json`. The rule that fills the weeks is written a second time in `tools/cal.js`.
+
 ## How the revised course is built
 
 ```
@@ -38,6 +46,8 @@ python3 tools/labels.py                   # every printed label matches its targ
 python3 tools/numcheck/openings.py        # numerical tests of the new statements
 python3 tools/numcheck/proofs.py          # the added proofs. Also drills_m.py, research_openings.py, research_proofs.py, residual.py
 python3 tools/workload.py                 # estimated study times
+python3 tools/workload.py --parts         # before and after by part, input of Appendix G. Build again afterwards
+python3 tools/numcheck/calendar.py        # every exercise in one session, budgets, planner against tables. Also stoch.py, questions.py, research_sets.py, m4s4.py
 python3 tools/audit.py                    # course/map.json, where-did-it-go.md, reports/audit.md
 node tools/katex-check.js                 # every formula must render
 KATEX_JS=.../katex.min.js python3 tools/render_test.py   # every chapter at two widths

@@ -18,6 +18,8 @@ is fixed in place by a `replace` edit, which must apply exactly once.
 | Theorem 73.3 (Spectral phase transition), `fr-asym-t3` | No assumption on the law of the rows apart from the covariance. | Independent Gaussian rows, with a remark on the case of finite fourth moments. Complete proof. | Module 73 |
 | Module 72, table of core tools, and headings in Modules 72, 74 and 90 | Section numbers of an older draft (for example "9, 11", "3.1", "Heuristic principle 66.3"). | Module numbers with links, headings without numbers, 74.3. | Modules 72, 74, 90 |
 | Boxes "Stated without proof" in old Modules 6, 28, 30, 37, 43, 44, 52 | Not mistakes. The statements now have complete proofs. | The box is called "Source". The proof follows it. | The modules named |
+| Introduction, table of routes | "A minimal core, about two weeks". | 115 sessions, 31 weeks at 5 hours or 16 weeks at 10 hours, computed from the study plans. | Start here, Appendix G |
+| Introduction, "What you need before starting" | A first university course in linear algebra, multivariable calculus and probability is assumed. | School algebra and calculus of one variable are enough for a start at Module B1. The three subjects are needed only for a start with a later part. | Start here |
 
 The mistakes found and corrected in the pilot (Start here and Module 4, already on `main`) and in Modules M4, S4 and
 R1 are recorded in their own change records, listed in `course/NEXT.md`.
