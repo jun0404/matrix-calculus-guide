@@ -1,0 +1,39 @@
+=== uniform
+:drill d1 | A supremum by hand
+The sample is $0.2,0.5,0.9$ and $P$ is uniform on $[0,1]$. Compute $\sup_a(P_n(-\infty,a]-a)$.
+:hint
+Look directly at the sample points.
+:sol
+At $0.2$: $\tfrac13-0.2=0.133$. At $0.5$: $\tfrac23-0.5=0.167$. At $0.9$: $0.1$. The supremum is $\tfrac16$.
+:drill d2 | Patterns
+How many patterns do intervals $[a,b]$ produce on 4 distinct points, including the empty one, and how many do all sets produce?
+:hint
+An interval picks consecutive points.
+:sol
+$\tfrac{4\cdot5}2+1=11$ and $2^4=16$.
+=== rates
+:drill d3 | A Bernstein constant
+Classification with $P(Y=1\mid X)\in\{0.1,0.8\}$ and a class that contains the Bayes classifier. Give $h$ and $B$.
+:hint
+$|2\eta-1|$ takes two values.
+:sol
+$|2\eta-1|\in\{0.8,0.6\}$, so $h=0.6$ and $B=\tfrac53$.
+:drill d4 | Slow and fast in numbers
+$N=100$, $\delta=0.05$, $n=10^4$, $B=2$. Compute $L=\log(N/\delta)$, the fast bound $(2B+\tfrac83)\tfrac Ln$ and the slow bound $\sqrt{2\log(2N/\delta)/n}$.
+:hint
+$\log2000=7.60$ and $\log4000=8.29$.
+:sol
+$L=7.60$. Fast: $6.67\cdot7.6\cdot10^{-4}=0.0051$. Slow: $\sqrt{16.59\cdot10^{-4}}=0.0407$.
+=== near
+:drill d5 | A fixed point
+$G(r)=0.02\,r$. Find the smallest $r$ with $G(r)\le\tfrac12r^2$.
+:hint
+Divide by $r$.
+:sol
+$r=0.04$.
+:drill d6 | Another one
+$G(r)=\sqrt{r/n}$ with $n=16\cdot10^3$. Solve $G(r)=\tfrac12r^2$ and give $r^2$.
+:hint
+$r^{3/2}=\tfrac2{\sqrt n}$.
+:sol
+$r^{3}=\tfrac4n=2.5\cdot10^{-4}$, $r=0.063$ and $r^2=0.0040$.

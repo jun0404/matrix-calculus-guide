@@ -33,3 +33,13 @@ Every sequence of laws on $[0,1]$ has a subsequence that converges in law. Is th
 === g-weak-w2
 A model produces a perfect sample with probability $1-\tfrac1n$ and the value $\sqrt n$ otherwise. The target is the constant 0. Is the model good for large $n$?
 :a In total variation yes, the error is $\tfrac1n$. In mean square no, $\E X^2=1$ for every $n$. "Good" depends on the distance, and the two answers are both correct.
+# g-emp
+=== g-emp-uniform
+For every fixed finite set $A$ the share of data points in $A$ goes to $P(A)=0$ if $P$ has a density. Is the largest share over all finite sets small for large $n$?
+:a No, it is 1 for every $n$: take the sample itself as $A$. The set depends on the data. This is the difference between checking one hypothesis and choosing the best of many.
+=== g-emp-rates
+Two models have risks that differ by $0.001$. Do you need about $10^6$ observations to find the better one, as the size of a standard error $1/\sqrt n$ suggests?
+:a Only if their losses fluctuate independently. If the two models agree on almost every observation, the *difference* of the losses has a small variance, and far fewer observations are enough.
+=== g-emp-near
+The class of all Lipschitz functions is large. Does the error of least squares depend on the size of the whole class?
+:a Only on the size of the class near the true function. The estimator will be close to it, so functions that are far away do not compete.

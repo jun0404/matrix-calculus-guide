@@ -1848,15 +1848,98 @@
 ],
 "lesson": true
 },
-"g-hilb": {
-"minutes": 312,
-"core": 251,
+"g-emp": {
+"minutes": 288,
+"core": 227,
 "sessions": [
 {
-"min": 61,
-"core": 61,
+"min": 75,
+"core": 75,
 "act": [
-19,
+33,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-emp-d1",
+"g-emp-d2",
+"g-emp-p-sets"
+],
+"read": [
+"g-emp-uniform",
+"g-emp-rates"
+],
+"text": "Read <a class=\"ref\" href=\"#g-emp-uniform\">One function, all functions, and the supremum</a> and <a class=\"ref\" href=\"#g-emp-rates\">Fast rates: small excess risk, small variance</a>. Practice: <a class=\"ref\" href=\"#g-emp-d1\">Drills G4.1</a> to <a class=\"ref\" href=\"#g-emp-d2\">G4.2</a>. Then <a class=\"ref\" href=\"#g-emp-p-sets\">Problem G4.1</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+4,
+4,
+56
+],
+"hard": [],
+"do": [
+"g-emp-d3",
+"g-emp-d4",
+"g-emp-p-donsker",
+"g-emp-p-inside"
+],
+"read": [
+"g-emp-near"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-fast\">Theorem G4.5</a> (Fast rate for a finite class) from memory. Read <a class=\"ref\" href=\"#g-emp-near\">Localization: complexity near the target</a> up to <a class=\"ref\" href=\"#g-emp-loc\">Definition G4.8</a>. Practice: <a class=\"ref\" href=\"#g-emp-d3\">Drills G4.3</a> to <a class=\"ref\" href=\"#g-emp-d4\">G4.4</a>. Then Problems <a class=\"ref\" href=\"#g-emp-p-donsker\">G4.5</a> and <a class=\"ref\" href=\"#g-emp-p-inside\">G4.3</a>."
+},
+{
+"min": 78,
+"core": 78,
+"act": [
+18,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-emp-d5",
+"g-emp-d6",
+"g-emp-p-solve",
+"g-emp-p-mono"
+],
+"read": [
+"g-emp-near"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-gc\">Theorem G4.3</a> (A uniform law from covering numbers) from memory. Read <a class=\"ref\" href=\"#g-emp-near\">Localization: complexity near the target</a> from <a class=\"ref\" href=\"#g-emp-local\">Theorem G4.9</a> on. Practice: <a class=\"ref\" href=\"#g-emp-d5\">Drills G4.5</a> to <a class=\"ref\" href=\"#g-emp-d6\">G4.6</a>. Then Problems <a class=\"ref\" href=\"#g-emp-p-solve\">G4.2</a> and <a class=\"ref\" href=\"#g-emp-p-mono\">G4.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-emp-p-assess\">Problem G4.6</a>"
+],
+"do": [
+"g-emp-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-local\">Theorem G4.9</a> (Risk of least squares by a fixed point) from memory. Solve <a class=\"ref\" href=\"#g-emp-p-assess\">Problem G4.6</a>."
+}
+]
+},
+"g-hilb": {
+"minutes": 315,
+"core": 254,
+"sessions": [
+{
+"min": 64,
+"core": 64,
+"act": [
+22,
 4,
 28
 ],
@@ -1888,13 +1971,13 @@
 "read": [
 "g-hilb-compact"
 ],
-"text": "Recall <a class=\"ref\" href=\"#g-hilb-ls\">Theorem G2.4</a> (Least squares in Hilbert space) from memory. Read <a class=\"ref\" href=\"#g-hilb-compact\">The unit ball is not compact, and what to do about it</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d3\">Drills G2.3</a> to <a class=\"ref\" href=\"#g-hilb-d4\">G2.4</a>. Then <a class=\"ref\" href=\"#g-hilb-p-weaknl\">Problem G2.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-ls\">Theorem G2.5</a> (Least squares in Hilbert space) from memory. Read <a class=\"ref\" href=\"#g-hilb-compact\">The unit ball is not compact, and what to do about it</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d3\">Drills G2.3</a> to <a class=\"ref\" href=\"#g-hilb-d4\">G2.4</a>. Then <a class=\"ref\" href=\"#g-hilb-p-weaknl\">Problem G2.4</a>."
 },
 {
 "min": 64,
 "core": 64,
 "act": [
-17,
+18,
 4,
 32
 ],
@@ -1907,7 +1990,7 @@
 "read": [
 "g-hilb-rkhs"
 ],
-"text": "Recall <a class=\"ref\" href=\"#g-hilb-spec\">Theorem G2.10</a> (Spectral theorem for compact self-adjoint operators) from memory. Read <a class=\"ref\" href=\"#g-hilb-rkhs\">Kernels: one operator, three appearances</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d5\">Drills G2.5</a> to <a class=\"ref\" href=\"#g-hilb-d6\">G2.6</a>. Then <a class=\"ref\" href=\"#g-hilb-p-brown\">Problem G2.3</a>."
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-spec\">Theorem G2.11</a> (Spectral theorem for compact self-adjoint operators) from memory. Read <a class=\"ref\" href=\"#g-hilb-rkhs\">Kernels: one operator, three appearances</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d5\">Drills G2.5</a> to <a class=\"ref\" href=\"#g-hilb-d6\">G2.6</a>. Then <a class=\"ref\" href=\"#g-hilb-p-brown\">Problem G2.3</a>."
 },
 {
 "min": 60,
@@ -1923,7 +2006,7 @@
 "g-hilb-p-eff"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#g-hilb-kernel\">Theorem G2.14</a> (One spectrum, and its estimation) from memory. Solve Problems <a class=\"ref\" href=\"#g-hilb-p-diag\">G2.1</a> and <a class=\"ref\" href=\"#g-hilb-p-eff\">G2.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-kernel\">Theorem G2.15</a> (One spectrum, and its estimation) from memory. Solve Problems <a class=\"ref\" href=\"#g-hilb-p-diag\">G2.1</a> and <a class=\"ref\" href=\"#g-hilb-p-eff\">G2.5</a>."
 },
 {
 "min": 61,
@@ -1940,7 +2023,7 @@
 "g-hilb-p-assess"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#g-hilb-rep\">Theorem G2.13</a> (Representer theorem, with existence) from memory. Solve <a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-rep\">Theorem G2.14</a> (Representer theorem, with existence) from memory. Solve <a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>."
 }
 ]
 },

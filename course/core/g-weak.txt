@@ -45,6 +45,8 @@ Let $G$ be the interior and $C$ the closure of $A$. Then $\mu(G)\le\liminf\mu_n(
 Let $0\le f\le1$ be continuous. Then $\int f\,d\mu_n=\int_0^1\mu_n(f\gt u)\,du$. The boundary of $\{f\gt u\}$ is contained in $\{f=u\}$. The sets $\{f=u\}$ are disjoint, so at most countably many have positive $\mu$-mass. For all other $u$, $\mu_n(f\gt u)\to\mu(f\gt u)$ by 4. Dominated convergence gives $\int fd\mu_n\to\int fd\mu$. Every bounded continuous function is $a+bf$ with such an $f$.
 :hyps
 h1 | needed | $A=(-\infty,0]$ and $\mu_n=\delta_{1/n}$, as above.
+:text
+The proof uses nothing of $\R^d$ except the distance $d(x,C)$. So the theorem and its corollaries hold for laws on any metric space, for example for laws of continuous paths with the maximum norm. The definition is the same: means of bounded continuous functions converge.
 :prop cmt | Continuous mapping with exceptions
 Let $\mu_n\Rightarrow\mu$ and let $g$ be a measurable function whose set $D_g$ of discontinuities satisfies $\mu(D_g)=0$. Then the images satisfy $\mu_n\circ g^{-1}\Rightarrow\mu\circ g^{-1}$.
 :proof

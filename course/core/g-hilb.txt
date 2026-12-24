@@ -41,6 +41,8 @@ $Ax=0$ means $\ip{Ax}y=0$ for all $y$, that is $\ip x{A^*y}=0$ for all $y$.
 On $L^2[0,1]$ let $(Vf)(t)=\int_0^tf(u)\,du$. By Fubini
 $$\ip{Vf}g=\int_0^1\!\int_0^1\mathbf 1\{u\le t\}f(u)g(t)\,du\,dt=\int_0^1f(u)\Big(\int_u^1g(t)\,dt\Big)du .$$
 So $(V^*g)(u)=\int_u^1g(t)\,dt$. The kernel $\mathbf 1\{u\le t\}$ is transposed, as for a matrix.
+:ex dense | A subspace without projections
+In $\ell^2$ let $V$ be the subspace of all sequences with finitely many nonzero entries, and $x=(1,\tfrac12,\tfrac13,\dots)$. The cut-off sequences $x^{(m)}\in V$ satisfy $\norm{x-x^{(m)}}^2=\sum_{k\gt m}k^{-2}\to0$. So the infimum of $\norm{x-v}$ over $V$ is 0, and it is not attained, because $x\notin V$. The projection theorem [[mp-change-proj]] does not apply: $V$ is not closed. In its proof the minimizing sequence is still a Cauchy sequence, but its limit leaves $V$. Also $V^\perp=\{0\}$ although $V\ne\ell^2$.
 :thm ls | Least squares in Hilbert space
 Let $A:H\to K$ be bounded and $b\in K$. The following are equivalent for $x\in H$: (i) $x$ minimizes $\norm{Ax-b}$. (ii) $A^*Ax=A^*b$. A minimizer exists if and only if the projection of $b$ on the closure of the range of $A$ lies in the range itself.
 :proof
@@ -142,6 +144,8 @@ It remains to minimize $J$ over $V$. $J$ is continuous on $V$, since point evalu
 h1 | weaker | Lower semicontinuity of $L$ is enough for the existence. For the form of the solution $L$ may be arbitrary.
 h2 | needed | With $\Omega=0$ the minimizer is not unique and need not lie in $V$. With a bounded $\Omega$ a minimizer may not exist. Take one point with $k(x,x)=1$, $L(u)=5(1+\max(u,0))^{-1/2}$ and $\Omega(r)=\tfrac r{1+r}$. Along $f=ck_x$ with $c\ge0$ and $\sigma=(1+c)^{-1/2}$ the value is $1+5\sigma-\sigma^2\gt1$. The infimum 1 is approached for $c\to\infty$ and never reached.
 :text
+**When the kernel matrix is singular.** The coefficients $\alpha$ need not be unique, but the function is. The functions $\sum\alpha_ik_{x_i}$ and $\sum\beta_ik_{x_i}$ have the distance $(\alpha-\beta)^T\mathbf K(\alpha-\beta)$ (squared), so they agree exactly if $\mathbf K(\alpha-\beta)=0$. This happens for example when a point occurs twice. Kernel ridge regression with the loss $\tfrac1n\sum(y_i-f(x_i))^2+\lambda\norm f^2$ asks for $\mathbf K\big((\mathbf K+n\lambda I)\alpha-y\big)=0$. The choice $\alpha=(\mathbf K+n\lambda I)^{-1}y$ always works, and every other solution gives the same function. For interpolation, $\mathbf K\alpha=y$ has a solution only if $y$ lies in the range of $\mathbf K$. Two different labels at the same point make this impossible.
+
 The same kernel defines three operators. Let $P$ be a law on $\mathcal X$ with $\kappa^2=\sup_xk(x,x)\lt\infty$, and let $X_1,\dots,X_n$ be independent with law $P$.
 - The **integral operator** on $L^2(P)$: $T_kf(x)=\int k(x,u)f(u)\,dP(u)$.
 - The **covariance operator** on $\mathcal H$: $\Sigma f=\E f(X)k_X$, that is $\ip{\Sigma f}g=\E f(X)g(X)$. Its empirical version is $\widehat\Sigma f=\tfrac1n\sum_if(X_i)k_{X_i}$.

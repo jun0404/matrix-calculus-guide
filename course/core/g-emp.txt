@@ -1,0 +1,220 @@
+# g-emp G4
+label: Module G4
+title: Empirical Processes: Uniform Laws, Localization and Fast Rates
+short: Empirical processes and fast rates
+src: New graduate module. It continues Modules 34, 41 and G1.
+Two learning problems use the same class of functions and the same number of data. In one the excess risk falls like $1/\sqrt n$, in the other like $1/n$. The uniform bounds of Module 41 cannot explain this, because they treat all functions of the class alike. The learner, however, ends up near the best function, and there the fluctuations are smaller. This unit turns this remark into theorems.
+:unit
+question: Why is the excess risk sometimes of order $\tfrac1n$ although the uniform deviation is of order $\tfrac1{\sqrt n}$?
+target: A fast rate for a finite class under a Bernstein condition ([[.fast]]) and the fixed point of local complexity for least squares ([[.local]]).
+needs: Symmetrization ([[gen-thm-symm]]), Massart's lemma ([[gen-p2]]), chaining ([[g-log-chain]]), Bernstein's inequality ([[conc-thm-bernstein]]), Gaussian Poincaré ([[lc-thm-gpoinc]]).
+later: Minimax lower bounds show that these rates cannot be improved. Orthogonal scores use the same local arguments.
+counter: The indicators of all finite sets: every single mean converges, the supremum is 1 for every $n$ ([[.finite]]).
+use: Reading an excess risk bound and finding the assumption that turns $\sqrt{1/n}$ into $1/n$.
+ready: You can compute the fixed point for a new class and say which part of the bound is a limit of the method ([[.p-assess]]).
+next: [[.p-sets]]
+:goal
+- Keep the order of "for every function" and "for every sample size" apart.
+- Prove a uniform law of large numbers from covering numbers.
+- Prove a fast rate from a relation between variance and excess risk.
+- Localize the complexity and solve for the fixed point.
+:gloss
+$P,\ P_n$ | laws | $P_n=\tfrac1n\sum_i\delta_{X_i}$ | [[.emp]] | law of one observation and empirical law, $Pf=\E f(X)$
+$\norm{P_n-P}_{\mathcal F}$ | random number | none | [[.emp]] | $\sup_{f\in\mathcal F}|P_nf-Pf|$
+$g_f$ | function | none | [[.bern]] | excess loss $\ell_f-\ell_{f^\star}$ of $f$ against the best function of the class
+$B$ | number, at least 1 | losses in $[0,1]$ | [[.bern]] | constant with $Pg_f^2\le B\,Pg_f$
+$\norm h_n$ | seminorm | $\tfrac1n\sum h(x_i)^2$ | [[.loc]] | empirical $L^2$ norm at the design points
+$G(r)$ | number | noise $\tfrac\sigma n\sum\eps_ih(x_i)$ | [[.loc]] | local Gaussian complexity at radius $r$
+=== uniform | One function, all functions, and the supremum
+:def emp | Empirical measure and empirical process
+Let $X_1,X_2,\dots$ be independent with law $P$, and $P_n=\tfrac1n\sum_{i\le n}\delta_{X_i}$. For a class $\mathcal F$ of integrable functions let $\norm{P_n-P}_{\mathcal F}=\sup_{f\in\mathcal F}|P_nf-Pf|$. The class is a **Glivenko-Cantelli class** for $P$ if $\norm{P_n-P}_{\mathcal F}\to0$ in probability. The random function $f\mapsto\sqrt n(P_nf-Pf)$ is the **empirical process**.
+:ex finite | Every mean converges, the supremum does not
+Let $P$ have no atoms, and let $\mathcal F$ be the indicators of all *finite* subsets of $\R$. For every $f=\mathbf 1_A\in\mathcal F$: $Pf=0$, and $P_nf=0$ almost surely for all $n$. But for every $n$ and every sample the set $A=\{X_1,\dots,X_n\}$ is finite. So
+$$\sup_{f\in\mathcal F}(P_nf-Pf)=1\qquad\text{for every }n .$$
+The law of large numbers holds for each function separately. The function that attains the supremum depends on the sample and changes with $n$. "For every $f$ the limit is 0" and "the limit of the supremum is 0" are different statements, and a learner that chooses $f$ after seeing the data needs the second.
+:text
+**Measurability.** A supremum over uncountably many functions need not be a random variable. We use one sufficient condition: there is a countable $\mathcal G\subset\mathcal F$ such that every $f\in\mathcal F$ is a pointwise limit of functions from $\mathcal G$. If all functions are bounded by one integrable function, the suprema over $\mathcal F$ and $\mathcal G$ agree. Thresholds satisfy it with rational levels from the right. Without such a condition one works with outer probabilities. In the example the supremum is the constant 1, so no question arises.
+:thm gc | A uniform law from covering numbers
+Let the functions of $\mathcal F$ have ‹h1|values in $[0,1]$› and satisfy the separability condition above. Let $N_1(\eps,x_{1:n})$ be the smallest number of vectors that cover $\{(f(x_1),\dots,f(x_n)):f\in\mathcal F\}$ with radius $\eps$ in the distance $\tfrac1n\sum_i|u_i-v_i|$. If ‹h2|$\tfrac1n\log N_1(\eps,X_{1:n})\to0$ in probability for every $\eps\gt0$›, then $\E\norm{P_n-P}_{\mathcal F}\to0$.
+:proof
+%step Symmetrize
+%use h1
+By [[gen-thm-symm]] in both directions, $\E\norm{P_n-P}_{\mathcal F}\le4\,\E\sup_f\big|\tfrac1n\sum\epsilon_if(X_i)\big|$. (Apply it to $\mathcal F\cup\{0\}$. Then the one-sided suprema are the positive parts, each is at most $2\,\E\sup_f\big|\tfrac1n\sum\epsilon_if(X_i)\big|$, and $\norm{P_n-P}_{\mathcal F}$ is at most their sum.)
+%why Now the sample can be held fixed. Only the signs are random, and the class acts only through finitely many coordinates.
+%step Cover
+%gap Condition on the sample. Bound the supremum over $\mathcal F$ by a maximum over a finite set plus $\eps$. | For two vectors, $\big|\tfrac1n\sum\epsilon_i(u_i-v_i)\big|\le\tfrac1n\sum|u_i-v_i|$. | "Cover $\mathcal F$ in the supremum norm." This would be correct where such a cover exists, but for indicators it does not: two different thresholds have distance 1. The covering has to look at the sample, and for this the symmetrization came first.
+%use h1 h2
+Let $v^1,\dots,v^N$ be a cover with $N=N_1(\eps,X_{1:n})$, with coordinates in $[0,1]$ without loss of generality. For each $f$ there is a $j$ with $\big|\tfrac1n\sum\epsilon_if(X_i)\big|\le\eps+\big|\tfrac1n\sum\epsilon_iv^j_i\big|$. The $2N$ variables $\pm\tfrac1n\sum\epsilon_iv^j_i$ are sub-Gaussian with proxy $\tfrac1n$, so by [[conc-thm-subg]] the mean of the maximum over $j$ is at most $\sqrt{2\log(2N)/n}$. It is also at most 1.
+%end
+%step Take the mean over the sample
+%use h2
+$\E\norm{P_n-P}_{\mathcal F}\le4\eps+4\,\E\min\big(1,\sqrt{2\log(2N_1(\eps,X_{1:n}))/n}\big)$. The last term goes to 0 because the variable is bounded and goes to 0 in probability. Then let $\eps\to0$.
+:hyps
+h1 | weaker | An integrable envelope is enough: cut the functions off at a level $M$, and let $M\to\infty$ at the end.
+h2 | needed | For the finite sets of [[.finite]] every 0-1 vector occurs, so $N_1(\eps,x_{1:n})$ is of order $e^{c(\eps)n}$ and the conclusion fails.
+:text
+**Glivenko-Cantelli and Donsker.** The first is a law of large numbers uniformly over the class. The second is a central limit theorem uniformly over the class: $\mathcal F$ is a **Donsker class** if the empirical processes converge in law, as random bounded functions on $\mathcal F$, to a Gaussian process with continuous paths for the distance $\norm{f-g}_{L^2(P)}$. We quote one sufficient condition (van der Vaart 1998, Theorem 19.14): with an envelope $F$, $PF^2\lt\infty$, and $\int_0^1\sup_Q\sqrt{\log N(\eps\norm F_{Q,2},\mathcal F,L^2(Q))}\,d\eps\lt\infty$, and suitable measurability, $\mathcal F$ is a Donsker class. For thresholds $N$ is at most of order $\eps^{-2}$, so the integral is finite. A class can be Glivenko-Cantelli and not Donsker: for bounded functions on $[0,1]^d$ with smoothness $\alpha$ the entropy is of order $\eps^{-d/\alpha}$. Uniform laws hold for every $\alpha\gt0$, the integral is finite only for $\alpha\gt\tfrac d2$.
+:check A class satisfies $P_nf\to Pf$ almost surely for each $f$. A paper selects $\hat f_n\in\mathcal F$ with the data and writes "by the law of large numbers $P_n\hat f_n-P\hat f_n\to0$". Name the missing statement.
+:answer That $\mathcal F$ is a Glivenko-Cantelli class for $P$, or some other argument that covers the dependence of $\hat f_n$ on the data. In [[.finite]] the choice $\hat f_n=\mathbf 1_{\{X_1,\dots,X_n\}}$ gives $P_n\hat f_n-P\hat f_n=1$.
+:memo
+- **Order of quantifiers.** For each $f$ the limit is 0. For the supremum this needs a condition on the class.
+- **Uniform law.** Symmetrize, then cover the class on the sample. Enough: $\tfrac1n\log N_1\to0$.
+- **Example to remember.** Indicators of finite sets: supremum 1 for every $n$.
+=== rates | Fast rates: small excess risk, small variance
+Let $\ell_f\ge0$ be the loss of $f$ as a function of the observation, let $f^\star$ minimize $P\ell_f$ over $\mathcal F$, and let $\hat f$ minimize $P_n\ell_f$. The excess loss is $g_f=\ell_f-\ell_{f^\star}$. By definition $P_ng_{\hat f}\le0$, and the excess risk is $Pg_{\hat f}$.
+:text
+**What the uniform bound gives.** $Pg_{\hat f}\le(P-P_n)g_{\hat f}\le2\norm{P_n-P}$ over the losses. For a single fixed loss with variance 1, $|P_n\ell-P\ell|$ is already of order $1/\sqrt n$. So a bound through the uniform deviation cannot be better than $1/\sqrt n$, even for a class with one function, where the excess risk is 0. **Uniform deviation and excess risk are different quantities.**
+:def bern | Bernstein condition
+The class satisfies the **Bernstein condition** with constant $B\ge1$ if $Pg_f^2\le B\,Pg_f$ for all $f\in\mathcal F$.
+:text
+In words: a function that is almost as good as $f^\star$ has almost the same loss at almost every observation. It is a condition on the class, the loss *and* the law of the data.
+:thm fast | Fast rate for a finite class
+Let ‹h1|$|\mathcal F|=N$›, ‹h2|$|g_f|\le1$› and let the ‹h3|Bernstein condition› hold with constant $B$. Then for every $\delta\in(0,1)$, with probability at least $1-\delta$,
+$$P\ell_{\hat f}-P\ell_{f^\star}\le\Big(2B+\frac83\Big)\frac{\log(N/\delta)}n .$$
+:proof
+%step One function
+%use h2 h3
+Fix $f$ and write $r_f=Pg_f$, $L=\log(N/\delta)$. The variables $r_f-g_f(X_i)$ have mean 0, are at most 2 in absolute value, and have variance at most $Pg_f^2\le Br_f$. Bernstein's inequality ([[conc-thm-bernstein]]), solved for the deviation, says that with probability at least $1-\tfrac\delta N$
+$$r_f\le P_ng_f+\sqrt{\frac{2Br_fL}n}+\frac{4L}{3n} .$$
+%why To solve $\tfrac{t^2/2}{v+bt/3}=L$ take $t=\sqrt{2vL}+\tfrac{2bL}3$. Then $\tfrac{t^2}2\ge vL+\tfrac{bL}3t$, because $t^2\ge2vL+\tfrac{2bL}3t$. Here $v=nBr_f$ and $b=2$, and one divides by $n$.
+%step All functions
+%use h1
+By the union bound the inequality holds for all $f\in\mathcal F$ at the same time with probability at least $1-\delta$.
+%step Solve the inequality for the excess risk
+%gap Insert $\hat f$. The unknown $r=r_{\hat f}$ stands on both sides. Solve. | $P_ng_{\hat f}\le0$, and $\sqrt{ab}\le\tfrac a2+\tfrac b2$. | "$r_f\le1$, so the root is at most $\sqrt{2BL/n}$." This is true and gives only the slow rate. The gain comes from keeping $r$ under the root: if $r$ is small, the fluctuation is small as well.
+%use h3
+$r\le\sqrt{r\cdot\tfrac{2BL}n}+\tfrac{4L}{3n}\le\tfrac r2+\tfrac{BL}n+\tfrac{4L}{3n}$. So $r\le\tfrac{2BL}n+\tfrac{8L}{3n}$.
+%end
+:hyps
+h1 | weaker | The logarithm of the cardinality can be replaced by a local covering number, as in the next section.
+h2 | weaker | Bounded losses are used for Bernstein's inequality. A sub-exponential excess loss gives a similar bound with other constants.
+h3 | needed | Without it the rate can be $1/\sqrt n$, see [[.slow]].
+:prop when | When the condition holds
+(i) *Squared loss.* Let $|Y|\le M$, $|f|\le M$ for all $f\in\mathcal F$, and let $\mathcal F$ be convex or contain the regression function $f_0(x)=\E[Y\mid X=x]$. Then $Pg_f^2\le16M^2\,Pg_f$. (ii) *Classification with a margin.* Let $\eta(x)=P(Y=1\mid X=x)$ with $|2\eta(X)-1|\ge h\gt0$ almost surely, and let $\mathcal F$ contain the Bayes classifier. Then $Pg_f^2\le\tfrac1hPg_f$ for the 0-1 loss.
+:proof
+%step Squared loss, an upper bound for the square
+$g_f=(Y-f)^2-(Y-f^\star)^2=(f^\star-f)(2Y-f-f^\star)$, so $|g_f|\le4M|f-f^\star|$ and $Pg_f^2\le16M^2P(f-f^\star)^2$.
+%step Squared loss, a lower bound for the mean
+$Pg_f=P(f-f^\star)^2+2P(f-f^\star)(f^\star-f_0)$, because $\E[Y\mid X]=f_0$. If $f_0\in\mathcal F$, then $f^\star=f_0$ and the last term is 0. If $\mathcal F$ is convex, $f^\star$ is the projection of $f_0$ on a convex set, and the last term is nonnegative ([[nsm-thm-proj]]). So $Pg_f\ge P(f-f^\star)^2$.
+%step Classification
+By [[gen-o-bayes01]] $Pg_f=\E|2\eta(X)-1|\mathbf 1\{f(X)\ne f^\star(X)\}\ge h\,P(f\ne f^\star)$, and $g_f^2\le\mathbf 1\{f\ne f^\star\}$.
+:ex slow | Without the condition the rate is slow
+Let $\mathcal F$ consist of the two constant classifiers $+1$ and $-1$, and let $Y$ not depend on $X$, $P(Y=1)=\tfrac12+\gamma$. The excess risk of the wrong constant is $2|\gamma|$, and $g_f=\pm1$ always, so $Pg_f^2=1$ and the best constant is $B=\tfrac1{2|\gamma|}$. The learner chooses the more frequent label. For $\gamma=\tfrac1{2\sqrt n}$ it errs with a probability that stays above a constant $c\gt0$ (by the central limit theorem about $\Phi(-1)=0.16$). So the expected excess risk is at least about $\tfrac{0.16}{\sqrt n}$. The theorem gives $\tfrac{2B+8/3}n\log\tfrac N\delta$ with $B=\sqrt n$, the same order $\tfrac1{\sqrt n}$. For a *fixed* $\gamma$ the error probability is exponentially small in $n$. The rate depends on what is held fixed.
+:check The Bernstein condition for squared loss was proved for a convex class. Give a class with two functions for which the condition fails for some law, and say why.
+:answer $\mathcal F=\{1,-1\}$ (constants) with $f_0=0$, for example $Y$ a fair sign. Both functions have the same risk, so $Pg_f=0$, but $g_f=(Y+1)^2-(Y-1)^2=4Y\ne0$. Two far apart functions are equally good. In a convex class their midpoint would be better than both.
+:memo
+- **Excess risk is not uniform deviation.** $P_ng_{\hat f}\le0$ is all that ERM gives.
+- **Bernstein condition.** $Pg_f^2\le B\,Pg_f$. Then the excess risk is at most of order $B\log(N/\delta)/n$.
+- **Mechanism.** The unknown $r$ appears under the root: $r\le\sqrt{rBL/n}+L/n$.
+- **When.** Squared loss with a convex or correct class. Classification with $|2\eta-1|\ge h$.
+=== near | Localization: complexity near the target
+For infinite classes the counting is replaced by a complexity. It must be the complexity of the functions *near* the target, because only they compete. We show this in the model where the argument is shortest.
+:def loc | Local Gaussian complexity
+**Model.** $Y_i=f^\star(x_i)+\sigma\eps_i$ with fixed points $x_1,\dots,x_n$ and independent $\eps_i\sim N(0,1)$. For functions let $\norm h_n^2=\tfrac1n\sum h(x_i)^2$. For $r\gt0$ let
+$$Z(r)=\sup\Big\{\frac\sigma n\sum_i\eps_i\big(f(x_i)-f^\star(x_i)\big):f\in\mathcal F,\ \norm{f-f^\star}_n\le r\Big\},\qquad G(r)=\E Z(r) .$$
+:thm local | Risk of least squares by a fixed point
+Let ‹h1|$f^\star\in\mathcal F$›, let ‹h2|$\mathcal F$ be convex›, and let $\hat f$ minimize $\sum(Y_i-f(x_i))^2$ over $\mathcal F$. If ‹h3|$r_\star\gt0$ satisfies $G(r_\star)\le\tfrac12r_\star^2$›, then
+$$\E\norm{\hat f-f^\star}_n\le2r_\star\qquad\text{and}\qquad\E\norm{\hat f-f^\star}_n^2\le2r_\star^2+\frac{4\sigma^2}n .$$
+:proof
+%step The basic inequality
+%use h1
+$\sum(Y_i-\hat f(x_i))^2\le\sum(Y_i-f^\star(x_i))^2$. Insert $Y_i=f^\star(x_i)+\sigma\eps_i$ and expand:
+$$\tfrac12\norm{\hat f-f^\star}_n^2\le\frac\sigma n\sum_i\eps_i(\hat f-f^\star)(x_i) .$$
+%why The right side is a random linear function of $\hat f-f^\star$, the left side is quadratic. For large distances the quadratic term wins.
+%step Pull the estimator back to the sphere of radius $r$
+%gap Let $t=\norm{\hat f-f^\star}_n\gt r$. Bound $t$ by $Z(r)$. The function $\hat f$ itself is not in the ball of radius $r$. | Use convexity to find a function in $\mathcal F$ at distance exactly $r$ on the segment from $f^\star$ to $\hat f$. | "The right side is at most $Z(t)$, so $\tfrac12t^2\le Z(t)$, and in the mean $\tfrac12t^2\le G(t)$." The radius $t$ is random and depends on the noise. One cannot replace $Z(t)$ by its mean $G(t)$ at a random point.
+%use h2
+The function $u=f^\star+\tfrac rt(\hat f-f^\star)$ belongs to $\mathcal F$ by convexity, and $\norm{u-f^\star}_n=r$. Its linear term is $\tfrac rt$ times that of $\hat f$, which is at least $\tfrac12t^2$. So $Z(r)\ge\tfrac rt\cdot\tfrac{t^2}2=\tfrac{rt}2$, that is $t\le\tfrac2rZ(r)$.
+%end
+%step Take means
+%use h3
+In every case $t\le r+\tfrac2rZ(r)$, where $Z(r)\ge0$ because $f=f^\star$ is allowed. With $r=r_\star$: $\E t\le r_\star+\tfrac2{r_\star}G(r_\star)\le2r_\star$.
+%step The second moment
+%use h3
+In every case also $t^2\le r^2+\tfrac4{r^2}Z(r)^2$. As a function of $\eps\in\R^n$, $Z(r)$ is a supremum of linear functions with gradients of length $\tfrac\sigma n\big(\sum(f-f^\star)^2(x_i)\big)^{1/2}\le\tfrac{\sigma r}{\sqrt n}$. So it is Lipschitz with this constant, and the Gaussian Poincaré inequality ([[lc-thm-gpoinc]]) gives $\Var Z(r)\le\tfrac{\sigma^2r^2}n$. Hence $\E t^2\le r_\star^2+\tfrac4{r_\star^2}\big(\tfrac{r_\star^4}4+\tfrac{\sigma^2r_\star^2}n\big)=2r_\star^2+\tfrac{4\sigma^2}n$.
+:hyps
+h1 | weaker | If $f^\star\notin\mathcal F$, compare with the best function of the class. For a convex class the projection inequality gives the same basic inequality for $\hat f-f_{\mathcal F}$, and the approximation error is added.
+h2 | weaker | It is enough that $\mathcal F$ contains the segments from $f^\star$ to its elements (a star-shaped class). Without it the pulled back function may be outside the class, and the largest *local* radius has to be controlled in another way.
+h3 | setting | For a convex class $G(r)/r$ does not increase with $r$, so a solution of $G(r)=\tfrac12r^2$ exists and every larger $r$ satisfies the inequality.
+:ex sub | A linear class: the fixed point is exact up to a constant
+Let $\mathcal F$ be a linear space whose vectors of values $(f(x_i))$ form a subspace of dimension $d\ge1$ in $\R^n$, with projection $\Pi$. Then $Z(r)=\tfrac{\sigma r}{\sqrt n}\norm{\Pi\eps}_2$ and $G(r)\le\sigma r\sqrt{d/n}$. So $r_\star=2\sigma\sqrt{d/n}$, and the theorem gives $\E\norm{\hat f-f^\star}_n^2\le\tfrac{8\sigma^2d}n+\tfrac{4\sigma^2}n$. The exact value is $\tfrac{\sigma^2d}n$ ([[ls-thm-fixed]]). The method loses a constant and finds the right order in $d$, $\sigma$ and $n$.
+:prop lower | No estimator does better for this class
+In the situation of [[.sub]], for every estimator $\tilde f$, $\sup_{f^\star\in\mathcal F}\E\norm{\tilde f-f^\star}_n^2\ge\tfrac{\sigma^2d}n$.
+:proof
+%step Reduce to $d$ coordinates
+In an orthonormal basis of the subspace, for the norm $\norm\cdot_n$, the data are $W=\theta+\tfrac\sigma{\sqrt n}\xi$ with $\theta\in\R^d$, $\xi\sim N(0,I_d)$, and noise that is independent of $\theta$. The loss is $\norm{\tilde\theta-\theta}^2$, where one may project $\tilde f$ on the subspace.
+%step A supremum is at least a mean
+Let $\theta\sim N(0,\tau^2I)$. The supremum of the risk is at least the mean of the risk over this law, and the mean is at least the risk of the posterior mean, which is $d\,\tfrac{\tau^2s^2}{\tau^2+s^2}$ with $s^2=\tfrac{\sigma^2}n$. Let $\tau\to\infty$.
+:ex lip | Lipschitz functions: local beats global
+Let $\mathcal F$ be the functions on $[0,1]$ with Lipschitz constant $1$, all $x_i\in[0,1]$, $f^\star\in\mathcal F$, $\sigma=1$. In the ball $\norm{f-f^\star}_n\le r\le1$ the entropy is $\log N(\eps)\le\tfrac K\eps$ for the distance $\norm\cdot_n$, with a constant $K$. The chaining bound [[g-log-chain]] uses only that the increments are sub-Gaussian. So it holds for Gaussian noise as well, and scaled to the radius $r$ it gives $G(r)\le\tfrac{C}{\sqrt n}\int_0^{r}\sqrt{K/\eps}\,d\eps=2C\sqrt{\tfrac{Kr}n}$. The fixed point solves $r^2=4C\sqrt{Kr/n}$, so
+$$r_\star^2=\Big(\frac{16C^2K}n\Big)^{2/3}\quad\text{of order }n^{-2/3} .$$
+Without localization one would use the whole class, $r=1$: $\tfrac12\E\norm{\hat f-f^\star}_n^2\le G(1)$ of order $n^{-1/2}$. This is worse. Module G7 proves that $n^{-2/3}$ is the best possible order for this class and this loss.
+:check For a class with entropy $\log N(\eps)\le K\eps^{-p}$, $0\lt p\lt2$, which rate does the fixed point give for $\E\norm{\hat f-f^\star}_n^2$?
+:answer $G(r)$ is of order $n^{-1/2}r^{1-p/2}$. The equation $r^2\approx n^{-1/2}r^{1-p/2}$ gives $r^{1+p/2}\approx n^{-1/2}$, so $r_\star^2$ is of order $n^{-2/(2+p)}$. For $p=1$ this is $n^{-2/3}$, and for $p\to0$ it approaches $\tfrac1n$.
+:memo
+- **Basic inequality.** $\tfrac12\norm{\hat f-f^\star}_n^2\le\tfrac\sigma n\sum\eps_i(\hat f-f^\star)(x_i)$.
+- **Fixed point.** $G(r_\star)\le\tfrac12r_\star^2$ implies $\E\norm{\hat f-f^\star}_n\le2r_\star$.
+- **Why local.** The estimator is close to $f^\star$, so only the complexity of a small ball matters.
+- **Entropy $\eps^{-p}$.** Rate $n^{-2/(2+p)}$ for $p\lt2$.
+=== practice | Problems and assessment
+:practice
+:problem p-sets | Sets with at most $m$ points | 2
+Let $P$ have no atoms and let $\mathcal F_m$ be the indicators of all sets with at most $m$ points. (a) Compute $\norm{P_n-P}_{\mathcal F_m}$ exactly. (b) For which sequences $m=m_n$ does it go to 0? (c) Compute the number of patterns on $n$ distinct points and compare with the condition of [[.gc]].
+:sol
+(a) $Pf=0$ and the largest $P_nf$ is $\tfrac{\min(m,n)}n$.
+
+(b) If and only if $m_n/n\to0$.
+
+(c) $\sum_{j\le m}\binom nj\le\big(\tfrac{en}m\big)^m$. So $\tfrac1n\log N\le\tfrac mn\log\tfrac{en}m\to0$ if $m/n\to0$, since $u\log(e/u)\to0$ for $u\to0$. The condition of the theorem gives the exact answer here.
+:problem p-solve | Solving Bernstein's inequality | 1
+Let $r\ge0$ satisfy $r\le a+\sqrt{rb}+c$ with $a,b,c\ge0$. (a) Show $r\le2a+b+2c$. (b) Show that for every $\gamma\in(0,1)$, $r\le(1+\gamma)a+\text{const}(\gamma)(b+c)$ and give a constant. (c) Where is (b) better than (a)?
+:sol
+(a) $\sqrt{rb}\le\tfrac r2+\tfrac b2$. Move $\tfrac r2$ to the left and multiply by 2.
+
+(b) $\sqrt{rb}\le\tfrac{\kappa r}{1}+\tfrac b{4\kappa}$ for $\kappa\gt0$. So $r(1-\kappa)\le a+\tfrac b{4\kappa}+c$. Choose $\kappa=\tfrac\gamma{1+\gamma}$, then $\tfrac1{1-\kappa}=1+\gamma$, and the constant is $(1+\gamma)\max\big(1,\tfrac{1+\gamma}{4\gamma}\big)$.
+
+(c) If $a$ is an approximation error that does not go to 0. Then a factor close to 1 in front of $a$ matters. Such results are called oracle inequalities.
+:problem p-inside | Selecting among estimators with a second sample | 2
+Given are $N$ functions with values in $[0,1]$, computed on another sample, and $Y\in[0,1]$, squared loss. $\hat f$ minimizes the empirical risk on $n$ fresh observations. (a) Why does [[.fast]] not apply directly? (b) Show for all $f$: $|\ell_f-\ell_{f_0}|\le1$ and $P(\ell_f-\ell_{f_0})^2\le4P(f-f_0)^2$, where $f_0$ is the regression function. (c) Derive with probability at least $1-\delta$ that $\norm{\hat f-f_0}_{L^2(P)}^2\le3\min_f\norm{f-f_0}^2_{L^2(P)}+\tfrac{C\log(2N/\delta)}n$ with an explicit $C$.
+:hint In (c) use the excess loss against $f_0$, not against $f^\star$, and apply Bernstein's inequality in both directions.
+:sol
+(a) The class is finite and not convex, and $f_0$ need not belong to it. The Bernstein condition can fail.
+
+(b) $g=\ell_f-\ell_{f_0}=(f_0-f)(2Y-f-f_0)$, and both factors lie in intervals with $|f_0-f|\le1$, $|2Y-f-f_0|\le2$. Since both losses are in $[0,1]$, $|g|\le1$. The square is at most $4(f-f_0)^2$. The mean is $Pg=P(f-f_0)^2=:r_f$, so the condition holds with $B=4$ relative to $f_0$.
+
+(c) With $L=\log(2N/\delta)$ and probability at least $1-\delta$, for all $f$: $|P_ng_f-r_f|\le\sqrt{8r_fL/n}+\tfrac{4L}{3n}\le\tfrac{r_f}{2}+\tfrac{4L}n+\tfrac{4L}{3n}$. Hence $\tfrac12r_{\hat f}\le P_ng_{\hat f}+\tfrac{16L}{3n}\le P_ng_{f}+\tfrac{16L}{3n}\le\tfrac32r_{f}+\tfrac{32L}{3n}$ for every $f$ of the class. Multiply by 2: $C=\tfrac{64}3$.
+:problem p-mono | A bounded linear class | 2
+Fixed design, $\mathcal F=\{x\mapsto\ip\theta x:\norm\theta\le1\}$ with $\norm{x_i}\le1$, $x_i\in\R^d$, noise level $\sigma$. (a) Show $G(r)\le\min\big(\sigma r\sqrt{d/n},\ \sigma/\sqrt n\big)$. (b) Compute the fixed point from each bound. (c) For which $d$ is the parametric rate $\tfrac{\sigma^2d}n$ the better one?
+:hint For the second bound do not use the restriction to the ball, and use Cauchy-Schwarz with $\norm{\theta-\theta^\star}\le2$.
+:sol
+(a) The first bound is [[.sub]], because the class is contained in a linear space of dimension at most $d$. For the second, $\tfrac\sigma n\sum\eps_i\ip{\theta-\theta^\star}{x_i}\le\norm{\theta-\theta^\star}\cdot\tfrac\sigma n\norm{\sum\eps_ix_i}$. For the supremum over $\norm\theta\le1$, $\sup\ip{\theta-\theta^\star}v=\norm v-\ip{\theta^\star}v$, whose mean is $\E\norm v\le\tfrac\sigma n\big(\sum\norm{x_i}^2\big)^{1/2}\le\tfrac\sigma{\sqrt n}$.
+
+(b) $r_\star^2=\tfrac{4\sigma^2d}n$ from the first, $r_\star^2=\tfrac{2\sigma}{\sqrt n}$ from the second.
+
+(c) $\tfrac{4\sigma^2d}n\le\tfrac{2\sigma}{\sqrt n}$ if $d\le\tfrac{\sqrt n}{2\sigma}$. For larger dimension the bound by the norm is better, and it does not contain $d$.
+:problem p-donsker | Uniform law without uniform central limit theorem | 2
+Let $\mathcal F$ be the indicators of all sets that are unions of cells $\big(\tfrac{j-1}{k},\tfrac jk\big]$ for some $k\in K$, where $K$ is a given set of integers, and let $P$ be uniform on $(0,1]$. (a) For $K=\{k\}$ show $\norm{P_n-P}_{\mathcal F}=\tfrac12\sum_j|P_n(I_j)-\tfrac1k|$. (b) Show that the mean is at most $\tfrac12\sqrt{k/n}$. (c) Let $k=k_n$ grow with $n$. For which growth does the supremum go to 0, and for which does $\sqrt n\norm{P_n-P}$ stay bounded in the mean?
+:sol
+(a) The best set collects all cells with $P_n(I_j)\gt\tfrac1k$. Since the differences add up to 0, the sum of the positive ones is half of the sum of absolute values.
+
+(b) $\E|P_n(I_j)-\tfrac1k|\le\big(\tfrac{1}{kn}\big)^{1/2}$, summed over $k$ cells gives $\sqrt{k/n}$.
+
+(c) $k_n/n\to0$ is enough for the first. The second needs $k_n$ bounded: for $k_n\to\infty$ with $k_n/n\to0$, $\sqrt n\,\E|P_n(I_j)-\tfrac1k|$ is of order $k^{-1/2}$, and the sum is of order $\sqrt{k_n}$.
+:problem p-assess | Assessment: a claimed fast rate | 3
+A preprint considers classification with 0-1 loss, a finite class of size $N$ that contains the Bayes classifier, and $n$ independent observations. It states: "Since ERM satisfies $P_ng_{\hat f}\le0$ and the class is finite, the excess risk is at most $C\tfrac{\log(N/\delta)}n$ with a universal constant $C$." (a) Refute the claim with a class of two classifiers. State exactly which quantity you hold fixed. (b) Prove a correct statement under the assumption $|2\eta(X)-1|\ge h$ and give the constant. (c) Prove a correct statement without any assumption. (d) Combine (b) and (c) into one bound for all $h\in(0,1]$, and explain the change at $h\approx\sqrt{\log(N/\delta)/n}$. (e) The authors answer that their experiments show the rate $\tfrac1n$. Is this in conflict with (a)?
+:hint In (c) use Hoeffding's inequality for the uniform deviation.
+:hint In (a) let the law depend on $n$.
+:sol
+(a) $\mathcal F=\{1,-1\}$ and $P(Y=1)=\tfrac12+\tfrac1{2\sqrt n}$, see [[.slow]]. The expected excess risk is at least $\tfrac c{\sqrt n}$. If the claim were true for all $\delta$, integration over $\delta$ would give an expected excess risk of at most $\tfrac{C(1+\log2)}n$, a contradiction for large $n$. Held fixed is the class and the constant $C$. The law may change with $n$, because the claim is made for all laws.
+
+(b) By [[.when]] the condition holds with $B=\tfrac1h$, and $|g_f|\le1$. [[.fast]] gives $\big(\tfrac2h+\tfrac83\big)\tfrac{\log(N/\delta)}n\le\tfrac{14}{3h}\cdot\tfrac{\log(N/\delta)}n$.
+
+(c) With probability at least $1-\delta$, $\max_f|P_n\ell_f-P\ell_f|\le\sqrt{\log(2N/\delta)/(2n)}$, so the excess risk is at most $\sqrt{2\log(2N/\delta)/n}$.
+
+(d) The minimum of the two, with $\tfrac\delta2$ for each. The bounds agree up to constants when $\tfrac1h\cdot\tfrac{\log}n\approx\sqrt{\tfrac{\log}n}$, that is $h\approx\sqrt{\tfrac{\log(N/\delta)}n}$. For smaller margins the noise hides the difference between the classifiers, but then a wrong choice costs little.
+
+(e) No. For a fixed law with a positive margin the error falls at least as fast as $\tfrac1n$, even exponentially for a finite class. The counterexample concerns a constant that is uniform over all laws. An experiment with a few fixed laws cannot support a uniform claim.
+:rubric
+**10 points.** (a) 3: law that depends on $n$ (1), lower bound for the excess risk (1), what is uniform (1). (b) 2: condition (1), bound (1). (c) 2: uniform deviation (1), factor 2 for the excess risk (1). (d) 1. (e) 2: fixed law against uniform statement (1), the correct rate for a fixed law (1).
+:wrong
+For (a): "Take $P(Y=1)=\tfrac12$. Then both classifiers are equally good and ERM picks one at random, so it makes an error with probability $\tfrac12$." In this case the excess risk is 0 whatever is chosen. A lower bound needs a balance: the two must be hard to tell apart *and* the wrong choice must cost something. The product is largest at a difference of order $1/\sqrt n$.

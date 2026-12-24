@@ -134,6 +134,8 @@ class Src:
                     if not t:
                         if i not in L:
                             raise SystemExit('%s: no label for [[%s]]' % (self.path, i))
+                        if not re.match(r'(Theorem|Lemma|Proposition|Corollary|Definition|Example|Problem|Drill|Module|Appendix|Axiom|Exercise|Heuristic principle|Conjecture|Fact|Claim|Remark|Assumption)\b', L[i]):
+                            raise SystemExit('%s: [[%s]] is not a numbered item, its label would be %r. Write [[%s|text]]' % (self.path, i, L[i], i))
                         t = L[i]
                     return '<a class="ref" href="#%s">%s</a>' % (i, t)
                 seg = re.sub(r'\[\[([^\]]+)\]\]', link, seg)

@@ -7,7 +7,7 @@ In [[gen-p3]] you proved a bound with a logarithm for the complexity of threshol
 :unit
 question: Did the logarithm in $\sqrt{2\log(n+1)/n}$ come from the problem or from the proof?
 target: The exact order in $n$ of the empirical Rademacher complexity of thresholds, with explicit constants on both sides ([[.main]]).
-needs: Definition of the complexity ([[gen-def-rad]]), Massart's lemma ([[gen-finite]]), Doob's maximal inequality ([[sp-mart-max]]), sub-Gaussian maxima ([[conc]]).
+needs: Definition of the complexity ([[gen-def-rad]]), Massart's lemma ([[gen-p2]]), Doob's maximal inequality ([[sp-mart-max]]), sub-Gaussian maxima ([[conc]]).
 later: The dyadic argument of the fourth section is the general tool behind [[gen-bk-p6]] and the bounds of empirical process theory.
 counter: The logarithm is real for a class of the same size whose patterns are disjoint ([[.p-blocks]]).
 use: Reading a generalization bound in a paper and deciding which factor could be removed.
