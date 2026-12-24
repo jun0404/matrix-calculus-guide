@@ -179,7 +179,7 @@ def main():
     # new sections for existing modules
     added, behind, later = {}, {}, []
     for f in extras:
-        obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
+        obj = new_objs.get(f.ch) or old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
         for sid, title, html in f.blocks(LAB):
             if sid is None:
                 continue
@@ -191,9 +191,10 @@ def main():
             obj['blocks'].insert(ix[0], {'i': sid, 't': title, 'c': to_tokens(html)})
             nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
             added.setdefault(f.ch, []).append((sid, title, html, nxt))
-        old_objs[f.ch] = obj
+        if f.ch not in new_objs:
+            old_objs[f.ch] = obj
     for f, sid, title, html in later:                 # boxes behind an existing box, when all sections are in place
-        obj = old_objs[f.ch]; pat = r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:])
+        obj = new_objs.get(f.ch) or old_objs[f.ch]; pat = r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:])
         hit = next((b for b in obj['blocks'] if re.search(pat, to_text(b['c']))), None)
         if hit is None:
             errors.append('%s: no box %s' % (f.path, sid[6:])); continue

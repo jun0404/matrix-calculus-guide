@@ -1,0 +1,12 @@
+# fr-gaps 74
+=== after:fr-gaps-set5
+:prove
+A bounded second moment has a consequence that you can now state precisely.
+
+**Task.** Let $L_n=\tfrac{dP_n}{dQ_n}$ with $\sup_n\E_{Q_n}L_n^2=M\lt\infty$. (a) Prove $P_n\triangleleft Q_n$ directly. (b) Prove $\mathrm{TV}(P_n,Q_n)\le\tfrac12\sqrt{\E L_n^2-1}$. (c) What do (a) and (b) say about the two notions "no test succeeds with errors tending to 0" and "no test is better than guessing"?
+:sol
+(a) $P_n(A)=\E_{Q_n}L_n\mathbf 1_A\le\sqrt M\sqrt{Q_n(A)}\to0$.
+
+(b) $\mathrm{TV}=\tfrac12\E_{Q_n}|L_n-1|\le\tfrac12\sqrt{\E(L_n-1)^2}$, and $\E(L_n-1)^2=\E L_n^2-1$.
+
+(c) Boundedness of the second moment excludes strong detection (contiguity). This argument excludes weak detection only if $\E L_n^2\to1$. The second moment can be infinite although the laws are contiguous, because rare events dominate it. Then one first conditions on a typical event.

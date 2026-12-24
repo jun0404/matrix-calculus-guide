@@ -1,0 +1,9 @@
+# fr-eos 85
+=== after:fr-eos-set7
+:prove
+The edge of stability is a statement about where gradient descent can come to rest.
+
+**Task.** Let $f$ be twice continuously differentiable with a minimizer $w^\star$ and $f''(w^\star)=a$. Prove: if $\eta a\gt2$, gradient descent with step $\eta$ can converge to $w^\star$ only if it hits $w^\star$ exactly after finitely many steps.
+:hint The map $g(w)=w-\eta f'(w)$ has the derivative $1-\eta a$ at $w^\star$.
+:sol
+$|g'(w^\star)|=\eta a-1\gt1$. By continuity there are $r\gt0$ and $q\gt1$ with $|g'|\ge q$ on $[w^\star-r,w^\star+r]$. By the mean value theorem $|g(w)-w^\star|\ge q|w-w^\star|$ there. If $w_k\to w^\star$ without hitting it, then from some time on all iterates are in the interval and the distance grows by the factor $q$ in each step, a contradiction.

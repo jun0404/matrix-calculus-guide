@@ -1,0 +1,10 @@
+# rs-anytime R1
+=== after:rs-anytime-n4
+:prove
+An anytime guarantee must hold for every stopping time and every problem of the class.
+
+**Task.** Consider $f(w)=\tfrac\lambda2w^2$ with an unknown $\lambda\in(0,1]$, start $w_0=1$ and the constant step 1. Prove that $\sup_\lambda f(w_k)\le\tfrac1{4k}$ for every $k\ge1$, and that the order $\tfrac1k$ is attained. Which $\lambda$ is the worst at time $k$, and why does this make "anytime" difficult?
+:sol
+$f(w_k)=\tfrac\lambda2(1-\lambda)^{2k}$. The derivative vanishes at $\lambda=\tfrac1{2k+1}$. There the value is $\tfrac1{2(2k+1)}\big(1-\tfrac1{2k+1}\big)^{2k}\le\tfrac1{2(2k+1)}\le\tfrac1{4k}$. The bracket tends to $e^{-1}$, so the order is attained.
+
+The worst curvature $\tfrac1{2k+1}$ changes with $k$. A schedule that is tuned for one stopping time is tuned against one curvature, and at other times another curvature is the worst.

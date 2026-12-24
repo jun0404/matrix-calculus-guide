@@ -1,0 +1,10 @@
+# fr-step 84
+=== after:fr-step-set6
+:prove
+You know that on a quadratic the final error is a product of factors.
+
+**Task.** Let the eigenvalues of a quadratic lie in $[\mu,L]$, $\kappa=\tfrac L\mu$. Prove that among all constant steps $\eta=\tfrac2{L+\mu}$ has the best worst-case factor, and that this factor is $\tfrac{\kappa-1}{\kappa+1}$. Then show that no constant step can have a factor below 1 if only $L$ is known and $\mu$ may be arbitrarily small.
+:sol
+The worst factor is $\max_\lambda|1-\eta\lambda|=\max(1-\eta\mu,\ \eta L-1)$, since $|1-\eta\lambda|$ is convex in $\lambda$ and takes its maximum at an end. The first term falls and the second grows with $\eta$. They are equal at $\eta=\tfrac2{L+\mu}$, with the value $\tfrac{L-\mu}{L+\mu}$.
+
+For $\mu\to0$ and every fixed $\eta$, $1-\eta\mu\to1$. So the factor over all $\mu\gt0$ is at least 1. This is why without strong convexity one gets rates such as $\tfrac1k$ and not a geometric rate.

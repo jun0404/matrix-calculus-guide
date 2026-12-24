@@ -41,7 +41,7 @@ def build(D, order, chapters):
         lv[m] = 'r' if m in front else 'g' if m.startswith('g-') else 'f'
     R = []
     for r in G['routes']:
-        ms = [m for m in allm if lv[m] == 'f'] if r['modules'] == 'foundations' else front if r['modules'] == 'part-front' else r['modules']
+        ms = [m for m in allm if lv[m] == 'f'] if r['modules'] == 'foundations' else front if r['modules'] == 'part-front' else studycal.semester_modules() if r['modules'] == 'semesters' else r['modules']
         assert len(set(ms)) == len(ms) and all(m in allm for m in ms), (r['id'], [m for m in ms if m not in allm])
         R.append({'id': r['id'], 'n': r['name'], 'v': r['verb'], 'q': r['question'], 'pre': r['prerequisites'], 'w': r['weekly'], 'first': r['first'], 'm': ms})
     for i, (n, ms) in enumerate(studycal.routes(chapters['intro'], order)[1:]):

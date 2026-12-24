@@ -1,0 +1,6 @@
+# fr-synth 90
+=== after:fr-synth-set6
+:prove
+At this point you can carry out the whole cycle of a research reading by yourself.
+
+**Task.** Choose one theorem of this part that is marked as cited. Write one page: the statement with all quantifiers, a nontrivial special case with a complete proof, one calculation that checks the special case, and one assumption that you weaken, with the consequence. The capstone in [[g-sem-cap|the seminar module]] gives the format, a rubric and a complete model submission.

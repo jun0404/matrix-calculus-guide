@@ -1,0 +1,10 @@
+# fr-index 75
+=== after:fr-index-set6
+:prove
+The information exponent determines a time scale. You can derive it from one differential equation.
+
+**Task.** Suppose the overlap $m(t)$ with the hidden direction follows $\dot m=m^{k-1}$ as long as $m\le\tfrac12$, and $m(0)=d^{-1/2}$, the size of a random overlap. Compute the time until $m=\tfrac12$ for $k=1$, $k=2$ and $k\ge3$. Which part of [[fr-index-t2]] does this explain, and which part does it leave out?
+:sol
+$k=1$: $t=\tfrac12-d^{-1/2}$, constant. $k=2$: $t=\log\tfrac{\sqrt d}2=\tfrac12\log d-\log2$. $k\ge3$: $\tfrac{m(0)^{-(k-2)}-2^{k-2}}{k-2}$, of order $d^{(k-2)/2}$.
+
+It explains the order constant, logarithm, power of $d$ and the role of $k$. It leaves out the noise of the stochastic gradients. A heuristic count shows its effect. With step $\eta$ the time $t$ needs $\tfrac t\eta$ samples, and their noise adds up to about $\eta\sqrt{t/\eta}=\sqrt{\eta t}$. It must stay below the start value $d^{-1/2}$. For $k\ge3$ this forces $\eta\lesssim d^{-1}\cdot d^{-(k-2)/2}=d^{-k/2}$, so about $d^{k-1}$ samples. This is a count of orders, not a proof.

@@ -1,0 +1,10 @@
+# fr-map 72
+=== after:fr-map-set5
+:prove
+A bounded parameter makes the problem easier, and you can now say by how much.
+
+**Task.** $X_1,\dots,X_n$ are independent $N(\theta,\sigma^2)$ with $|\theta|\le\delta$. Prove that the minimax risk for squared error is of order $\min(\delta^2,\tfrac{\sigma^2}n)$, with explicit constants. Use [[fr-map-o-twopoint]].
+:sol
+*Upper bound.* The estimator 0 has the risk $\theta^2\le\delta^2$, and the mean has $\tfrac{\sigma^2}n$.
+
+*Lower bound.* Take $\pm\rho$ with $\rho=\min(\delta,\tfrac\sigma{2\sqrt n})$. Both points are admissible. The total variation distance is at most $0.4$ as in [[fr-map-o-mean]]. So the risk is at least $\tfrac{\rho^2}2\cdot0.6=0.3\min(\delta^2,\tfrac{\sigma^2}{4n})\ge0.075\min(\delta^2,\tfrac{\sigma^2}n)$.

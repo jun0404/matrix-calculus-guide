@@ -66,7 +66,7 @@
       }
       h += '<div class="routes3">' + G.routes.slice(0, 3).map(function (x) {
         return '<section class="rcard' + (r && r.id === x.id ? ' on' : '') + '"><h2>' + esc(x.v) + '</h2><p class="q">' + esc(x.q) + '</p><dl><dt>Before you start</dt><dd>' + esc(x.pre) + '</dd><dt>Weekly effort</dt><dd>' + esc(x.w) + '</dd></dl><p><a class="btn' + (sp ? '' : ' primary') + '" href="#' + x.first + '" data-setroute="' + x.id + '">' + esc(x.v) + '</a></p></section>';
-      }).join('') + '</div><p class="routes3f"><a href="#g-place">Short placement set for the graduate core</a> (optional) · <a href="#appG">Plans week by week</a> · <a href="#intro">How the guide works</a></p>';
+      }).join('') + '</div><p class="routes3f"><a href="#g-place">Short placement set for the graduate core</a> (optional) · <a href="#appG-sem">Two semesters, week by week</a> · <a href="#g-sem">Five seminars and a capstone</a> · <a href="#intro">How the guide works</a></p>';
       b.innerHTML = h;
     }
     function head(c) {                                       // under the title: place on the route, what is needed, assumed known

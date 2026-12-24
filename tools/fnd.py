@@ -33,6 +33,10 @@ Graduate lessons use these too.
                                     needs, later, counter, use, ready, next
     :gloss                          the symbols of a lesson. One "symbol | type | normalization | first defined | meaning" per line
     :lab name | Title               an interactive experiment. The text below it is what a reader sees without scripts
+    :paper Title                    a paper view for a seminar. One "Label: text" per line
+    :prove                          the box "What can I now prove?" of a research module
+    :table Caption                  one row per line, cells separated by " | ", first row is the head
+    :code Title                     a program listing (folded), taken literally
     :rubric  :wrong                 after :sol, a marking guide and a common wrong proof (folded)
     :hyps                           after a proof. One "h1 | kind | text" per line, kind: needed (a counterexample shows it),
                                     weaker (a weaker condition is enough), open (necessity is not settled here), setting
@@ -129,6 +133,8 @@ class Src:
 
                 def link(m):
                     i, _, t = m.group(1).partition('|')
+                    if i.startswith('https://'):
+                        return '<a href="%s" rel="noopener">%s</a>' % (i, t or i)
                     if i.startswith('.'):
                         i = self.iid(i[1:])
                     if not t:
@@ -278,6 +284,15 @@ class Src:
                 K = {'question': 'The question', 'target': 'You will prove', 'needs': 'Needed here', 'later': 'Used later', 'counter': 'Where it breaks', 'use': 'In research', 'ready': 'You are ready for the next unit when', 'next': 'First exercise'}
                 rows = [ln.split(': ', 1) for ln in t.split('\n') if ln.strip()]
                 cur[2].append('<div class="box unit"><div class="label">This unit</div>\n<dl>\n%s\n</dl>\n</div>' % '\n'.join('<div data-k="%s"><dt>%s</dt><dd>%s</dd></div>' % (k, K[k], self.inline(x.strip(), L)) for k, x in rows))
+            elif c == 'paper':
+                rows = [ln.split(': ', 1) for ln in t.split('\n') if ln.strip()]
+                cur[2].append('<div class="box unit paper"><div class="label">Paper <span class="bname">(%s)</span></div>\n<dl>\n%s\n</dl>\n</div>' % (self.inline(a, L), '\n'.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, self.inline(x.strip(), L)) for k, x in rows)))
+            elif c == 'prove':
+                h = self.body(t, L)
+                while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):
+                    i += 1; cc, aa, tt = it[i]; bb = self.body((aa + '\n' + tt).strip(), L)
+                    h += '\n<details class="%s"><summary>%s</summary><div>\n%s\n</div></details>' % (cc, 'Hint' if cc == 'hint' else 'Show solution', bb)
+                cur[2].append('<div class="box note prove"><div class="label">What can I now prove?</div>\n%s\n</div>' % h)
             elif c == 'gloss':
                 rows = [[x.strip() for x in ln.split(' | ')] for ln in t.split('\n') if ln.strip()]
                 assert all(len(x) == 5 for x in rows), (self.path, [x for x in rows if len(x) != 5])
@@ -313,6 +328,13 @@ class Src:
                 cur[2].append('<div class="box goal"><div class="label">In this module</div>\n%s\n</div>' % self.body(t, L))
             elif c == 'note':
                 cur[2].append('<div class="box note"><div class="label">%s</div>\n%s\n</div>' % (self.inline(a, L), self.body(t, L)))
+            elif c == 'table':
+                rows = [[self.inline(x.strip(), L) for x in ln.split(' | ')] for ln in t.split('\n') if ln.strip()]
+                assert len(set(map(len, rows))) == 1, (self.path, 'table with unequal rows', a)
+                cur[2].append('<div class="tablewrap"><table>%s\n<tr>%s</tr>\n%s\n</table></div>' % ('<caption>%s</caption>' % self.inline(a, L) if a else '', ''.join('<th>%s</th>' % x for x in rows[0]), '\n'.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % x for x in r) for r in rows[1:])))
+            elif c == 'code':
+                e = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+                cur[2].append('<details class="gloss code"%s><summary>%s</summary><pre tabindex="0"><code>%s</code></pre></details>' % (' open' if a.startswith('+') else '', e(a.lstrip('+ ')), e(t.strip('\n'))))
             elif c == 'memo':
                 cur[2].append('<div class="box study"><div class="label">Study notes</div>\n<p><strong>Memorize.</strong></p>\n%s\n</div>' % self.body(t, L))
             elif c == 'practice':

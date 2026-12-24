@@ -1,0 +1,10 @@
+# fr-scaling 76
+=== after:fr-scaling-set6
+:prove
+A scaling law in the number of data needs the variance as well.
+
+**Task.** In a linear model in modes let $\lambda_j=j^{-a}$ with $a\gt1$ and let the signal have the squared bias $\lambda^{(b-1)/a}$ at penalty $\lambda$ (up to constants, $1\lt b\lt2a+1$). The variance is $\sigma^2\tfrac{N(\lambda)}n$. Use [[g-hilb-p-eff]] to find the best penalty and the exponent of the error in $n$. What happens for $\sigma=0$?
+:sol
+$N(\lambda)$ is of order $\lambda^{-1/a}$. The sum $\lambda^{(b-1)/a}+\tfrac{\sigma^2}n\lambda^{-1/a}$ is smallest up to constants where both are equal: $\lambda^{b/a}=\tfrac{\sigma^2}n$. So $\lambda=(\sigma^2/n)^{a/b}$ and the error is of order $(\sigma^2/n)^{(b-1)/b}$.
+
+Without noise one may take $\lambda$ much smaller. Then the error is limited by what $n$ points can resolve, and the exponent is a different one. An exponent that was measured at small noise need not continue to large $n$.

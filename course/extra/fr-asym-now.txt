@@ -1,0 +1,10 @@
+# fr-asym 73
+=== after:fr-asym-set5
+:prove
+Half of a phase transition can be proved in three lines.
+
+**Task.** The rows of $X\in\R^{n\times d}$ are independent $N(0,I+\ell vv^T)$ with a unit vector $v$, $\tfrac dn\to\gamma$. Prove that the largest eigenvalue of $\hat\Sigma=\tfrac1nX^TX$ is asymptotically at least $1+\ell$, and conclude that for $\ell\gt2\sqrt\gamma+\gamma$ it lies outside of the Marchenko-Pastur interval. Compare with the exact threshold in [[fr-asym-t3]].
+:sol
+$\lambda_{\max}(\hat\Sigma)\ge v^T\hat\Sigma v=\tfrac1n\sum\ip{x_i}v^2$, and $\ip{x_i}v\sim N(0,1+\ell)$. By the law of large numbers this tends to $1+\ell$. The upper end of the interval is $(1+\sqrt\gamma)^2=1+2\sqrt\gamma+\gamma$.
+
+The exact threshold is $\ell\gt\sqrt\gamma$. The simple bound uses the direction $v$ only. The optimal test vector uses in addition the noise that is correlated with $v$ by chance.
