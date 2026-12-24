@@ -1,0 +1,64 @@
+# fr-scaling 76
+=== problems | Problems with solutions
+Reading exponents from a table, the best split of a computing budget, what finite data change, how far a weight moves in a wide network, and where a power law ends.
+:problem set1 | Extrapolating a table | 1
+Skill: fitting an exponent and doubting it. About 12 minutes.
+
+Models with $10^6,\ 10^7,\ 10^8$ parameters have the losses $0.400,\ 0.320,\ 0.256$. (a) Find the exponent and predict the loss for $10^9$. (b) A colleague claims that a part $0.1$ of the loss is unavoidable noise. Is the rest still a power law? (c) What would each of you predict for $10^{12}$?
+:sol
+(a) Each factor of 10 multiplies the loss by $0.8$, so the exponent is $-\log_{10}0.8=0.0969$. The prediction is $0.205$.
+
+(b) The rest is $0.300,\ 0.220,\ 0.156$ with the ratios $0.733$ and $0.709$. They are not equal, but with measurement errors of one percent in each loss one could not exclude equality.
+
+(c) You predict $0.256\cdot0.8^4=0.105$. The colleague predicts $0.1+0.156\cdot0.72^4\approx0.142$. Three points on a line determine an exponent, but they cannot distinguish a power law from a power law plus a constant. The two differ exactly where one wants to extrapolate.
+:problem set2 | Splitting a budget | 2
+Skill: balancing two power laws. About 15 minutes.
+
+A model of size $N$ trained for the time $T$ has the loss $N^{-\alpha}+T^{-\beta}$, up to constants, and costs $C=NT$. (a) Find the best $N$ and $T$ for a given $C$, up to constants. (b) How does the best loss depend on $C$? (c) Apply this to $\alpha=0.75$ and $\beta=0.5$, the values of the example after [[fr-scaling-o-size]]. What does ten times the budget buy?
+:hint At the optimum the two terms are of the same order.
+:sol
+(a) Put $T=C/N$ and differentiate $N^{-\alpha}+(N/C)^\beta$: $\alpha N^{-\alpha-1}=\beta N^{\beta-1}C^{-\beta}$, so $N\asymp C^{\beta/(\alpha+\beta)}$ and $T\asymp C^{\alpha/(\alpha+\beta)}$.
+
+(b) Both terms are of the order $C^{-\alpha\beta/(\alpha+\beta)}$.
+
+(c) $N\asymp C^{0.4}$, $T\asymp C^{0.6}$, and the loss is of the order $C^{-0.3}$. Ten times the budget multiplies the loss by $10^{-0.3}\approx0.50$. If one increases only the size, the loss soon stops at $T^{-\beta}$. The exponent $\tfrac{\alpha\beta}{\alpha+\beta}$ is smaller than both single exponents, because the budget must serve two purposes.
+:problem set3 | Finite data end the law | 2
+Skill: adding the variance of the learned modes. About 16 minutes.
+
+In the model of [[fr-scaling-o-time]] with $\lambda_k=k^{-a}$ and $s_k=k^{-b}$, the modes with $k\lesssim t^{1/a}$ are learned after the time $t$. With $n$ noisy samples each learned mode costs a variance of the order $\tfrac1n$. (a) Write the loss as a function of $t$. (b) Find the best stopping time and the best loss as powers of $n$. (c) Insert $a=1.5$ and $b=1.75$. What happens if one trains much longer?
+:sol
+(a) $r(t)\asymp t^{-(b-1)/a}+\tfrac1n\,t^{1/a}$.
+
+(b) The terms are equal for $t^{b/a}=n$, so $t^\star\asymp n^{a/b}$ and $r\asymp n^{-(b-1)/b}$. The exponent $a$ has disappeared from the loss. It decides how long the training takes, not how good the result can be.
+
+(c) $t^\star\asymp n^{0.86}$ and $r\asymp n^{-0.43}$. Beyond $t^\star$ the variance grows, until all modes are fitted, including the noise. A scaling law in the training time holds only as long as the data are not used up. The brief calculation treats a learned mode as learned completely, which is correct up to constants.
+:problem set4 | How far does a weight move? | 2
+Skill: following powers of the width. About 14 minutes.
+
+Let $f(x)=N^{-a}\sum_{i=1}^Na_i\,\phi(w_ix)$, with $a_i$ and $w_i$ of the order 1 at the start, and gradient descent with the learning rate $\eta$ on a loss whose derivative in $f$ is of the order 1. (a) What is the order of the gradient in one $w_i$, and of its change in one step? (b) What is the order of the resulting change of $f$? Which $\eta$ makes it of the order 1? (c) How far does each $w_i$ move then for $a=\tfrac12$ and for $a=1$? Match the answers with [[fr-scaling-d1]] and [[fr-scaling-d2]].
+:sol
+(a) $\partial_{w_i}f=N^{-a}a_i\phi'(w_ix)x$ is of the order $N^{-a}$, so one step changes $w_i$ by the order $\eta N^{-a}$.
+
+(b) $f$ changes by about $\sum_i\partial_{w_i}f\cdot\Delta w_i$, a sum of $N$ terms of the same sign and of the order $\eta N^{-2a}$. So the change is $\eta N^{1-2a}$, and $\eta=N^{2a-1}$ makes it of the order 1.
+
+(c) Then $w_i$ moves by the order $N^{2a-1}N^{-a}=N^{a-1}$: by $N^{-1/2}\to0$ for $a=\tfrac12$ and by the order 1 for $a=1$. In the first case the features $\phi(w_ix)$ do not change in the limit, which is the kernel limit. In the second they do, which is the mean-field limit. The prediction changes equally fast in both.
+:problem set5 | Where the straight line ends | 1
+Skill: finding the range in which a law can hold. About 10 minutes.
+
+A model has only 100 modes, with $\lambda_k=k^{-1.5}$ and $s_k=k^{-1.75}$. (a) What is the smallest eigenvalue? (b) From which training time on does the loss stop to follow $t^{-0.5}$, roughly? How does it behave after that? (c) You observe a straight line on logarithmic axes from $t=10$ to $t=300$. How many modes does the model have at least?
+:sol
+(a) $100^{-1.5}=0.001$.
+
+(b) The last mode is learned when $2\lambda_{100}t$ is about 1, that is for $t$ of the order $500$. After that the loss falls exponentially, like $e^{-0.002t}$, because a sum of finitely many exponentials is dominated by the slowest one.
+
+(c) The law $t^{-0.5}$ at $t=300$ needs modes with $2\lambda_kt\approx1$, so $k^{1.5}\approx600$ and $k\approx71$. A power law over a certain range is evidence for a spread of time scales over this range, and for nothing beyond it.
+:problem set6 | Seeing a floor before you reach it | 2
+Skill: using the local slope on logarithmic axes. About 14 minutes.
+
+A loss follows $r(t)=At^{-\beta}+B$ with an unknown floor $B$. (a) Show that the local exponent $-\dfrac{d\log r}{d\log t}$ equals $\beta\big(1-\tfrac Br\big)$. (b) At the loss $0.3$ the measured slope is $0.333$, at the loss $0.2$ it is $0.25$. Find $\beta$ and $B$. (c) What does a slope that slowly flattens tell you, and what else could cause it?
+:sol
+(a) $\dfrac{dr}{d\log t}=-\beta At^{-\beta}=-\beta(r-B)$. Divide by $r$.
+
+(b) $\beta(1-\tfrac B{0.3})=\tfrac13$ and $\beta(1-\tfrac B{0.2})=\tfrac14$. Multiply by $0.3$ and $0.2$: $\beta(0.3-B)=0.1$ and $\beta(0.2-B)=0.05$. Subtract: $0.1\beta=0.05$, so $\beta=0.5$ and $B=0.1$.
+
+(c) A floor makes the slope a linear function of $\tfrac1r$, and this can be tested with three or more points. But a slope also flattens when the model has run out of modes that it can represent, or when a different process with a smaller exponent takes over. A plot of the slope is more sensitive than a plot of the loss.

@@ -1,9 +1,35 @@
 # State of the revision and the exact next unit
 
-Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull request 27 (`f13cf69`). Update this file at the end of
+Branch `course-revision`, built on the course as it was at `c41a604`. Published on 2026-12-24 with pull requests 27 (`f13cf69`)
+and 28 (`ae00456`). Update this file at the end of
 every batch.
 
-## Batch of 2026-12-24, second part: Modules L7 and L8 (not published yet)
+## Batch of 2026-12-24, third part: times, questions, research problems, stochastic modules, calendars (on the branch, not published)
+
+What the owner asked for: "continue until finish". The four course-wide gaps against the brief are closed.
+
+| Unit | Where | Checks passed |
+|---|---|---|
+| Timed sessions for every module. Each of the 4611 exercises has exactly one place in one of 722 sessions, 98.9 percent of them between 60 and 75 minutes. Eight exceptions, the longest has 87 minutes (`course/reports/workload-parts.md`) | `tools/sessions.py`, corrections of single placements in `course/plan-fixes.json`, result in `course/plans.json` | `tools/numcheck/calendar.py` |
+| A question to answer first for 441 sections, with the answer folded | `course/questions/*.txt` | `tools/numcheck/questions.py`, 76 of them with a calculation |
+| Solved problem sets for all research modules (R1 had its own), and a section on replicability, combining data and quantum states in Module 88 | `course/extra/fr-*.txt` | `tools/numcheck/research_sets.py` |
+| New modules S1 (martingales, stopping, convergence, stochastic approximation), S2 (hitting times, periods, branching, waiting), S7 (numerical schemes, coupling, cost, stationary bias), S8 (exit times, scale function, boundary conditions, square-root diffusion) | `course/core/sp-mart.txt`, `sp-chain.txt`, `sp-num.txt`, `sp-exit.txt` with drills | `tools/numcheck/stoch.py` |
+| New sections: scaling limits of walks (Donsker for Lipschitz functionals) in 65, time reversal with state-dependent noise and sensitivity estimators in 67, finitely many modes in 70, one binary signal in 71, long contexts in 50 (after Hilton-Jones, Norman and Zhu, ICML 2026) | `course/extra/sp-*.txt`, `dl-attn.txt` | same |
+| Eight new problems in M4 and S4, five in M2, M3, M6, M7, M8 | `course/lessons`, `course/core` | `tools/numcheck/m4s4.py`, `drills_m.py` |
+| Appendix G, study calendars for 3, 5 and 10 hours with a planner on the page (`cal.json`), routes in weeks, the first two weeks, a week of Ito calculus, the way from a finite average to a paper, before and after by part | `tools/studycal.py`, `tools/cal.js`, `course/reports/workload-parts.json` | `tools/numcheck/calendar.py` compares the planner with the tables, `tools/render_test.py` compares the page with the tables |
+| Introduction: what one needs before starting, the first session, three new routes, the honest duration of the minimal core (it said two weeks) | `course/fixes/intro.txt` | build fails if a text does not apply exactly once |
+
+How this differs from the brief: Modules 2 and 3 and the modules of Parts III to XII were not split into separate lesson modules of four sessions.
+They keep their form, with sections in the order of the brief, openings from definitions, timed sessions and opening questions. So most modules
+have more than four sessions. S1 to S15 of the brief are covered by S1, 65, S2, S4, 66, S7, 67, S8, 68, 69, 71, 55 and 70.
+
+Not verified: all new texts were written and reread by the same author, with numerical tests. No second reader. The times are estimates. The
+existence theorem of Yamada and Watanabe and the prefactor of Eyring and Kramers are quoted in S8. Of the paper behind the section in Module 50,
+Sections 2 to 4 and the proof of Proposition 4.1 were read, not the experiments.
+
+**Next unit, if the work goes on:** a second reader for the proofs of the new modules, then real times from students to replace the estimates.
+
+## Batch of 2026-12-24, second part: Modules L7 and L8 (published)
 
 | Unit | Where | Checks passed |
 |---|---|---|

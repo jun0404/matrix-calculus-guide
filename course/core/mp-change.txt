@@ -127,3 +127,12 @@ In $L^2(P)$ let $V$ be the set of constant random variables. Show that $V$ is cl
 :hint Use the orthogonality with $w=1$.
 :sol
 If constants $c_n\to Y$ in $L^2$, then $|c_n-c_m|=\norm{c_n-c_m}_2\to0$, so $c_n\to c$ and $Y=c$ almost surely. The orthogonality $\E[(X-v)\cdot1]=0$ gives $v=\E X$. This is the statement of [[mp-integral-varrules]] that the mean minimizes $\E(X-c)^2$.
+:problem p7 | Chi-square controls the divergence and the weights | 2
+For $Q\ll P$ with $L=\frac{dQ}{dP}$ let $\chi^2(Q\|P)=\E_P(L-1)^2=\E_PL^2-1$. (a) Prove $\KL(Q\|P)\le\log\big(1+\chi^2(Q\|P)\big)\le\chi^2(Q\|P)$. (b) Compute both sides for $P=N(0,1)$ and $Q=N(\mu,1)$. (c) For importance sampling with many draws from $P$ the effective sample size is about $\tfrac n{1+\chi^2}$. How large is it for $n=1000$ and $\mu=1,2,3$?
+:hint $\KL(Q\|P)=\E_Q\log L$. Which inequality moves the logarithm out of a mean?
+:sol
+(a) By Jensen's inequality for the concave logarithm, $\E_Q\log L\le\log\E_QL=\log\E_PL^2=\log(1+\chi^2)$. The second inequality is $\log(1+x)\le x$.
+
+(b) $L=e^{\mu x-\mu^2/2}$, so $\KL=\tfrac{\mu^2}2$ and $\E_PL^2=e^{-\mu^2}\,\E e^{2\mu X}=e^{-\mu^2+2\mu^2}=e^{\mu^2}$. The bound reads $\tfrac{\mu^2}2\le\mu^2$.
+
+(c) By the law of large numbers $\tfrac1n\sum w_i\to1$ and $\tfrac1n\sum w_i^2\to e^{\mu^2}$, so $n_{\mathrm{eff}}\approx ne^{-\mu^2}$: $368$, $18$ and $0.12$. The last value is below 1, which cannot be, since $n_{\mathrm{eff}}\ge1$. It says that 1000 draws are far too few for the law of large numbers to apply to the weights.

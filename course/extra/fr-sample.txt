@@ -1,0 +1,61 @@
+# fr-sample 78
+before: end
+=== problems | Problems with solutions
+Tilts of a law with two points, how fast the covariance shrinks, what happens without log-concavity, the link to diffusion models, and a variance split in a case that can be computed.
+:problem set1 | Tilting a coin | 1
+Skill: computing a tilt and its mean. About 12 minutes.
+
+Let $\mu$ give the probability $\tfrac12$ to each of $-1$ and $1$. (a) Compute the tilt $\mu_{t,c}$ of [[fr-sample-o-tilt]]. Why does $t$ not matter? (b) Find its mean and variance. (c) Let $Y=tX+\sqrt t\,Z$ as in [[fr-sample-o-post]]. Show that the mean of $\mu_{t,Y}$ tends to $X$ as $t\to\infty$.
+:sol
+(a) The weights are proportional to $e^{\pm c-t/2}$. The factor $e^{-t/2}$ is the same for both points and cancels. So the probabilities are $\tfrac{e^{\pm c}}{2\cosh c}$.
+
+(b) The mean is $\tanh c$ and the variance $1-\tanh^2c$.
+
+(c) $\tfrac Yt=X+\tfrac Z{\sqrt t}\to X$, so $Y\to\pm\infty$ with the sign of $X$, and $\tanh Y\to X$. The random tilts become more and more certain and end at a point that is drawn from $\mu$.
+:problem set2 | The covariance shrinks | 3
+Skill: differentiating a variance split. About 18 minutes.
+
+In stochastic localization on the line ([[fr-sample-d5]]) let $a_t$ and $A_t$ be the mean and the variance of $\mu_t$. Use the fact that $da_t=A_t\,dW_t$ for a Brownian motion $W$. (a) Show that $\E A_t+\Var a_t=\Var_\mu(X)$ for every $t$. (b) Deduce $\tfrac d{dt}\E A_t=-\E A_t^2$. (c) Show that $\E A_t\le\big(\tfrac1{\Var_\mu(X)}+t\big)^{-1}$, with equality for a normal law.
+:hint For (a) use [[fr-sample-o-avg]]. For (c) use $\E A_t^2\ge(\E A_t)^2$.
+:sol
+(a) This is the split of the variance for $f(x)=x$ into the mean variance of the tilts and the variance of their means.
+
+(b) By the Itô isometry $\Var a_t=\int_0^t\E A_s^2ds$. Differentiate (a).
+
+(c) Let $g(t)=\E A_t$. Then $g'\le-g^2$, so $\big(\tfrac1g\big)'=-\tfrac{g'}{g^2}\ge1$ and $\tfrac1{g(t)}\ge\tfrac1{g(0)}+t$. For a normal law $A_t$ is not random, and $A_t=\big(\tfrac1{s^2}+t\big)^{-1}$ satisfies the equation with equality.
+
+**Why this matters.** In dimension $d$ the same calculation gives a matrix equation, and the hard part of the subject is to control the largest eigenvalue of $A_t$, not its mean.
+:problem set3 | Without log-concavity | 1
+Skill: a counterexample to a bound. About 10 minutes.
+
+[[fr-sample-o-slc]] says that a tilt of a log-concave law has variance at most $\tfrac1t$. (a) Compute the variance of $\mu_{t,0}$ for the law with the probability $\tfrac12$ at $-m$ and at $m$. For which $t$ is the bound violated? (b) Which step of the proof fails? (c) What does this mean for sampling by localization?
+:sol
+(a) The variance is $m^2$ for every $t$, so the bound fails for $t\gt\tfrac1{m^2}$. For $m=10$ this happens from $t=0.01$ on.
+
+(b) The potential of $\mu$ is not convex, so adding $\tfrac t2x^2$ does not make it strongly convex.
+
+(c) The first part of the path decides between the two peaks. If the tilts are simulated by a method that needs strong log-concavity, it works for large $t$ only. The difficulty of a law with two far peaks does not disappear. It moves into the early steps.
+:problem set4 | Localization is a diffusion model | 2
+Skill: matching two time scales. About 14 minutes.
+
+Let $Y_t=tX+B_t$ with $X\sim\mu$ and a Brownian motion $B$. (a) Show that $\tfrac{Y_t}t$ is $X$ plus normal noise, and find its variance. (b) A diffusion model in the form "$X$ plus noise of the standard deviation $\sigma$" removes noise as $\sigma$ falls. Which $t$ corresponds to $\sigma$? (c) The posterior mean $\E[X\mid Y_t]$ drives the localization process. What is it called in the language of diffusion models? (d) For $X\sim N(0,s^2)$, how large must $t$ be until the posterior variance is $0.01$?
+:sol
+(a) $\tfrac{Y_t}t=X+\tfrac{B_t}t$, with the noise variance $\tfrac1t$.
+
+(b) $t=\tfrac1{\sigma^2}$. Localization starts at $\sigma=\infty$, pure noise, and ends at $\sigma=0$.
+
+(c) The denoiser. By Tweedie's formula ([[st-gauss-tweedie]]) it is the score up to an affine change. So the algorithm "follow $dc=\E[X\mid c]\,dt+dB$" is a diffusion sampler in another clock.
+
+(d) $\big(\tfrac1{s^2}+t\big)^{-1}\le0.01$, so $t\ge100-\tfrac1{s^2}$.
+:problem set5 | A Poincaré bound through tilts | 2
+Skill: using the variance split as a proof strategy. About 14 minutes.
+
+Let $\mu$ be log-concave on the line and $f$ smooth. (a) Show that for every $t\gt0$
+$$\Var_\mu(f)\le\frac1t\,\E_\mu f'^2+\Var\big(\E_{\mu_{t,Y}}f\big).$$
+(b) For $\mu=N(0,s^2)$ and $f(x)=x$ compute $\E\Var_{\mu_{t,Y}}(f)$ and the last term, and check that they add up to $s^2$. (c) Why does one want to choose $t$ small, and why not too small?
+:sol
+(a) By [[fr-sample-o-avg]] $\Var_\mu(f)=\E\Var_{\mu_{t,Y}}(f)+\Var(\E_{\mu_{t,Y}}f)$. Each tilt has a Poincaré constant of at most $\tfrac1t$, so the first term is at most $\tfrac1t\E\,\E_{\mu_{t,Y}}f'^2=\tfrac1t\E_\mu f'^2$, since the average of the tilts is $\mu$.
+
+(b) The first term is $\big(\tfrac1{s^2}+t\big)^{-1}=\tfrac{s^2}{1+s^2t}$. The posterior mean is $\tfrac{s^2}{1+s^2t}Y$ with $\Var Y=t^2s^2+t$, so the second term is $\tfrac{s^4\,t(1+s^2t)}{(1+s^2t)^2}=\tfrac{s^4t}{1+s^2t}$. The sum is $\tfrac{s^2(1+s^2t)}{1+s^2t}=s^2$.
+
+(c) For small $t$ the second term is small, because the tilts have hardly moved, but the factor $\tfrac1t$ is large. Proofs of bounds for the KLS problem look for the largest $t$ at which the second term is still a fraction of $\Var_\mu(f)$.

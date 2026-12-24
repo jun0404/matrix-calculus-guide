@@ -238,10 +238,14 @@
     "Randomness that unfolds in time. This part builds the mathematics behind diffusion models, Langevin samplers and the diffusion picture of stochastic gradient descent: Markov chains, Poisson processes, Brownian motion and martingales, then the stochastic integral, Itô's formula and stochastic differential equations, then generators, the Fokker-Planck equation, Feynman-Kac, Girsanov's theorem and time reversal, then the rate at which diffusions and Markov chains reach equilibrium and the sampling algorithms built on them, with their cost in gradient evaluations. The applications to machine learning and to flows, score matching and diffusion models come next. The part ends with stochastic partial differential equations, where the unknown is a random function. Section 13 of the workbook in Appendix E has calculation exercises for this part."
    ],
    "modules": [
+    "sp-mart",
     "sp-proc",
+    "sp-chain",
     "sc-integral",
     "sp-ito",
+    "sp-num",
     "sp-anal",
+    "sp-exit",
     "sp-erg",
     "sp-samp",
     "sp-ml",

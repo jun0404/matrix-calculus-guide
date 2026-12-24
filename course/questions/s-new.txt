@@ -1,0 +1,81 @@
+# sp-mart
+=== sp-mart-s1
+A fair coin is tossed again and again. You may change your stake before each toss, and you may double it after a loss. Is there a rule that gives you a positive expected gain after 20 tosses?
+:a No. Before each toss the expected gain of that toss is your stake times 0, whatever you have seen so far. Adding up 20 zeros gives 0. The rule can change the shape of the result, for example many small wins and one rare large loss, but not its mean.
+=== sp-mart-s2
+You toss a fair coin, win or lose 1 euro each time, and stop at the first moment at which you are 1 euro ahead. You are sure to stop some day. So you win 1 euro for sure, in a fair game. Where is the error?
+:a There is no error in the statement, but it needs unlimited credit and an infinite expected time. With a deadline of any length, or with a limit on the debt, the expected gain is exactly 0. For 4 rounds: you win 1 with probability $\tfrac58$ and lose $\tfrac53$ on average otherwise.
+:c abs(5/8-3/8*5/3)<1e-12
+=== sp-mart-s3
+A player bets half of his money on a fair coin in every round. His expected wealth never changes. What does he own after 100 rounds, typically?
+:a Almost nothing. A win and a loss together multiply the wealth by $1.5\cdot0.5=0.75$. After 50 wins and 50 losses the factor is $0.75^{50}\approx6\cdot10^{-7}$. The wealth converges to 0 almost surely, and the constant mean comes from a few very lucky players.
+:c abs(.75**50-5.66e-7)<1e-8
+=== sp-mart-s4
+In stochastic gradient descent one divides the step size by the number of steps so far, $\gamma_n=1/n$. Could $1/n^2$ be better, because it damps the noise more?
+:a No. The sum of $1/n^2$ is finite, so all later steps together can move the iterate only a little, and it stops at a wrong place. The sum of the steps must be infinite to reach the target, and the sum of their squares finite to damp the noise.
+# sp-chain
+=== sp-chain-s1
+A task has 10 steps. Each step succeeds with probability 0.9, and after a failure you start from the beginning. How many steps do you need on average until all 10 succeed in a row: about 11, 19, or 100?
+:a About 19. The probability of ten successes in a row is $0.35$, so about three attempts are needed, and failed attempts are shorter. The first-step equation gives $(0.9^{-10}-1)/0.1=18.7$. For 50 steps it gives 1930.
+:c abs((.9**-10-1)/.1-18.68)<.01 and abs((.9**-50-1)/.1-1930)<1
+=== sp-chain-s2
+A knight starts in a corner of an empty chessboard and makes random moves. How many moves does it take on average to return to the corner?
+:a 168. In the long run each square is visited in proportion to its number of possible moves. There are 336 pairs of square and move, and the corner has 2, so it is visited in a share of $\tfrac2{336}$ of the time. The mean return time is the inverse.
+:c sum(1 for x in range(8) for y in range(8) for a,b in((1,2),(2,1),(-1,2),(-2,1),(1,-2),(2,-1),(-1,-2),(-2,-1)) if 0<=x+a<8 and 0<=y+b<8)==336
+=== sp-chain-s3
+Every individual has two children with probability 0.6 and none otherwise. On average the population grows by 20 percent per generation. With what probability does a family survive for ever?
+:a Only $\tfrac13$. The extinction probability solves $s=0.4+0.6s^2$, and the smaller solution is $\tfrac23$. A growing mean does not protect a single family from dying out early.
+:c abs(.4+.6*(2/3)**2-2/3)<1e-12
+=== sp-chain-s4
+Buses come at random, on average every 10 minutes. You arrive at a random moment. How long do you wait on average: 5 or 10 minutes?
+:a 10 minutes, if the waiting times are exponential. The past does not matter, so the wait after your arrival has the same law as a full gap. You are more likely to arrive in a long gap, and the gap that you fall into has a mean length of 20 minutes.
+# sp-num
+=== sp-num-s1
+In one step of the Euler-Maruyama scheme the drift error has the size $h^2$ and the noise error the size $h^{3/2}$, which is larger. After $T/h$ steps, which of the two dominates the total error?
+:a Neither. The drift errors add up: $\tfrac Th\cdot h^2=Th$. The noise errors are independent, so their variances add up: $\sqrt{T/h}\cdot h^{3/2}=\sqrt T\,h$. Both totals have the size $h$, when the noise coefficient is constant.
+=== sp-num-s2
+You want to know how fast the paths of a scheme approach the true paths. You simulate the scheme with step $h$ and with step $\tfrac h2$, each with fresh random numbers, and look at the difference. What do you see for smaller and smaller $h$?
+:a A difference that does not go to 0. You compare two unrelated paths. The increments of the coarse grid must be the sums of the increments of the fine grid. Then both runs follow the same path, and the difference is the error.
+=== sp-num-s3
+Plain simulation of an average to 1 percent takes a minute. How long does it take for 0.1 percent: 10 minutes, 100 minutes or 1000 minutes?
+:a 1000 minutes. The number of samples must grow by 100, and each sample needs a grid that is 10 times finer. Combining many cheap coarse simulations with a few expensive fine ones brings this down to little more than 100.
+=== sp-num-s4
+A sampler for a normal law with variance 4 uses step size $0.4$ and runs perfectly stably for a million steps. Does its variance converge to 4?
+:a No, to $\tfrac{80}{19}\approx4.21$ for the equation $dX=-\tfrac14X\,dt+\sqrt2\,dW$. The scheme has its own limit law. More steps bring it closer to this law, not to the target. Only a smaller step or a correction helps.
+:c abs(.8/(1-.81)-80/19)<1e-12
+# sp-exit
+=== sp-exit-s1
+Brownian motion starts in the center of a ball of radius 1. Does it take longer to leave the ball in dimension 1 or in dimension 1000?
+:a Much longer in dimension 1. The mean exit time is $\tfrac1d$, so it is 1 against $0.001$. Each coordinate adds its own share to the squared distance.
+=== sp-exit-s2
+A particle sits in a valley and is shaken by weak noise. You halve the noise level. Does the mean time until it climbs over the barrier double?
+:a It is much worse. The time behaves like $e^{H/\eps}$, so halving $\eps$ squares the exponential factor. In the double well of this section the step from $\eps=0.05$ to $0.025$ takes the time from 730 to 102000.
+=== sp-exit-s3
+Brownian motion on $(0,1)$ is stopped at the ends. Another copy is reflected at the ends. How do the two densities behave after a long time?
+:a The first one loses mass and goes to 0, like $e^{-\pi^2t/2}$. The second keeps its mass and becomes uniform. The equation inside is the same. Only the condition at the boundary differs: density 0 in the first case, flux 0 in the second.
+=== sp-exit-s4
+The noise in $dX=\kappa(\theta-X)\,dt+\sigma\sqrt X\,dW$ vanishes at $X=0$, and the drift there is positive. Is this enough to conclude that $X$ never reaches 0?
+:a No. For large $\sigma$ it does reach 0. The noise is still strong close to 0, compared with the distance. The exact condition for never reaching 0 is $2\kappa\theta\ge\sigma^2$.
+# sp-proc
+=== sp-proc-scaling
+A process agrees with Brownian motion in law at every finite set of times, up to an error that goes to 0 with $n$. Does its maximum converge to the maximum of Brownian motion?
+:a Not necessarily. Add a spike of height 5 and width $\tfrac2n$ at a random place. At any fixed times nobody sees it when $n$ is large, but the maximum is wrong for every $n$. One also needs a bound on the oscillation between the times.
+# sp-anal
+=== sp-anal-state
+In the reversed equation of a diffusion model the score is multiplied by $\sigma^2$. If $\sigma$ depends on the position, is it enough to write $\sigma(x)^2$ in the same place?
+:a No. The derivative of $\sigma(x)^2$ appears as an additional drift. It comes from $\tfrac1p\,\partial_x(\sigma^2p)=\partial_x\sigma^2+\sigma^2\partial_x\log p$. For constant $\sigma$ the first term is 0, and that is why it is easy to forget.
+=== sp-anal-sens
+The output of a simulator jumps from 0 to 1 when a random state crosses a threshold. You differentiate the program automatically and average the derivatives over many runs. What do you get for the derivative of the expected output?
+:a Zero, although the true derivative is positive. In every single run the output is locally constant. The average of the derivatives misses what happens at the jump. A weight that uses the noise gives the right answer.
+# sp-spde
+=== sp-spde-finite
+A string is shaken by noise with $K$ frequencies of equal strength. If $K$ grows, the energy of the noise grows without bound. Does the energy of the string grow without bound too?
+:a No. It converges to $\tfrac{\pi^2}{12}\approx0.82$. High frequencies are damped at the rate $k^2$, so mode $k$ contributes only $\tfrac1{2k^2}$. In two space dimensions the sum diverges, and that is where the difficulties begin.
+# dl-attn
+=== dl-attn-length
+Every token of a prompt is repeated once, so the prompt is twice as long. The largest attention weight falls to one half. What happens to the output of the head?
+:a Nothing. Each value now appears twice with half the weight, and the weighted average is the same. The weights became smaller only because there are more of them. Their ratios, and the spread of their logarithms per token, have not changed.
+# sp-ml
+=== sp-ml-signal
+Two samplers start at the same point $y=1$ and use the same score. One adds noise in every step, the other does not. Both generate the data law with values $\pm1$. Does the first one always end at $+1$ too?
+:a No. For the numbers of this section it ends at $-1$ in 30 percent of the runs, the other one never. Both are correct: started from the right noise law, each gives $+1$ and $-1$ with probability $\tfrac12$. The laws at each time agree, the paths do not.

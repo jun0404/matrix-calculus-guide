@@ -1,0 +1,61 @@
+# fr-diff 77
+=== problems | Problems with solutions
+The random sampler against the deterministic one, two equations subtracted, why the exact minimizer copies the data, how score errors add up, and what smoothness alone can promise. The first two are course derivations that start from recent papers.
+:problem set1 | Noise repairs a wrong start | 3
+Skill: solving two linear samplers exactly. About 20 minutes.
+
+This continues the example of Pierret and Galerne (ICML 2025, Propositions 1, 3 and 4 in version 2). Data $N(0,4)$, $v(t)=1+3e^{-2t}$, score $-x/v(t)$. By [[fr-diff-o-flow]] the deterministic sampler started from $N(0,1)$ has the error $\big|\tfrac2{\sqrt{v(T)}}-2\big|$. Now use the random sampler $dY_s=\big(Y_s+2\nabla\log q_{T-s}(Y_s)\big)ds+\sqrt2\,dB_s$ with the same start. (a) Show that $\E[Y_T\mid Y_0]=\varphi Y_0$ with $\varphi=\tfrac{4e^{-T}}{v(T)}$. (b) Show that $\Var Y_T=4+\varphi^2(1-v(T))$. (c) Compare both errors for $T=1$ and for large $T$. (d) Can smaller solver steps remove either error?
+:hint $\int_0^T\frac{dt}{v(t)}=\int_0^T\frac{e^{2t}}{e^{2t}+3}dt$.
+:hint In (b) compare with the start from the correct law $N(0,v(T))$, for which the result is exactly $N(0,4)$.
+:sol
+(a) The drift is $\big(1-\tfrac2{v(T-s)}\big)Y_s$, so $\varphi=\exp\Big(T-2\int_0^T\tfrac{dt}{v(t)}\Big)$. The integral is $\tfrac12\log\tfrac{e^{2T}+3}4$, hence $\varphi=e^T\cdot\tfrac4{e^{2T}+3}=\tfrac{4e^{-T}}{v(T)}$.
+
+(b) $Y_T=\varphi Y_0+N$ with a Gaussian $N$ that is independent of $Y_0$. With $\Var Y_0=v(T)$ the result is 4, so $\Var N=4-\varphi^2v(T)$. With $\Var Y_0=1$ it is $4-\varphi^2v(T)+\varphi^2$.
+
+(c) For $T=1$: $v=1.406$, $\varphi=1.047$, and the variance is $4-0.406\cdot1.095=3.555$. The error $|2-1.886|=0.114$ compares with $0.313$ for the deterministic sampler. For large $T$ the deterministic error is about $3e^{-2T}$. The random one is about $\tfrac{3e^{-2T}\cdot16e^{-2T}}4=12e^{-4T}$, its square up to a constant.
+
+(d) No. Both are errors of the exact equations. The solver can only approximate the wrong limit better. The noise makes the process forget its start, and this is why the random sampler is less sensitive to it. In exchange it needs smaller steps to be simulated accurately.
+:problem set2 | Small velocity error, large density error? | 2
+Skill: subtracting two continuity equations. About 16 minutes.
+
+This is the calculation behind Proposition 3.1 of Huang and others (ICML 2025). Smooth densities $p,q$ with the same start satisfy $\partial_tp+\nabla\cdot(pu)=0$ and $\partial_tq+\nabla\cdot(qv)=0$. (a) Show $\partial_t(p-q)+\nabla\cdot\big((p-q)v\big)=-\nabla\cdot\big(p(u-v)\big)$. (b) On a circle of length $2\pi$ let $p$ be uniform, $u=0$ and $v_n(x)=\tfrac{\sin nx}n$. Compute the largest values of $|u-v_n|$, of its derivative, and of the right side in (a). (c) How far does the flow of $v_n$ move a point until time $t$? (d) What do (b) and (c) say about the error of $q$?
+:sol
+(a) Subtract the equations and insert $pu-qv=p(u-v)+(p-q)v$.
+
+(b) $|u-v_n|\le\tfrac1n$, but the derivative $\cos nx$ has the maximum 1. The right side is $\tfrac1{2\pi}\cos nx$, which does not get small.
+
+(c) At most $\tfrac tn$, since the speed is at most $\tfrac1n$.
+
+(d) The density error at a point grows at first like $\tfrac t{2\pi}\cos nx$, whatever $n$ is. But every point moves by at most $\tfrac tn$, so the Wasserstein distance between $p$ and $q$ is at most $\tfrac tn$. A small error of the velocity gives a small transport error, and it gives nothing for the density at a point. Bounds in total variation therefore need control of the divergence $\nabla\cdot(u-v)$ or some smoothing by noise. What is still missing for a theorem is a bound that holds over the whole time interval, with $p-q$ on both sides.
+:problem set3 | The exact minimizer copies the data | 2
+Skill: computing a posterior mean for two training points. About 14 minutes.
+
+The training set is $\{-1,+1\}$ on the line. In the process of [[fr-diff-d1]] let $\alpha=e^{-t}$ and $\sigma^2=1-e^{-2t}$. (a) Show that the exact minimizer of the empirical objective corresponds to the denoiser $\hat x_0(x)=\tanh\big(\tfrac{\alpha x}{\sigma^2}\big)$. (b) Evaluate it at $x=0.5$ for $t=1$ and for $t=0.1$. (c) What happens as $t\to0$, and what does the sampler produce? (d) Real models trained on two points produce other values as well. Which assumption of [[fr-diff-r4]] fails?
+:sol
+(a) Given $X_t=x$ the two points have probabilities proportional to $e^{-(x\mp\alpha)^2/(2\sigma^2)}$, so to $e^{\pm\alpha x/\sigma^2}$. The mean of $\pm1$ is the hyperbolic tangent.
+
+(b) For $t=1$: $\alpha=0.368$, $\sigma^2=0.865$, and $\tanh(0.213)=0.21$. For $t=0.1$: $\alpha=0.905$, $\sigma^2=0.181$, and $\tanh(2.50)=0.987$.
+
+(c) It tends to the sign of $x$. Every path ends in $-1$ or $1$. The sampler returns the training set.
+
+(d) The minimizer over all functions. A network with limited size, or one whose training is stopped early, cannot follow the steep step of the hyperbolic tangent at small $t$. Generalization comes from what the model cannot do.
+:problem set4 | How score errors add up | 2
+Skill: using the divergence between path laws. About 14 minutes.
+
+Two reverse processes have the drifts $y+2s(y,t)$ and $y+2\hat s(y,t)$, the noise $\sqrt2\,dB$ and the same start. (a) Show with [[sp-anal-girsanov]] that the divergence between the path laws is $\int_0^T\E\norm{s-\hat s}^2dt$. (b) The root mean square error of the score is $0.05$ at every time, and $T=4$. Bound the total variation distance of the samples. (c) The theorem [[fr-diff-t2]] has a term that shrinks with $T$. Which error does it describe, and which $T$ is best?
+:sol
+(a) For a drift difference $\delta$ and noise $\sigma$ the divergence is $\tfrac1{2\sigma^2}\int\E\norm\delta^2dt$. Here $\delta=2(s-\hat s)$ and $\sigma^2=2$, so the factor is $\tfrac{4}{4}=1$.
+
+(b) The divergence is at most $4\cdot0.0025=0.01$. By Pinsker's inequality the total variation is at most $\sqrt{0.005}\approx0.071$, and the final samples are a function of the path, so their distance is not larger.
+
+(c) It is the error of starting from $N(0,I)$ instead of the exact law, and it falls like $e^{-T}$. The score error grows like $\sqrt T$. So $T$ should be of the order $\log\tfrac1{\eps_{\mathrm{score}}}$: long enough to forget the data, and not longer.
+:problem set5 | What smoothness alone can promise | 1
+Skill: putting numbers into a rate. About 10 minutes.
+
+The rate of [[fr-diff-t3]] is $n^{-s/(2s+d)}$. Ignore constants and logarithms. (a) How many images with $d=3072$ values does one need for the error $0.1$ with the smoothness $s=2$? (b) And if the images lie near a set of dimension 20 and the rate holds with $d=20$? (c) What do you conclude about the explanation of the success of diffusion models?
+:sol
+(a) $n=0.1^{-(2s+d)/s}=10^{3076/2}=10^{1538}$, more than there are atoms in the universe, by far.
+
+(b) $10^{24/2}=10^{12}$, still more than any data set, but no longer absurd. With $s=10$ it is $10^{4}$.
+
+(c) The theorem is optimal for its class of densities, so smoothness alone cannot explain the success. Either the data have much more structure, or the error is measured too strictly, or both. A minimax rate describes the worst case of a class, and the class must fit the application.

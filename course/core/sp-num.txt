@@ -1,0 +1,206 @@
+# sp-num S7
+label: Module S7
+title: Numerical Solutions of Stochastic Equations: Paths, Averages and Long Times
+short: Numerical stochastic equations
+src: New module of the stochastic sequence (S7), built from definitions.
+A computer replaces a stochastic differential equation by a recursion with random numbers. The result can be wrong in three different ways: the path can deviate from the true path, the averages can be wrong, and the long-time law can be a different law, even if the recursion looks perfectly stable. This module measures the three errors separately, in cases where all of them can be computed exactly.
+:goal
+- Carry out the Euler-Maruyama scheme by hand and find the size of the error of one step.
+- Compare two grids on the same Brownian path, and explain why independent paths show nothing.
+- Distinguish strong and weak error, and plan the number of steps and paths for a given accuracy.
+- Compute the stationary law of a scheme and compare it with the target.
+:note What you need and how the module is built
+**From earlier modules.** The Itô integral and its isometry ([[sc-integral]]), geometric Brownian motion and the Ornstein-Uhlenbeck process ([[sp-ito-gbm]], [[sp-ito-ou]]), the schemes and their orders ([[sp-ito-em]], [[sp-ito-order]]).
+
+**Notation.** $W$ is a standard Brownian motion. The grid is $t_n=nh$ with $T=Nh$, and $\Delta W_n=W_{t_{n+1}}-W_{t_n}$ is normal with mean 0 and variance $h$. $X$ is the exact solution and $x_n$ or $X^h$ the scheme. The norm is $\norm Y_2=(\E Y^2)^{1/2}$.
+=== s1 | One step after the other
+The Euler-Maruyama scheme for $dX=a(X)\,dt+b(X)\,dW$ freezes the coefficients at the left end of each step:
+$$x_{n+1}=x_n+a(x_n)h+b(x_n)\,\Delta W_n .$$
+:ex hand | Four steps by hand
+Let $dX=-2X\,dt+dW$, $X_0=1$ and $h=\tfrac14$. Then $x_{n+1}=x_n-\tfrac12x_n+\Delta W_n=\tfrac12x_n+\Delta W_n$. For the increments $0.3,\ -0.5,\ 0.2,\ 0.4$ the values are
+$$1,\quad0.8,\quad-0.1,\quad0.15,\quad0.475 .$$
+A normal increment with $h=\tfrac14$ has the standard deviation $0.5$, so these increments are typical. The noise of one step is as large as the change by the drift, and for smaller steps it is larger, because $\sqrt h$ is much larger than $h$. That is why a single path does not show the quality of a scheme.
+:prop linrec | The law of the scheme for a linear equation
+For $dX=-\lambda X\,dt+\sigma\,dW$ with $\lambda,\sigma\gt0$ let $\rho=1-\lambda h$. The scheme $x_{n+1}=\rho x_n+\sigma\Delta W_n$ with fixed $x_0$ gives normal variables with
+$$\E x_n=\rho^nx_0,\qquad\Var x_n=\sigma^2h\sum_{j=0}^{n-1}\rho^{2j} .$$
+The exact solution at the grid points satisfies $X_{t_{n+1}}=e^{-\lambda h}X_{t_n}+\zeta_n$ with independent $\zeta_n\sim N\big(0,\ \sigma^2\tfrac{1-e^{-2\lambda h}}{2\lambda}\big)$.
+:proof
+The scheme is a sum of independent normal terms: $x_n=\rho^nx_0+\sigma\sum_{j=0}^{n-1}\rho^j\Delta W_{n-1-j}$. Mean and variance follow. The exact recursion is [[sp-ito-ou]] on the interval $[t_n,t_{n+1}]$, started at $X_{t_n}$. The integrals over different intervals are independent.
+:text
+So for this equation no scheme is needed. One can draw the exact transition with any step size. This makes it the ideal test case.
+:prop local | The error of one step
+Start the scheme and the solution of $dX=-\lambda X\,dt+\sigma\,dW$ at the same point $x$ and use the same path. After one step the difference $X_h-x_1$ is the sum of $(e^{-\lambda h}-1+\lambda h)x$, which is between 0 and $\tfrac12\lambda^2h^2|x|$ in absolute value, and of a normal variable $\eta$ with mean 0 and $\Var\eta\le\tfrac13\sigma^2\lambda^2h^3$.
+:proof
+$X_h=e^{-\lambda h}x+\sigma\int_0^he^{-\lambda(h-s)}dW_s$ and $x_1=(1-\lambda h)x+\sigma\int_0^hdW_s$. For $u\ge0$, $0\le e^{-u}-1+u\le\tfrac12u^2$. The remaining part is $\eta=\sigma\int_0^h(e^{-\lambda(h-s)}-1)\,dW_s$. By the isometry its variance is $\sigma^2\int_0^h(1-e^{-\lambda r})^2dr\le\sigma^2\int_0^h\lambda^2r^2\,dr$.
+:text
+The systematic part has the size $h^2$ and the random part the size $h^{3/2}$. The random part looks worse. But systematic errors add up, and independent random errors add up only in their variances:
+:thm add | Path error for a linear equation with constant noise
+For $dX=-\lambda X\,dt+\sigma\,dW$ with $\lambda h\le1$ and the same path,
+$$\norm{x_N-X_T}_2\le h\Big(\tfrac12\lambda^2T\max_{t\le T}\norm{X_t}_2+\sigma\lambda\sqrt{T/3}\Big) .$$
+:proof
+Let $e_n=X_{t_n}-x_n$. By [[.local]] with $x=X_{t_n}$, $e_{n+1}=\rho e_n+\delta_n+\eta_n$ with $\norm{\delta_n}_2\le\tfrac12\lambda^2h^2\norm{X_{t_n}}_2$. The $\eta_n$ are independent with mean 0. So $e_N=\sum_{n\lt N}\rho^{N-1-n}(\delta_n+\eta_n)$, and $0\le\rho\le1$. By the triangle inequality the first sum has the norm at most $N\cdot\tfrac12\lambda^2h^2\max\norm{X_t}_2=\tfrac12\lambda^2Th\max\norm{X_t}_2$. For the second sum variances add: it is at most $\sum_n\tfrac13\sigma^2\lambda^2h^3=\tfrac13\sigma^2\lambda^2Th^2$. Take the root.
+:text
+The path error is of order $h$ here, better than the general order $\tfrac12$ of [[sp-ito-order]]. The reason is that the noise coefficient is constant. The next section shows a case with order exactly $\tfrac12$.
+:check Continue [[.hand]] on the coarse grid $h=\tfrac12$ with the same path. What are the increments and the values?
+:answer The increments are $0.3-0.5=-0.2$ and $0.2+0.4=0.6$. The factor is $1-2\cdot\tfrac12=0$, so the values are $1,\ -0.2,\ 0.6$. The fine grid gave $0.475$ at the end.
+:memo
+- **Euler-Maruyama.** Freeze the coefficients at the left end of each step.
+- **One step.** Systematic error $h^2$, random error $h^{3/2}$ when the noise is constant.
+- **Adding up.** Systematic errors add, independent errors add in the variance.
+=== s2 | The same path on two grids
+How do you measure a path error if the exact solution is unknown? Compare a grid with a finer grid. The comparison makes sense only if both use the same Brownian path.
+:prop couple | Refining and coarsening a path
+(a) If $\Delta W_0,\dots,\Delta W_{2N-1}$ are the increments on the grid with step $h$, then $\Delta W_{2n}+\Delta W_{2n+1}$, $n\lt N$, are the increments of the same path on the grid with step $2h$. They are independent $N(0,2h)$ variables.
+
+(b) Conversely, let $D\sim N(0,2h)$ be an increment on the coarse grid and $Z\sim N(0,1)$ independent. Then $\tfrac D2\pm\sqrt{\tfrac h2}\,Z$ are two independent $N(0,h)$ increments with the sum $D$.
+:proof
+(a) Increments over adjacent intervals add up. Sums over disjoint pairs are independent, and variances add. (b) is [[sp-proc-o-bridge]] with $t-s=2h$: the two parts are normal with the variance $\tfrac{2h}4+\tfrac h2=h$ and the covariance $\tfrac{2h}4-\tfrac h2=0$.
+:thm gbm | The exact path error for geometric Brownian motion
+Let $dS=\mu S\,dt+\sigma S\,dW$ with $S_0=1$, and let $X_N$ be the Euler-Maruyama value at $T=Nh$ on the same path. With $\beta=2\mu+\sigma^2$,
+$$\E(X_N-S_T)^2=\big((1+\mu h)^2+\sigma^2h\big)^N-2\,e^{\mu T}\big(1+\mu h+\sigma^2h\big)^N+e^{\beta T} .$$
+For $h\to0$ this is $\tfrac12\sigma^4T\,e^{\beta T}h+O(h^2)$. So the path error has the exact order $\tfrac12$ if $\sigma\ne0$.
+:proof
+Both values are products over the steps: $X_N=\prod(1+\mu h+\sigma\Delta W_n)$ and $S_T=\prod e^{(\mu-\sigma^2/2)h+\sigma\Delta W_n}$. The steps are independent, so each mean is an $N$-th power. For one step with $\Delta\sim N(0,h)$: $\E(1+\mu h+\sigma\Delta)^2=(1+\mu h)^2+\sigma^2h$ and $\E e^{2(\mu-\sigma^2/2)h+2\sigma\Delta}=e^{\beta h}$. For the mixed term use $\E e^{\sigma\Delta}=e^{\sigma^2h/2}$ and $\E\Delta e^{\sigma\Delta}=\sigma h\,e^{\sigma^2h/2}$. It gives $e^{\mu h}(1+\mu h+\sigma^2h)$.
+
+**The limit.** $\log\big((1+\mu h)^2+\sigma^2h\big)=\beta h+(\mu^2-\tfrac12\beta^2)h^2+O(h^3)$ and $\log(1+\mu h+\sigma^2h)=(\mu+\sigma^2)h-\tfrac12(\mu+\sigma^2)^2h^2+O(h^3)$. Multiply by $N=T/h$ and expand the exponential functions. The constant terms cancel, and the coefficient of $h$ is $Te^{\beta T}$ times
+$$\mu^2-\tfrac12(2\mu+\sigma^2)^2+(\mu+\sigma^2)^2=\tfrac12\sigma^4 .$$
+:ex tab | Numbers for the theorem
+For $\mu=0.05$, $\sigma=0.5$, $T=1$ the root of the mean squared error is
+
+- $h=\tfrac14$: $0.1033$
+- $h=\tfrac1{16}$: $0.0524$
+- $h=\tfrac1{64}$: $0.0263$.
+
+A step that is four times smaller halves the error. If the scheme and the solution use *independent* paths, the root of the mean squared difference is about $0.79$ for every small $h$, since $\E(X-S')^2\to2\Var S_T$. Such an experiment says nothing about the scheme.
+:prop order | Reading off the order
+If $\norm{X^h-X_T}_2=ch^p+o(h^p)$ with $c\gt0$, then $\log_2\dfrac{\norm{X^{2h}-X_T}_2}{\norm{X^h-X_T}_2}\to p$. If the exact solution is unknown, the differences of neighboring grids satisfy $\norm{X^{2h}-X^h}_2\le c(2^p+1)h^p+o(h^p)$, so they go to 0 at least with the order $p$.
+:proof
+The quotient tends to $\frac{(2h)^p}{h^p}=2^p$. The second claim is the triangle inequality $\norm{X^{2h}-X^h}_2\le\norm{X^{2h}-X_T}_2+\norm{X^h-X_T}_2$.
+:check On a computer the errors for $h=\tfrac1{10},\tfrac1{20},\tfrac1{40}$ are $0.080,\ 0.041,\ 0.020$. Which order do you read off? Is that possible for Euler-Maruyama?
+:answer Order 1. It is possible if the noise coefficient is constant, as in [[.add]], or for the weak error of the next section. For geometric Brownian motion the path error would go down only by the factor $\sqrt2$ per halving.
+:memo
+- **Coupling.** Coarse increments are sums of fine increments of the same path.
+- **Order.** $\log_2$ of the quotient of the errors for $2h$ and $h$.
+- **Geometric Brownian motion.** Mean squared path error $\approx\tfrac12\sigma^4Te^{\beta T}h$, so order $\tfrac12$.
+=== s3 | Paths or averages, and what accuracy costs
+:def sw | Strong and weak error
+The **strong error** at time $T$ is $\E|X^h_T-X_T|$, with the same path for both. The **weak error** for a function $g$ is $|\E g(X^h_T)-\E g(X_T)|$.
+:prop impl | One implies the other, but not conversely
+If $|g(x)-g(y)|\le L|x-y|$, the weak error is at most $L$ times the strong error. There are pairs of processes with weak error 0 for all $g$ and a large strong error.
+:proof
+$|\E g(X^h)-\E g(X)|\le\E|g(X^h)-g(X)|\le L\,\E|X^h-X|$. For the converse take $X=W$ and $X^h=-W$. The laws agree, so all weak errors are 0, but $\E|W_T-(-W_T)|=2\sqrt{2T/\pi}$.
+:ex mean | The mean of geometric Brownian motion
+$\E X_N=(1+\mu h)^N$ and $\E S_T=e^{\mu T}$. For $\mu=T=1$ the weak error of $g(x)=x$ is $2.7183-2.5937=0.1245$ for $h=0.1$ and $2.7183-2.6533=0.0650$ for $h=0.05$: order 1. The first-order error can be removed: $2\cdot2.6533-2.5937=2.7129$ has the error $0.0054$. This is **Richardson extrapolation**. It uses that the leading error is $c\,h$ with the same $c$ on both grids.
+:prop budget | Plain simulation
+Estimate $\E g(X_T)$ by the average of $M$ independent simulated values with step $h$. Let the weak error be $c\,h$ and the variance of one value $v$. Then the root mean squared error is $\sqrt{c^2h^2+v/M}$. To make it equal to $\eps$ with the smallest number $MT/h$ of steps one takes $ch=\eps/\sqrt3$ and $M=\tfrac{3v}{2\eps^2}$. The number of steps is $\tfrac{3\sqrt3}2\,\tfrac{vcT}{\eps^3}$.
+:proof
+Bias and variance add up as in [[mp-cond-best]]. Put $u=ch$. With $M=\tfrac v{\eps^2-u^2}$ the cost is $\tfrac{vcT}{u(\eps^2-u^2)}$. The denominator is largest where $\eps^2-3u^2=0$. Insert $u=\eps/\sqrt3$.
+:text
+Ten times more accuracy costs a thousand times more work. The coupling of the last section gives a much better method. Most paths are simulated on cheap coarse grids, and only the small *differences* between neighboring grids are estimated on fine grids.
+:thm mlmc | Multilevel simulation
+Let $h_l=2^{-l}T$ and $P_l=g(X^{h_l}_T)$, and suppose that $\Var P_0\le Kh_0$ and that $\Var(P_l-P_{l-1})\le Kh_l$ for $l\ge1$ when $P_l$ and $P_{l-1}$ use the same path. Let the weak error on level $l$ be at most $ch_l$. Then the root mean squared error $\eps\lt cT$ is reached with $O\big(\eps^{-2}\log^2\tfrac1\eps\big)$ steps.
+:proof
+Write $\E P_L=\E P_0+\sum_{l=1}^L\E(P_l-P_{l-1})$ and estimate each term by an independent average over $M_l$ samples. Choose $L$ as the smallest number with $ch_L\le\eps/\sqrt2$. Then the squared bias is at most $\tfrac12\eps^2$. Choose $M_l$ as $2K(L+1)h_l\,\eps^{-2}$, rounded up. The variance of the sum is at most $\sum_{l=0}^L\tfrac{Kh_l}{M_l}\le\tfrac12\eps^2$. One sample on level $l$ costs at most $2T/h_l$ steps on both grids together. The total is at most
+$$\sum_{l=0}^L\Big(\frac{2K(L+1)h_l}{\eps^2}+1\Big)\frac{2T}{h_l}\le\frac{4KT(L+1)^2}{\eps^2}+4\cdot2^L .$$
+By the choice of $L$, $2^L\le\tfrac{2\sqrt2\,cT}\eps$, so $L=O(\log\tfrac1\eps)$, and the first term dominates.
+:text
+The assumption on the variances holds for Lipschitz functions $g$: $\Var(P_l-P_{l-1})\le L_g^2\,\norm{X^{h_l}-X^{h_{l-1}}}_2^2$, and this is $O(h_l)$ by the strong order $\tfrac12$. So the *strong* error decides the cost, although only an average is wanted.
+:check You need the mean of $g(X_T)$ to 1 percent, and plain simulation with $10^6$ steps gives 2 percent. How many steps do you need, roughly?
+:answer $8\cdot10^6$, because the cost grows like $\eps^{-3}$. More paths alone reduce only the random part and leave the bias.
+:memo
+- **Strong and weak.** Paths against averages. Strong implies weak for Lipschitz functions.
+- **Plain simulation.** Cost $\eps^{-3}$.
+- **Multilevel.** Couple neighboring grids, cost $\eps^{-2}\log^2\tfrac1\eps$.
+=== s4 | Long times: a stable scheme with the wrong target
+:thm bias | The stationary law of the scheme
+Let $dX=-\lambda X\,dt+\sigma\,dW$ with $\lambda,\sigma\gt0$. The solution converges in law to $N\big(0,\tfrac{\sigma^2}{2\lambda}\big)$. The Euler-Maruyama scheme converges in law if and only if $h\lt\tfrac2\lambda$, and its limit is
+$$N\Big(0,\ \frac{\sigma^2}{2\lambda-\lambda^2h}\Big) .$$
+:proof
+By [[.linrec]] with $\rho=1-\lambda h$. If $|\rho|\lt1$, that is $0\lt h\lt\tfrac2\lambda$, the mean goes to 0 and the variance to $\tfrac{\sigma^2h}{1-\rho^2}=\tfrac{\sigma^2h}{2\lambda h-\lambda^2h^2}$. If $|\rho|\ge1$, the variance $\sigma^2h\sum\rho^{2j}$ grows without bound. The exact statement is the limit $t\to\infty$ in [[sp-ito-ou]].
+:ex num | Stable and wrong
+For $dX=-\tfrac14X\,dt+\sqrt2\,dW$ the target variance is $4$. With $h=0.4$ the factor is $\rho=0.9$, the scheme is perfectly stable, and its variance converges to $\tfrac{0.8}{0.19}=\tfrac{80}{19}=4.21$. More steps do not help. The error comes from $h$, not from the running time. Compare three ways to sample:
+
+- *Exact transition.* $X_{n+1}=e^{-0.1}X_n+\sqrt{4(1-e^{-0.2})}\,\xi_n$ has the limit variance $4$ for every $h$.
+- *Euler-Maruyama.* Limit variance $\tfrac4{1-h/8}$, too large by about $\tfrac h8$ of the value.
+- *Euler-Maruyama with a Metropolis step* ([[sp-samp-def-mala]]). The target is exactly invariant, at the price of rejected steps.
+:text
+**Two different limits.** For a fixed time $T$ the error goes to 0 with $h$, by [[.add]]. For a fixed $h$ and $T\to\infty$ it does not. An algorithm that samples by running a diffusion for a long time needs the second kind of analysis.
+:prop theta | Implicit schemes
+For $0\le\theta\le1$ let $x_{n+1}=x_n-\lambda h\big((1-\theta)x_n+\theta x_{n+1}\big)+\sigma\Delta W_n$. If the scheme converges in law, the limit is $N\Big(0,\ \dfrac{\sigma^2}{2\lambda+(2\theta-1)\lambda^2h}\Big)$. It converges for every $h\gt0$ if $\theta\ge\tfrac12$. For $\theta=\tfrac12$ the limit law is exact for every $h$.
+:proof
+Let $a=\lambda h$. Solving for $x_{n+1}$ gives $x_{n+1}=\rho x_n+\tfrac{\sigma\Delta W_n}{1+\theta a}$ with $\rho=\tfrac{1-(1-\theta)a}{1+\theta a}$. The limit variance is
+$$\frac{\sigma^2h}{(1+\theta a)^2-(1-(1-\theta)a)^2}=\frac{\sigma^2h}{a\,(2+(2\theta-1)a)} .$$
+We have $\rho\lt1$ always, and $\rho\gt-1$ means $2+(2\theta-1)a\gt0$, which holds for all $a$ if $\theta\ge\tfrac12$.
+:prop ms | Decay in mean square
+For $dS=\mu S\,dt+\sigma S\,dW$ we have $\E S_t^2\to0$ if and only if $2\mu+\sigma^2\lt0$. The scheme has $\E X_n^2\to0$ if and only if $2\mu+\sigma^2+\mu^2h\lt0$.
+:proof
+$\E S_t^2=S_0^2e^{(2\mu+\sigma^2)t}$, and $\E X_n^2=S_0^2\big((1+\mu h)^2+\sigma^2h\big)^n$ by the proof of [[.gbm]]. The base is less than 1 exactly if $2\mu h+\mu^2h^2+\sigma^2h\lt0$.
+:prop mil | One more term
+Replace the frozen coefficient $b(x)$ by its first-order change along the path, $b(X_s)\approx b(x)+b'(x)b(x)(W_s-W_{t_n})$. The step gets the additional term $b(x)b'(x)\int_{t_n}^{t_{n+1}}(W_s-W_{t_n})\,dW_s=\tfrac12b(x)b'(x)\big(\Delta W_n^2-h\big)$. This is the Milstein scheme. For geometric Brownian motion its mean squared path error is $O(h^2)$.
+:proof
+The integral is $\tfrac12(\Delta W_n^2-h)$ by the computation of $\int W\,dW$ in [[sc-integral]]. For geometric Brownian motion one step multiplies by $1+\mu h+\sigma\Delta+\tfrac12\sigma^2(\Delta^2-h)$. The new term has mean 0, variance $\tfrac12\sigma^4h^2$ and no correlation with $\Delta$. Since $\E(\Delta^2-h)e^{\sigma\Delta}=\sigma^2h^2e^{\sigma^2h/2}$, both the square and the mixed term of one step in the proof of [[.gbm]] grow by $\tfrac12\sigma^4h^2$ up to higher order. In the sum *square minus twice the mixed term* the coefficient of $h$ changes by $Te^{\beta T}\big(\tfrac12\sigma^4-\sigma^4\big)=-\tfrac12\sigma^4Te^{\beta T}$. This cancels the old coefficient exactly.
+:text
+For $\mu=0.05$, $\sigma=0.5$, $T=1$ the root mean squared error of the Milstein scheme is $0.0169$ for $h=\tfrac14$ and $0.0043$ for $h=\tfrac1{16}$, against $0.1033$ and $0.0524$. If $b$ is constant, the extra term is 0, and Milstein and Euler-Maruyama are the same scheme with the same stationary bias.
+:check A sampler based on $dX=-X\,dt+\sqrt2\,dW$ runs with $h=0.5$. Which variance do you find after a long time, and which $h$ gives an error of 1 percent?
+:answer $\tfrac2{2-0.5}=\tfrac43$ in place of 1. The relative error is about $\tfrac h2$, so $h\approx0.02$.
+:memo
+- **Stationary bias.** Target $\tfrac{\sigma^2}{2\lambda}$, Euler-Maruyama $\tfrac{\sigma^2}{2\lambda-\lambda^2h}$ for $h\lt\tfrac2\lambda$.
+- **Trapezoidal rule.** $\theta=\tfrac12$ has the exact stationary law for linear equations.
+- **Milstein.** Extra term $\tfrac12bb'(\Delta W^2-h)$, path error of order 1.
+=== practice | Practice problems
+:problem p1 | Two schemes by hand | 1
+For $dS=0.1\,S\,dt+0.4\,S\,dW$, $S_0=100$, $h=0.25$ and the increments $0.5$ and $-0.3$ compute two steps with Euler-Maruyama and with Milstein, and the exact value on the same path.
+:hint The Milstein factor is $1+\mu h+\sigma\Delta+\tfrac12\sigma^2(\Delta^2-h)$.
+:sol
+Euler factors $1+0.025+0.2=1.225$ and $1+0.025-0.12=0.905$: $122.50$ and $110.86$. Milstein: $\Delta^2-h$ is $0$ for the first step and $0.09-0.25=-0.16$ for the second, so the second factor is $0.905-0.0128=0.8922$: $122.50$ and $109.29$. Exact: $100\exp\big((0.1-0.08)\cdot0.5+0.4\cdot0.2\big)=100e^{0.09}=109.42$. The Milstein value is much closer.
+:problem p2 | The wrong experiment | 1
+A student compares Euler-Maruyama for geometric Brownian motion with step $h$ against the exact solution, but draws new random numbers for the exact solution. The mean absolute difference stays near $0.6$ for all $h$. (a) What does the difference converge to for $h\to0$? (b) What does the experiment measure? (c) Name two correct experiments.
+:sol
+(a) To $\E|S_T-S_T'|$ for two independent copies, which is not 0. (b) The spread of the law of $S_T$. (c) For the path error use the same increments in both. For the weak error compare the averages $\frac1M\sum g(X^{(i)})$ with the exact mean, and give the statistical error $\sqrt{v/M}$ of the average.
+:problem p3 | How many paths, how many steps | 2
+A weak error of $0.5\,h$ and a variance $v=0.3$ are known, $T=1$. (a) Plan a plain simulation with the root mean squared error $0.01$. (b) How many steps does it take? (c) A colleague uses $h=0.001$ and spends the same number of steps. What is his error?
+:hint [[.budget]].
+:sol
+(a) $h=\tfrac{0.01}{0.5\sqrt3}=0.01155$, for example $h=\tfrac1{87}$, and $M=\tfrac{0.9}{2\cdot10^{-4}}=4500$.
+
+(b) $4500\cdot87\approx392000$.
+
+(c) $M=392$ paths, with the error $\sqrt{0.0005^2+0.3/392}=0.0277$. The bias is now negligible, and the random error is almost three times larger. A very fine grid is not the best use of the work.
+:problem p4 | Gradient descent as a scheme | 2
+Stochastic gradient descent on $\tfrac12\lambda w^2$ is $w_{n+1}=w_n-\eta(\lambda w_n+s\,\xi_n)$ with independent $\xi_n\sim N(0,1)$. (a) For which diffusion is this the Euler-Maruyama scheme with $h=\eta$? (b) Compare the stationary variances. (c) At which step size does the diffusion still have a limit law while the algorithm has none? (d) Which conclusion about "SGD as a diffusion" follows?
+:sol
+(a) $dW=-\lambda W\,dt+\sqrt\eta\,s\,dB$ with a Brownian motion $B$, since $\sqrt\eta\,s\sqrt h\,\xi=\eta s\,\xi$ for $h=\eta$. The diffusion itself depends on $\eta$.
+
+(b) Algorithm: $\tfrac{\eta s^2}{2\lambda-\lambda^2\eta}$ by [[.bias]]. Diffusion: $\tfrac{\eta s^2}{2\lambda}$. The quotient is $\tfrac1{1-\lambda\eta/2}$.
+
+(c) For $\eta\ge\tfrac2\lambda$. The diffusion has a limit law for every $\eta$.
+
+(d) The diffusion is an approximation for $\lambda\eta\ll1$. It cannot show instability at large steps, which is a property of the discrete algorithm.
+:problem p5 | The bias of a sampler in many dimensions | 2
+Run Euler-Maruyama for $dX=-X\,dt+\sqrt2\,dW$ in $\R^d$. (a) Find the stationary law of the scheme. (b) Compute the Wasserstein distance to the target $N(0,I)$. (c) How must $h$ depend on $d$ for a distance of $\eps$?
+:hint For $N(0,s^2I)$ and $N(0,I)$ the distance is $\sqrt d\,|s-1|$.
+:sol
+(a) The coordinates are independent copies of the scalar scheme, so the law is $N\big(0,\tfrac1{1-h/2}I\big)$.
+
+(b) $\sqrt d\,\Big(\tfrac1{\sqrt{1-h/2}}-1\Big)\approx\tfrac{\sqrt d\,h}4$.
+
+(c) $h\approx\tfrac{4\eps}{\sqrt d}$. The number of steps for a fixed running time grows like $\sqrt d/\eps$ on this target.
+:problem p6 | Antithetic paths | 2
+Estimate $\E g(X^h_T)$ from pairs that use the increments $\Delta W_n$ and $-\Delta W_n$. (a) Show that the average over the pair has the right mean. (b) Compute the variance for $g(x)=x$ and the scheme for $dX=-\lambda X\,dt+\sigma\,dW$. (c) For $g(x)=x^2$ and $x_0=0$, does the method help? (d) State a condition on $g$ under which the pair is at least as good as two independent paths.
+:sol
+(a) $-\Delta W$ has the same law as $\Delta W$, so both members of the pair have the same mean.
+
+(b) $x_N=\rho^Nx_0+\sigma\sum\rho^j\Delta W$. In the average of the pair the noise cancels completely. The variance is 0.
+
+(c) Both members have the same value $x_N^2$. The pair costs two paths and gives the information of one. It is worse than two independent paths.
+
+(d) The variance of the average is $\tfrac12(\Var Y+\Cov(Y,Y'))$. The pair is at least as good if $\Cov(Y,Y')\le0$, for example if $g(X^h_T)$ is a monotone function of every increment.
+:problem p7 | A reproducible experiment on nested grids | 2
+Simulate geometric Brownian motion with $\mu=0.05$, $\sigma=0.5$, $T=1$ on the grids with 4, 16 and 64 steps, all from the same 20000 paths with 64 steps. (a) Write the program. (b) Which values should the root mean squared errors have? (c) How accurate is the simulation, and when would you suspect a mistake in the program?
+:hint Compute the exact values with [[.gbm]] first.
+:sol
+(a) In Python: `rng = numpy.random.default_rng(1)`, `d = rng.standard_normal((20000,64))/8`, coarse increments by `d.reshape(20000,n,64//n).sum(2)`, the scheme as the product of `1+0.05/n+0.5*dw` along the steps, and the exact value `exp(-0.075+0.5*d.sum(1))`.
+
+(b) By [[.tab]]: $0.1033$, $0.0524$, $0.0263$. The program with this seed gives $0.1024$, $0.0524$, $0.0263$.
+
+(c) The squared errors have heavy tails, and repeating the program with other seeds changes the results by one to three percent. A result that is off by 10 percent, or an error that does not halve from grid to grid, points to a mistake. Typical ones are independent paths for the grids, or increments with the standard deviation $h$ in place of $\sqrt h$.

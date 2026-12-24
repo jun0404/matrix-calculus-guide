@@ -145,3 +145,12 @@ Remove from $[0,1]$ the open middle third $(\tfrac13,\tfrac23)$, then the open m
 :hint After $n$ steps $2^n$ closed intervals of length $3^{-n}$ remain. For the second claim adapt the proof that $[0,1]$ is uncountable.
 :sol
 $C$ is contained in the union of $2^n$ intervals of length $3^{-n}$, so $\lambda(C)\le(2/3)^n\to0$. Given a sequence $x_1,x_2,\dots$ in $C$, choose one of the two intervals of step 1 that does not contain $x_1$, inside it one of the two intervals of step 2 that does not contain $x_2$, and so on. The nested closed intervals have a common point $x$, which is in $C$ because it is never removed, and $x\ne x_n$ for all $n$. So no sequence lists $C$. Length 0 and "few points" are different notions.
+:problem p7 | A closed set without intervals and with positive length | 2
+In step $k=1,2,\dots$ remove from each of the $2^{k-1}$ remaining closed intervals of $[0,1]$ the open middle part of length $4^{-k}$. Let $F$ be what remains. (a) Compute $\lambda(F)$. (b) Show that $F$ contains no interval. (c) Let $f=\mathbf 1_F$. At which points of $F$ is $f$ continuous?
+:hint For (b), how long is one of the remaining intervals after $n$ steps?
+:sol
+(a) The removed length is $\sum_{k\ge1}2^{k-1}4^{-k}=\tfrac12\sum_{k\ge1}2^{-k}=\tfrac12$. The removed intervals are disjoint, so $\lambda(F)=\tfrac12$ by countable additivity.
+
+(b) After $n$ steps there are $2^n$ intervals of equal length, so each is at most $2^{-n}$ long. An interval inside $F$ would lie in one of them for every $n$, so its length is 0.
+
+(c) At none. Near every point of $F$ there are removed points by (b), where $f=0$, while $f=1$ on $F$. So the set of discontinuities has the length $\tfrac12$. Such a function has no integral in the sense of calculus, but its Lebesgue integral is simply $\tfrac12$. Being closed and having no interior does not mean being small.

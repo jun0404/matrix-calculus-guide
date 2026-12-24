@@ -1,0 +1,205 @@
+# conc
+=== conc-basic
+Toss a fair coin 100 times. How likely are at least 75 heads? Compare what you know from the mean, from the variance, and from the exact law.
+:a From the mean alone at most $\tfrac23$. From the variance 25 at most $\tfrac1{25}$. Exactly it is about $3\cdot10^{-7}$. The gap is closed by applying Markov's inequality to $e^{\lambda X}$, and this gives $e^{-12.5}\approx4\cdot10^{-6}$.
+:c abs(st.binom.sf(74,100,.5)-2.8e-7)<1e-8 and abs(np.exp(-12.5)-3.7e-6)<1e-7
+=== conc-subg
+You draw a million standard normal numbers. How large is the largest: about 3, about 5, or about 1000?
+:a About 5, since $\sqrt{2\log10^6}\approx5.3$. Tails like $e^{-t^2/2}$ fall so fast that even a million draws hardly extend the range. This is why one can control a maximum over a huge number of models.
+:c abs((2*np.log(1e6))**.5-5.26)<.01
+=== conc-bern
+An event has the probability $0.001$. You estimate it from 100000 trials. A bound that only knows "values between 0 and 1" gives an error of about $0.005$. Is this the right size?
+:a No, the real error is about $0.0001$, because the variance of one trial is only $0.001$ and not $\tfrac14$. An inequality that uses the variance sees this. For rare events the difference is large.
+:c abs((.001*.999/1e5)**.5-1e-4)<1e-6 and abs((np.log(2/.01)/2e5)**.5-.00515)<1e-4
+=== conc-mcd
+Throw 1000 balls into 1000 boxes and count the empty boxes. The count is not a sum of independent terms. How much can it change if one ball is moved?
+:a By at most 1. This is all one needs: a function of many independent inputs, none of which has much influence, stays near its mean, here within a few times $\sqrt{1000}$.
+=== conc-mom
+Your data have a finite variance but wild outliers. The mean of 1000 values can be ruined by one of them. How can you get an estimate that is reliable with a probability of $99.99$ percent?
+:a Split the data into 40 groups, take the mean in each, and then the median of the 40 means. An outlier spoils one group mean, but the median fails only if half of the groups fail. That is exponentially unlikely.
+# rmat
+=== rmat-norm
+A vector has 10000 independent standard normal entries. The most likely point is the origin. How long is a typical vector?
+:a About 100, with a deviation of only about $0.7$. The squared length is a sum of 10000 terms with the mean 1. In high dimension almost all of the mass lies in a thin shell, far away from the point of highest density.
+=== rmat-jl
+A million points live in a space of dimension 100000. You want to keep all distances up to 20 percent. How many random coordinates do you need, and does the old dimension matter?
+:a A few thousand, a multiple of $\log(10^6)/0.2^2$. The old dimension does not appear at all. Each distance is kept with a tiny probability of failure, and there are only $5\cdot10^{11}$ pairs to protect.
+=== rmat-nets
+The spectral norm is a maximum over infinitely many unit vectors. A union bound works only for finitely many. How can one get from one to the other?
+:a Choose finitely many vectors that come close to every unit vector. A matrix cannot be much larger between them, because it is linear. In dimension $n$ one needs about $9^n$ such vectors, and exponential tail bounds can afford this.
+=== rmat-cov
+You have 1000 samples in dimension 250, with the true covariance $I$. All true eigenvalues are 1. Where do the eigenvalues of the sample covariance lie?
+:a Between about $0.25$ and $2.25$, that is $(1\pm\sqrt{0.25})^2$. Four samples per dimension are far from enough for accurate eigenvalues, although each single entry is accurate to about 3 percent.
+:c (lambda w:abs(w[0]-.25)<.03 and abs(w[-1]-2.25)<.08)(np.linalg.eigvalsh((lambda G:G.T@G/1000)(np.random.default_rng(1).normal(size=(1000,250)))))
+=== rmat-sketch
+A least squares problem has a million equations and 50 unknowns. You replace the million equations by 1000 random combinations. How much worse is the solution?
+:a By a few percent in the residual. The combinations keep the length of every vector in a space of dimension 51 up to a small factor. So the small problem has almost the same loss for every candidate.
+# lieb
+=== lieb-entropy
+For numbers $a,h\gt0$ the expression $a\log a-a\log h-(a-h)$ is never negative. Why, and what could replace it for matrices?
+:a It is the distance between the convex function $h\mapsto-a\log h$ and its tangent. For matrices one takes the trace of the same expression with matrix logarithms. That it is still nonnegative follows from Klein's inequality.
+=== lieb-jensen
+For numbers, $f$ convex means $f(ta+(1-t)b)\le tf(a)+(1-t)f(b)$. For matrices the weights can be matrices $K_1,K_2$ with $K_1^TK_1+K_2^TK_2=I$. Why would anybody need this?
+:a Because in a noncommutative average each term is multiplied from both sides, $K_1^TA_1K_1+K_2^TA_2K_2$. Ordinary weights are the special case $K_1=\sqrt t\,I$. The next step of the proof needs the general one.
+=== lieb-persp
+The function $a^2/h$ of two positive numbers is convex in both variables together. It comes from $f(t)=t^2$ by $h\,f(a/h)$. Is this a general recipe?
+:a Yes. $h\,f(a/h)$ is convex in $(a,h)$ for every convex $f$. For matrices $a/h$ must be replaced by $H^{-1/2}AH^{-1/2}$, and $f$ must be operator convex.
+=== lieb-kron
+Matrices $A$ and $H$ usually do not commute. Which two matrices built from them always commute?
+:a $A\otimes I$ and $I\otimes H$, because each acts on its own factor. In the larger space the two behave like numbers, and a trace of $A$ and $H$ becomes a quadratic form there. This removes the main difficulty.
+=== lieb-finish
+For numbers, $a\mapsto e^{h+\log a}=e^ha$ is linear. For matrices $\tr e^{H+\log A}$ is not equal to $\tr(e^HA)$. What can still be saved?
+:a Concavity in $A$. A linear function is concave, and this weaker property survives. It is exactly what is needed to bound the eigenvalues of a sum of random matrices.
+# mcon
+=== mcon-lt
+Chernoff's method uses $\E e^{\theta(X+Y)}=\E e^{\theta X}\,\E e^{\theta Y}$ for independent $X$ and $Y$. Why does this step fail for matrices, and what replaces it?
+:a Because $e^{X+Y}\ne e^Xe^Y$ when $X$ and $Y$ do not commute. Lieb's theorem gives an inequality for the trace of the exponential instead, and it adds up the logarithms of the generating functions.
+=== mcon-rad
+Attach random signs to 100 fixed symmetric matrices of size $d$ and add them up. Is the norm of the sum about $\sum\norm{A_k}$, or about $\sqrt{\sum\norm{A_k}^2}$?
+:a Closer to the second, but the right quantity is smaller still: $\norm{\sum A_k^2}^{1/2}$, up to a factor $\sqrt{2\log(2d)}$. If the matrices act on different directions, the squares do not pile up.
+=== mcon-bern
+Scalar Bernstein: a sum of small independent terms is not larger than a few standard deviations. What plays the role of the variance for random matrices, and what is the price of the dimension?
+:a The largest eigenvalue of $\sum\E X_k^2$. The price is a factor $d$ in front of the exponential, so only $\log d$ in the size of the error. For a million rows the exponent must exceed 14 before the bound says anything.
+=== mcon-apps
+You estimate a product $AB$ of large matrices by a few random columns of $A$ and the matching rows of $B$. Should every column be drawn with the same probability?
+:a Better in proportion to the lengths of the column and the row. A long column that is missed causes a large error. With these probabilities all possible terms have about the same size, and matrix Bernstein needs exactly that.
+# rmt-mp
+=== rmt-mp-res
+The eigenvalues of a random matrix are hard to describe one by one. The sum $\tfrac1d\sum_i\tfrac1{\lambda_i+\lambda}$ is easy. How can one function contain all eigenvalues?
+:a Known for all $\lambda\gt0$, the sum determines every eigenvalue, because each one shows up as a pole at $-\lambda_i$. And it is the trace of an inverse, which can be computed by removing one data point at a time.
+=== rmt-mp-ridge
+There are as many features as samples, $d=n$, all with the same importance. Without a penalty the risk is infinite. Is there one penalty that is best for all sizes of noise?
+:a No, but there is a simple rule for this model: $\lambda=\sigma^2d/(n\,r^2)$, noise against signal. More noise calls for more shrinkage. With this penalty the risk is finite, and the peak of the second descent disappears.
+=== rmt-mp-spike
+One direction of the data has the variance $1+\ell$, all others have the variance 1. There are twice as many dimensions as samples, $d/n=2$. How large must $\ell$ be for PCA to see the direction at all?
+:a Larger than $\sqrt2$. Below this value the largest eigenvalue of the sample covariance looks exactly as without a signal, and the top eigenvector is useless. The change happens at a sharp threshold.
+# lc
+=== lc-def
+Which of these densities have a concave logarithm: the normal law, the exponential law, a mixture of two far apart normal laws?
+:a The first two. The mixture has two peaks, and a concave function has only one. Log-concave laws play the role of convex functions: one peak, no traps, and tails that fall at least exponentially.
+=== lc-dist
+Compare a coin with $p=0$ and one with $p=0.01$. Are they close? What do total variation and the KL divergence say?
+:a The total variation is $0.01$, so they are close: no event has probabilities that differ by more. But the divergence of the second from the first is infinite, because the second can show heads and the first cannot. The choice of the distance matters.
+=== lc-poinc
+A function on a space changes slowly, with a slope of at most 1. How large can its variance be? Compare a normal law with a law that has two clusters at distance 100.
+:a For the normal law at most 1. For the clusters about 2500, since the function can be 0 on one cluster and 100 on the other. The best constant in the inequality variance $\le C\cdot$ mean squared slope measures how well the law is connected.
+=== lc-lsi
+A function of 1000 independent normal variables has a slope of at most 1. How far is it from its mean, typically?
+:a By at most about 1, whatever the dimension. The length of a normal vector is an example: it is 31.6 with a deviation of $0.7$. A log-Sobolev inequality proves this kind of concentration and adds the normal tail.
+=== lc-iso
+You cut a region into two halves of equal mass. The area of the cut is a measure of how connected the region is. Which shape has a small cut: a ball, or a dumbbell?
+:a The dumbbell, at its handle. A random walk rarely crosses a small cut, so it needs a long time to forget its start. Isoperimetry, the Poincaré constant and the speed of a sampler describe the same property.
+=== lc-bl
+A potential satisfies $U''\ge4$ everywhere. How large can the variance of the law $e^{-U}$ be at most? Compare it with a normal law.
+:a At most $\tfrac14$, the variance of the normal law with $U''=4$. More curvature means a narrower law. In several dimensions the inverse Hessian takes the role of $\tfrac1{U''}$.
+# gen
+=== gen-setup
+A model has the training error 0 and the test error 10 percent. A simpler model has 8 and 9 percent. Which one is better, and which numbers tell you?
+:a The second, by the test error. The training error has been minimized, so it is too optimistic. The test error splits into what the class cannot express and what the data could not decide.
+=== gen-finite
+One fixed classifier is tested on 1000 examples. The error estimate is within 5 percent of the truth. You test a million classifiers on the same data and take the best. How much worse is the guarantee?
+:a Only by a factor of about 2. The union bound multiplies the probability of failure by a million, but this probability is exponentially small. The logarithm of the number of models enters, not the number.
+:c 1.85<(np.log(2e6/.01)/np.log(2/.01))**.5<2.1
+=== gen-rad
+How can you measure whether a class of functions is rich enough to fit pure noise?
+:a Give the data points random labels $\pm1$ and see how well the best function of the class agrees with them on average. A class that can match every labeling has the value 1, and its training error is worthless. This number needs no counting.
+=== gen-linear
+A linear classifier has a million weights and 1000 training points. Must it overfit?
+:a Not if the length of the weight vector is limited. The bound is $\norm w\cdot\norm x/\sqrt n$, and the number of weights does not appear. The size of the weights matters more than their number.
+# lt-local
+=== lt-local-setting
+Predict by averaging the data points in the same small cube. The cubes have the side $0.1$. How many cubes are there in dimension 2, and how many in dimension 10?
+:a 100, and $10^{10}$. In dimension 10 almost all cubes are empty, whatever the sample. Smoothness alone cannot save a method in high dimension. This is the curse of dimensionality.
+=== lt-local-knn
+You predict by the average over the $k$ nearest neighbors. What happens to the noise and to the systematic error when $k$ grows?
+:a The noise falls like $\sigma^2/k$. The systematic error grows, because the neighbors are farther away. The best $k$ balances the two, and it grows with the sample, but more slowly than the sample.
+# lt-margin
+=== lt-margin-surr
+The number of errors is hard to minimize. You minimize the logistic loss instead. At a point where 80 percent of the labels are $+1$, which score is best?
+:a $\log\tfrac{0.8}{0.2}\approx1.39$. The sign is right, and the size tells the probability. For the hinge loss the best score is 1, with the right sign but no information about the probability.
+:c abs(np.log(4)-1.386)<1e-3
+=== lt-margin-calib
+A classifier has a logistic loss that is close to the smallest possible. Must its error rate be close to the smallest possible one?
+:a Yes. For every convex loss with a negative slope at 0 a small excess of the loss forces a small excess of errors. The section finds the exact exchange rate. Without the slope condition the claim is false.
+=== lt-margin-bound
+Two classifiers make no error on the training data. One leaves a wide gap between the classes, the other passes very close to some points. Which one do you trust more, and does the dimension matter?
+:a The one with the wide gap. The guarantee depends on (radius of the data / margin)$^2$ divided by $n$. The dimension does not appear.
+=== lt-margin-perc
+An algorithm corrects itself only when it makes an error: $w\leftarrow w+yx$. The data have length at most 1 and can be separated with the margin $0.1$. How many errors can it make in its whole life?
+:a At most 100, that is $1/0.1^2$, even on an infinite stream of data. Each error lengthens $w$ in the right direction by at least $0.1$, but its total length grows only like the square root of the number of errors.
+=== lt-margin-svm
+You look for the separating line with the widest gap. You delete a point that is far away from the line. Does the solution change?
+:a No. Only the points that touch the edge of the gap hold the line in place. The others have the multiplier 0. If there are 5 such points among 1000, then at most 5 of 1000 predictions with one point left out can fail.
+=== lt-margin-pb
+Instead of one classifier you keep a cloud of classifiers around a good one, and you draw one at random for each prediction. What do you pay for having looked at the data?
+:a The divergence between the cloud and a cloud chosen before the data, divided by $n$. A wide cloud is cheap, a sharp one is expensive. If the training error stays low in a wide cloud, the guarantee is good.
+# lt-stab
+=== lt-stab-def
+You exchange one of 1000 training examples, and no prediction changes by more than $0.002$. What does this say about the gap between training error and test error?
+:a On average it is at most $0.002$. An example in the training set cannot have a special influence, because replacing it changes almost nothing. One does not need to know how many functions the method could have produced.
+=== lt-stab-erm
+Why does the penalty $\tfrac\lambda2\norm\theta^2$ help against overfitting? Look at what happens when one data point changes.
+:a The loss has the curvature $\lambda$ in every direction. One data point changes the gradient by at most $2G/n$, so the minimum moves by at most $2G/(\lambda n)$. More curvature means less influence of a single point.
+=== lt-stab-step
+Two runs of gradient descent on the same convex smooth loss start at different points. Can they move apart?
+:a Not if the step is at most $2/L$. Then each step is a map that does not increase distances. For nonconvex losses distances can grow by the factor $1+\gamma L$ in each step.
+=== lt-stab-sgd
+Two data sets differ in one of $n$ examples. Stochastic gradient descent runs on both with the same random choices. How often do the two runs do something different?
+:a Only when the changed example is drawn, once in $n$ steps on average. In between the distance does not grow for convex losses. So after $T$ steps the distance is at most about $2\gamma GT/n$.
+=== lt-stab-early
+Longer training lowers the training error, but it increases the influence of single examples. How should the number of steps depend on the sample size?
+:a The optimization error falls like $1/(\gamma T)$ and the instability grows like $\gamma T/n$. The sum is smallest when $\gamma T$ is about $\sqrt n$. Stopping at this time acts like a penalty.
+=== lt-stab-loo
+You leave out each point once, train on the rest and average the errors on the left out points. Is the result too optimistic?
+:a No. On average it equals the error of the method trained on $n-1$ points, which is a little larger than with $n$ points. Its weakness is not a bias but its variance, when a single point has a large influence.
+# lt-online
+=== lt-online-regret
+Every day you choose a number in $[-1,1]$, and then an opponent reveals a loss. Which comparison is fair: with the best choice of every day, or with the best fixed choice in hindsight?
+:a With the best fixed choice. Nobody can compete with a different optimum every day. The extra loss against the best fixed choice is the regret, and it can be kept as small as a multiple of $\sqrt T$.
+=== lt-online-batch
+An algorithm does well against an opponent. What does this say about random data?
+:a Random data are a weak opponent. Averaging the choices of the algorithm gives a predictor whose expected risk exceeds the best one by at most the regret per round. No separate theory is needed.
+=== lt-online-experts
+You follow the advice of 1000 experts, and one of them is nearly always right. You do not know which one. How much do you lose against the best expert after $T$ days?
+:a Of the order of $\sqrt{T\log1000}$. Give every expert a weight and multiply it by $e^{-\eta\cdot\text{loss}}$ each day. The number of experts enters only through its logarithm.
+=== lt-online-bandit
+Two slot machines have unknown success rates. The first paid 6 of 10 times, the second 1 of 2 times. Which one do you play next?
+:a There is a good reason for the second. Its rate is more uncertain and could be high. If you add to each average a bonus that shrinks with the number of trials, you explore a machine only as long as it might be the best.
+# lt-rd
+=== lt-rd-chernoff
+A sum of independent random projections has the mean $\mu I$. Can its smallest eigenvalue be much smaller than $\mu$?
+:a Only with the small probability $d\,e^{-c\mu}$. The mean must be at least about $\log d$. With less, some direction is missed completely, like the last picture of a collection.
+=== lt-rd-cov
+Each observation is one of $d$ unit vectors, chosen at random. How many observations do you need until the sample covariance is invertible?
+:a About $d\log d$, not $d$. Every direction must be drawn at least once, and this is the coupon collector's problem. For $d=100$ it takes about 520 draws on average.
+:c abs(100*sum(1/k for k in range(1,101))-518.7)<.1
+=== lt-rd-ols
+Fix the inputs, and the average error of least squares is $\sigma^2d/n$. Why is the error on new inputs larger?
+:a The new inputs can point in directions that the sample covers badly. As soon as the sample covariance is at least half of the true one in every direction, the loss is at most a factor of 2.
+=== lt-rd-dk
+Two eigenvalues are $5$ and $4.9$, and the matrix is known up to an error of norm $0.5$. How much do you know about the first eigenvector?
+:a Nothing. The error is five times larger than the gap $0.1$, so the eigenvector can turn by any angle. With the gap 3 it would turn by at most about 19 degrees. The gap decides, not the size of the eigenvalue.
+:c abs(np.degrees(np.arcsin(1/3))-19.5)<.1
+=== lt-rd-lev
+A least squares problem has a million rows, and you may read 1000 of them. One row is the only one with an entry in the last column. Is it a good idea to draw rows uniformly?
+:a No. You would miss this row with a probability of $99.9$ percent, and the last coefficient would be undetermined. Its leverage is 1, the largest possible. One should draw rows in proportion to their leverage.
+=== lt-rd-effdim
+A ridge regression has 10000 features, but the eigenvalues of the covariance fall quickly. How many parameters does the model really have?
+:a The sum of $\tfrac{\lambda_i}{\lambda_i+\lambda}$. An eigenvalue far above the penalty counts as 1, one far below as 0. This effective dimension replaces $d$ in the bounds, and it can be 20 instead of 10000.
+# kern
+=== kern-pd
+Which function $k(x,x')$ can be an inner product $\langle\phi(x),\phi(x')\rangle$ of some features? Is $k(x,x')=(1+xx')^2$ one for numbers?
+:a Yes, with $\phi(x)=(1,\sqrt2x,x^2)$. In general the matrix $k(x_i,x_j)$ must be positive semidefinite for all choices of points. This condition is also sufficient, so one can work with $k$ and forget the features.
+:c abs((1+2*3)**2-np.dot([1,2**.5*2,4],[1,2**.5*3,9]))<1e-9
+=== kern-krr
+You minimize a loss at 100 data points plus a penalty on the norm of a function. The space of functions has infinite dimension. How many numbers do you have to compute?
+:a 100. The part of a function that is orthogonal to the features of the data does not change any prediction at the data, but it costs norm. So the best function is a combination of the 100 functions $k(x_i,\cdot)$.
+=== kern-rf
+A kernel method with a million data points needs a matrix with $10^{12}$ entries. The Gaussian kernel is the average of $2\cos(w^Tx+b)\cos(w^Tx'+b)$ over random $w$ and $b$. How does this help?
+:a Replace the average by a few thousand random draws. Each draw is one feature $\sqrt2\cos(w^Tx+b)$, and ordinary linear regression on these features approximates the kernel method. The error is like one over the square root of the number of draws.
+=== kern-ntk
+During training a very wide network changes each weight only a little. What does the network look like as a function of its weights, if one keeps only the first-order term?
+:a A linear model with the features $\nabla_\theta f(x,\theta_0)$. Then training is kernel regression with the inner products of these gradients. The network itself is not linear in $x$. It is linear in the change of the weights.
+=== kern-bias
+The equation $x_1+2x_2=5$ has infinitely many solutions. Gradient descent on $(x_1+2x_2-5)^2$ starts at the origin. Which solution does it find?
+:a $(1,2)$, the shortest one. Every gradient is a multiple of $(1,2)$, so the iterates never leave this line. Nobody asked for the shortest solution. The algorithm chooses it by the way it moves.

@@ -1,0 +1,78 @@
+# fr-map
+=== fr-map-o
+Two papers prove the error bounds $\tfrac{100}{\sqrt n}$ and $\tfrac{10d}n$. Which one is better?
+:a It depends on $n$ and $d$. For $d=10$ the second is better as soon as $n\gt1$. For $d=10^4$ it needs $n\gt10^6$. A bound is a function of all its parameters, and the word "better" needs a regime.
+# fr-step
+=== fr-step-o
+You may take two steps of gradient descent on a parabola whose curvature is only known to lie between 1 and 10. Should both steps have the same length?
+:a No. A short and a long step together reduce the worst error more than two equal steps. The long one may be so long that it increases the error in some directions, and the short one repairs this.
+# fr-eos
+=== fr-eos-o
+Gradient descent with step $\eta$ becomes unstable when the curvature exceeds $2/\eta$. In many networks the curvature rises until it reaches this value and then stays there. Should the training not explode?
+:a On a parabola it would. A real loss is not a parabola: when the iterates start to swing, they reach regions with less curvature. The simplest function with this behavior is studied here completely.
+# fr-eval
+=== fr-eval-o
+You bet 1 euro against a claim, with a bet that is fair if the claim is true. You reinvest everything and after some rounds you have 20 euros. How strongly does this speak against the claim?
+:a If the claim is true, this happens with a probability of at most $\tfrac1{20}$, no matter when you stopped. The wealth is the evidence, and nobody had to fix the number of rounds in advance.
+# fr-conf
+=== fr-conf-o
+Nine calibration errors of a black box are known. A tenth error comes from the same source. What is the probability that it is the largest of the ten?
+:a One in ten, whatever the black box is and whatever law the errors have, if there are no ties. All ten are on an equal footing. The whole method rests on this sentence.
+# fr-calib
+=== fr-calib-o
+Forecaster A always says 50 percent. Forecaster B says 80 or 20 percent, and it rains in 80 and 20 percent of these cases. Both are honest in the long run. Which one is better?
+:a B, although both are calibrated. Calibration means that the numbers can be believed. It does not mean that they are informative. The squared error is the sum of both aspects.
+# fr-bayes
+=== fr-bayes-o
+A Bayesian reports a set with posterior probability 95 percent. Somebody who knows the true parameter repeats the experiment many times. How often does the set contain the truth?
+:a With few parameters and many data about 95 percent of the time. With very many parameters possibly never, or always, although every calculation was correct. The section computes a case of each kind.
+# fr-icl
+=== fr-icl-o
+You show a model the pairs $(1,3)$, $(2,6)$ and ask for the partner of 5. It answers 15 without any change of its weights. Where did the learning take place?
+:a In the forward pass. The examples are part of the input, and the layers can carry out the steps of a fitting algorithm on them. For linear attention one can say exactly which algorithm.
+# fr-lang
+=== fr-lang-o
+You see the numbers $4,8,12,\dots$ from an unknown set. Is it easier to say which set it is, or to name another member of it?
+:a To name another member: 16 is safe for "multiples of 4" and for "even numbers". To name the set you must decide between them. Generating can be possible where identifying is not.
+# fr-asym
+=== fr-asym-o
+A formula for the error of least squares says $\sigma^2d/n$. You have $d=500$ and $n=1000$. Is the error $0.5\,\sigma^2$?
+:a It is about $1.0\,\sigma^2$. The simple formula assumes that $n$ is much larger than $d$. When both are large and comparable, the limit $\tfrac{\sigma^2\gamma}{1-\gamma}$ with $\gamma=\tfrac dn$ is correct.
+:c abs(500/(1000-501)-1.002)<1e-3
+# fr-index
+=== fr-index-o
+A function of one hidden direction, $y=g(\langle w,x\rangle)$. Is it harder to find the direction for $g(z)=z$ or for $g(z)=z^2-1$?
+:a For $z^2-1$. With $g(z)=z$ the average of $y\,x$ points to $w$. For $z^2-1$ this average is 0, and one must look at products of coordinates. The first nonzero average decides how many samples are needed.
+# fr-gaps
+=== fr-gaps-o
+Among a million numbers one has been raised by 2 standard deviations. Can the best statistician with unlimited computing time find out that anything has been changed?
+:a No. Pure noise contains thousands of values that are as large. The two situations have almost the same law. A single raised number becomes visible only above about 5 standard deviations.
+:c 2e4<1e6*st.norm.sf(2)<3e4
+# fr-scaling
+=== fr-scaling-o
+A loss falls like $t^{-1/2}$ although each part of the model learns exponentially fast. How can a sum of exponentials look like a power law?
+:a If the parts have very different speeds. At each time some parts are finished and slower ones are just being learned. Spread over many scales, the exponentials add up to a straight line on logarithmic axes.
+# fr-diff
+=== fr-diff-o
+A sampler starts from pure noise, although the exact starting law is noise plus a small trace of the data. Can a more accurate solver remove the resulting error?
+:a No. The solver only follows the equation more exactly from the wrong start. For normal data every error of a diffusion sampler can be written down, and one sees which knob repairs which error.
+# fr-sample
+=== fr-sample-o
+You know a noisy observation of a random point. The conditional law of the point is the original law multiplied by a Gaussian factor. Why does this help when the original law is hard to handle?
+:a The factor concentrates the law and makes it more regular, so each piece is easy. And the average of the pieces over all observations is the original law. One trades one hard problem for many easy ones.
+# fr-slt
+=== fr-slt-o
+Two models have two parameters each. In the first, one point of the parameter plane gives the true function. In the second, a whole cross of lines does. Which model does Bayesian learning treat as simpler?
+:a The second. What counts is how much volume lies near the truth, not the number of parameters. The volume shrinks more slowly with the accuracy, and the rate defines the learning coefficient.
+# fr-ai
+=== fr-ai-o
+A computer has checked a proof of a theorem, line by line. Can the theorem as you understand it still be false?
+:a Yes, if the formal statement does not say what you think. The computer checks that the proof fits the statement. Whether the statement fits the claim is for a reader to check.
+# fr-other
+=== fr-other-o
+Ten percent of your data are placed by an enemy. With infinitely many data, can you find the mean of the other ninety percent exactly?
+:a No. The enemy can make the data look exactly like clean data with a slightly different mean. An error of the size of the fraction remains, whatever you do. Several lines of this module start with such a first limit.
+# fr-synth
+=== fr-synth-o
+You read that a result holds "for isotropic inputs". How would you find out in an afternoon whether this condition is enough?
+:a Look for one input law with the right mean and covariance that is as different as possible from a normal law, and compute the claim for it. If it fails, you have learned which hidden condition the proof uses. This section does it once completely.

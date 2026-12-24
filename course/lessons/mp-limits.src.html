@@ -15,10 +15,10 @@
 <p><strong>From earlier modules:</strong> the lower and upper limits ⟦\liminf⟧ and ⟦\limsup⟧ of a sequence of numbers (<a class="ref" href="#br-seq-def-limsup">Definition B4.10</a>), the integral of a nonnegative function and its linearity (<a class="ref" href="#mp-integral-nonneg">Definition M3.5</a>, <a class="ref" href="#mp-integral-linear">Theorem M3.7</a>), and the <strong>monotone convergence theorem</strong> (<a class="ref" href="#mp-integral-mct">Theorem M3.6</a>): if ⟦0\le g_1\le g_2\le\dots⟧ and ⟦g_k\to g⟧ pointwise, then ⟦\int g_k\,d\mu\to\int g\,d\mu⟧.</p>
 <div class="tablewrap"><table>
 <tr><th>Session</th><th>Question</th><th>Items, in order</th><th>Estimated time</th></tr>
-<tr><td>1</td><td>Which inequality between the two sides always holds?</td><td>Lemma M4.1, Problems M4.1, M4.2</td><td>60 minutes</td></tr>
-<tr><td>2</td><td>What stops the spike?</td><td>Theorem M4.2, Problems M4.3, M4.4</td><td>65 minutes</td></tr>
-<tr><td>3</td><td>What is the weakest condition that stops it?</td><td>Definition M4.3, Proposition M4.4, Theorem M4.5, Problems M4.5, M4.6</td><td>65 minutes</td></tr>
-<tr><td>4</td><td>When may a derivative go inside an expectation?</td><td>Theorem M4.6, Theorem 19.6, Problem M4.7, Problem 19.8, Problem M4.8</td><td>70 minutes</td></tr>
+<tr><td>1</td><td>Which inequality between the two sides always holds?</td><td>Lemma M4.1, Problems M4.1, M4.2, M4.9, M4.10</td><td>62 minutes</td></tr>
+<tr><td>2</td><td>What stops the spike?</td><td>Theorem M4.2, Problems M4.3, M4.4, M4.11, M4.12</td><td>62 minutes</td></tr>
+<tr><td>3</td><td>What is the weakest condition that stops it?</td><td>Definition M4.3, Proposition M4.4, Theorem M4.5, Problems M4.5, M4.6, M4.13</td><td>63 minutes</td></tr>
+<tr><td>4</td><td>When may a derivative go inside an expectation?</td><td>Theorem M4.6, Theorem 19.6, Problem M4.7, Problem 19.8, Problem M4.8</td><td>87 minutes</td></tr>
 </table></div>
 <p><strong>Why this order.</strong> Each theorem is proved from the one before: monotone convergence gives Fatou, Fatou gives dominated convergence, and dominated convergence gives the rule for derivatives. Theorem 19.6 and Problem 19.8 come from Module 19, where the theorem was used before dominated convergence had been taught. Problem 19.6 stays with the estimators of that module, which the next module of the sequence rebuilds. The times are editorial estimates, not measurements.</p>
 </div>
@@ -26,7 +26,7 @@
 @@block i=mp-limits-s1
 @@title Session 1. Which inequality always holds?
 <h3 id="mp-limits-s1">Session 1. Which inequality always holds?</h3>
-<p class="uses">Session plan, 60 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 20, correction 5.</p>
+<p class="uses">Session plan, 62 minutes: one prediction 3, reading 3, worked examples and proofs 3, practice 48, correction 5.</p>
 <p><strong>A question to answer first.</strong> On ⟦(0,1)⟧ define two sequences of functions,</p>
 ⟪g_n=\mathbf 1_{(0,1/n)},\qquad f_n=n\,g_n=n\,\mathbf 1_{(0,1/n)}.⟫
 <p>Here ⟦\mathbf 1_A⟧ is 1 on the set ⟦A⟧ and 0 elsewhere. Fix a point ⟦x\in(0,1)⟧. As soon as ⟦1/n\le x⟧, both ⟦g_n(x)⟧ and ⟦f_n(x)⟧ are 0. So both sequences tend to the zero function at every point. Predict: do ⟦\int_0^1g_n\,dx⟧ and ⟦\int_0^1f_n\,dx⟧ both tend to 0?</p>
@@ -49,7 +49,7 @@
 <p><strong>What fails without the sign condition.</strong> Take ⟦-f_n=-n\,\mathbf 1_{(0,1/n)}⟧. The pointwise limit is 0, with integral 0, but every integral equals ⟦-1⟧. Now the integral of the limit is larger, and the inequality of the lemma is false. A negative spike can carry area away in the other direction.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> For ⟦f_n=n\,\mathbf 1_{(0,1/n)}⟧ write the two sides of Fatou's lemma as numbers. Is the inequality strict?</p>
 <details class="ans"><summary>Answer</summary><div><p>Left: ⟦\int\liminf f_n=\int0=0⟧. Right: ⟦\liminf\int f_n=1⟧. So ⟦0\lt1⟧, strict. The difference is the area that escaped in the spike.</p></div></details></div>
-<h4 class="drillh" id="mp-limits-s1-practice">Independent practice, about 20 minutes</h4>
+<h4 class="drillh" id="mp-limits-s1-practice">Independent practice, about 46 minutes</h4>
 <div class="box exer" id="mp-limits-n1"><div class="label">Problem M4.1 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Three ways for area to escape)</span></div>
 <p class="uses">Skill: computing both sides of Fatou's lemma. About 8 minutes.</p>
 <p>For each sequence on the real line with Lebesgue measure, find the pointwise lower limit, its integral, and ⟦\liminf_n\int f_n⟧. (a) ⟦f_n=\mathbf 1_{(n,n+1)}⟧. (b) ⟦f_n=\tfrac1n\mathbf 1_{(0,n)}⟧. (c) ⟦f_n=\mathbf 1_{(0,1/2)}⟧ for even ⟦n⟧ and ⟦f_n=\mathbf 1_{(1/2,1)}⟧ for odd ⟦n⟧.</p>
@@ -74,10 +74,29 @@
 </div></details>
 </div>
 
+<div class="box exer" id="mp-limits-n9"><div class="label">Problem M4.9 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(Fatou for sums)</span></div>
+<p class="uses">Skill: reading a theorem about integrals as a theorem about series. About 12 minutes.</p>
+<p>Sums are integrals with respect to the counting measure on ⟦\{1,2,\dots\}⟧. (a) Write Fatou's lemma for numbers ⟦a_{n,k}\ge0⟧. (b) Find ⟦a_{n,k}⟧ for which the inequality is strict. (c) Let ⟦X_n\ge0⟧ with ⟦X_n\to X⟧ almost surely and ⟦\E X_n\le5⟧ for all ⟦n⟧. What can you say about ⟦\E X⟧? Can ⟦\E X⟧ be 0 while ⟦\E X_n=5⟧ for all ⟦n⟧?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\sum_k\liminf_na_{n,k}\le\liminf_n\sum_ka_{n,k}⟧.</p>
+<p>(b) ⟦a_{n,k}=1⟧ if ⟦k=n⟧ and 0 otherwise. Each column is 0 from some ⟦n⟧ on, so the left side is 0. Each row has the sum 1.</p>
+<p>(c) ⟦\E X=\E\liminf X_n\le\liminf\E X_n\le5⟧. The value 0 is possible: ⟦X_n=5n⟧ with probability ⟦\tfrac1n⟧, realized as ⟦5n\,\mathbf 1_{(0,1/n)}⟧ on the unit interval, tends to 0 at every point. A bound on the means survives the limit, their value does not.</p>
+</div></details>
+</div>
+<div class="box exer" id="mp-limits-n10"><div class="label">Problem M4.10 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The gambler who doubles)</span></div>
+<p class="uses">Skill: seeing which hypothesis protects Fatou's lemma. About 14 minutes.</p>
+<p>You bet 1 on a fair coin, then 2, then 4, and so on, and stop at the first win. Let ⟦W_n⟧ be your gain after at most ⟦n⟧ tosses. (a) Give the law of ⟦W_n⟧ and its mean. (b) What is ⟦\lim W_n⟧, and what is its mean? (c) Here ⟦\E\lim W_n\gt\lim\E W_n⟧. Why does this not contradict Fatou's lemma? (d) What would a rule "the total loss may not exceed 1000" change?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) If the first win comes at toss ⟦k\le n⟧, the gain is ⟦2^{k-1}-(1+2+\cdots+2^{k-2})=1⟧. If all ⟦n⟧ tosses are lost, the gain is ⟦-(2^n-1)⟧. So ⟦W_n=1⟧ with probability ⟦1-2^{-n}⟧ and ⟦W_n=1-2^n⟧ with probability ⟦2^{-n}⟧. The mean is ⟦1-2^{-n}\cdot2^n=0⟧.</p>
+<p>(b) With probability 1 there is a first win, so ⟦W_n\to1⟧ and the mean of the limit is 1.</p>
+<p>(c) The lemma needs functions that are nonnegative, or bounded below by one integrable function (Problem M4.2). Here the losses have no such bound: ⟦\E\sup_nW_n^-=\infty⟧.</p>
+<p>(d) Then ⟦W_n\ge-1000⟧, the lemma applies to ⟦W_n+1000⟧, and the mean of the limit is at most 0. With a bounded credit nobody beats a fair game. This is the beginning of the theory of stopping times in Module 65.</p>
+</div></details>
+</div>
 @@block i=mp-limits-s2
 @@title Session 2. What stops the spike?
 <h3 id="mp-limits-s2">Session 2. What stops the spike?</h3>
-<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p class="uses">Session plan, 62 minutes: recall 5, one prediction 3, reading 3, worked examples and proofs 3, practice 43, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State Fatou's lemma and give one sequence for which the inequality is strict.</p>
 <p><strong>A question to answer first.</strong> The sequences ⟦g_n=\mathbf 1_{(0,1/n)}⟧ and ⟦f_n=n\,g_n⟧ both tend to 0 pointwise, and only the first has integrals that tend to 0. Predict which of these properties separates them: (i) the functions are bounded by one fixed number, (ii) the functions all stay below one fixed function with finite integral.</p>
 <p>Both do, on ⟦(0,1)⟧: ⟦g_n\le1⟧, and the constant 1 has integral 1. The second property is the one that matters in general, because on a space of infinite measure a constant is not integrable, as the slide of Problem M4.1(a) shows. A function ⟦g⟧ with ⟦|f_n|\le g⟧ for all ⟦n⟧ and ⟦\int g\lt\infty⟧ is called an <strong>integrable dominator</strong>. It is a fixed container: no part of any ⟦f_n⟧ can leave it, so no area can escape.</p>
@@ -101,7 +120,7 @@
 <p>The smallest possible container of all the spikes already has infinite area.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> On a probability space let ⟦|X_n|\le5⟧ for all ⟦n⟧ and ⟦X_n\to X⟧ almost surely. Why does ⟦\E X_n\to\E X⟧? Why does the same argument fail for the slide ⟦\mathbf 1_{(n,n+1)}⟧ on the real line?</p>
 <details class="ans"><summary>Answer</summary><div><p>The constant 5 is an integrable dominator, because ⟦\E5=5⟧ on a probability space. This special case is called the bounded convergence theorem. On the real line the constant 1 has infinite integral, so it is not an integrable dominator, and indeed the integrals of the slide do not tend to 0.</p></div></details></div>
-<h4 class="drillh" id="mp-limits-s2-practice">Independent practice, about 25 minutes</h4>
+<h4 class="drillh" id="mp-limits-s2-practice">Independent practice, about 41 minutes</h4>
 <div class="box exer" id="mp-limits-n3"><div class="label">Problem M4.3 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A limit under an integral)</span></div>
 <p class="uses">Skill: naming a dominator before swapping. About 8 minutes.</p>
 <p>Find ⟦\lim_{n\to\infty}\int_0^\infty e^{-x}\cos(x/n)\,dx⟧, and name the dominator that justifies your step.</p>
@@ -124,10 +143,25 @@
 </div></details>
 </div>
 
+<div class="box exer" id="mp-limits-n11"><div class="label">Problem M4.11 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(A limit inside a series)</span></div>
+<p class="uses">Skill: finding a dominating sequence. About 9 minutes.</p>
+<p>Compute ⟦\displaystyle\lim_{n\to\infty}\sum_{k=1}^\infty\frac{\cos(k/n)}{k^2}⟧ and justify the step. Why does the same argument say nothing about ⟦\sum_k\tfrac{\cos(k/n)}k⟧?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For fixed ⟦k⟧ the term tends to ⟦\tfrac1{k^2}⟧, and ⟦\big|\tfrac{\cos(k/n)}{k^2}\big|\le\tfrac1{k^2}⟧, which has a finite sum. By dominated convergence for the counting measure the limit is ⟦\sum\tfrac1{k^2}=\tfrac{\pi^2}6⟧. In the second case the only bound that holds for all ⟦n⟧ is ⟦\tfrac1k⟧, and its sum is infinite. Then the theorem gives no information, and the terms in fact grow together without bound.</p>
+</div></details>
+</div>
+<div class="box exer" id="mp-limits-n12"><div class="label">Problem M4.12 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Large and small at the same time)</span></div>
+<p class="uses">Skill: using an elementary inequality to dominate. About 9 minutes.</p>
+<p>Compute ⟦\displaystyle\lim_{n\to\infty}\int_0^\infty\frac{n\sin(x/n)}{x\,(1+x^2)}\,dx⟧.</p>
+<details class="hint"><summary>Hint 1</summary><div><p>What is the largest value of ⟦|\sin h|/|h|⟧?</p></div></details>
+<details class="sol"><summary>Show solution</summary><div>
+<p>For fixed ⟦x\gt0⟧, ⟦\tfrac{n\sin(x/n)}x\to1⟧, because ⟦\tfrac{\sin h}h\to1⟧. And ⟦|\sin h|\le|h|⟧ gives ⟦\big|\tfrac{n\sin(x/n)}x\big|\le1⟧, so the integrand is dominated by ⟦\tfrac1{1+x^2}⟧, which is integrable. The limit is ⟦\int_0^\infty\tfrac{dx}{1+x^2}=\tfrac\pi2⟧. The factor ⟦n⟧ looks dangerous, but it is compensated for every ⟦x⟧, not only for small ones.</p>
+</div></details>
+</div>
 @@block i=mp-limits-s3
 @@title Session 3. What is the weakest condition that stops the spike?
 <h3 id="mp-limits-s3">Session 3. What is the weakest condition that stops the spike?</h3>
-<p class="uses">Session plan, 65 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 25, correction 5.</p>
+<p class="uses">Session plan, 63 minutes: recall 5, one prediction 3, reading 3, worked examples and proofs 6, practice 41, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> State the dominated convergence theorem. Say in one sentence why ⟦n\,\mathbf 1_{(0,1/n)}⟧ has no integrable dominator.</p>
 <p><strong>A question to answer first.</strong> From now on the space is a probability space, and the functions are random variables. View ⟦f_n=n\,\mathbf 1_{(0,1/n)}⟧ as random variables on ⟦(0,1)⟧. Their means are all 1. Compute ⟦\E f_n^2⟧. Then predict: if a sequence has bounded means, or bounded second moments, is that enough to exchange limit and expectation?</p>
 <p>⟦\E f_n^2=n^2\cdot\tfrac1n=n⟧, which is unbounded. The means are bounded and the exchange fails, so bounded means are not enough. Bounded second moments turn out to be enough. The property that sits exactly between is this: the part of each variable above a high level must contribute little to the mean, uniformly over the family.</p>
@@ -164,7 +198,7 @@
 <p><strong>How the three theorems fit together.</strong> A dominator gives uniform integrability by part (a), so dominated convergence on a probability space is a special case of this theorem. Module M6 shows that almost sure convergence can be weakened to convergence in probability, and that for convergence of means uniform integrability is also necessary.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> The variables ⟦X_n⟧ satisfy ⟦\E X_n^2\le7⟧ for all ⟦n⟧ and ⟦X_n\to X⟧ almost surely. Does ⟦\E X_n\to\E X⟧? Which two results give the answer?</p>
 <details class="ans"><summary>Answer</summary><div><p>Yes. Proposition M4.4(b) with ⟦p=2⟧ gives uniform integrability, and Theorem M4.5 gives the convergence of the means.</p></div></details></div>
-<h4 class="drillh" id="mp-limits-s3-practice">Independent practice, about 25 minutes</h4>
+<h4 class="drillh" id="mp-limits-s3-practice">Independent practice, about 39 minutes</h4>
 <div class="box exer" id="mp-limits-n5"><div class="label">Problem M4.5 <span class="stars" title="difficulty 1 of 3">★☆☆</span> <span class="bname">(Uniformly integrable or not?)</span></div>
 <p class="uses">Skill: evaluating the definition on spikes. About 10 minutes.</p>
 <p>On ⟦(0,1)⟧ with Lebesgue measure decide for each family whether it is uniformly integrable, and compute ⟦\lim\E X_n⟧. (a) ⟦X_n=\sqrt n\,\mathbf 1_{(0,1/n)}⟧. (b) ⟦X_n=n\,\mathbf 1_{(0,1/n)}⟧. (c) ⟦X_n=n^2\,\mathbf 1_{(0,1/n)}⟧.</p>
@@ -189,10 +223,20 @@
 </div></details>
 </div>
 
+<div class="box exer" id="mp-limits-n13"><div class="label">Problem M4.13 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(A likelihood ratio that dies out)</span></div>
+<p class="uses">Skill: recognizing a family that is not uniformly integrable. About 14 minutes.</p>
+<p>Let ⟦Z_1,Z_2,\dots⟧ be independent standard normal variables, ⟦S_n=Z_1+\cdots+Z_n⟧, and ⟦L_n=e^{S_n-n/2}⟧. This is the likelihood ratio of ⟦n⟧ observations for the mean 1 against the mean 0, computed under the mean 0. (a) Show that ⟦\E L_n=1⟧. (b) Show that ⟦L_n\to0⟧ almost surely. You may use the law of large numbers. (c) Is the family ⟦(L_n)⟧ uniformly integrable? (d) Where is the mass of ⟦L_n⟧, in terms of ⟦S_n⟧?</p>
+<details class="sol"><summary>Show solution</summary><div>
+<p>(a) ⟦\E e^{S_n}=\big(\E e^{Z}\big)^n=e^{n/2}⟧.</p>
+<p>(b) ⟦\tfrac1n\log L_n=\tfrac{S_n}n-\tfrac12\to-\tfrac12⟧ almost surely, so ⟦L_n⟧ falls like ⟦e^{-n/2}⟧.</p>
+<p>(c) No. Otherwise Theorem M4.5 would give ⟦\E L_n\to0⟧.</p>
+<p>(d) ⟦\E[L_n\mathbf 1\{S_n\in A\}]⟧ is the probability of ⟦S_n\in A⟧ when the mean is 1. Under that law ⟦S_n⟧ is near ⟦n⟧. So the whole mean of ⟦L_n⟧ comes from the event ⟦S_n\approx n⟧, whose probability under the mean 0 is about ⟦e^{-n/2}⟧. This is why importance sampling with such weights fails for large ⟦n⟧.</p>
+</div></details>
+</div>
 @@block i=mp-limits-s4
 @@title Session 4. When may a derivative go inside an expectation?
 <h3 id="mp-limits-s4">Session 4. When may a derivative go inside an expectation?</h3>
-<p class="uses">Session plan, 70 minutes: recall 5, new ideas 15, worked derivation 15, independent practice 30, correction 5.</p>
+<p class="uses">Session plan, 87 minutes: recall 5, one prediction 3, reading 6, worked examples and proofs 6, practice 62, correction 5.</p>
 <p><strong>Recall, 5 minutes.</strong> Write the definition of uniform integrability and the three pieces in the proof of Theorem M4.5.</p>
 <p><strong>A question to answer first.</strong> Let ⟦U⟧ be uniform on ⟦(0,1)⟧, and for ⟦0\lt p\lt1⟧ let</p>
 ⟪X_p=\mathbf 1_{\{U\ge1-p\}}.⟫
@@ -221,7 +265,7 @@
 <p>So Theorem 19.6 applies with this ⟦Y⟧, and ⟦\tfrac{d}{d\mu}\E X(\mu)=\E[2(\mu+\sigma Z)]=2\mu⟧. Check: ⟦\E(\mu+\sigma Z)^2=\mu^2+\sigma^2⟧, with derivative ⟦2\mu⟧. The dominator exists because moving ⟦\mu⟧ moves every sample smoothly and by a bounded amount. In the coin example moving ⟦p⟧ leaves almost all samples fixed and makes a few jump by 1.</p>
 <div class="qc"><p><strong>Retrieval question.</strong> In the coin example, which of the two hypotheses of Theorem M4.6 holds, and which fails?</p>
 <details class="ans"><summary>Answer</summary><div><p>The difference quotients converge almost surely, to ⟦D=0⟧. The dominator fails: ⟦D_h=1/h⟧ on an event of probability ⟦h⟧, and as in session 2 any ⟦Y⟧ above all of them has infinite mean.</p></div></details></div>
-<h4 class="drillh" id="mp-limits-s4-practice">Independent practice, about 30 minutes</h4>
+<h4 class="drillh" id="mp-limits-s4-practice">Independent practice, about 60 minutes</h4>
 <div class="box exer" id="mp-limits-n7"><div class="label">Problem M4.7 <span class="stars" title="difficulty 2 of 3">★★☆</span> <span class="bname">(The same audit for the scale parameter)</span></div>
 <p class="uses">Skill: exhibiting a dominator on an interval of parameters. About 10 minutes.</p>
 <p>With ⟦Z⟧ standard normal and ⟦\mu⟧ fixed, let ⟦X(\sigma)=(\mu+\sigma Z)^2⟧ for ⟦\sigma\gt0⟧. Find ⟦\partial_\sigma X⟧, give an integrable dominator on the interval ⟦(\sigma_0/2,\,2\sigma_0)⟧, and compute ⟦\tfrac{d}{d\sigma}\E X(\sigma)⟧ in two ways.</p>

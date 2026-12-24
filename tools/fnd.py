@@ -6,6 +6,8 @@ Two kinds of files use it:
     course/openings/<chapter id>.txt    the opening section of an existing module: definitions first, then lemmas and
                                         propositions with full proofs. It is inserted before the first section.
     course/core/<module id>.txt         a complete new module.
+    course/extra/<chapter id>.txt       new sections for an existing module ("problems: 12" continues its problem numbers after 12,
+                                        "items: 65.A" numbers new statements 65.A.1, "before: <section id>" gives the place, "before: end" means the end)
 
 Format. The first line is "# <chapter id> <number>". A blank line separates paragraphs. A line that starts with
 "- " or "1. " makes a list. $...$ is an inline formula, $$...$$ a displayed one. **...** is a key term, *...* is
@@ -40,7 +42,7 @@ class Src:
         _, self.ch, self.num = head.split()
         self.path, self.meta = path, {}
         lines = body.split('\n')
-        while lines and re.match(r'^(src|title|short|label|heading): ', lines[0]):
+        while lines and re.match(r'^(src|title|short|label|heading|problems|drills|before|items): ', lines[0]):
             k, v = lines.pop(0).split(': ', 1); self.meta[k] = v
         self.opening = '/openings/' in path.replace(os.sep, '/')
         self.items = []          # [cmd, arg, text]
@@ -56,10 +58,10 @@ class Src:
         self.items = [(a, b, '\n'.join(c).strip()) for a, b, c in self.items]
         if not self.opening and os.path.exists(path[:-4] + '.drills'):
             self.add_drills(path[:-4] + '.drills')
-        self.labels, n, p, q = {}, 0, 0, 0
+        self.labels, n, p, q = {}, 0, int(self.meta.get('problems', 0)), int(self.meta.get('drills', 0))   # an extension of a module continues its numbers
         for c, a, _ in self.items:
             if c in KIND:
-                n += 1; self.labels[self.iid(a.split('|')[0].strip())] = '%s %s.%d' % (KIND[c][1], self.num, n)
+                n += 1; self.labels[self.iid(a.split('|')[0].strip())] = '%s %s.%d' % (KIND[c][1], self.meta.get('items', self.num), n)
             elif c == 'problem':
                 p += 1; self.labels[self.iid(a.split('|')[0].strip())] = 'Problem %s.%d' % (self.num, p)
             elif c == 'drill':
@@ -213,7 +215,7 @@ class Src:
                 iid = self.iid(parts[0]); st = int(parts[2]) if len(parts) > 2 else 1
                 stars = '' if c == 'drill' else ' <span class="stars" title="difficulty %d of 3">%s</span>' % (st, '\u2605' * st + '\u2606' * (3 - st))
                 h = ['<div class="box exer" id="%s"><div class="label">%s%s <span class="bname">(%s)</span></div>' % (
-                    iid, self.labels[iid], stars, parts[1]), self.body(t, L)]
+                    iid, self.labels[iid], stars, parts[1]), self.body(t, L).replace('<p>Skill: ', '<p class="uses">Skill: ', 1)]
                 k = 0
                 many = sum(1 for x in it[i + 1:i + 1 + next((j for j, y in enumerate(it[i + 1:]) if y[0] not in ('hint', 'sol')), len(it))] if x[0] == 'hint') > 1
                 while i + 1 < len(it) and it[i + 1][0] in ('hint', 'sol'):
@@ -249,6 +251,15 @@ class Src:
 def load(kind):
     d = os.path.join(ROOT, 'course', kind)
     return [Src(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith('.txt')] if os.path.isdir(d) else []
+
+
+class Extra:
+    """Compiles a piece of text in the format above that belongs to an existing chapter."""
+    def __init__(self, ch):
+        self.ch = self.path = ch
+
+    iid = lambda self, slug: self.ch + '-' + slug
+    inline, body = Src.inline, Src.body
 
 
 class Proofs:

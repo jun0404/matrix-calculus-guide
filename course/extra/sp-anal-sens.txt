@@ -1,0 +1,48 @@
+# sp-anal 67
+items: 67.B
+problems: 14
+before: sp-anal-practice
+=== sens | Three estimators for one derivative, and their limits
+How does $\E g(X_T)$ change with the starting point $x$? The question appears in finance, in control and in the training of generative models. There are three ways to simulate the derivative. They have the same goal and very different variances.
+:text
+**Setting.** One dimension, $dX=a(X)\,dt+\sigma\,dB$ with a constant $\sigma\gt0$ and a drift $a$ with bounded derivatives up to the order 3, $X_0=x$. Write $X^x$ for the solution, and $J_t=\partial_xX_t^x$. Differentiating the equation gives $\dot J=a'(X)J$, $J_0=1$, so $J_t=\exp\int_0^ta'(X_s)ds$.
+:prop path | Pathwise derivative
+If $g$ is continuously differentiable with a bounded derivative, then $\partial_x\E g(X_T^x)=\E[g'(X_T)J_T]$.
+:proof
+$\tfrac1h\big(g(X_T^{x+h})-g(X_T^x)\big)\to g'(X_T)J_T$ for every path. The quotients are bounded by $\sup|g'|\cdot e^{T\sup|a'|}$, since $|X^{x+h}_T-X^x_T|\le e^{T\sup|a'|}|h|$ by Grönwall's inequality. Dominated convergence allows the exchange.
+:thm weight | A weight in place of a derivative
+For every bounded measurable $g$, $u(x)=\E g(X_T^x)$ is differentiable, and
+$$\partial_x\E g(X_T^x)=\E\Big[g(X_T)\cdot\frac1{\sigma T}\int_0^TJ_t\,dB_t\Big] .$$
+:proof
+**Smooth $g$.** Let $g$ have bounded derivatives up to order 3 and $u(t,y)=\E[g(X_T)\mid X_t=y]$. By [[sp-anal-kolm]] and Itô's formula $g(X_T)=u(0,x)+\int_0^Tu_y(t,X_t)\,\sigma\,dB_t$. Multiply by $\int J\,dB$ and use the isometry:
+$$\E\Big[g(X_T)\int_0^TJ_t\,dB_t\Big]=\sigma\int_0^T\E\big[u_y(t,X_t)J_t\big]dt .$$
+Now $\E\,u(t,X_t^x)=u(0,x)$ for all $x$ by the Markov property. Differentiate with respect to $x$ as in [[.path]]: $\E[u_y(t,X_t)J_t]=u_y(0,x)$ for every $t$. So the right side is $\sigma T\,u_y(0,x)$.
+
+**Bounded $g$, first step.** Let $\Pi_T^x=\tfrac1{\sigma T}\int_0^TJ_t\,dB_t$. Its second moment is bounded, since $J$ is bounded. For smooth $g$ and $x_1\lt x_2$, integration gives $\E g(X^{x_2}_T)-\E g(X^{x_1}_T)=\int_{x_1}^{x_2}\E[g(X_T^x)\Pi_T^x]\,dx$. Both sides are integrals of $g$ against finite signed measures. They agree for smooth $g$, so the measures are equal, and the formula holds for all bounded measurable $g$. In particular $x\mapsto\E g(X_T^x)$ is Lipschitz.
+
+**Second step.** Let $0\lt s\lt T$ and $g_s(y)=\E[g(X_T)\mid X_s=y]$. By the first step for the horizon $T-s$ this function is bounded and continuous. By the Markov property $u(x)=\E g_s(X_s^x)$. In the first step for $g_s$ and the horizon $s$ the integrand $\E[g_s(X_s^x)\Pi_s^x]$ is continuous in $x$, because $X_s^x$ and $J$ depend continuously on $x$. So $u$ is differentiable, and $u'(x)=\E[g_s(X_s)\Pi_s]=\E\big[g(X_T)\tfrac1{\sigma s}\int_0^sJ\,dB\big]$. Let $s\to T$.
+:text
+The derivative has moved from $g$ to the noise. No smoothness of $g$ is needed. This is the simplest case of the integration by parts of Malliavin calculus, [[sp-anal-ibp]].
+:ex step | A step function
+Let $a=0$, $\sigma=T=1$, $x=0$ and $g(y)=\mathbf 1\{y\gt0\}$. Then $\E g(x+B_1)=\Phi(x)$, and the derivative at 0 is $\tfrac1{\sqrt{2\pi}}=0.399$.
+
+- *Pathwise.* $g'=0$ except at one point. The estimator returns 0 for every sample. It is wrong, and it shows no sign of it.
+- *Weight.* $\mathbf 1\{B_1\gt0\}\,B_1$ has the mean $0.399$ and the variance $\tfrac12-0.159=0.341$.
+- *Central difference with the same noise.* $\tfrac1{2h}\mathbf 1\{|B_1|\lt h\}$ has a mean close to $0.399$ and a variance of about $\tfrac{0.399}{2h}$: $19.9$ for $h=0.01$. A small bias costs a large variance.
+:ex square | A smooth function
+Now $g(y)=y^2$ and $x=1$, with the derivative 2. Pathwise: $2(1+B_1)$ with variance 4. Weight: $(1+B_1)^2B_1$ with variance $30$. For smooth functions the pathwise estimator is better.
+:text
+**Limits of the methods.** The pathwise derivative needs a function $g$ that is differentiable along almost all paths and has no jumps. The weight has the variance of the order $\tfrac1{\sigma^2T}$: it is useless for very small noise and explodes for $T\to0$. If the parameter is in the noise coefficient, a weight exists too, but it contains an iterated stochastic integral, and its variance grows further. A finite difference works for all cases, with a compromise between bias and variance.
+:check A simulator contains an `if` statement that depends on the random state, and the program is differentiated automatically. When is the result a correct gradient of the expected output?
+:answer If the output is continuous where the condition switches. If it jumps there, automatic differentiation is the pathwise estimator for a function with a jump, and it silently misses the contribution of the jump.
+:problem p-ou | The weight for an Ornstein-Uhlenbeck process | 2
+Let $dX=-\lambda X\,dt+\sigma\,dB$. (a) Find $J_t$ and the weight. (b) Verify the formula for $g(y)=y$. (c) Show that the weight is not unique: for every deterministic $h$ with $\int_0^Th_te^{\lambda t}dt=1$ the estimator $g(X_T)\cdot\tfrac1\sigma\int_0^Th_t\,dB_t$ is unbiased. (d) Which choice has the smallest variance of the weight?
+:hint For (c) $X_T$ is normal, and only the covariance of the weight with $X_T$ matters.
+:sol
+(a) $J_t=e^{-\lambda t}$, weight $\tfrac1{\sigma T}\int_0^Te^{-\lambda t}dB_t$.
+
+(b) $X_T=e^{-\lambda T}x+\sigma\int_0^Te^{-\lambda(T-t)}dB_t$. By the isometry $\E[X_T\cdot\text{weight}]=\tfrac1T\int_0^Te^{-\lambda(T-t)}e^{-\lambda t}dt=e^{-\lambda T}$, and this is $\partial_x\E X_T$.
+
+(c) Let the weight be $\Pi=\tfrac1\sigma\int h\,dB$. $(X_T,\Pi)$ is Gaussian, so $\E[g(X_T)\Pi]=\E g'(X_T)\cdot\Cov(X_T,\Pi)$ for smooth $g$ by Stein's lemma, and $\Cov(X_T,\Pi)=e^{-\lambda T}\int_0^Te^{\lambda t}h_tdt$. The derivative is $\E g'(X_T)e^{-\lambda T}$. So the condition is $\int_0^Te^{\lambda t}h_tdt=1$. The choice $h=\tfrac1Te^{-\lambda t}$ satisfies it.
+
+(d) Minimize $\int h^2$ under $\int e^{\lambda t}h=1$. By Cauchy-Schwarz $h\propto e^{\lambda t}$, that is, the noise close to the end gets more weight. Then $\Pi$ is a multiple of $X_T-\E X_T$, and the estimator is the score-function estimator for the normal law of $X_T$.

@@ -1,0 +1,100 @@
+=== s1
+:drill d1 | Mean exit time
+Brownian motion starts at 1 in the interval $(0,4)$. Find the mean exit time.
+:hint
+$(x-\alpha)(\beta-x)$.
+:sol
+$3$.
+:drill d2 | A ball in the plane
+Start at the distance 1 from the center of a disk with radius 3. Find the mean exit time of planar Brownian motion.
+:hint
+$(R^2-\norm x^2)/d$.
+:sol
+$4$.
+:drill d3 | Check a solution
+Is $u(x)=x-x^2$ the mean exit time of $dX=\sqrt2\,dW$ from $(0,1)$?
+:hint
+$\mathcal Lu=u''$.
+:sol
+No, $\mathcal Lu=-2$. The right function is $\tfrac12x(1-x)$.
+:drill d4 | With drift
+$dX=2\,dt+dW$ from 0 on $(-1,1)$ leaves on the right with probability $0.982$. Find the mean exit time.
+:hint
+$\E X_\tau=2\E\tau$.
+:sol
+$\tfrac{0.982-0.018}2=0.482$.
+=== s2
+:drill d5 | Brownian motion again
+Find the scale function of $dX=dW$ and the probability of leaving $(0,5)$ at 5 from 2.
+:hint
+$s(x)=x$.
+:sol
+$0.4$.
+:drill d6 | A drift
+$dX=-dt+dW$ from 0. With which probability is $2$ reached before $-1$?
+:hint
+$s'(y)=e^{2y}$.
+:sol
+$\tfrac{1-e^{-2}}{e^4-e^{-2}}=0.0159$.
+:drill d7 | Barrier height
+$U$ has a valley with the value $1.0$ and a barrier with the value $1.4$. What is the exponent of the mean escape time for $\eps=0.1$?
+:hint
+$H/\eps$.
+:sol
+$4$, so a factor $e^4\approx55$ times the prefactor.
+:drill d8 | Halve the noise
+By which factor does the exponential part of the previous drill grow if $\eps$ is halved?
+:hint
+$e^8/e^4$.
+:sol
+$e^4\approx55$.
+=== s3
+:drill d9 | Still alive?
+Brownian motion starts at 2 and is absorbed at 0. Find the survival probability at time 4.
+:hint
+$2\Phi(1)-1$.
+:sol
+$0.683$.
+:drill d10 | Running maximum
+Find $P(\max_{s\le1}W_s\ge1)$.
+:hint
+$1-(2\Phi(1)-1)$.
+:sol
+$0.317$.
+:drill d11 | Decay rate
+How fast does the survival probability in $(0,2)$ decay for large $t$?
+:hint
+$\pi^2/(2L^2)$.
+:sol
+Like $e^{-\pi^2t/8}$, the rate is $1.23$.
+:drill d12 | Flux
+$p(x)=2x$ on $(0,1)$ for $dX=dW$. Find the flux $J$ and the direction.
+:hint
+$J=-\tfrac12p'$.
+:sol
+$J=-1$, to the left.
+=== s4
+:drill d13 | Condition of Feller
+$\kappa=1$, $\theta=0.09$, $\sigma=0.4$. Does the process reach 0?
+:hint
+$\nu=0.18/0.16$.
+:sol
+$\nu=1.125\ge1$: no.
+:drill d14 | Mean
+$\kappa=0.5$, $\theta=2$, $X_0=6$. Find $\E X_2$.
+:hint
+$\theta+(x-\theta)e^{-\kappa t}$.
+:sol
+$2+4e^{-1}=3.47$.
+:drill d15 | Stationary law
+$\kappa=1$, $\theta=1$, $\sigma^2=1$. Find $\nu$, the density up to a factor, and the variance.
+:hint
+$y^{\nu-1}e^{-2y}$.
+:sol
+$\nu=2$, density $4y\,e^{-2y}$, variance $\tfrac12$.
+:drill d16 | Which condition fails?
+Name the condition of the existence theorem that $b(x)=\sigma\sqrt x$ violates near 0.
+:hint
+Look at $\frac{\sqrt x-0}{x-0}$.
+:sol
+The Lipschitz condition: the quotient $\tfrac1{\sqrt x}$ is unbounded.

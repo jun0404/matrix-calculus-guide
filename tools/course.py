@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
 from check import parse, MATH, prose
 import inventory
-import fnd
+import fnd, sessions, studycal
 import arrange
 import fold
 
@@ -58,7 +58,7 @@ def atoms(raw):
 
 def main():
     cfg = json.load(open(os.path.join(C, 'modules.json'), encoding='utf-8'))
-    core, openings = fnd.load('core'), fnd.load('openings')
+    core, openings, extras = fnd.load('core'), fnd.load('openings'), fnd.load('extra')
     for f in core:                                    # modules written in the compact form of tools/fnd.py
         cfg['modules'].append({'id': f.ch, 'label': f.meta['label'], 'title': f.meta['title'], 'short': f.meta['short'], 'group': '05', 'core': f})
     data, units = inventory.build(BASE, keep_raw=True)
@@ -72,7 +72,7 @@ def main():
     for m in cfg['modules']:
         if 'core' not in m:
             grab(open(os.path.join(C, 'lessons', m['id'] + '.src.html'), encoding='utf-8').read())
-    for f in core + openings:
+    for f in core + openings + extras:
         LAB.update(f.labels)
     U = dict((u['id'], u) for u in units)
     base_ids = set(i for u in units for i in u['ids']) | set(c['id'] for c in data['ch']) | set(s[0] for c in data['ch'] for s in c['secs']) | set(p['id'] for p in data['parts'])
@@ -176,13 +176,57 @@ def main():
         for i in fnd.place_proofs(f, obj['blocks'], LAB, to_text, to_tokens):
             proof_ids[i] = f.ch
         old_objs[f.ch] = obj
+    # new sections for existing modules
+    added = {}
+    for f in extras:
+        obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
+        for sid, title, html in f.blocks(LAB):
+            if sid is None:
+                continue
+            if f.meta.get('before') not in (None, 'end') and not any(b.get('i') == f.meta['before'] for b in obj['blocks']):
+                errors.append('%s: no section %s to stand before' % (f.path, f.meta['before']))
+            ix = [k for k, b in enumerate(obj['blocks']) if 'i' in b and b['i'] == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice') and f.meta.get('before') != 'end'] or [len(obj['blocks'])]
+            obj['blocks'].insert(ix[0], {'i': sid, 't': title, 'c': to_tokens(html)})
+            nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
+            added.setdefault(f.ch, []).append((sid, title, html, nxt))
+        old_objs[f.ch] = obj
     # one closed list per section for the lines that moved items leave behind
     folded = {}
     for cid in moved_by_old:
         old_objs[cid]['blocks'], gone, last = fold.fold(cid, old_objs[cid]['blocks'])
         folded[cid] = (gone, last)
+    # a question before each section
+    Q = sessions.load_questions()
+    comp = lambda cid, t: fnd.Extra(cid).body(t, LAB)
+    asked = []
+    for cid in sorted(set(k[0] for k in Q)):
+        obj = new_objs.get(cid) or old_objs.get(cid) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % cid))
+        asked += sessions.add_questions(cid, obj['blocks'], Q, comp)
+        if cid not in new_objs:
+            old_objs[cid] = obj
+    for k in set(Q) - set(k for k, _ in asked):
+        errors.append('question: no section %s in %s' % (k[1], k[0]))
     # checks on the new chapters
     new_ids = dict(proof_ids)
+    for (cid, sec), html in asked:
+        parse(html, errors, 'question ' + sec); p = prose(html)
+        if '$' in html or '[[' in html:
+            errors.append('question %s: text that was not compiled' % sec)
+        for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
+            if ch in p:
+                errors.append('question %s: %s' % (sec, nm))
+    for cid, secs_ in added.items():
+        for sid, title, html, _ in secs_:
+            parse(html, errors, sid); p = prose(html)
+            if '$' in html or '[[' in html:
+                errors.append('%s: text that was not compiled' % sid)
+            for i in re.findall(r'\bid="([^"]+)"', MATH.sub('', html)):
+                if i in base_ids or i in new_ids:
+                    errors.append('%s: id %s is not new' % (cid, i))
+                new_ids[i] = cid
+            for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
+                if ch in p:
+                    k = p.find(ch); errors.append('%s: %s near %r' % (sid, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
     for cid, (gone, last) in folded.items():
         if last:
             new_ids[last[0]] = cid
@@ -241,6 +285,17 @@ def main():
                 if r != t:
                     b['c'] = to_tokens(r)
         open(os.path.join(CH, cid + '.json'), 'w', encoding='utf-8', newline='\n').write(dumps(obj))
+    # timed sessions for every module that is written as sections
+    pf = os.path.join(C, 'plan-fixes.json'); pf = json.load(open(pf, encoding='utf-8')) if os.path.exists(pf) else {}
+    plans, lesson_ids = {}, set(m['id'] for m in cfg['modules'] if 'core' not in m)
+    for cid, obj in list(new_objs.items()) + list(old_objs.items()):
+        kind = next((c['k'] for c in data['ch'] if c['id'] == cid), 'm')
+        if cid in lesson_ids:
+            plans[cid] = sessions.lesson_plan(cid, obj)
+        elif kind == 'm' or cid in ('appE', 'next'):
+            plans[cid] = sessions.apply(cid, obj, pf)
+            open(os.path.join(CH, cid + '.json'), 'w', encoding='utf-8', newline='\n').write(dumps(obj))
+    json.dump(plans, open(os.path.join(C, 'plans.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     bad = arrange.check_fixes()
     if bad:
         print('\n'.join('  FAIL ' + e for e in bad)); return 1
@@ -298,6 +353,15 @@ def main():
         c = D['ch'][place[cid]]; c['secs'].insert(0, [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])
         for bx in re.finditer(r'<div class="box (?:thm|def|ex)" id="([^"]+)"><div class="label">(\w+ [\w.]+)(?: <span class="bname">\((.*?)\)</span>)?</div>', html, re.S):
             search.append([TAGS[bx.group(2).split(' ')[0]] if bx.group(2).split(' ')[0] in TAGS else 'D', place[cid], bx.group(1), bx.group(2), re.sub(r'<[^>]+>|[\u27e6\u27e7]', '', bx.group(3) or ''), ''])
+    for cid, secs_ in added.items():
+        c = D['ch'][place[cid]]
+        for sid, title, html, nxt in secs_:
+            ix = [k for k, x in enumerate(c['secs']) if x[0] == nxt]
+            c['secs'].insert(ix[0] if ix else len(c['secs']), [sid, title]); search.append(['S', place[cid], sid, c['l'], title, ''])
+            c['np'] = (c.get('np') or 0) + html.count('class="box exer"')
+            for bx in re.finditer(r'<div class="box (?:thm|def|ex|exer)" id="([^"]+)"><div class="label">(\w+ [\w.]+)(?: <span class="stars"[^>]*>[^<]*</span>)?(?: <span class="bname">\((.*?)\)</span>)?</div>', html, re.S):
+                if bx.group(2).split(' ')[0] in TAGS:
+                    search.append([TAGS[bx.group(2).split(' ')[0]], place[cid], bx.group(1), bx.group(2), re.sub(r'<[^>]+>|[\u27e6\u27e7]', '', bx.group(3) or ''), ''])
     for cid, (gone, last) in folded.items():
         c = D['ch'][place[cid]]
         c['secs'] = [[x[0], fold.TITLES.get(x[0], x[1])] for x in c['secs'] if x[0] not in gone] + ([list(last)] if last else [])
@@ -335,7 +399,19 @@ def main():
     app = build_chapter(arrange.spine(D, order))
     open(os.path.join(CH, 'appF.json'), 'w', encoding='utf-8', newline='\n').write(dumps(app))
     D['ch'].append({'id': 'appF', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix F', 't': 'Every Definition and Result, in Logical Order', 's': 'Definitions and results', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
-    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 1, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', '']]
+    # Appendix G, the study calendars. The introduction names the times of one route
+    chapters = dict((c['id'], ''.join(to_text(b['c']) for b in json.load(open(os.path.join(CH, c['id'] + '.json'), encoding='utf-8'))['blocks'])) for c in D['ch'])
+    load = os.path.join(C, 'reports', 'workload-parts.json'); load = json.load(open(load, encoding='utf-8')) if os.path.exists(load) else None
+    src, cal, wk = studycal.page(D, order, plans, chapters, load)
+    app = build_chapter(src)
+    open(os.path.join(CH, 'appG.json'), 'w', encoding='utf-8', newline='\n').write(dumps(app))
+    open(os.path.join(ROOT, 'cal.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(cal, ensure_ascii=False, separators=(',', ':')))
+    x = next(v for k, v in wk.items() if k.startswith('A minimal core'))
+    t = open(os.path.join(CH, 'intro.json'), encoding='utf-8').read(); assert t.count('{{mincore}}') == 1
+    open(os.path.join(CH, 'intro.json'), 'w', encoding='utf-8', newline='\n').write(t.replace('{{mincore}}', '%d sessions: %d weeks at 5 hours, %d weeks at 10 hours' % (x['n'], x['w'][5], x['w'][10])))
+    D['ch'].append({'id': 'appG', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix G', 't': 'Study Calendars for 3, 5 and 10 Hours a Week', 's': 'Study calendars', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
+    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 2, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', ''], ['M', len(D['ch']) - 1, 'appG', 'Appendix G', 'Study Calendars for 3, 5 and 10 Hours a Week', '']]
+    s2 += [['S', len(D['ch']) - 1, b['i'], 'Appendix G', b['t'], ''] for b in app['blocks'] if 'i' in b]
     page = arrange.arrange(page, D, [s1, s2])
     m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
     page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]

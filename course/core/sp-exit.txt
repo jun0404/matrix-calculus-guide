@@ -1,0 +1,220 @@
+# sp-exit S8
+label: Module S8
+title: Boundaries and Exit Times: When a Diffusion Leaves, Stops or Is Reflected
+short: Boundaries and exit times
+src: New module of the stochastic sequence (S8), built from definitions.
+Module 67 describes diffusions on the whole space. Many questions are about a boundary: when does the process leave a region, through which side, how much of the density is still inside, and what happens at a point where the noise vanishes? This module answers them with one tool, a function $u$ for which $u(X_t)$ or $u(X_t)+t$ is a martingale until the exit.
+:goal
+- Compute a mean exit time or an exit probability from a boundary value problem, and prove that the answer is right.
+- Use the scale function to decide which side is reached first and how long an escape from a well takes.
+- Choose the boundary condition for an absorbed and for a reflected process, in the backward and in the forward equation.
+- Decide whether a square-root diffusion reaches 0, and say why the usual existence theorem does not apply to it.
+:note What you need and how the module is built
+**From earlier modules.** Itô's formula and existence of solutions ([[sp-ito-itomulti]], [[sp-ito-exist]]), the generator and the Kolmogorov equations ([[sp-anal-gen]], [[sp-anal-kolm]]), stopping times and optional stopping ([[sp-proc-stop]], [[sp-proc-ost]]).
+
+**Notation.** $dX=a(X)\,dt+\sigma(X)\,dW$ with a Brownian motion $W$ and Lipschitz coefficients unless something else is said. $\mathcal L$ is the generator, $P_x$ and $\E_x$ refer to the start $X_0=x$. $D$ is a bounded open set, $\partial D$ its boundary, and $\tau=\inf\{t:X_t\notin D\}$ is the **exit time**.
+=== s1 | How long does it stay inside?
+:thm ver | Two boundary value problems
+Let $u$ be twice continuously differentiable on an open set that contains $D$ and its boundary.
+
+(a) If $\mathcal Lu=-1$ in $D$ and $u=0$ on $\partial D$, then $\E_x\tau=u(x)$ for $x\in D$. In particular $\tau$ is finite almost surely.
+
+(b) If $\E_x\tau\lt\infty$, $\mathcal Lu=0$ in $D$ and $u=g$ on $\partial D$, then $\E_xg(X_\tau)=u(x)$.
+:proof
+Until $\tau$ the process stays in a bounded set, where $\nabla u$ and $\sigma$ are bounded. So by Itô's formula, stopped at $\tau$, the stochastic integral is a martingale with mean 0, and
+$$\E_xu(X_{t\wedge\tau})=u(x)+\E_x\int_0^{t\wedge\tau}\mathcal Lu(X_s)\,ds .$$
+(a) The integral is $-(t\wedge\tau)$, so $\E_x(t\wedge\tau)=u(x)-\E_xu(X_{t\wedge\tau})\le2\max|u|$ for every $t$. By monotone convergence $\E_x\tau\lt\infty$, so $\tau$ is finite. For $t\to\infty$, $u(X_{t\wedge\tau})\to u(X_\tau)=0$, and dominated convergence gives $\E_x\tau=u(x)$.
+
+(b) The integral is 0. Let $t\to\infty$ and use dominated convergence again.
+:text
+The theorem is a check, not a method to find $u$. In one dimension the equations are ordinary differential equations and can be solved.
+:ex ball | An interval and a ball
+For Brownian motion $\mathcal Lu=\tfrac12\Delta u$.
+
+- On $(\alpha,\beta)$: $u(x)=(x-\alpha)(\beta-x)$ has $u''=-2$ and vanishes at the ends. So $\E_x\tau=(x-\alpha)(\beta-x)$, the continuous version of [[sp-mart-ruin]].
+- On the ball $\norm x\lt R$ in $\R^d$: $u(x)=\tfrac{R^2-\norm x^2}d$ has $\Delta u=-2$. So $\E_x\tau=\tfrac{R^2-\norm x^2}d$.
+
+From the center of the unit ball it takes $1$ in dimension 1 and $0.001$ in dimension 1000. In high dimensions the squared distance grows by $d$ per unit of time, and the walker is outside almost at once.
+:prop drift | A constant drift
+For $dX=\mu\,dt+\sigma\,dW$ with $\mu\ne0$ on $(\alpha,\beta)$ let $p(x)$ be the probability of leaving at $\beta$. Then $\E_x\tau=\dfrac{\alpha+(\beta-\alpha)p(x)-x}\mu$.
+:proof
+The equation $\mu u'+\tfrac12\sigma^2u''=-1$ with zero boundary values has a solution, so $\E_x\tau\lt\infty$. The function $v(x)=x$ satisfies $\mathcal Lv=\mu$, so $\E_xX_{t\wedge\tau}=x+\mu\,\E_x(t\wedge\tau)$. Let $t\to\infty$: $\E_xX_\tau=x+\mu\E_x\tau$, and $\E_xX_\tau=\alpha+(\beta-\alpha)p(x)$.
+:check Brownian motion starts in the middle of $(0,1)$. How long does it stay inside on average? What happens to the answer if the noise is doubled, $dX=2\,dW$?
+:answer $\tfrac14$. With $\sigma=2$ time runs $\sigma^2=4$ times faster, so $\tfrac1{16}$.
+:memo
+- **Mean exit time.** $\mathcal Lu=-1$ inside, $u=0$ on the boundary.
+- **Exit law.** $\mathcal Lu=0$ inside, $u=g$ on the boundary, $\E_xg(X_\tau)=u(x)$.
+- **Brownian motion.** $(x-\alpha)(\beta-x)$ on an interval, $(R^2-\norm x^2)/d$ on a ball.
+=== s2 | Which side first, and escape from a well
+From now on the dimension is 1, and $\sigma(x)\gt0$ on an open interval $I$.
+:def scale | Scale function
+For fixed $c\in I$ the **scale function** is $s(x)=\displaystyle\int_c^x\exp\Big(-\int_c^y\frac{2a(z)}{\sigma(z)^2}\,dz\Big)dy$. It is strictly increasing and satisfies $\mathcal Ls=as'+\tfrac12\sigma^2s''=0$.
+:prop side | Which side first
+For $\alpha\lt x\lt\beta$ in $I$ let $\tau$ be the exit time from $(\alpha,\beta)$. Then $\E_x\tau\lt\infty$ and
+$$P_x(X_\tau=\beta)=\frac{s(x)-s(\alpha)}{s(\beta)-s(\alpha)} .$$
+:proof
+On $[\alpha,\beta]$ the coefficients are continuous and $\sigma^2$ is bounded below, so the linear equation $\mathcal Lu=-1$, $u(\alpha)=u(\beta)=0$ has a solution: a particular solution plus a multiple of $s$ and a constant. By [[.ver]](a) $\E_x\tau\lt\infty$. The function $u=\frac{s-s(\alpha)}{s(\beta)-s(\alpha)}$ satisfies $\mathcal Lu=0$ with the boundary values 0 and 1. Apply [[.ver]](b).
+:ex driftside | Drift against distance
+For $dX=\mu\,dt+dW$ from 0 on $(-\alpha,\beta)$, $s'(y)=e^{-2\mu y}$, and the probability of leaving on the right is $\frac{1-e^{-2\mu\alpha}}{1-e^{-2\mu(\alpha+\beta)}}$. This is the formula for the biased walk with $e^{-2\mu}$ in the role of $q/p$. For $\mu=1$ and $\alpha=\beta=1$ it is $0.881$.
+:text
+**A particle in a landscape.** Let $dX=-U'(X)\,dt+\sqrt{2\eps}\,dW$ with a smooth potential $U$. Without noise the particle rolls into a valley and stays. With small noise it leaves after a very long time.
+:thm well | Mean time to climb out
+Let $U(z)\to\infty$ as $z\to-\infty$ so fast that $m(y)=\int_{-\infty}^ye^{-U(z)/\eps}dz\lt\infty$. Let $x\lt\beta$ and let $\tau$ be the first time at $\beta$. Then
+$$\E_x\tau=u(x)=\frac1\eps\int_x^\beta e^{U(y)/\eps}\,m(y)\,dy .$$
+Let $H=\max\{U(y)-U(z):\ x\le y\le\beta,\ z\le y\}$ be the highest climb. If the integral is finite for $\eps=1$, then $\eps\log\E_x\tau\to H$ for $\eps\to0$.
+:proof
+**The formula.** $u'(y)=-\tfrac1\eps e^{U/\eps}m$, and $\eps u''=U'u'-1$, so $\mathcal Lu=-U'u'+\eps u''=-1$ and $u(\beta)=0$. Let $\tau_n$ be the exit time from $(-n,\beta)$. As in the proof of [[.ver]], $\E_x\tau_n=u(x)-u(-n)P_x(X_{\tau_n}=-n)$. By [[.side]] with $s'=e^{U/\eps}$,
+$$u(-n)\,P_x(X_{\tau_n}=-n)=\big(s(\beta)-s(x)\big)\cdot\frac{\tfrac1\eps\int_{-n}^\beta e^{U/\eps}m\,dy}{\int_{-n}^\beta e^{U/\eps}dy} .$$
+The quotient is an average of $m/\eps$ with the weight $e^{U/\eps}$. The total weight grows to infinity with $n$, and all new weight lies far to the left, where $m\to0$. So the quotient goes to 0, and $\E_x\tau_n\to u(x)$. The probability of reaching $-n$ before $\beta$ also goes to 0, so almost surely $\tau_n=\tau$ for large $n$. The times $\tau_n$ increase, and monotone convergence gives the claim.
+
+**The exponent.** For $\eps\le1$ and $z\le y$, $x\le y\le\beta$: $\tfrac1\eps(U(y)-U(z))\le(\tfrac1\eps-1)H+U(y)-U(z)$. So $\E_x\tau\le\tfrac1\eps e^{(1/\eps-1)H}C$, where $C$ is the double integral for $\eps=1$. For a lower bound let the maximum $H$ be attained at $(y_0,z_0)$. For $\eta\gt0$ there is a set of positive area $A_\eta$ on which $U(y)-U(z)\ge H-\eta$, so $\E_x\tau\ge\tfrac1\eps A_\eta e^{(H-\eta)/\eps}$. Take $\eps\log$ of both bounds, let $\eps\to0$ and then $\eta\to0$.
+:text
+**In words.** Only the *height* of the barrier enters the exponent, not its width. If $U$ has a minimum at $z_0$ and a maximum at $y_0$ with nonzero second derivatives, Laplace's method also gives the factor (formula of Eyring and Kramers, quoted here without the details): $\E_x\tau\approx\dfrac{2\pi}{\sqrt{U''(z_0)\,|U''(y_0)|}}\,e^{H/\eps}$.
+:ex double | A double well
+$U(x)=\tfrac14(x^2-1)^2$ has the minima $\pm1$ and the barrier at 0 with $H=\tfrac14$, $U''(\pm1)=2$ and $U''(0)=-1$. The mean time from $-1$ to $1$, by numerical integration of the theorem and by the short formula:
+
+- $\eps=0.1$: $66.3$ and $54.1$
+- $\eps=0.05$: $730$ and $659$
+- $\eps=0.025$: $102000$ and $97900$.
+
+Halving the noise from $0.05$ to $0.025$ makes the escape 140 times slower.
+:check The noise level is $\eps=0.05$ and the barrier has the height $0.25$. You raise the barrier to $0.30$. By which factor does the escape time grow, roughly?
+:answer $e^{0.05/0.05}=e\approx2.7$, apart from the change of the second derivatives.
+:memo
+- **Scale function.** $s'=\exp(-\int2a/\sigma^2)$, and $P_x(\text{right first})=\frac{s(x)-s(\alpha)}{s(\beta)-s(\alpha)}$.
+- **Escape.** Mean time $\approx$ factor times $e^{H/\eps}$ with the barrier height $H$.
+=== s3 | Absorbed or reflected: the density with a boundary
+A particle that is absorbed at the boundary is removed. A reflected particle is pushed back. Both processes follow the same equation inside. The difference is a boundary condition.
+:thm image | Brownian motion on a half-line
+Let $\varphi_t$ be the density of $N(0,t)$ and $x\gt0$.
+
+(a) *Absorbed.* Let $\tau$ be the first time at 0. For $y\gt0$ the density of $x+W_t$ on the event $\tau\gt t$ is $\varphi_t(y-x)-\varphi_t(y+x)$. So $P_x(\tau\gt t)=2\Phi\big(\tfrac x{\sqrt t}\big)-1$.
+
+(b) *Reflected.* The density of $|x+W_t|$ is $\varphi_t(y-x)+\varphi_t(y+x)$.
+:proof
+(a) Let $g$ be bounded and continuous on $[0,\infty)$ with $g(0)=0$, and let $\tilde g$ be its odd extension. For $r\lt t$ let $u(r,z)=\E\tilde g(z+W_{t-r})$. This function is bounded, it solves $\partial_ru+\tfrac12\partial_{zz}u=0$, and $u(r,0)=0$ because $\tilde g$ is odd. By Itô's formula $u(r,x+W_r)$ is a martingale until $\tau$, so
+$$u(0,x)=\E\,u(t\wedge\tau,\,x+W_{t\wedge\tau})=\E\big[g(x+W_t)\mathbf 1\{\tau\gt t\}\big] .$$
+The left side is $\int_{\R}\tilde g(y)\varphi_t(y-x)dy=\int_0^\infty g(y)\big(\varphi_t(y-x)-\varphi_t(y+x)\big)dy$. Such $g$ approximate all indicator functions of intervals in $(0,\infty)$. For the last claim integrate over $y\gt0$.
+
+(b) $|x+W_t|=y$ for $x+W_t=y$ and for $x+W_t=-y$. Add the two densities.
+:text
+Picture for (a): put a second source with negative sign at $-x$. By symmetry the two densities cancel at 0. At $y=0$ the absorbed density is 0, and the reflected density has the derivative 0. That is general:
+:prop green | Which conditions belong together
+Let $\mathcal L u=au'+\tfrac12\sigma^2u''$ on $(\alpha,\beta)$, $\mathcal L^*p=-(ap)'+\tfrac12(\sigma^2p)''$, and let $J=ap-\tfrac12(\sigma^2p)'$ be the **flux** of the density. Then
+$$\int_\alpha^\beta\big(p\,\mathcal Lu-u\,\mathcal L^*p\big)dx=\Big[u\,J+\tfrac12\sigma^2p\,u'\Big]_\alpha^\beta .$$
+The boundary terms vanish for the pair $u=0$, $p=0$ (absorbing) and for the pair $u'=0$, $J=0$ (reflecting). If $\partial_tp=\mathcal L^*p$, then $\frac d{dt}\int_\alpha^\beta p\,dx=J(\alpha)-J(\beta)$.
+:proof
+Integrate by parts: $\int apu'=[apu]-\int u(ap)'$ and $\int\tfrac12\sigma^2pu''=[\tfrac12\sigma^2pu'-\tfrac12(\sigma^2p)'u]+\int\tfrac12u(\sigma^2p)''$. Add both lines. For the last claim, $\mathcal L^*p=-J'$.
+:text
+So with reflecting ends the total mass is constant. With absorbing ends it decreases by the flux out of the interval. How fast?
+:thm interval | Survival in an interval
+Let $\tau$ be the exit time of Brownian motion from $(0,L)$. Then for $t\gt0$
+$$P_x(\tau\gt t)=\sum_{k=1,3,5,\dots}\frac4{\pi k}\,\sin\frac{k\pi x}L\;e^{-k^2\pi^2t/(2L^2)} .$$
+:proof
+Let $e_k(x)=\sin\tfrac{k\pi x}L$ and $\lambda_k=\tfrac{k^2\pi^2}{2L^2}$. By Itô's formula $e^{\lambda_kt}e_k(X_t)$ is a bounded martingale on $[0,t]$ until $\tau$, and $e_k=0$ at both ends. So $\E_x[e_k(X_t)\mathbf 1\{\tau\gt t\}]=e^{-\lambda_kt}e_k(x)$. For $g\in L^2(0,L)$ the map $g\mapsto\E_x[g(X_t)\mathbf 1\{\tau\gt t\}]$ is linear, and it is bounded by $\norm g_{L^2}\norm{\varphi_t}_{L^2}$ by Cauchy-Schwarz. So one may insert the sine series of $g$, which converges in $L^2$ ([[sp-spde-o-sine]], proved there without this module). For $g=1$ the coefficients are $\tfrac2L\int_0^Le_k\,dx=\tfrac{2(1-(-1)^k)}{\pi k}$.
+:ex surv | Two time scales
+$L=1$, $x=\tfrac12$. At $t=0.1$ the sum is $0.772$ and its first term $0.777$. At $t=0.5$ both are $0.108$. After a short time only the slowest mode is left, and the survival probability falls by the factor $e^{-\pi^2/2}\approx0.0072$ per unit of time.
+:check Brownian motion on $(0,1)$ is reflected at both ends. What is the limit of its density, and how fast is it approached?
+:answer The uniform density. The modes are now $\cos(k\pi x)$ with derivative 0 at the ends. The mode $k=0$ stays, and the next one decays like $e^{-\pi^2t/2}$.
+:memo
+- **Absorbing.** $u=0$ and $p=0$ at the boundary. Mass is lost.
+- **Reflecting.** $u'=0$ and flux $J=ap-\tfrac12(\sigma^2p)'=0$. Mass is constant.
+- **Images.** Half-line: $\varphi_t(y-x)\mp\varphi_t(y+x)$.
+=== s4 | A square-root diffusion and the boundary at zero
+The equation $dX=\kappa(\theta-X)\,dt+\sigma\sqrt X\,dW$ with $\kappa,\theta,\sigma\gt0$ and $X_0=x\gt0$ describes interest rates, volatilities and population sizes. The theorem on existence and uniqueness [[sp-ito-exist]] does not apply. The function $\sqrt x$ is not Lipschitz near 0, since its slope is unbounded there, and for negative $x$ it is not defined. So one has to find out first whether the process reaches 0.
+:thm feller | Does it reach zero?
+Let $\nu=\dfrac{2\kappa\theta}{\sigma^2}$. There is exactly one solution up to the first time $T_0$ at which $X$ reaches 0.
+
+(a) If $\nu\ge1$, then $T_0=\infty$ almost surely. The solution exists and is positive for all times.
+
+(b) If $\nu\lt1$, then $T_0\lt\infty$ almost surely.
+:proof
+**Up to the boundary.** On $[\tfrac1n,n]$ both coefficients are Lipschitz. Change them outside this interval into bounded Lipschitz functions. By [[sp-ito-exist]] the changed equation has exactly one solution $X^{(n)}$. Let $T_n$ be its exit time from $(\tfrac1n,n)$. Two of these solutions agree until the smaller exit time, by the uniqueness of the stopped equation. So $X=X^{(n)}$ on $[0,T_n]$ defines one process up to $T=\lim T_n$, and every solution agrees with it.
+
+**No escape to infinity.** Until $T_n$ the drift is at most $\kappa\theta$, so $\E X_{t\wedge T_n}\le x+\kappa\theta t$. Hence $P(T_n\le t,\ X_{T_n}=n)\le\tfrac{x+\kappa\theta t}n\to0$.
+
+**The scale function.** Here $\tfrac{2a(z)}{\sigma(z)^2}=\tfrac{2\kappa(\theta-z)}{\sigma^2z}=\tfrac\nu z-\tfrac{2\kappa}{\sigma^2}$, so with $c=1$
+$$s'(y)=y^{-\nu}\,e^{2\kappa(y-1)/\sigma^2} .$$
+(a) For $\nu\ge1$, $s(y)\to-\infty$ for $y\to0$. By [[.side]] the probability of reaching $\tfrac1n$ before $\beta$ is $\tfrac{s(\beta)-s(x)}{s(\beta)-s(1/n)}\to0$. So for every fixed $\beta$ the event "all levels $\tfrac1n$ are reached before $\beta$" has probability 0. If $T\le t$, then either all levels $n$ are reached before $t$, which has probability 0 by the previous step, or the path stays below some integer $\beta$ and reaches all levels $\tfrac1n$, which also has probability 0. So $T=\infty$.
+
+(b) For $\nu\lt1$ the limit $s(0)$ is finite. The probability that all levels $\tfrac1n$ are reached before $\beta$ is $\tfrac{s(\beta)-s(x)}{s(\beta)-s(0)}$. For $\beta\to\infty$ we have $s(\beta)\to\infty$, and the probability tends to 1. The time is finite: the equation $\mathcal Lu=-1$ means $(u'/s')'=-\tfrac2{\sigma^2y\,s'}$. Both $s'$ and $\tfrac2{\sigma^2ys'}$, which is of the size $y^{\nu-1}$, are integrable at 0. So there is a solution that is bounded on $(0,\beta)$, and by the proof of [[.ver]] all mean exit times from $(\tfrac1n,\beta)$ are at most $2\sup|u|$.
+:text
+After $T_0$ the process can continue when $\nu\lt1$: at 0 the noise vanishes and the drift $\kappa\theta\gt0$ pushes it back. That a solution exists for all times is a theorem of Yamada and Watanabe (1971), which we quote. Its uniqueness can be proved here, and the proof shows what replaces the Lipschitz condition:
+:thm yw | Uniqueness with a square root
+Let $|a(x)-a(y)|\le K|x-y|$ and $|b(x)-b(y)|^2\le C|x-y|$. Two solutions $X,Y$ of $dX=a(X)\,dt+b(X)\,dW$ with the same start, the same $W$ and $\E\int_0^T(b(X)^2+b(Y)^2)dt\lt\infty$ agree almost surely.
+:proof
+Let $a_0=1$ and $a_n=a_{n-1}e^{-Cn}$, so that $\int_{a_n}^{a_{n-1}}\tfrac{du}{Cu}=n$. Choose a continuous $\psi_n\ge0$ that vanishes outside $(a_n,a_{n-1})$ with $\psi_n(u)\le\tfrac2{nCu}$ and $\int\psi_n=1$. Let $\varphi_n(x)=\int_0^{|x|}\int_0^y\psi_n(u)\,du\,dy$. This is twice continuously differentiable, $|\varphi_n'|\le1$, $\varphi_n''(x)=\psi_n(|x|)$, and $\varphi_n(x)\to|x|$.
+
+Let $D=X-Y$. By Itô's formula the stochastic integral has mean 0, and
+$$\E\varphi_n(D_t)=\E\int_0^t\varphi_n'(D)\big(a(X)-a(Y)\big)ds+\tfrac12\E\int_0^t\psi_n(|D|)\big(b(X)-b(Y)\big)^2ds\le K\int_0^t\E|D_s|\,ds+\frac tn .$$
+In the last term $\psi_n(|D|)\cdot C|D|\le\tfrac2n$. Let $n\to\infty$: $\E|D_t|\le K\int_0^t\E|D_s|ds$, and Grönwall's inequality gives $\E|D_t|=0$. The paths are continuous, so they agree for all $t$.
+:prop gamma | Mean and stationary density
+For $\nu\ge1$, $\E X_t=\theta+(x-\theta)e^{-\kappa t}$. The density $p(y)\propto y^{\nu-1}e^{-2\kappa y/\sigma^2}$ on $(0,\infty)$ has the flux $J=0$, so it is stationary for the forward equation. It is a Gamma density with mean $\theta$ and variance $\tfrac{\sigma^2\theta}{2\kappa}$.
+:proof
+By the bound on $\E X_{t\wedge T_n}$ and Fatou's lemma $\E X_t\le x+\kappa\theta t$. So $\E\int_0^tX_s\,ds\lt\infty$, the stochastic integral is a martingale, and $m(t)=\E X_t$ satisfies $m'=\kappa(\theta-m)$. Next, $(\sigma^2yp)'=\sigma^2\big(\nu-\tfrac{2\kappa}{\sigma^2}y\big)p=2\kappa(\theta-y)p$, so $J=\kappa(\theta-y)p-\tfrac12\cdot2\kappa(\theta-y)p=0$. The Gamma density with the shape $\nu$ and the rate $r=\tfrac{2\kappa}{\sigma^2}$ has the mean $\tfrac\nu r=\theta$ and the variance $\tfrac\nu{r^2}=\tfrac{\theta\sigma^2}{2\kappa}$.
+:text
+**On a computer.** The exact solution stays nonnegative, the Euler-Maruyama scheme does not. From $x=0.01$ with $\kappa=1$, $\theta=0.04$, $\sigma=0.5$ and $h=0.01$ the next value is normal with mean $0.0103$ and standard deviation $0.5\cdot0.1\cdot0.1=0.005$. It is negative with probability $0.02$, and then the square root stops the program. A common repair uses $\sqrt{\max(x,0)}$ in the noise. It changes the scheme near 0, and the error must be checked there.
+:check $\kappa=2$, $\theta=0.05$. For which $\sigma$ does the process never reach 0?
+:answer $\nu=\tfrac{0.2}{\sigma^2}\ge1$, so $\sigma\le\sqrt{0.2}\approx0.447$.
+:memo
+- **Condition of Feller.** $2\kappa\theta\ge\sigma^2$: the square-root diffusion never reaches 0.
+- **Tool.** $s(0)=-\infty$ means that 0 is not reached.
+- **Uniqueness.** $|b(x)-b(y)|^2\le C|x-y|$ is enough in dimension 1.
+=== practice | Practice problems
+:problem p1 | Absorbed on one side, reflected on the other | 1
+Brownian motion lives on $[0,L]$, is reflected at 0 and stopped at $L$. (a) Which boundary value problem does the mean time $u(x)=\E_x\tau$ solve? (b) Solve it. (c) Explain the result with a symmetric interval.
+:hint At a reflecting end $u'=0$.
+:sol
+(a) $\tfrac12u''=-1$, $u'(0)=0$, $u(L)=0$. (b) $u(x)=L^2-x^2$. (c) $|W|$ reaches $L$ exactly when $W$ leaves $(-L,L)$, and [[.ball]] gives $(x+L)(L-x)$.
+:problem p2 | A sure return with an infinite mean | 1
+Brownian motion starts at $x=1$, and $\tau$ is the first time at 0. (a) Show $P(\tau\lt\infty)=1$. (b) Compute $P(\tau\gt100)$. (c) Show $\E\tau=\infty$.
+:hint $2\Phi(z)-1\approx\sqrt{2/\pi}\,z$ for small $z$.
+:sol
+(a) $P(\tau\gt t)=2\Phi(1/\sqrt t)-1\to0$. (b) $2\Phi(0.1)-1=0.080$. (c) For large $t$, $P(\tau\gt t)\approx\sqrt{\tfrac2{\pi t}}$, and $\E\tau=\int_0^\infty P(\tau\gt t)\,dt$ diverges.
+:problem p3 | Will a random search find a small ball? | 2
+Brownian motion in $\R^d$, $d\ge3$, starts at the distance $r$ from 0. (a) Show that $\norm x^{2-d}$ has the Laplacian 0 away from 0. (b) Find the probability of reaching the ball of radius $\rho\lt r$ before the sphere of radius $R\gt r$. (c) Let $R\to\infty$. Evaluate for $\rho=\tfrac r2$ and $d=3,10,100$. (d) What does this say about pure random search in high dimensions?
+:hint For $f(x)=\phi(\norm x)$: $\Delta f=\phi''+\tfrac{d-1}{\norm x}\phi'$.
+:sol
+(a) $\phi=r^{2-d}$: $\phi''=(2-d)(1-d)r^{-d}$ and $\tfrac{d-1}r\phi'=(d-1)(2-d)r^{-d}$. The sum is 0.
+
+(b) The function $\frac{\norm x^{2-d}-R^{2-d}}{\rho^{2-d}-R^{2-d}}$ is 1 on the small sphere and 0 on the large one. By [[.ver]](b), with $\E\tau\lt\infty$ from the ball of radius $R$, it is the probability: $\frac{r^{2-d}-R^{2-d}}{\rho^{2-d}-R^{2-d}}$.
+
+(c) $(\rho/r)^{d-2}$: $\tfrac12$ for $d=3$, $2^{-8}=0.0039$ for $d=10$, $2^{-98}\approx3\cdot10^{-30}$ for $d=100$.
+
+(d) A search without a gradient practically never comes twice as close to the target as its start. The process escapes to infinity.
+:problem p4 | The Laplace transform of a hitting time | 2
+$W$ is Brownian motion, $\tau$ the first time at $b\gt0$, $\lambda\gt0$. (a) Show with the martingale $e^{\theta W_t-\theta^2t/2}$ that $\E e^{-\lambda\tau}=e^{-\sqrt{2\lambda}\,b}$. (b) Solve $\tfrac12u''=\lambda u$ with $u(b)=1$ and $u$ bounded on $(-\infty,b)$, and compare. (c) Use (a) to show again that $\tau\lt\infty$ almost surely and $\E\tau=\infty$.
+:sol
+(a) With $\theta=\sqrt{2\lambda}$ the stopped martingale lies between 0 and $e^{\theta b}$. For $t\to\infty$ it converges to $e^{\theta b-\lambda\tau}$ on $\{\tau\lt\infty\}$ and to 0 on $\{\tau=\infty\}$. By dominated convergence $1=e^{\theta b}\E[e^{-\lambda\tau}]$ with $e^{-\infty}=0$.
+
+(b) $u(x)=e^{-\sqrt{2\lambda}(b-x)}$, and $u(0)$ is the value in (a). It is a Feynman-Kac formula with the constant $V=\lambda$.
+
+(c) For $\lambda\to0$, $\E e^{-\lambda\tau}\to P(\tau\lt\infty)=1$. The mean is minus the derivative at $\lambda=0$, and $\sqrt{2\lambda}$ has an infinite slope there.
+:problem p5 | Did the path cross between two grid points? | 2
+A simulated Brownian path has the values $x$ and $y$, both below $b$, at two neighboring grid times with the distance $h$. (a) Show that the path between them reaches $b$ with probability $e^{-2(b-x)(b-y)/h}$. (b) Evaluate for $h=0.01$ and $x=y=b-0.05$. (c) What goes wrong if one checks the barrier only at the grid points, and how does (a) repair it?
+:hint By reflection the density of paths from $x$ to $y$ that touch $b$ equals the density of paths from $x$ to $2b-y$.
+:sol
+(a) By the image formula, shifted and reflected, the density of $W_h=y$ without touching $b$ is $\varphi_h(y-x)-\varphi_h(2b-y-x)$. The conditional probability of touching is $\tfrac{\varphi_h(2b-x-y)}{\varphi_h(y-x)}=\exp\big(-\tfrac{(2b-x-y)^2-(y-x)^2}{2h}\big)$, and $(2b-x-y)^2-(y-x)^2=4(b-x)(b-y)$.
+
+(b) $e^{-2\cdot0.0025/0.01}=e^{-0.5}=0.607$.
+
+(c) Crossings between grid points are missed, so the hitting time is overestimated. The size of this error is of order $\sqrt h$, not $h$. Repair: in each step draw a uniform number and declare a crossing if it is below the probability in (a). For Brownian motion this makes the crossing probability exact for every $h$.
+:problem p6 | Two valleys with the same depth | 2
+A particle with $dX=-U'(X)dt+\sqrt{2\eps}\,dW$ starts between two barriers in a valley. The left barrier has the height $0.3$ and the right one the height $0.2$. (a) Which quantity decides through which side it leaves? (b) Estimate the ratio of the two exit probabilities for $\eps=0.02$, up to factors that do not depend exponentially on $\eps$. (c) A popular explanation says that stochastic gradient descent prefers flat minima. Which part of such a statement is supported by [[.well]], and which is not?
+:sol
+(a) The scale function $s'=e^{U/\eps}$: the exit probability on the right is $\tfrac{s(x)-s(\alpha)}{s(\beta)-s(\alpha)}$, and both integrals are dominated by the tops of the barriers.
+
+(b) $e^{0.3/0.02}:e^{0.2/0.02}=e^5\approx150$ in favor of the lower barrier.
+
+(c) The theorem says that with constant isotropic noise the exponent depends only on the height of the barrier. The curvature enters through the factor: a flat valley, with small $U''$, is left more slowly, but only by a power of the curvature. Statements with curvature in the exponent need noise that depends on the position, as the gradient noise of real training does. They are not a consequence of this theorem.
+:problem p7 | A squared Gaussian process | 3
+Let $Y^1,\dots,Y^d$ be independent with $dY^i=-\tfrac\kappa2Y^i\,dt+\tfrac\sigma2\,dW^i$, and $X=\sum_i(Y^i)^2$. (a) Show $dX=\kappa(\theta-X)\,dt+\sigma\sqrt X\,d\beta$ with $\theta=\tfrac{d\sigma^2}{4\kappa}$ and $d\beta=\tfrac1{\sqrt X}\sum_iY^idW^i$. (b) Express $\nu$ by $d$. For which $d$ does [[.feller]] say that $X$ never reaches 0? (c) Compare with what is known about Brownian motion in the plane and in three dimensions. (d) Why is this a quick way to draw exact samples of $X_t$?
+:hint $\beta$ is a continuous martingale with quadratic variation $t$. By Lévy's characterization it is a Brownian motion.
+:sol
+(a) By Itô's formula $dX=\sum_i\big(2Y^idY^i+\tfrac{\sigma^2}4dt\big)=\big(-\kappa X+\tfrac{d\sigma^2}4\big)dt+\sigma\sum_iY^idW^i$. The last sum has the quadratic variation $\sigma^2X\,dt$, so it is $\sigma\sqrt X\,d\beta$ with a Brownian motion $\beta$ (as long as $X\gt0$).
+
+(b) $\nu=\tfrac{2\kappa\theta}{\sigma^2}=\tfrac d2$. So $X$ never reaches 0 for $d\ge2$, and it does for $d=1$.
+
+(c) A Brownian motion in the plane does not hit a given point, and one in dimension 1 does. The dimension 2 is exactly the boundary case $\nu=1$.
+
+(d) Each $Y^i_t$ is normal with known mean and variance. Draw $d$ normal numbers and add their squares. For other values of $\nu$ the law is a noncentral chi-square law with $2\nu$ degrees of freedom, which is not restricted to integers.

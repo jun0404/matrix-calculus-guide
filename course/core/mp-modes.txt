@@ -128,3 +128,11 @@ Let $V\subset L^2$ be a finite-dimensional subspace, spanned by $\varphi_1(X),\d
 :hint Choose an orthonormal basis for the inner product $\E[UV]$ and follow the coefficients.
 :sol
 By Gram-Schmidt with the inner product $\E[UV]$ (identify variables that are equal almost surely) $V$ has an orthonormal basis $e_1,\dots,e_m$. If $Y_n=\sum_ic_{ni}e_i\to Y$ in $L^2$, then $c_{ni}=\E[Y_ne_i]$ and $|c_{ni}-c_{li}|\le\norm{Y_n-Y_l}_2$, so each coefficient sequence is Cauchy and converges to some $c_i$. Then $Y_n\to\sum_ic_ie_i$, and limits in $L^2$ are unique almost surely, so $Y=\sum_ic_ie_i\in V$.
+:problem p7 | The same law and far apart | 1
+Let $X$ be standard normal and $X_n=-X$ for every $n$. (a) Does $X_n$ converge to $X$ in law? (b) Compute $P(|X_n-X|\gt1)$. Does $X_n\to X$ in probability? (c) What kind of information about $X_n$ and $X$ does convergence in law not use?
+:sol
+(a) Yes. $-X$ has the same law as $X$, so $\E f(X_n)=\E f(X)$ for every $f$.
+
+(b) $|X_n-X|=2|X|$, so the probability is $P(|X|\gt\tfrac12)\approx0.617$ for every $n$. It does not go to 0.
+
+(c) Their joint law. Convergence in law compares two histograms, and the variables need not even live on the same probability space. Convergence in probability compares the values for each outcome.

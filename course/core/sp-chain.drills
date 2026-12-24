@@ -1,0 +1,100 @@
+=== s1
+:drill d1 | One state to leave
+A chain stays in state 1 with probability $0.75$ and otherwise moves to state 2, the target. Find the mean time.
+:hint
+$k=1+0.75k$.
+:sol
+$4$.
+:drill d2 | A coin for two
+From state 1 the chain goes to $a$ with probability $0.2$, to $b$ with $0.3$ and stays with $0.5$. Find the probability of reaching $a$ before $b$.
+:hint
+$h=0.2+0.5h$.
+:sol
+$0.4$.
+:drill d3 | Fundamental matrix
+$Q=\begin{pmatrix}0&\tfrac12\\\tfrac12&0\end{pmatrix}$. Find $N$ and the mean times.
+:hint
+$\det(I-Q)=\tfrac34$.
+:sol
+$N=\begin{pmatrix}\tfrac43&\tfrac23\\\tfrac23&\tfrac43\end{pmatrix}$, and both times are $2$.
+:drill d4 | Use the visits
+In [[.learn]] each session in state 1 costs 3 euros and each session in state 2 costs 5 euros. Find the expected cost from state 1.
+:hint
+Visits times cost.
+:sol
+$2.8\cdot3+2\cdot5=18.4$.
+=== s2
+:drill d5 | Find the period
+Return times of a state are $6,10,15$ and their sums. What is the period?
+:hint
+No prime divides all three.
+:sol
+$1$.
+:drill d6 | Return time
+A finite irreducible chain has $\pi=(0.2,0.5,0.3)$. Find the mean return times.
+:hint
+[[.kac]].
+:sol
+$5,\ 2,\ \tfrac{10}3$.
+:drill d7 | A star
+A walk on a star with one center and 4 leaves. Find the period, $\pi$ of the center, and the mean return time to a leaf.
+:hint
+Degrees 4 and 1, sum 8.
+:sol
+Period $2$, $\pi=\tfrac12$ in the center, and $8$ for a leaf.
+:drill d8 | Averages of the powers
+$P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Compute $\tfrac14(I+P+P^2+P^3)$.
+:hint
+$P^2=I$.
+:sol
+All entries are $\tfrac12$.
+=== s3
+:drill d9 | Mean and variance
+$p_0=0.5$, $p_1=0.2$, $p_2=0.3$. Find $m$, $\sigma^2$ and $\E Z_3$.
+:hint
+$\E\xi^2=0.2+1.2$.
+:sol
+$m=0.8$, $\sigma^2=1.4-0.64=0.76$, $\E Z_3=0.512$.
+:drill d10 | Extinction
+$p_0=\tfrac14$, $p_2=\tfrac34$. Find $\eta$.
+:hint
+$3s^2-4s+1=0$.
+:sol
+$\tfrac13$.
+:drill d11 | Two generations
+For $p_0=p_2=\tfrac12$ find $P(Z_2=0)$.
+:hint
+$f(f(0))$.
+:sol
+$\tfrac12(1+\tfrac14)=\tfrac58$.
+:drill d12 | Several founders
+A population starts with 3 individuals and $\eta=0.4$. What is the probability of extinction?
+:hint
+Three independent families.
+:sol
+$0.064$.
+=== s4
+:drill d13 | First of two
+Rates 2 and 3 per hour. Find the mean waiting time for the first event and the probability that it comes from the first clock.
+:hint
+The rates add.
+:sol
+$12$ minutes, and $0.4$.
+:drill d14 | Counting
+Rate 4 per hour. Find the probability of no event within 30 minutes.
+:hint
+Mean 2.
+:sol
+$e^{-2}\approx0.135$.
+:drill d15 | The last of three
+Three independent exponential times with rate 1. Find the expected time until all three have ended.
+:hint
+First with rate 3, then 2, then 1.
+:sol
+$\tfrac13+\tfrac12+1=\tfrac{11}6$.
+:drill d16 | Second moment
+$N$ is a Poisson process with rate 3. Find $\E N_2^2$.
+:hint
+$M_t^2-\lambda t$ is a martingale.
+:sol
+Variance $6$ plus $36$: $42$.

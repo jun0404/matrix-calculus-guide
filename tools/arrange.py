@@ -154,7 +154,7 @@ def arrange(page, D, searches):
     old = [c['id'] for c in D['ch']]
     by = dict((c['id'], c) for c in D['ch'])
     placed = [m for p in order['parts'] for m in p['modules']]
-    front, back = ['intro'], ['next', 'appA', 'appB', 'appC', 'appD', 'appE', 'appF']
+    front, back = ['intro'], ['next', 'appA', 'appB', 'appC', 'appD', 'appE', 'appF', 'appG']
     new = front + placed + [b for b in back if b in by]
     assert len(set(new)) == len(new) and set(new) == set(old), ('order.json and the chapters differ', set(old) ^ set(new))
     pos = dict((m, i) for i, m in enumerate(new))
@@ -203,6 +203,9 @@ def arrange(page, D, searches):
     assert page.count(old) == 1                                       # a remark may stand between a statement and its proof
     page = page.replace(old, old + "\n      while (nx && !nx.classList.contains('box') && !/^H[1-6]$/.test(nx.tagName)) nx = nx.nextElementSibling;")
     n = len(placed)
+    a = "  function enhance(scope) {\n    $$('.mpgen[data-gen]', scope).forEach(GEN.mount);\n"
+    assert page.count(a) == 1                                         # the planner of Appendix G
+    page = page.replace(a, open(os.path.join(ROOT, 'tools', 'cal.js'), encoding='utf-8').read() + a + "    $$('.calapp[data-cal]', scope).forEach(CAL.mount);\n")
     for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
                  ('and every section ends with study notes.', 'and most sections end with study notes.'),
                  ('</style>', '.box.prf{display:flow-root}\ndetails.moved{margin:1.1rem 0 .4rem;border-top:1px solid var(--border);padding-top:.5rem}\ndetails.moved>summary{font-weight:600;color:var(--text-muted)}\ndetails.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);margin:.25rem 0}\n.movedrest{font-size:.9rem;color:var(--text-muted);margin-bottom:.6rem}\n</style>')):               # the end sign of a proof stays inside its box

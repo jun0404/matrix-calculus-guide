@@ -1,0 +1,37 @@
+# sp-proc 65
+items: 65.A
+problems: 21
+before: sp-proc-martingales
+=== scaling | From the walk to Brownian motion: what the central limit theorem proves, and what is missing
+The rescaled walk looks more and more like a Brownian path. The central limit theorem says so for each fixed time. Does that already prove that the *maximum* of the walk behaves like the maximum of Brownian motion? No, and this section fills the gap.
+:text
+**Setting.** $S_k=\xi_1+\cdots+\xi_k$ with independent fair signs, and $W^n_t=S_{\lfloor nt\rfloor}/\sqrt n$ for $0\le t\le1$. $B$ is a Brownian motion on $[0,1]$. For a bounded function $w$ on $[0,1]$ let $\norm w_\infty=\sup_t|w(t)|$.
+:prop fdd | Finitely many times
+For all $0\le t_1\lt\cdots\lt t_k\le1$ the vector $(W^n_{t_1},\dots,W^n_{t_k})$ converges in distribution to $(B_{t_1},\dots,B_{t_k})$.
+:proof
+The increments $W^n_{t_{j+1}}-W^n_{t_j}$ are independent sums of $\lfloor nt_{j+1}\rfloor-\lfloor nt_j\rfloor$ signs divided by $\sqrt n$. By the central limit theorem each converges to a normal law with variance $t_{j+1}-t_j$. Independent coordinates converge jointly, and the vector of values is a continuous function of the vector of increments.
+:ex spike | Why this says nothing about the maximum
+Let $U$ be uniform on $[0,1]$ and independent of $B$, and let $V^n_t=B_t+5\cdot\mathbf 1\{|t-U|\lt\tfrac1n\}$. For fixed times $t_1,\dots,t_k$ the probability that the spike touches one of them is at most $\tfrac{2k}n$. So all finite-dimensional laws converge to those of $B$. But $\max_tV^n_t\ge B_U+5$ for every $n$. A statement about finitely many fixed times does not see what happens between them. One needs a bound on the oscillation that holds for all $n$ at the same time:
+:lem osc | No oscillation between grid points
+Let $m\ge1$ and let $w_m$ be the largest value of $|W^n_t-W^n_{j/m}|$ over $j\lt m$ and $t\in[\tfrac jm,\tfrac{j+1}m]$. Then for $c\gt0$ and $n\ge m$, $P(w_m\ge c)\le\dfrac{12}{c^4m}$. The same bound holds for $B$ in place of $W^n$.
+:proof
+One interval contains at most $\ell=\tfrac nm+1\le\tfrac{2n}m$ steps of the walk. For the sum $S'_\ell$ of $\ell$ signs, $\E S_\ell'^4=3\ell^2-2\ell\le3\ell^2$. The fourth power of a martingale is a submartingale, so by [[sp-mart-max]] $P(\max_{k\le\ell}|S'_k|\ge c\sqrt n)\le\tfrac{3\ell^2}{c^4n^2}\le\tfrac{12}{c^4m^2}$. There are $m$ intervals. For $B$ apply the same inequality on finer and finer grids inside the interval, with $\E(B_{t+1/m}-B_t)^4=\tfrac3{m^2}$, and use the continuity of the paths.
+:thm donsker | Donsker's theorem for Lipschitz functionals
+Let $F$ be a bounded function of paths with $|F(w)-F(w')|\le L\norm{w-w'}_\infty$. Then $\E F(W^n)\to\E F(B)$.
+:proof
+Let $\pi_mw$ be the piecewise linear path with the values $w(\tfrac jm)$ at the grid points $\tfrac jm$. If $w$ changes by at most $c$ from the left grid point of each interval, then $\norm{w-\pi_mw}_\infty\le2c$. So for $|F|\le K$ and $c\gt0$, by [[.osc]],
+$$|\E F(W^n)-\E F(\pi_mW^n)|\le2Lc+2K\cdot\frac{12}{c^4m},$$
+and the same holds for $B$. For fixed $m$, $F(\pi_mw)$ is a bounded continuous function of the $m+1$ values $w(\tfrac jm)$, so $\E F(\pi_mW^n)\to\E F(\pi_mB)$ by [[.fdd]]. Hence $\limsup_n|\E F(W^n)-\E F(B)|\le4Lc+\tfrac{48K}{c^4m}$. Let $m\to\infty$ and then $c\to0$.
+:ex maxwalk | The maximum
+$F(w)=\varphi(\sup_tw(t))$ with a bounded Lipschitz function $\varphi$ is allowed, because $|\sup w-\sup w'|\le\norm{w-w'}_\infty$. So $\tfrac1{\sqrt n}\max_{k\le n}S_k$ converges in distribution to $\max_{t\le1}B_t$. For the walk the law is known from reflection: $P(\max_{k\le n}S_k\ge j)=P(S_n\ge j)+P(S_n\gt j)$ for integers $j\ge1$. With $j=\lceil x\sqrt n\rceil$ and $n\to\infty$ this gives $P(\max_{t\le1}B_t\ge x)=2P(B_1\ge x)$, without any stopping argument for Brownian motion.
+:check The time at which the path takes its maximum is also a functional of the path. Can you apply the theorem directly?
+:answer Not directly. The function is not Lipschitz, not even continuous: a small change of the path can move the place of the maximum far away. One has to show first that the discontinuities have probability 0 under Brownian motion.
+:problem p-area | The area under a walk | 2
+(a) Show that $F(w)=\varphi\big(\int_0^1w\,dt\big)$ satisfies the condition of [[.donsker]] for bounded Lipschitz $\varphi$. (b) Find the limit law of $n^{-3/2}\sum_{k=1}^nS_k$. (c) Check the variance by a direct calculation for the walk.
+:hint $\int_0^1B_t\,dt$ is normal. Its variance is $\int_0^1\int_0^1\min(s,t)\,ds\,dt$.
+:sol
+(a) $|\int w-\int w'|\le\norm{w-w'}_\infty$.
+
+(b) $n^{-3/2}\sum_{k\lt n}S_k=\int_0^1W^n_tdt$, and the last term $n^{-3/2}S_n$ goes to 0. The limit is $\int_0^1B_tdt$, which is normal as a limit of linear images of a Gaussian vector, with mean 0 and variance $\int\int\min(s,t)=2\int_0^1\int_0^ts\,ds\,dt=\tfrac13$.
+
+(c) $\sum_{k\le n}S_k=\sum_{i\le n}(n+1-i)\xi_i$ has the variance $\sum_{j=1}^nj^2=\tfrac{n(n+1)(2n+1)}6$. Divided by $n^3$ it tends to $\tfrac13$.

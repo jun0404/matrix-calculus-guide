@@ -1,0 +1,59 @@
+# fr-eval 81
+=== problems | Problems with solutions
+A betting calculation, the conversion between p-values and e-values, the cost of peeking, a multiple testing rule with a five line proof, and the price of being valid at all times.
+:problem set1 | How many tosses until the evidence is strong? | 1
+Skill: computing the growth rate of a bet. About 10 minutes.
+
+You test a fair coin by betting the fraction $\lambda$ of your wealth on heads: the wealth is multiplied by $1+\lambda$ or $1-\lambda$. The coin really shows heads with probability $0.7$. (a) Find the $\lambda$ with the largest expected logarithmic growth. (b) How large is this growth per toss? (c) About how many tosses does it take until the wealth reaches 20?
+:sol
+(a) $h(\lambda)=0.7\log(1+\lambda)+0.3\log(1-\lambda)$ has the derivative $\tfrac{0.7}{1+\lambda}-\tfrac{0.3}{1-\lambda}$, which vanishes at $\lambda=0.4$. In general $\lambda=2p-1$.
+
+(b) $0.7\log1.4+0.3\log0.6=0.0823$. This is the divergence between the coin with $0.7$ and the fair coin, as [[fr-eval-o-lr]] says.
+
+(c) About $\log20/0.0823\approx36$ tosses. The wealth fluctuates, so single runs differ a lot from this number.
+:problem set2 | From p-values to e-values and back | 2
+Skill: checking the defining inequalities. About 15 minutes.
+
+A p-value is a random variable $U$ with $P(U\le u)\le u$ under the hypothesis, for all $u\in[0,1]$. (a) Let $0\lt\kappa\lt1$. Show that $E=\kappa\,U^{\kappa-1}$ is an e-variable. (b) Show that $\min(1,\tfrac1E)$ is a p-value for every e-variable $E$. (c) Start with $U=0.01$, go to an e-value with $\kappa=\tfrac12$ and back. What do you get, and why is it not $0.01$?
+:hint For (a), first let $U$ be uniform. Then use that $u\mapsto\kappa u^{\kappa-1}$ is decreasing, and write it as an integral over levels.
+:sol
+(a) If $U$ is uniform, $\E E=\int_0^1\kappa u^{\kappa-1}du=1$. In general let $g(u)=\kappa u^{\kappa-1}$, a decreasing function. For every level $s$ the event $g(U)\gt s$ has the form $U\lt u_s$, or $U\le u_s$, so its probability is at most what it is for a uniform variable. Integrating over $s$ gives $\E g(U)\le1$.
+
+(b) By Markov's inequality $P(\tfrac1E\le u)=P(E\ge\tfrac1u)\le u$.
+
+(c) $E=\tfrac12\cdot0.01^{-1/2}=5$, and back gives $0.2$. Each direction loses something. A p-value of $0.01$ has a guarantee only at the level that was fixed in advance. An e-value of 5 can be multiplied with later independent evidence and may be inspected at any time, and one pays for this freedom.
+:problem set3 | Looking twice | 2
+Skill: measuring what an unplanned second look costs. About 14 minutes.
+
+You test $\theta=0$ from independent $N(\theta,1)$ data with $|Z_n|\gt1.96$, where $Z_n=\tfrac1{\sqrt n}\sum_{i\le n}X_i$. If the result is not significant after $n$ observations, you collect $n$ more and test again. (a) What is the correlation of $Z_n$ and $Z_{2n}$ under the hypothesis? (b) The probability that at least one of the two tests rejects is about $0.083$. Between which simple bounds must it lie? (c) What happens if you look again after $4n,8n,\dots$? (d) Why does an e-process not have this problem?
+:sol
+(a) $Z_{2n}=\tfrac1{\sqrt2}(Z_n+Z_n')$ with an independent copy $Z_n'$, so the correlation is $\tfrac1{\sqrt2}\approx0.71$.
+
+(b) At least $0.05$, the probability for one test, and at most $0.1$ by the union bound. If the two were independent it would be $1-0.95^2=0.0975$. The positive correlation brings it down to $0.083$.
+
+(c) The looks at $n,2n,4n,\dots$ are less and less correlated with the first ones, and infinitely many of them reject with probability 1. A person who looks long enough always finds a significant result.
+
+(d) Ville's inequality ([[fr-eval-o-ville]]) bounds the probability that the wealth ever reaches $\tfrac1\alpha$. All looks together cost only one $\alpha$.
+:problem set4 | Many hypotheses with arbitrary dependence | 3
+Skill: controlling false discoveries with e-values. About 18 minutes.
+
+You have e-variables $E_1,\dots,E_K$ for $K$ hypotheses, of which $K_0$ are true. They may depend on each other in any way. Sort them as $E_{(1)}\ge\cdots\ge E_{(K)}$, let $\hat k$ be the largest $k$ with $E_{(k)}\ge\tfrac K{\alpha k}$, and reject the $\hat k$ hypotheses with the largest values. (If there is no such $k$, reject nothing.) Let $\mathrm{FDP}$ be the number of true hypotheses among the rejected ones divided by $\max(\hat k,1)$. (a) Prove $\E\,\mathrm{FDP}\le\alpha\tfrac{K_0}K$. (b) Apply the rule to $E=(60,\ 30,\ 12,\ 3)$ with $\alpha=0.1$. (c) Where would a proof with p-values need an assumption on the dependence?
+:hint A rejected hypothesis has $E_i\ge\frac K{\alpha\hat k}$, so $1\le\frac{\alpha\hat kE_i}K$.
+:sol
+(a) For every rejected $i$ we have $\tfrac1{\hat k}\le\tfrac{\alpha E_i}K$. So
+$$\mathrm{FDP}=\sum_{i\text{ true}}\frac{\mathbf 1\{i\text{ rejected}\}}{\max(\hat k,1)}\le\sum_{i\text{ true}}\frac{\alpha E_i}K ,$$
+and the mean of the right side is at most $\tfrac{\alpha K_0}K$.
+
+(b) The thresholds $\tfrac{40}k$ are $40,\ 20,\ 13.3,\ 10$. We have $60\ge40$ and $30\ge20$, but $12\lt13.3$ and $3\lt10$. So $\hat k=2$, and the first two are rejected.
+
+(c) The indicator of a rejection depends on $\hat k$, which depends on all variables. With e-values the inequality in (a) removes $\hat k$ completely, and only the single means are left. With p-values one must know the joint law of $U_i$ and $\hat k$, and the usual proof assumes independence or a form of positive dependence.
+:problem set5 | The price of anytime validity | 2
+Skill: comparing a fixed-time interval with a confidence sequence. About 14 minutes.
+
+Let $X_i$ be independent $N(\mu,1)$ and $S_t=\sum_{i\le t}(X_i-\mu)$. For fixed $\lambda\gt0$ the process $\exp(\lambda S_t-\tfrac{\lambda^2t}2)$ is a test martingale. (a) Deduce that with probability at least $1-\alpha$, for all $t$ at once, $\big|\tfrac{S_t}t\big|\le\tfrac{\log(2/\alpha)}{\lambda t}+\tfrac\lambda2$. (b) Choose $\lambda$ so that the bound is smallest at $t=100$ for $\alpha=0.05$, and compare it with $\tfrac{1.96}{10}$. (c) How good is the same sequence at $t=1000$?
+:sol
+(a) By Ville's inequality the process exceeds $\tfrac2\alpha$ at some time with probability at most $\tfrac\alpha2$. Otherwise $S_t\le\tfrac{\log(2/\alpha)}\lambda+\tfrac{\lambda t}2$ for all $t$. Use $-X_i$ in the same way for the other side and add the two probabilities.
+
+(b) The best $\lambda$ is $\sqrt{\tfrac{2\log(2/\alpha)}t}=\sqrt{\tfrac{2\cdot3.689}{100}}\approx0.272$, and the bound is also $0.272$. The fixed-time interval has the half-width $0.196$, so anytime validity makes it wider by a factor of $1.39$.
+
+(c) At $t=1000$ it is $\tfrac{3.689}{0.272\cdot1000}+0.136\approx0.149$, against $0.062$ for a fixed time. The sequence is tuned to $t=100$. Mixing over many values of $\lambda$ repairs this, and the width then exceeds the fixed-time one only by a slowly growing factor.

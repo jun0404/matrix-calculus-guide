@@ -71,15 +71,15 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L8 | Session 2. Where should a graph be cut? | 1609 | 7 | 9 | 2 (1) | 37 (3) | 15 | **70** | 70 | yes |
 | Module L8 | Session 3. Where does a Markov chain settle? | 1133 | 4 | 9 | 2 (1) | 40 (3) | 15 | **70** | 70 | yes |
 | Module L8 | Session 4. How fast does a chain forget its start? | 1584 | 8 | 10 | 13 (6) | 28 (1) | 15 | **73** | 73 | yes |
-| Module M4 | Session 1. Which inequality always holds? | 704 | 3 | 3 | 0 (0) | 20 (2) | 10 | **36** | 60 | no |
-| Module M4 | Session 2. What stops the spike? | 672 | 3 | 3 | 0 (0) | 23 (2) | 15 | **44** | 65 | no |
-| Module M4 | Session 3. What is the weakest condition that stops the spike? | 869 | 3 | 6 | 0 (0) | 25 (2) | 15 | **49** | 65 | no |
-| Module M4 | Session 4. When may a derivative go inside an expectation? | 1161 | 6 | 6 | 0 (0) | 60 (3) | 15 | **87** | 70 | no |
-| Module S4 | Session 1. Which endpoint may we use? | 1201 | 5 | 3 | 4 (2) | 22 (2) | 10 | **45** | 65 | no |
-| Module S4 | Session 2. Why is the isometry true? | 914 | 4 | 4 | 4 (2) | 25 (2) | 15 | **52** | 65 | no |
-| Module S4 | Session 3. Why does the choice of approximation disappear? | 1940 | 7 | 15 | 10 (5) | 40 (2) | 17 | **89** | 75 | no |
-| Module S4 | Session 4. Where does the correction come from? | 1341 | 6 | 9 | 12 (6) | 15 (1) | 15 | **57** | 70 | no |
-| Module S4 | Extra session. Does a computer agree? | 392 | 0 | 0 | 0 (0) | 45 (1) | 5 | **50** |  | no |
+| Module M4 | Session 1. Which inequality always holds? | 1038 | 3 | 3 | 0 (0) | 46 (4) | 10 | **62** | 62 | yes |
+| Module M4 | Session 2. What stops the spike? | 837 | 3 | 3 | 0 (0) | 41 (4) | 15 | **62** | 62 | yes |
+| Module M4 | Session 3. What is the weakest condition that stops the spike? | 1022 | 3 | 6 | 0 (0) | 39 (3) | 15 | **63** | 63 | yes |
+| Module M4 | Session 4. When may a derivative go inside an expectation? | 1164 | 6 | 6 | 0 (0) | 60 (3) | 15 | **87** | 87 | no |
+| Module S4 | Session 1. Which endpoint may we use? | 1406 | 5 | 3 | 4 (2) | 38 (3) | 10 | **61** | 61 | yes |
+| Module S4 | Session 2. Why is the isometry true? | 1058 | 4 | 4 | 4 (2) | 35 (3) | 15 | **62** | 62 | yes |
+| Module S4 | Session 3. Why does the choice of approximation disappear? | 1588 | 7 | 15 | 10 (5) | 15 (1) | 17 | **64** | 64 | yes |
+| Module S4 | Session 4. Where does the correction come from? | 1455 | 6 | 9 | 12 (6) | 23 (2) | 15 | **65** | 65 | yes |
+| Module S4 | Extra session. Does a computer agree? | 765 | 0 | 0 | 0 (0) | 70 (2) | 5 | **75** | 75 | no |
 | Module R1 | Research lesson. Step sizes that must work at every stopping time | 1735 | 7 | 3 | 0 (0) | 53 (4) | 7 | **70** | 70 | yes |
 
 ## Modules
@@ -102,11 +102,11 @@ Target ranges: a session 60 to 75 minutes, a module 240 to 300 minutes.
 | Module L6 | SVD and trace inequalities | 3 | **275** | yes |
 | Module L7 | Perturbation and majorization | 3 | **290** | yes |
 | Module L8 | Graphs and Markov chains | 3 | **281** | yes |
-| Module M4 | Interchanging limits | 3 | **217** | no |
-| Module S4 | The stochastic integral | 4 | **298** | yes |
+| Module M4 | Interchanging limits | 3 | **276** | yes |
+| Module S4 | The stochastic integral | 4 | **332** | no |
 | Module R1 | Anytime step sizes | 1 | **71** | no |
 
-Sessions in range: 65 of 74. Modules in range: 17 of 19.
+Sessions in range: 72 of 74. Modules in range: 17 of 19.
 
 ## Probability modules in one text (`course/core`)
 
@@ -114,75 +114,84 @@ These modules are divided into sections and not yet into timed sessions. The las
 
 | Module | Section | Reading | Examples and proofs | Drills | Problems | Total |
 |---|---|---|---|---|---|---|
-| Module M1 | Countable sets | 1 | 6 | 8 (3) | 0 (0) | 16 |
-| Module M1 | Sigma-algebras: which collections of events we allow | 3 | 9 | 9 (4) | 0 (0) | 23 |
-| Module M1 | Generated sigma-algebras and the Borel sets | 2 | 6 | 7 (3) | 0 (0) | 16 |
-| Module M1 | Measurable maps and random variables | 2 | 6 | 7 (3) | 0 (0) | 14 |
-| Module M1 | Information is a sigma-algebra | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M1 | Countable sets | 2 | 6 | 8 (3) | 0 (0) | 17 |
+| Module M1 | Sigma-algebras: which collections of events we allow | 3 | 9 | 9 (4) | 0 (0) | 24 |
+| Module M1 | Generated sigma-algebras and the Borel sets | 2 | 6 | 7 (3) | 0 (0) | 17 |
+| Module M1 | Measurable maps and random variables | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M1 | Information is a sigma-algebra | 2 | 6 | 7 (3) | 0 (0) | 16 |
 | Module M1 | Practice problems | 0 | 0 | 0 (0) | 123 (6) | 123 |
-| Module M2 | Measures and their first properties | 2 | 6 | 9 (4) | 0 (0) | 19 |
-| Module M2 | When two measures are equal | 1 | 6 | 7 (3) | 0 (0) | 14 |
-| Module M2 | Construction of length | 2 | 9 | 7 (3) | 0 (0) | 18 |
+| Module M2 | Measures and their first properties | 3 | 6 | 9 (4) | 0 (0) | 19 |
+| Module M2 | When two measures are equal | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M2 | Construction of length | 3 | 9 | 7 (3) | 0 (0) | 19 |
 | Module M2 | Distribution functions and laws on the line | 3 | 9 | 9 (4) | 0 (0) | 21 |
-| Module M2 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
-| Module M3 | Simple functions | 1 | 9 | 7 (3) | 0 (0) | 17 |
-| Module M3 | Nonnegative functions and monotone convergence | 2 | 9 | 9 (4) | 0 (0) | 19 |
-| Module M3 | Functions of both signs, and expectation | 2 | 15 | 8 (4) | 0 (0) | 26 |
-| Module M3 | Variance and two inequalities | 2 | 6 | 9 (4) | 0 (0) | 18 |
-| Module M3 | Practice problems | 0 | 0 | 0 (0) | 125 (6) | 125 |
-| Module M5 | Product measures and Tonelli's theorem | 2 | 15 | 9 (4) | 0 (0) | 25 |
-| Module M5 | Independence | 1 | 9 | 9 (4) | 0 (0) | 21 |
-| Module M5 | Joint densities | 1 | 3 | 7 (3) | 0 (0) | 10 |
-| Module M5 | Changes of variables | 1 | 11 | 9 (4) | 0 (0) | 21 |
+| Module M2 | Practice problems | 0 | 0 | 0 (0) | 143 (7) | 143 |
+| Module M3 | Simple functions | 2 | 9 | 7 (3) | 0 (0) | 18 |
+| Module M3 | Nonnegative functions and monotone convergence | 2 | 9 | 9 (4) | 0 (0) | 20 |
+| Module M3 | Functions of both signs, and expectation | 3 | 15 | 8 (4) | 0 (0) | 26 |
+| Module M3 | Variance and two inequalities | 2 | 6 | 9 (4) | 0 (0) | 19 |
+| Module M3 | Practice problems | 0 | 0 | 0 (0) | 143 (7) | 143 |
+| Module M5 | Product measures and Tonelli's theorem | 2 | 15 | 9 (4) | 0 (0) | 26 |
+| Module M5 | Independence | 2 | 9 | 9 (4) | 0 (0) | 22 |
+| Module M5 | Joint densities | 1 | 3 | 7 (3) | 0 (0) | 11 |
+| Module M5 | Changes of variables | 2 | 11 | 9 (4) | 0 (0) | 22 |
 | Module M5 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
-| Module M6 | Almost surely and in probability | 1 | 12 | 9 (4) | 0 (0) | 22 |
-| Module M6 | Convergence in mean and completeness | 2 | 12 | 9 (4) | 0 (0) | 23 |
-| Module M6 | Convergence in law | 3 | 9 | 9 (4) | 0 (0) | 23 |
-| Module M6 | Practice problems | 0 | 0 | 0 (0) | 125 (6) | 125 |
-| Module M7 | Projection in Hilbert space | 1 | 6 | 6 (3) | 0 (0) | 14 |
-| Module M7 | Absolute continuity and the Radon-Nikodym theorem | 2 | 11 | 9 (4) | 0 (0) | 21 |
-| Module M7 | Likelihood ratios and the KL divergence | 1 | 6 | 7 (3) | 0 (0) | 16 |
-| Module M7 | Importance sampling | 2 | 6 | 7 (3) | 0 (0) | 14 |
-| Module M7 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
-| Module M8 | Finite information | 1 | 6 | 7 (3) | 0 (0) | 14 |
-| Module M8 | Definition, uniqueness, existence | 1 | 6 | 4 (2) | 0 (0) | 12 |
-| Module M8 | The rules | 1 | 6 | 7 (3) | 0 (0) | 14 |
-| Module M8 | The best prediction | 1 | 6 | 4 (2) | 0 (0) | 12 |
-| Module M8 | Conditional laws and Bayes' rule | 2 | 9 | 8 (4) | 0 (0) | 21 |
-| Module M8 | Practice problems | 0 | 0 | 0 (0) | 115 (6) | 115 |
-| Module M9 | Laws of large numbers | 2 | 24 | 11 (5) | 0 (0) | 39 |
-| Module M9 | Characteristic functions | 2 | 13 | 7 (3) | 0 (0) | 21 |
-| Module M9 | The central limit theorem | 1 | 8 | 6 (3) | 0 (0) | 15 |
-| Module M9 | Continuous mapping, Slutsky, delta method | 1 | 9 | 6 (3) | 0 (0) | 17 |
+| Module M6 | Almost surely and in probability | 2 | 12 | 9 (4) | 0 (0) | 23 |
+| Module M6 | Convergence in mean and completeness | 2 | 12 | 9 (4) | 0 (0) | 24 |
+| Module M6 | Convergence in law | 3 | 9 | 9 (4) | 0 (0) | 24 |
+| Module M6 | Practice problems | 0 | 0 | 0 (0) | 143 (7) | 143 |
+| Module M7 | Projection in Hilbert space | 2 | 6 | 6 (3) | 0 (0) | 14 |
+| Module M7 | Absolute continuity and the Radon-Nikodym theorem | 2 | 11 | 9 (4) | 0 (0) | 22 |
+| Module M7 | Likelihood ratios and the KL divergence | 2 | 6 | 7 (3) | 0 (0) | 16 |
+| Module M7 | Importance sampling | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M7 | Practice problems | 0 | 0 | 0 (0) | 143 (7) | 143 |
+| Module M8 | Finite information | 2 | 6 | 7 (3) | 0 (0) | 14 |
+| Module M8 | Definition, uniqueness, existence | 2 | 6 | 4 (2) | 0 (0) | 12 |
+| Module M8 | The rules | 2 | 6 | 7 (3) | 0 (0) | 15 |
+| Module M8 | The best prediction | 2 | 6 | 4 (2) | 0 (0) | 12 |
+| Module M8 | Conditional laws and Bayes' rule | 2 | 9 | 8 (4) | 0 (0) | 22 |
+| Module M8 | Practice problems | 0 | 0 | 0 (0) | 133 (7) | 133 |
+| Module M9 | Laws of large numbers | 3 | 24 | 11 (5) | 0 (0) | 40 |
+| Module M9 | Characteristic functions | 2 | 13 | 7 (3) | 0 (0) | 22 |
+| Module M9 | The central limit theorem | 1 | 8 | 6 (3) | 0 (0) | 16 |
+| Module M9 | Continuous mapping, Slutsky, delta method | 2 | 9 | 6 (3) | 0 (0) | 18 |
 | Module M9 | Practice problems | 0 | 0 | 0 (0) | 140 (6) | 140 |
+| Module S1 | Information and fair games | 3 | 9 | 10 (5) | 0 (0) | 24 |
+| Module S1 | Stopping | 4 | 12 | 10 (5) | 0 (0) | 28 |
+| Module S1 | Maxima and convergence | 2 | 15 | 11 (5) | 0 (0) | 30 |
+| Module S1 | Three uses in statistics and learning | 2 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S1 | Practice problems | 0 | 0 | 0 (0) | 192 (7) | 192 |
+| Module S2 | How long until it happens? | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S2 | Returning, and the period | 3 | 15 | 8 (4) | 0 (0) | 28 |
+| Module S2 | Branching: survival and extinction | 2 | 12 | 8 (4) | 0 (0) | 24 |
+| Module S2 | Waiting times, counts and compensation | 2 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S2 | Practice problems | 0 | 0 | 0 (0) | 180 (7) | 180 |
+| Module S7 | One step after the other | 3 | 12 | 8 (4) | 0 (0) | 26 |
+| Module S7 | The same path on two grids | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S7 | Paths or averages, and what accuracy costs | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S7 | Long times: a stable scheme with the wrong target | 3 | 15 | 8 (4) | 0 (0) | 29 |
+| Module S7 | Practice problems | 0 | 0 | 0 (0) | 176 (7) | 176 |
+| Module S8 | How long does it stay inside? | 2 | 9 | 8 (4) | 0 (0) | 21 |
+| Module S8 | Which side first, and escape from a well | 3 | 13 | 8 (4) | 0 (0) | 26 |
+| Module S8 | Absorbed or reflected: the density with a boundary | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S8 | A square-root diffusion and the boundary at zero | 3 | 11 | 8 (4) | 0 (0) | 25 |
+| Module S8 | Practice problems | 0 | 0 | 0 (0) | 199 (7) | 199 |
 
 | Module | Title | Total minutes | Sessions |
 |---|---|---|---|
-| Module M1 | Events and Information: Sigma-Algebras and Measurable Maps | **208** | 3.1 |
-| Module M2 | Measures and Densities: Countable Additivity, the Construction of Length, and Laws on the Line | **187** | 2.7 |
-| Module M3 | Lebesgue Integration: Simple Functions, Monotone Convergence and Expectation | **205** | 3.0 |
-| Module M5 | Joint Laws: Product Measures, Tonelli, Fubini, Independence and Changes of Variables | **193** | 2.8 |
-| Module M6 | Modes of Convergence: Almost Sure, in Probability, in Mean and in Law | **193** | 2.8 |
-| Module M7 | Changing Measure: Projection in Hilbert Space, Radon-Nikodym, KL Divergence and Importance Sampling | **180** | 2.6 |
-| Module M8 | Conditioning: Conditional Expectation, Best Prediction and Conditional Laws | **187** | 2.7 |
-| Module M9 | From Samples to Limits: Laws of Large Numbers, Characteristic Functions, the Central Limit Theorem and the Delta Method | **232** | 3.4 |
+| Module M1 | Events and Information: Sigma-Algebras and Measurable Maps | **211** | 3.1 |
+| Module M2 | Measures and Densities: Countable Additivity, the Construction of Length, and Laws on the Line | **217** | 3.2 |
+| Module M3 | Lebesgue Integration: Simple Functions, Monotone Convergence and Expectation | **226** | 3.3 |
+| Module M5 | Joint Laws: Product Measures, Tonelli, Fubini, Independence and Changes of Variables | **195** | 2.9 |
+| Module M6 | Modes of Convergence: Almost Sure, in Probability, in Mean and in Law | **213** | 3.1 |
+| Module M7 | Changing Measure: Projection in Hilbert Space, Radon-Nikodym, KL Divergence and Importance Sampling | **210** | 3.1 |
+| Module M8 | Conditioning: Conditional Expectation, Best Prediction and Conditional Laws | **208** | 3.1 |
+| Module M9 | From Samples to Limits: Laws of Large Numbers, Characteristic Functions, the Central Limit Theorem and the Delta Method | **235** | 3.5 |
+| Module S1 | Randomness in Time: Martingales, Stopping Times and Convergence | **299** | 4.4 |
+| Module S2 | Chains and Counts: Hitting Times, Periods, Branching and Waiting | **282** | 4.1 |
+| Module S7 | Numerical Solutions of Stochastic Equations: Paths, Averages and Long Times | **281** | 4.1 |
+| Module S8 | Boundaries and Exit Times: When a Diffusion Leaves, Stops or Is Reflected | **297** | 4.4 |
 
 ## Exceptions to review
 
-- Module M4, Session 1. Which inequality always holds?: 36 minutes
-- Module M4, Session 1. Which inequality always holds?: the lesson states 60 minutes, the estimate is 36
-- Module M4, Session 2. What stops the spike?: 44 minutes
-- Module M4, Session 2. What stops the spike?: the lesson states 65 minutes, the estimate is 44
-- Module M4, Session 3. What is the weakest condition that stops the spike?: 49 minutes
-- Module M4, Session 3. What is the weakest condition that stops the spike?: the lesson states 65 minutes, the estimate is 49
 - Module M4, Session 4. When may a derivative go inside an expectation?: 87 minutes
-- Module M4, Session 4. When may a derivative go inside an expectation?: the lesson states 70 minutes, the estimate is 87
-- Module S4, Session 1. Which endpoint may we use?: 45 minutes
-- Module S4, Session 1. Which endpoint may we use?: the lesson states 65 minutes, the estimate is 45
-- Module S4, Session 2. Why is the isometry true?: 52 minutes
-- Module S4, Session 2. Why is the isometry true?: the lesson states 65 minutes, the estimate is 52
-- Module S4, Session 3. Why does the choice of approximation disappear?: 89 minutes
-- Module S4, Session 3. Why does the choice of approximation disappear?: the lesson states 75 minutes, the estimate is 89
-- Module S4, Session 4. Where does the correction come from?: 57 minutes
-- Module S4, Session 4. Where does the correction come from?: the lesson states 70 minutes, the estimate is 57
-- Module S4, Extra session. Does a computer agree?: 50 minutes
+- Module S4, Extra session. Does a computer agree?: 75 minutes

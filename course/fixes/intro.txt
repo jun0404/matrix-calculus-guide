@@ -33,3 +33,50 @@ gives the best simple copy of it.</td><td><a class="ref" href="#la-svd">Module L
 ====
 <td>Matrix analysis and the mathematics itself</td><td><a class="ref" href="#la-sym">L3</a>, <a class="ref" href="#la-schur">L5</a>, <a class="ref" href="#la-svd">L6</a>, <a class="ref" href="#la-pert">L7</a>, <a class="ref" href="#la-graph">L8</a>, 
 >>>>
+<<<<
+<tr><td>A minimal core, about two weeks</td>
+====
+<tr><td>A minimal core, {{mincore}}</td>
+>>>>
+<<<<
+<tr><td>Stochastic calculus, diffusion models and sampling</td>
+====
+<tr><td>Stochastic calculus from the ground up, with measure theory</td><td><a class="ref" href="#br-seq">B4</a>, <a class="ref" href="#br-compact">B5</a>, <a class="ref" href="#mp-events">M1</a>, <a class="ref" href="#mp-measures">M2</a>, <a class="ref" href="#mp-integral">M3</a>, <a class="ref" href="#mp-limits">M4</a>, <a class="ref" href="#mp-joint">M5</a>, <a class="ref" href="#mp-modes">M6</a>, <a class="ref" href="#mp-change">M7</a>, <a class="ref" href="#mp-cond">M8</a>, <a class="ref" href="#mp-lln">M9</a>, <a class="ref" href="#sp-mart">S1</a>, <a class="ref" href="#sp-proc">65</a>, <a class="ref" href="#sp-chain">S2</a>, <a class="ref" href="#sc-integral">S4</a>, <a class="ref" href="#sp-ito">66</a>, <a class="ref" href="#sp-num">S7</a>, <a class="ref" href="#sp-anal">67</a>, <a class="ref" href="#sp-exit">S8</a>, <a class="ref" href="#sp-ml">71</a></td></tr>
+<tr><td>From a finite average to a research paper on diffusion models</td><td><a class="ref" href="#mp-cond">M8</a>, <a class="ref" href="#sp-mart">S1</a>, <a class="ref" href="#sp-proc">65</a>, <a class="ref" href="#sc-integral">S4</a>, <a class="ref" href="#sp-ito">66</a>, <a class="ref" href="#sp-anal">67</a>, <a class="ref" href="#sp-ml">71</a>, <a class="ref" href="#fr-diff">77</a></td></tr>
+<tr><td>Stochastic calculus, diffusion models and sampling</td>
+>>>>
+<<<<
+<tr><td>Training models: derivatives, curvature and optimizers</td>
+====
+<tr><td>Research reading, after the core modules of the subject</td><td><a class="ref" href="#fr-map">72</a>, <a class="ref" href="#fr-step">84</a>, <a class="ref" href="#rs-anytime">R1</a>, <a class="ref" href="#fr-eos">85</a>, <a class="ref" href="#fr-eval">81</a>, <a class="ref" href="#fr-conf">82</a>, <a class="ref" href="#fr-calib">83</a>, <a class="ref" href="#fr-bayes">89</a>, <a class="ref" href="#fr-icl">79</a>, <a class="ref" href="#fr-lang">80</a>, <a class="ref" href="#fr-asym">73</a>, <a class="ref" href="#fr-index">75</a>, <a class="ref" href="#fr-gaps">74</a>, <a class="ref" href="#fr-scaling">76</a>, <a class="ref" href="#fr-diff">77</a>, <a class="ref" href="#fr-sample">78</a>, <a class="ref" href="#fr-slt">86</a>, <a class="ref" href="#fr-ai">87</a>, <a class="ref" href="#fr-other">88</a>, <a class="ref" href="#fr-synth">90</a></td></tr>
+<tr><td>Training models: derivatives, curvature and optimizers</td>
+>>>>
+<<<<
+<p>A route is a reading order, not a way around the work.
+====
+<p><a class="ref" href="#appG">Appendix G</a> turns every route into a weekly plan for 3, 5 or 10 hours, with the exercises of each session and time for reviews.</p>
+<p>A route is a reading order, not a way around the work.
+>>>>
+<<<<
+<p>The course assumes a first university course in each of three subjects. You do not need to be fluent in them. You need to recognize the ideas and be able to compute small cases by hand.</p>
+====
+<p>To start at <a class="ref" href="#br-proofs">Module B1</a> you need school algebra and the calculus of one variable: derivatives and integrals of ordinary functions. The course builds the rest from definitions. Proofs, matrices and limits come in <a class="ref" href="#part-base">Part I</a>, systems, eigenvalues and singular values in <a class="ref" href="#part-found">Part II</a>, derivatives in several variables in <a class="ref" href="#part-deriv">Part III</a>, and probability with measure theory in <a class="ref" href="#part-measure">Part VII</a>.</p>
+<p>To start with a later part or a route that skips these, you need three subjects at the level of a first university course. You do not need to be fluent in them. You need to recognize the ideas and be able to compute small cases by hand.</p>
+>>>>
+<<<<
+If most of them are unfamiliar, spend a few days with an introductory text on that subject first, and the course will be much easier to follow.
+====
+If most of them are unfamiliar, start at <a class="ref" href="#br-proofs">Module B1</a> and read <a class="ref" href="#part-base">Part I</a> and <a class="ref" href="#part-found">Part II</a> in order. They build these subjects from the beginning. For probability start at <a class="ref" href="#mp-events">Module M1</a>.
+>>>>
+<<<<
+or simply continue with Module 0.</li>
+====
+or start at <a class="ref" href="#br-proofs">Module B1</a> and follow the contents list. <a class="ref" href="#appG">Appendix G</a> makes a weekly plan for 3, 5 or 10 hours.</li>
+>>>>
+<<<<
+<li><strong>Every result says what evidence you get.</strong>
+====
+<li><strong>A study plan with times.</strong> The box at the top of a module divides it into sessions of about 60 to 75 minutes. Every exercise has its place in one of them, right after the last section it needs. The times are estimates, not measurements.</li>
+<li><strong>A question to answer first</strong> opens almost every section. Decide on an answer before you open it. A wrong guess is useful, because it shows you what the section has to change.</li>
+<li><strong>Every result says what evidence you get.</strong>
+>>>>

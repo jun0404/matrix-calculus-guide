@@ -144,3 +144,12 @@ Let $\mathcal H\subset\mathcal G$ and $Y\in L^2$. Show $\E(Y-\E[Y\mid\mathcal G]
 :hint $\E[Y\mid\mathcal H]$ is $\mathcal G$-measurable.
 :sol
 Let $Z=\E[Y\mid\mathcal G]$ and $Z'=\E[Y\mid\mathcal H]$. $Z-Z'$ is $\mathcal G$-measurable, so the cross term in $\E(Y-Z+Z-Z')^2$ vanishes as in [[.best]], and the difference of the two errors is $\E(Z-Z')^2\ge0$. This is Pythagoras in $L^2$ for the nested subspaces $L^2(\mathcal H)\subset L^2(\mathcal G)$.
+:problem p7 | A random number of terms | 1
+On a day $N$ customers arrive, a Poisson number with mean 5. Each spends an independent amount with mean 2 and variance 3, independent of $N$. Let $S$ be the total. (a) Compute $\E[S\mid N]$ and $\Var(S\mid N)$. (b) Deduce $\E S$ and $\Var S$. (c) Which part of the variance would remain if every customer spent exactly 2?
+:hint Use the splitting of the variance into the mean of the conditional variance and the variance of the conditional mean.
+:sol
+(a) Given $N$ the sum has $N$ independent terms, so $\E[S\mid N]=2N$ and $\Var(S\mid N)=3N$.
+
+(b) $\E S=2\cdot5=10$ and $\Var S=\E[3N]+\Var(2N)=15+4\cdot5=35$.
+
+(c) The second part, 20. It comes from the number of customers alone.

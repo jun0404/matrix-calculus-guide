@@ -1,0 +1,77 @@
+# fr-eos 85
+=== problems | Problems with solutions
+The bounded oscillation of Theorem 85.0.3 in numbers, a proof that it attracts, a function for which it fails, and a general version.
+:problem set1 | The orbit for the step 3 | 1
+Skill: solving the balance equation and checking the edge. About 10 minutes.
+
+Let $f(x)=\log\cosh x$ and $\eta=3$. (a) Find $a\gt0$ with $2a=3\tanh a$ to two decimals. (b) Compute the curvature $f''(a)=1-\tanh^2a$ and compare it with the threshold $\tfrac2\eta$. (c) Compute the average curvature between $-a$ and $a$.
+:hint Iterate $a\leftarrow1.5\tanh a$ from $a=1.5$.
+:sol
+(a) The iteration gives $1.358,\ 1.314,\ 1.298,\dots$ and settles at $a\approx1.288$.
+
+(b) $\tanh a=\tfrac{2a}3\approx0.858$, so $f''(a)\approx0.263$, far below $\tfrac23$. At 0 the curvature is 1, above $\tfrac23$.
+
+(c) $\tfrac1{2a}\int_{-a}^af''=\tfrac{2\tanh a}{2a}=\tfrac{\tanh a}a=\tfrac23$, exactly the threshold. The iterates never visit a point with this curvature. They sit at its average.
+:problem set2 | The oscillation attracts | 2
+Skill: deciding stability of an orbit by the chain rule. About 15 minutes.
+
+Let $T(x)=x-\eta\tanh x$ with $\eta\gt2$, and let $a$ be the point of [[fr-eos-o-orbit]], so $T(a)=-a$ and $T(-a)=a$. (a) Compute the derivative of $T\circ T$ at $a$. (b) Show that it lies in $[0,1)$. (c) What does this say about iterates that start near $a$?
+:hint Use $\eta=\dfrac{2a}{\tanh a}$ to write $\eta f''(a)$ in terms of $a$ alone.
+:sol
+(a) By the chain rule it is $T'(-a)\,T'(a)=(1-\eta f''(a))^2$, since $f''$ is even.
+
+(b) With $f''(a)=\dfrac1{\cosh^2a}$ and the hint,
+$$\eta f''(a)=\frac{2a}{\sinh a\cosh a}=\frac{4a}{\sinh2a} .$$
+Because $\sinh2a\gt2a$, this number lies strictly between 0 and 2. So $1-\eta f''(a)$ lies in $(-1,1)$, and its square in $[0,1)$.
+
+(c) Two steps bring a nearby point closer to $a$ by a factor below 1. The oscillation is stable, although gradient descent on a quadratic with the same curvature at 0 explodes. Loss values that jump up and down for a long time need not be a sign of divergence.
+:problem set3 | When the walls get steeper | 1
+Skill: finding the assumption that keeps the orbit bounded. About 10 minutes.
+
+Replace the function by $f(x)=\tfrac12x^2+x^4$, again with $f''(0)=1$, and let $\eta\gt2$. Show that gradient descent runs away from every start $x_0\ne0$. Which property of $\log\cosh$ is missing?
+:sol
+$x-\eta(x+4x^3)=-x\,(\eta-1+4\eta x^2)$, and the factor in brackets is at least $\eta-1\gt1$. So $|x_{t+1}|\ge(\eta-1)|x_t|$, and the iterates grow without bound.
+
+For $\log\cosh$ the slope $f'(x)/x$ falls as $|x|$ grows, so a far away point is pulled back with less force than the step can overshoot. Here the slope grows, and every overshoot is followed by a larger one. The edge of stability is a phenomenon of losses whose curvature decreases away from the valley floor.
+:problem set4 | A general orbit | 2
+Skill: isolating what a proof really uses. About 15 minutes.
+
+Let $f$ be even and twice continuously differentiable with $f''(0)=1$, and suppose that $q(x)=f'(x)/x$ is strictly decreasing on $(0,\infty)$ with $q(x)\to0$. Let $\eta\gt2$. (a) Show that there is exactly one $a\gt0$ for which gradient descent alternates between $a$ and $-a$. (b) Show that the average curvature on $[-a,a]$ is $\tfrac2\eta$. (c) Give a second example besides $\log\cosh$.
+:sol
+(a) $a-\eta f'(a)=-a$ means $q(a)=\tfrac2\eta$. As $x\to0$ we have $q(x)\to f''(0)=1\gt\tfrac2\eta$, and $q\to0$ at infinity. By the intermediate value theorem there is a solution, and there is only one because $q$ is strictly decreasing. By symmetry $-a$ is sent back to $a$.
+
+(b) $\tfrac1{2a}\int_{-a}^af''=\tfrac{f'(a)-f'(-a)}{2a}=\tfrac{f'(a)}a=q(a)=\tfrac2\eta$.
+
+(c) $f(x)=\sqrt{1+x^2}$ has $q(x)=\tfrac1{\sqrt{1+x^2}}$, so $a=\sqrt{\tfrac{\eta^2}4-1}$. For $\eta=4$ this is $\sqrt3$.
+
+**What the proof used.** Only the slope ratio $q$. Hyperbolic functions were a convenience.
+:problem set5 | Reading a training curve | 1
+Skill: separating what a measurement shows from what it suggests. About 10 minutes.
+
+A network is trained by full gradient descent with $\eta=0.02$. The largest Hessian eigenvalue is measured every 100 steps: $31,\ 58,\ 84,\ 99,\ 103,\ 98,\ 101$. The training loss falls overall but goes up in a few places after the fourth measurement. (a) What is the stability threshold? (b) Which statements are supported: "the run is at the edge of stability since the fourth measurement", "a quadratic model of the loss explains the run", "the sharpness would settle near 200 with $\eta=0.01$"? (c) What would you measure to test the last one?
+:sol
+(a) $\tfrac2{0.02}=100$.
+
+(b) The first is supported: the values stay within a few percent of the threshold. The second is refuted: with a fixed quadratic the eigenvalue could not change at all, and above 100 the loss would grow without bound. The third is a prediction, not an observation. It is plausible because of similar experiments in the literature, but this run cannot show it.
+
+(c) Repeat the run with $\eta=0.01$ from the same start and measure the eigenvalue. One should also repeat it with other starts, because a single run cannot separate the effect of $\eta$ from chance.
+:problem set6 | Which minima survive? | 2
+Skill: combining a stability limit with a curve of minima. About 14 minutes.
+
+The loss $L(u,v)=\tfrac12(uv-1)^2$ has the minima $uv=1$ with the largest curvature $u^2+v^2$ ([[dl-curv-hessian|Module 54]]). Gradient descent runs with $\eta=0.4$. (a) What is the stability threshold? (b) Which minima $(u,\tfrac1u)$ with $u\gt0$ can be limits of the iteration, except by accident? (c) A run approaches the minimum $(3,\tfrac13)$. What happens?
+:sol
+(a) $\tfrac2{0.4}=5$.
+
+(b) With $t=u^2$ the condition is $t+\tfrac1t\le5$, that is $t$ between $\tfrac{5\pm\sqrt{21}}2$, so $0.209\le u^2\le4.79$ and $0.457\le u\le2.19$.
+
+(c) The curvature is $9.11$, above the threshold. The error across the valley is multiplied by $1-0.4\cdot9.11=-2.6$ in each step and grows. The swings move $u$ and $v$ closer to each other, and the run ends at a flatter minimum. All minima describe the same function $uv=1$, so here the step size chooses among equivalent solutions.
+:problem set7 | Halving the step at the edge | 1
+Skill: using the balance equation of the orbit. About 12 minutes.
+
+Gradient descent with step $\eta\gt2$ on $f(x)=\log\cosh x$ has settled on the orbit $\pm a$ with $2a=\eta\tanh a$. (a) Now the step is halved once. Where is the next iterate? (b) Does this depend on the choice of $f$? (c) Why does the loss of a network usually drop sharply, but not to its minimum, when the learning rate is reduced?
+:sol
+(a) $a-\tfrac\eta2\tanh a=a-a=0$, exactly at the minimum.
+
+(b) No. On every orbit $\pm a$ of an even function $\eta f'(a)=2a$, so half a step from $a$ leads to 0.
+
+(c) The swinging part of the error disappears at once when the step is halved. But a network has many directions. Only those at the edge of stability were swinging, and the slow directions still have their old error. In addition, the noise of minibatches falls with the step, which gives a second sharp drop.
