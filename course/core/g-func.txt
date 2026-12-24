@@ -155,7 +155,7 @@ $\tfrac1{\sqrt n}\sum V_iU_i\Rightarrow N(0,\E V^2U^2)$ by the central limit the
 :hyps
 h1 | needed | See [[.overfit]] for the same data in both roles and [[.cluster]] for dependent rows.
 h2 | weaker | Bounded errors can be replaced by a bound on a moment of order larger than 2. The original theorem uses moment conditions of this type.
-h3 | needed | If $\norm{\delta m}_2=\norm{\delta\ell}_2=an^{-1/4}$ and the two errors are not orthogonal, $\sqrt n$ times the bias stays of order 1, and confidence intervals are centered at the wrong place.
+h3 | needed | If $\norm{\delta m}_2=\norm{\delta\ell}_2=an^{-1/4}$ and the two errors are not orthogonal, $\sqrt n$ times the bias stays of order 1, and confidence intervals are centered at the wrong place. [[g-sem-drift]] computes the limit.
 :ex overfit | The same data twice
 Let the $X_i$ be distinct and let $\hat m$ interpolate: $\hat m(X_i)=D_i$ on the data used for the score. Then all $D_i-\hat m(X_i)$ are 0, numerator and denominator are 0, and $\hat\theta$ is not defined. A learner that interpolates only partly makes the residuals too small. In the exact formula this is the term $\E V\delta m$: it is 0 only if $\delta m$ is a function of $X$ that does not depend on the noise $V$ of the same observation.
 :ex cluster | Two rows of one subject
