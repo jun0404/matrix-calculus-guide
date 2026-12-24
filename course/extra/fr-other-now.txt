@@ -1,0 +1,11 @@
+# fr-other 88
+=== after:fr-other-set7
+:prove
+Privacy has a price that no estimator avoids.
+
+**Task.** An $\varepsilon$-differentially private algorithm $A$ estimates the mean of $n$ numbers in $[0,1]$, $\varepsilon\le1$, $n\varepsilon\ge1$. Prove that there is a data set for which $\E|A-\bar x|\ge\tfrac c{n\varepsilon}$ with an absolute constant $c\gt0$. Compare with the Laplace mechanism ([[fr-other-o-lap]]).
+:hint Two data sets that differ in $k$ entries have output probabilities with a ratio of at most $e^{k\varepsilon}$.
+:sol
+Let $k=\lceil\tfrac1\varepsilon\rceil\le n$. Data set $D$ has only zeros, $D'$ has $k$ ones. The means differ by $\tfrac kn$. Applying the definition $k$ times, $P(A(D)\in S)\le e^{k\varepsilon}P(A(D')\in S)\le e^2P(A(D')\in S)$. Let $S=\{a\lt\tfrac k{2n}\}$. If $P(A(D)\in S)\ge\tfrac12$, then $P(A(D')\in S)\ge\tfrac12e^{-2}$, and on this event the error for $D'$ is at least $\tfrac k{2n}$. Otherwise the error for $D$ is at least $\tfrac k{2n}$ with probability at least $\tfrac12$. In both cases one expected error is at least $\tfrac{e^{-2}}2\cdot\tfrac k{2n}\ge\tfrac{e^{-2}}{4n\varepsilon}$.
+
+The Laplace mechanism has the error $\tfrac1{n\varepsilon}$, the same order.

@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
 from check import parse, MATH, prose
 import inventory
-import fnd, sessions, studycal
+import fnd, graduate, sessions, studycal
 import arrange
 import fold
 
@@ -177,19 +177,29 @@ def main():
             proof_ids[i] = f.ch
         old_objs[f.ch] = obj
     # new sections for existing modules
-    added = {}
+    added, behind, later = {}, {}, []
     for f in extras:
-        obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
+        obj = new_objs.get(f.ch) or old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
         for sid, title, html in f.blocks(LAB):
             if sid is None:
                 continue
+            if sid.startswith('after:'):
+                later.append((f, sid, title, html)); continue
             if f.meta.get('before') not in (None, 'end') and not any(b.get('i') == f.meta['before'] for b in obj['blocks']):
                 errors.append('%s: no section %s to stand before' % (f.path, f.meta['before']))
             ix = [k for k, b in enumerate(obj['blocks']) if 'i' in b and b['i'] == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice') and f.meta.get('before') != 'end'] or [len(obj['blocks'])]
             obj['blocks'].insert(ix[0], {'i': sid, 't': title, 'c': to_tokens(html)})
             nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
             added.setdefault(f.ch, []).append((sid, title, html, nxt))
-        old_objs[f.ch] = obj
+        if f.ch not in new_objs:
+            old_objs[f.ch] = obj
+    for f, sid, title, html in later:                 # boxes behind an existing box, when all sections are in place
+        obj = new_objs.get(f.ch) or old_objs[f.ch]; pat = r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:])
+        hit = next((b for b in obj['blocks'] if re.search(pat, to_text(b['c']))), None)
+        if hit is None:
+            errors.append('%s: no box %s' % (f.path, sid[6:])); continue
+        t = to_text(hit['c']); at = fnd.box_end(t, re.search(pat, t).start())
+        hit['c'] = to_tokens(t[:at] + '\n' + html.rstrip() + t[at:]); behind.setdefault(f.ch, []).append((sid, title, html, None))
     # one closed list per section for the lines that moved items leave behind
     folded = {}
     for cid in moved_by_old:
@@ -215,7 +225,7 @@ def main():
         for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
             if ch in p:
                 errors.append('question %s: %s' % (sec, nm))
-    for cid, secs_ in added.items():
+    for cid, secs_ in list(added.items()) + list(behind.items()):
         for sid, title, html, _ in secs_:
             parse(html, errors, sid); p = prose(html)
             if '$' in html or '[[' in html:
@@ -242,7 +252,7 @@ def main():
                 k = p.find(ch); errors.append('%s opening: %s near %r' % (cid, nm, re.sub(r'\s+', ' ', p[max(0, k - 50):k + 10])))
     for f in proofs:
         for i, lab, html in f.html(LAB):
-            parse(html, errors, i + ' proof'); p = prose(html)
+            parse('<div>' + html + '</div>', errors, i + ' proof'); p = prose(html)
             if '$' in html or '[[' in html or ' | ' in (lab or '') or len(lab or '') > 90:
                 errors.append('%s proof: text that was not compiled' % i)
             for ch, nm in ((';', 'semicolon'), ('\u2014', 'em dash'), ('\u2013', 'en dash')):
@@ -267,7 +277,7 @@ def main():
     for cid, obj in list(new_objs.items()) + list(old_objs.items()):
         for b in obj['blocks']:
             for t in re.findall(r'href="#([^"]+)"', MATH.sub('', to_text(b['c']))):
-                if t not in base_ids and t not in new_ids and t not in new_objs and not (t.endswith('-b') and t[:-2] in splits):
+                if not t.startswith('appG-') and t not in base_ids and t not in new_ids and t not in new_objs and not (t.endswith('-b') and t[:-2] in splits):
                     errors.append('%s: link to #%s has no target' % (cid, t))
     if errors:
         print('\n'.join('  FAIL ' + e for e in errors)); print('course build: %d problem(s), nothing written' % len(errors)); return 1
@@ -412,6 +422,7 @@ def main():
     D['ch'].append({'id': 'appG', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix G', 't': 'Study Calendars for 3, 5 and 10 Hours a Week', 's': 'Study calendars', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
     s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 2, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', ''], ['M', len(D['ch']) - 1, 'appG', 'Appendix G', 'Study Calendars for 3, 5 and 10 Hours a Week', '']]
     s2 += [['S', len(D['ch']) - 1, b['i'], 'Appendix G', b['t'], ''] for b in app['blocks'] if 'i' in b]
+    chapters['appG'] = ''.join(to_text(b['c']) for b in app['blocks']); graduate.build(D, order, chapters)
     page = arrange.arrange(page, D, [s1, s2])
     m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
     page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]

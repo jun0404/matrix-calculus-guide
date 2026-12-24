@@ -1,0 +1,224 @@
+# g-lan G5
+label: Module G5
+title: Local Asymptotic Normality: Contiguity, Local Power and Models Without a Derivative
+short: Contiguity and local asymptotic normality
+src: New graduate module. It continues Modules 30 and 31.
+The mean of a normal sample is estimated with an error of order $1/\sqrt n$. The end point of a uniform sample is estimated with an error of order $1/n$. Both are "parameters", and both estimators are maximum likelihood. The difference is visible in one object, the likelihood ratio between two parameter values that are as close as the data can still separate.
+:unit
+question: Why do some estimators converge at the rate $1/\sqrt n$ and others at the rate $1/n$?
+target: The quadratic expansion of the log-likelihood ratio in every model that is differentiable in quadratic mean ([[.lan]]).
+needs: Central limit theorem ([[mp-lln-clt]]), convergence in law ([[g-weak]]), score and information ([[st-lik-def-lik]]), Neyman-Pearson lemma ([[st-test-thm-np]]).
+later: Influence functions and orthogonal scores. Lower bounds by testing.
+counter: The uniform law on $(0,\theta)$, whose support moves with $\theta$ ([[.unif]]).
+use: Deciding whether a paper may use "standard regularity conditions", and what fails if it may not.
+ready: You can find the rate of a new model from the Hellinger distance of neighboring laws ([[.p-assess]]).
+next: [[.p-cont]]
+:goal
+- Compute the likelihood ratio at distance $h/\sqrt n$ exactly in the normal model.
+- Use contiguity to transfer a limit from one law to another.
+- Prove local asymptotic normality from differentiability in quadratic mean.
+- Recognize the two classical failures: a moving support and a boundary parameter.
+:gloss
+$P_{\theta}^n$ | law on $n$ observations | product law | [[.cont]] | joint law of an independent sample
+$L_n$ | random variable, at least 0 | density of the absolutely continuous part | [[.cont]] | likelihood ratio $dQ_n/dP_n$
+$Q_n\triangleleft P_n$ | relation of sequences | none | [[.cont]] | $P_n(A_n)\to0$ implies $Q_n(A_n)\to0$
+$\dot\ell$ | function of $x$ | per observation | [[.dqm]] | score at $\theta$
+$I$ | nonnegative number | per observation | [[.dqm]] | $I=\E\,\dot\ell(X)^2$, Fisher information
+$\Delta_n$ | random variable | $n^{-1/2}\sum$ | [[.lan]] | normalized score $n^{-1/2}\sum\dot\ell(X_i)$
+=== scale | The scale at which two laws are hard to separate
+:ex gauss | The normal model, exactly
+$X_1,\dots,X_n$ are independent with law $N(\theta,\sigma^2)$. Compare $\theta$ with $\theta+\tfrac h{\sqrt n}$. Expanding the squares gives, for every $n$,
+$$\log\frac{dP^n_{\theta+h/\sqrt n}}{dP^n_\theta}=\frac h{\sigma^2}\sqrt n(\bar X-\theta)-\frac{h^2}{2\sigma^2} .$$
+Under $P_\theta^n$ this is $N\big(-\tfrac{h^2}{2\sigma^2},\tfrac{h^2}{\sigma^2}\big)$. Two things are remarkable. There is no remainder and no dependence on $n$. And the mean is minus one half of the variance, which is what $\E e^{\log L}=1$ requires for a normal variable.
+
+If the difference of the parameters is $h$ and not $h/\sqrt n$, the log ratio is of order $n$ and the two laws separate completely. If it is $h/n$, the ratio tends to 1 and no test can tell them apart. So $1/\sqrt n$ is the interesting scale.
+:def cont | Likelihood ratio and contiguity
+Let $P_n,Q_n$ be laws on the same space. Write $Q_n=L_nP_n+Q_n^\perp$ with the density $L_n$ of the absolutely continuous part ([[mp-change-rn]]) and a singular part. The sequence $Q_n$ is **contiguous** to $P_n$, $Q_n\triangleleft P_n$, if $P_n(A_n)\to0$ implies $Q_n(A_n)\to0$ for all events $A_n$.
+:text
+Contiguity is absolute continuity in the limit. It has a practical meaning: everything that is "$o(1)$ in probability" under $P_n$ is also $o(1)$ in probability under $Q_n$.
+:lem first | Le Cam's first lemma
+Suppose $L_n\Rightarrow V$ under $P_n$, and ‹h1|$\E V=1$›. Then $Q_n\triangleleft P_n$.
+:proof
+%step Cut the density
+For $K\gt0$ and any event $A_n$,
+$$Q_n(A_n)\le\int_{A_n}\min(L_n,K)\,dP_n+\Big(1-\int\min(L_n,K)\,dP_n\Big)\le K\,P_n(A_n)+1-\E_{P_n}\min(L_n,K) .$$
+%why The bracket is the total mass of $Q_n$ that is not contained in $\min(L_n,K)P_n$. It contains the singular part and the part with a large density at the same time.
+%step Pass to the limit
+%gap Let first $n\to\infty$ and then $K\to\infty$. Why is the order important, and where is $\E V=1$ used? | $v\mapsto\min(v,K)$ is bounded and continuous for $v\ge0$. | "$\E_{P_n}L_n=1$, so the bracket goes to 0 for $K\to\infty$." This would need uniformity in $n$, and $\E_{P_n}L_n$ can be smaller than 1. The convergence in law gives the uniformity, and $\E V=1$ says that no mass is lost in the limit.
+%use h1
+If $P_n(A_n)\to0$, then $\limsup Q_n(A_n)\le1-\E\min(V,K)$ for every $K$. For $K\to\infty$ the right side tends to $1-\E V=0$ by monotone convergence.
+%end
+:hyps
+h1 | needed | It always holds that $\E V\le1$. In [[.unif]] we find $\E V=e^{-h/\theta}\lt1$, and contiguity fails. In fact the condition is also necessary.
+:lem third | Le Cam's third lemma
+Suppose under $P_n$
+$$\begin{pmatrix}T_n\\\log L_n\end{pmatrix}\Rightarrow N\left(\begin{pmatrix}\mu\\-\frac{s^2}2\end{pmatrix},\begin{pmatrix}v&\tau\\\tau&s^2\end{pmatrix}\right) .$$
+Then $T_n\Rightarrow N(\mu+\tau,v)$ under $Q_n$.
+:proof
+%step The limit law of the density
+$V=e^\Lambda$ with $\Lambda\sim N(-\tfrac{s^2}2,s^2)$ has mean 1. By [[.first]] $Q_n\triangleleft P_n$, and the mass of the singular part goes to 0, since it is at most the bracket in that proof.
+%step Means under $Q_n$
+Let $f$ be bounded and continuous. Then $\E_{Q_n}f(T_n)=\E_{P_n}f(T_n)L_n+o(1)$. Replace $L_n$ by $\min(L_n,K)$ with an error of at most $\sup|f|\,(1-\E_{P_n}\min(L_n,K))$, which is small for large $K$ uniformly in large $n$. The function $(t,l)\mapsto f(t)\min(e^l,K)$ is bounded and continuous. So $\E_{Q_n}f(T_n)\to\E f(T)e^\Lambda$, where $(T,\Lambda)$ has the limit law.
+%step Tilt a normal law
+Let $T,\Lambda$ be jointly normal. The law with density $e^\Lambda$ has the moment generating function $\E e^{uT+\Lambda}=\exp\big(u\mu-\tfrac{s^2}2+\tfrac12(u^2v+2u\tau+s^2)\big)=\exp\big(u(\mu+\tau)+\tfrac12u^2v\big)$. This is $N(\mu+\tau,v)$.
+:text
+In words: **a local change of the parameter shifts the limit of every statistic by its covariance with the log-likelihood ratio.** The variance does not change.
+:check Let $T_n=\sqrt n(\bar X-\theta)$ in the normal model. What is $\tau$, and what does the lemma say under $P_{\theta+h/\sqrt n}$?
+:answer $\log L_n=\tfrac h{\sigma^2}T_n-\tfrac{h^2}{2\sigma^2}$, so $\tau=\tfrac h{\sigma^2}\sigma^2=h$. The limit is $N(h,\sigma^2)$, which is also the exact law.
+:memo
+- **Local ratio, normal model.** $\log L_n=\tfrac h{\sigma^2}\sqrt n(\bar X-\theta)-\tfrac{h^2}{2\sigma^2}$.
+- **Contiguity.** $P_n(A_n)\to0$ implies $Q_n(A_n)\to0$. Enough: $L_n\Rightarrow V$ with $\E V=1$.
+- **Third lemma.** The limit law of $T_n$ is shifted by $\tau=$ covariance with the log ratio.
+=== smooth | Differentiability in quadratic mean and the main theorem
+Which models look like the normal model on the scale $1/\sqrt n$? Not every differentiable density qualifies, and some densities with kinks do. The right condition is about the square root of the density. We write everything for a one-dimensional parameter. For vectors replace $h\dot\ell$ by $h^T\dot\ell$.
+:def dqm | Differentiable in quadratic mean
+Let $P_\theta$ have the densities $p_\theta$ with respect to a measure $\nu$. The model is **differentiable in quadratic mean** at $\theta$ with the score $\dot\ell\in L^2(P_\theta)$ if
+$$\int\Big(\sqrt{p_{\theta+u}}-\sqrt{p_\theta}-\tfrac12u\,\dot\ell\sqrt{p_\theta}\Big)^2d\nu=o(u^2)\qquad(u\to0) .$$
+:text
+The factor $\tfrac12\dot\ell\sqrt p$ is the derivative of $\sqrt{p_\theta}$ if the usual derivatives exist. The space $L^2(\nu)$ is natural because $\int(\sqrt{p_\theta})^2=1$: a model is a curve on the unit sphere of a Hilbert space.
+:lem center | The score has mean 0
+If the model is differentiable in quadratic mean, then $\E_\theta\dot\ell=0$, and with $I=\E_\theta\dot\ell^2$ the Hellinger distance satisfies $\int(\sqrt{p_{\theta+u}}-\sqrt{p_\theta})^2d\nu=\tfrac14Iu^2+o(u^2)$.
+:proof
+Let $D_u=\sqrt{p_{\theta+u}}-\sqrt{p_\theta}$. By definition $D_u/u\to\tfrac12\dot\ell\sqrt{p_\theta}$ in $L^2(\nu)$, which gives the second claim. Both square roots have norm 1, so $0=\norm{\sqrt{p_{\theta+u}}}^2-\norm{\sqrt{p_\theta}}^2=2\ip{D_u}{\sqrt{p_\theta}}+\norm{D_u}^2$. Divide by $u$ and let $u\to0$: $0=\ip{\dot\ell\sqrt{p_\theta}}{\sqrt{p_\theta}}=\E_\theta\dot\ell$.
+:ex lap | A kink does not matter, a jump does
+*Laplace location*, $p_\theta(x)=\tfrac12e^{-|x-\theta|}$. The logarithm has a kink at $x=\theta$. The model is differentiable in quadratic mean with $\dot\ell(x)=\operatorname{sign}(x-\theta)$, $I=1$: outside the interval between $\theta$ and $\theta+u$ the square root is smooth with a bounded second derivative relative to $\sqrt{p_\theta}$, and on this interval of length $|u|$ the integrand is of order $u^2$, together $O(|u|^3)$.
+
+*Uniform on $(0,\theta)$.* For $u\gt0$, $\sqrt{p_{\theta+u}}$ is positive on $(\theta,\theta+u)$, where $\sqrt{p_\theta}=0$. This interval alone contributes $\tfrac u{\theta+u}$ to the integral. That is of order $u$ and not $o(u^2)$.
+:thm lan | Local asymptotic normality
+Let ‹h1|$X_1,\dots,X_n$ be independent with law $P_\theta$› in a model that is ‹h2|differentiable in quadratic mean at $\theta$›. Let ‹h3|$h$ be fixed› and $L_n=dP^n_{\theta+h/\sqrt n}/dP_\theta^n$. Then under $P_\theta$
+$$\log L_n=h\,\Delta_n-\tfrac12h^2I+o_P(1),\qquad\Delta_n=\frac1{\sqrt n}\sum_{i=1}^n\dot\ell(X_i)\Rightarrow N(0,I) .$$
+:proof
+%step Square roots
+%use h2
+Write $p=p_\theta$, $p_n=p_{\theta+h/\sqrt n}$, $g=h\dot\ell$, and
+$$W_{ni}=2\Big(\sqrt{\tfrac{p_n}p(X_i)}-1\Big) .$$
+Then $\log L_n=2\sum_i\log(1+\tfrac12W_{ni})$. The definition with $u=h/\sqrt n$ says $\E\big(\sqrt nW_{n1}-g(X_1)\big)^2\to0$. (On the set $p=0$ there are no observations.)
+%why The logarithm of the density itself may fail to be integrable. Its square root is always in $L^2$. This is why the proof goes through $W_{ni}$.
+%step The sum of the $W_{ni}$
+%gap Show $\sum_iW_{ni}=\tfrac1{\sqrt n}\sum_ig(X_i)-\tfrac14\E g^2+o_P(1)$. Where does the constant come from, although $g$ has mean 0? | Compute the mean of $W_{ni}$ from $\int(\sqrt{p_n}-\sqrt p)^2$. | "$\sqrt nW_{ni}\approx g(X_i)$, so the two sums differ by $o_P(1)$." The error per term is $o(n^{-1/2})$ in $L^2$, and there are $n$ terms. The random parts of the errors cancel, their means add up. The sum of the means is exactly the constant.
+%use h1 h2
+*Mean.* $\E W_{n1}=2\int\sqrt{p_np}\,d\nu-2=-\int(\sqrt{p_n}-\sqrt p)^2d\nu$, since both densities integrate to 1. By [[.center]] $n\,\E W_{n1}\to-\tfrac14\E g^2$.
+
+*Fluctuation.* $\Var\big(\sum_iW_{ni}-\tfrac1{\sqrt n}\sum_ig(X_i)\big)\le\E\big(\sqrt nW_{n1}-g(X_1)\big)^2\to0$. Since $\E g=0$, the claim follows from Chebyshev's inequality.
+%end
+%step The sum of the squares and the maximum
+%use h1 h2
+$\sum W_{ni}^2=\tfrac1n\sum(\sqrt nW_{ni})^2$. The mean of $|(\sqrt nW_{n1})^2-g^2|$ goes to 0 by Cauchy-Schwarz, so $\sum W_{ni}^2=\tfrac1n\sum g(X_i)^2+o_P(1)\to\E g^2$ in probability by the law of large numbers. For the maximum, $P(\max_i|W_{ni}|\gt\eps)\le n\,P(|W_{n1}|\gt\eps)\le n\,P\big(|g|\gt\tfrac\eps2\sqrt n\big)+n\,P\big(|\sqrt nW_{n1}-g|\gt\tfrac\eps2\sqrt n\big)$. The first term is at most $\tfrac4{\eps^2}\E g^2\mathbf 1\{|g|\gt\tfrac\eps2\sqrt n\}\to0$ by dominated convergence, the second at most $\tfrac4{\eps^2}\E(\sqrt nW_{n1}-g)^2\to0$.
+%step Expand the logarithm
+%use h3
+For $|w|\le1$, $\big|\log(1+\tfrac w2)-\tfrac w2+\tfrac{w^2}8\big|\le|w|^3$. On the event $\max|W_{ni}|\le\eps$
+$$\log L_n=\sum_iW_{ni}-\frac14\sum_iW_{ni}^2+R_n,\qquad|R_n|\le2\eps\sum_iW_{ni}^2 .$$
+So $\log L_n=\tfrac1{\sqrt n}\sum g(X_i)-\tfrac14\E g^2-\tfrac14\E g^2+o_P(1)=h\Delta_n-\tfrac12h^2I+o_P(1)$. The central limit theorem gives the law of $\Delta_n$.
+:hyps
+h1 | setting | Independence gives the product and the central limit theorem. For dependent data the statement "local asymptotic normality" is made the definition, and it is proved with martingale limit theorems.
+h2 | needed | [[.unif]] has a different limit and a different rate. A sufficient condition that can be checked: $\theta\mapsto\sqrt{p_\theta(x)}$ is continuously differentiable for almost every $x$ and $I$ is finite and continuous in $\theta$ (van der Vaart 1998, Lemma 7.6, quoted).
+h3 | weaker | The expansion holds uniformly for $|h|\le M$ and for converging sequences $h_n\to h$. It does not hold uniformly over all $h$.
+:cor power | Local power of a test
+In the situation of the theorem let $T_n=\tfrac1{\sqrt n}\sum\psi(X_i)+o_P(1)$ under $P_{\theta_0}$, with $\E\psi=0$, $v=\E\psi^2\in(0,\infty)$ and $c=\E\psi\dot\ell$. The test that rejects for $T_n\gt z_\alpha\sqrt v$ has the limiting level $\alpha$, and under $\theta_0+\tfrac h{\sqrt n}$, $h\gt0$, the limiting power $1-\Phi\big(z_\alpha-\tfrac{hc}{\sqrt v}\big)$. This is largest, for all $h\gt0$ at once, if $\psi$ is a positive multiple of $\dot\ell$.
+:proof
+The pair $\big(\tfrac1{\sqrt n}\sum\psi(X_i),\Delta_n\big)$ converges to a normal law by the central limit theorem, so [[.third]] applies with $\tau=hc$. The term $o_P(1)$ stays $o_P(1)$ under the alternatives by contiguity. So $T_n\Rightarrow N(hc,v)$. By Cauchy-Schwarz $\tfrac{c}{\sqrt v}\le\sqrt I$ with equality for multiples of $\dot\ell$.
+:check The median and the mean both estimate the center $\theta$ of a Laplace law. The mean has $\psi(x)=x-\theta$ with $v=2$, the median has $\psi(x)=\operatorname{sign}(x-\theta)$ with $v=1$. In both cases $\E\psi\dot\ell=1$. How many observations does the test with the mean need for the same local power?
+:answer The power depends on $\tfrac h{\sqrt v}$. For the mean $h$ must be larger by the factor $\sqrt2$. Since $h=\sqrt n(\theta-\theta_0)$, this means twice as many observations. The median test is optimal here, because $\operatorname{sign}$ is the score.
+:memo
+- **Differentiable in quadratic mean.** $\sqrt{p_{\theta+u}}=\sqrt{p_\theta}+\tfrac u2\dot\ell\sqrt{p_\theta}+o(u)$ in $L^2$. Then $\E\dot\ell=0$.
+- **LAN.** $\log L_n=h\Delta_n-\tfrac12h^2I+o_P(1)$, $\Delta_n\Rightarrow N(0,I)$.
+- **Where the half comes from.** $-\tfrac14I$ from the means, $-\tfrac14I$ from the squares.
+- **Local power.** $1-\Phi(z_\alpha-hc/\sqrt v)$, largest for the score.
+=== failure | Two models that are not regular
+:thm unif | The end point of a uniform law
+Let $X_1,\dots,X_n$ be independent and uniform on $(0,\theta)$, $M=\max X_i$. (i) $n\big(1-\tfrac M\theta\big)\Rightarrow\operatorname{Exp}(1)$. (ii) For $h\gt0$ let $Q_n=P^n_{\theta+h/n}$, $P_n=P_\theta^n$. Then $L_n$ is the constant $\big(1+\tfrac h{n\theta}\big)^{-n}\to e^{-h/\theta}$. $P_n$ is contiguous to $Q_n$, but $Q_n$ is not contiguous to $P_n$. (iii) On the scale $h/\sqrt n$ the likelihood ratio tends to 0.
+:proof
+%step The maximum
+For $0\le t\le n$, $P\big(n(1-\tfrac M\theta)\gt t\big)=P\big(M\lt\theta(1-\tfrac tn)\big)=\big(1-\tfrac tn\big)^n\to e^{-t}$.
+%step The ratio
+The density of $Q_n$ is $(\theta+\tfrac hn)^{-n}$ on the cube $(0,\theta+\tfrac hn)^n$, that of $P_n$ is $\theta^{-n}$ on $(0,\theta)^n$. So $L_n=\big(\tfrac\theta{\theta+h/n}\big)^n$ $P_n$-almost surely.
+%step Contiguity in one direction only
+%gap Find events with $P_n(A_n)=0$ and $Q_n(A_n)\not\to0$. | Where can $Q_n$ put mass and $P_n$ cannot? | "$L_n$ converges to a positive constant, so the two laws are close." The density on the common cube is close to a constant, but this constant is $e^{-h/\theta}\lt1$. The missing mass $1-e^{-h/\theta}$ sits outside the cube.
+$A_n=\{M\gt\theta\}$ has $P_n(A_n)=0$ and $Q_n(A_n)=1-\big(\tfrac\theta{\theta+h/n}\big)^n\to1-e^{-h/\theta}$. In the other direction $P_n=L_n^{-1}Q_n$ on the cube with the bounded density $L_n^{-1}\le e^{h/\theta}$, so $P_n(A_n)\le e^{h/\theta}Q_n(A_n)$.
+%end
+%step The larger scale
+$\big(1+\tfrac h{\sqrt n\,\theta}\big)^{-n}\to0$.
+:text
+**The step that fails.** The derivative of $\log p_\theta(x)=-\log\theta$ is $-\tfrac1\theta$ on the support. Its mean is $-\tfrac1\theta$ and not 0. The usual proof exchanges $\tfrac d{d\theta}$ and $\int_0^\theta$ and forgets that the limits of integration move. In the language of this unit: the Hellinger distance between $P_\theta$ and $P_{\theta+u}$ is of order $u$ and not $u^2$.
+
+**The rule behind both rates.** $n$ observations separate $\theta$ and $\theta+u$ if $n$ times the squared Hellinger distance is of order 1 (one direction of this is [[.p-hell]]). For differentiable models this distance is $\tfrac14Iu^2$, so $u\approx n^{-1/2}$. For the uniform model it is of order $u$, so $u\approx n^{-1}$.
+:prop wilks | A parameter on the boundary
+Let $X_i\sim N(\theta,1)$ with the parameter set $\Theta=[0,\infty)$ and $\theta_0=0$. The likelihood ratio statistic $2\log\big(\sup_{\theta\ge0}L(\theta)/L(0)\big)$ equals $\max(0,\sqrt n\bar X)^2$. Under $\theta_0$ its law is $\tfrac12\delta_0+\tfrac12\chi^2_1$ for every $n$, and not $\chi^2_1$ as in [[st-asym-thm-wilks]].
+:proof
+The log-likelihood ratio is $n\theta\bar X-\tfrac n2\theta^2$. Over $\theta\ge0$ it is maximal at $\hat\theta=\max(0,\bar X)$ with the value $\tfrac n2\max(0,\bar X)^2$. Under $\theta_0$, $\sqrt n\bar X\sim N(0,1)$. It is negative with probability $\tfrac12$. Given that it is positive, its square has the law of $Z^2$ given $Z\gt0$, which is $\chi_1^2$ by symmetry.
+:text
+**Consequence.** With the critical value $3.841$ of $\chi^2_1$ the level is not 5 percent but $\tfrac12\cdot0.05=2.5$ percent. The correct critical value is $2.706$. The proof of Wilks' theorem expands around an *interior* maximum, where the derivative of the likelihood is 0. At a boundary the derivative need not vanish. The same happens for a variance component tested against 0 and for the weight of a mixture.
+:check In [[.wilks]] suppose the true parameter is $\theta_0=0.3$, in the interior. Is the limit law of the statistic for the hypothesis $\theta=0.3$ then $\chi^2_1$?
+:answer Yes. For large $n$, $\bar X\gt0$ with probability tending to 1, and then the restriction $\theta\ge0$ does not act. For moderate $n$ and $\theta_0$ of order $1/\sqrt n$ the approximation is poor. This is one more reason to look at local parameters.
+:memo
+- **Uniform end point.** $n(1-M/\theta)\Rightarrow\operatorname{Exp}(1)$. The support moves, the score does not have mean 0, contiguity holds in one direction only.
+- **Rates.** $u$ is found by $n\cdot(\text{squared Hellinger distance of }P_\theta,P_{\theta+u})\approx1$.
+- **Boundary.** $\tfrac12\delta_0+\tfrac12\chi^2_1$, critical value $2.706$ for the level 5 percent.
+=== practice | Problems and assessment
+:practice
+:problem p-cont | Contiguity in the normal model | 1
+$P_n=N(0,1)^{\otimes n}$ and $Q_n=N(m_n,1)^{\otimes n}$. (a) Show $Q_n\triangleleft P_n$ if $\sqrt nm_n$ is bounded. (b) Show that it fails if $\sqrt n|m_n|\to\infty$ along a subsequence.
+:hint For (a) go to a subsequence on which $\sqrt nm_n$ converges.
+:sol
+(a) If contiguity fails, there are $A_n$ with $P_n(A_n)\to0$ and a subsequence with $Q_n(A_n)\ge\eps$. Choose a further subsequence with $\sqrt nm_n\to h$. There $\log L_n\sim N(-\tfrac{nm_n^2}2,nm_n^2)\Rightarrow N(-\tfrac{h^2}2,h^2)$, and $\E V=1$. So $Q_n(A_n)\to0$ along it, a contradiction.
+
+(b) Let $\sqrt nm_n\to\infty$ (the other sign is similar) and $A_n=\{\sqrt n\bar X\gt\tfrac12\sqrt nm_n\}$. Then $P_n(A_n)\to0$ and $Q_n(A_n)\to1$.
+:problem p-hell | Testing and the Hellinger distance | 2
+For laws $P,Q$ with densities $p,q$ let $H^2(P,Q)=\int(\sqrt p-\sqrt q)^2$ and $\rho=\int\sqrt{pq}=1-\tfrac12H^2$. (a) Show $\rho(P^n,Q^n)=\rho(P,Q)^n$. (b) Show that every test satisfies $P(\text{reject})+Q(\text{accept})\ge\int\min(p,q)\ge\tfrac12\rho^2$. (c) Conclude: if $nH^2(P,Q)\le1$ and $n\ge2$, the sum of the two error probabilities is at least $\tfrac18$. (d) Which rate does this give as a barrier in a differentiable model and in the uniform model?
+:hint $\int\min(p,q)\int\max(p,q)\ge\big(\int\sqrt{pq}\big)^2$.
+:sol
+(a) The integral of a product over product measures is the product.
+
+(b) The sum is $\int\phi p+(1-\phi)q\ge\int\min(p,q)$. By Cauchy-Schwarz $\rho^2=\big(\int\sqrt{\min(p,q)\max(p,q)}\big)^2\le\int\min\cdot\int\max\le2\int\min(p,q)$.
+
+(c) $\rho^{2n}=(1-\tfrac12H^2)^{2n}\ge\big(1-\tfrac1{2n}\big)^{2n}\ge\big(\tfrac34\big)^4=0.316$ for $n\ge2$. Half of it is $0.158\ge\tfrac18$.
+
+(d) $H^2=\tfrac14Iu^2(1+o(1))$ gives $u\approx2/\sqrt{nI}$. In the uniform model $H^2\approx u/\theta$ gives $u\approx\theta/n$. Parameters that are closer than this cannot be separated reliably.
+:problem p-hodges | An estimator that is too good at one point | 2
+$X_i\sim N(\theta,1)$ and $\hat\theta=\bar X$ if $|\bar X|\ge n^{-1/4}$, $\hat\theta=0$ otherwise. (a) Find the limit law of $\sqrt n(\hat\theta-\theta)$ for $\theta=0$ and for fixed $\theta\ne0$. (b) Find the limit in probability of $\sqrt n(\hat\theta-\theta_n)$ under $\theta_n=\tfrac h{\sqrt n}$. (c) Compute $\sup_{|h|\le M}\lim n\E(\hat\theta-\theta_n)^2$ and compare with $\bar X$. (d) What does this say about "the estimator has asymptotic variance 0 at $\theta=0$"?
+:hint Under $\theta_n$ the event $|\bar X|\ge n^{-1/4}$ has a probability that goes to 0. Use contiguity or compute it.
+:sol
+(a) $\theta=0$: $P(\hat\theta=0)\to1$, so the limit is 0. $\theta\ne0$: $P(\hat\theta=\bar X)\to1$, limit $N(0,1)$.
+
+(b) $P_0(\hat\theta\ne0)\to0$. By contiguity the same holds under $\theta_n$. So $\sqrt n(\hat\theta-\theta_n)=-h$ with probability tending to 1.
+
+(c) The limit is $h^2$, and the supremum is $M^2$, larger than 1 for $M\gt1$. (The contribution of the rare event goes to 0, because $n^{1/4}$ grows faster than every moment needs.) For $\bar X$ it is 1 for all $h$.
+
+(d) It is true at the single point and useless nearby. The gain at 0 is paid at distance $1/\sqrt n$. Statements about one fixed $\theta$ do not describe the behavior for given $n$, statements about local parameters do.
+:problem p-exp | A shifted exponential law | 2
+$p_\theta(x)=e^{-(x-\theta)}$ for $x\gt\theta$. (a) Find the law of $n(\min X_i-\theta)$. (b) Compute $L_n$ for $\theta+\tfrac hn$, $h\gt0$, under $P_\theta$, its limit law and the mean of the limit. (c) Which of the two laws is contiguous to the other? (d) Compare the mean squared errors of $\min X_i-\tfrac1n$ and $\bar X-1$.
+:sol
+(a) $P(\min X_i-\theta\gt t)=e^{-nt}$. So it is $\operatorname{Exp}(1)$ for every $n$.
+
+(b) $L_n=e^{h}\mathbf 1\{\min X_i\gt\theta+\tfrac hn\}$. It equals $e^h$ with probability $e^{-h}$ and 0 otherwise, for every $n$. The mean is 1.
+
+(c) $P_{\theta+h/n}\triangleleft P_\theta$ by the first lemma. The converse fails: the event $\min X_i\le\theta+\tfrac hn$ has probability $1-e^{-h}$ under $\theta$ and 0 under $\theta+\tfrac hn$.
+
+(d) Both are unbiased. The first has the variance $\tfrac1{n^2}$, the second $\tfrac1n$.
+:problem p-mix | A mixture weight at 0 | 2
+$X_i$ has the density $(1-\pi)\varphi(x)+\pi\varphi(x-1)$ with $\pi\in[0,1]$, and $\varphi$ is the standard normal density. (a) Compute the score at $\pi=0$ and the information. (b) Find the limit law of the likelihood ratio statistic for $\pi=0$, using a quadratic expansion. (c) What changes if the second mean $\mu$ is unknown? Name the assumption of the expansion that fails.
+:hint In (a) $\dot\ell(x)=\tfrac{\varphi(x-1)}{\varphi(x)}-1$.
+:sol
+(a) $\dot\ell(x)=e^{x-1/2}-1$, mean 0, $I=\E e^{2X-1}-1=e-1$.
+
+(b) For $\pi=\tfrac h{\sqrt n}$, $h\ge0$, twice the log ratio is $2h\Delta_n-h^2I+o_P(1)$. Over $h\ge0$ the maximum is $\max(0,\Delta_n)^2/I\Rightarrow\tfrac12\delta_0+\tfrac12\chi_1^2$. (One has to show that the maximizer is of order $n^{-1/2}$. The log-likelihood is concave in $\pi$, which gives this.)
+
+(c) At $\pi=0$ the parameter $\mu$ disappears from the density. The information about it is 0, so the expansion in $(\pi,\mu)$ at one point does not exist. The statistic becomes a supremum of a process indexed by $\mu$, and over an unbounded range of $\mu$ it even diverges.
+:problem p-assess | Assessment: between smooth and jump | 3
+Let $a\gt0$ and $p_\theta(x)=\tfrac1{\Gamma(a)}(x-\theta)^{a-1}e^{-(x-\theta)}$ for $x\gt\theta$, a shifted Gamma law. (a) For which $a$ is $\E_\theta\big(\partial_\theta\log p_\theta(X)\big)^2$ finite? (b) For $1\lt a\lt2$ show that the squared Hellinger distance between $\theta$ and $\theta+u$ is at least $c\,u^a$. (c) Let $M=\min X_i$. Find $b_n$ such that $b_n(M-\theta)$ has a limit law, and give the law. (d) A paper claims: "The model has a smooth density for $a=1.5$ on its support, so maximum likelihood is asymptotically normal at rate $\sqrt n$ with variance given by the inverse Fisher information." Correct it, and give the best rate that (b) allows with [[.p-hell]]. (e) What is the situation for $a\gt2$?
+:hint For (b) look only at the interval $(\theta,\theta+u)$.
+:hint For (c) $P(X-\theta\le t)\approx\tfrac{t^a}{\Gamma(a+1)}$ for small $t$.
+:sol
+(a) $\partial_\theta\log p_\theta=-\tfrac{a-1}{x-\theta}+1$. Near $x=\theta$ its square times the density behaves like $(x-\theta)^{a-3}$. This is integrable for $a\gt2$ (and trivially for $a=1$, where the term disappears, although the model is not regular there).
+
+(b) On $(\theta,\theta+u)$ the density $p_{\theta+u}$ is 0. So the squared distance is at least $\int_\theta^{\theta+u}p_\theta=\tfrac1{\Gamma(a)}\int_0^ut^{a-1}e^{-t}dt\ge\tfrac{e^{-u}u^a}{\Gamma(a+1)}$.
+
+(c) $P(M-\theta\gt t)=\big(1-\tfrac{t^a}{\Gamma(a+1)}(1+o(1))\big)^n$. With $b_n=\big(\tfrac n{\Gamma(a+1)}\big)^{1/a}$ and $t=s/b_n$ this tends to $e^{-s^a}$, a Weibull law.
+
+(d) The information is infinite, and the support moves with $\theta$. For $a=1.5$ the minimum alone has an error of order $n^{-1/a}=n^{-2/3}$, which is smaller than $n^{-1/2}$. The barrier: the squared Hellinger distance is of order $u^a$ for $1\lt a\lt2$, a matching upper bound holds as well, so $\theta$ and $\theta+u$ cannot be separated for $u\ll n^{-1/a}$. The best rate is $n^{-1/a}$. The limit law is not normal.
+
+(e) For $a\gt2$ the square root of the density is differentiable in quadratic mean, although the support still moves. The information is finite, the rate is $\sqrt n$, and [[.lan]] applies. The minimum has the slower rate $n^{-1/a}$. A moving support alone is not the problem. What matters is how much mass sits near the moving edge.
+:rubric
+**10 points.** (a) 2: derivative (1), condition $a\gt2$ (1). (b) 2: restriction to the interval (1), power $u^a$ (1). (c) 2: scale (1), limit (1). (d) 3: infinite information or moving support named (1), rate $n^{-1/a}$ from the minimum (1), barrier by the Hellinger distance (1). (e) 1.
+:wrong
+For (e): "The support depends on $\theta$, so the standard theory never applies." The condition is differentiability in quadratic mean. For $a\gt2$ the density vanishes fast enough at the edge, and the mass on the interval between the two supports is $O(u^a)=o(u^2)$.

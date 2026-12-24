@@ -1,0 +1,11 @@
+# fr-bayes 89
+=== after:fr-bayes-set5
+:prove
+With the normal model you can prove a Bernstein-von Mises theorem completely.
+
+**Task.** $X_i\sim N(\theta_0,1)$, and the prior has a bounded density $\pi$ that is continuous and positive at $\theta_0$. Prove that the posterior law of $\sqrt n(\theta-\bar X)$ converges to $N(0,1)$ in total variation, in probability. Where does the proof use that $\theta_0$ is an interior point with $\pi(\theta_0)\gt0$?
+:hint Write the posterior density of $h=\sqrt n(\theta-\bar X)$ and use Scheffé's lemma.
+:sol
+The likelihood is proportional to $e^{-n(\theta-\bar X)^2/2}$. So the posterior density of $h$ is $\tfrac{\pi(\bar X+h/\sqrt n)\varphi(h)}{\int\pi(\bar X+u/\sqrt n)\varphi(u)du}$. Go to a subsequence with $\bar X\to\theta_0$ almost surely. For every $h$ the numerator tends to $\pi(\theta_0)\varphi(h)$. It is dominated by $\sup\pi\cdot\varphi(h)$, so the denominator tends to $\pi(\theta_0)\gt0$. The densities converge pointwise to $\varphi$, hence in total variation.
+
+If $\pi(\theta_0)=0$ or $\theta_0$ is a boundary point of the support, the limit of the numerator is different, for example a normal law cut off at 0, as in [[g-lan-wilks]].

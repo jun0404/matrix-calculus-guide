@@ -1,0 +1,7 @@
+# gen 41
+=== after:gen-p3
+:note Where did the logarithm come from?
+The bound contains $\log(n+1)$. The unit [[g-log]] continues this problem. It asks whether the logarithm belongs to thresholds or to the proof, and answers with a complete argument: the exact order is $n^{-1/2}$. [[g-log-lab-thr|Start with the experiment]] or [[g-log-main|go to the theorem]].
+=== after:gen-bk-p6
+:note More about chaining
+The unit [[g-log]] proves the chaining bound for finite sets with explicit constants, applies it to thresholds, and returns to this problem in [[g-log-revisit]].

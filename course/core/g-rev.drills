@@ -1,0 +1,39 @@
+=== denoise
+:drill d1 | A Gaussian denoiser
+$X_0\sim N(0,4)$, $X=X_0+Z$. Compute $\E[X_0\mid X=x]$, the score and the constant $C$ of the regression.
+:hint
+$X\sim N(0,5)$, and $\Var(Z\mid X)=\tfrac{4}{5}$.
+:sol
+$\tfrac45x$, $-\tfrac x5$, and $C=0.8$.
+:drill d2 | Check the identity
+For the same example verify $\tfrac{\E[X_0\mid x]-x}{s^2}$ with $s=1$.
+:hint
+$\tfrac45x-x$.
+:sol
+$-\tfrac x5$, equal to the score of $N(0,5)$.
+=== generators
+:drill d3 | A velocity
+$X_t=B_t$ from $X_0\sim N(0,1)$. Give $p$, the velocity of the probability flow and the flow map from time 0 to $t$.
+:hint
+$p=N(0,1+t)$ and $v=-\tfrac12\nabla\log p$.
+:sol
+$v=\tfrac{x}{2(1+t)}$, and $x\mapsto\sqrt{1+t}\,x$.
+:drill d4 | A reversed drift
+For the same process give the drift of the reversed process at reversed time $s$.
+:hint
+$b=0$, $\sigma=1$.
+:sol
+$-\tfrac{y}{1+T-s}$.
+=== measure
+:drill d5 | A lost mean
+Compute $\E\tfrac1{R_T}$ for $T=4$ in the example of the Bessel process.
+:hint
+$\Phi(0.5)=0.6915$.
+:sol
+$0.383$.
+:drill d6 | A path divergence
+Two diffusions on $[0,2]$ have noise $\sqrt2$ and drifts that differ by the constant vector $(1,1)$. Compute the divergence of the path laws.
+:hint
+$\theta=\tfrac1{\sqrt2}(1,1)$.
+:sol
+$\tfrac12\cdot1\cdot2=1$.

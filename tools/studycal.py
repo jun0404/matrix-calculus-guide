@@ -121,6 +121,85 @@ def week_html(name, w, items, rev, used, B, Q, lab, need, nxt):
     return '\n'.join(out)
 
 
+def semester_data():
+    return json.load(open(os.path.join(C, 'semesters.json'), encoding='utf-8'))
+
+
+def sessions_of(x):
+    """'gen:1-4' as [('gen', 1), ...]."""
+    m, r = x.split(':'); a, b = (r.split('-') * 2)[:2]
+    return [(m, i) for i in range(int(a), int(b) + 1)]
+
+
+def semester_modules():
+    """The modules of the two plans in the order of their first use. Sets, examinations and seminars stand at the end."""
+    out = ['g-place']
+    for sem in semester_data()['semesters']:
+        for w in sem['weeks']:
+            out += [m for x in w['req'] for m, _ in sessions_of(x) if m not in out]
+    last = ['g-cum', 'g-exam', 'g-sem']
+    return [m for m in dict.fromkeys(out) if m not in last] + last
+
+
+def semesters(plans, lab, chapters):
+    """The two linked semester plans: one section each, and one with slower versions. Every week is checked."""
+    S = semester_data(); PM = S['proof_minutes']; A = lambda m: '<a class="ref" href="#%s">%s</a>' % (m, lab[m]); own = owners(chapters); names = {}
+    for h in chapters.values():
+        for i, l in re.findall(r'<div class="box thm\b[^"]*"[^>]*\bid="([^"]+)"[^>]*><div class="label">(.*?)</div>', h, re.S):
+            n = re.match(r'\s*([A-Z][a-z]+ [\w.]+)', re.sub(r'<[^>]+>', '', l)); b = re.search(r'<span class="bname">\((.*?)\)</span>', l, re.S)
+            if n:
+                names[i] = (n.group(1), b.group(1) if b else '')
+    T = lambda i: '<a class="ref" href="#%s">%s</a>%s' % (i, names[i][0], ' (%s)' % names[i][1] if names[i][1] else '')
+    ses = lambda m, i: plans[m]['sessions'][i - 1]
+    row = lambda m, i: '<li><strong>%s, session %d, %d minutes.</strong> %s</li>' % (A(m), i, ses(m, i)['min'], ses(m, i)['text'])
+    h1 = lambda m: '%.1f' % (m / 60.0)
+    seen, readsecs, out, slow, stat = set(), set(), [], [], {}
+    for sem in S['semesters']:
+        o, items, ov = [], [], []
+        for w, wk in enumerate(sem['weeks'], 1):
+            q = [y for x in wk['req'] for y in sessions_of(x)]; e = [(y, t) for x, t in wk['el'] for y in [sessions_of(x)]]
+            for m, i in q:
+                assert (m, i) not in seen and (i == 1 or (m, i - 1) in seen or m in ('conc', 'rmat', 'dopt', 'sgd', 'nsm', 'mp-modes', 'mp-lln', 'mp-cond', 'mp-change', 'kern', 'sp-proc', 'dl-ntk', 'sc-integral', 'sp-anal', 'st-asym', 'gen')), ('semester plan', sem['id'], w, m, i)
+                seen.add((m, i)); readsecs |= set(ses(m, i)['read'])
+            head = chapters[own[wk['thm']]]; sec = re.findall(r'<h3 id="([^"]+)"', head[:head.index('id="%s"' % wk['thm'])])[-1]
+            assert sec in readsecs, ('the theorem of the week is not read yet', sem['id'], w, wk['thm'], sec)
+            mn = sum(ses(m, i)['min'] for m, i in q); rev = 10 * len(q); tot = mn + PM + rev; el = sum(ses(m, i)['min'] for y, _ in e for m, i in y)
+            assert 350 <= tot <= 500, ('week outside of 6 to 8 hours', sem['id'], w, tot)
+            stat[(sem['id'], w)] = tot
+            items += [(w, ses(m, i)['min'], m, i) for m, i in q] + [(w, PM, None, 0)]
+            o.append('<h4 id="appG-%s-w%d">Week %d. %s</h4>\n<ul class="plan">' % (sem['id'], w, w, wk['t']))
+            o.append('<li><strong>Theorem of the week:</strong> %s.</li>' % T(wk['thm']))
+            o.append('<li><strong>Proof assignment, %d minutes, from a blank page:</strong> %s Start at %s.</li>' % (PM, wk['proof'][1], '<a class="ref" href="#%s">%s</a>' % (wk['proof'][0], names[wk['proof'][0]][0])))
+            o += [row(m, i) for m, i in q]
+            for y, t in e:
+                o.append('<li><strong>Elective.</strong> %s: %s, %d minutes.%s</li>' % (t, ' and '.join(filter(None, [A(y[0][0]) + ', session%s %s' % ('' if len(y) == 1 else 's', '%d' % y[0][1] if len(y) == 1 else '%d to %d' % (y[0][1], y[-1][1]))])), sum(ses(m, i)['min'] for m, i in y), ' Reading the papers themselves takes longer.' if y[0][0] == 'g-sem' else ''))
+            o.append('</ul>\n<p>Required: about %s hours (%d minutes of sessions, %d for the proof, %d of reviews).%s</p>' % (h1(tot), mn, PM, rev, ' With all electives: %s hours.' % h1(tot + el) if el else ''))
+            ov.append('<tr><td><a class="ref" href="#appG-%s-w%d">%d</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (sem['id'], w, w, wk['t'], T(wk['thm']), ', '.join(dict.fromkeys(A(m) for m, _ in q)), h1(tot)))
+        for x in sem['after']:
+            q = [y for z in x['req'] for y in sessions_of(z)]
+            for m, i in q:
+                assert (m, i) not in seen; seen.add((m, i))
+            o.append('<h4>%s</h4>\n<p>%s</p>\n<ul class="plan">%s</ul>' % (x['t'], x['text'], ''.join(row(m, i) for m, i in q)))
+        out.append('@@block i=appG-%s\n@@title %s\n<h3 id="appG-%s">%s</h3>\n<div class="tablewrap"><table>\n<tr><th>Week</th><th>Topic</th><th>Theorem of the week</th><th>Modules</th><th>Hours</th></tr>\n%s\n</table></div>\n%s' % (sem['id'], sem['title'], sem['id'], sem['title'], '\n'.join(ov), '\n'.join(o)))
+        for hrs_ in (3, 5, 10):
+            W = fill([x[1] for x in items], hrs_); at = {}
+            for k, x in enumerate(W, 1):
+                for j, _ in x[0]:
+                    at.setdefault(items[j][0], [k, k])[1] = k
+            slow.append((sem, hrs_, len(W), at))
+    tab = ['@@block i=appG-slow\n@@title The two semesters at a slower pace\n<h3 id="appG-slow">The two semesters at a slower pace</h3>\n<p>The same required sessions, proof assignments and reviews, filled into weeks of 3, 5 or 10 hours by the rule above. The numbers say in which weeks of the slower calendar the work of one week of the plan falls. Examinations, capstone and electives come on top.</p>']
+    for sem in S['semesters']:
+        r3 = dict((h, (n, at)) for s_, h, n, at in slow if s_ is sem)
+        f = lambda t: '%d' % t[0] if t[0] == t[1] else '%d to %d' % tuple(t)
+        tab.append('<h4>%s</h4>\n<div class="tablewrap"><table>\n<tr><th>Week of the plan</th><th>At 3 hours: weeks 1 to %d</th><th>At 5 hours: weeks 1 to %d</th><th>At 10 hours: weeks 1 to %d</th></tr>\n%s\n</table></div>' % (
+            sem['title'], r3[3][0], r3[5][0], r3[10][0], '\n'.join('<tr><td><a class="ref" href="#appG-%s-w%d">%d. %s</a></td>%s</tr>' % (sem['id'], w, w, wk['t'], ''.join('<td>%s</td>' % f(r3[h][1][w]) for h in (3, 5, 10))) for w, wk in enumerate(sem['weeks'], 1))))
+    lo, hi = min(stat.values()), max(stat.values())
+    intro = ('@@block i=appG-sem\n@@title Two semesters for the graduate core\n<h3 id="appG-sem">Two semesters for the graduate core</h3>\n'
+             '<p>The <a class="ref" href="#appG-sem1">first semester</a> develops analysis, probability, inference and learning theory. The <a class="ref" href="#appG-sem2">second</a> uses these tools for high-dimensional statistics, optimization, networks and diffusion models. Each has 12 teaching weeks of %s to %s hours, and one week for an examination. Slower versions are <a class="ref" href="#appG-slow">below</a>.</p>\n'
+             '<ul>\n<li><strong>Required</strong> are the sessions with a module and a number, and one proof assignment. The sessions are those of the study plans at the top of each module, with their problems.</li>\n<li><strong>Elective</strong> are the five <a class="ref" href="#g-sem">research seminars</a> and some repair lessons.</li>\n<li><strong>Before week 1:</strong> proofs in linear algebra, multivariable calculus, real analysis and elementary probability. The <a class="ref" href="#g-place">placement set</a> shows in two hours what is missing.</li>\n<li><strong>The hours are estimates.</strong> Each session counts 10 more minutes for its four reviews. Hard proofs may take twice as long.</li>\n</ul>' % (h1(lo), h1(hi)))
+    return '\n'.join([intro] + out + tab)
+
+
 def page(D, order, plans, chapters, load):
     """The chapter source of Appendix G, and the data for the planner."""
     lab = dict((c['id'], c['l'].replace('Module ', '')) for c in D['ch']); short = dict((c['id'], c['s']) for c in D['ch'])
@@ -135,7 +214,7 @@ def page(D, order, plans, chapters, load):
         wk[n] = {'n': len(full), 'min': sum(full), 'core': sum(core), 'w': dict((h, len(fill(full, h))) for h in RATES), 'wc': dict((h, len(fill(core, h, True))) for h in RATES)}
     T = wk[R[0][0]]
     o = ['@@id appG', '@@src Generated from the study plans of the modules by tools/studycal.py. It is rebuilt with every change of the course.', '@@block']
-    o.append('<p class="lead">This page turns the course, or one route through it, into a weekly plan for 3, 5 or 10 hours. Every session has its own time and its own exercises, taken from the study plan at the top of each module.</p>')
+    o.append('<p class="lead">This page turns the course, or one route through it, into a weekly plan for 3, 5 or 10 hours. For the graduate core there are two <a class="ref" href="#appG-sem">semester plans</a>. Every session has its own time and its own exercises, taken from the study plan at the top of each module.</p>')
     o.append('<div class="box note"><div class="label">What the numbers are</div>\n<p>The times are estimates from the length of the text, the number of formulas and the kind of each exercise. Nobody has measured them with students. If you need twice as long for the first three sessions, double all numbers of this page. That is normal and says nothing about your talent.</p>\n<p><strong>Complete</strong> means every exercise. <strong>Core</strong> leaves out the problems with three stars.</p></div>')
     o.append('<style>.calact{display:block;font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);margin-top:.15rem}.calbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:.6rem 0}.calbar label{display:flex;flex-direction:column;font-family:var(--font-sans);font-size:.8rem;gap:.2rem;max-width:100%}.calbar select{font:inherit;font-size:.95rem;max-width:min(100%,24rem);padding:.35rem .4rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:inherit}.calw{border-top:1px solid var(--border);padding-top:.5rem;margin-top:.8rem}.calw h4{margin:.2rem 0}</style>')
     o.append('@@block i=appG-how\n@@title How the weeks are filled\n<h3 id="appG-how">How the weeks are filled</h3>')
@@ -147,6 +226,7 @@ def page(D, order, plans, chapters, load):
              '<li><strong>A week that ends early</strong> gives up to 15 minutes to a later week.</li>\n</ul>')
     o.append('@@block i=appG-make\n@@title Make your own calendar\n<h3 id="appG-make">Make your own calendar</h3>\n<p>Choose a route and your hours. The calendar lists the sessions with their exercises, the point where to stop, what comes next and the time that is left. Modules that you have marked as done can be left out.</p>')
     o.append('<div class="box note calapp" data-cal="1"><p>The planner needs JavaScript and the file cal.json. The tables below work without it.</p></div>')
+    o.append(semesters(plans, lab, chapters))
     o.append('@@block i=appG-routes\n@@title The routes in hours and weeks\n<h3 id="appG-routes">The routes in hours and weeks</h3>')
     o.append('<p>The routes are those of <a class="ref" href="#paths">Suggested routes</a>. Weeks are counted with the rule above, for the complete modules and, in brackets, for the core.</p>\n<div class="tablewrap"><table>\n<tr><th>Route</th><th>Modules</th><th>Sessions</th><th>Hours</th><th>Weeks at 3 h</th><th>Weeks at 5 h</th><th>Weeks at 10 h</th></tr>')
     for n, ms in R:

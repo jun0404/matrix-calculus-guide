@@ -1,0 +1,209 @@
+# g-lasso G8
+label: Module G8
+title: The Lasso and Interpolation: What the Design Has to Provide
+short: Lasso and benign overfitting
+src: New graduate module. It continues Modules 24, 37, 40 and G7.
+In the sequence model every coordinate was observed separately. In regression the columns of the design overlap, and a theorem must say which overlap it allows. This unit proves two guarantees for the Lasso with different assumptions and then tests them by duplicating a column. The second half goes to the other extreme: models that fit the data without error. There the many irrelevant directions can do what the penalty did before.
+:unit
+question: Which assumption on the design does each guarantee need, and can a model that fits noise exactly still predict well?
+target: Prediction and estimation bounds for the Lasso ([[.fast]]) and an interpolating model with small risk ([[.benign]]).
+needs: Optimality conditions of the Lasso ([[lnm-thm-lasso]]), sub-Gaussian maxima ([[conc-thm-subg]]), the sparse mean ([[g-mini-sparse]]), minimum-norm interpolation ([[ls-thm-minnorm]]).
+later: Implicit bias explains why gradient descent finds the minimum-norm solution.
+counter: One duplicated column: the coefficients are lost, the prediction is not ([[.dup]]).
+use: Reading a high-dimensional theorem and separating the noise event from the condition on the design.
+ready: You can say for a changed design which of the four claims survive ([[.p-assess]]).
+next: [[.p-lambda]]
+:goal
+- Derive the basic inequality and the cone condition.
+- Keep prediction, estimation and support recovery apart.
+- Show how small tail directions act like a ridge penalty.
+- State covariance scaling, aspect ratio and noise level before comparing results.
+:gloss
+$X$ | $n\times d$ matrix | columns $\norm{X_j}^2\le n$ | [[.lasso]] | design, for the Lasso
+$\lambda$ | positive number | objective $\tfrac1{2n}\norm{Y-X\theta}^2+\lambda\norm\theta_1$ | [[.lasso]] | penalty level
+$\Delta$ | vector | none | [[.slow]] | error $\hat\theta-\theta^\star$
+$\kappa$ | positive number | $\tfrac1n\norm{Xv}^2\ge\kappa\norm v^2$ on a cone | [[.re]] | restricted eigenvalue
+$\gamma$ | positive number | total variance of the tail | [[.benign]] | sum of the $p$ small eigenvalues, each $\gamma/p$
+=== lassobasic | Two guarantees with different assumptions
+:def lasso | Model and estimator
+$Y=X\theta^\star+\sigma\eps$ with a fixed design $X\in\R^{n\times d}$, $\norm{X_j}^2\le n$ for every column, and $\eps\sim N(0,I_n)$. The **Lasso** is a minimizer $\hat\theta$ of
+$$\frac1{2n}\norm{Y-X\theta}^2+\lambda\norm\theta_1 .$$
+The **noise event** is $\mathcal E=\big\{\tfrac\sigma n\max_j|X_j^T\eps|\le\tfrac\lambda2\big\}$.
+:lem event | The penalty dominates the noise
+For $\lambda=2\sigma\sqrt{\tfrac{2\log(2d/\delta)}n}$, $P(\mathcal E)\ge1-\delta$.
+:proof
+$\tfrac\sigma nX_j^T\eps$ is normal with mean 0 and variance at most $\tfrac{\sigma^2}n$. Use the last part of [[conc-thm-subg]].
+:thm slow | Prediction without any condition on the design
+On the event $\mathcal E$, $\dfrac1n\norm{X(\hat\theta-\theta^\star)}^2\le3\lambda\norm{\theta^\star}_1$.
+:proof
+%step The basic inequality
+The objective at $\hat\theta$ is at most that at $\theta^\star$. With $\Delta=\hat\theta-\theta^\star$ and $Y-X\hat\theta=\sigma\eps-X\Delta$,
+$$\frac1{2n}\norm{X\Delta}^2\le\frac\sigma n\eps^TX\Delta+\lambda\big(\norm{\theta^\star}_1-\norm{\hat\theta}_1\big) .$$
+%why This is the same step as for least squares over a class. Only the comparison of two values is used, not that the minimum is unique or computed exactly.
+%step Bound the noise term
+On $\mathcal E$, $\tfrac\sigma n|\eps^TX\Delta|\le\tfrac\lambda2\norm\Delta_1\le\tfrac\lambda2(\norm{\theta^\star}_1+\norm{\hat\theta}_1)$. So the right side is at most $\tfrac{3\lambda}2\norm{\theta^\star}_1-\tfrac\lambda2\norm{\hat\theta}_1$. Multiply by 2.
+:def re | Restricted eigenvalue condition
+For a set $S\subset\{1,\dots,d\}$ let $\mathcal C_S=\{v\in\R^d:\norm{v_{S^c}}_1\le3\norm{v_S}_1\}$. The design satisfies the **restricted eigenvalue condition** with $\kappa\gt0$ on $S$ if $\tfrac1n\norm{Xv}^2\ge\kappa\norm v_2^2$ for all $v\in\mathcal C_S$.
+:text
+For $d\gt n$ the matrix $X^TX$ has a null space, so the inequality cannot hold for all $v$. It is asked only for the directions in which the error can point.
+:thm fast | Prediction and estimation under the restricted eigenvalue condition
+Let ‹h1|$\theta^\star$ be supported on $S$ with $|S|=s$›, let the ‹h2|restricted eigenvalue condition hold on $S$ with $\kappa$›, and suppose ‹h3|the event $\mathcal E$ occurs›. Then
+$$\frac1n\norm{X\Delta}^2\le\frac{9\lambda^2s}\kappa,\qquad\norm\Delta_2\le\frac{3\lambda\sqrt s}\kappa,\qquad\norm\Delta_1\le\frac{12\lambda s}\kappa .$$
+With $\lambda$ of [[.event]] the first bound is $\tfrac{72}\kappa\cdot\tfrac{\sigma^2s\log(2d/\delta)}n$.
+:proof
+%step The error lies in the cone
+%gap Start from the basic inequality and use the support $S$. Show $\norm{\Delta_{S^c}}_1\le3\norm{\Delta_S}_1$. | $\norm{\theta^\star}_1-\norm{\theta^\star+\Delta}_1\le\norm{\Delta_S}_1-\norm{\Delta_{S^c}}_1$. | "The Lasso sets most coordinates to 0, so $\hat\theta$ is supported on $S$." This is not true in general, and it is not needed. The error may have many nonzero entries outside $S$. The proof shows only that they are small in sum.
+%use h1 h3
+Since $\theta^\star_{S^c}=0$, $\norm{\hat\theta}_1=\norm{\theta^\star_S+\Delta_S}_1+\norm{\Delta_{S^c}}_1\ge\norm{\theta^\star}_1-\norm{\Delta_S}_1+\norm{\Delta_{S^c}}_1$. Insert this, and $\tfrac\lambda2\norm\Delta_1=\tfrac\lambda2(\norm{\Delta_S}_1+\norm{\Delta_{S^c}}_1)$ for the noise term:
+$$\frac1{2n}\norm{X\Delta}^2\le\frac{3\lambda}2\norm{\Delta_S}_1-\frac\lambda2\norm{\Delta_{S^c}}_1 .$$
+The left side is nonnegative, so $\Delta\in\mathcal C_S$.
+%end
+%step Use the condition on the design
+%use h2
+$\tfrac1n\norm{X\Delta}^2\le3\lambda\norm{\Delta_S}_1\le3\lambda\sqrt s\norm\Delta_2\le3\lambda\sqrt{\tfrac s\kappa}\cdot\tfrac1{\sqrt n}\norm{X\Delta}$. Divide by $\tfrac1{\sqrt n}\norm{X\Delta}$ and square.
+%step The other two norms
+%use h2
+$\norm\Delta_2^2\le\tfrac1{\kappa n}\norm{X\Delta}^2\le\tfrac{9\lambda^2s}{\kappa^2}$, and $\norm\Delta_1\le4\norm{\Delta_S}_1\le4\sqrt s\norm\Delta_2$.
+:hyps
+h1 | weaker | If $\theta^\star$ is only close to a sparse vector, the same steps give an additional term $\lambda\norm{\theta^\star_{S^c}}_1$.
+h2 | needed | For the estimation bounds see [[.dup]], where $\kappa=0$. For *prediction* it is sufficient and not necessary, as the same example shows.
+h3 | setting | It has nothing to do with the design except through the length of the columns. Its probability is the only probabilistic statement of the theorem.
+:check A paper proves "with probability $1-\delta$ the Lasso satisfies the bound of [[.fast]]" for a random design. Which two events are hidden in this probability?
+:answer The noise event $\mathcal E$, and the event that the random matrix satisfies the restricted eigenvalue condition. They need different arguments and possibly different sample sizes.
+:memo
+- **Basic inequality.** $\tfrac1{2n}\norm{X\Delta}^2\le\tfrac\sigma n\eps^TX\Delta+\lambda(\norm{\theta^\star}_1-\norm{\hat\theta}_1)$.
+- **Noise event.** $\tfrac\sigma n\norm{X^T\eps}_\infty\le\tfrac\lambda2$, with $\lambda=2\sigma\sqrt{2\log(2d/\delta)/n}$.
+- **Slow.** $3\lambda\norm{\theta^\star}_1$, no condition on the design.
+- **Fast.** Cone $\norm{\Delta_{S^c}}_1\le3\norm{\Delta_S}_1$, then $\tfrac{9\lambda^2s}\kappa$.
+=== design | What a duplicated column destroys, and what a random design provides
+:prop dup | Two equal columns
+Let $X_1=X_2$, $\theta^\star=(b,0,\dots,0)$ with $b\gt0$, and let $\tilde X$ be the design without the second column, $\tilde\theta$ its Lasso solution with the same $\lambda$. (i) The restricted eigenvalue condition fails on $S=\{1\}$ for every $\kappa\gt0$. (ii) $\hat\theta$ minimizes the objective for $X$ if and only if $\hat\theta_1,\hat\theta_2$ do not have opposite signs and merging them, $\hat\theta_1+\hat\theta_2$, gives a solution for $\tilde X$. (iii) The fitted values $X\hat\theta$ are the same for all solutions, and equal to $\tilde X\tilde\theta$. So every prediction bound for $\tilde X$ holds for $X$.
+:proof
+%step The condition fails
+$v=(1,-1,0,\dots,0)$ satisfies $Xv=0$ and $\norm{v_{S^c}}_1=1\le3\norm{v_S}_1$.
+%step Merge
+For $\theta\in\R^d$ let $\theta'$ have the entry $\theta_1+\theta_2$ in place of the two. Then $X\theta=\tilde X\theta'$ and $\norm\theta_1\ge\norm{\theta'}_1$, with equality if and only if $\theta_1\theta_2\ge0$. So the two minimal values are equal, and the minimizers for $X$ are exactly the vectors with $\theta_1\theta_2\ge0$ whose merged vector is a minimizer for $\tilde X$.
+%step Fitted values are unique
+%gap Show that for any design all Lasso solutions have the same fitted values. | The objective is a strictly convex function of $X\theta$ plus a convex function. | "The objective is convex, so the minimizer is unique." Convex functions can be minimal on a whole segment, as here. Only the part that is strictly convex is determined.
+Let $\theta,\theta'$ be solutions with $X\theta\ne X\theta'$. At the midpoint the squared error is strictly smaller than the mean of the two values, and the penalty is at most the mean. So the midpoint would be better than the minimum.
+%end
+:text
+**Which claims survive?** Compare four statements that are often called "the Lasso works".
+
+- *Prediction:* survives completely.
+- *Estimation of $\theta^\star$:* impossible for every method. $(b,0)$ and $(0,b)$ produce the same law of the data. Only the sum of the two coefficients is identified.
+- *Support recovery:* impossible for the same reason. A program returns one of the solutions, and which one depends on the implementation.
+- *Variable importance:* a statement about the pair, not about each column.
+
+With nearly equal columns the statements fail gradually: $\kappa$ is small, and the bounds for $\norm\Delta_2$ explode while the prediction stays good.
+:prop random | A random design satisfies the condition
+Let the rows of $X$ be independent copies of $x\in\R^d$ with $\E xx^T=\Sigma$, $\lambda_{\min}(\Sigma)\ge\mu\gt0$, and let $\hat\Sigma=\tfrac1nX^TX$. If $\max_{j,k}|\hat\Sigma_{jk}-\Sigma_{jk}|\le\tfrac\mu{32s}$, the condition holds for all $|S|\le s$ with $\kappa=\tfrac\mu2$. For entries that satisfy $|x_jx_k-\Sigma_{jk}|\le K$ this has probability at least $1-\delta$ if $n\ge2048\,\tfrac{K^2s^2}{\mu^2}\log\tfrac{2d^2}\delta$.
+:proof
+%step From entries to the cone
+For $v\in\mathcal C_S$, $\norm v_1\le4\norm{v_S}_1\le4\sqrt s\norm v_2$. So $|v^T(\hat\Sigma-\Sigma)v|\le\max_{jk}|\hat\Sigma_{jk}-\Sigma_{jk}|\,\norm v_1^2\le\tfrac\mu{32s}\cdot16s\norm v^2=\tfrac\mu2\norm v^2$, and $\tfrac1n\norm{Xv}^2\ge\mu\norm v^2-\tfrac\mu2\norm v^2$.
+%step The probability
+Hoeffding's inequality for each of the $d^2$ entries gives $P(|\hat\Sigma_{jk}-\Sigma_{jk}|\ge t)\le2e^{-nt^2/(2K^2)}$. Insert $t=\tfrac\mu{32s}$ and use the union bound.
+:text
+**Where this loses.** The required size is $n\gtrsim s^2\log d$. The comparison of single entries is too coarse. For Gaussian rows $n\gtrsim s\log d$ is enough (Raskutti, Wainwright and Yu 2010, quoted). The square in our version belongs to the proof.
+:check The columns of $X$ are independent $N(0,I_n)$ vectors, $n=200$, $d=1000$, $s=5$. A referee says: "$X^TX$ is singular, so the theorem cannot apply." Answer in two sentences.
+:answer The condition is not about all directions but only about the cone $\norm{v_{S^c}}_1\le3\norm{v_S}_1$. A typical vector of the null space is spread over all coordinates and has $\norm{v_{S^c}}_1$ far larger than $3\norm{v_S}_1$.
+:memo
+- **Duplicate column.** Prediction survives. Coefficients and support are not identified. $\kappa=0$.
+- **Fitted values** of the Lasso are always unique, coefficients need not be.
+- **Random design.** Entrywise error at most $\tfrac\mu{32s}$ gives $\kappa=\tfrac\mu2$.
+=== interpolate | Fitting noise without harm
+Now let the model be so large that it fits the data exactly. By [[ls-thm-minnorm]] the variance of the minimum-norm interpolant for isotropic features is $\sigma^2\tfrac n{p-n-1}$. For $p=2n$ this is about $\sigma^2$. It becomes small only for $p\gg n$, but then the bias is nearly $\norm{\theta^\star}^2$. Isotropic features do not give a small risk. Another covariance does.
+:thm benign | A tail that acts as a ridge penalty
+**Setting.** The features are $(u,w)\in\R^k\times\R^p$ with $\Cov u=I_k$ and $\Cov w=\tfrac\gamma pI_p$, uncorrelated, mean 0. The response is $y=\ip u{\theta^\star}+\sigma\eps$ with $\E\eps=0$, $\E\eps^2=1$. From $n$ independent rows form $U\in\R^{n\times k}$, $W\in\R^{n\times p}$, $Y$. Let $(\hat\theta_u,\hat\theta_w)$ be the interpolating coefficients of smallest length. Suppose that ‹h1|the useful features have $U^TU\succeq\tfrac n2I_k$› and ‹h2|the tail satisfies $\tfrac\gamma2I_n\preceq WW^T\preceq\tfrac{3\gamma}2I_n$›.
+Then the training error is 0, and the mean of the excess prediction risk over the noise is at most
+$$\Big(\frac{9\gamma^2}{n^2}+\frac{2\gamma}p\Big)\norm{\theta^\star}^2+\frac{6\sigma^2k}n+\frac{4\sigma^2n}p .$$
+:proof
+%step Write the solution
+%use h2
+Let $A=WW^T$ and $K=UU^T+A$, which is invertible by assumption. The interpolant of smallest length has the coefficients $\hat\theta_u=U^TK^{-1}Y$, $\hat\theta_w=W^TK^{-1}Y$. For a new observation the excess risk is $\norm{\hat\theta_u-\theta^\star}^2+\tfrac\gamma p\norm{\hat\theta_w}^2$.
+%why If $A$ were exactly $\gamma I$, then $\hat\theta_u=U^T(UU^T+\gamma I)^{-1}Y$ would be ridge regression on $u$ alone with the penalty $\gamma$. The irrelevant features $w$ absorb the noise, and what they do to $\hat\theta_u$ is a penalty.
+%step The useful coordinates
+%gap Bound the bias and the variance of $\hat\theta_u$ using only $\tfrac\gamma2I\preceq A\preceq\tfrac{3\gamma}2I$. | $U^T(UU^T+A)^{-1}=(I+B)^{-1}U^TA^{-1}$ with $B=U^TA^{-1}U$. | "The model fits the noise exactly, so the variance is at least $\sigma^2$." The *training* error is 0, but the noise is fitted by $\hat\theta_w$. The coordinates $\hat\theta_u$, which decide the prediction, hardly move.
+%use h1 h2
+The identity follows from $(I+B)U^T=U^TA^{-1}(A+UU^T)$. With $Y=U\theta^\star+\sigma\eps$ we get $\hat\theta_u-\theta^\star=-(I+B)^{-1}\theta^\star+\sigma(I+B)^{-1}U^TA^{-1}\eps$. Since $A^{-1}\succeq\tfrac2{3\gamma}I$, $B\succeq\tfrac n{3\gamma}I$. So the bias is at most $\tfrac{3\gamma}n\norm{\theta^\star}$. The variance is
+$$\sigma^2\tr\big((I+B)^{-1}U^TA^{-2}U(I+B)^{-1}\big)\le\frac{2\sigma^2}\gamma\tr\big((I+B)^{-1}B(I+B)^{-1}\big)\le\frac{2\sigma^2}\gamma\tr B^{-1}\le\frac{6\sigma^2k}n .$$
+%end
+%step The useless coordinates
+%use h2
+$\tfrac\gamma p\norm{\hat\theta_w}^2=\tfrac\gamma pY^TK^{-1}AK^{-1}Y\le\tfrac\gamma pY^TK^{-1}Y$, because $A\preceq K$. Insert $Y$ and use $(a+b)^2\le2a^2+2b^2$ for the norm given by $K^{-1}$. First, $U^TK^{-1}U=(I+B)^{-1}B\preceq I$. Second, $\E\eps^TK^{-1}\eps=\tr K^{-1}\le\tr A^{-1}\le\tfrac{2n}\gamma$. Together at most $\tfrac\gamma p\big(2\norm{\theta^\star}^2+\tfrac{4\sigma^2n}\gamma\big)$.
+:hyps
+h1 | setting | A lower bound for the design of the useful features, as in ordinary regression with $k\ll n$.
+h2 | needed | It says that the tail looks the same for every observation: long and nearly orthogonal rows. For $p=n$ and Gaussian $w$ the smallest eigenvalue of $WW^T$ is close to 0, the noise is amplified, and one is at the peak of double descent.
+:ex when | When the assumption on the tail holds
+Let the entries of $W$ be independent $N(0,\tfrac\gamma p)$. The entries of $\tfrac1\gamma WW^T-I$ have mean 0 and variance $\tfrac1p$ off the diagonal and $\tfrac2p$ on it. So $\E\norm{\tfrac1\gamma WW^T-I}_{HS}^2=\tfrac{n^2+n}p$. If $p\ge40(n^2+n)$, Markov's inequality shows that h2 fails with probability at most $\tfrac{4}{40}=0.1$. A sharper bound for the operator norm needs only $p\ge Cn$ ([[rmat]]).
+:text
+**Reading the four terms.** For $n\to\infty$ the risk goes to 0 if $\tfrac kn\to0$, $\tfrac np\to0$ and $\tfrac\gamma n\to0$: few important directions, very many unimportant ones, and little total variance in the unimportant ones. This is called **benign overfitting**. The general theorem (Bartlett, Long, Lugosi and Tsigler 2020, quoted from the literature, its full text was not opened for this revision) is for Gaussian-like features with any covariance eigenvalues $\lambda_1\ge\lambda_2\ge\dots$. With $r_k=\sum_{i\gt k}\lambda_i/\lambda_{k+1}$, $R_k=(\sum_{i\gt k}\lambda_i)^2/\sum_{i\gt k}\lambda_i^2$ and the smallest $k^\star$ with $r_{k^\star}\ge bn$, the variance part of the risk is, up to constants, $\sigma^2\big(\tfrac{k^\star}n+\tfrac n{R_{k^\star}}\big)$, with an upper and a lower bound. In our example $r_k=R_k=p$ and $k^\star=k$, which gives the two variance terms above. What our special case does not show: the lower bound, and the general trade-off in the bias.
+
+**Before comparing formulas.** Three conventions must agree. *Covariance:* here the rows are not divided by $\sqrt n$, and the tail has the total variance $\gamma$. In [[rmt-mp-cor-dd]] the covariance is the identity. *Aspect ratio:* here $p/n\to\infty$. In the proportional limit $p/n\to c$, the risk of the isotropic model does not go to 0. *Noise:* here $\sigma^2$ is the variance of one response. Results with noise variance $\sigma^2/n$ look better by the factor $n$ without being better.
+:check The training error of the model in [[.benign]] is 0. Can one estimate its prediction error by the training error plus a uniform deviation bound?
+:answer No. The uniform deviation over any class that contains the interpolant is at least about $\sigma^2$, because the training error is 0 and the prediction error for a new response is at least $\sigma^2$. The bound would never show that the *excess* risk is small. The proof above analyzes this one estimator.
+:memo
+- **Mechanism.** Many small directions: $WW^T\approx\gamma I$. Minimum-norm interpolation acts on the rest like ridge regression with penalty $\gamma$.
+- **Risk.** $\tfrac{\sigma^2k}n+\tfrac{\sigma^2n}p$ for the variance, $\tfrac{\gamma^2}{n^2}\norm{\theta^\star}^2$ for the bias, up to constants.
+- **Benign.** $k\ll n\ll p$ and $\gamma\ll n$. Isotropic features are not benign.
+=== practice | Problems and assessment
+:practice
+:problem p-lambda | The penalty in practice | 1
+(a) What happens to [[.fast]] if $\lambda$ is chosen as half of the value in [[.event]]? (b) As ten times the value? (c) Show that $\hat\theta=0$ if and only if $\lambda\ge\tfrac1n\norm{X^TY}_\infty$.
+:sol
+(a) The event $\mathcal E$ may fail. The theorem then says nothing. It does not say that the Lasso is bad.
+
+(b) $\mathcal E$ holds with an even larger probability, and the bounds grow by the factors $100$, $10$ and $10$.
+
+(c) The optimality condition at 0 is $\tfrac1nX^TY\in\lambda\,\partial\norm\cdot_1(0)=[-\lambda,\lambda]^d$, see [[lnm-thm-lasso]].
+:problem p-orth | Compare with the sequence model | 2
+Let $X^TX=nI$, $d\le n$. (a) Show that the Lasso is soft thresholding of $\tfrac1nX^TY$ at $\lambda$. (b) Compare the penalty of [[.event]] with the threshold of [[g-mini-sparse]] and explain both differences (the factor 2 and the logarithm). (c) Is the bound of [[.fast]] then of minimax order?
+:sol
+(a) The objective is, up to a constant, $\tfrac12\norm{\theta-\tfrac1nX^TY}^2+\lambda\norm\theta_1$, which separates over the coordinates.
+
+(b) The Lasso proof wants the penalty to dominate the noise in *all* coordinates with a factor 2 to spare, which is needed for the cone. The sequence proof allows some noise to pass, as long as the total cost is of the order $\epsilon^2s$, and so it can use $\log(ed/s)$.
+
+(c) Up to constants for $s\le d^{1-c}$ and fixed $\delta$. In general $\log d$ stands in place of $\log(ed/s)$.
+:problem p-near | Two nearly equal columns | 2
+Let $n=d=2$ and $X=\sqrt2\begin{pmatrix}1&\cos\phi\\0&\sin\phi\end{pmatrix}$ with a small $\phi$. (a) Compute the eigenvalues of $\tfrac1nX^TX$. (b) Find $\kappa$ for $S=\{1\}$ approximately. (c) Which bounds of [[.fast]] become useless for $\phi\to0$? (d) What is the prediction error of least squares, for all $\phi\ne0$?
+:hint $\tfrac1nX^TX=\begin{pmatrix}1&\cos\phi\\\cos\phi&1\end{pmatrix}$.
+:sol
+(a) $1\pm\cos\phi$. The smaller one is about $\tfrac{\phi^2}2$.
+
+(b) Its eigenvector $(1,-1)$ lies in the cone, so $\kappa=1-\cos\phi\approx\tfrac{\phi^2}2$.
+
+(c) All three contain $\tfrac1\kappa$ or $\tfrac1{\kappa^2}$ after squaring. The slow bound does not.
+
+(d) $\tfrac{\sigma^2\rank X}n=\sigma^2$ in the mean, for every $\phi\ne0$. The prediction does not feel that the columns are nearly equal.
+:problem p-peak | The peak | 2
+In [[.benign]] keep $k$ and $\gamma$ fixed, let the tail be Gaussian and vary $p$. (a) Which quantity replaces $\tfrac{2n}\gamma$ in the bound of $\E\eps^TK^{-1}\eps$ if h2 is dropped? (b) For $k=0$ compute $\E\tr(WW^T)^{-1}$ for $p\gt n+1$ exactly with [[ls-lem-wishart]] and the resulting mean variance. (c) Find its behavior for $p\downarrow n+1$ and $p\to\infty$.
+:sol
+(a) $\tr K^{-1}\le\tr A^{-1}$.
+
+(b) $W=\sqrt{\gamma/p}\,G$, so $(WW^T)^{-1}=\tfrac p\gamma(GG^T)^{-1}$ with the mean trace $\tfrac p\gamma\cdot\tfrac n{p-n-1}$. The variance of the prediction is $\tfrac\gamma p\sigma^2\E\tr(WW^T)^{-1}=\sigma^2\tfrac n{p-n-1}$.
+
+(c) It explodes at $p=n+1$ and falls like $\sigma^2\tfrac np$. The scale $\gamma$ cancels: for $k=0$ it does not matter.
+:problem p-conv | Same model, two papers | 2
+Paper A: rows $x_i\sim N(0,I_d)$, noise variance $\sigma^2$, risk $\norm{\hat\theta-\theta}^2$. Paper B: rows $a_i\sim N(0,\tfrac1nI_d)$, noise variance $\sigma^2$, risk $\tfrac1d\norm{\hat\beta-\beta}^2$. (a) Translate B to A. (b) Least squares in A has the risk $\sigma^2\tfrac d{n-d-1}$. Write the risk in the convention of B and its limit for $d/n\to c\lt1$. (c) In which convention does a signal with $\tfrac1d\norm\beta^2=1$ have a signal-to-noise ratio (variance of $a^T\beta$ over $\sigma^2$) of constant order?
+:sol
+(a) $a_i=x_i/\sqrt n$, so $\beta=\sqrt n\,\theta$.
+
+(b) $\tfrac1d\cdot n\cdot\sigma^2\tfrac d{n-d-1}=\sigma^2\tfrac n{n-d-1}\to\tfrac{\sigma^2}{1-c}$.
+
+(c) In B the variance of $a^T\beta$ is $\tfrac1n\norm\beta^2=\tfrac dn\to c$, constant. In A a vector with $\tfrac1d\norm\theta^2=1$ has the signal variance $d$, which grows.
+:problem p-assess | Assessment: which claim survives? | 3
+A genetics study has $n=400$ people and $d=20000$ markers. Neighboring markers are strongly correlated, and some pairs are identical in this sample. The authors fit the Lasso, obtain a cross-validated prediction error close to that of the best known model, and list the 12 selected markers as "the causal markers". They cite [[.fast]]. (a) Which of the claims prediction, estimation, support does the theorem cover if its conditions hold? (b) Which condition fails surely, and which claim is then impossible for every method? Give the two laws that cannot be told apart. (c) What does [[.slow]] still give? Which quantity must be small for it to be informative? (d) A second group fits an interpolating model with all markers and 200000 random features and reports a training error of 0 and an equally good test error. They write: "This contradicts classical statistics." Explain with [[.benign]] under which conditions this is expected, and which two diagnostics of the feature covariance you would ask for. (e) Rewrite the claim about the 12 markers so that it is supported.
+:sol
+(a) Prediction and estimation in $\ell_2$ and $\ell_1$. Not support recovery, which needs stronger conditions, for example large enough coefficients and an incoherence condition.
+
+(b) The restricted eigenvalue condition for sets that contain one marker of an identical pair. For a pair $j,j'$ with equal columns, $\theta=be_j$ and $\theta'=be_{j'}$ give the same law of $Y$. No method can say from these data which marker acts.
+
+(c) $\tfrac1n\norm{X\Delta}^2\le3\lambda\norm{\theta^\star}_1$ with $\lambda=2\sigma\sqrt{2\log(2d/\delta)/n}$. For $\delta=0.05$, $\log(8\cdot10^5)=13.6$ and $\lambda=0.52\,\sigma$. It is informative only if $\norm{\theta^\star}_1$ is small compared with $\sigma$.
+
+(d) If a few directions carry the signal, and the remaining ones are very many compared with $n$ and have small total variance, interpolation acts like ridge regression. One would ask for the eigenvalues of the feature covariance: the number $k$ of large ones against $n=400$, and the effective rank $R_k$ of the rest against $n$. Classical statements about the variance of least squares concern $p\lt n$ and are not contradicted.
+
+(e) For example: "The 12 selected markers together predict the trait as well as the best known model on held-out people. For each of them other markers in strong correlation could take its place. We report the correlated groups. The data do not identify which member of a group is causal, and prediction alone does not show causation."
+:rubric
+**10 points.** (a) 1. (b) 3: condition (1), impossibility for every method (1), two parameters with the same law (1). (c) 2: formula with a value of $\lambda$ (1), the $\ell_1$ norm (1). (d) 2: mechanism (1), two diagnostics (1). (e) 2: groups in place of single markers (1), prediction against causation (1).
+:wrong
+For (b): "With identical columns the Lasso solution is not unique, so one should use ridge regression, which has a unique solution." Ridge returns $\tfrac b2$ for each of the two markers. The answer is unique, but it is not more true. Uniqueness of an estimate does not identify a parameter.

@@ -1,0 +1,211 @@
+# g-mini G7
+label: Module G7
+title: Minimax Lower Bounds: From Two Points to the Sparse Mean
+short: Minimax bounds and sparsity
+src: New graduate module. It continues Modules 31, 72 and 73.
+An algorithm has an error of order $s\log(ed/s)/n$. Is that the best one can do, or only the best that this algorithm can do? An upper bound is about one procedure. A statement about *all* procedures needs a different kind of proof: one constructs parameters that the data cannot tell apart, although their estimates should be far apart. This unit develops that proof and applies it to a mean vector with few nonzero entries, where the upper and the lower bound meet.
+:unit
+question: Is an error bound a property of the algorithm or a limit for every estimator?
+target: The minimax risk of a sparse mean is of order $\sigma^2\tfrac{s\log(ed/s)}n$, with both bounds proved ([[.sparse]]).
+needs: Minimax risk ([[fr-map-o-minimax]]), the two-point bound ([[fr-map-o-twopoint]]), KL divergence ([[mp-change-kl]]), soft thresholding ([[fr-asym-o-soft]]).
+later: The Lasso with a general design, and every seminar paper that says "optimal".
+counter: At $\theta=0$ the estimator 0 has no error at all. A lower bound never holds at a single point ([[.point]]).
+use: Checking whether a claimed lower bound and a claimed upper bound are about the same problem.
+ready: You can choose the hypotheses for a new class and balance distance against divergence ([[.p-assess]]).
+next: [[.p-two]]
+:goal
+- Reduce estimation to testing with two, with many, and with a cube of hypotheses.
+- Prove Fano's inequality.
+- Construct a large set of sparse vectors that are far from each other.
+- Match the lower bound with a threshold estimator, coordinate by coordinate.
+:gloss
+$R^\star$ | number | expected loss | [[fr-map-o-minimax]] | $\inf$ over all estimators of $\sup$ over the class of the risk
+$\Theta_s$ | subset of $\R^d$ | none | [[.sparse]] | vectors with at most $s$ nonzero entries
+$M$ | integer | none | [[.fano]] | number of hypotheses
+$\epsilon$ | number | $\epsilon=\sigma/\sqrt n$ | [[.sparse]] | noise level of one coordinate of the mean
+$\tau$ | number | in units of $\epsilon$ | [[.sparse]] | threshold, $\tau^2=2\log(ed/s)$
+=== tests | From estimation to testing
+:text
+Recall the definition. For a loss $L$ and a class $\Theta$,
+$$R^\star=\inf_{\hat\theta}\ \sup_{\theta\in\Theta}\ \E_\theta L(\theta,\hat\theta).$$
+The infimum is over *all* measurable functions of the data, also those that no one can compute. The supremum is over the stated class. A lower bound for $R^\star$ says: for every estimator there is a parameter in the class where it is bad. The parameter may depend on the estimator.
+:ex point | A lower bound never holds pointwise
+For $X\sim N(\theta,1)$ the estimator $\hat\theta=0$ has the risk 0 at $\theta=0$. So "every estimator has at $\theta=0$ a risk of at least $c$" is false for every $c\gt0$. What is true: every estimator is bad *somewhere*.
+:lem fano | Fano's inequality
+Let $P_1,\dots,P_M$, $M\ge2$, be laws, let $J$ be uniform on $\{1,\dots,M\}$ and let the data have the law $P_j$ given $J=j$. For every guess $\hat J$ that is a function of the data,
+$$P(\hat J\ne J)\ge1-\frac{\frac1{M^2}\sum_{j,k}\KL(P_j\|P_k)+\log2}{\log M} .$$
+:proof
+%step Compare with a law without information
+Let $\bar P=\tfrac1M\sum_kP_k$ and let $\mathbf Q$ be the law of $(J,\text{data})$ under which $J$ is uniform and the data have the law $\bar P$ independent of $J$. The true joint law is $\mathbf P$. Then $\KL(\mathbf P\|\mathbf Q)=\tfrac1M\sum_j\KL(P_j\|\bar P)\le\tfrac1{M^2}\sum_{j,k}\KL(P_j\|P_k)=:K$, because $\bar P\mapsto\KL(P_j\|\bar P)$ is convex.
+%step Look only at the event of a correct guess
+%gap Let $p=\mathbf P(\hat J=J)$. Under $\mathbf Q$ the same event has the probability $\tfrac1M$. Which inequality connects $p$, $\tfrac1M$ and $K$? | A function of the data cannot increase the divergence. Apply it to the indicator of the event. | "Under $\mathbf Q$ the guess is worthless, so by Pinsker's inequality $p\le\tfrac1M+\sqrt{K/2}$." This is correct but useless for large $K$: for $K\gt2$ it says nothing. The logarithm $\log M$ is lost. One has to use the divergence of two coins directly.
+By the data processing inequality for the indicator of $\{\hat J=J\}$,
+$$K\ge p\log\frac p{1/M}+(1-p)\log\frac{1-p}{1-1/M}\ge p\log M-\log2 .$$
+The last step uses $p\log p+(1-p)\log(1-p)\ge-\log2$ and $-(1-p)\log(1-\tfrac1M)\ge0$.
+%end
+%step Solve
+$p\le\tfrac{K+\log2}{\log M}$.
+:text
+The data processing inequality for an event $A$ is elementary: $\int p\log\tfrac pq\ge P(A)\log\tfrac{P(A)}{Q(A)}+P(A^c)\log\tfrac{P(A^c)}{Q(A^c)}$. On each of the two sets apply Jensen's inequality to $u\log u$.
+:prop reduce | Estimation is at least as hard as testing
+Let $\theta_1,\dots,\theta_M\in\Theta\subset\R^d$ with $\norm{\theta_j-\theta_k}\ge2\rho$ for $j\ne k$. Then for every estimator $\sup_{\theta\in\Theta}\E_\theta\norm{\hat\theta-\theta}^2\ge\rho^2\inf_{\hat J}P(\hat J\ne J)$.
+:proof
+Let $\hat J$ be the index of the closest $\theta_j$. If $\hat J\ne J$, then $\norm{\hat\theta-\theta_J}\ge\rho$, since otherwise $\theta_J$ would be the unique closest point. So the mean over $j$ of the risks is at least $\rho^2P(\hat J\ne J)$, and the supremum is at least the mean.
+:text
+**The construction decides.** One wants the $\theta_j$ far apart (large $\rho$), the laws close (small KL), and many of them (large $\log M$). The three wishes compete. With two hypotheses one can only show the rate of a one-dimensional problem. The number of hypotheses is what brings the dimension or the entropy into the bound.
+:check For $N(\theta,\tfrac{\sigma^2}nI_d)$ take $\theta_j=ae_j$, $j\le d$. Which bound does the method give, and why is it far from $\tfrac{\sigma^2d}n$?
+:answer $\norm{\theta_j-\theta_k}^2=2a^2$ and $\KL=\tfrac{na^2}{\sigma^2}$. With $\tfrac{na^2}{\sigma^2}=\tfrac14\log d$ the bound is of order $\tfrac{\sigma^2\log d}n$. These $d$ hypotheses are all vectors with one nonzero entry. The bound is right for that class. For all of $\R^d$ one has to use exponentially many hypotheses.
+:memo
+- **Order.** $\inf$ over estimators, then $\sup$ over the class. A lower bound holds somewhere in the class, not everywhere.
+- **Fano.** $P(\hat J\ne J)\ge1-\tfrac{\text{mean KL}+\log2}{\log M}$.
+- **Reduction.** Distance $2\rho$ between hypotheses gives a risk of at least $\rho^2P(\hat J\ne J)$.
+- **Recipe.** Choose the distance such that KL is a small fraction of $\log M$.
+=== sparsemean | The sparse mean: both bounds
+:lem pack | Many sparse sets with small overlap
+Let $d\ge100s$, $s\ge1$. There are $M$ subsets of $\{1,\dots,d\}$ with exactly $s$ elements such that any two of them share fewer than $\tfrac s2$ elements (for $s=1$: none), and
+$$\log M\ge\max\Big(4\log2,\ \tfrac s4\log\tfrac{ed}s\Big) .$$
+:proof
+%step The case of one element
+For $s=1$ take all $d$ singletons. $\log d\ge\log100\gt4\log2$ and $\log d\ge\tfrac14(1+\log d)$.
+%step Choose greedily
+Let $s\ge2$ and $k=\lceil s/2\rceil$. For a fixed set $S$ the number of $s$-sets $T$ with $|S\cap T|\ge k$ is at most $\binom sk\binom{d-k}{s-k}$: choose $k$ common elements, then the other $s-k$ freely. Pick sets one after the other and discard every set that shares $k$ or more elements with a chosen one. This gives at least
+$$M\ge\frac{\binom ds}{\binom sk\binom{d-k}{s-k}}\ge2^{-s}\frac{\binom ds}{\binom{d-k}{s-k}} .$$
+%step Count
+%gap Bound the quotient of the binomial coefficients from below by a power of $\tfrac ds$. | $\binom ds\big/\binom{d-k}{s-k}=\prod_{i=0}^{k-1}\tfrac{d-i}{s-i}$. | "$\binom ds\ge(\tfrac ds)^s$ and the denominator is at most $2^d$." The denominator must be compared with the same precision as the numerator. With $2^d$ nothing remains.
+$\binom ds\big/\binom{d-k}{s-k}=\prod_{i=0}^{k-1}\tfrac{d-i}{s-i}\ge\big(\tfrac ds\big)^k$, since $\tfrac{d-i}{s-i}\ge\tfrac ds$. So $\log M\ge k\log\tfrac ds-s\log2\ge\tfrac s2\log\tfrac d{4s}$.
+%end
+%step The two claims
+With $r=\tfrac ds\ge100$: $\tfrac s2\log\tfrac r4\ge\log25\gt4\log2$ for $s\ge2$. And $\tfrac12\log\tfrac r4\ge\tfrac14(1+\log r)$ holds if and only if $\log r\ge1+2\log4=3.77$, that is $r\ge43.5$.
+:thm sparse | Minimax risk of a sparse mean
+Let ‹h1|$Y=\theta+\tfrac\sigma{\sqrt n}Z$ with $Z\sim N(0,I_d)$›, and let $\Theta_s$ be the vectors with ‹h2|at most $s$ nonzero entries, $1\le s\le d$›. For the loss $\norm{\hat\theta-\theta}_2^2$
+$$\frac1{128}\cdot\frac{\sigma^2s\log(ed/s)}n\ \le\ \inf_{\hat\theta}\sup_{\theta\in\Theta_s}\E_\theta\norm{\hat\theta-\theta}_2^2\ \le\ 7\cdot\frac{\sigma^2s\log(ed/s)}n .$$
+The upper bound is attained by soft thresholding every coordinate at $\lambda=\tfrac\sigma{\sqrt n}\sqrt{2\log(ed/s)}$, ‹h3|which uses the value of $s$›.
+:proof
+%step Upper bound, zero coordinates
+%use h1 h3
+Let $\epsilon=\tfrac\sigma{\sqrt n}$, $\tau=\sqrt{2\log(ed/s)}$, $\lambda=\epsilon\tau$. If $\theta_i=0$, the error is $\epsilon(|Z_i|-\tau)_+$, and
+$$\E(|Z|-\tau)_+^2=2\int_0^\infty u^2\varphi(u+\tau)\,du\le2e^{-\tau^2/2}\int_0^\infty u^2\varphi(u)\,du=e^{-\tau^2/2}=\frac s{ed} .$$
+There are at most $d$ such coordinates. Together they contribute at most $\epsilon^2\tfrac se$.
+%why The threshold is chosen exactly for this line. The $d$ zero coordinates together may cost no more than the $s$ nonzero ones. A larger threshold would waste bias, a smaller one would let too much noise pass.
+%step Upper bound, nonzero coordinates
+%use h1 h2
+Soft thresholding moves a number by at most $\lambda$. So the error is at most $\lambda+\epsilon|Z_i|$ in absolute value, and its mean square is at most $2\lambda^2+2\epsilon^2$. There are at most $s$ such coordinates.
+%step Upper bound, sum
+%use h2
+With $\ell=\log(ed/s)\ge1$ the risk is at most $\epsilon^2s\big(4\ell+2+\tfrac1e\big)\le7\,\epsilon^2s\,\ell$.
+%step Lower bound for $d\ge100s$: the hypotheses
+%gap Which vectors $\theta_S$ should represent the sets $S$ of the lemma? Choose the size $a$ of the entries. | Compute the distance and the divergence for $\theta_S=a\mathbf 1_S$. | "Take $a=\sigma/\sqrt n$, the noise level." Then the divergence is of order $s$, while $\log M$ is of order $s\log(ed/s)$. The hypotheses are far too easy to confuse, and the bound is only $\sigma^2s/n$. One may enlarge $a$ until the divergence reaches a fixed fraction of $\log M$. This is where the logarithm comes from.
+%use h1 h2
+Let $\theta_S=a\mathbf 1_S$. Two of them satisfy $\norm{\theta_S-\theta_T}^2=a^2|S\triangle T|\ge a^2s$, since $|S\cap T|\le\tfrac s2$. The divergence is $\tfrac{n}{2\sigma^2}\norm{\theta_S-\theta_T}^2\le\tfrac{nsa^2}{\sigma^2}$. Choose $a$ with $\tfrac{nsa^2}{\sigma^2}=\tfrac14\log M$.
+%end
+%step Lower bound for $d\ge100s$: conclusion
+%use h1 h2
+By [[.fano]] and $\log M\ge4\log2$ every guess errs with probability at least $1-\tfrac14-\tfrac14=\tfrac12$. By [[.reduce]] with $\rho^2=\tfrac{a^2s}4$ the risk is at least
+$$\frac{a^2s}8=\frac{\sigma^2\log M}{32\,n}\ge\frac1{128}\cdot\frac{\sigma^2s\log(ed/s)}n .$$
+%step The dense end, $d\lt100s$
+%use h1 h2
+The class contains all vectors that are supported on the first $s$ coordinates. For this subproblem the minimax risk is exactly $\tfrac{\sigma^2s}n$, by a normal prior as in [[g-emp-lower]]. And $\log(ed/s)\le\log(100e)\lt5.7$. So the risk is at least $\tfrac1{5.7}\cdot\tfrac{\sigma^2s\log(ed/s)}n$.
+:hyps
+h1 | weaker | The upper bound needs only sub-Gaussian noise in each coordinate, not independence between the coordinates. The lower bound is proved for Gaussian noise. That is enough, because a class of noise laws that contains the Gaussian law is at least as hard.
+h2 | needed | Without the restriction the minimax risk is $\tfrac{\sigma^2d}n$. The gain comes from the class and from nothing else.
+h3 | weaker | The threshold $\tfrac\sigma{\sqrt n}\sqrt{2\log d}$ does not need $s$ and gives $\log d$ in place of $\log(ed/s)$ ([[.p-adapt]]). The two differ only if $s$ is nearly proportional to $d$.
+:text
+**What the theorem says and what not.** For the class $\Theta_s$, squared $\ell_2$ loss and Gaussian noise no estimator improves the rate, whatever its running time. It does not say that every sparse vector is hard: at $\theta=0$ soft thresholding has a risk of at most $\tfrac{\sigma^2s}{en}$. It says nothing about finding the support, where a different condition appears (the nonzero entries must be large). And the constants $\tfrac1{128}$ and $7$ are far apart. The sharp constant for $s\to\infty$, $s/d\to0$ is 2 (Donoho and Johnstone 1994, quoted).
+:check Two papers study a sparse mean. One proves the upper bound $\sigma^2s\log d/n$ in probability for the loss $\norm\cdot_2^2$. The other proves the lower bound $\sigma^2s\log(d/s)/n$ for the expected loss. Do they match?
+:answer In the rate yes, if $s\le d^{1-c}$ for a fixed $c\gt0$, because then $\log(d/s)\ge c\log d$. For $s$ proportional to $d$ they do not. One should also check that both concern the same normalization of the noise, and that the bound in probability can be integrated.
+:memo
+- **Result.** $R^\star(\Theta_s)$ is of order $\sigma^2s\log(ed/s)/n$.
+- **Threshold.** $\lambda=\tfrac\sigma{\sqrt n}\sqrt{2\log(ed/s)}$. Zero coordinates together cost $\epsilon^2s/e$, each nonzero one at most $2\lambda^2+2\epsilon^2$.
+- **Lower bound.** Hypotheses $a\mathbf 1_S$ with sets of small overlap, $\log M\approx s\log(ed/s)$, and $\tfrac{nsa^2}{\sigma^2}=\tfrac14\log M$.
+- **Dense end.** Known support gives $\sigma^2s/n$.
+=== cube | Many independent decisions: smooth functions
+For a class of functions the hypotheses can be built from small bumps that are switched on and off. Then there are $m$ decisions, each with a constant probability of error, and the errors add up.
+:prop assouad | A cube of hypotheses
+Let $f_\omega=\sum_{j=1}^m\omega_j\phi_j$ for $\omega\in\{0,1\}^m$, where the $\phi_j$ vanish outside disjoint sets, and let $\norm{\phi_j}_n^2\ge\alpha$ for all $j$. Suppose that the laws $P_\omega,P_{\omega'}$ satisfy $\mathrm{TV}\le\kappa\lt1$ whenever $\omega,\omega'$ differ in exactly one coordinate. Then for every estimator
+$$\sup_\omega\E_\omega\norm{\tilde f-f_\omega}_n^2\ge\frac{(1-\kappa)\,m\,\alpha}8 .$$
+:proof
+%step Split the loss
+$\norm{\tilde f-f_\omega}_n^2\ge\sum_j\norm{(\tilde f-\omega_j\phi_j)\mathbf 1_{A_j}}_n^2$ with the disjoint supports $A_j$. Let $\hat\omega_j\in\{0,1\}$ be the value for which $\omega_j\phi_j$ is closer to $\tilde f$ on $A_j$. If $\hat\omega_j\ne\omega_j$, the $j$th term is at least $\tfrac14\norm{\phi_j}_n^2\ge\tfrac\alpha4$.
+%step Average over the cube
+For fixed $j$ pair every $\omega$ with the vector that differs only in the coordinate $j$. For each pair the sum of the two error probabilities is at least $1-\kappa$. So the average over all $\omega$ of $P_\omega(\hat\omega_j\ne\omega_j)$ is at least $\tfrac{1-\kappa}2$. Add over $j$. The supremum is at least the average.
+:thm lip | Lipschitz regression has the rate $n^{-2/3}$
+Let $Y_i=f(\tfrac in)+\sigma\eps_i$, $i\le n$, with independent $\eps_i\sim N(0,1)$ and $f\in\mathcal F$, the functions on $[0,1]$ with Lipschitz constant 1. For fixed $\sigma\gt0$ there are constants $c\gt0$ and $n_0$, depending on $\sigma$, such that for $n\ge n_0$ every estimator satisfies
+$$\sup_{f\in\mathcal F}\E_f\norm{\tilde f-f}_n^2\ge c\,n^{-2/3} .$$
+:proof
+%step Bumps
+Divide $[0,1]$ in $m$ intervals of length $w=\tfrac1m$. Let $\phi_j$ be the tent on the $j$th interval with slopes $\pm1$ and height $\tfrac w2$. Every sum $f_\omega$ has the Lipschitz constant 1. The mean square of a tent over its interval is $\tfrac13\cdot\tfrac{w^2}4$. So for $n/m\to\infty$, $\norm{\phi_j}_n^2=\tfrac{1+o(1)}{12m^3}$, uniformly in $j$.
+%step How many bumps
+%gap Choose $m$. What happens if $m$ is much larger or much smaller than the right choice? | Compute the divergence between two neighbors of the cube, $\tfrac n{2\sigma^2}\norm{\phi_j}_n^2$. | "More bumps are better, because the bound contains the factor $m$." The factor is $m\alpha$, and $\alpha$ is of order $m^{-3}$. So one wants *few* bumps, but then each bump is so large that the data show whether it is there. The balance is where the divergence is about 1.
+Two neighbors have $\KL=\tfrac n{2\sigma^2}\norm{\phi_j}_n^2$. Choose $m=\big\lceil(\tfrac n{12\sigma^2})^{1/3}\big\rceil$. Then $n\norm{\phi_j}_n^2\le\sigma^2(1+o(1))$. For two normal laws with the distance $\delta$ of the means in units of the standard deviation $\mathrm{TV}=2\Phi(\tfrac\delta2)-1$, here with $\delta\le1+o(1)$. So $\mathrm{TV}\le0.4$ for large $n$.
+%end
+%step Insert
+[[.assouad]] gives at least $\tfrac{0.6}8\,m\cdot\tfrac{1+o(1)}{12m^3}$, which is of order $m^{-2}$, that is $\sigma^{4/3}n^{-2/3}$.
+:text
+Together with [[g-emp-lip]] the rate for this class, this loss and this model is $n^{-2/3}$. Least squares attains it. The rate $n^{-1/2}$ that follows from a uniform bound over the whole class is a property of that proof. The logarithm in [[.sparse]], in contrast, belongs to the problem.
+:check Where in the two proofs is it decided that one rate contains a logarithm and the other does not?
+:answer In the number of hypotheses compared with their distance. For sparse vectors the *position* of the $s$ entries is unknown, which gives $\log\binom ds$ bits of uncertainty for $s$ entries, more than one per entry. For the bumps there is one unknown bit per bump, and the positions are fixed.
+:memo
+- **Cube.** Risk at least $\tfrac{(1-\kappa)m\alpha}8$, if one switch changes the law by at most $\kappa$ in total variation.
+- **Balance.** $n\alpha\approx\sigma^2$: one bump is just not visible.
+- **Lipschitz.** $\alpha\approx m^{-3}$, $m\approx n^{1/3}$, rate $m^{-2}=n^{-2/3}$.
+=== practice | Problems and assessment
+:practice
+:problem p-two | Two points for a uniform law | 1
+$X_i$ uniform on $(0,\theta)$, $\theta\in[1,2]$, squared loss. (a) Compute $\mathrm{TV}(P_1^n,P_{1+\delta}^n)$. (b) Derive a lower bound of order $n^{-2}$ from [[fr-map-o-twopoint]]. (c) Show that $\tfrac{n+1}n\max X_i$ attains the order.
+:hint The density of $P_{1+\delta}^n$ on $(0,1)^n$ is constant.
+:sol
+(a) $1-(1+\delta)^{-n}$: the smaller law has the larger density on its support, and the difference is the mass of $P_{1+\delta}^n$ outside of $(0,1)^n$.
+
+(b) With $\delta=\tfrac1n$: $1-\mathrm{TV}=(1+\tfrac1n)^{-n}\ge e^{-1}$. In the proposition the distance is $2\cdot\tfrac\delta2$, so the bound is $\tfrac{(\delta/2)^2}2e^{-1}=\tfrac1{8en^2}$.
+
+(c) It is unbiased with variance $\tfrac{\theta^2}{n(n+2)}\le\tfrac4{n^2}$.
+:problem p-known | What the unknown support costs | 2
+(a) Compute the minimax risk for a mean with a *known* support of size $s$. (b) Compute the quotient of the bounds in [[.sparse]] and this value for $d=10^6$, $s=10$. (c) Explain $s\log(ed/s)$ with the number of possible supports.
+:sol
+(a) $\tfrac{\sigma^2s}n$: the upper bound is the vector of the observed coordinates, the lower bound uses a normal prior.
+
+(b) $\log(ed/s)=1+\log10^5=12.5$. The unknown support costs a factor of the order $12.5$, up to the constants.
+
+(c) $\log\binom ds\le s\log(ed/s)$, and at least $s\log(d/s)$. The data must provide this information, and each observation provides an amount of order $\tfrac{\norm\theta^2}{\sigma^2}$.
+:problem p-adapt | A threshold without knowledge of $s$ | 2
+Use $\lambda=\epsilon\sqrt{2\log d}$ in the sparse mean problem, $d\ge2$. (a) Show that the risk on $\Theta_s$ is at most $\epsilon^2\big(1+s(4\log d+2)\big)$ for every $s$. (b) Compare with the minimax rate for $s\le d^{1-c}$. (c) For $s=\tfrac d{10}$, compare the orders.
+:sol
+(a) Zero coordinates: $d\,\epsilon^2e^{-\log d}=\epsilon^2$. Nonzero: $2\lambda^2+2\epsilon^2=\epsilon^2(4\log d+2)$ each.
+
+(b) $\log(ed/s)\ge c\log d$, so the risk is within a constant factor of the minimax rate, for all these $s$ at once. The estimator adapts to the unknown $s$.
+
+(c) The rate is $\epsilon^2d$, the bound for the universal threshold is $\epsilon^2d\log d$. The factor $\log d$ is really lost: a coordinate with $\theta_i=\lambda$ has a bias of order $\lambda$.
+:problem p-class | A lower bound for classification | 3
+Let $\mathcal X=\{1,\dots,N\}$ with the uniform law, $P(Y=1\mid X=j)=\tfrac12(1+\omega_jh)$ with $\omega\in\{-1,1\}^N$ and $0\lt h\le\tfrac12$. The class consists of all $2^N$ classifiers. (a) Write the excess risk of a classifier as a sum over $j$. (b) Show for neighbors in the cube $\KL(P_\omega^n\|P_{\omega'}^n)=\tfrac nNh\log\tfrac{1+h}{1-h}\le\tfrac{3nh^2}N$. (c) Use $\mathrm{TV}\le\sqrt{\KL/2}$ and choose $h=\min\big(\tfrac12,\sqrt{\tfrac N{6n}}\big)$ to obtain a lower bound of order $\sqrt{N/n}$ for $n\ge N$. (d) For fixed $h$ and $n\approx\tfrac N{6h^2}$ express the bound by $h$, $n$ and $N$, and compare with the fast rate of [[g-emp-fast]] ($\log|\mathcal F|=N\log2$, $B=\tfrac1h$).
+:hint In (b) only observations with $X=j$ distinguish the two laws.
+:sol
+(a) $h\cdot\tfrac1N\#\{j:f(j)\ne\omega_j\}$.
+
+(b) Per observation the divergence is $\tfrac1N$ times that of the coins $\tfrac{1\pm h}2$, which is $h\log\tfrac{1+h}{1-h}$. For $h\le\tfrac12$, $\log\tfrac{1+h}{1-h}\le2h+\tfrac{2h^3}{3(1-h^2)}\le3h$.
+
+(c) $\KL\le\tfrac12$, so $\mathrm{TV}\le\tfrac12$. For each $j$ the average error probability is at least $\tfrac14$, so the average excess risk is at least $\tfrac h4$, which is $\tfrac14\sqrt{\tfrac N{6n}}$ if this $h$ is below $\tfrac12$ (that is $n\ge\tfrac{2N}3$).
+
+(d) $\tfrac h4=\tfrac{h^2}{4h}=\tfrac{N}{24nh}$. The upper bound is of order $\tfrac1h\cdot\tfrac{N}n$. Both agree in $h$, $n$ and $N$ up to constants, at this value of $n$.
+:problem p-privacy | A lower bound that ignores computation | 2
+(a) Explain why [[.sparse]] cannot be used to say that a polynomial-time algorithm fails. (b) A paper proves: "Under the planted clique hypothesis no polynomial-time estimator reaches the rate." Which part of the definition of the minimax risk is changed? (c) Write both statements with quantifiers.
+:sol
+(a) The infimum runs over all measurable functions of the data. The lower bound holds for them all, the algorithms that run in polynomial time are included. A gap between fast and slow algorithms is invisible.
+
+(b) The infimum is restricted to estimators that can be computed in polynomial time, and the result is conditional on an unproved hypothesis about computation.
+
+(c) Minimax: for every $\hat\theta$ there is a $\theta\in\Theta$ with $\E_\theta L\ge r_n$. Computational: if the hypothesis holds, then for every sequence of polynomial-time $\hat\theta_n$ and infinitely many $n$ there is a $\theta$ with $\E_\theta L\ge r_n'$, with $r_n'$ much larger than $r_n$.
+:problem p-assess | Assessment: is the algorithm optimal? | 3
+A paper studies $Y_i=\ip{x_i}{\theta}+\sigma\eps_i$, $i\le n$, with Gaussian noise. It proves for its algorithm the prediction bound $\tfrac1n\norm{X(\hat\theta-\theta)}^2\le C\sigma\norm\theta_1\sqrt{\tfrac{\log d}n}$ for $\norm{X_j}^2\le n$ (columns). It cites the lower bound $c\,\tfrac{\sigma^2s\log(ed/s)}n$ for $\Theta_s$ and an orthogonal design and concludes: "Our algorithm is minimax optimal." (a) List three respects in which the two bounds concern different problems. (b) For the orthogonal design $X^TX=nI$, $n\ge d$, prove a lower bound for the class $\{\norm\theta_1\le R\}$: use $s$-sparse vectors with entries $a$ and $sa=R$. For which $s$ do you get the best bound, and of which order is it? (c) Under which condition on $R$ is the upper bound of the paper then optimal for this class? (d) Reformulate the conclusion of the paper correctly.
+:hint In (b) take $a=\tfrac\sigma4\sqrt{\tfrac{\log(ed/s)}n}$ and determine $s$ from $sa=R$.
+:sol
+(a) The class ($\ell_1$ norm against number of nonzero entries), the design (general with normalized columns against orthogonal), and the form of the bound (rate $n^{-1/2}$ against $n^{-1}$). The loss is comparable for an orthogonal design, where $\tfrac1n\norm{Xv}^2=\norm v^2$. Expectation or probability should be checked as well.
+
+(b) For $X^TX=nI$ the vector $\tfrac1nX^TY=\theta+\tfrac\sigma{\sqrt n}Z$ is a sufficient statistic, so this is the sequence model. The vectors $a\mathbf 1_S$ of the lemma lie in the class if $sa\le R$. With $a^2=\tfrac{\sigma^2}{16n}\log(ed/s)$ we have $\tfrac{nsa^2}{\sigma^2}\le\tfrac14\log M$ by [[.pack]], for $d\ge100s$. The bound is $\tfrac{a^2s}8=\tfrac{aR}8=\tfrac{R\sigma}{32}\sqrt{\tfrac{\log(ed/s)}n}$ with $s=\tfrac Ra=\tfrac{4R\sqrt n}{\sigma\sqrt{\log(ed/s)}}$ (up to rounding).
+
+(c) If $s\ge1$ and $s\le d^{1-c}$, that is roughly $\tfrac\sigma{\sqrt n}\sqrt{\log d}\lesssim R\lesssim\tfrac\sigma{\sqrt n}d^{1-c}$. Then $\log(ed/s)\ge c\log d$, and the lower bound has the order $\sigma R\sqrt{\tfrac{\log d}n}$ of the upper bound.
+
+(d) "For the orthogonal design our bound has the minimax order over the ball $\norm\theta_1\le R$ in the range (c). Over $\Theta_s$ it is not optimal in general. The bound for a general design is an upper bound, and we do not prove that it is optimal for each design."
+:rubric
+**10 points.** (a) 3: one point for each real difference. (b) 4: reduction to the sequence model (1), membership in the ball (1), balance of divergence and $\log M$ (1), order of the bound (1). (c) 1. (d) 2: class named (1), restriction to the design and range (1).
+:wrong
+For (d): "Every lower bound for a smaller class is a lower bound for a larger class, so the cited bound applies." The first half is right. But $\{\norm\theta_1\le R\}$ does not contain $\Theta_s$, because sparse vectors can be arbitrarily long. And a lower bound of order $\tfrac1n$ does not show that an upper bound of order $\tfrac1{\sqrt n}$ is optimal.

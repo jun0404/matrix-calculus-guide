@@ -1,0 +1,16 @@
+# appD D
+before: appD-how
+=== grad | Sources of the graduate units
+The proofs in Modules G0 to G14 are written for this course. The arguments are classical, and this table says where a reader finds them in the literature. The five seminars of [[g-sem|Module G15]] name each source with the statement, the version and the date on which it was checked. The boxes there are the authoritative list.
+:table Classical arguments and where the course proves them
+Unit | Subject | Literature | What was checked for this revision
+[[g-log|G1]], [[g-emp|G4]] | reflection, chaining, localization | MIT 18.657, lectures 6 and 7, and Bartlett, Bousquet and Mendelson (2005) | session plan and lecture 7, excerpts of the paper
+[[g-hilb|G2]], [[g-weak|G3]] | Hilbert spaces, weak convergence | standard textbooks, for example Billingsley (1995) | not opened again, all statements that are used are proved or marked as quoted
+[[g-lan|G5]] | local asymptotic normality | Berkeley Stat 210B, lectures 20 to 23, and van der Vaart (1998) | syllabus and titles of the lectures
+[[g-func|G6]] | functional delta method, nuisance functions | Chernozhukov and coauthors, arXiv:1608.00060v7, section 4.1 | full statement
+[[g-mini|G7]], [[g-lasso|G8]] | minimax bounds, Lasso, interpolation | MIT 18.S997, chapters 2 and 5, and Bartlett and coauthors (2020) | contents of the notes, abstract of the paper
+[[g-opt|G9]] | duality, implicit bias, constant steps | standard textbooks on convex analysis | not opened again, all statements that are used are proved or marked as quoted
+[[g-flow|G10]], [[fr-icl-opt|Module 79]] | kernels in training, attention | Jacot, Gabriel and Hongler, arXiv:1806.07572v4, Zhang, Frei and Bartlett, arXiv:2306.09927 | full statements
+[[g-rev|G11]], [[g-ot|G12]], [[fr-diff-solver|Module 77]] | time reversal, transport, solvers | Song and coauthors, arXiv:2011.13456v2, Chen and coauthors, arXiv:2209.11215v3 | full statements
+:text
+All checks of this table were made on 24 December 2026.

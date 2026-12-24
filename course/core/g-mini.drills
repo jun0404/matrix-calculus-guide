@@ -1,0 +1,39 @@
+=== tests
+:drill d1 | Fano in numbers
+$M=1000$ hypotheses, mean divergence 2. Give the lower bound for the error probability.
+:hint
+$\log1000=6.91$.
+:sol
+$1-\tfrac{2+0.69}{6.91}=0.61$.
+:drill d2 | A divergence
+Compute $\KL$ between $N(\theta,\tfrac{\sigma^2}nI)$ and $N(\theta',\tfrac{\sigma^2}nI)$ for $\norm{\theta-\theta'}=0.3$, $\sigma=1$, $n=100$.
+:hint
+$\tfrac n{2\sigma^2}\norm{\theta-\theta'}^2$.
+:sol
+$50\cdot0.09=4.5$.
+=== sparsemean
+:drill d3 | A threshold
+$d=1000$, $s=10$, $\sigma=1$, $n=100$. Compute $\tau$ and $\lambda$.
+:hint
+$\log(100e)=5.605$.
+:sol
+$\tau=\sqrt{11.21}=3.348$ and $\lambda=0.335$.
+:drill d4 | Dense or sparse estimator
+For the numbers of the last drill compare the bound $\epsilon^2s(4\ell+2+\tfrac1e)$ with the risk $\epsilon^2d$ of $\hat\theta=Y$.
+:hint
+$\epsilon^2=0.01$.
+:sol
+$0.01\cdot10\cdot(22.4+2.37)=2.48$ against $10$.
+=== cube
+:drill d5 | Number of bumps
+$n=12000$, $\sigma=1$. Compute $m=(\tfrac n{12\sigma^2})^{1/3}$ and the height $\tfrac1{2m}$.
+:hint
+$1000^{1/3}$.
+:sol
+$m=10$, height $0.05$. In each interval there are $1200$ observations with noise 1, whose mean has the standard error $0.029$.
+:drill d6 | Smoother functions
+For functions with $|f''|\le1$ a bump of width $w$ has a height of order $w^2$. Find the rate from $n\alpha\approx1$ and the bound $m\alpha$.
+:hint
+$\alpha\approx w\cdot w^4$.
+:sol
+$w^5\approx\tfrac1n$, and $m\alpha\approx w^4=n^{-4/5}$.

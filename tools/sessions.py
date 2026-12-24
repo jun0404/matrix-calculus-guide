@@ -18,6 +18,7 @@ from chsrc import ROOT, CH, to_text, to_tokens
 import inventory
 
 C = os.path.join(ROOT, 'course')
+BYSEC = ('g-cum', 'g-sem')
 LO, HI, FIXED = 60, 75, 10                                     # a session, and its recall and correction
 TAIL = re.compile(r'-(practice|cumulative|books|moved)$')
 STOP = set('the a an of and or to in is are for with that this it as by on at be from show solution hint let if then so we you its which where why what how does do not one two all any each'.split())
@@ -51,6 +52,10 @@ def unit_minutes(u):
         return max(3.0, 2 * inventory.read_min(m))
     if 'box note ask' in u['raw'][:60]:
         return 3.0
+    if 'box unit paper' in u['raw'][:60]:                      # a paper view: compare the statement with the original
+        return 20.0
+    if 'box note prove' in u['raw'][:60]:                      # the task at the end of a research module
+        return 15.0
     t = inventory.read_min(m)
     return t + 3.0 * len(re.findall(r'<strong>(?:A question to answer first|A second question|Predict)\.', u['raw']))
 
@@ -198,6 +203,13 @@ def plan(cid, obj, fixes=None):
     secs, a = atoms(cid, obj, fixes or {})
     if not a:
         return None
+    if cid == 'g-exam':                                        # one half of a paper: 90 minutes of writing and 30 of marking
+        return secs, [{'items': [(x[0], x[1], 55.0, x[3]) for x in a[i:i + 2]], 'minutes': 120} for i in range(0, len(a), 2)]
+    if cid in BYSEC:                                           # sets and seminars: a session never mixes two of them
+        out = []
+        for k in range(len(secs)):
+            b, sp = improve([x for x in a if x[1] == k]); out += [{'items': b[i:j], 'minutes': round(t)} for i, j, t in sp]
+        return secs, out
     a, sp = improve(a)
     return secs, [{'items': a[i:j], 'minutes': round(t)} for i, j, t in sp]
 
@@ -330,9 +342,10 @@ def apply(cid, obj, fixes):
                      'read': sorted({secs[x[1]]['i'] for x in s['items'] if x[0] == 'read'}, key=[q['i'] for q in secs].index), 'text': ' '.join(txt)})
     tot = sum(s['minutes'] for s in ses)
     box = ('<div class="box note studyplan" id="%s-plan"><div class="label">Study plan: %d session%s, about %s</div>\n'
-           '<p>Each session takes about an hour, with 5 minutes of recall at the start and 5 minutes to correct your work at the end. A practice problem has its place right after the last section it needs. The times are estimates.</p>\n'
+           '<p>%s The times are estimates.</p>\n'
            '<details class="ans"><summary>Show the sessions</summary><div><ul class="plan">\n%s\n</ul></div></details>\n</div>\n') % (
-        cid, len(ses), '' if len(ses) == 1 else 's', hours(tot), '\n'.join(rows))
+        cid, len(ses), '' if len(ses) == 1 else 's', hours(tot), 'A paper takes 180 minutes, and its marking 60. Write it in one sitting if you can. Each session here is one half of a paper with its marking.' if cid == 'g-exam' else
+        'Each session takes about an hour, with 5 minutes of recall at the start and 5 minutes to correct your work at the end. A practice problem has its place right after the last section it needs.', '\n'.join(rows))
     head = next((b for b in obj['blocks'] if 'i' not in b), None)
     if head is None:
         return None

@@ -36,6 +36,15 @@ section that it needs. A placement that a person has decided is in `course/plan-
 `course/extra/<any name>.txt` (first line `# <chapter id> <number>`, then `before:`, `problems:`, `drills:`, `items:` as described in `tools/fnd.py`).
 `tools/studycal.py` turns the sessions into Appendix G and `cal.json`. The rule that fills the weeks is written a second time in `tools/cal.js`.
 
+## Graduate units
+
+A graduate unit starts with the box `:unit` (question, target, needs, counterexample, use, readiness, first exercise) and the table of symbols
+`:gloss`. Its central proofs have numbered steps (`%step`), reasons (`%why`), one or two decisive steps to reconstruct (`%gap`), and a list of
+the assumptions (`:hyps`) that says for each one whether a counterexample shows that it is needed, whether a weaker one is enough, or whether
+this is open. It ends with an assessment that has a marking guide (`:rubric`) and a common wrong proof (`:wrong`). A paper view (`:paper`) ends
+with a line "Checked" that says on which date which part of the source was read. Never quote a theorem number that was not seen.
+Semester plans: `course/semesters.json`. The build stops if a weekly theorem is not read by that week or a week leaves the range of hours.
+
 ## How the revised course is built
 
 ```
@@ -52,6 +61,7 @@ python3 tools/audit.py                    # course/map.json, where-did-it-go.md,
 node tools/katex-check.js                 # every formula must render
 KATEX_JS=.../katex.min.js python3 tools/render_test.py   # every chapter at two widths
 KATEX_JS=.../katex.min.js python3 tools/site_test.py     # browser test: rendering, old addresses, saved data
+KATEX_JS=.../katex.min.js python3 tools/graduate_test.py # the four reader tasks, keyboard and touch, widths, themes, contrast
 python3 tools/sim/s4_quadratic_variation.py              # recorded simulation of Module S4
 ```
 

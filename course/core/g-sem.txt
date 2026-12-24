@@ -1,0 +1,476 @@
+# g-sem G15
+label: Module G15
+title: Five Research Seminars and a Capstone
+short: Seminars and capstone
+src: New graduate module. Every seminar pairs a foundational result with a recent paper. The sources were checked on 24 December 2026.
+A theorem in a paper is written for people who already know which assumption matters. In a seminar you find this out yourself. Each of the five seminars has the same form: the original claim, the same claim in the notation of this course, the step that carries the proof, a calculation that you can check, and a list of things that the paper does not say. The capstone asks you to do all of this alone, once, for one claim.
+:unit
+question: Which part of a new theorem is proved, which part is assumed, and which part is only observed?
+target: Five complete special cases of published theorems, and one report of your own.
+needs: The graduate units that each seminar names. You do not need all of them to begin with one seminar.
+later: Your own reading. The form of the capstone works for every theorem of the modules on research frontiers.
+counter: Each seminar contains a case in which a natural reading of the theorem is false.
+use: Referee reports, reading groups and the first weeks of a research project.
+ready: You can state what a paper proves in your own notation, prove a special case and name a claim that does not follow.
+next: [[.p-entropy]]
+:goal
+- Translate a theorem into the notation of the course and check every assumption.
+- Find the step that controls the rate and prove it in a special case.
+- Reproduce a number or a formula of the paper.
+- Separate proved, cited, asymptotic and observed statements.
+:note How much was checked, and what the labels mean
+Every paper box ends with the line **Checked**. *Full statement* means that the theorem and its assumptions were read in the full text on the given date. *Excerpts* means that only parts of the text were read. *Abstract* means that only the abstract and the bibliographic data were read. A theorem number is quoted only if it was seen.
+
+**Kind of evidence.** *Proved here*: the course contains a complete proof. *Peer reviewed*: a theorem from a journal or a conference with review, quoted. *Preprint*: a theorem in a manuscript without a known review. *Informal*: a statement or an argument without exact conditions. *Experiment*: a measurement. *Conjecture*: a claim that nobody has proved.
+
+The course is not affiliated with the authors. All statements are paraphrased, and the original text decides.
+=== emp | Seminar 1. From one cover to a fixed point
+**Before you start:** [[g-log]] and [[g-emp]]. **Question:** three proofs give three rates for the same class of functions. Which bound improves, and which bound is about something else?
+:paper Covering numbers and chaining
+Source: [[https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/|P. Rigollet, Mathematics of Machine Learning, MIT 18.657, Fall 2015]], lectures 6 and 7. Lecture notes.
+Claim: The Rademacher complexity is bounded by a covering number at one scale (lecture 6), and by an integral of the entropy over all scales (lecture 7). Section 5.4 of lecture 7 removes a logarithm with an integral that stops at a small positive scale.
+In this course: One scale is [[g-emp-gc]] and Massart's lemma. All scales are [[g-log-chain]].
+Decisive step: The increments between neighboring scales are short, so the many vectors at a fine scale cost little.
+Kind of evidence: Proved here.
+Does not say: Nothing about the excess risk of a particular estimator. Both bounds concern the same supremum over the whole class.
+Checked: 24 December 2026, session plan and lecture 7.
+:paper The local fixed point
+Source: [[https://doi.org/10.1214/009053605000000282|P. L. Bartlett, O. Bousquet and S. Mendelson, Local Rademacher complexities, Annals of Statistics 33(4), 1497 to 1537, 2005]], [[https://arxiv.org/abs/math/0508275|arXiv:math/0508275]].
+Claim: Let $\Var f\le T(f)\le B\,Pf$ on the class, and let $\psi$ be a sub-root function ($\psi$ grows, $\psi(r)/\sqrt r$ falls) that bounds $B$ times the complexity of $\{T(f)\le r\}$ for $r\ge r^*$, the fixed point $\psi(r^*)=r^*$. Then with high probability all $f$ satisfy a bound of $Pf$ by a multiple of $P_nf$ plus terms of the order $r^*$ and $\tfrac1n$ (Theorem 3.3 there).
+In this course: [[g-emp-local]] is the version for least squares with fixed design and Gaussian noise. There the convexity of the class takes the place of the variance condition, and $\tfrac12r_\star^2$ takes the place of $r^*$.
+Assumptions: Bounded functions, independent and identically distributed data, and the variance condition. Compare it with [[g-emp-bern]].
+Decisive step: The deviation is measured relative to the size of $f$. This turns a supremum over the class into a fixed point.
+Kind of evidence: Peer reviewed. The special cases [[g-emp-fast]] and [[g-emp-local]] are proved here.
+Does not say: The theorem does not say that the fixed point is the exact order of the risk. For a linear class it is ([[g-emp-sub]]), for some large classes least squares is not optimal.
+Checked: 24 December 2026, bibliographic data and excerpts. The constants were not checked, so none are quoted.
+:prop three | Three bounds for one entropy
+Let $\mathcal F$ be a convex class of functions with values in $[0,1]$ at the points $x_1,\dots,x_n$, and let $\log N(\eps)\le\tfrac K\eps$ for $0\lt\eps\le1$, where $N(\eps)$ is the covering number in the distance $\norm\cdot_n$. Let $n\ge\tfrac K2$.
+
+- **One cover.** $\widehat{\mathfrak R}_n(\mathcal F)\le3\big(\tfrac K{2n}\big)^{1/3}$.
+- **All scales.** $\widehat{\mathfrak R}_n(\mathcal F)\le2C\sqrt{\tfrac Kn}$ with the constant $C$ of [[g-log-chain]].
+- **Fixed point.** For least squares with noise $\sigma=1$ and $f^\star\in\mathcal F$, $\E\norm{\hat f-f^\star}_n^2$ is at most of order $\big(\tfrac Kn\big)^{2/3}$.
+:proof
+%step One cover
+Replace every vector by the nearest center. This costs at most $\eps$ by the Cauchy-Schwarz inequality. The centers have the length at most $\sqrt n$ after projection into $[0,1]^n$, which does not increase distances to the class. Massart's lemma gives $\eps+\sqrt{\tfrac{2K}{\eps n}}$. Put $\eps=\big(\tfrac K{2n}\big)^{1/3}\le1$. Then $\sqrt{\tfrac{2K}n}=2\eps^{3/2}$, and the sum is $\eps+2\eps$.
+%step All scales
+$\int_0^1\sqrt{K/\eps}\,d\eps=2\sqrt K$, and [[g-log-chain]] gives the claim.
+%step Fixed point
+This is the calculation in [[g-emp-lip]], which used only the entropy bound and the convexity. It gives $r_\star^2=(16C^2K/n)^{2/3}$.
+:text
+For $K=1$ and $n=10^6$ the three orders are $0.024$, $10^{-3}$ and $10^{-4}$. The first two lines bound **the same quantity**, and the second proof is better. The third line bounds **another quantity**, the risk of one estimator. A small ball around $f^\star$ is all that matters there. So the step from line 1 to line 2 improves a bound, and the step from line 2 to line 3 changes the question.
+:paper Recent: rates without a uniform central limit theorem
+Source: [[https://arxiv.org/abs/2511.15841|Y. Ding, R. Li and L. Xue, New Empirical Process Tools and Their Applications to Robust Deep ReLU Networks and Phase Transitions for Nonparametric Regression, arXiv:2511.15841]].
+Claim: For least squares over a class with entropy exponent $\gamma$ and errors with a finite moment of order $m\gt1$, the mean $L^2$ error is, up to logarithms and the approximation error, at most $\tilde n^{-\min(1/(2+\gamma),\,1/(2\gamma))}+\tilde n^{-1/((2-s)/(1-1/m)+s\gamma)}$ (Theorem 5.3 there). Here $\tilde n$ is $n$ divided by a complexity factor of the class, and $s\in[0,1]$ is an interpolation exponent.
+In this course: The exponent $\gamma$ is the power in $\log N(\eps)\lesssim\eps^{-\gamma}$. The proposition above is the case $\gamma=1$ with Gaussian errors: the square of $n^{-1/3}$ is $n^{-2/3}$.
+Assumptions: Independent and identically distributed data. Dependent data are named as future work.
+Decisive step: A maximal inequality that needs only a moment of order $1+\kappa$ of the class.
+Reproduction task: [[.p-entropy]].
+Kind of evidence: Preprint.
+Does not say: The rate for $\gamma\ge2$ is an upper bound for one estimator. It is slower than the best possible order $n^{-1/(2+\gamma)}$. That least squares can really be worse than another estimator is shown for convex bodies by [[https://arxiv.org/abs/2006.04046|Kur, Rakhlin and Guntuboyina, arXiv:2006.04046]] (checked at the level of the abstract).
+Checked: 24 December 2026, full statement of Theorem 5.3 and condition (17).
+:problem p-entropy | Where does the exponent change? | 3
+Let $\log N(\eps)\le K\eps^{-\gamma}$ for $0\lt\eps\le1$, with $\gamma\gt0$, $\gamma\ne2$, in the setting of [[.three]].
+
+(a) Show that chaining may stop at a scale $\delta$: up to an absolute constant, the local complexity satisfies $G(r)\lesssim\delta+\tfrac1{\sqrt n}\int_\delta^r\sqrt{K\eps^{-\gamma}}\,d\eps$ for $\delta\le r\le1$.
+
+(b) Derive the order of $r_\star$ for $\gamma\lt2$ and for $\gamma\gt2$ and compare it with the first term of the theorem in the paper. Why does the exponent change exactly at $\gamma=2$?
+
+(c) The second term of the theorem is harmless if its exponent is at least that of the first. Show that for $\gamma\lt2$ this means $m\ge\tfrac{2+(1-s)\gamma}{s+(1-s)\gamma}$ and for $\gamma\ge2$ it means $m\ge\tfrac\gamma{\gamma-1}$.
+
+(d) A colleague writes: "By this theorem nobody can estimate faster than $n^{-1/8}$ in $L^2$ distance if $\gamma=4$." What is wrong?
+:hint In (a) replace the function by its center at scale $\delta$ and apply chaining to the finite set of centers.
+:hint In (b), for $\gamma\gt2$, the integral is dominated by its lower end. Choose $\delta$ such that both terms are equal.
+:sol
+(a) Let $\pi f$ be the nearest center at scale $\delta$. By the Cauchy-Schwarz inequality $\tfrac1n\sum\eps_i(f-\pi f)(x_i)\le\delta\,\big(\tfrac1n\sum\eps_i^2\big)^{1/2}$, with a mean of at most $\delta$. For the centers the chain of [[g-log-chain]] has only links down to the scale $\delta$, and these give the integral from $\delta$ (up to a constant, by comparing the sum over dyadic scales with the integral).
+
+(b) *Case $\gamma\lt2$.* The integral converges at 0. With $\delta\to0$, $G(r)\lesssim\sqrt{\tfrac Kn}\,r^{1-\gamma/2}$. The equation $r^2=c\sqrt{\tfrac Kn}r^{1-\gamma/2}$ gives $r_\star$ of order $n^{-1/(2+\gamma)}$.
+
+*Case $\gamma\gt2$.* The integral is at most $\tfrac{\sqrt K}{\gamma/2-1}\delta^{1-\gamma/2}$, whatever $r$ is. Both terms are equal for $\delta^{\gamma/2}\approx n^{-1/2}$, so $G(r)\lesssim n^{-1/\gamma}$ and $r_\star\approx n^{-1/(2\gamma)}$. These are the two exponents of the first term.
+
+At $\gamma=2$ the integral $\int_\delta^r\eps^{-\gamma/2}d\eps$ changes from "dominated by the large scale $r$" to "dominated by the small scale $\delta$". Above 2 localization no longer helps, because the complexity sits at the finest scale and is the same in every ball. Both exponents are $\tfrac14$ at $\gamma=2$.
+
+(c) For $\gamma\lt2$ the condition is $\tfrac{2-s}{1-1/m}+s\gamma\le2+\gamma$, that is $1-\tfrac1m\ge\tfrac{2-s}{2+(1-s)\gamma}$, that is $\tfrac1m\le\tfrac{s+(1-s)\gamma}{2+(1-s)\gamma}$. For $\gamma\ge2$ it is $\tfrac{2-s}{1-1/m}\le(2-s)\gamma$, that is $1-\tfrac1m\ge\tfrac1\gamma$.
+
+(d) The number is right: $\tfrac1{2\gamma}=\tfrac18$. But the theorem is an upper bound for one method. It limits nobody. The best possible order for such a class is typically $n^{-1/(2+\gamma)}=n^{-1/6}$, which is faster. A statement about "nobody" needs a lower bound as in [[g-mini]].
+:rubric
+**(a) 5 points:** approximation error 2, finite chain 2, comparison with the integral 1. **(b) 10:** each case 4, reason for the change 2. **(c) 5:** each case with all algebra 2.5. **(d) 5:** the exponent 1, upper bound of a method is no lower bound 4.
+:note Research question, no solution known to this course
+For which classes with $\gamma\gt2$ is least squares optimal although the general bound is not? The paper discusses one family, indicators of sets with a special structure. A general characterization is not claimed.
+=== inf | Seminar 2. An error that is just too large
+**Before you start:** [[g-lan]] and [[g-func]]. **Question:** the theorem asks for nuisance errors with a product of smaller order than $n^{-1/2}$. What happens exactly at $n^{-1/2}$, and can one do better?
+:paper Local asymptotic normality
+Source: [[https://www.stat.berkeley.edu/~bartlett/courses/2013spring-stat210b/|P. L. Bartlett, Statistics 210B, Berkeley, Spring 2013]], lectures 20 to 23. Lecture slides.
+Claim: Le Cam's lemmas (lecture 21), and the expansion of the log-likelihood ratio for models that are differentiable in quadratic mean (lecture 22).
+In this course: [[g-lan-first]], [[g-lan-third]] and [[g-lan-lan]].
+Decisive step: A second-order expansion of $\sqrt{p_\theta}$, not of $\log p_\theta$.
+Kind of evidence: Proved here.
+Does not say: Nothing about models in which the support moves with the parameter ([[g-lan-unif]]).
+Checked: 24 December 2026, syllabus and titles of the lectures.
+:paper Double machine learning in the partially linear model
+Source: [[https://arxiv.org/abs/1608.00060|V. Chernozhukov, D. Chetverikov, M. Demirer, E. Duflo, C. Hansen, W. Newey and J. Robins, Double/debiased machine learning for treatment and structural parameters, Econometrics Journal 21(1), 2018]]. Version 7 of arXiv:1608.00060, 3 November 2024.
+Claim: With cross-fitting, $\sigma^{-1}\sqrt N(\tilde\theta_0-\theta_0)\Rightarrow N(0,1)$ uniformly over the laws that satisfy Assumption 4.1, with $\sigma^2=(\E V^2)^{-1}\E[V^2U^2](\E V^2)^{-1}$ (Theorem 4.1 there).
+In this course: [[g-func-dml]], for one fixed law. Their score (4.4) is the score of [[g-func-exact]].
+Assumptions: Moments of an order $q\gt4$, bounded conditional variances, $\E V^2$ and $\E[U^2V^2]$ bounded from below, and for the score (4.4) with probability at least $1-\Delta_N$: $\norm{\hat m-m_0}_2\big(\norm{\hat m-m_0}_2+\norm{\hat\ell-\ell_0}_2\big)\le\delta_NN^{-1/2}$ with $\delta_N\to0$.
+A correction: A footnote in version 7 says that one condition of the published paper bounded the nuisance error in $L^q$, where the supremum norm is needed. The course uses the bounded version (h2 in [[g-func-dml]]).
+Decisive step: The mean of the score is a product of errors ([[g-func-exact]]), and cross-fitting makes the rest a mean of centered terms.
+Kind of evidence: Peer reviewed. The version for one law is proved here.
+Does not say: The theorem does not name a learner that satisfies the rate condition for your data. It gives no protection if rows of one person are split over folds ([[g-func-cluster]]).
+Checked: 24 December 2026, full statement of Assumption 4.1 and Theorem 4.1.
+:prop drift | At the boundary the limit is shifted
+In the model of [[g-func-plm]] let $\theta_0=0$, let $\rho(X)$ be any function with values $\pm1$, for example $\rho=1$, and assume $\E V^2\gt0$ and $\E V^2U^2\lt\infty$, $\E U^2\lt\infty$. Use the nuisance functions $\hat m=m_0+a_n\rho$ and $\hat\ell=\ell_0+a_n\rho$ with $a_n=\sqrt c\,n^{-1/4}$, $c\gt0$. Then
+$$\sqrt n\,\hat\theta\Rightarrow N\Big(\frac c{\E V^2},\ \frac{\E V^2U^2}{(\E V^2)^2}\Big) .$$
+:proof
+Write $\rho_i=\rho(X_i)$. Since $\theta_0=0$, $Y_i-\hat\ell(X_i)=U_i-a_n\rho_i$ and $D_i-\hat m(X_i)=V_i-a_n\rho_i$. The numerator of $\hat\theta$, divided by $\sqrt n$, is
+$$\frac1{\sqrt n}\sum(V_i-a_n\rho_i)(U_i-a_n\rho_i)=\frac1{\sqrt n}\sum V_iU_i-\frac{a_n}{\sqrt n}\sum\rho_i(V_i+U_i)+\sqrt n\,a_n^2 .$$
+The first sum tends to $N(0,\E V^2U^2)$ in law. The second term has mean 0 and variance $a_n^2\,\E(V+U)^2\to0$. The third term is exactly $c$. The denominator divided by $n$ is $\tfrac1n\sum(V_i-a_n\rho_i)^2\to\E V^2$ in probability. Slutsky's theorem gives the claim.
+:text
+Both errors have the size $a_n$, of order $n^{-1/4}$. One often reads that the nuisance functions "must be estimated at the rate $n^{-1/4}$". The proposition shows that this is not enough. The product must be of **smaller** order than $n^{-1/2}$. With $c=1$, $\E V^2=\E U^2=1$ and independent $U,V$, the interval $\hat\theta\pm1.96/\sqrt n$ covers 0 with the limit probability $\Phi(0.96)-\Phi(-2.96)=0.830$ and not $0.95$, for every sample size. Cross-fitting does not help, because the errors here do not depend on the sample at all.
+:paper Recent: can a better score beat the product rate?
+Source: [[https://arxiv.org/abs/2507.02275|J. Jin, L. Mackey and V. Syrgkanis, It's Hard to Be Normal: The Impact of Noise on Structure-agnostic Estimation, NeurIPS 2025, arXiv:2507.02275]], version 3, 7 November 2025.
+Claim: If only bounds $\eps_1,\eps_2$ for the errors of the two nuisance functions are known and the noise $V$ is Gaussian with a known variance, no estimator has a worst-case error of smaller order than about $\eps_1\eps_2+n^{-1/2}$, up to a logarithmic factor (Theorem 3.2 there). For noise that is independent of $X$ and has a nonzero cumulant of order $r+1$, their estimator has an error of order $\eps_1^r\eps_2+|\theta|\eps_1^{r+1}+n^{-1/2}$ (Theorems 5.3 and 5.4 there).
+In this course: $\eps_1$ is $\norm{\delta m}_2$ and $\eps_2$ is $\norm{\delta\ell}_2$. The first claim says that the condition in [[g-func-dml]] cannot be improved for Gaussian $V$.
+Assumptions: Independence of $V$ and $X$ for the better estimator. This is much stronger than $\E[V\mid X]=0$.
+Decisive step: A function $J$ of the residual whose mean changes only at higher order when the residual is shifted.
+Reproduction task: [[.p-skew]] proves the case $r=2$.
+Kind of evidence: Peer reviewed.
+Does not say: For given data nobody tells you that $V$ is independent of $X$. The gain rests on this assumption.
+Checked: 24 December 2026, full statements of Theorems 3.2, 5.3, 5.4 and C.2.
+:problem p-skew | A score with a remainder of third order | 3
+Take the model of [[g-func-plm]] and assume in addition that $V$ is independent of $X$, with a known variance $\tau^2$ and $\kappa=\E V^3\ne0$. Let $\hat m=m_0+\delta m$ and $\hat\ell=\ell_0+\delta\ell$ be bounded errors that were computed from other data, and $e=D-\hat m(X)$. Consider the score
+$$\chi(W;\theta)=(e^2-\tau^2)\big[Y-\hat\ell(X)-\theta e\big] .$$
+
+(a) Prove $\E\chi(W;\theta_0)=\E\big[(\theta_0\delta m-\delta\ell)(\delta m)^2\big]$.
+
+(b) Compute $\tfrac d{d\theta}\E\chi$ and show that it tends to $-\kappa$ if $\delta m\to0$ in $L^2$ and stays bounded.
+
+(c) Both nuisance errors have the order $n^{-b}$. For which $b$ is the bias of smaller order than $n^{-1/2}$ for this score, and for which $b$ for the score of [[g-func-exact]]?
+
+(d) What goes wrong for Gaussian $V$? What goes wrong if $\E[V^2\mid X]$ is not constant?
+:hint At $\theta_0$, $Y-\hat\ell-\theta_0e=U-\delta\ell+\theta_0\delta m$. Condition on $X$.
+:sol
+(a) $Y-\hat\ell(X)=\theta_0V+U-\delta\ell$ and $e=V-\delta m$. So the bracket at $\theta_0$ is $U-\delta\ell+\theta_0\delta m$. The term with $U$ has mean 0, since $\E[U\mid D,X]=0$. The rest depends on $X$ only, and $\E[e^2-\tau^2\mid X]=\tau^2+(\delta m)^2-\tau^2=(\delta m)^2$. This uses that $\E[V^2\mid X]=\tau^2$.
+
+(b) The derivative is $-\E[e(e^2-\tau^2)]=-\E(V-\delta m)^3+\tau^2\E(V-\delta m)$. With $\E V=0$ and independence, $\E(V-\delta m)^3=\kappa-3\tau^2\E\delta m-\E(\delta m)^3$. So the derivative is $-\kappa+2\tau^2\E\delta m+\E(\delta m)^3\to-\kappa$.
+
+(c) The bias of $\hat\theta$ is about $\tfrac1\kappa\E[(\theta_0\delta m-\delta\ell)(\delta m)^2]$, of order $n^{-3b}$ for bounded errors of the uniform size $n^{-b}$. It is $o(n^{-1/2})$ for $b\gt\tfrac16$. The usual score needs $b\gt\tfrac14$.
+
+(d) For Gaussian $V$, $\kappa=0$. The derivative tends to 0 and the equation $\E\chi=0$ no longer determines $\theta$. This agrees with the lower bound in the paper. If $\E[V^2\mid X]=\tau^2(X)$ varies, then $\E[e^2-\tau^2\mid X]=\tau^2(X)-\tau^2+(\delta m)^2$, and the bias contains $\E[(\theta_0\delta m-\delta\ell)(\tau^2(X)-\tau^2)]$, of first order in the errors. The new score is then worse than the old one.
+:rubric
+**(a) 7 points:** residual at $\theta_0$ 2, conditioning on $X$ 2, second moment of $e$ 3. **(b) 6:** third moment 4, limit 2. **(c) 5:** both exponents 4, statement about uniform size 1. **(d) 7:** no identification for $\kappa=0$ 3, first-order bias without a constant variance 4.
+:note Research question, no solution known to this course
+How should one choose between the two scores from data, if the independence of $V$ and $X$ is in doubt? A test of independence changes the law of everything that follows. This course knows no complete answer.
+=== mini | Seminar 3. Interpolation against a lower bound
+**Before you start:** [[g-mini]] and [[g-lasso]]. **Question:** a lower bound says that the risk is at least $\tfrac{\sigma^2d}n$. A theorem says that a model with $p\gg n$ coefficients that fits all noise predicts well. How can both be true?
+:paper Least squares and minimax lower bounds
+Source: [[https://ocw.mit.edu/courses/18-s997-high-dimensional-statistics-spring-2015/|P. Rigollet, High-Dimensional Statistics, MIT 18.S997, Spring 2015]], chapters 2 and 5. A later version by P. Rigollet and J.-C. Hütter is [[https://arxiv.org/abs/2310.19244|arXiv:2310.19244]], where the lower bounds are chapter 4.
+Claim: Chapter 2 treats regression with fixed design and the Gaussian sequence model. Chapter 5 proves lower bounds by reduction to finitely many hypotheses.
+In this course: [[g-mini-reduce]], [[g-mini-sparse]] and the exact risk of least squares ([[ls-thm-fixed]]).
+Decisive step: The supremum over the parameter comes **after** the choice of the estimator.
+Kind of evidence: Proved here for the sequence model.
+Does not say: The bounds are for the loss at the design points or for the coefficients, and for the worst parameter of a class.
+Checked: 24 December 2026, contents of both versions.
+:paper Benign overfitting
+Source: [[https://doi.org/10.1073/pnas.1907378117|P. L. Bartlett, P. M. Long, G. Lugosi and A. Tsigler, Benign overfitting in linear regression, PNAS 117(48), 30063 to 30070, 2020]], [[https://arxiv.org/abs/1906.11300|arXiv:1906.11300]], version 3.
+Claim: For least-norm interpolation the excess prediction risk is small if few directions have large variance and the many remaining ones have small variance with a high effective rank. The paper gives upper and lower bounds in terms of two notions of effective rank.
+In this course: [[g-lasso-benign]] is a model with $k$ equal large directions and $p$ equal small ones.
+Assumptions: Random design, sub-Gaussian features with a structure of independence, one fixed parameter vector.
+Decisive step: The Gram matrix of the tail is close to a multiple of the identity, so it acts as a ridge penalty ([[g-lasso-when]]).
+Kind of evidence: Peer reviewed. The special case is proved here.
+Does not say: Interpolation is not claimed to be good in general, and not to be better than a ridge estimator.
+Checked: 24 December 2026, abstract and bibliographic data only. No theorem number and no constant is quoted here. Read the theorem yourself as the first task of this seminar.
+:prop targets | One estimator, three risks
+Let $Y=X\theta^\star+\sigma\eps$ with $n$ rows, $\E\eps=0$ and $\Cov\eps=I$, independent of $X$.
+
+- **At the design points.** Every estimator with $X\hat\theta=Y$ has $\tfrac1n\E\norm{X(\hat\theta-\theta^\star)}^2=\sigma^2$.
+- **At a new point, worst parameter.** Let $\eps$ be Gaussian and let the rows have mean 0 and covariance $I_k$. Every estimator satisfies $\sup_{\theta\in\R^k}\E\norm{\hat\theta-\theta}^2\ge\tfrac{\sigma^2k}n$. If $k\gt n$, the supremum is infinite.
+- **At a new point, one parameter.** For the model of [[g-lasso-benign]] the interpolating estimator has a mean excess risk of at most $\big(\tfrac{9\gamma^2}{n^2}+\tfrac{2\gamma}p\big)\norm{\theta^\star}^2+\tfrac{6\sigma^2k}n+\tfrac{4\sigma^2n}p$ over the noise.
+:proof
+%step Design points
+$X(\hat\theta-\theta^\star)=Y-X\theta^\star=\sigma\eps$.
+%step Worst parameter
+The supremum is at least the mean over the prior $\theta\sim N(0,t^2I_k)$. Given $X$ the posterior covariance is $\big(\tfrac{X^TX}{\sigma^2}+\tfrac I{t^2}\big)^{-1}$, and no estimator has a smaller mean squared error than the trace of this matrix. The map $A\mapsto\tr A^{-1}$ is convex on positive definite matrices. By Jensen's inequality and $\E X^TX=nI$ the mean is at least $\tfrac k{n/\sigma^2+1/t^2}$. Let $t\to\infty$. For $k\gt n$ the matrix $X^TX$ has at least $k-n$ eigenvalues 0, so the trace is at least $(k-n)t^2\to\infty$.
+%step One parameter
+This is [[g-lasso-benign]].
+:text
+**The conflict is resolved by reading three words.** The interpolating estimator has the full error $\sigma^2$ at the design points, as the classical theory says. Its error at a new point is small, for a parameter that lives in $k$ directions with large variance. The lower bound $\tfrac{\sigma^2k}n$ holds for these $k$ directions, and the bound for interpolation contains $\tfrac{6\sigma^2k}n$. So interpolation loses a constant and does not beat the lower bound. For features with covariance $I_p$, $p\gg n$, and all $\norm\theta\le1$ no estimator is good: take $\theta$ uniform on the unit sphere. The data say nothing about the direction of the part of $\theta$ that is orthogonal to the $n$ rows, and the mean squared length of this part is at least $1-\tfrac np$.
+
+A lower bound for "$d$ parameters" and an upper bound for "$p$ parameters" can therefore not be compared before the loss, the class and the design are the same.
+:paper Recent: in fixed dimension interpolation is not benign
+Source: [[https://arxiv.org/abs/2504.20617|Y. Yang, Sobolev norm inconsistency of kernel interpolation, arXiv:2504.20617]], version 2.
+Claim: For least-norm interpolation in a separable reproducing kernel Hilbert space with a bounded kernel, eigenvalues of the order $i^{-\beta}$ up to logarithms, noise with conditional variance at least $\sigma^2$, and an embedding index $\alpha^*$, the conditional mean error in the interpolation norm of order $\gamma'$ is with high probability at least of the order $\sigma^2n^{(\gamma'-3(\alpha^*-1/\beta))/(3\alpha^*-2/\beta)-\eps}$ (Theorem 3.7 there). For $\gamma'\gt3(\alpha^*-\tfrac1\beta)$ it diverges (Corollary 3.8).
+In this course: For the $L^2$ error put $\gamma'=0$. If $\alpha^*=\tfrac1\beta$, the exponent is $-\eps$ for every $\eps\gt0$. The $L^2$ error cannot fall like a power of $n$.
+Assumptions: The kernel is fixed while $n\to\infty$, and the space is separable.
+Decisive step: The variance part alone is large. No property of the target function is used.
+Reproduction task: The model capstone, [[.one]], where the error is computed exactly for one kernel.
+Kind of evidence: Preprint.
+Does not say: Nothing about kernels that change with $n$ or about dimensions that grow with $n$. These are the cases of benign overfitting.
+Checked: 24 December 2026, full statements of Theorem 3.7 and Corollary 3.8.
+:problem p-target | Four sentences to judge | 2
+Decide for each sentence whether it is true, false, or not meaningful without more information. Give a proof, a counterexample or the missing information.
+
+(a) "An interpolating model has a prediction risk of at least $\sigma^2$ above the best possible."
+
+(b) "Since the minimax risk over $s$-sparse vectors is of order $\tfrac{\sigma^2s\log(ed/s)}n$, for every sparse $\theta$ every estimator has at least this risk."
+
+(c) "In the model of [[g-lasso-benign]] with $n=100$, $k=1$ and $p=404000$, the part of the noise that is not explained by the useful direction costs less than $0.001\,\sigma^2$."
+
+(d) "Adding 1000 pure noise features with tiny variance to a regression with $n=100$ rows never hurts, because it only adds a ridge penalty."
+:sol
+(a) *Depends on the point where one predicts.* True at the design points if the same inputs are observed again with new noise ([[.targets]], first part). False at new inputs in the model of [[g-lasso-benign]].
+
+(b) *False.* A lower bound for the supremum says nothing about one $\theta$. The estimator that always answers $\theta_1$ has the risk 0 at $\theta_1$ ([[g-mini-point]]).
+
+(c) *True for the bound.* $\tfrac{4\sigma^2n}p=\tfrac{400}{404000}\sigma^2=0.00099\,\sigma^2$. The condition on the tail holds with probability at least $0.9$ by [[g-lasso-when]], since $p=40(n^2+n)$. The cost of the useful direction is a different term, $\tfrac{6\sigma^2k}n=0.06\,\sigma^2$ in the bound.
+
+(d) *False in this generality.* The penalty has the size $\gamma$, the total variance of the added features. If $\gamma$ is large compared with $n$ times the variance of the useful features, the penalty shrinks the signal: the bias term is of order $\tfrac{\gamma^2}{n^2}\norm{\theta^\star}^2$. And 1000 features for 100 rows give a tail Gram matrix whose eigenvalues spread by about $\pm2\sqrt{n/p}\approx\pm0.63$ around their mean, relative to it, so the approximation by a multiple of the identity is rough.
+=== net | Seminar 4. Which parameters converge?
+**Before you start:** [[g-flow]] and the section [[fr-icl-opt|on attention and optimizers]]. **Question:** two theorems say that training converges. What converges, from which start, for which data, and does the result survive a change of the data?
+:paper The neural tangent kernel
+Source: [[https://arxiv.org/abs/1806.07572|A. Jacot, F. Gabriel and C. Hongler, Neural Tangent Kernel: Convergence and Generalization in Neural Networks, NeurIPS 2018, arXiv:1806.07572]], version 4, 10 February 2020.
+Claim: At initialization the kernel of a deep network converges in probability to a deterministic kernel when the widths tend to infinity (Theorem 1). During training on $[0,T]$ the kernel stays at this limit, uniformly in $t\le T$, if $\int_0^T\norm{d_t}dt$ is stochastically bounded, where $d_t$ is the direction of training (Theorem 2).
+In this course: For squared loss $d_t$ is minus the residual. Its norm does not grow, so the integral is at most $T\norm{r_0}$. [[g-flow-lazy]] is a version for a linear two-layer model with an explicit error.
+Assumptions: Independent $N(0,1)$ parameters with the factor $\tfrac1{\sqrt{n_\ell}}$ in every layer. Lipschitz nonlinearity, for Theorem 2 with a bounded second derivative. The widths tend to infinity **one after the other**.
+What converges: The kernel and with it the function. The theorem makes no statement about a limit of the parameters.
+Decisive step: Each single weight moves by a small amount, and the kernel is a mean over many weights ([[g-flow-move]]).
+Kind of evidence: Peer reviewed. The two-layer case is proved here.
+Does not say: No rate in the width, no statement for $T$ that grows with the width, no statement for width and depth that grow together ([[g-flow-depth]]).
+Checked: 24 December 2026, full statements of Theorems 1 and 2.
+:paper Trained linear attention
+Source: [[https://arxiv.org/abs/2306.09927|R. Zhang, S. Frei and P. L. Bartlett, Trained Transformers Learn Linear Models In-Context, Journal of Machine Learning Research 25(49), 1 to 55, 2024, arXiv:2306.09927]].
+Claim: Gradient flow on the population loss converges to a global minimum. The two weight matrices converge to explicit limits, and the prediction becomes $x_q^T\Gamma^{-1}\tfrac1M\sum y_ix_i$ with $\Gamma=(1+\tfrac1N)\Lambda+\tfrac{\tr\Lambda}NI$ (Theorem 4.1). Theorem 4.2 gives the exact error on a new task.
+In this course: [[fr-icl-t3]]. The minimizer is computed there, the convergence of the flow is quoted.
+Assumptions: One layer of linear attention, infinitely many training prompts of length $N$, inputs $N(0,\Lambda)$, tasks $N(0,I)$ without label noise. Initialization of a special form (Assumption 3.3) with a scale $\sigma$ such that $\sigma^2\norm\Gamma_{op}\sqrt d\lt2$.
+What converges: The parameters.
+Decisive step: The special start keeps the matrices in a form in which the loss satisfies a gradient inequality.
+Reproduction task: [[.newtask]] proves Theorem 4.2 from the limit in Theorem 4.1.
+Kind of evidence: Peer reviewed.
+Does not say: Nothing about softmax attention, several layers, finitely many prompts or another start. The section on distribution shift in the paper is an approximate argument for large $N$ and not a theorem with a rate.
+Checked: 24 December 2026, full statements of Assumption 3.3 and Theorems 4.1 and 4.2.
+:prop newtask | The exact error of a preconditioned step on a new task
+Let $(x_i,y_i)$, $i\le M$, and $(x_q,y_q)$ be independent with the same law, $\E xx^T=\Lambda'\succ0$, and finite moments of $y$, $yx$ and $y^2xx^T$. Put $a=\Lambda'^{-1}\E[yx]$ and $\Sigma=\Cov(yx)$. For a fixed matrix $A$ let $\hat y=x_q^TA\,\tfrac1M\sum_iy_ix_i$. Then
+$$\E(\hat y-y_q)^2=\E(y_q-\ip a{x_q})^2+\frac1M\tr\big(A^T\Lambda'A\,\Sigma\big)+\norm{\Lambda'^{1/2}(A\Lambda'-I)a}^2 .$$
+:proof
+Let $\hat b=\tfrac1M\sum y_ix_i$, with mean $\Lambda'a$ and covariance $\tfrac1M\Sigma$, independent of $(x_q,y_q)$. The residual $y_q-\ip a{x_q}$ is uncorrelated with $x_q$. So the error is $\E(y_q-\ip a{x_q})^2+\E\norm{\Lambda'^{1/2}(A\hat b-a)}^2$. Split $A\hat b-a=A(\hat b-\Lambda'a)+(A\Lambda'-I)a$. The first part has mean 0 and gives the trace, the second is the last term.
+:text
+**This is Theorem 4.2 of the paper** for $\Lambda'=\Lambda$ and $A=\Gamma^{-1}$. There $\Gamma-\Lambda=\tfrac1N(\Lambda+\tr(\Lambda)I)$, so the last term is $\tfrac1{N^2}a^T(\Lambda+\tr(\Lambda)I)^2\Gamma^{-2}\Lambda a$. Multiplying out gives the three terms with $\Lambda^3$, $2\tr(\Lambda)\Lambda^2$ and $\tr(\Lambda)^2\Lambda$ of the paper. The law of $y$ may be arbitrary. Linear tasks were used for training only.
+:problem p-cov | The covariance changes | 2
+Take $d=1$, training inputs with variance $1$, prompt length $N=10$. The test inputs are $N(0,v)$, the test task is $y=wx$ with $w\sim N(0,1)$, and $M=10$.
+
+(a) Compute $\Gamma$ and the mean squared error as a function of $v$ and $M$.
+
+(b) Evaluate it for $v=1$ and $v=4$ and compare with the prediction 0.
+
+(c) Let $M\to\infty$. For which $v$ is the trained model worse than the prediction 0?
+
+(d) Which assumption of Theorem 4.1 or 4.2 was violated? Give one change of the architecture or the training that would repair the example, and say whether the theorem covers it.
+:hint For Gaussian $x$ with variance $v$, $\Var(x^2)=2v^2$.
+:sol
+(a) $\Gamma=1+\tfrac1{10}+\tfrac1{10}=1.2$. Given $w$, $a=w$, $\Sigma=\Var(wx^2)=2w^2v^2$. By [[.newtask]] with $A=\tfrac1{1.2}$ and the mean over $w$
+$$R(v)=v\Big(\frac v{1.2}-1\Big)^2+\frac{2v^3}{1.44\,M} .$$
+
+(b) $R(1)=0.0278+0.1389=0.167$. The prediction 0 has the error $v=1$. For $v=4$: $4\cdot5.444+\tfrac{128}{14.4}=21.78+8.89=30.67$, while the prediction 0 has the error 4.
+
+(c) $v\big(\tfrac v{1.2}-1\big)^2\gt v$ means $v\gt2.4$.
+
+(d) Theorem 4.2 assumes that the test inputs have the covariance $\Lambda$ of the training. A repair would be to train on prompts with varying covariance, or to let the model divide by an estimate of the variance. Neither is covered: Theorem 4.1 has one fixed $\Lambda$, and one layer of linear attention cannot divide.
+:paper Recent: softmax attention with several heads
+Source: [[https://arxiv.org/abs/2503.12734|In-Context Linear Regression Demystified: Training Dynamics and Mechanistic Interpretability of Multi-Head Softmax Attention, arXiv:2503.12734, 2025]].
+Claim: In trained one-layer softmax models with at least two heads, positive and negative heads together act like one step of gradient descent with a correction of the mean. For this pattern of weights the paper bounds the difference from such a step by a quantity that vanishes when the scale of the attention weights tends to 0 (Theorem 4.2(i)).
+In this course: [[fr-icl-heads]] is the same limit for two heads, and the task at the end of Module 79 makes it quantitative.
+Assumptions: Isotropic Gaussian inputs, one layer.
+Kind of evidence: Mixed. The pattern of the trained weights is an **experiment** (Observations 1 to 4). The approximation is a **theorem**. The optimality in Theorem 4.2(ii) concerns an approximate loss, and the authors say that they have no optimality guarantee for the true prediction error.
+Does not say: That training always finds this pattern.
+Checked: 24 December 2026, statements of section 4.
+:paper Recent: how the ability appears during training
+Source: [[https://arxiv.org/abs/2501.16265|Y. Zhang, A. K. Singh, P. E. Latham and A. Saxe, Training Dynamics of In-Context Learning in Linear Attention, ICML 2025, arXiv:2501.16265]], version 2.
+Claim: For linear attention with several heads the ability appears abruptly or gradually, depending on whether key and query are parametrized together or separately.
+In this course: Compare with the slow start of an unstable direction in [[g-flow-exactk]].
+Kind of evidence: Peer reviewed.
+Checked: 24 December 2026, abstract only.
+:check Write one sentence that is stronger than Theorem 4.1 of Zhang, Frei and Bartlett and is not proved there.
+:answer
+For example: "A linear attention layer that is trained by stochastic gradient descent on finitely many prompts from a random start converges to the same limit." It changes the algorithm, the loss and the start. It may be true. The theorem does not say it.
+=== diff | Seminar 5. Target, metric and solver
+**Before you start:** [[g-rev]], [[g-ot]] and [[fr-diff-solver|the section on solvers]]. **Question:** three theorems about diffusion models bound "the error". Error between which laws, in which distance, for which algorithm?
+:paper One equation, two directions of time
+Source: [[https://arxiv.org/abs/2011.13456|Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon and B. Poole, Score-Based Generative Modeling through Stochastic Differential Equations, ICLR 2021, arXiv:2011.13456]], version 2.
+Claim: The equation $dx=f\,dt+g\,dw$ (5) has a reversal $dx=[f-g^2\nabla\log p_t]dt+g\,d\bar w$ (6) and an ordinary differential equation $dx=[f-\tfrac12g^2\nabla\log p_t]dt$ (13) with the same marginal laws. Appendix D.1 derives (13).
+In this course: Our forward process is their variance preserving equation (11) with $\beta=2$. In (6) time runs from $T$ to 0 and $dt$ is negative. We use $s=T-t$, which grows, and all signs of the drift change. The proofs are [[g-rev-back]] and [[fr-diff-two]].
+Decisive step: Two evolutions with the same forward equation and the same start have the same laws. This needs a uniqueness theorem for that equation.
+Kind of evidence: Peer reviewed. The Gaussian case is proved here.
+Does not say: Equal laws at each time are not equal laws of paths ([[fr-diff-qv]]). No bound for a discretized or a learned score.
+Checked: 24 December 2026, equations (5), (6), (7), (11), (13) and Appendix D.1.
+:paper Sampling is as easy as learning the score
+Source: [[https://arxiv.org/abs/2209.11215|S. Chen, S. Chewi, J. Li, Y. Li, A. Salim and A. R. Zhang, Sampling is as easy as learning the score, ICLR 2023, arXiv:2209.11215]], version 3.
+Claim: Theorem 2 bounds the total variation between the output and the data law. Corollary 3 treats data with bounded support: total variation to the law $q_t$ at a small time $t$, and $W_2$ from $q_t$ to the data.
+In this course: [[fr-diff-t2]] and [[fr-diff-compare]], with the conditions of both versions.
+Algorithm: Equation (2.8), the frozen score of [[fr-diff-frozen]]. It is not Euler's scheme.
+Decisive step: The divergence of the path laws ([[g-rev-klpath]]), with stopping times because the usual condition may fail.
+Kind of evidence: Peer reviewed. The bound with explicit constants is proved here.
+Does not say: No bound for the ordinary differential equation. For atomic data no bound of the total variation to the data law, which is always 1 ([[g-ot-atoms]]).
+Checked: 24 December 2026, equation (2.8), Assumptions 1 to 3, Theorem 2, Corollary 3 and section 5.2.
+:paper Recent: the discretization error of DDPM
+Source: [[https://arxiv.org/abs/2510.27562|Y. Jiao, Y. Zhou and G. Li, Optimal Convergence Analysis of DDPM for General Distributions, arXiv:2510.27562]], October 2025, revised December 2025. See also [[https://arxiv.org/abs/2409.18959|G. Li and Y. Yan, ICLR 2025, arXiv:2409.18959]], with a rate of order $\tfrac dN$ in total variation up to logarithms.
+Claim: With $N$ steps and exact scores the divergence is at most of order $\tfrac{d\min(d,L^2)}{N^2}$ up to logarithms (Theorem 1), and for the data law $N(0,\lambda I_d)$ with $\lambda\ge2$ it is at least of order $\tfrac d{N^2}$ (Theorem 2).
+In this course: Their $T$ is our number of steps $N$. Their $\alpha$ is our $e^{-2h}$.
+Assumptions: A moment condition, a schedule with small first steps, and a Lipschitz condition for the score that has to hold only with high probability.
+Compared laws: The output and the law of the data **after the first noising step**, not the data law itself.
+Reproduction task: [[.solvers]] shows the order $\tfrac d{N^2}$ for three solvers in one example.
+Kind of evidence: Preprint. The paper of Li and Yan is peer reviewed.
+Checked: 24 December 2026, full statements of Theorems 1 and 2 of the first paper, abstract of the second.
+:prop solvers | Three solvers for the easiest target
+Let the data law be $N(0,I_d)$. Then every $q_t$ is $N(0,I_d)$ and the score is $-y$. Run each scheme with this exact score, a constant step $h\in(0,1)$ and the start $N(0,I_d)$.
+
+- **DDPM**, $Y'=e^h\big[Y+(1-e^{-2h})s(Y)\big]+\sqrt{e^{2h}-1}\,\xi$.
+- **Frozen score**, $Y'=e^hY+2(e^h-1)s(Y)+\sqrt{e^{2h}-1}\,\xi$.
+- **Euler**, $Y'=Y+h\,(Y+2s(Y))+\sqrt{2h}\,\xi$.
+
+The law after any number of steps is $N(0,VI_d)$, and as the number of steps grows $V$ tends to
+$$V_{\mathrm{DDPM}}=e^{2h},\qquad V_{\mathrm{frozen}}=\frac{e^h+1}{3-e^h},\qquad V_{\mathrm{Euler}}=\frac1{1-h/2} .$$
+The divergence $\KL\big(N(0,I_d)\|N(0,VI_d)\big)$ is $dh^2$, $\tfrac14dh^2$ and $\tfrac1{16}dh^2$ up to terms of order $dh^3$.
+:proof
+Each scheme has the form $Y'=qY+\sqrt b\,\xi$, so $V'=q^2V+b$ and $V\to\tfrac b{1-q^2}$ for $|q|\lt1$.
+%step The three factors
+DDPM: $q=e^h-(e^h-e^{-h})=e^{-h}$, $b=e^{2h}-1$, and $\tfrac{e^{2h}-1}{1-e^{-2h}}=e^{2h}$. Frozen score: $q=2-e^h$, $1-q^2=(e^h-1)(3-e^h)$, and $b=(e^h-1)(e^h+1)$. Here $|q|\lt1$ since $e^h\lt3$. Euler: $q=1-h$, $b=2h$, $1-q^2=h(2-h)$.
+%step The divergence
+For $V=1+u$ the divergence is $\tfrac d2\big(\tfrac1V-1+\log V\big)=\tfrac d4u^2+O(du^3)$. The three values of $u$ are $2h$, $h$ and $\tfrac h2$ up to $O(h^2)$.
+:text
+The start is exact, the score is exact, and still every scheme has an error of order $h$ in the variance. With $N=\tfrac Th$ steps the divergence is of order $\tfrac{dT^2}{N^2}$. This is the order of the lower bound in the recent paper, here for $\lambda=1$ and with constants. The bound in [[fr-diff-t2]] gives a divergence of order $dhT$ in this example. So the general proof loses a factor of order $h$. It bounds the divergence of whole paths, and the paths of a scheme differ from the true paths by more than the laws at the end.
+
+:table Three theorems, four kinds of comparison
+Source | Compared laws | Distance | Algorithm
+Chen et al., Theorem 2 | output and data | total variation | frozen score
+Chen et al., Corollary 3 | output and $q_t$, then $q_t$ and data | total variation, then $W_2$ | frozen score
+Jiao, Zhou and Li, Theorem 1 | output and the data after one step of noise | KL, total variation | DDPM
+Song et al., Appendix D.1 | laws of two exact processes at one time | equality | none
+:problem p-solver | Read the target before the rate | 3
+(a) The data law is $\tfrac12\delta_{-1}+\tfrac12\delta_1$. For each line of the table above say what the theorem gives, and whether the output of a sampler with a density can be close to the data in that distance.
+
+(b) Show that for $N(0,I_d)$ data the DDPM scheme has $W_2$ error $\sqrt d\,(e^h-1)$ in the limit of many steps.
+
+(c) A paper reports: "Halving the step size reduced the KL divergence by a factor 4 and left the $W_2$ error unchanged." Under which circumstances is this possible? Use [[fr-diff-start]].
+
+(d) Euler has the smallest error in [[.solvers]]. Is Euler's scheme the best of the three?
+:hint For (c) think of two error sources that do not depend on the step.
+:sol
+(a) Theorem 2 needs a Lipschitz score for all $t\ge0$ and $\KL(q_0\|\gamma)\lt\infty$. Both fail for atoms, so it gives nothing. No law with a density is close to the data in total variation: the distance is 1. Corollary 3 applies, since the support is bounded: the output is close to $q_t$ in total variation, and $W_2(q_t,q_0)$ is small. Together the output is close to a law that is close to the data, in two different distances. Theorem 1 of the third paper compares with $q$ after the first noising step, which has a density. It says nothing about the total variation to the atoms.
+
+(b) Both laws are centered Gaussian with covariances $I$ and $e^{2h}I$. By [[g-ot-gauss]] the distance is $\sqrt d\,|e^h-1|$.
+
+(c) If the reported divergence and the reported $W_2$ error compare different pairs. For example the divergence is measured to the law of the same sampler with an exact solver, and $W_2$ to the data. Then the second contains the error of the start and of the score, which do not depend on $h$ ([[fr-diff-start]]). If both compare the same pair, KL cannot fall by a factor 4 for ever while $W_2$ stays: for laws near a Gaussian $\gamma$, $W_2^2\le2\KL(\cdot\|\gamma)$.
+
+(d) No. This is one target, for which the reverse drift is $-y$. For another variance $v_0\ne1$ the drift changes with time and the constants change. A comparison needs a class of targets.
+:rubric
+**(a) 9 points:** each theorem 3. **(b) 4:** formula 2, value 2. **(c) 7:** different pairs or constant sources 4, inequality between the distances 3. **(d) 5:** one target 3, what a valid comparison needs 2.
+:note Research question, no solution known to this course
+Is there a solver whose error for all targets with a bounded Lipschitz constant has a better order in the dimension than the lower bound for DDPM allows? The cited lower bound is for one family of schemes. It does not limit other algorithms.
+=== cap | The capstone. One claim, proved, computed and changed
+The capstone is a report of three to five pages about one claim. It is the form in which you will later read papers for yourself. Plan 10 to 12 hours. A complete model follows below. Do not choose its topic.
+:note The assignment
+- **Claim.** Take one theorem from a paper or from a module on research frontiers. State it in your own notation with all quantifiers. Say what is fixed and what tends to infinity.
+- **Proof.** Prove a special case that is not trivial. Every quoted result needs a precise reference.
+- **Computation.** Reproduce one number, table or figure of the claim. Give the program, the seed, the tolerance, and say which numbers are exact and which are simulated.
+- **Change.** Change one assumption. Prove what remains true, or give a counterexample.
+- **Scope.** Write one page: what is proved, what is quoted, what you observed, and one stronger sentence that does not follow.
+
+**An open extension** is allowed in a separate section with this title. It is not graded, and nobody may expect a solution.
+
+**Possible topics:** the exponent of the lower bound for a class of your choice ([[g-mini-assouad]]), the third-order score with an estimated variance ([[.p-skew]]), two heads against linear attention ([[fr-icl-heads]]), a solver of second order for a Gaussian target ([[.solvers]]), Wilks' theorem for two parameters on the boundary ([[g-lan-wilks]]).
+:note Marking guide, 100 points
+**Mathematical correctness, 30.** The claim has all assumptions and quantifiers 10. The special case is stated correctly and is not trivial 10. No false sentence in the rest 10.
+
+**Completeness of the proof, 30.** Every step has a reason 15. Quoted results are quoted with their assumptions, and these are checked 10. The step that carries the proof is named 5.
+
+**Reproducibility, 20.** Another person can run the program and gets the same numbers 10. Seed, tolerance and the difference between exact and simulated values 5. The computation tests the claim and not something easier 5.
+
+**Judgment about scope, 20.** The changed assumption is treated with a proof or a counterexample 10. Proved, quoted and observed statements are separated 5. The stronger sentence really does not follow, with a reason 5.
+
+A report with an error in the main proof that the author did not notice gets at most 50 points. An open gap that is named costs only the points of the missing step.
+:note Model submission: interpolation on a line
+**Claim (quoted, preprint).** For least-norm interpolation with a fixed bounded kernel in a separable space, the variance alone keeps the error large: in the $L^2$ case it cannot fall like a power of $n$ ([[https://arxiv.org/abs/2504.20617|arXiv:2504.20617]], Theorem 3.7, with the assumptions listed in Seminar 3). **Fixed:** the kernel, the noise level $\sigma\gt0$, the input law. **Tends to infinity:** $n$.
+
+**My special case.** The kernel $\min(s,t)$ on $[0,1]$. I compute the variance exactly for every $n$ and every choice of points. The quoted theorem is not used.
+
+**The changed assumption.** The space is no longer separable. Then the conclusion is false.
+:lem path | The space of the kernel $\min(s,t)$
+Let $H$ be the space of absolutely continuous functions on $[0,1]$ with $f(0)=0$ and $f'\in L^2$, with $\ip fg_H=\int_0^1f'g'$. Its reproducing kernel is $\min(s,t)$. Among all $f\in H$ with $f(x_i)=y_i$ for $0\lt x_1\lt\dots\lt x_n\le1$ the one of least norm joins the points $(0,0),(x_1,y_1),\dots,(x_n,y_n)$ by straight lines and is constant after $x_n$.
+:proof
+The derivative of $s\mapsto\min(s,t)$ is $\mathbf 1\{s\lt t\}$, so $\ip f{\min(\cdot,t)}_H=\int_0^tf'=f(t)$. On an interval between neighboring points the increment $\Delta y$ is given, and $\int f'^2\ge\tfrac{(\Delta y)^2}{\Delta x}$ by the Cauchy-Schwarz inequality, with equality only for constant $f'$. After $x_n$ the choice $f'=0$ costs nothing.
+:thm one | Interpolation keeps two thirds of the noise
+Let $Y_i=f^\star(x_i)+\sigma\eps_i$ with uncorrelated $\eps_i$ of mean 0 and variance 1, and let $\hat f$ be the least-norm interpolant in $H$. For every square-integrable $f^\star$
+$$\E\int_0^1(\hat f-f^\star)^2=\sigma^2\Big(\frac{x_1}3+\frac23(x_n-x_1)+(1-x_n)\Big)+\int_0^1(\bar f-f^\star)^2,$$
+where $\bar f$ is the interpolant of the values without noise. So the error is at least $\tfrac{\sigma^2}3$ for every $n$. For $x_i=\tfrac in$ and an $f^\star$ with $f^\star(0)=0$ and Lipschitz constant $M$ it is $\sigma^2\big(\tfrac23-\tfrac1{3n}\big)$ plus at most $\tfrac{M^2}{4n^2}$.
+:proof
+%step Split
+$\hat f$ is linear in $Y$, so $\hat f=\bar f+\sigma\eta$, where $\eta$ interpolates the $\eps_i$. The mean of $\eta$ is 0.
+%step Variance
+At $x=(1-u)x_i+ux_{i+1}$ we have $\eta=(1-u)\eps_i+u\eps_{i+1}$ with variance $(1-u)^2+u^2$, and $\int_0^1[(1-u)^2+u^2]du=\tfrac23$. On $[0,x_1]$ the variance is $u^2$ with integral $\tfrac13$, and after $x_n$ it is 1. Multiply by the lengths of the intervals.
+%step Bias
+Between two neighbors at distance $\tfrac1n$, $|\bar f-f^\star|\le(1-u)\tfrac{Mu}n+u\tfrac{M(1-u)}n\le\tfrac M{2n}$.
+:text
+**What carries the proof.** A new point is influenced by at most two observations, whatever $n$ is. The least-norm condition in this space acts locally, so there is no averaging.
+:thm two | A spike in the kernel changes the answer
+Let $x_i=\tfrac in$, let $f^\star\in H$ with $\int(f^\star)'^2=B^2$, and let $\eps_i$ be as before. For $\tau\gt0$ take the kernel $K_\tau(s,t)=\min(s,t)+\tau\,\mathbf 1\{s=t\}$ and its least-norm interpolant $g$. Then $g(x_i)=Y_i$ for all $i$, and
+$$\E\int_0^1(g-f^\star)^2\le\frac{\tau B^2}{2n}+\frac{2\sigma^2}n\Big(1+3\sqrt{\frac n\tau}\Big)+\frac{8B^2}{n^2}+\frac{4\sigma^2}{n\tau} .$$
+For $\tau=n^{1/3}$ this is of order $n^{-2/3}$.
+:proof
+%step The interpolant is a ridge estimator almost everywhere
+Let $K$ be the matrix with entries $\min(x_i,x_j)$. The Gram matrix of $K_\tau$ is $K+\tau I$. So $g(x)=\sum_i\alpha_iK_\tau(x,x_i)$ with $\alpha=(K+\tau I)^{-1}Y$. At a point $x$ that is not one of the $x_i$ the spike is 0, and $g(x)=\hat f_\tau(x)=\sum_i\alpha_i\min(x,x_i)$. By [[g-hilb-rep]] this $\hat f_\tau$ is the minimizer of $\sum(Y_i-f(x_i))^2+\tau\int f'^2$ over $H$. The $n$ points have length 0, so $g$ and $\hat f_\tau$ have the same error.
+%step Bias at the points
+Let $\mu_j$ be the eigenvalues of $K$, and $f$ the vector of the values $f^\star(x_i)$ with coordinates $f_j$ in the eigenbasis. The mean of the residual vector is $\tau(K+\tau I)^{-1}f$ with squared length $\sum\tfrac{\tau^2\mu_j}{(\mu_j+\tau)^2}\cdot\tfrac{f_j^2}{\mu_j}\le\tfrac\tau4f^TK^{-1}f$. The number $f^TK^{-1}f$ is the squared norm of the interpolant of $f$, at most $B^2$. So the squared bias in $\norm\cdot_n^2$ is at most $\tfrac{\tau B^2}{4n}$.
+%step Eigenvalues
+$nK=(\min(i,j))$ has the inverse $T$ with 2 on the diagonal, except for 1 in the last place, and $-1$ beside it. The vector $\sin(i\theta)$ satisfies $Tv=(2-2\cos\theta)v$ if $\sin((n+1)\theta)=\sin(n\theta)$, that is for $\theta_j=\tfrac{(2j-1)\pi}{2n+1}$, $j\le n$. So $\mu_j=\tfrac1{4n\sin^2(\theta_j/2)}$. With $\sin x\ge\tfrac{2x}\pi$ on $[0,\tfrac\pi2]$, $\mu_j\le\tfrac{(2n+1)^2}{4n(2j-1)^2}\le\tfrac{9n}{4j^2}$.
+%step Variance at the points
+It is $\tfrac{\sigma^2}n\sum\big(\tfrac{\mu_j}{\mu_j+\tau}\big)^2\le\tfrac{\sigma^2}n\sum\min\big(1,\tfrac{q^2}{j^2}\big)$ with $q^2=\tfrac{9n}{4\tau}$. Split the sum at $J=\lceil q\rceil$. It is at most $J+\tfrac{q^2}J\le1+2q=1+3\sqrt{n/\tau}$.
+%step Between the points
+Let $h=\hat f_\tau-f^\star$. For $x$ in the cell before $x_i$, $|h(x)-h(x_i)|^2\le\tfrac1n\int_{\text{cell}}h'^2$. So $\int h^2\le2\norm h_n^2+\tfrac2{n^2}\int h'^2$. Further $\int h'^2\le2\int\hat f_\tau'^2+2B^2$. Comparing the objective at $\hat f_\tau$ and at $f^\star$ gives $\tau\,\E\int\hat f_\tau'^2\le n\sigma^2+\tau B^2$. Together $\tfrac2{n^2}\E\int h'^2\le\tfrac{4\sigma^2}{n\tau}+\tfrac{8B^2}{n^2}$. Add twice the bias and the variance at the points.
+:text
+**Why this does not contradict the quoted theorem.** The theorem assumes a separable space. The functions $K_\tau(\cdot,x)$, $x\in[0,1]$, have squared distances $|x-y|+2\tau\ge2\tau$ for $x\ne y$. There are uncountably many of them, so the space of $K_\tau$ is not separable. The kernel also changes with $n$, but this is not essential: for a fixed $\tau$ the space is not separable either, and the bound tends to 0 as well.
+:table Mean squared error for $f^\star(x)=\sin2\pi x$, $\sigma=\tfrac12$, $x_i=\tfrac in$, $\tau=\tfrac1{20}n^{1/3}$. Exact means over the noise, integrals on a grid of 20000 points.
+$n$ | Interpolation with $\min(s,t)$ | Formula of the first theorem, variance | Interpolation with the spike | Bound of the second theorem
+50 | 0.1650 | 0.1650 | 0.0295 | 0.7124
+200 | 0.1662 | 0.1663 | 0.0103 | 0.2341
+800 | 0.1665 | 0.1666 | 0.0037 | 0.0871
+:code The program for the table
+import numpy as np
+
+def risk(n, sigma, tau, grid=20000):
+    x = np.arange(1, n + 1) / n
+    g = (np.arange(grid) + 0.5) / grid
+    K = np.minimum.outer(x, x)
+    A = np.linalg.solve(K + tau * np.eye(n), np.minimum.outer(x, g)).T
+    bias = np.mean((A @ np.sin(2 * np.pi * x) - np.sin(2 * np.pi * g)) ** 2)
+    variance = sigma ** 2 * np.mean((A ** 2).sum(axis=1))
+    return bias + variance
+
+for n in (50, 200, 800):
+    print(n, round(risk(n, 0.5, 0.0), 4), round(risk(n, 0.5, n ** (1 / 3) / 20), 4))
+:text
+**A check by simulation.** For $n=200$, 2000 repetitions with the seed 20261224 give the means $0.1662$ with standard error $0.0004$, and $0.0104$ with standard error $0.0001$. The exact values are $0.1662$ and $0.0103$. The largest error of the grid is below $10^{-4}$. The full program is the file `tools/numcheck/capstone.py` in the source of the course.
+
+**Scope.**
+
+- *Proved here:* both theorems, for the kernel $\min(s,t)$ and points $\tfrac in$ (the first one for all points).
+- *Quoted:* the general lower bound for separable spaces.
+- *Observed:* the spiky interpolant is already better at $n=50$ for this function. This depends on the choice of $\tau$.
+- *A stronger sentence that does not follow:* "Interpolation is benign in one dimension." The good predictions come from the ridge estimator, which could be used without the spike. At the training inputs the error is still $\sigma^2$ ([[.targets]]).
+
+**Open extension, not graded.** Do networks that are trained in the usual way ever find solutions with narrow spikes in fixed dimension? The idea of spiky kernels goes back to work of Haas, Holzmüller, von Luxburg and Steinwart (2023). That source was not opened for this revision, so nothing is quoted from it.
+:problem p-random | What remains true for random points? | 2
+In [[.one]] let the $x_i$ be the ordered values of $n$ independent uniform variables, independent of the noise.
+
+(a) Compute the mean of the variance term. You may use that the $n+1$ gaps between $0,x_1,\dots,x_n,1$ all have the mean $\tfrac1{n+1}$.
+
+(b) Which sentence of the model submission becomes simpler? Which part of the proof of [[.two]] uses the points $\tfrac in$?
+:sol
+(a) $\sigma^2\big(\tfrac13\cdot\tfrac1{n+1}+\tfrac23\cdot\tfrac{n-1}{n+1}+\tfrac1{n+1}\big)=\sigma^2\,\tfrac{1+2(n-1)+3}{3(n+1)}=\tfrac23\sigma^2$, exactly and for every $n$.
+
+(b) "At least $\tfrac{\sigma^2}3$" becomes "exactly $\tfrac23\sigma^2$ plus the bias". The proof of [[.two]] uses the grid for the eigenvalues of $K$ and for the length $\tfrac1n$ of the cells. The first step, that $g$ is a ridge estimator outside of the points, holds for all distinct points.
+:check The model submission proves two theorems. Which one would lose its interest if its constant were larger by a factor 10?
+:answer
+Neither would change its message, but for different reasons. The first is an exact formula, so a constant is part of the result. The second is a statement about an order in $n$. There the constant matters only for the size of $n$ from which on the bound is useful.
+:memo
+- An upper bound of one method limits nobody. A lower bound for the worst parameter says nothing about one parameter.
+- Product of the nuisance errors: smaller than $n^{-1/2}$, not equal.
+- Interpolation: error $\sigma^2$ at the design points, always.
+- For diffusion theorems write down first: which two laws, which distance, which algorithm.

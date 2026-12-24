@@ -44,7 +44,7 @@ Let $Y_t=tX+B_t$ with $X\sim\mu$ and a Brownian motion $B$. (a) Show that $\tfra
 
 (b) $t=\tfrac1{\sigma^2}$. Localization starts at $\sigma=\infty$, pure noise, and ends at $\sigma=0$.
 
-(c) The denoiser. By Tweedie's formula ([[st-gauss-tweedie]]) it is the score up to an affine change. So the algorithm "follow $dc=\E[X\mid c]\,dt+dB$" is a diffusion sampler in another clock.
+(c) The denoiser. By Tweedie's formula ([[st-gauss-thm-tweedie]]) it is the score up to an affine change. So the algorithm "follow $dc=\E[X\mid c]\,dt+dB$" is a diffusion sampler in another clock.
 
 (d) $\big(\tfrac1{s^2}+t\big)^{-1}\le0.01$, so $t\ge100-\tfrac1{s^2}$.
 :problem set5 | A Poincaré bound through tilts | 2

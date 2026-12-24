@@ -1,0 +1,14 @@
+# fr-ai 87
+=== after:fr-ai-set6
+:prove
+A checked proof is only as useful as the statement that was checked.
+
+**Task.** Write [[g-log-main]] with all quantifiers, types and definitions in a form that a proof assistant could accept. Then give two translations that look similar, can be proved, and are worthless. Explain each defect in one sentence.
+:sol
+*A correct form.* For every natural number $n\ge1$ and every function $x:\{1,\dots,n\}\to\R$: let $\mu$ be the uniform law on $\{-1,1\}^n$. Then $\tfrac1{2\sqrt{3n}}\le\int\sup_{a\in\R}\tfrac1n\sum_i\epsilon_i\mathbf 1\{x_i\le a\}\,d\mu(\epsilon)\le\tfrac1{\sqrt n}$, where the supremum is that of a finite set of real numbers.
+
+*Worthless 1.* "For every $n$ there are points $x$ with ..." The quantifier over the points was exchanged. The statement can be proved for one convenient choice.
+
+*Worthless 2.* "For every $x$ that is strictly increasing and strictly decreasing ..." For $n\ge2$ the hypothesis is contradictory, so everything follows ([[fr-ai-o-vacuous]]).
+
+A third trap: the supremum is defined as 0 for unbounded sets in some libraries. Here the set is finite, so the definition is harmless. This has to be checked.

@@ -26,7 +26,7 @@
     function mount(host) {
       if (host._cal) return; host._cal = 1;
       load().then(function (J) {
-        var o = store.get('cal', {}) || {}, shown = 4;
+        var o = store.get('cal', {}) || {}, shown = 4, nx0 = (host.closest('section') || host).nextElementSibling || host, y0 = nx0.getBoundingClientRect().top;
         host.innerHTML = '<div class="label">Planner</div><div class="calbar">' +
           '<label>Route <select data-c="r" aria-label="Route">' + J.routes.map(function (r, i) { return '<option value="' + i + '">' + r[0] + '</option>'; }).join('') + '</select></label>' +
           '<label>Hours a week <select data-c="h" aria-label="Hours a week">' + Object.keys(J.rates).map(function (h) { return '<option>' + h + '</option>'; }).join('') + '</select></label>' +
@@ -57,6 +57,7 @@
         host.addEventListener('change', function () { shown = 4; store.set('cal', { r: Number(S.r.value), h: S.h.value, c: S.c.value === '1', d: S.d.value === '1' }); draw(); });
         more.addEventListener('click', function () { shown += 8; draw(); });
         draw();
+        if (window.scrollY > 0 && y0 < window.innerHeight && nx0 !== host) window.scrollBy(0, nx0.getBoundingClientRect().top - y0);   // the planner grows above the reader: keep the reader's line in place
       }).catch(function () { host._cal = 0; host.innerHTML = '<p>The planner did not load. Check your connection and open the page again. The tables below work without it.</p>'; });
     }
     return { mount: mount, weeks: weeks };

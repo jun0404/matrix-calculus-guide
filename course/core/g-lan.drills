@@ -1,0 +1,39 @@
+=== scale
+:drill d1 | A local ratio
+$X_i\sim N(0,1)$, $n=100$, $\bar X=0.12$. Compute $\log L_n$ for $\theta=0$ against $\theta=0.2$.
+:hint
+$h=\sqrt n\cdot0.2=2$.
+:sol
+$h\sqrt n\bar X-\tfrac{h^2}2=2\cdot1.2-2=0.4$.
+:drill d2 | A lognormal mean
+Check $\E e^\Lambda=1$ for $\Lambda\sim N(-2,4)$, and give the probability that $e^\Lambda\lt1$.
+:hint
+$\E e^\Lambda=e^{m+s^2/2}$.
+:sol
+$e^{-2+2}=1$. $P(\Lambda\lt0)=\Phi(\tfrac22)=0.841$. A likelihood ratio is mostly below 1 and has a long right tail.
+=== smooth
+:drill d3 | A score
+Find $\dot\ell$ and $I$ for the Poisson law with mean $\lambda$.
+:hint
+$\log p=x\log\lambda-\lambda-\log x!$.
+:sol
+$\dot\ell=\tfrac x\lambda-1$ and $I=\tfrac1\lambda$.
+:drill d4 | Local power in numbers
+Compute the limiting power of the one-sided level $0.05$ score test for $h\sqrt I=2$.
+:hint
+$z_{0.05}=1.645$.
+:sol
+$1-\Phi(1.645-2)=\Phi(0.355)=0.639$.
+=== failure
+:drill d5 | A confidence bound for the end point
+For the uniform model find $c$ such that $P(\theta\le cM)=0.95$ for $n=20$.
+:hint
+$P(M\ge\theta/c)=1-c^{-n}$.
+:sol
+$c^{20}=20$, $c=e^{\log20/20}=1.162$.
+:drill d6 | A boundary p-value
+In the model of the proposition $\sqrt n\bar X=1.8$. Give the p-value of the likelihood ratio test for $\theta=0$ with the correct law and with $\chi^2_1$.
+:hint
+$P(Z\gt1.8)=0.0359$.
+:sol
+The statistic is $3.24$. Correct: $0.0359$. With $\chi^2_1$: $0.0719$.

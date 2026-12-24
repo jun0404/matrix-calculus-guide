@@ -1,0 +1,10 @@
+# fr-conf 82
+=== after:fr-conf-set5
+:prove
+Coverage needs exchangeability, not independence. This tells you what to do with repeated measurements.
+
+**Task.** The data come from $m+1$ persons, each with several rows. The persons are exchangeable, the rows of one person are not independent. A split conformal set is calibrated with all rows of $m$ persons. (a) Give an example in which its coverage for a new person is far from the nominal level. (b) Prove that the set is valid if one row per person is chosen at random.
+:sol
+(a) Take $m=10$ persons and the nominal level $0.9$. Every person has one score that is repeated in all rows. One person has 1000 rows, the nine others have one row each. The quantile is the value with the rank $\lceil0.9\cdot1010\rceil=909$ among 1009 values. At most nine values are smaller than the block of 1000 equal ones, so rank 909 lies in the block. The quantile is the score $s_1$ of this one person. For a continuous law a new score is at most $s_1$ with probability $\tfrac12$ and not $0.9$.
+
+(b) Choose for every person, also for the new one, one row with an independent random rule. The $m+1$ chosen scores are exchangeable, because the persons are. [[fr-conf-o-cov]] applies with $m$ calibration points. The statement is about one random row of the new person.

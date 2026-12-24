@@ -1,0 +1,221 @@
+# g-opt G9
+label: Module G9
+title: Which Solution Does the Algorithm Select? Duality, Implicit Bias and Constant Steps
+short: Duality, implicit bias and SGD noise
+src: New graduate module. It continues Modules 9, 20 to 25, 30, 47 and 79.
+A large model has many parameter vectors with training loss 0. The loss cannot tell them apart, but they predict differently. Something else decides which one we get: the start, the geometry of the step, the constraint, the noise. This unit computes that decision in models where every step can be checked.
+:unit
+question: Which solution does an algorithm select when the minimizer is not unique, and what does the noise of stochastic gradients add?
+target: The limit of preconditioned gradient descent from any start ([[.precond]]) and the stationary law of constant-step SGD on a quadratic ([[.const]]).
+needs: Convex conjugate ([[smo-def-conj]]), subgradients ([[nsm-thm-sub]]), implicit function theorem ([[m6-thm-ift]]), minimum-norm interpolation ([[kern-thm-bias]]), averaging ([[st-asym-thm-avg]]).
+later: Kernel gradient flow. The comparison of samplers and optimizers in the seminars.
+counter: SGD with random signs and $\eta\lambda=\tfrac12$ has a uniform and not a Gaussian stationary law ([[.unif]]).
+use: Judging sentences such as "SGD prefers flat minima" or "the optimizer does not matter once the loss is 0".
+ready: You can say which norm a new update rule minimizes, and for which start ([[.p-assess]]).
+next: [[.p-null]]
+:goal
+- Derive a dual problem and name the condition under which nothing is lost.
+- Differentiate the solution of a constrained problem, and see where the derivative fails.
+- Find the limit of a preconditioned method in closed form.
+- Separate a bound in the mean, a bound with high probability and a limit law.
+:gloss
+$f^*$ | convex function | none | [[smo-def-conj]] | conjugate, $f^*(y)=\sup_x\ip xy-f(x)$
+$p(u)$ | value function | none | [[.fenchel]] | optimal value after a shift $u$ of the second argument
+$P$ | positive definite matrix | none | [[.precond]] | preconditioner, the update is $-\eta P\nabla L$
+$(\cdot)^+$ | matrix | none | [[.precond]] | pseudoinverse
+$\eta$ | number | loss $\tfrac1{2n}\norm{Xw-y}^2$ | [[.precond]] | step size
+$\xi_k$ | random variable | $\E\xi_k=0$, $\E\xi_k^2=\sigma^2$ | [[.const]] | gradient noise
+=== primal | A second problem with the same value
+:thm fenchel | Fenchel duality
+Let $f:\R^d\to(-\infty,\infty]$ and $g:\R^m\to(-\infty,\infty]$ be convex and $A\in\R^{m\times d}$. Then
+$$\sup_{y\in\R^m}\big[-f^*(-A^Ty)-g^*(y)\big]\ \le\ \inf_{x\in\R^d}\big[f(x)+g(Ax)\big] .$$
+If the right side is finite and ‹h1|there is a point $x_0$ with $f(x_0)\lt\infty$ such that $g$ is finite and continuous at $Ax_0$›, both sides are equal and the supremum is attained.
+:proof
+%step Weak duality
+By definition $f(x)\ge\ip{x}{-A^Ty}-f^*(-A^Ty)$ and $g(Ax)\ge\ip{Ax}y-g^*(y)$. Add the two. The inner products cancel.
+%step A value function
+Let $p(u)=\inf_x[f(x)+g(Ax+u)]$. It is convex, because $(x,u)\mapsto f(x)+g(Ax+u)$ is convex and a partial infimum of a convex function is convex. $p(0)$ is the right side.
+%step A slope at 0
+%gap Find $y$ with $p(u)\ge p(0)+\ip yu$ for all $u$. Which property of $p$ guarantees it? | $p$ must be finite in a neighborhood of 0. | "$p$ is convex, so it has a subgradient at 0." This is true at interior points of the domain. At a boundary point the slope can be infinite, see [[.gap]]. The condition with $x_0$ makes 0 an interior point.
+%use h1
+For small $u$, $p(u)\le f(x_0)+g(Ax_0+u)\lt\infty$. A convex function that is finite at 0 and bounded above near 0 is finite near 0 and has a subgradient there ([[nsm-o-subex]], whose proof is local).
+%end
+%step The slope solves the dual problem
+For this $y$, and with $z=Ax+u$,
+$$p(0)\le\inf_{x,z}\big[f(x)+g(z)-\ip y{z-Ax}\big]=-\sup_x\big[\ip{-A^Ty}x-f(x)\big]-\sup_z\big[\ip yz-g(z)\big]=-f^*(-A^Ty)-g^*(y) .$$
+Together with weak duality both sides are equal and $y$ attains the supremum.
+:hyps
+h1 | needed | It is called a constraint qualification. See [[.gap]] for a problem without it. If $g$ is the indicator of a set $\{z\le b\}$, it asks for a point that satisfies all inequalities strictly (Slater's condition).
+:ex gap | A problem without multipliers
+Minimize $x$ subject to $x^2\le u$. For $u\ge0$ the value is $p(u)=-\sqrt u$, for $u\lt0$ it is $\infty$. At $u=0$ the only admissible point is $x=0$, and no point satisfies the constraint strictly. The slope of $p$ at 0 is $-\infty$: no subgradient exists. The dual function is $\inf_x[x+\mu x^2]=-\tfrac1{4\mu}$. Its supremum over $\mu\gt0$ is 0, equal to the primal value, but it is not attained. A KKT system would ask for a $\mu$ with $1+2\mu\cdot0=0$. Any algorithm that searches for the multiplier diverges.
+:ex lassodual | The dual of the Lasso
+Let $f(\theta)=\lambda\norm\theta_1$ and $g(z)=\tfrac1{2n}\norm{z-Y}^2$, $A=X$. Then $f^*(v)=0$ if $\norm v_\infty\le\lambda$ and $\infty$ otherwise, and $g^*(\nu)=\ip\nu Y+\tfrac n2\norm\nu^2$. With $\nu=-\tfrac rn$ the dual problem is
+$$\max_r\ \frac1{2n}\norm Y^2-\frac1{2n}\norm{Y-r}^2\quad\text{subject to}\quad\frac1n\norm{X^Tr}_\infty\le\lambda .$$
+The solution is the projection of $Y$ on a convex set, so it is unique. It is the residual $r=Y-X\hat\theta$. This explains again why the fitted values of the Lasso are unique while the coefficients need not be. $g$ is continuous everywhere, so the condition of the theorem holds.
+:prop active | The solution as a function of the data
+Let $H\succ0$ and let $\theta(b)$ minimize $\tfrac12\theta^TH\theta-b^T\theta$ subject to $C\theta\le c$. Suppose at $b_0$ that ‹h1|the rows of $C$ that belong to active constraints, $C_a$, are linearly independent›, and that ‹h2|every active constraint has a positive multiplier and every other constraint holds strictly›. Then near $b_0$ the active set is constant, and $\theta(b)$ is differentiable with
+$$\frac{\partial\theta}{\partial b}=H^{-1}-H^{-1}C_a^T(C_aH^{-1}C_a^T)^{-1}C_aH^{-1} .$$
+:proof
+%step The KKT system as linear equations
+The conditions $H\theta-b+C_a^T\mu=0$, $C_a\theta=c_a$ are a linear system for $(\theta,\mu)$. Its matrix $\begin{pmatrix}H&C_a^T\\C_a&0\end{pmatrix}$ is invertible: if $Hv+C_a^T\mu=0$ and $C_av=0$, then $v^THv=0$, so $v=0$ and $C_a^T\mu=0$, so $\mu=0$ by h1.
+%step The inequalities survive a small change
+%use h1 h2
+The solution $(\theta(b),\mu(b))$ of the linear system is linear in $b$. For $b$ near $b_0$ the multipliers stay positive and the other constraints stay strict, by continuity. So the KKT conditions of the whole problem hold, and they are sufficient for a convex problem.
+%step Solve
+$\theta=H^{-1}(b-C_a^T\mu)$, and $C_a\theta=c_a$ gives $\mu=(C_aH^{-1}C_a^T)^{-1}(C_aH^{-1}b-c_a)$. Insert and differentiate.
+:hyps
+h1 | needed | With two identical rows in $C$ the multipliers are not unique, and the matrix is singular. (The solution $\theta$ itself is still unique.)
+h2 | needed | *In one dimension:* minimize $\tfrac12\theta^2-b\theta$ subject to $\theta\ge0$. The solution is $\theta(b)=\max(0,b)$. For $b\gt0$ no constraint is active and the derivative is 1. For $b\lt0$ the constraint is active with multiplier $-b\gt0$ and the derivative is 0. At $b=0$ the constraint is active with multiplier 0. The left derivative is 0, the right derivative is 1, and there is no derivative.
+:check A layer of a network returns the solution of a quadratic program, and training uses the formula of [[.active]] everywhere. What happens at the points where the active set changes?
+:answer There the map has a kink and no derivative. The formula returns the derivative of one of the neighboring pieces, depending on how ties are decided. This is usually an element of a generalized derivative, as for the rectifier at 0. The points form a set of measure 0, but an optimizer can be attracted to such a boundary.
+:memo
+- **Duality.** $\inf f(x)+g(Ax)\ge\sup-f^*(-A^Ty)-g^*(y)$, with equality if $g$ is continuous at some $Ax_0$, $f(x_0)\lt\infty$.
+- **Meaning of $y$.** Slope of the value function in the shift $u$.
+- **Active set.** Constant if the multipliers are positive. A zero multiplier marks a kink.
+=== select | Gradient descent selects by its start and its metric
+:thm precond | Limit of preconditioned gradient descent
+Let $X\in\R^{n\times d}$ have any rank, let $L(w)=\tfrac1{2n}\norm{Xw-y}^2$, let ‹h1|$P$ be symmetric positive definite and fixed›, and
+$$w_{k+1}=w_k-\eta P\nabla L(w_k)$$
+with a step ‹h2|$0\lt\eta\lt\tfrac{2n}{\lambda_{\max}(XPX^T)}$›. Then $w_k$ converges to
+$$w_\infty=w_0+PX^T(XPX^T)^+(y-Xw_0) .$$
+Among all least squares solutions $w_\infty$ is the one with the smallest distance $\sqrt{(w-w_0)^TP^{-1}(w-w_0)}$ from the start.
+:proof
+%step Reduce to the identity
+Let $w=P^{1/2}v$ and $\tilde X=XP^{1/2}$. Then $v_{k+1}=v_k-\tfrac\eta n\tilde X^T(\tilde Xv_k-y)$. This is ordinary gradient descent for the design $\tilde X$, and $\tilde X\tilde X^T=XPX^T$.
+%why A preconditioner is a change of coordinates. Everything that is known for the plain method can be translated. In particular the *Euclidean* norm of $v$ becomes the norm $w^TP^{-1}w$.
+%step What never changes, and what converges
+%gap Split $v_k$ in the part in the null space of $\tilde X$ and the part in the range of $\tilde X^T$. Determine the limit of each. | The increments are of the form $\tilde X^T(\cdot)$. | "The loss converges to its minimum, so the iterates converge to the solution of minimum norm." This is true only from $w_0=0$ (or from a start in the range of $\tilde X^T$). From another start the component in the null space stays forever.
+%use h1 h2
+Let $\Pi$ be the projection on the null space of $\tilde X$. Every increment lies in the range of $\tilde X^T$, which is orthogonal to it. So $\Pi v_k=\Pi v_0$. On the range of $\tilde X^T$ the error to the least squares solution $v^\star=\tilde X^+y$ is multiplied in each step by $I-\tfrac\eta n\tilde X^T\tilde X$, whose eigenvalues there lie in $(-1,1)$ by the condition on $\eta$. So $(I-\Pi)v_k\to\tilde X^+y$.
+%end
+%step The formula
+$v_\infty=\Pi v_0+\tilde X^+y=v_0+\tilde X^+(y-\tilde Xv_0)$, since $I-\Pi=\tilde X^+\tilde X$. With $\tilde X^+=\tilde X^T(\tilde X\tilde X^T)^+$ and $w=P^{1/2}v$ this is the stated formula.
+%step The selection
+%use h1
+All least squares solutions in the variable $v$ are $\tilde X^+y+z$ with $z$ in the null space. The distance to $v_0$ is smallest for $z=\Pi v_0$. And $\norm{v-v_0}^2=(w-w_0)^TP^{-1}(w-w_0)$.
+:hyps
+h1 | needed | If the preconditioner changes during the iteration, as in adaptive methods, the increments need not stay in one subspace $PX^T\R^n$, and the limit depends on the whole path.
+h2 | setting | With the loss $\tfrac12\norm{Xw-y}^2$ the bound is $2/\lambda_{\max}(XPX^T)$ without the factor $n$. At the upper limit one mode oscillates forever.
+:ex twotest | Same training predictions, different test predictions
+One observation $x=(1,1)$, $y=2$, start 0. With $P=I$ the limit is $(1,1)$. With $P=\operatorname{diag}(1,3)$ it is $PX^T(XPX^T)^{-1}y=(1,3)\cdot\tfrac24=(0.5,1.5)$. Both have training loss 0. For the test input $(1,0)$ they predict $1$ and $0.5$, for $(1,-1)$ they predict $0$ and $-1$. For test inputs that are multiples of $x$ they agree. **The training data determine the prediction only in the directions they span.** In all other directions the prediction comes from the start and the metric.
+:text
+**How far this goes.** For squared loss and a linear model the selected solution has a formula. For the logistic loss on separable data no minimizer exists, the iterates diverge, and their *direction* converges to the maximum-margin solution (Soudry, Hoffer, Nacson, Gunasekar and Srebro 2018, quoted). For deep networks the bias is known in special cases, for example deep linear networks with small initialization. A sentence such as "gradient descent prefers simple solutions" needs a model, a start, a step rule and a norm before it can be true or false.
+:check Weight decay and early stopping are switched off, and the training loss is 0 to machine precision. A colleague says that Adam and gradient descent must then give the same test error. Which one-line example shows that this does not follow?
+:answer [[.twotest]]: one observation and two diagonal preconditioners. (Adam is not a fixed diagonal preconditioner. But if already two fixed ones differ, no general equality can hold.)
+:memo
+- **Limit.** $w_\infty=w_0+PX^T(XPX^T)^+(y-Xw_0)$.
+- **Selection.** The least squares solution that is closest to $w_0$ in the norm of $P^{-1}$.
+- **Never changes.** The component of $P^{-1/2}w$ in the null space of $XP^{1/2}$.
+- **Same training loss** does not imply the same prediction.
+=== noise | Constant steps, decreasing steps, averages
+The simplest noisy optimization problem has one parameter: minimize $\tfrac\lambda2w^2$ with gradients $\lambda w+\xi$. Here one can calculate everything, and see which statement needs which assumption.
+:thm const | Constant step on a noisy quadratic
+Let $w_{k+1}=w_k-\eta(\lambda w_k+\xi_{k+1})$ with $\lambda\gt0$, ‹h1|$0\lt\eta\lambda\lt2$› and ‹h2|independent, identically distributed $\xi_k$ with mean 0 and variance $\sigma^2\lt\infty$›, independent of $w_0$. (i) $\E w_k=(1-\eta\lambda)^k\E w_0$, and the variance converges to
+$$v_\infty=\frac{\eta\sigma^2}{\lambda(2-\eta\lambda)} .$$
+(ii) $w_k$ converges in law to $W_\eta=-\eta\sum_{j\ge0}(1-\eta\lambda)^j\xi_j'$ with independent copies $\xi'_j$ of the noise. (iii) If in addition ‹h3|$\E|\xi|^3\lt\infty$›, then $\eta^{-1/2}W_\eta\Rightarrow N\big(0,\tfrac{\sigma^2}{2\lambda}\big)$ for $\eta\to0$.
+:proof
+%step Mean and variance
+%use h1 h2
+With $\rho=1-\eta\lambda$, $|\rho|\lt1$: $w_{k+1}=\rho w_k-\eta\xi_{k+1}$. So the variance satisfies $v_{k+1}=\rho^2v_k+\eta^2\sigma^2$ with the fixed point $\tfrac{\eta^2\sigma^2}{1-\rho^2}$, and $1-\rho^2=\eta\lambda(2-\eta\lambda)$.
+%step The law
+%use h1 h2
+$w_k=\rho^kw_0-\eta\sum_{j\lt k}\rho^j\xi_{k-j}$. The sum has the same law as $\sum_{j\lt k}\rho^j\xi'_j$, which converges in $L^2$ because $\sum\rho^{2j}\lt\infty$.
+%why The variables $w_k$ themselves do not converge. Each step adds new noise. Only the law converges. Reversing the order of the noise turns a process that never settles into a convergent series.
+%step Small steps give a normal law
+%gap Show the normal limit for $\eta\to0$. The number of terms that matter is about $\tfrac1{\eta\lambda}$. | Expand the characteristic function of each term to second order. | "By the central limit theorem the stationary law is normal." For a fixed $\eta$ the weights $\rho^j$ decay geometrically, a few terms dominate, and the law keeps the shape of the noise ([[.unif]]). Only for $\eta\to0$ do many terms of similar size contribute.
+%use h2 h3
+Let $a_j=\sqrt\eta\,\rho^j$. Then $\eta^{-1/2}W_\eta=-\sum a_j\xi_j'$ with $\sum a_j^2=\tfrac\eta{1-\rho^2}=\tfrac1{\lambda(2-\eta\lambda)}\to\tfrac1{2\lambda}$ and $\max_ja_j=\sqrt\eta\to0$. The characteristic function of $a_j\xi$ at $t$ is $1-\tfrac12a_j^2t^2\sigma^2+r_j$ with $|r_j|\le\tfrac16a_j^3|t|^3\E|\xi|^3$, and it differs from $e^{-a_j^2t^2\sigma^2/2}$ by at most $C_ta_j^3$. A product of numbers of modulus at most 1 changes at most by the sum of the changes of the factors. So the characteristic function of the sum differs from $\exp(-\tfrac12t^2\sigma^2\sum a_j^2)$ by at most $C_t\sqrt\eta\sum a_j^2\to0$.
+%end
+:hyps
+h1 | needed | For $\eta\lambda\ge2$ the variance grows without bound.
+h2 | weaker | (i) needs only uncorrelated noise with constant variance. In regression the variance of the gradient noise depends on $w$, and then $v_\infty$ changes.
+h3 | weaker | A finite variance is enough, with Lindeberg's argument in place of the third moment.
+:ex unif | A stationary law that is uniform
+Let $\xi=\pm1$ with probability $\tfrac12$ and $\eta\lambda=\tfrac12$. Then $W_\eta=\eta\sum_{j\ge0}2^{-j}\xi'_j$. The numbers $\sum_{j\ge0}2^{-j-1}\tfrac{1+\xi'_j}2$ are binary expansions with random digits, so they are uniform on $[0,1]$. Hence $W_\eta$ is **uniform on $[-2\eta,2\eta]$**. Its variance $\tfrac{(4\eta)^2}{12}=\tfrac43\eta^2$ agrees with $v_\infty=\tfrac{\eta\sigma^2}{\lambda(2-\frac12)}=\tfrac{2\eta^2}{1.5}$.
+:prop decrease | Decreasing steps and averages
+Let $\lambda\gt0$ and the noise be as above. (i) With $\eta_k=\tfrac1{\lambda k}$, $k=1,2,\dots$, $w_k=-\tfrac1{\lambda k}\sum_{j\le k}\xi_j$ exactly. The start is forgotten after one step, and $\Var w_k=\tfrac{\sigma^2}{\lambda^2k}$. (ii) With a constant step $0\lt\eta\lambda\lt2$ and $\bar w_K=\tfrac1K\sum_{k\lt K}w_k$, $\sqrt K\bar w_K\Rightarrow N\big(0,\tfrac{\sigma^2}{\lambda^2}\big)$ for every such $\eta$.
+:proof
+(i) $w_k=(1-\tfrac1k)w_{k-1}-\tfrac1{\lambda k}\xi_k$, so $kw_k=(k-1)w_{k-1}-\tfrac1\lambda\xi_k$. For $k=1$ the first term is 0. Add up. (ii) is [[st-asym-thm-avg]] in one dimension.
+:text
+**Three kinds of statements about the same algorithm.**
+
+- *In the mean:* $\E w_k^2\le\rho^{2k}\E w_0^2+v_\infty$. It needs two moments of the noise. It says that the average over many runs is good.
+- *With high probability:* $P(|w_k|\ge t)\le\delta$ for one run. With two moments only Chebyshev's bound $t=\sqrt{\E w_k^2/\delta}$ is available. If the noise is sub-Gaussian with proxy $\sigma^2$, $w_k$ (from $w_0=0$) is sub-Gaussian with proxy $v_\infty$, and $t=\sqrt{2v_\infty\log(2/\delta)}$. The dependence on $\delta$ is the difference between $\delta^{-1/2}$ and $\sqrt{\log(1/\delta)}$.
+- *A limit law:* $\sqrt K\bar w_K\Rightarrow N(0,\tfrac{\sigma^2}{\lambda^2})$. It gives confidence intervals with the right constant, but no error bound for a given $K$.
+
+None of the three implies the other two without additional assumptions.
+:prop sde | When a diffusion may replace the iteration
+Let $dV=-\lambda V\,dt+\sqrt\eta\,\sigma\,dB$, $V_0=w_0$. Then $V_{k\eta}$ and $w_k$ satisfy for $\eta\lambda\le1$: $|\E V_{k\eta}-\E w_k|\le\tfrac12\eta\lambda\,(k\eta\lambda)e^{-(k-1)\eta\lambda}|\E w_0|$, and the stationary variances are $\tfrac{\eta\sigma^2}{2\lambda}$ and $\tfrac{\eta\sigma^2}{\lambda(2-\eta\lambda)}$, with the ratio $1-\tfrac{\eta\lambda}2$.
+:proof
+$\E V_{k\eta}=e^{-k\eta\lambda}\E w_0$. With $a=e^{-\eta\lambda}$, $b=1-\eta\lambda\in[0,a]$, $a^k-b^k\le k(a-b)a^{k-1}$ and $a-b\le\tfrac12(\eta\lambda)^2$. The stationary variance of the linear equation is $\tfrac{\eta\sigma^2}{2\lambda}$ ([[sp-ito]]).
+:text
+So for $\eta\lambda\to0$ the first two moments of the iteration and of the equation agree, uniformly in time in this linear example. In general the known theorems compare averages of smooth functions on a *fixed* time interval $k\eta\le T$, with an error of order $\eta$ (Li, Tai and E 2019, quoted). The replacement is not justified (a) for steps near the stability limit, (b) for the shape of the stationary law at fixed $\eta$, by [[.unif]], (c) for time horizons that grow like $e^{c/\eta}$, on which rare transitions between minima happen, without a separate argument, and (d) for noise without a second moment.
+:check A paper models SGD with batch size 32 and step size $0.1$ by the stochastic equation above and concludes that the stationary distribution is Gaussian with covariance proportional to $\tfrac\eta{\text{batch size}}$. Which part is supported by this unit?
+:answer The scaling of the variance: $\sigma^2$ is proportional to $\tfrac1{\text{batch size}}$, and $v_\infty\approx\tfrac{\eta\sigma^2}{2\lambda}$ for small $\eta\lambda$, in directions where the loss is quadratic and the noise does not depend on the position. The Gaussian shape is an additional claim that holds only in the limit $\eta\to0$.
+:memo
+- **Constant step.** $v_\infty=\tfrac{\eta\sigma^2}{\lambda(2-\eta\lambda)}$. The law converges, the iterates do not.
+- **Shape.** Gaussian only for $\eta\to0$. With signs and $\eta\lambda=\tfrac12$ it is uniform.
+- **Step $\tfrac1{\lambda k}$ or averaging.** Variance $\tfrac{\sigma^2}{\lambda^2k}$. The first needs $\lambda$, the second does not.
+- **Diffusion.** Good for $\eta\lambda\ll1$ and fixed time horizons.
+=== practice | Problems and assessment
+:practice
+:problem p-null | What stays from the start | 1
+$X=(1,2)$ (one row), $y=5$, gradient descent with a small step. Find the limit (a) from $w_0=0$, (b) from $w_0=(2,-1)$, (c) from $w_0=(1,2)$. (d) Which of the three has the smallest norm?
+:sol
+(a) $X^T(XX^T)^{-1}y=(1,2)$. (b) $(2,-1)$ is in the null space, so it stays: $(3,1)$. (c) $(1,2)$ already solves the equation. (d) $(1,2)$ with norm $\sqrt5$. $(3,1)$ has $\sqrt{10}$.
+:problem p-dualsvm | A dual by hand | 2
+Minimize $\tfrac12x^2$ subject to $x\ge1$. (a) Write it as $f(x)+g(x)$ and compute both conjugates. (b) Solve the dual and verify equality. (c) What does the dual solution say about the constraint $x\ge1+u$ for small $u$?
+:hint $g$ is the indicator of $[1,\infty)$, $g^*(y)=y$ for $y\le0$.
+:sol
+(a) $f^*(v)=\tfrac12v^2$. $g^*(y)=\sup_{x\ge1}xy=y$ for $y\le0$ and $\infty$ for $y\gt0$.
+
+(b) $\max_{y\le0}-\tfrac12y^2-y$ is attained at $y=-1$ with the value $\tfrac12$, the primal value at $x=1$.
+
+(c) The constraint $x-u\ge1$ is $g(x-u)$, so the value is $p(-u)\approx p(0)+u$, since the slope of $p$ at 0 is $y=-1$. Indeed $\tfrac12(1+u)^2\approx\tfrac12+u$.
+:problem p-kink | The Lasso path as a solution map | 2
+$\hat\theta(b)$ minimizes $\tfrac12(\theta-b)^2+\lambda|\theta|$. (a) Write it as a quadratic program with $\theta=\theta^+-\theta^-$ and two constraints. (b) Find the active sets and the derivative in the three regions. (c) What fails at $b=\lambda$? (d) What is $\tfrac{d\hat\theta}{d\lambda}$ for $b\gt\lambda$, and why does this matter for tuning $\lambda$ with gradients?
+:sol
+(a) Minimize $\tfrac12(\theta^+-\theta^--b)^2+\lambda(\theta^++\theta^-)$ subject to $\theta^\pm\ge0$. (Here $H$ is singular, so [[.active]] applies to the one-dimensional problem in each region, not directly.)
+
+(b) $b\gt\lambda$: only $\theta^-=0$ is active, $\hat\theta=b-\lambda$, derivative 1. $|b|\lt\lambda$: both are active, $\hat\theta=0$, derivative 0. $b\lt-\lambda$: derivative 1.
+
+(c) The multiplier of $\theta^+\ge0$ is $\lambda-b$ for $|b|\le\lambda$, which is 0 at $b=\lambda$. Strict complementarity fails and the solution has a kink.
+
+(d) $-1$. In the region where $\hat\theta=0$ the derivative is 0. If all coefficients are 0, a gradient method for $\lambda$ receives no signal and does not move.
+:problem p-precond | Which norm? | 2
+A method scales the coordinate $j$ of the gradient by $\tfrac1{G_{jj}}$, $G=\tfrac1nX^TX$ (all $G_{jj}\gt0$). (a) Which norm does the limit from $w_0=0$ minimize? (b) Show that the predictions of the limit do not change if a column of $X$ is multiplied by a constant. (c) Show with [[.twotest]] that this is false for $P=I$. (d) Is the method with $P=I$ or this one "better"?
+:sol
+(a) $P^{-1}=\operatorname{diag}(G_{jj})$, so $\sum_jG_{jj}w_j^2$.
+
+(b) If column $j$ is multiplied by $c$, the coefficient $\tilde w_j=w_j/c$ gives the same predictions, and $\tilde G_{jj}\tilde w_j^2=G_{jj}w_j^2$. So the constraint and the norm are the same in the new coordinates.
+
+(c) Multiply the second column by $\sqrt3$. Gradient descent then corresponds to $P=\operatorname{diag}(1,3)$ in the old coordinates, with different predictions.
+
+(d) Neither. The first does not depend on the units of the features. Whether its norm fits the unknown truth is a question about the application.
+:problem p-lr | Two schedules | 2
+In the noisy quadratic compare for a budget of $K$ steps (a) the constant step that minimizes the bound $\rho^{2K}w_0^2+\tfrac{\eta\sigma^2}\lambda$ (use $\rho^{2K}\le e^{-2K\eta\lambda}$, $\eta\lambda\le1$), (b) the step $\tfrac1{\lambda k}$, (c) the step $\tfrac c{\lambda k}$ with $c\lt\tfrac12$. Give the order of $\E w_K^2$ in $K$ for each.
+:hint In (c) consider the noise-free iteration $w_k=(1-\tfrac ck)w_{k-1}$.
+:sol
+(a) With $\eta=\tfrac{\log K}{2\lambda K}$ the bound is $\tfrac{w_0^2}K+\tfrac{\sigma^2\log K}{2\lambda^2K}$, order $\tfrac{\log K}K$.
+
+(b) Exactly $\tfrac{\sigma^2}{\lambda^2K}$.
+
+(c) $\prod(1-\tfrac ck)$ is of order $K^{-c}$, so the start contributes $K^{-2c}$, slower than $\tfrac1K$. A step that is too small by a constant factor changes the *exponent*. This is why the choice $\tfrac c{\lambda k}$ is dangerous when $\lambda$ is not known, and why one averages.
+:problem p-assess | Assessment: the optimizer does not matter? | 3
+A report compares gradient descent and a diagonal method on an overparameterized linear regression with $d=2n$, features with very different scales, and noise-free labels $y=Xw^\star$. Both reach training loss $10^{-12}$. The test losses are $0.8$ and $0.1$. The authors write: "(A) The diagonal method has a better implicit bias. (B) With a longer training gradient descent would reach the same solution. (C) SGD noise would remove the difference, because its stationary distribution is concentrated at the global minimum." (a) Give the two limits by formula and the excess test risk of each in terms of $w^\star$, for the start 0 and test inputs with covariance $\Sigma$. (b) Refute (B). (c) Construct a $w^\star$ for which the ranking is reversed, and state (A) correctly. (d) In this model the gradient noise of SGD vanishes at every interpolating point. What does this say about (C)? (e) How would the comparison change if both methods started from the same random $w_0\ne0$?
+:hint In (a) write $w_\infty=\Pi_Pw^\star$ with $\Pi_P=PX^T(XPX^T)^{-1}X$.
+:hint In (d) every stochastic gradient is a multiple of a row of $X$.
+:sol
+(a) $w_\infty(P)=\Pi_Pw^\star$, where $\Pi_P=PX^T(XPX^T)^+X$. The excess risk is $(w^\star)^T(I-\Pi_P)^T\Sigma(I-\Pi_P)w^\star$.
+
+(b) By [[.precond]] each method converges to its own limit, and the limits are different points with loss 0. At such a point the gradient is 0, so longer training changes nothing.
+
+(c) Take $w^\star$ in the range of $X^T$, for example $w^\star=X^Tc$. Then gradient descent recovers it exactly, and the diagonal method in general does not. Correct statement: "For this $w^\star$ and this distribution the norm minimized by the diagonal method fits better."
+
+(d) With $y=Xw^\star$ the noise at an interpolating solution is 0, so the iteration stops there and has no stationary spread. The increments of SGD without preconditioning lie in the span of the rows of $X$, as for gradient descent. So SGD from 0 converges (for a suitable step) to the *same* minimum-norm solution as gradient descent, and the difference to the diagonal method remains.
+
+(e) $w_\infty=w_0+\Pi_P(w^\star-w_0)$. The part $(I-\Pi_P)w_0$ stays and adds an error that does not decrease with training. Both test losses increase in the mean, by $\E w_0^T(I-\Pi_P)^T\Sigma(I-\Pi_P)w_0$ if $w_0$ has mean 0.
+:rubric
+**10 points.** (a) 3: both limits (1), projection form (1), risk (1). (b) 1. (c) 2: a counterexample (1), corrected statement (1). (d) 2: noise vanishes (1), same span and same limit (1). (e) 2: the surviving component (1), its effect (1).
+:wrong
+For (d): "By [[.const]] SGD fluctuates around the minimum with variance $\tfrac{\eta\sigma^2}{2\lambda}$, so it explores the set of minimizers and forgets the start." The theorem assumes noise with a constant variance $\sigma^2\gt0$ and $\lambda\gt0$. Here the noise vanishes at the solutions, and in the flat directions $\lambda=0$ there is neither a force nor noise.

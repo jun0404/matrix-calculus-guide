@@ -1,0 +1,289 @@
+# g-log G1
+label: Module G1
+title: Where Did the Logarithm Come From? Thresholds, Random Walks and Chaining
+short: Where did the logarithm come from?
+src: New graduate module. It continues Problem 41.3 and prepares Problem 41.16.
+In [[gen-p3]] you proved a bound with a logarithm for the complexity of thresholds on the line. A bound can be correct and still say more about its proof than about the problem. This unit asks which of the two the logarithm belongs to. You will change the argument, find the exact order, and name the information that the first proof threw away.
+:unit
+question: Did the logarithm in $\sqrt{2\log(n+1)/n}$ come from the problem or from the proof?
+target: The exact order in $n$ of the empirical Rademacher complexity of thresholds, with explicit constants on both sides ([[.main]]).
+needs: Definition of the complexity ([[gen-def-rad]]), Massart's lemma ([[gen-p2]]), Doob's maximal inequality ([[sp-mart-max]]), sub-Gaussian maxima ([[conc]]).
+later: The dyadic argument of the fourth section is the general tool behind [[gen-bk-p6]] and the bounds of empirical process theory.
+counter: The logarithm is real for a class of the same size whose patterns are disjoint ([[.p-blocks]]).
+use: Reading a generalization bound in a paper and deciding which factor could be removed.
+ready: You can prove upper and lower bounds for intervals without help ([[.p-int]]).
+next: [[.p-three]]
+:goal
+- Translate a supremum over a class of functions into the maximum of a random walk.
+- Prove an upper bound by reflection and a lower bound by moments.
+- Say which property of the class a union bound ignores, and recover it with a covering argument on many scales.
+- Keep apart a statement about a complexity and a statement about prediction risk.
+:note What you need and how the unit is built
+**Convention.** This course uses the *one-sided* Rademacher complexity: the supremum is taken without an absolute value. The *empirical* complexity below is conditional on the points $x_1,\dots,x_n$. Its mean over the sample is $\mathfrak R_n(\mathcal H)$ of [[gen-def-rad]].
+
+**How to work.** Section 1 asks for a prediction. Write it down before you go on. The rest of the unit will confirm or correct it.
+:gloss
+$\epsilon_i$ | random sign | $P(\epsilon_i=\pm1)=\tfrac12$ | [[gen-def-rad]] | independent of each other and of the data
+$\widehat{\mathfrak R}_n(\mathcal H)$ | number, depends on $x_{1:n}$ | divided by $n$ | [[.def]] | empirical complexity, one-sided
+$\mathfrak R_n(\mathcal H)$ | number | divided by $n$ | [[gen-def-rad]] | mean of $\widehat{\mathfrak R}_n(\mathcal H)$ over the sample
+$S_k$ | random integer | not normalized | [[.def]] | sum of the first $k$ signs in sorted order, $S_0=0$
+$K$ | set of integers in $\{0,\dots,n\}$ | none | [[.ties]] | prefix lengths that a threshold can produce
+$d(s,t)$ | distance on $\R^n$ | $\tfrac1{\sqrt n}\norm{s-t}_2$ | [[.metric]] | empirical $L^2$ distance of two patterns
+$N(\eps)$ | positive integer | none | [[.metric]] | smallest number of $d$-balls of radius $\eps$ with centers in the set
+=== walk | A bound, a question and a first calculation
+:def def | Empirical complexity of thresholds
+Let $x_1,\dots,x_n$ be real numbers and $\mathcal H=\{x\mapsto\mathbf 1\{x\le a\}:a\in\R\}$. With independent random signs $\epsilon_1,\dots,\epsilon_n$ the **empirical Rademacher complexity** is
+$$\widehat{\mathfrak R}_n(\mathcal H)=\E_\epsilon\Big[\sup_{a\in\R}\frac1n\sum_{i=1}^n\epsilon_i\mathbf 1\{x_i\le a\}\ \Big|\ x_{1:n}\Big] .$$
+We write $S_k=\epsilon_1+\cdots+\epsilon_k$ and $S_0=0$.
+:text
+**What you know.** On the sample a threshold produces at most $n+1$ different patterns. Each pattern is a vector with entries 0 and 1, so its length is at most $\sqrt n$. Massart's lemma uses these two numbers and nothing else, and it gives $\widehat{\mathfrak R}_n(\mathcal H)\le\sqrt{2\log(n+1)/n}$.
+
+**Your prediction.** Is the true order $\sqrt{\log n/n}$, or $1/\sqrt n$, or something between them? Write down your answer and one reason. For comparison: a class with one function has complexity 0, and a class that contains only the constants 0 and 1 has a complexity of order $1/\sqrt n$, because its supremum is $\max(0,S_n)/n$.
+:ex four | Four observations
+Sort four distinct observations and let the signs in sorted order be $(+1,-1,+1,+1)$. Move a threshold from left to right. To the left of all points the sum is 0. After each point one more sign is included:
+
+- prefix sums $S_0,\dots,S_4$: $0,\ 1,\ 0,\ 1,\ 2$.
+
+The largest sum is 2, reached when the threshold is to the right of all points. So for this sign vector the supremum is $\tfrac24=\tfrac12$. This is *one realization*. The complexity is the mean over all 16 sign vectors.
+
+The maxima $\max_kS_k$ of the 16 vectors are: 4 once, 3 once, 2 four times, 1 four times, 0 six times. The sum is $4+3+8+4=19$, so $\widehat{\mathfrak R}_4(\mathcal H)=\tfrac{19}{4\cdot16}=\tfrac{19}{64}\approx0.297$. Massart's bound for $n=4$ is $0.897$.
+:lab thr | Move the threshold
+For the signs $(+1,-1,+1,+1)$ the prefix sums are $0,1,0,1,2$ and the largest normalized sum is $\tfrac12$. The mean over all 16 sign vectors depends on ties:
+
+- four distinct points: $\tfrac{19}{64}$
+- only the first two points tied: $\tfrac{17}{64}$
+- all four points tied: $\tfrac{12}{64}=\tfrac3{16}$.
+:check In the example the first two points now have the same value. Which prefix sums can a threshold still produce, and what is the supremum for the signs $(+1,-1,+1,+1)$?
+:answer A threshold takes both tied points or none, so $S_1$ is no longer available. The remaining sums are $S_0,S_2,S_3,S_4=0,0,1,2$, and the supremum is still $\tfrac12$. For the signs $(+1,-1,-1,-1)$ it falls from $\tfrac14$ to 0.
+:text
+The example shows the structure. All patterns of thresholds are nested, and the supremum is the maximum of a random walk:
+:prop ties | The supremum is a maximum of prefix sums
+Sort the points, $x_{(1)}\le\cdots\le x_{(n)}$, and let $K\subset\{0,\dots,n\}$ contain 0 and the last index of each block of equal values. Then
+$$\widehat{\mathfrak R}_n(\mathcal H)=\frac1n\,\E\max_{k\in K}S_k .$$
+The set $K$ always contains 0 and $n$. For distinct points $K=\{0,1,\dots,n\}$.
+:proof
+%step Sorting does not change the law of the signs
+Let $\pi$ be a permutation that sorts the points. It depends on the $x_i$ only, and the $x_i$ are fixed. So $(\epsilon_{\pi(1)},\dots,\epsilon_{\pi(n)})$ is again a vector of independent fair signs.
+%why The joint law gives probability $2^{-n}$ to every sign vector, and a fixed permutation maps the $2^n$ vectors one to one onto themselves. This fails if the permutation may depend on the signs. Sorting by the *signs*, for example, would produce first all $+1$ and then all $-1$.
+
+%step Thresholds are prefixes
+The set $\{i:x_{(i)}\le a\}$ is $\{1,\dots,k\}$, where $k$ is the number of points that are at most $a$. This $k$ is 0 for small $a$, and otherwise it is the last index of a block of equal values. Every element of $K$ occurs. So the supremum over $a$ is $\tfrac1n\max_{k\in K}S_k$ for the signs in sorted order. Take the mean.
+:memo
+- **One-sided complexity.** $\widehat{\mathfrak R}_n(\mathcal H)=\E_\epsilon\sup_h\frac1n\sum\epsilon_ih(x_i)$, conditional on the points.
+- **Thresholds.** The supremum is $\frac1n\max_{k\in K}S_k$, a maximum of a random walk over the possible prefixes.
+- **Three different numbers.** The maximum for one sign vector, its mean over the signs, and an upper bound for the mean.
+=== sharp | The exact order: reflection above, moments below
+Massart's lemma treats the $n+1$ prefix sums like $n+1$ unrelated random numbers. But $S_k$ and $S_{k+1}$ differ by one sign only. The following classical argument uses the path.
+:lem reflect | Reflection principle
+For every integer $j\ge1$, $P\big(\max_{k\le n}S_k\ge j\big)=P(S_n\ge j)+P(S_n\gt j)$.
+:proof
+%step Split by the end point
+A path that ends at $S_n\ge j$ has reached $j$. So
+$$P\big(\max S_k\ge j\big)=P(S_n\ge j)+P\big(\max S_k\ge j,\ S_n\lt j\big) .$$
+%step Reflect after the first visit
+%gap Show that the second probability equals $P(S_n\gt j)$. Which operation on sign vectors turns a path that has visited $j$ and ends below $j$ into a path that ends above $j$? | Keep the signs up to the first visit of $j$ and look at what happens afterwards. The walk moves by one unit, so it cannot jump over $j$. | Flipping *all* signs of the path. That is a symmetry too, but it maps a path that reaches $j$ to one that reaches $-j$. The end point $S_n$ becomes $-S_n$, not $2j-S_n$.
+Let $\tau$ be the first index with $S_\tau=j$. On the event $\max S_k\ge j$ it exists, because the walk starts at $0\lt j$ and changes by one unit per step. Flip all signs after $\tau$. The first visit of the new path is at the same $\tau$, so the operation undoes itself. It is a one-to-one map of the sign vectors with $\max S_k\ge j$ onto themselves. It replaces $S_n$ by $2j-S_n$. So it maps the vectors with $S_n\lt j$ onto those with $S_n\gt j$. All vectors have the same probability, and $S_n\gt j$ implies $\max S_k\ge j$. Hence the second probability is $P(S_n\gt j)$.
+%end
+:text
+Adding the tail probabilities gives a formula for the mean that is exact.
+:prop exactmean | The mean of the maximum
+$\E\max_{k\le n}S_k=\E|S_n|-\tfrac12P(S_n\ne0)$. In particular $\E\max_{k\le n}S_k\le\E|S_n|\le\sqrt n$.
+:proof
+For an integer variable $M\ge0$, $\E M=\sum_{j\ge1}P(M\ge j)$. So by [[.reflect]]
+$$\E\max S_k=\sum_{j\ge1}P(S_n\ge j)+\sum_{j\ge1}P(S_n\ge j+1)=2\,\E(S_n)_+-P(S_n\ge1) .$$
+By symmetry $\E(S_n)_+=\tfrac12\E|S_n|$ and $P(S_n\ge1)=\tfrac12P(S_n\ne0)$. Finally $\E|S_n|\le(\E S_n^2)^{1/2}=\sqrt n$.
+:thm main | The complexity of thresholds
+Let ‹h1|$x_1,\dots,x_n$ be any fixed real numbers›, let ‹h2|the signs be independent and fair›, and let ‹h3|$a$ range over all real numbers›. Then
+$$\frac1{2\sqrt{3n}}\le\widehat{\mathfrak R}_n(\mathcal H)\le\frac1{\sqrt n} .$$
+The same bounds hold for $\mathfrak R_n(\mathcal H)$, whatever the law of the sample is.
+:proof
+%step Reduce to the walk
+%use h1
+By [[.ties]], $n\,\widehat{\mathfrak R}_n(\mathcal H)=\E\max_{k\in K}S_k$ with a set $K$ that depends on the ties.
+%step Upper bound
+%use h1 h2
+$K$ is a subset of $\{0,\dots,n\}$, so the maximum over $K$ is at most the maximum over all $k$. By [[.exactmean]] $\E\max_{k\in K}S_k\le\sqrt n$.
+%why This is how ties are handled above: fewer prefixes, smaller maximum. No separate calculation is needed. The same trick would fail for a lower bound.
+
+%step Lower bound by the two ends
+%use h3
+%gap Find a lower bound for $\E\max_{k\in K}S_k$ that is valid for every pattern of ties. Which prefixes are always available? | A threshold may lie to the left of all points or to the right of all points. | "The maximum over $K$ is at least $S_n$, and $\E S_n=0$." This is true and gives only the trivial bound 0. The option $k=0$ has to be used at the same time.
+Since $0$ and $n$ belong to $K$, $\max_{k\in K}S_k\ge\max(0,S_n)=(S_n)_+$. So $\E\max_{k\in K}S_k\ge\E(S_n)_+=\tfrac12\E|S_n|$.
+%end
+%step The first absolute moment is of order $\sqrt n$
+%use h2
+$\E S_n^2=\sum_{i,j}\E\epsilon_i\epsilon_j=n$. In $\E S_n^4$ only products survive in which every index occurs an even number of times: $n$ terms $\epsilon_i^4$ and $3n(n-1)$ terms $\epsilon_i^2\epsilon_j^2$ with $i\ne j$. So $\E S_n^4=n+3n(n-1)=3n^2-2n$.
+%gap From a second moment and a fourth moment derive a *lower* bound for the first absolute moment. | Write $S^2=|S|^{2/3}\cdot|S|^{4/3}$ and use Hölder's inequality with the exponents $\tfrac32$ and $3$. | Jensen's inequality. It gives $\E|S_n|\le(\E S_n^2)^{1/2}$, the wrong direction. A lower bound needs a second fact, here the fourth moment, that rules out a variable which is almost always 0 and very large with a small probability.
+$\E S_n^2=\E\big[|S_n|^{2/3}|S_n|^{4/3}\big]\le(\E|S_n|)^{2/3}(\E S_n^4)^{1/3}$. Raise this to the power $\tfrac32$ and solve for the first moment:
+$$\E|S_n|\ge\frac{(\E S_n^2)^{3/2}}{(\E S_n^4)^{1/2}}=\frac{n^{3/2}}{\sqrt{3n^2-2n}}\ge\sqrt{\frac n3} .$$
+%end
+%step Collect
+%use h1 h2 h3
+$n\,\widehat{\mathfrak R}_n(\mathcal H)\ge\tfrac12\sqrt{n/3}$, which is the left inequality. Both bounds do not depend on the points, so they survive the mean over the sample.
+:hyps
+h1 | setting | The bounds hold for every sample, also with ties and also when the points were chosen by an adversary who does not know the signs. No distribution of the data is used.
+h2 | needed | If all signs are equal to one common coin, $S_k=\pm k$ and the supremum is 1 or 0. Its mean is $\tfrac12$ for every $n$. For the *upper* bound independence can be weakened: signs that form martingale differences are enough, with the constant 2 ([[.doob]]).
+h3 | needed | If only thresholds to the right of all points are allowed, the class has one pattern and the complexity is 0. So the lower bound uses that both ends are available.
+:text
+**So the logarithm belonged to the proof.** The number of patterns is $n+1$, and the bound by counting is correct, but the truth is of order $1/\sqrt n$, the same as for a class with the two constants 0 and 1.
+:prop doob | A second proof of the upper bound
+Doob's inequality in mean square states $\E\big(\max_{k\le n}M_k\big)^2\le4\,\E M_n^2$ for a nonnegative submartingale $M$. It gives $\widehat{\mathfrak R}_n(\mathcal H)\le\tfrac2{\sqrt n}$.
+:proof
+%step Doob's inequality
+Let $M^*=\max_kM_k$. The proof of [[sp-mart-max]] shows more than its statement: $c\,P(M^*\ge c)\le\E[M_n\mathbf 1\{M^*\ge c\}]$. Integrate over $c$, first with $M^*$ replaced by $\min(M^*,m)$ so that all integrals are finite:
+$$\E(M^*)^2=\int_0^\infty2c\,P(M^*\ge c)\,dc\le2\int_0^\infty\E[M_n\mathbf 1\{M^*\ge c\}]\,dc=2\,\E[M_nM^*]\le2(\E M_n^2)^{1/2}(\E(M^*)^2)^{1/2} .$$
+Divide and let $m\to\infty$.
+%step Apply it
+$M_k=|S_k|$ is a nonnegative submartingale. So $\E\max_kS_k\le\big(\E\max_kS_k^2\big)^{1/2}\le2\sqrt n$.
+:text
+**Compare the constants.** Reflection gives 1, Doob gives 2. For large $n$ and distinct points the exact constant is $\sqrt{2/\pi}\approx0.798$ ([[.p-exact]]). Doob's argument is worse by a factor, but it survives changes: it needs only that the increments have mean 0 given the past and a bounded variance.
+:check A paper states: "The complexity of thresholds is at least $\tfrac1{2\sqrt{3n}}$, so no learning algorithm can have an excess risk below this order." What is wrong?
+:answer The lower bound is a statement about a supremum of random sums, in the one-sided convention. It is not a statement about any algorithm. If the labels come from a threshold without noise, a simple rule has an expected risk of at most $\tfrac1{n+1}$ ([[.p-risk]]). A lower bound for prediction needs a class of distributions and an infimum over all estimators.
+:memo
+- **Reflection.** $P(\max_{k\le n}S_k\ge j)=P(S_n\ge j)+P(S_n\gt j)$.
+- **Result.** $\frac1{2\sqrt{3n}}\le\widehat{\mathfrak R}_n\le\frac1{\sqrt n}$ for thresholds, with all patterns of ties.
+- **Lower bound for a first moment.** $\E|X|\ge(\E X^2)^{3/2}/(\E X^4)^{1/2}$.
+=== scales | What counting ignores: distance between patterns
+Reflection is a special trick for nested patterns. For other classes one needs a method that keeps the reason and drops the trick. The reason was: neighboring prefixes are close to each other, so their sums are almost the same. "Close" has a precise meaning.
+:def metric | Empirical distance and covering number
+For vectors $s,t\in\R^n$ let $d(s,t)=\big(\tfrac1n\sum_i(s_i-t_i)^2\big)^{1/2}$. For a finite set $T\subset\R^n$ and $\eps\gt0$ let $N(\eps)=N(T,\eps)$ be the smallest number of points $c_1,\dots,c_N\in T$ such that every $t\in T$ has a $c_i$ with $d(t,c_i)\le\eps$. For a sign vector let $X_t=\tfrac1n\sum_i\epsilon_it_i$.
+:lem inc | Distance controls the increments
+For $s,t\in T$ the difference $X_t-X_s$ satisfies $\E e^{\lambda(X_t-X_s)}\le e^{\lambda^2d(s,t)^2/(2n)}$. If $T'$ is a set of at most $M\ge2$ pairs with $d(s,t)\le\delta$ for each pair, then $\E\max_{(s,t)\in T'}(X_t-X_s)\le\delta\sqrt{2\log M/n}$.
+:proof
+$X_t-X_s=\tfrac1n\sum\epsilon_i(t_i-s_i)$, and $\E e^{\lambda\epsilon_iu}=\cosh(\lambda u)\le e^{\lambda^2u^2/2}$. Multiply over $i$ with $u=\tfrac{t_i-s_i}n$: the exponent is $\tfrac{\lambda^2}{2n^2}\sum(t_i-s_i)^2=\tfrac{\lambda^2d^2}{2n}$. For the maximum, Jensen's inequality and the sum over all pairs give $e^{\lambda\E\max}\le Me^{\lambda^2\delta^2/(2n)}$. So $\E\max\le\tfrac{\log M}\lambda+\tfrac{\lambda\delta^2}{2n}$. Choose $\lambda=\sqrt{2n\log M}/\delta$.
+:lem cover | Prefixes have few balls
+Let $T$ be the set of prefix patterns $t^{(k)}=(1,\dots,1,0,\dots,0)$ with $k$ ones, $k=0,\dots,n$. Then $d(t^{(j)},t^{(k)})=\sqrt{|j-k|/n}$, and $N(\eps)\le\tfrac3{\eps^2}$ for $0\lt\eps\le1$.
+:proof
+Two prefixes differ in $|j-k|$ coordinates by 1, which gives the distance. A ball of radius $\eps$ around $t^{(c)}$ contains all $k$ with $|k-c|\le r$, $r=\lfloor\eps^2n\rfloor$.
+
+If $\eps^2n\ge1$, then $r\ge\tfrac12\eps^2n$, and one ball covers $2r+1\ge\eps^2n$ consecutive indices, as long as they exist. So $N(\eps)\le\tfrac{n+1}{\eps^2n}+1\le\tfrac2{\eps^2}+1\le\tfrac3{\eps^2}$. If $\eps^2n\lt1$, take every point as a center: $N(\eps)\le n+1\lt\tfrac1{\eps^2}+1\le\tfrac2{\eps^2}$.
+:text
+**One scale is not enough.** Take a cover with one radius $\eps$. For each $t$ the center $c$ satisfies $|X_t-X_c|\le d(t,c)\le\eps$ by the inequality of Cauchy and Schwarz, and the maximum over the centers is at most $\sqrt{2\log(3/\eps^2)/n}$. The best choice is $\eps\approx1/\sqrt n$, and the bound is of order $\sqrt{\log n/n}$ again. The logarithm has returned, because the many centers that a small radius needs are all treated as if they were far apart. The idea of **chaining** is to go from a coarse cover to a fine one in steps. Each step has many pairs, but the pairs are close.
+:thm chain | Dyadic chaining bound
+Let ‹h1|$T\subset\R^n$ be finite› and ‹h2|$d(t,t_0)\le1$ for all $t\in T$ and one point $t_0\in T$›. Then for ‹h3|independent fair signs›
+$$\E\sup_{t\in T}X_t\le\frac6{\sqrt n}\sum_{j=1}^\infty2^{-j}\sqrt{\log N(2^{-j})}\le\frac{12}{\sqrt n}\int_0^{1/2}\sqrt{\log N(\eps)}\,d\eps .$$
+:proof
+%step Covers on all scales
+%use h1 h2
+Let $T_0=\{t_0\}$, and for $j\ge1$ let $T_j\subset T$ be a cover with radius $2^{-j}$ and $N(2^{-j})$ points. Let $\pi_j(t)$ be a nearest point of $T_j$ to $t$. By assumption $d(t,\pi_0(t))\le1=2^0$. As $T$ is finite, $\pi_J(t)=t$ for all $t$ if $J$ is large.
+%step The telescoping sum
+%gap Write $X_t-X_{t_0}$ as a sum in which each term compares two points that are close to each other. | Go from $\pi_{j-1}(t)$ to $\pi_j(t)$. | Comparing $\pi_j(t)$ with $t$ itself for every $j$. These differences are small too, but there are as many of them as points in $T$, and the count is what we want to avoid.
+$X_t-X_{t_0}=\sum_{j=1}^J\big(X_{\pi_j(t)}-X_{\pi_{j-1}(t)}\big)$. The two points of a link have the distance $d(\pi_j(t),\pi_{j-1}(t))\le2^{-j}+2^{-(j-1)}=3\cdot2^{-j}$. The number of different links of level $j$ is at most $N(2^{-j})N(2^{-(j-1)})\le N(2^{-j})^2$, however large $T$ is.
+%end
+%step One maximum per level
+%use h3
+$\E X_{t_0}=0$, and the supremum of a sum is at most the sum of the suprema. By [[.inc]] with $\delta=3\cdot2^{-j}$ and $M=N(2^{-j})^2$ level $j$ contributes at most $3\cdot2^{-j}\sqrt{4\log N(2^{-j})/n}=6\cdot2^{-j}\sqrt{\log N(2^{-j})/n}$. (If $N(2^{-j})=1$, there is one link, and its mean is 0.) Add over $j$.
+%step From the sum to the integral
+$N(\eps)$ does not increase with $\eps$. So $2^{-j}\sqrt{\log N(2^{-j})}\le2\int_{2^{-j-1}}^{2^{-j}}\sqrt{\log N(\eps)}\,d\eps$, and the intervals fill $(0,\tfrac12]$.
+:hyps
+h1 | weaker | For infinite $T$ the bound holds if $X_t$ is the limit along a countable set, for example when the class has a countable subset that approximates every function at the sample points. Finite sets are enough here, because only the values on the sample matter.
+h2 | setting | It fixes the scale. If the radius is $D$ in place of 1, apply the theorem to $T/D$: the integral then runs to $D/2$.
+h3 | weaker | Only the exponential bound of [[.inc]] is used. Any centered process with increments that are sub-Gaussian for $d$ has the same bound.
+:cor back | The rate without the logarithm
+For thresholds and distinct points $\widehat{\mathfrak R}_n(\mathcal H)\le\tfrac{11.6}{\sqrt n}$.
+:proof
+$t_0=t^{(0)}$ has distance at most 1 to all prefixes. By [[.cover]] $\log N(2^{-j})\le\log3+j\log4$, and $\sum_{j\ge1}2^{-j}\sqrt{\log3+j\log4}\lt1.92$. Multiply by 6.
+:text
+**Read the result honestly.** The rate is right, the constant is poor. Compared with Massart's bound, $11.6/\sqrt n$ is smaller only for $n\gt10^{28}$. Chaining is not a way to get good numbers for a given $n$. It shows *which quantity decides the rate*: the integral of $\sqrt{\log N(\eps)}$ near 0. If $N(\eps)$ grows like a power of $\tfrac1\eps$, the integral is finite, and there is no logarithm.
+
+**Where the first bound lost information.** Massart's lemma replaces every $X_t$ by a variable with the largest possible variance and then pays for the number of points as if they were unrelated. For prefixes there are $n+1$ points, but at distance $\eps$ from each other there are at most about $1/\eps^2$. The union bound over all of them is the first line at which this is forgotten.
+
+**What replaces nesting for other classes.** For a class of sets with finite VC dimension $V$ one can prove $N(\eps)\le C_V\,\eps^{-2V}$ for *every* sample, with a constant that does not depend on $n$ (a theorem of Haussler, which we quote). Then [[.chain]] gives a bound of order $\sqrt{V/n}$ without a logarithm of $n$. The combinatorial dimension takes over the role that the order of the line plays for thresholds.
+:ex revisit | Back to Problem 41.16
+In [[gen-bk-p6]] the class of 1-Lipschitz functions $[0,1]\to[0,1]$ has $\log N(3\eps)\le\tfrac1\eps\log3+\log(\tfrac1\eps+1)$ in the maximum norm. Three points need care.
+
+- *Metric.* The theorem above uses the empirical distance $d$. Since $d(f,g)\le\norm{f-g}_\infty$, a cover in the maximum norm is a cover for $d$ on every sample.
+- *Entropy.* Here $\sqrt{\log N(\eps)}$ grows like $\eps^{-1/2}$, which is much faster than for thresholds. The integral $\int_0^{1/2}\eps^{-1/2}d\eps$ is still finite, so the rate is $1/\sqrt n$. For functions of two variables $\sqrt{\log N(\eps)}\approx\tfrac1\eps$, and the integral diverges at 0. One must stop the chain at a positive radius, and the logarithm that then appears is a different question.
+- *End point.* All functions have values in $[0,1]$, so the radius around a fixed function is at most 1, and the integral may stop at $\tfrac12$. The upper limit is the radius of the class, not a convention.
+:check The class of all indicator functions of subsets of the line has $N(\eps)$ of order $e^{cn}$ on a sample of $n$ distinct points, for small $\eps$. What does [[.chain]] say?
+:answer Each term with $2^{-j}\ge\eps_0$ is of order $2^{-j}\sqrt{cn}/\sqrt n$, a constant. The bound does not go to 0, and neither does the complexity: with all sign patterns available the supremum is the share of positive signs, with mean $\tfrac12$.
+:memo
+- **Covering number.** $N(\eps)$ counts the patterns that are different at scale $\eps$. For prefixes at most $3/\eps^2$.
+- **Chaining.** $\E\sup_tX_t\le\frac{12}{\sqrt n}\int_0^{1/2}\sqrt{\log N(\eps)}\,d\eps$ for a class of radius 1.
+- **Union bound.** It counts points and ignores their distances. That is where the logarithm came from.
+=== practice | Practice problems and independent assessment
+:problem p-three | Three points by hand | 1
+(a) Compute $\widehat{\mathfrak R}_3(\mathcal H)$ for three distinct points from the list of all 8 sign vectors. (b) Check it with [[.exactmean]]. (c) Repeat (a) if the last two points are tied.
+:hint Write the maxima $\max(S_0,S_1,S_2,S_3)$ under the sign vectors.
+:sol
+(a) The maxima for $+++,\ ++-,\ +-+,\ +--,\ -++,\ -+-,\ --+,\ ---$ are $3,2,1,1,1,0,0,0$. The sum is 8, so $\widehat{\mathfrak R}_3=\tfrac8{3\cdot8}=\tfrac13$.
+
+(b) $\E|S_3|=\tfrac{2\cdot3+6\cdot1}8=\tfrac32$ and $P(S_3\ne0)=1$. So $\E\max S_k=\tfrac32-\tfrac12=1$, and dividing by 3 gives $\tfrac13$.
+
+(c) Now $K=\{0,1,3\}$ and $S_2$ is missing. The maxima are $3,1,1,1,1,0,0,0$ with the sum 7, so the value is $\tfrac7{24}$.
+:problem p-exact | The exact constant | 2
+Let the points be distinct. (a) Show that $\sqrt n\,\widehat{\mathfrak R}_n(\mathcal H)\to\sqrt{2/\pi}$. (b) Which statement about the variables $|S_n|/\sqrt n$ do you need in addition to the central limit theorem?
+:hint Use [[.exactmean]]. Convergence in distribution alone does not give convergence of means.
+:sol
+(a) By [[.exactmean]] $\sqrt n\,\widehat{\mathfrak R}_n=\E\tfrac{|S_n|}{\sqrt n}-\tfrac{P(S_n\ne0)}{2\sqrt n}$. The second term goes to 0. By the central limit theorem $|S_n|/\sqrt n$ converges in distribution to $|Z|$ with $\E|Z|=\sqrt{2/\pi}$.
+
+(b) Uniform integrability. It holds because $\E(S_n/\sqrt n)^2=1$ for all $n$: $\E\big[\tfrac{|S_n|}{\sqrt n}\mathbf 1\{\tfrac{|S_n|}{\sqrt n}\gt c\}\big]\le\tfrac1c$. So the means converge.
+:problem p-mono | An infinite-dimensional class with the same complexity | 2
+Let $\mathcal F$ be the class of all nondecreasing functions $f:\R\to[0,1]$, and let the points be distinct. (a) Show that $\sup_{f\in\mathcal F}\sum\epsilon_if(x_{(i)})=\max_{0\le k\le n}\sum_{i\gt k}\epsilon_i$. (b) Conclude that $\widehat{\mathfrak R}_n(\mathcal F)$ equals the complexity of thresholds. (c) What does this say about the number of parameters of a class?
+:hint Write $f(x_{(i)})=\sum_{k\lt i}w_k$ with $w_k\ge0$ and $\sum w_k\le1$.
+:sol
+(a) Let $w_0=f(x_{(1)})$ and $w_k=f(x_{(k+1)})-f(x_{(k)})$ for $1\le k\lt n$. Then $w_k\ge0$, $\sum_{k\lt n}w_k=f(x_{(n)})\le1$ and $f(x_{(i)})=\sum_{k\lt i}w_k$. So $\sum_i\epsilon_if(x_{(i)})=\sum_{k\lt n}w_k\sum_{i\gt k}\epsilon_i$. This is at most the largest of the sums $\sum_{i\gt k}\epsilon_i$, or 0 if all are negative. The value 0 belongs to $k=n$. The step functions $\mathbf 1\{x\gt x_{(k)}\}$ attain each sum.
+
+(b) Read the signs from right to left. The suffix sums of independent fair signs have the same joint law as the prefix sums. So the mean of the maximum is the same.
+
+(c) $\mathcal F$ cannot be described by finitely many parameters. Still its complexity is of order $1/\sqrt n$. What counts is the geometry of the patterns on the sample. A linear functional over a convex set takes its supremum at the extreme points, and the extreme points here are step functions.
+:problem p-blocks | A class with a real logarithm | 3
+Let $M\ge2$, $b=\lceil\log_2M\rceil$ and $n=Mb$. Split $\{1,\dots,n\}$ into $M$ blocks of length $b$. The class contains the 0 function and the indicator function of each block. (a) Apply Massart's lemma. (b) Show $\widehat{\mathfrak R}_n\ge\big(1-e^{-1/2}\big)\tfrac bn$. (c) Compare. Why does the argument for thresholds fail here?
+:hint For (b): with which probability are all signs of one block equal to $+1$? The blocks are independent.
+:sol
+(a) There are $M+1$ vectors of length at most $\sqrt b$, so $\widehat{\mathfrak R}_n\le\tfrac{\sqrt b\sqrt{2\log(M+1)}}n$.
+
+(b) One block has only positive signs with probability $2^{-b}\ge\tfrac1{2M}$, because $b\lt\log_2M+1$. The probability that no block has this property is at most $(1-\tfrac1{2M})^M\le e^{-1/2}$. Otherwise the supremum is $\tfrac bn$. It is never negative, because the 0 function belongs to the class. So the mean is at least $(1-e^{-1/2})\tfrac bn\ge0.39\,\tfrac bn$.
+
+(c) $\log M\le b\log2$, so the upper bound is at most $\tfrac{b}n\sqrt{2\log2}\,(1+o(1))\approx1.18\,\tfrac bn$. Upper and lower bound agree up to a factor of about 3. Here $\sqrt b$ is the length of a pattern, and $\sqrt{\log M}\approx\sqrt b$ is a true factor. The patterns are disjoint, so the sums are independent, and no two patterns are close: all distances are $\sqrt{2b/n}$, the largest possible value. A maximum of $M$ independent variables really is larger by $\sqrt{\log M}$.
+:problem p-weights | Weighted prefixes | 2
+Let $w_1,\dots,w_n$ be fixed real numbers and consider the class $\{x_i\mapsto w_i\mathbf 1\{x_i\le a\}\}$ on distinct sorted points. (a) Show that the complexity is at most $\tfrac2n\big(\sum w_i^2\big)^{1/2}$. (b) Why does the reflection argument not apply? (c) Compare with Massart for $w_i=1/i$.
+:hint The weighted sums still form a martingale.
+:sol
+(a) $M_k=\sum_{i\le k}\epsilon_iw_i$ is a martingale, and $|M_k|$ a nonnegative submartingale. By the inequality in [[.doob]], $\E\max_kM_k\le(\E\max M_k^2)^{1/2}\le2(\E M_n^2)^{1/2}=2(\sum w_i^2)^{1/2}$.
+
+(b) The path can jump over the level $j$, because its steps have different sizes. After the first passage the position is not exactly $j$, and the reflected end point is not $2j-M_n$.
+
+(c) $\sum1/i^2\le\tfrac{\pi^2}6$, so (a) gives at most $\tfrac{2.57}n$. Massart gives $\tfrac{1.283\sqrt{2\log(n+1)}}n$. The logarithm is an artifact here too.
+:problem p-risk | A large complexity and a small risk | 2
+Let $x$ be uniform on $[0,1]$ and let the label be $y=\mathbf 1\{x\le a^*\}$ for an unknown $a^*\in[0,1]$, without noise. The learner uses $\hat a=\max\{x_i:y_i=1\}$, or 0 if there is no such point. (a) Show that the expected risk $P(\mathbf 1\{x\le\hat a\}\ne y)$ is at most $\tfrac1{n+1}$. (b) The complexity of the class is at least $\tfrac1{2\sqrt{3n}}$. Why is this no contradiction? (c) Which false converse does the example refute?
+:hint The risk is $a^*-\hat a$, the length of a gap without observations.
+:sol
+(a) $P(a^*-\hat a\gt t)=(1-t)^n$ for $0\le t\lt a^*$, since no observation falls into $(a^*-t,a^*]$. So $\E(a^*-\hat a)=\int_0^{a^*}(1-t)^ndt\le\tfrac1{n+1}$.
+
+(b) By [[gen-thm-symm]] the complexity bounds the largest deviation over the whole class from above, also for functions with a large risk. The learner needs only the deviations of functions that are close to the best one, and their variance is small.
+
+(c) "If the complexity of a class is of order $1/\sqrt n$, then the excess risk is of order $1/\sqrt n$ too." The complexity gives upper bounds. A lower bound for the risk needs its own argument. That localized deviations are smaller is the subject of the unit on empirical processes.
+:problem p-int | Assessment: from thresholds to intervals | 3
+Replace the thresholds by the class $\mathcal I$ of the indicator functions $\mathbf 1\{a\le x\le b\}$ for all real $a,b$, including the empty interval. The points $x_1,\dots,x_n$ are distinct and fixed.
+
+(a) Show that $n\,\widehat{\mathfrak R}_n(\mathcal I)=\E\max_{0\le i\le j\le n}(S_j-S_i)$.
+
+(b) Someone replaces the maximum by $\max_jS_j-\min_iS_i$. Give a sign vector for which the two numbers differ, and say what went wrong.
+
+(c) Prove constants $0\lt c\lt C$ with $\tfrac c{\sqrt n}\le\widehat{\mathfrak R}_n(\mathcal I)\le\tfrac C{\sqrt n}$.
+
+(d) Compute the value for $n=2$ and compare with thresholds. Does the larger number of patterns, $\tfrac{n(n+1)}2+1$, change the order in $n$?
+:hint In sorted order an interval selects the points $i+1,\dots,j$. Which difference of prefix sums is that?
+:hint For the upper bound $\max_{i\le j}(S_j-S_i)\le\max_jS_j+\max_i(-S_i)$. For the lower bound find the thresholds inside the class.
+:sol
+(a) Sort the points. As in [[.ties]] the signs in sorted order are again independent fair signs. An interval selects a set of consecutive points $\{i+1,\dots,j\}$ with $0\le i\le j\le n$, where $i=j$ stands for the empty set, and every such set occurs. The sum of its signs is $S_j-S_i$. Take the supremum and then the mean.
+
+(b) Signs $(+,-,-)$: the prefix sums are $0,1,0,-1$. The unrestricted difference is $1-(-1)=2$, with the maximum at index 1 and the minimum at index 3. The minimum comes *after* the maximum, so no interval has this sum. With $i\le j$ the largest value is 1. The order of the two indices was forgotten.
+
+(c) *Upper bound.* $\max_{i\le j}(S_j-S_i)\le\max_jS_j+\max_i(-S_i)$. By symmetry both terms have the same mean, and by [[.exactmean]] it is at most $\sqrt n$. So $C=2$. *Lower bound.* With $i=0$ the class contains all prefixes. So the maximum is at least $\max_jS_j$, and by [[.main]] $c=\tfrac1{2\sqrt3}$.
+
+(d) For $n=2$ the sign vectors $++,+-,-+,--$ give the maxima $2,1,1,0$ with the mean 1, so the complexity is $\tfrac12$. For thresholds the maxima are $2,1,0,0$ and the value is $\tfrac38$. The number of patterns is now of order $n^2$, but the order of the complexity stays $1/\sqrt n$, with a larger constant. (For large $n$ the constant is $\sqrt{\pi/2}\approx1.253$ against $\sqrt{2/\pi}\approx0.798$. This uses a theorem of Lévy on Brownian motion and is not part of the assessment.)
+:wrong
+"The class has $\tfrac{n(n+1)}2+1$ patterns, so Massart gives $\widehat{\mathfrak R}_n(\mathcal I)\le\sqrt{2\log(n^2)/n}$ for $n\ge2$. The number of patterns has squared, so the logarithm has doubled, and therefore the true complexity is larger than for thresholds by the factor $\sqrt2$."
+
+The first sentence is a correct upper bound. The second compares two *upper bounds* and concludes something about the *quantities*. Two upper bounds do not order the numbers that they bound. The true ratio for $n=2$ is $\tfrac43$, and its limit is $\tfrac\pi2$.
+:rubric
+Ten points.
+
+- 2 points for (a): 1 for consecutive points as a difference of prefix sums, 1 for the invariance of the signs under sorting or a reference to it.
+- 2 points for (b): 1 for a correct example, 1 for naming the order $i\le j$.
+- 4 points for (c): 2 for the upper bound with a justified mean, 2 for the lower bound with thresholds as a subclass. Only 1 of 2 if the symmetry of $S$ and $-S$ is used without being mentioned.
+- 2 points for (d): 1 for the calculation, 1 for the statement that the order does not change.
+
+A bound with a logarithm in (c) gets at most 1 point: it does not prove the claim. Eight points or more: go on to the next unit. Between five and seven: read the proof of [[.main]] in the view Reconstruct and try [[.p-weights]]. Below five: return to [[.ties]] and [[.p-three]].

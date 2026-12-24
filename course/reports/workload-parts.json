@@ -111,13 +111,13 @@
 214
 ],
 "after": [
-65,
+66,
 61,
-73,
+74,
 87
 ],
-"ok": 48,
-"n": 49
+"ok": 51,
+"n": 53
 },
 {
 "part": "VIII. Mathematical statistics",
@@ -128,13 +128,13 @@
 222
 ],
 "after": [
-68,
+69,
 61,
-73,
+74,
 75
 ],
-"ok": 87,
-"n": 87
+"ok": 91,
+"n": 91
 },
 {
 "part": "IX. High-dimensional probability",
@@ -162,13 +162,13 @@
 200
 ],
 "after": [
-65,
+67,
 61,
 74,
-75
+82
 ],
-"ok": 51,
-"n": 51
+"ok": 80,
+"n": 85
 },
 {
 "part": "XI. Deep learning theory",
@@ -180,12 +180,12 @@
 ],
 "after": [
 70,
-60,
+61,
 74,
 75
 ],
-"ok": 49,
-"n": 49
+"ok": 53,
+"n": 53
 },
 {
 "part": "XII. Effective theory",
@@ -213,13 +213,13 @@
 202
 ],
 "after": [
-67,
+66,
 61,
 74,
-80
+120
 ],
-"ok": 90,
-"n": 91
+"ok": 112,
+"n": 124
 },
 {
 "part": "XIV. Research frontiers",
@@ -230,14 +230,14 @@
 10
 ],
 "after": [
-63,
-60,
-70,
-77
+69,
+58,
+75,
+81
 ],
-"ok": 37,
-"n": 39
+"ok": 46,
+"n": 55
 }
 ],
-"text": "714 of 722 sessions are in the range. The exceptions: <a class=\"ref\" href=\"#lsp\">Module 1</a>, session 6 (53 minutes), <a class=\"ref\" href=\"#m14\">Module 16</a>, session 4 (80 minutes), <a class=\"ref\" href=\"#mp-limits\">Module M4</a>, session 4 (87 minutes), <a class=\"ref\" href=\"#lieb\">Module 38</a>, session 6 (58 minutes), <a class=\"ref\" href=\"#et-ntk\">Module 60</a>, session 1 (76 minutes), <a class=\"ref\" href=\"#sp-erg\">Module 68</a>, session 8 (80 minutes), <a class=\"ref\" href=\"#fr-icl\">Module 79</a>, session 2 (59 minutes), <a class=\"ref\" href=\"#fr-other\">Module 88</a>, session 2 (77 minutes)."
+"text": "785 of 817 sessions are in the range. The exceptions: <a class=\"ref\" href=\"#lsp\">Module 1</a>, session 6 (53 minutes), <a class=\"ref\" href=\"#m14\">Module 16</a>, session 4 (80 minutes), <a class=\"ref\" href=\"#mp-limits\">Module M4</a>, session 4 (87 minutes), <a class=\"ref\" href=\"#g-weak\">Module G3</a>, session 1 (78 minutes), <a class=\"ref\" href=\"#lieb\">Module 38</a>, session 6 (58 minutes), <a class=\"ref\" href=\"#g-log\">Module G1</a>, session 3 (77 minutes), <a class=\"ref\" href=\"#g-emp\">Module G4</a>, session 3 (78 minutes), <a class=\"ref\" href=\"#g-func\">Module G6</a>, session 4 (57 minutes), <a class=\"ref\" href=\"#g-mini\">Module G7</a>, session 1 (82 minutes), <a class=\"ref\" href=\"#g-lasso\">Module G8</a>, session 1 (77 minutes), <a class=\"ref\" href=\"#et-ntk\">Module 60</a>, session 1 (76 minutes), <a class=\"ref\" href=\"#sp-erg\">Module 68</a>, session 8 (80 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 3 (57 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 4 (56 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 6 (57 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 9 (57 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 12 (57 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 13 (79 minutes), <a class=\"ref\" href=\"#g-cum\">Module G13</a>, session 15 (57 minutes), <a class=\"ref\" href=\"#g-exam\">Module G14</a>, session 1 (120 minutes), <a class=\"ref\" href=\"#g-exam\">Module G14</a>, session 2 (120 minutes), <a class=\"ref\" href=\"#g-exam\">Module G14</a>, session 3 (120 minutes), <a class=\"ref\" href=\"#g-exam\">Module G14</a>, session 4 (120 minutes), <a class=\"ref\" href=\"#fr-eval\">Module 81</a>, session 1 (81 minutes), <a class=\"ref\" href=\"#fr-bayes\">Module 89</a>, session 2 (78 minutes), <a class=\"ref\" href=\"#fr-sample\">Module 78</a>, session 1 (77 minutes), <a class=\"ref\" href=\"#fr-other\">Module 88</a>, session 1 (58 minutes), <a class=\"ref\" href=\"#fr-other\">Module 88</a>, session 3 (53 minutes), <a class=\"ref\" href=\"#g-sem\">Module G15</a>, session 2 (57 minutes), <a class=\"ref\" href=\"#g-sem\">Module G15</a>, session 4 (57 minutes), <a class=\"ref\" href=\"#g-sem\">Module G15</a>, session 5 (55 minutes), <a class=\"ref\" href=\"#g-sem\">Module G15</a>, session 11 (57 minutes)."
 }

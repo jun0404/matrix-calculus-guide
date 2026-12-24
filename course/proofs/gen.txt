@@ -1,0 +1,28 @@
+# gen
+:for gen-thm-symm | The same proof in steps
+Read the proof above first. Here every step stands alone, and the button "Reconstruct" hides the two decisive ones.
+%step Replace the expectation by a second sample
+%use h1 h2
+Let $z_1',\dots,z_n'$ be an independent copy of the sample. For every fixed $h$, $\E h(z)=\E'\,\tfrac1n\sum_ih(z_i')$, where $\E'$ averages only over the copy.
+%why The left side compares a sample mean with an expectation. These are two different kinds of objects. The copy turns the comparison into one between two sample means, and only for such a difference can one exchange the two sides.
+%step Move the supremum inside
+%gap Bound $\sup_h\big(\E'\tfrac1n\sum_ih(z_i')-\tfrac1n\sum_ih(z_i)\big)$ by an expression in which the supremum stands inside $\E'$. In which direction does the inequality go? | For every $h$, $\E'F_h\le\E'\sup_gF_g$. | "The supremum of an expectation equals the expectation of the supremum." This is false. For one fair sign $\epsilon$ and the two functions $\pm\epsilon$, the left side is 0 and the right side is 1. Only the inequality holds, and here it points in the useful direction.
+%use h1 h3
+For every $h$ the term inside is $\E'\big[\tfrac1n\sum_i(h(z_i')-h(z_i))\big]\le\E'\sup_{g}\tfrac1n\sum_i(g(z_i')-g(z_i))$. The right side does not depend on $h$. Take the supremum over $h$ and then the mean over the sample:
+$$\E\sup_h\Big(\E h(z)-\frac1n\sum_ih(z_i)\Big)\le\E\sup_h\frac1n\sum_i\big(h(z_i')-h(z_i)\big).$$
+%end
+%step Insert signs
+%gap Show that the last expression does not change when the $i$th difference is multiplied by an independent fair sign $\epsilon_i$. Which symmetry of the joint law is used? | For one fixed sign vector, exchange $z_i$ and $z_i'$ for all $i$ with $\epsilon_i=-1$. | "Each difference $h(z_i')-h(z_i)$ is symmetric, so we can change its sign." Symmetry of each single difference for each single $h$ is not enough. The supremum couples all $h$ and all $i$. One needs that the *whole family* of differences keeps its joint law, and this follows from exchanging the pairs.
+%use h2
+Fix a sign vector $\epsilon$. The pairs $(z_i,z_i')$ are independent, and each pair has the same law as $(z_i',z_i)$. Exchange the two entries of the pairs with $\epsilon_i=-1$. The joint law of all $2n$ points stays the same, and the $i$th difference is multiplied by $\epsilon_i$ for all $h$ at once. So
+$$\E\sup_h\frac1n\sum_i\big(h(z_i')-h(z_i)\big)=\E\sup_h\frac1n\sum_i\epsilon_i\big(h(z_i')-h(z_i)\big)$$
+for every fixed $\epsilon$, and therefore also for the mean over $\epsilon$.
+%end
+%step Separate the two samples
+%use h1
+The supremum of a sum is at most the sum of the suprema. Since $-\epsilon$ has the same law as $\epsilon$, both parts are equal to $\mathfrak R_n(\mathcal H)$, and the sum is $2\mathfrak R_n(\mathcal H)$.
+%why This is the only place where the factor 2 arises. For a class of centered functions the same steps, read backwards, show that $\mathfrak R_n(\mathcal H)$ is at most the sum of the two expected one-sided deviations. So at least one of the two directions has the order of the complexity, and symmetrization loses only a constant.
+:hyps
+h1 | setting | The values $h(z)$ are integrable, and the supremum is measurable. For an uncountable class one assumes a countable subclass that gives the same supremum, as for thresholds with rational levels, or one works with outer expectations. See the section on measurability in the unit on empirical processes.
+h2 | needed | Independence. If $z_1=\dots=z_n$ is one single draw, then $\tfrac1n\sum_ih(z_i)=h(z_1)$, and for thresholds and a continuous law the left side is $\E\sup_a(F(a)-\mathbf 1\{z_1\le a\})=\E F(z_1)=\tfrac12$ for every $n$. But $\mathfrak R_n(\mathcal H)\le n^{-1/2}$ by [[g-log-main]], whatever the sample is.
+h3 | weaker | No condition on the size of the functions is used. Boundedness enters only in the next theorem, through the inequality of McDiarmid.

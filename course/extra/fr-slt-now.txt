@@ -1,0 +1,12 @@
+# fr-slt 86
+=== after:fr-slt-set6
+:prove
+The learning coefficient of a degenerate minimum can be read off an integral.
+
+**Task.** Let $K(w)=w^{2k}$ on $[-1,1]$ with the uniform prior, $k\ge1$. (a) Compute the volume $V(\eps)$ and the learning coefficient. (b) Prove that $\int_{-1}^1e^{-nK(w)}dw$ is of order $n^{-1/(2k)}$ and find the constant in the limit. (c) Compare the penalties $\lambda\log n$ in the free energy for $k=1$ and $k=2$. Which model would a Bayesian comparison prefer if both fit equally well?
+:sol
+(a) $V(\eps)=\tfrac12\cdot2\eps^{1/(2k)}$, so the learning coefficient is $\tfrac1{2k}$.
+
+(b) Substitute $w=n^{-1/(2k)}u$: $n^{-1/(2k)}\int_{-n^{1/(2k)}}^{n^{1/(2k)}}e^{-u^{2k}}du$, and the integral tends to $\int e^{-u^{2k}}du=\tfrac1k\Gamma\big(\tfrac1{2k}\big)$.
+
+(c) $\tfrac12\log n$ and $\tfrac14\log n$. It would prefer the flatter one, $k=2$, since more prior mass lies close to the minimum.

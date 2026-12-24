@@ -1,0 +1,195 @@
+# g-rev G11
+label: Module G11
+title: Denoising, Time Reversal and Changes of Measure, with Every Assumption in Place
+short: Time reversal and change of measure
+src: New graduate module. It continues Modules M7, M8, 66, 67 and 77.
+Two samplers can have the same law at every time and still be different processes. To compare them one needs three tools: the score as a conditional expectation, the generator of a process that runs backward, and a change of measure on paths. Each tool has a hidden condition, about regularity, about the filtration, or about the integrability of an exponential. This unit makes the conditions visible.
+:unit
+question: How can two samplers have identical marginals and different path laws, and when may one change the measure on the paths?
+target: The generator of the reversed process ([[.back]]) and an exact criterion for Girsanov's density to have mean 1 ([[.crit]]).
+needs: Conditional expectation ([[mp-cond-ce]]), Itô's formula ([[sp-ito-formula|Module 66]]), stopping times ([[sp-proc-stop]]), Girsanov ([[sp-anal-gir]]), Fatou ([[mp-limits-fatou]]).
+later: [[fr-diff-compare]] and the optimal transport bounds of the next unit.
+counter: The inverse of a three-dimensional Bessel process: a positive local martingale whose mean decreases ([[.bessel]]).
+use: Checking the Girsanov step in a convergence proof for a diffusion model.
+ready: You can localize an exponential and say what remains when the stopping time is removed ([[.p-assess]]).
+next: [[.p-tweedie]]
+:goal
+- Derive denoising score matching from one projection.
+- Derive the forward equation, the velocity of the probability flow and the reversed generator with test functions.
+- Prove when an exponential local martingale is a martingale.
+- Name filtration, measure and direction of time in every step.
+:gloss
+$q_t$ | density on $\R^d$ | none | [[.score]] | law of $X_t=\alpha_tX_0+s_tZ$
+$L_t$ | differential operator | none | [[.forward]] | $L_tf=\ip b{\nabla f}+\tfrac{\sigma^2}2\Delta f$, generator
+$\tilde L_t$ | differential operator | none | [[.back]] | generator of the process that runs backward
+$\mathcal E(\theta)_t$ | positive process | starts at 1 | [[.exp]] | $\exp\big(\int_0^t\theta\,dB-\tfrac12\int_0^t\norm\theta^2ds\big)$
+$\tau_n$ | stopping time | none | [[.exp]] | first time at which $\int_0^t\norm\theta^2ds$ reaches $n$
+=== denoise | The score is a projection
+:thm score | Score, denoiser and the regression that finds them
+Let $X_t=\alpha X_0+sZ$ with $\alpha\in\R$, $s\gt0$, $Z\sim N(0,I_d)$ independent of $X_0$, and ‹h1|$\E\norm{X_0}^2\lt\infty$›. Then $X_t$ has a smooth positive density $q_t$ with
+$$\nabla\log q_t(x)=-\frac1s\E[Z\mid X_t=x]=\frac{\alpha\E[X_0\mid X_t=x]-x}{s^2} .$$
+For every measurable $g$ with $\E\norm{g(X_t)}^2\lt\infty$
+$$\E\Big\lVert g(X_t)+\frac Zs\Big\rVert^2=\E\norm{g(X_t)-\nabla\log q_t(X_t)}^2+C,\qquad C=\frac1{s^2}\E\big\lVert Z-\E[Z\mid X_t]\big\rVert^2 .$$
+:proof
+%step The density and its gradient
+$q_t(x)=\E\,\phi_s(x-\alpha X_0)$ with the density $\phi_s$ of $N(0,s^2I)$. The function $\phi_s$ and its derivatives are bounded, so one may differentiate under the mean: $\nabla q_t(x)=-\E\tfrac{x-\alpha X_0}{s^2}\phi_s(x-\alpha X_0)$.
+%step Recognize a conditional mean
+Bayes' rule says that given $X_t=x$ the law of $X_0$ has the density $\tfrac{\phi_s(x-\alpha x_0)}{q_t(x)}$ with respect to the law of $X_0$. So $\tfrac{\nabla q_t(x)}{q_t(x)}=-\E\big[\tfrac{x-\alpha X_0}{s^2}\mid X_t=x\big]$, and $x-\alpha X_0=sZ$ on $X_t=x$.
+%step The regression
+%gap The target $-Z/s$ is not the score. Why does the regression on it nevertheless find the score? | Split $-\tfrac Zs$ in its conditional mean given $X_t$ and the rest. | "The network learns to predict the noise $Z$." It cannot: $Z$ is not a function of $X_t$. It learns the conditional mean of $Z$. The remaining error $C$ is positive and cannot be trained away, and a loss that does not go to 0 is no sign of a bad model.
+%use h1
+$g(X_t)+\tfrac Zs=\big(g(X_t)-\nabla\log q_t(X_t)\big)+\tfrac1s\big(Z-\E[Z\mid X_t]\big)$. The first bracket is a function of $X_t$. The second is orthogonal to all square-integrable functions of $X_t$ ([[mp-cond-rules]]).
+%end
+:hyps
+h1 | weaker | The formula for the score needs no moment of $X_0$, because $\norm{x-\alpha x_0}\phi_s(x-\alpha x_0)$ is bounded. The moment is used only to have finite means in terms of $X_0$.
+:check Two noise levels $s=0.01$ and $s=1$ are trained with the loss $\E\norm{g(X_t)+Z/s}^2$. Why does the small level dominate the sum, and what does the constant $C$ have to do with it?
+:answer The target has the size $\sqrt d/s$. For smooth data and small $s$ the noise cannot be predicted from $X_t$, so $C\approx d/s^2$ is very large and carries the statistical fluctuations of the loss. This is why one multiplies the loss by $s^2$.
+:memo
+- **Score.** $\nabla\log q_t(x)=-\tfrac1s\E[Z\mid X_t=x]$.
+- **Regression.** Loss = distance to the score + constant. The constant is the conditional variance of the noise.
+- **Reason.** $\E[\,\cdot\mid X_t]$ is a projection.
+=== generators | Forward equation, probability flow, reversed generator
+**Setting.** $dX_t=b(X_t,t)\,dt+\sigma\,dB_t$ on $[0,T]$ with constant $\sigma\gt0$. We assume in this section that $b$ is continuously differentiable with bounded first derivatives in $x$, and that $X_t$ has a positive density $p(x,t)$ that is continuously differentiable in $t$ and twice in $x$. Test functions $f,g$ are smooth with compact support.
+:prop forward | The forward equation
+Let $L_tf=\ip b{\nabla f}+\tfrac{\sigma^2}2\Delta f$. Then $\tfrac d{dt}\E f(X_t)=\E L_tf(X_t)$, and
+$$\partial_tp=-\nabla\cdot(bp)+\tfrac{\sigma^2}2\Delta p=-\nabla\cdot(vp),\qquad v=b-\tfrac{\sigma^2}2\nabla\log p .$$
+:proof
+%step Itô's formula in the mean
+$f(X_t)-f(X_0)-\int_0^tL_uf(X_u)du=\int_0^t\sigma\ip{\nabla f}{dB}$. The integrand is bounded, so the right side has mean 0. The function $t\mapsto\E L_tf(X_t)$ is continuous, which gives the derivative.
+%step Move the derivatives to the density
+$\int f\,\partial_tp=\int(L_tf)p=\int f\big[-\nabla\cdot(bp)+\tfrac{\sigma^2}2\Delta p\big]$ by parts. There are no boundary terms because $f$ has compact support. This holds for all $f$, and both sides are continuous.
+%step Read the second derivative as a transport
+$\Delta p=\nabla\cdot(p\nabla\log p)$.
+:text
+**The probability flow.** The equation $\partial_tp=-\nabla\cdot(vp)$ contains no second derivatives. It is the equation for the density of particles that move with the velocity $v$ without noise. If $v$ is continuously differentiable with bounded derivatives in $x$ on $[0,T]$, the flow of $\dot x=v(x,t)$ is well defined, its density solves the same equation with the same start, and the solution of this transport equation is unique (method of characteristics). So the deterministic flow and the diffusion have the same law at every time. Without a regularity assumption on $v$ the statement needs another proof, and near $t=0$ the velocity can be unbounded if the data have no smooth density.
+:prop back | The generator backward in time
+For test functions $f,g$ and $0\lt t\le T$,
+$$\lim_{h\downarrow0}\frac1h\,\E\big[(f(X_{t-h})-f(X_t))\,g(X_t)\big]=\E\big[\tilde L_tf(X_t)\,g(X_t)\big],\qquad\tilde L_tf=\ip{-b+\sigma^2\nabla\log p}{\nabla f}+\tfrac{\sigma^2}2\Delta f .$$
+:proof
+%step One forward step for $g$
+$\E[g(X_t)\mid X_{t-h}=x]=g(x)+h\,L_tg(x)+o(h)$, with an error that is uniform on the support of $f$, by Itô's formula. So
+$$\E f(X_{t-h})g(X_t)=\int f\,(g+hL_tg)\,p(\cdot,t-h)+o(h) .$$
+%step Replace the density at $t-h$
+$p(\cdot,t-h)=p(\cdot,t)-h\,\partial_tp+o(h)$, uniformly on the compact support of $f$. By [[.forward]] $\int fg\,\partial_tp=\int L_t(fg)\,p$. So the limit on the left side of the claim is $\int\big[f\,L_tg-L_t(fg)\big]p$.
+%step The product rule
+%gap Show that this integral equals $\int g\,\tilde L_tf\,p$. | $L(fg)=fLg+gLf+\sigma^2\ip{\nabla f}{\nabla g}$, then integrate by parts. | "Reversing time changes the sign of the drift, so $\tilde L=-\ip b\nabla+\tfrac{\sigma^2}2\Delta$." The sign of the noise term cannot change, because a process with a negative second-order part does not exist. The reflection of the noise produces the additional drift $\sigma^2\nabla\log p$. Without it the backward process would spread out and not return to the start law.
+$fLg-L(fg)=-gLf-\sigma^2\ip{\nabla f}{\nabla g}$. By parts, $\int\sigma^2\ip{\nabla g}{\nabla f}p=-\int g\,\sigma^2\big(\Delta f+\ip{\nabla f}{\nabla\log p}\big)p$. So the integral is $\int g\big[-\ip b{\nabla f}-\tfrac{\sigma^2}2\Delta f+\sigma^2\Delta f+\sigma^2\ip{\nabla\log p}{\nabla f}\big]p$.
+%end
+:text
+**From the generator to the process.** The proposition says: given the *present* $X_t$, one step into the past looks like a step of a diffusion with drift $-b+\sigma^2\nabla\log p$. The reversed process $Y_s=X_{T-s}$ is again a Markov process, since the Markov property is symmetric in past and future. With uniqueness of the equation it is the solution of
+$$dY_s=\big[-b+\sigma^2\nabla\log p\big](Y_s,T-s)\,ds+\sigma\,d\tilde B_s ,$$
+which is the statement and the proof of [[sp-anal-rev]].
+
+**The noise $\tilde B$ is not $B$ run backward.** $\tilde B$ is a Brownian motion with respect to the filtration $\tilde{\mathcal F}_s=\sigma(Y_u:u\le s)$, the information of the *future* of $X$. The increments $B_{T-s}-B_{T}$ are not independent of $Y_0=X_T$. Whoever writes "reverse the noise" uses the wrong filtration.
+
+**If the noise depends on the position.** For $dX=b\,dt+\sigma(X,t)\,dB$ with $A=\sigma\sigma^T$ the same calculation gives $-b+\tfrac1p\nabla\cdot(Ap)$, where $(\nabla\cdot(Ap))_i=\sum_j\partial_j(A_{ij}p)$. This contains the additional term $\nabla\cdot A$. See [[sp-anal-staterev]]. For constant $\sigma$ it is 0.
+:check The forward process is $dX=-X\,dt+\sqrt2\,dB$, stationary with $p=N(0,1)$. Compute $\tilde L$ and compare with $L$. What does it say about the process?
+:answer $-b+\sigma^2\nabla\log p=x-2x=-x=b$. So $\tilde L=L$: the stationary process looks the same in both directions of time. This is reversibility. The probability flow has $v=-x-\nabla\log p=0$: it does not move. All three descriptions have the law $N(0,1)$ at every time.
+:memo
+- **Forward.** $\partial_tp=-\nabla\cdot(bp)+\tfrac{\sigma^2}2\Delta p$.
+- **Probability flow.** $v=b-\tfrac{\sigma^2}2\nabla\log p$. Same marginals, no noise.
+- **Backward.** Drift $-b+\sigma^2\nabla\log p$, same noise strength, other filtration.
+=== measure | A change of measure that is really one
+:def exp | Exponential local martingale
+Let $B$ be a $d$-dimensional Brownian motion for the filtration $(\mathcal F_t)$ on $(\Omega,\mathcal F,\Prob)$, and let $\theta$ be a progressively measurable process with $\int_0^T\norm{\theta_s}^2ds\lt\infty$ almost surely. Put
+$$Z_t=\mathcal E(\theta)_t=\exp\Big(\int_0^t\theta_s\cdot dB_s-\tfrac12\int_0^t\norm{\theta_s}^2ds\Big),\qquad\tau_n=\inf\Big\{t:\int_0^t\norm{\theta_s}^2ds\ge n\Big\} .$$
+By Itô's formula $dZ=Z\theta\cdot dB$. So $Z$ is a local martingale, and as a positive one it is a supermartingale: $\E Z_t\le1$.
+:thm crit | When the exponential has mean 1
+(i) For each $n$ the stopped process $Z_{t\wedge\tau_n}$ is a martingale on $[0,T]$ with $\E Z_{T\wedge\tau_n}^2\le e^n$. So $dQ_n=Z_{T\wedge\tau_n}d\Prob$ is a probability measure. (ii)
+$$\E Z_T=1-\lim_{n\to\infty}Q_n(\tau_n\lt T) .$$
+In particular $Z$ is a martingale on $[0,T]$ if and only if ‹h1|$Q_n(\tau_n\lt T)\to0$›.
+:proof
+%step The stopped exponential is square integrable
+%gap Bound $\E Z_{t\wedge\tau_n}^2$. Write the square as another exponential times a bounded factor. | $\mathcal E(\theta)^2=\mathcal E(2\theta)\,e^{\int\norm\theta^2}$. | "$\int\norm\theta^2\le n$ up to $\tau_n$, so $Z\le e^{\int\theta dB}$ is bounded." The stochastic integral is not bounded, only its quadratic variation is. The bound holds in mean square and not pointwise.
+Up to $\tau_n$, $Z^2=\exp(2\int\theta dB-2\int\norm\theta^2)\cdot\exp(\int\norm\theta^2)\le\mathcal E(2\theta)\,e^n$. The process $\mathcal E(2\theta)$ is a positive local martingale, so its mean at any time is at most 1 (Fatou's lemma along a localizing sequence).
+%end
+%step So it is a martingale
+A local martingale that is bounded in $L^2$ on $[0,T]$ is a martingale: along a localizing sequence $\sigma_k$ the variables $Z_{t\wedge\tau_n\wedge\sigma_k}$ converge almost surely and are uniformly integrable. Hence the martingale property passes to the limit and $\E Z_{T\wedge\tau_n}=1$.
+%step Remove the stopping time
+%use h1
+$1=\E Z_{T\wedge\tau_n}=\E Z_T\mathbf 1\{\tau_n\ge T\}+\E Z_{\tau_n}\mathbf 1\{\tau_n\lt T\}=\E Z_T\mathbf 1\{\tau_n\ge T\}+Q_n(\tau_n\lt T)$. The events $\{\tau_n\ge T\}$ increase to an event of probability 1, because $\int_0^T\norm\theta^2\lt\infty$ almost surely. By monotone convergence the first term tends to $\E Z_T$.
+%why No mass can be lost under $\Prob$. What can happen is that under the new measures the process needs an infinite amount of drift before the time $T$. Then the measures $Q_n$ have no limit that is absolutely continuous on $[0,T]$.
+%step Martingale if and only if the mean is 1
+A supermartingale with $\E Z_T=\E Z_0$ is a martingale.
+:hyps
+h1 | weaker | The condition can be checked in the *new* dynamics: under $Q_n$, $B_t-\int_0^{t\wedge\tau_n}\theta ds$ is a Brownian motion. So one asks whether the process with the new drift satisfies $\int_0^T\norm\theta^2\lt\infty$. Novikov's condition $\E\exp(\tfrac12\int_0^T\norm\theta^2)\lt\infty$ is sufficient and often much too strong.
+:ex bessel | A positive local martingale whose mean decreases
+Let $R$ solve $dR=\tfrac1Rdt+dB$, $R_0=1$ (the norm of a three-dimensional Brownian motion that starts at distance 1). By Itô's formula $d(1/R)=-\tfrac1{R^2}dB$, so $Z=\tfrac1R=\mathcal E(\theta)$ with $\theta=-\tfrac1R$. Under $Q_n$ the drift becomes $\tfrac1R+\theta=0$: $R$ is a one-dimensional Brownian motion that starts at 1, up to $\tau_n$. A Brownian motion hits 0, and just before that $\int R^{-2}ds$ explodes. So $\lim Q_n(\tau_n\lt T)$ is the probability that a Brownian motion from 1 hits 0 before $T$, and
+$$\E\frac1{R_T}=P\big(\text{no visit of }0\text{ before }T\big)=2\Phi\Big(\frac1{\sqrt T}\Big)-1 .$$
+For $T=1$ this is $0.683$. The process is positive, has no drift term, and still loses more than 30 percent of its mean.
+:prop klpath | Path divergence with the direction
+Let $\Prob$ be the law under which $dX=b\,dt+\sigma dB$, and let $\theta=\sigma^{-1}(\tilde b-b)(X,t)$ satisfy the condition of [[.crit]]. Under $dQ=Z_Td\Prob$, $X$ has the drift $\tilde b$, and
+$$\KL(Q\|\Prob)=\tfrac12\,\E_Q\int_0^T\norm{\theta_s}^2ds .$$
+:proof
+$\log Z_T=\int\theta\cdot dB-\tfrac12\int\norm\theta^2=\int\theta\cdot d\tilde B+\tfrac12\int\norm\theta^2$ with the $Q$-Brownian motion $\tilde B=B-\int\theta ds$. If $\E_Q\int\norm\theta^2\lt\infty$, the stochastic integral has $Q$-mean 0. If it is infinite, stop at $\tau_n$: the divergence on $\mathcal F_{\tau_n}$ is $\tfrac12\E_Q\int_0^{T\wedge\tau_n}\norm\theta^2$, it is at most $\KL(Q\|\Prob)$ by data processing, and it tends to $\infty$.
+:text
+**A checklist for every change of measure.** (1) Under which measure is the driving process a Brownian motion? (2) For which filtration? For a reversed process it is the filtration of the reversed path. (3) Which law is the first one in the divergence, that is, under which law is the mean of $\int\norm\theta^2$ taken? (4) Which condition gives mean 1: Novikov, or localization with an argument in the new dynamics? (5) Is the drift difference finite up to the last time? For reversed diffusions of data without a density it explodes at the end.
+:check In a proof for diffusion models the measure is changed from the algorithm (learned score) to the true reversed process. The assumption is a bound for the mean square score error under the true law. Which part of [[.crit]] has to be checked, and under which law?
+:answer $Q_n(\tau_n\lt T)\to0$, where under $Q_n$ the process has the drift of the *true* reversed process up to $\tau_n$. So one has to show that for the true process the integral of the squared drift difference is finite, and this follows from the assumption by Markov's inequality.
+:memo
+- **Localize.** Stop when $\int\norm\theta^2=n$. Then $\E Z^2\le e^n$ and the mean is 1.
+- **Exact criterion.** $\E Z_T=1-\lim Q_n(\tau_n\lt T)$. Check it in the new dynamics.
+- **Counterexample.** $1/R$ for the Bessel process, mean $2\Phi(1/\sqrt T)-1$.
+- **Divergence.** $\KL(Q\|P)=\tfrac12\E_Q\int\norm\theta^2$, the mean under the first law.
+=== practice | Problems and assessment
+:practice
+:problem p-tweedie | Two points | 1
+$X_0=\pm1$ with probability $\tfrac12$, $X_t=\alpha X_0+sZ$. (a) Compute $\E[X_0\mid X_t=x]$. (b) Compute the score. (c) Find the largest slope of the score and its behavior for $s\to0$.
+:sol
+(a) $\tanh\big(\tfrac{\alpha x}{s^2}\big)$.
+
+(b) $\tfrac{\alpha\tanh(\alpha x/s^2)-x}{s^2}$.
+
+(c) The derivative is $\tfrac1{s^2}\big(\tfrac{\alpha^2}{s^2}\operatorname{sech}^2-1\big)$, largest at 0 with $\tfrac{\alpha^2-s^2}{s^4}$. For $s\to0$ the Lipschitz constant grows like $s^{-4}$.
+:problem p-family | A family between the two samplers | 2
+Let the reversed drift and noise be changed to $dY=\big[-b+\tfrac{1+\kappa}2\sigma^2\nabla\log p\big]ds+\sqrt\kappa\,\sigma\,d\tilde B$ with $\kappa\ge0$. (a) Show with the forward equation that the marginals do not depend on $\kappa$. (b) Which values give the two samplers of Module 77? (c) Compute the quadratic variation on $[0,T]$. (d) Which of the statements "same marginals", "same joint law of two times", "same path law" hold for two values of $\kappa$?
+:hint In (a) replace $\Delta p$ by $\nabla\cdot(p\nabla\log p)$.
+:sol
+(a) With $\rho(y,s)=p(y,T-s)$ the equation for the density of $Y$ is $\partial_s\rho=-\nabla\cdot\big(\rho[-b+\tfrac{1+\kappa}2\sigma^2\nabla\log\rho]\big)+\tfrac{\kappa\sigma^2}2\nabla\cdot(\rho\nabla\log\rho)=\nabla\cdot(\rho b)-\tfrac{\sigma^2}2\Delta\rho$, which is $-\partial_tp$ at $T-s$, for every $\kappa$.
+
+(b) $\kappa=1$ the random and $\kappa=0$ the deterministic one.
+
+(c) $\kappa\sigma^2T$ per coordinate.
+
+(d) Only the first.
+:problem p-novikov | A bounded drift is harmless | 1
+Let $\norm{\theta_t}\le C$. (a) Show with [[.crit]] that $\E Z_T=1$. (b) Show $\E Z_T^2\le e^{C^2T}$. (c) Give the density of the law of $B_t+\mu t$ on $[0,T]$ with respect to that of $B$, and the divergence in both directions.
+:sol
+(a) For $n\gt C^2T$ the time $\tau_n$ is never reached before $T$.
+
+(b) As in the proof, $Z_T^2\le\mathcal E(2\theta)_Te^{C^2T}$.
+
+(c) $\exp(\mu\cdot B_T-\tfrac12\norm\mu^2T)$. Both divergences are $\tfrac12\norm\mu^2T$, because $\theta$ is constant.
+:problem p-ou | From Brownian motion to an attracting drift | 2
+Under $\Prob$, $X=B$ is a Brownian motion from 0, and $\theta_t=-\lambda B_t$ with $\lambda\gt0$. (a) Show that $\E Z_T=1$ for every $T$ with [[.crit]]. (b) For which $T$ does Novikov's condition hold? Use $\E\exp\big(\tfrac{\lambda^2}2\int_0^TB^2\big)=(\cos\lambda T)^{-1/2}$ for $\lambda T\lt\tfrac\pi2$. (c) What do (a) and (b) say together?
+:sol
+(a) Under $Q_n$ the process satisfies $dX=-\lambda X\,dt+d\tilde B$ up to $\tau_n$. The Ornstein-Uhlenbeck process has continuous paths on $[0,T]$, so $\int_0^T\lambda^2X^2\lt\infty$ almost surely and $Q_n(\tau_n\lt T)\to0$.
+
+(b) For $T\lt\tfrac\pi{2\lambda}$. For larger $T$ the mean is infinite.
+
+(c) Novikov's condition is not necessary. (It can be applied on short time intervals one after the other.) The exact criterion looks at the process after the change.
+:problem p-dsm | A weighted loss | 2
+A network is trained with $\sum_tw_t\E\norm{g(X_t,t)+Z/s_t}^2$. (a) Show that for unlimited capacity the minimizer does not depend on the weights $w_t\gt0$. (b) Why do the weights matter in practice? (c) In [[fr-diff-t2]] the errors enter as $\int\E\norm{g-\nabla\log q_t}^2dt$. Which weights correspond to this bound in the noise-prediction form $\E\norm{\epsilon(X_t,t)-Z}^2$, where $g=-\epsilon/s_t$?
+:sol
+(a) For each $t$ the loss is minimized separately by the score.
+
+(b) With limited capacity, finite data and shared parameters the errors at different times compete. The weights decide the compromise.
+
+(c) $\norm{g+Z/s_t}^2=s_t^{-2}\norm{\epsilon-Z}^2$. So the weight $s_t^{-2}$ on the noise-prediction loss, which emphasizes small noise.
+:problem p-assess | Assessment: repair a convergence proof | 3
+A draft proves: "Let $\hat Y$ be the sampler with drift $y+2\hat g(y,t)$ and noise $\sqrt2\,dB$, let $Y$ be the true reversed process with drift $y+2g(y,t)$, both started from $q_T$, with $\E\int_0^T\norm{\hat g-g}^2(Y_s,s)ds\le\eps^2$. (1) Reverse the Brownian motion of the forward process to obtain the noise of $Y$. (2) By Girsanov $\tfrac{d\text{Law}(Y)}{d\text{Law}(\hat Y)}=\mathcal E(\theta)_T$ with $\theta=\sqrt2(g-\hat g)$. (3) Since $\hat g$ is a neural network with bounded weights, Novikov's condition holds. (4) So $\KL(\text{Law}(\hat Y)\|\text{Law}(Y))=\tfrac12\E\int\norm\theta^2\le\eps^2$, and by Pinsker the outputs differ by at most $\eps/\sqrt2$ in total variation." (a) Correct step (1). (b) Is $\theta$ in (2) correct? Under which law is the driving noise a Brownian motion? (c) Why is (3) not a proof? Replace it by the argument of [[.crit]] and state the assumption on $Y$ that you use. (d) Correct the direction in (4) and check the constant. (e) The data are supported on a finite set. Which quantity is infinite, and how is the theorem usually changed?
+:hint In (d) the assumption is a mean under the law of $Y$.
+:sol
+(a) $Y$ is driven by a Brownian motion for the filtration of the reversed path. It exists by the time reversal theorem. It is not the forward Brownian motion run backward.
+
+(b) The difference of the drifts is $2(g-\hat g)$, divided by the noise $\sqrt2$ this is $\sqrt2(g-\hat g)$. Correct, with $B$ a Brownian motion under the law of $\hat Y$ and $\theta$ evaluated along the path.
+
+(c) The path of $\hat Y$ is unbounded, and a network with bounded weights grows linearly. $\theta$ also contains the true score. The mean of $\exp(\tfrac12\int\norm\theta^2)$ can be infinite. Instead: under $Q_n$ the process has the law of $Y$ up to $\tau_n$ (uniqueness of the equation for $Y$, for example with a Lipschitz drift). So $Q_n(\tau_n\lt T)=P\big(\int_0^T2\norm{g-\hat g}^2(Y_s,s)ds\ge n\big)\le\tfrac{2\eps^2}n\to0$, and $\E Z_T=1$.
+
+(d) $\KL(\text{Law}(Y)\|\text{Law}(\hat Y))=\tfrac12\E_Y\int\norm\theta^2=\E_Y\int\norm{g-\hat g}^2\le\eps^2$. The direction must be from the true process, since the assumption is about its law. Pinsker: $\sqrt{\eps^2/2}=\eps/\sqrt2$. The constant is right, and total variation is symmetric.
+
+(e) $g$ behaves like $\tfrac{x_0-y}{2(T-s)}$ near the end, so its Lipschitz constant explodes, and any error of $\hat g$ is integrated up to a singular time. Moreover the output of the sampler has a density if it is stopped with noise, and total variation to a discrete target is 1. One stops at $T-\delta$ and compares with $q_\delta$, and controls $q_\delta$ against $q_0$ in $W_2$.
+:rubric
+**10 points.** (a) 1. (b) 2: size of $\theta$ (1), measure (1). (c) 3: why Novikov is not shown (1), localized argument (1), uniqueness for $Y$ named (1). (d) 2: direction (1), constant (1). (e) 2: singularity (1), early stopping with a second distance (1).
+:wrong
+For (c): "Replace $\theta$ by $\theta\mathbf 1\{\norm\theta\le n\}$. Then Novikov holds, and $n\to\infty$ gives the result." Cutting off the integrand changes the drift: the new process has neither the law of $Y$ nor that of $\hat Y$. Stopping keeps the law of $Y$ up to the stopping time, and this is what makes the limit computable.

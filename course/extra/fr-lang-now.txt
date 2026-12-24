@@ -1,0 +1,10 @@
+# fr-lang 80
+=== after:fr-lang-set5
+:prove
+Identification can fail for infinite collections. For finite ones it cannot.
+
+**Task.** Let $L_1,\dots,L_N$ be different languages (subsets of a countable set), and let an unknown one, $K$, be enumerated string by string. Prove that the following learner is correct from some finite time on: among the languages that contain all strings seen so far, output one that does not properly contain another such language. Where does the proof fail for an infinite collection?
+:sol
+Every $L_i$ that does not contain $K$ misses a string of $K$. This string appears at some finite time $t_i$. After $\max t_i$ all remaining languages contain $K$, and $K$ itself remains. A remaining language $L\ne K$ properly contains the remaining language $K$, so it is not output. The output is $K$.
+
+For infinitely many languages the maximum of the $t_i$ need not be finite. In the proof of [[fr-lang-o-gold]] exactly this is used.

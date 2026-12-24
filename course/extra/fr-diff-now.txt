@@ -1,0 +1,13 @@
+# fr-diff 77
+=== after:fr-diff-set5
+:prove
+The standard normal start is not the only possible one.
+
+**Task.** Let the data have the mean $m$ and the covariance $\Sigma\succ0$, and let $g_T$ be the law of the forward process at time $T$ when it is started from $N(m,\Sigma)$. Prove
+$$\KL(q_T\|g_T)\le\frac{W_2\big(q_0,N(m,\Sigma)\big)^2}{2(e^{2T}-1)} .$$
+Compare with the start from $N(0,I)$ for data that are nearly Gaussian. Can $g_T$ be sampled?
+:hint Repeat the proof of [[g-ot-smooth]] with another second law.
+:sol
+$q_T$ and $g_T$ are mixtures of $N(e^{-T}x,s^2I)$ and $N(e^{-T}v,s^2I)$ with $s^2=1-e^{-2T}$, over an optimal coupling of $q_0$ and $N(m,\Sigma)$. By convexity the divergence is at most $\tfrac{e^{-2T}W_2^2}{2s^2}$, which is the claim.
+
+$g_T=N\big(e^{-T}m,\ e^{-2T}\Sigma+s^2I\big)$ is Gaussian and easy to sample. For Gaussian data the start error is 0 for every $T$. In general the distance of the data from a Gaussian with the same two moments replaces the distance from $N(0,I)$.

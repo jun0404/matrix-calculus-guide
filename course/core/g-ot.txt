@@ -1,0 +1,213 @@
+# g-ot G12
+label: Module G12
+title: Optimal Transport: Couplings, Gaussian Formulas and Convergence by Transport
+short: Optimal transport for samplers
+src: New graduate module. It continues Modules G3, 68, 71 and G11.
+A generated image that is almost equal to a real one counts as completely wrong for total variation and as almost right for the Wasserstein distance. A theorem about a sampler is only as good as the distance in which it is stated. This unit proves the formulas that make $W_2$ computable, compares it with KL and total variation on a target without a density, and uses a coupling to prove a convergence rate that needs no density at the start.
+:unit
+question: Which distance should a sampling theorem use, and what does stopping early do to the target?
+target: The cost of the best coupling for Gaussian laws ([[.gauss]]) and a bound of KL by $W_2$ for noisy laws ([[.smooth]]).
+needs: Weak convergence and $W_2$ ([[g-weak-main]]), convex conjugates ([[smo-o-fy]]), KL of Gaussians ([[st-gauss-thm-kl]]), log-Sobolev decay ([[sp-erg-thm-kl]]).
+later: Seminars on diffusion models, flow matching and sampling.
+counter: Two point masses and their smoothed version: $W_2$ is small, total variation is 1, both divergences are infinite ([[.atoms]]).
+use: Combining a total variation bound for the smoothed target with a transport bound for the smoothing.
+ready: You can bound the distance of two laws by constructing a coupling, and show that it is optimal ([[.p-assess]]).
+next: [[.p-line]]
+:goal
+- Compute $W_2$ on the line and for Gaussian laws, with proofs of optimality.
+- Recognize an optimal map as the gradient of a convex function.
+- Compare KL, total variation and $W_2$ on an atomic target.
+- Prove exponential convergence of a diffusion by a coupling.
+:gloss
+$\Pi(\mu,\nu)$ | set of laws on $\R^d\times\R^d$ | none | [[.coup]] | couplings of $\mu$ and $\nu$
+$W_2(\mu,\nu)$ | number | square root of a mean square | [[g-weak-wp]] | transport distance
+$\varphi,\ \varphi^*$ | convex functions | none | [[.convex]] | potential and conjugate
+$q_t$ | law | $X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}Z$ | [[.smooth]] | data law after time $t$ of the forward process
+$\gamma$ | law | $N(0,I_d)$ | [[.smooth]] | stationary law
+=== plans | Couplings and the line
+:def coup | Coupling and transport map
+A **coupling** of $\mu$ and $\nu$ is a law $\pi$ on $\R^d\times\R^d$ with the marginals $\mu$ and $\nu$. If $\pi$ is the law of $(X,T(X))$, $T$ is a **transport map** from $\mu$ to $\nu$. The independent pair is always a coupling, so $\Pi(\mu,\nu)$ is not empty. A transport map need not exist: from $\delta_0$ to a law with two atoms there is none.
+:prop exist | A best coupling exists, and $W_2$ is a metric
+Let $\mu,\nu$ have finite second moments. The infimum in the definition of $W_2(\mu,\nu)$ is attained. $W_2$ is symmetric, satisfies the triangle inequality, and $W_2(\mu,\nu)=0$ only for $\mu=\nu$.
+:proof
+%step Existence
+Let $\pi_n$ be couplings with costs that approach the infimum. The family is tight, because both marginals are fixed: $\pi(\norm x\gt R\text{ or }\norm y\gt R)\le\mu(\norm x\gt R)+\nu(\norm y\gt R)$. By Prokhorov's theorem (in $\R^{2d}$, quoted after [[g-weak-prok]]) a subsequence converges to a law $\pi$. Its marginals are $\mu$ and $\nu$. The cost is $\int\norm{x-y}^2d\pi\le\liminf\int\norm{x-y}^2d\pi_n$ as in [[g-weak-moments]], so $\pi$ is optimal.
+%step Triangle inequality
+Let $(X,Y)$ and $(Y',V)$ be optimal for $(\mu,\nu)$ and $(\nu,\rho)$. Build $(X,Y,V)$ such that $X$ and $V$ are conditionally independent given $Y$ and each pair has the given law (this uses conditional laws). Then $W_2(\mu,\rho)\le(\E\norm{X-V}^2)^{1/2}\le(\E\norm{X-Y}^2)^{1/2}+(\E\norm{Y-V}^2)^{1/2}$.
+%step Zero distance
+The optimal pair satisfies $X=Y$ almost surely.
+:thm line | On the line the quantile coupling is optimal
+Let $\mu,\nu$ be laws on $\R$ with finite second moments and distribution functions $F,G$. Then
+$$W_2(\mu,\nu)^2=\int_0^1\big(F^{-1}(u)-G^{-1}(u)\big)^2du .$$
+:proof
+%step Only the product matters
+$\E(X-Y)^2=\E X^2+\E Y^2-2\E XY$. The first two means are the same for all couplings. So one has to maximize $\E XY$, or the covariance.
+%step A formula for the covariance
+%gap Express $\Cov(X,Y)$ through the joint distribution function $H(x,y)=P(X\le x,Y\le y)$. | For an independent copy $(X',Y')$, $2\Cov(X,Y)=\E(X-X')(Y-Y')$ and $X-X'=\int(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})dx$. | "Rearranging the values in the same order maximizes $\sum x_iy_i$, so the claim is obvious." The rearrangement inequality is the finite case with equal weights. For general laws one needs a limit argument or, as here, a formula that works for all laws at once.
+$$2\Cov(X,Y)=\iint\E\big[(\mathbf 1\{X'\le x\}-\mathbf 1\{X\le x\})(\mathbf 1\{Y'\le y\}-\mathbf 1\{Y\le y\})\big]dx\,dy=2\iint\big(H(x,y)-F(x)G(y)\big)dx\,dy .$$
+Fubini is allowed because $\E|X-X'||Y-Y'|\lt\infty$. This is Hoeffding's formula.
+%end
+%step The largest joint distribution function
+For every coupling $H(x,y)\le\min(F(x),G(y))$. For $X=F^{-1}(U)$, $Y=G^{-1}(U)$ we have $H(x,y)=P(U\le F(x),U\le G(y))=\min(F(x),G(y))$. So this pair has the largest covariance.
+:ex uniexp | A pair that is not Gaussian
+Let $\mu$ be uniform on $(0,1)$ and $\nu=\operatorname{Exp}(1)$. $F^{-1}(u)=u$ and $G^{-1}(u)=-\log(1-u)$. With $\int_0^1u\log(1-u)du=-\tfrac34$,
+$$W_2^2=\int_0^1\big(u+\log(1-u)\big)^2du=\frac13-\frac32+2=\frac56,\qquad W_2=0.913 .$$
+The independent coupling gives $\Var X+\Var Y+(\E X-\E Y)^2=\tfrac1{12}+1+\tfrac14=\tfrac43$. The difference of the means alone gives the lower bound $\tfrac14$. So a coupling bound can be far from the truth, and the lower bound from the means as well.
+:check For two samples $x_1,\dots,x_n$ and $y_1,\dots,y_n$ on the line, how does one compute $W_2$ between the empirical laws, and what does it cost?
+:answer Sort both samples and take $\big(\tfrac1n\sum(x_{(i)}-y_{(i)})^2\big)^{1/2}$. The cost is that of sorting, $O(n\log n)$. In higher dimension there is no order, and one has to solve an assignment problem.
+:memo
+- **Coupling.** Every pair with the right marginals gives an upper bound for $W_2$.
+- **Line.** $W_2^2=\int_0^1(F^{-1}-G^{-1})^2du$. Reason: the quantile coupling has the largest possible joint distribution function.
+- **Lower bound.** $W_2\ge\norm{\E X-\E Y}$.
+=== maps | When is a map optimal?
+:prop convex | Gradients of convex functions are optimal
+Let $\varphi:\R^d\to\R$ be convex and differentiable, $X\sim\mu$ and $Y=\nabla\varphi(X)$ with finite second moments. Then $(X,Y)$ is an optimal coupling of $\mu$ and the law $\nu$ of $Y$.
+:proof
+%step A bound for every coupling
+By the Fenchel-Young inequality ([[smo-o-fy]]) $\ip xy\le\varphi(x)+\varphi^*(y)$ for all $x,y$. So for every coupling $(X',Y')$ of the same laws $\E\ip{X'}{Y'}\le\E\varphi(X)+\E\varphi^*(Y)$.
+%why The right side depends only on the marginals. This is the whole idea of duality for transport problems: a pair of functions of one variable each that dominates the product.
+%step Equality for the gradient
+For $y=\nabla\varphi(x)$ equality holds. So $\E\ip XY=\E\varphi(X)+\E\varphi^*(Y)$ is the largest value. (The means are finite: $\varphi$ is bounded below by an affine function, $\varphi^*(y)\ge-\varphi(0)$, and the sum is integrable.) As before, the largest mean product gives the smallest distance.
+:text
+The converse is Brenier's theorem (quoted): if $\mu$ has a density, the optimal coupling is unique and is given by the gradient of a convex function.
+:thm gauss | The distance of two Gaussian laws
+Let $\Sigma_1,\Sigma_2\succ0$. Then
+$$W_2\big(N(m_1,\Sigma_1),N(m_2,\Sigma_2)\big)^2=\norm{m_1-m_2}^2+\tr\Big(\Sigma_1+\Sigma_2-2\big(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2}\big)^{1/2}\Big),$$
+and the optimal map is $x\mapsto m_2+A(x-m_1)$ with $A=\Sigma_1^{-1/2}(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2})^{1/2}\Sigma_1^{-1/2}$. For *any* two laws with these means and covariances the right side is a lower bound.
+:proof
+%step Remove the means
+$\E\norm{X-Y}^2=\norm{m_1-m_2}^2+\E\norm{(X-m_1)-(Y-m_2)}^2$. So let both means be 0.
+%step The map transports the first law to the second
+
+%gap Why not use the simpler matrix $\Sigma_2^{1/2}\Sigma_1^{-1/2}$, which also maps $N(0,\Sigma_1)$ to $N(0,\Sigma_2)$? | Which linear maps are gradients of convex functions? | "Any linear map with $B\Sigma_1B^T=\Sigma_2$ is optimal." There are many such maps, for example $BR$ with rotations in between. The map must be symmetric and positive definite to be the gradient of the convex function $\tfrac12x^TBx$. $\Sigma_2^{1/2}\Sigma_1^{-1/2}$ is symmetric only if the matrices commute.
+$A$ is symmetric and positive definite, and with $M=(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2})^{1/2}$, $A\Sigma_1A=\Sigma_1^{-1/2}MM\Sigma_1^{-1/2}=\Sigma_2$. It is the gradient of $\varphi(x)=\tfrac12x^TAx$. By [[.convex]] the map is optimal.
+%end
+%plain
+%step Compute the cost
+$\E\ip X{AX}=\tr(A\Sigma_1)=\tr\big(\Sigma_1^{-1/2}M\Sigma_1^{1/2}\big)=\tr M$.
+%step The lower bound for other laws
+The bound $\E\ip XY\le\E\tfrac12X^TAX+\E\tfrac12Y^TA^{-1}Y=\tfrac12\tr(A\Sigma_1)+\tfrac12\tr(A^{-1}\Sigma_2)=\tr M$ uses only the covariances, because $\varphi$ and $\varphi^*$ are quadratic.
+:text
+**Consequences.** For commuting matrices the formula becomes $\norm{m_1-m_2}^2+\norm{\Sigma_1^{1/2}-\Sigma_2^{1/2}}_F^2$. The last statement of the theorem is behind a well-known score for generated images: it fits Gaussian laws to the features of real and generated images and reports the right side. By the theorem this is a *lower bound* of the squared $W_2$ between the feature laws. A small value does not show that the laws are close ([[.p-fid]]).
+:check Is the map $x\mapsto-x$ optimal between $N(0,1)$ and itself? Which property fails?
+:answer No. The identity has cost 0. $-x$ is the gradient of $-\tfrac12x^2$, which is not convex. It transports the law to itself, but not optimally.
+:memo
+- **Criterion.** $Y=\nabla\varphi(X)$ with $\varphi$ convex is optimal. Proof: $\ip xy\le\varphi(x)+\varphi^*(y)$.
+- **Gaussian laws.** $\norm{m_1-m_2}^2+\tr\big(\Sigma_1+\Sigma_2-2(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2})^{1/2}\big)$.
+- **Other laws.** The same expression is a lower bound.
+=== distances | Atoms, early stopping and a rate by coupling
+:ex atoms | One target, four distances
+Let $\mu=\tfrac12\delta_{-1}+\tfrac12\delta_1$ on the line, and let $\mu_\eps$ be the law of $X_0+\eps Z$.
+- $W_2(\mu,\mu_\eps)\le\eps$, by the coupling $(X_0,X_0+\eps Z)$.
+- $\mathrm{TV}(\mu,\mu_\eps)=1$ for every $\eps\gt0$: the set $\{-1,1\}$ has mass 1 and 0.
+- $\KL(\mu\|\mu_\eps)=\infty$ and $\KL(\mu_\eps\|\mu)=\infty$: neither law has a density with respect to the other.
+
+Every sampler that adds noise in the last step has an output with a density. So its total variation distance from $\mu$ is 1, for every step size and every quality of the score. A theorem that bounds this distance by something small must assume that the data have a density, or it must change the target.
+:prop stop | What early stopping changes
+Let $q_t$ be the law of $X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}Z$ with $\E\norm{X_0}^2=m^2$. For $\delta\gt0$, $W_2(q_\delta,q_0)^2\le\delta^2m^2+2\delta d$. If the output $p$ of a sampler that stops at $\delta$ satisfies $\mathrm{TV}(p,q_\delta)\le\eps$, then for every function $f$ with $|f|\le1$ and Lipschitz constant 1
+$$|\E_pf-\E_{q_0}f|\le2\eps+\sqrt{\delta^2m^2+2\delta d} .$$
+:proof
+Couple $X_\delta$ with its own $X_0$: $\E\norm{X_\delta-X_0}^2=(1-e^{-\delta})^2m^2+(1-e^{-2\delta})d\le\delta^2m^2+2\delta d$. Then $|\E_pf-\E_{q_\delta}f|\le2\,\mathrm{TV}(p,q_\delta)$ and $|\E_{q_\delta}f-\E_{q_0}f|\le W_1\le W_2$.
+:text
+**The target of the theorem has changed.** The statement "$\mathrm{TV}(p,q_\delta)\le\eps$" is about the smoothed law $q_\delta$. To say something about the data one needs the second distance, and the result holds for functions that are bounded *and* Lipschitz. It does not hold for the indicator of an exact point. The number $\delta$ is a compromise: a smaller $\delta$ gives a better target and a harder score.
+:thm smooth | From transport distance to divergence
+Let $\gamma=N(0,I_d)$ and let $q_0$ be any law ‹h1|with finite second moment›. For the forward process and $t\gt0$
+$$\KL(q_t\|\gamma)\le\frac{W_2(q_0,\gamma)^2}{2(e^{2t}-1)},\qquad W_2(q_t,\gamma)\le e^{-t}\,W_2(q_0,\gamma) .$$
+:proof
+%step The same noise for two starts
+Let $(X_0,V_0)$ be an optimal coupling of $q_0$ and $\gamma$, and let both follow the forward equation with the *same* Brownian motion. Then $X_t-V_t=e^{-t}(X_0-V_0)$, and $V_t\sim\gamma$ for all $t$. So $W_2(q_t,\gamma)^2\le\E\norm{X_t-V_t}^2=e^{-2t}W_2(q_0,\gamma)^2$.
+%step Divergence of mixtures
+%gap Bound $\KL(q_t\|\gamma)$ although $q_0$ may have no density. | Given $X_0=x$ and $V_0=v$ the laws at time $t$ are Gaussian with the same covariance. The divergence is convex in the pair of laws. | "$\KL(q_t\|\gamma)\le e^{-2t}\KL(q_0\|\gamma)$ by the log-Sobolev inequality." This is true ([[sp-erg-thm-kl]]) and useless if $\KL(q_0\|\gamma)=\infty$, which is the case for data on a lower-dimensional set. The noise that is added up to time $t$ makes the divergence finite, and this has to be used.
+%use h1
+$q_t$ is the mixture over $x$ of $N(e^{-t}x,s^2I)$ and $\gamma$ is the mixture over $v$ of $N(e^{-t}v,s^2I)$ with $s^2=1-e^{-2t}$. Write both as mixtures over the pair $(x,v)$ with the law of the coupling. By convexity of the divergence in the pair
+$$\KL(q_t\|\gamma)\le\E\,\KL\big(N(e^{-t}X_0,s^2I)\,\|\,N(e^{-t}V_0,s^2I)\big)=\frac{e^{-2t}\,\E\norm{X_0-V_0}^2}{2(1-e^{-2t})} .$$
+%end
+%step Simplify
+$\tfrac{e^{-2t}}{1-e^{-2t}}=\tfrac1{e^{2t}-1}$.
+:hyps
+h1 | needed | Without a finite second moment $W_2(q_0,\gamma)=\infty$. No density is needed.
+:text
+**Application to Theorem 77.2.** The first error term there is $\sqrt{\tfrac12\KL(q_0\|\gamma)}\,e^{-T}$. For images on a manifold or a finite training set it is infinite. By Pinsker's inequality and [[.smooth]] the start error is also bounded by
+$$\mathrm{TV}(q_T,\gamma)\le\sqrt{\tfrac12\KL(q_T\|\gamma)}\le\frac{W_2(q_0,\gamma)}{2\sqrt{e^{2T}-1}}\le\frac{m+\sqrt d}{2\sqrt{e^{2T}-1}},$$
+which is finite for all data with a second moment $m^2$, and has the same rate $e^{-T}$. (The last step uses the independent coupling with 0 in between.) The other assumptions of the theorem still exclude such data at time 0. One applies it on $[\delta,T]$, with [[.stop]] for the rest.
+:prop contract | Convergence by coupling for a convex potential
+Let $U$ be twice continuously differentiable with $\nabla^2U\succeq\lambda I$, $\lambda\gt0$, and Lipschitz gradient, and let $\mu_t,\nu_t$ be the laws at time $t$ of solutions of $dX=-\nabla U(X)dt+\sqrt2\,dB$ with starts $\mu_0,\nu_0$. Then $W_2(\mu_t,\nu_t)\le e^{-\lambda t}W_2(\mu_0,\nu_0)$. In particular every start with finite second moment converges to the law $\propto e^{-U}$ at the rate $e^{-\lambda t}$.
+:proof
+Use the same Brownian motion and an optimal coupling of the starts. The noise cancels: $D=X-Y$ satisfies $\tfrac d{dt}\norm D^2=-2\ip D{\nabla U(X)-\nabla U(Y)}\le-2\lambda\norm D^2$. So $\E\norm{D_t}^2\le e^{-2\lambda t}\E\norm{D_0}^2$. For the second claim let $\nu_0$ be the stationary law.
+:text
+Compare the two methods of proof. *Entropy dissipation* differentiates $\KL(\mu_t\|\pi)$ and uses the log-Sobolev inequality ([[sp-erg-thm-kl]]). It needs a finite divergence at some time, it works for some potentials that are not convex, and the constant is that of the inequality. *Coupling* compares two paths. It is short and needs convexity in this simple form. For potentials with two wells the synchronous coupling fails, and the true rate can be exponentially small in the height of the barrier.
+:check A paper proves $\KL(p\|q_\delta)\le0.01$ for a diffusion model of images with $d=3\cdot10^5$, $\delta=10^{-3}$. Give a bound for $W_2(q_\delta,q_0)$ and discuss the size.
+:answer $\sqrt{2\delta d}=\sqrt{600}\approx24.5$ (plus the small term $\delta m$). Per coordinate this is $\sqrt{2\delta}=0.045$, if the pixels are scaled to order 1. The smoothed image differs from the original by noise of standard deviation $0.045$ in each pixel. Whether this is small depends on the application, not on the KL bound.
+:memo
+- **Atoms.** $W_2\le\eps$, $\mathrm{TV}=1$, $\KL=\infty$ in both directions.
+- **Early stopping.** $W_2(q_\delta,q_0)^2\le\delta^2m^2+2\delta d$. The theorem is about $q_\delta$.
+- **Noise makes the divergence finite.** $\KL(q_t\|\gamma)\le\tfrac{W_2(q_0,\gamma)^2}{2(e^{2t}-1)}$.
+- **Synchronous coupling.** $\nabla^2U\succeq\lambda I$ gives $W_2(\mu_t,\nu_t)\le e^{-\lambda t}W_2(\mu_0,\nu_0)$.
+=== practice | Problems and assessment
+:practice
+:problem p-line | Three distances on the line | 1
+Compute $W_2$ between (a) the uniform laws on $[0,1]$ and on $[0,2]$, (b) $\delta_0$ and $N(1,4)$, (c) $\operatorname{Bernoulli}(p)$ and $\operatorname{Bernoulli}(q)$.
+:sol
+(a) $\int_0^1(u-2u)^2du=\tfrac13$, $W_2=0.577$. (b) $\sqrt{\E Y^2}=\sqrt5$. (c) The quantile functions differ on an interval of length $|p-q|$ by 1, so $W_2=\sqrt{|p-q|}$.
+:problem p-gaussproc | Two covariance matrices | 2
+$\Sigma_1=I$ and $\Sigma_2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$, means 0. (a) Compute $W_2$. (b) Give the optimal map. (c) Compute the cost of the map $\Sigma_2^{1/2}R$ with the rotation $R$ by 90 degrees.
+:hint $\Sigma_2$ has the eigenvalues 9 and 1.
+:sol
+(a) $\tr\Sigma_2^{1/2}=3+1=4$. $W_2^2=2+10-8=4$, $W_2=2$.
+
+(b) $A=\Sigma_2^{1/2}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+
+(c) $\E\ip X{\Sigma_2^{1/2}RX}=\tr(\Sigma_2^{1/2}R)=0$, because $\Sigma_2^{1/2}$ is symmetric and $R$ is antisymmetric. The cost is 12.
+:problem p-fid | A score that is fooled | 2
+Real features have the law $N(0,1)$. A generator returns $\pm1$ with probability $\tfrac12$ each. (a) Compute the right side of [[.gauss]] with the true means and variances. (b) Compute the true $W_2$. (c) What does this show about a score that uses only means and covariances?
+:hint $\E|Z|=\sqrt{2/\pi}$.
+:sol
+(a) 0. Both have mean 0 and variance 1.
+
+(b) The quantile coupling is $Y=\operatorname{sign}(Z)$, so $W_2^2=1+1-2\E|Z|=2-2\sqrt{2/\pi}=0.404$, $W_2=0.636$.
+
+(c) The score is a lower bound. The value 0 is compatible with a large distance.
+:problem p-dual | A dual bound | 2
+(a) Show for all bounded continuous $f,g$ with $f(x)+g(y)\le\norm{x-y}^2$: $\E f(X)+\E g(Y)\le W_2(\mu,\nu)^2$. (b) Use $f(x)=2\ip xa-\norm a^2$ and a suitable $g$ (unbounded functions are allowed if they are integrable) to get the lower bound $\norm{\E X-\E Y}^2$. (c) Which functions give equality for Gaussian laws?
+:hint In (b) take $g(y)=-2\ip ya$ and choose $a$.
+:sol
+(a) Take the mean over any coupling.
+
+(b) $2\ip{x-y}a-\norm a^2\le\norm{x-y}^2$. The means give $2\ip{\E X-\E Y}a-\norm a^2$, largest for $a=\E X-\E Y$.
+
+(c) $f(x)=\norm x^2-2\varphi(x)$ and $g(y)=\norm y^2-2\varphi^*(y)$ with $\varphi(x)=\tfrac12x^TAx$ for centered laws.
+:problem p-start | How long must one run? | 2
+Data in $\R^d$ with $\E\norm{X_0}^2=m^2$, forward process as above. (a) Find a $T$ with $\mathrm{TV}(q_T,\gamma)\le\eps$ from the bound after [[.smooth]]. (b) Evaluate it for $m^2=d=3072$, $\eps=0.01$. (c) Compare the dependence on $d$ with that on the step size in [[fr-diff-compare]].
+:sol
+(a) $e^{2T}-1\ge\tfrac{(m+\sqrt d)^2}{4\eps^2}$, so $T=\tfrac12\log\Big(1+\tfrac{(m+\sqrt d)^2}{4\eps^2}\Big)$.
+
+(b) $(2\sqrt{3072})^2/(4\cdot10^{-4})=3.07\cdot10^7$ and $T=8.6$.
+
+(c) $T$ grows like $\tfrac12\log d$. The step size must shrink like $\tfrac1d$ (up to the other factors). So the dimension is expensive for the solver and cheap for the horizon.
+:problem p-well | Where the synchronous coupling fails | 2
+Let $U(x)=\tfrac14(x^2-a^2)^2$ on the line. (a) Where is $U''\lt0$? (b) Show that two solutions with the same noise that start at $x\ne y$ keep their order. (c) Explain why $W_2(\mu_t,\nu_t)$ for starts $\delta_{-a}$ and $\delta_a$ stays near $2a$ for a long time if $a$ is large. (d) Is this in conflict with [[.contract]]?
+:sol
+(a) $U''(x)=3x^2-a^2\lt0$ for $|x|\lt\tfrac a{\sqrt3}$.
+
+(b) $D=X-Y$ satisfies $\dot D=-(U'(X)-U'(Y))=-c(t)D$ with a finite $c(t)$, so $D$ does not change its sign.
+
+(c) To forget its start a process must cross the barrier at 0 of height $\tfrac{a^4}4$. The mean waiting time is of order $e^{a^4/4}$ ([[sp-exit]]). Before that the two laws sit in different wells.
+
+(d) No. The assumption $U''\ge\lambda\gt0$ fails.
+:problem p-assess | Assessment: which distance was proved? | 3
+A paper on a sampler for molecules, whose states lie on a set of dimension 5 in $\R^{60}$, claims: "Theorem. The output $p$ satisfies $\mathrm{TV}(p,q_0)\le0.05$, where $q_0$ is the data law. The proof assumes $\nabla\log q_t$ is $L$-Lipschitz for all $t\in[0,T]$. Corollary. $W_2(p,q_0)\le0.05\cdot\text{diameter}$." (a) Show that the theorem cannot be true for these data and this kind of sampler. Which assumption fails? (b) Formulate a correct theorem with a stopping time $\delta$ and two distances. (c) Prove the bound for $W_2(q_\delta,q_0)$ and give its value for $\delta=0.001$ and $\E\norm{X_0}^2=60$. (d) Correct the corollary: for laws on a set of diameter $D$ and $\mathrm{TV}\le\eps$, which bound for $W_2$ holds? Does it apply to $p$? (e) Bound the start error at $T=5$ without assuming that $\KL(q_0\|\gamma)$ is finite.
+:hint In (d) use [[g-weak-p-tvw]].
+:sol
+(a) The data set has volume 0 in $\R^{60}$, and the output of a sampler with Gaussian noise in the last step has a density. So the distance is 1. For $t\to0$ the score behaves like $-\tfrac{\text{distance to the set}}{1-e^{-2t}}$ in the normal directions, so its Lipschitz constant tends to $\infty$.
+
+(b) "Let the sampler run from $T$ to $\delta\gt0$. If $\nabla\log q_t$ is $L_\delta$-Lipschitz for $t\ge\delta$, then $\mathrm{TV}(p,q_\delta)\le\eps(\delta)$, and $W_2(q_\delta,q_0)\le\sqrt{\delta^2m^2+2\delta d}$."
+
+(c) [[.stop]]: $\sqrt{10^{-6}\cdot60+0.002\cdot60}=\sqrt{0.12006}=0.3465$, or $0.045$ per coordinate.
+
+(d) $W_2\le D\sqrt\eps$, not $D\eps$. The power $\tfrac12$ cannot be improved. It needs both laws on a set of diameter $D$. The law $p$ has a Gaussian part and unbounded support, so one needs in addition a bound for the tails of $p$.
+
+(e) $\mathrm{TV}(q_5,\gamma)\le\tfrac{m+\sqrt d}{2\sqrt{e^{10}-1}}=\tfrac{2\sqrt{60}}{2\cdot148.4}=0.052$.
+:rubric
+**10 points.** (a) 2: distance 1 (1), failing assumption (1). (b) 2: smoothed target (1), second distance (1). (c) 2: coupling (1), number (1). (d) 2: square root (1), unbounded support (1). (e) 2: bound by $W_2$ (1), number (1).
+:wrong
+For (a): "Add a little noise to the data. Then $q_0$ has a density and the theorem holds." The theorem then holds for the *noisy* data law. That is early stopping under another name. It must be said, and the distance between the noisy and the original data must be bounded, in a distance that can see it as small.

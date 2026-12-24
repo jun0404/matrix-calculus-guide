@@ -1,0 +1,155 @@
+# fr-icl 79
+items: 79.A
+problems: 6
+before: fr-icl-what-changed-in-2025-and-202
+=== opt | Can a layer implement an optimizer? An experiment and its limits
+[[fr-icl-o-depth]] says that layers of linear attention carry out steps of gradient descent. This section runs the example of [[fr-icl-set1]] step by step, explains why a correct simulation can still be far from the answer, and marks where the argument stops.
+:unit
+question: A layer can implement one step of gradient descent. What does this say about the prediction after two layers, and about trained models?
+target: The error after $k$ layers as a polynomial in the matrix $\tfrac1nX^TX$ ([[.poly]]), and a precise statement of what softmax changes ([[.soft]]).
+needs: [[fr-icl-o-onestep]], [[fr-icl-o-depth]], the spectral theorem ([[la-sym]]).
+later: The same polynomial decides implicit bias and the choice of steps in [[rs-anytime]].
+counter: Equal positive labels and a query with negative inner products ([[.soft]]).
+use: Reading a paper that says "transformers implement gradient descent in context".
+ready: You can predict stability and speed for new tokens without the experiment ([[.p-token]]).
+next: [[.p-stable]]
+:gloss
+$G$ | symmetric $d\times d$ matrix | $\tfrac1nX^TX$ | [[.poly]] | second moment matrix of the prompt inputs
+$w_k$ | vector in $\R^d$ | none | [[fr-icl-o-depth]] | weight after $k$ steps, $w_0=0$
+$w^\star$ | vector in $\R^d$ | none | [[.poly]] | least squares solution of smallest length
+$\eta_j$ | number | loss $\tfrac1{2n}\norm{Xw-y}^2$ | [[fr-icl-o-onestep]] | step of layer $j$
+$r_i$ | number | none | [[fr-icl-o-depth]] | residual that token $i$ carries
+:text
+**Before you start.** The prompt is $x_1=(1,0),\ y_1=2$ and $x_2=(1,1),\ y_2=1$, the query is $(0,1)$, and $\eta=1$. The two equations have the exact solution $(2,-1)$, so the exact prediction is $-1$. Write down your guess: is the prediction after two layers closer to $-1$ than the prediction 0 that the model starts with?
+:lab attn | Two algorithms side by side
+Both sides start from the residuals $(2,1)$. The inner products with the query are $0$ and $1$.
+
+- Layer 1: contributions $0$ and $\tfrac12$. The prediction is $0.5$. On the other side $w_1=(1.5,0.5)$.
+- Layer 2: residuals $0.5$ and $-1$, contributions $0$ and $-\tfrac12$. The prediction is $0$, and $w_2=(1.25,0)$.
+- Exact fit: $-1$.
+
+After two layers the prediction is back at 0. The error is again 1, as large as at the start, although both algorithms ran correctly.
+:thm poly | The error is a polynomial in $G$
+Let $X\in\R^{n\times d}$ have the rows $x_i^T$, let $G=\tfrac1nX^TX$, and let $w^\star$ be the least squares solution of smallest length. Gradient descent on $\tfrac1{2n}\norm{Xw-y}^2$ ‹h1|from $w_0=0$› with ‹h2|steps $\eta_1,\dots,\eta_k$› satisfies
+$$w_k-w^\star=-\prod_{j=1}^k(I-\eta_jG)\,w^\star .$$
+For the constant step $\eta$, ‹h3|$w_k\to w^\star$ for every label vector $y$ if and only if $0\lt\eta\lt\tfrac2{\lambda_{\max}(G)}$› (for $G\ne0$).
+:proof
+%step One step
+%use h2
+The gradient at $w$ is $\tfrac1nX^T(Xw-y)$. The least squares solution satisfies the normal equation $\tfrac1nX^Ty=Gw^\star$. So the gradient is $G(w-w^\star)$, and $w_{j}-w^\star=(I-\eta_jG)(w_{j-1}-w^\star)$.
+%why The labels enter only through $\tfrac1nX^Ty$. If the equations have no exact solution, the part of $y$ outside the range of $X$ changes the loss but never the gradient.
+%step All steps
+%use h1 h2
+Multiply the factors. They commute because all are polynomials in $G$. With $w_0=0$ the start error is $-w^\star$.
+%step One factor per eigenvector
+%gap Split $w^\star$ in an orthonormal eigenbasis of $G$. Which components can $w^\star$ have for eigenvalue 0? | The solution of smallest length is orthogonal to the null space of $X$. | "All factors $1-\eta\lambda$ are smaller than 1 in absolute value." For $\lambda=0$ the factor is 1 for every $\eta$. The error in this direction would never shrink. The argument is saved only because $w^\star$ has no component there.
+%use h1 h3
+Let $Gv=\lambda v$. The coefficient of the error along $v$ is multiplied by $(1-\eta\lambda)^k$. The vector $w^\star$ is orthogonal to the null space of $X$, which is the null space of $G$. So only $\lambda\gt0$ matters. All these factors tend to 0 exactly if $|1-\eta\lambda|\lt1$ for every positive eigenvalue, that is $0\lt\eta\lt2/\lambda_{\max}$.
+%end
+%step The condition is necessary
+%use h3
+Let $v$ be a unit eigenvector for $\lambda_{\max}$ and take $y=Xv$. Then $w^\star=v$, since $v$ is orthogonal to the null space. If $\eta\ge2/\lambda_{\max}$ or $\eta\le0$, the error $|1-\eta\lambda_{\max}|^k$ does not tend to 0.
+:hyps
+h1 | weaker | From another start $w_0$ the same product acts on $w_0-w^\star$. The part of $w_0$ in the null space of $X$ stays forever, and the limit is the least squares solution closest to $w_0$.
+h2 | setting | The normalization belongs to the statement. With the loss $\tfrac12\norm{Xw-y}^2$ the bound for the step is smaller by the factor $n$.
+h3 | needed | At $\eta=2/\lambda_{\max}$ the error along $v$ changes its sign in every step and keeps its size.
+:ex why | Why two layers are not enough here
+$G=\begin{pmatrix}1&\frac12\\\frac12&\frac12\end{pmatrix}$ has the eigenvalues $\lambda_\pm=\tfrac{3\pm\sqrt5}4$, that is $1.309$ and $0.191$. For $\eta=1$ the factors are $-0.309$ and $0.809$. The first mode flips its sign and dies out fast. The second one loses only 19 percent per layer. Splitting the query and $w^\star$ in the two eigenvectors gives the error of the prediction
+$$p_k-(-1)=-0.618\cdot(-0.309)^k+1.618\cdot(0.809)^k .$$
+For $k=0,1,2$ this is $1,\ 1.5,\ 1$. The two modes partly cancel at the start. The fast one disappears first, and so the error *grows* before it falls. It is below $0.1$ from $k=14$ on.
+:check Why does a small training loss after a few layers not guarantee a good prediction for the query?
+:answer The loss weights the squared error of each mode with its eigenvalue: $\tfrac1{2n}\norm{X(w-w^\star)}^2=\tfrac12\sum_i\lambda_ic_i^2$. A mode with a small eigenvalue contributes little to the loss. The query can point exactly in this direction.
+:prop two | Two steps that finish, and why their order matters
+Let $G$ have the two positive eigenvalues $\lambda_1\gt\lambda_2$. The steps $\tfrac1{\lambda_1}$ and $\tfrac1{\lambda_2}$, in either order, give $w_2=w^\star$ in exact arithmetic. After the first step the surviving mode is multiplied by $1-\tfrac{\lambda_2}{\lambda_1}\in(0,1)$ if $\tfrac1{\lambda_1}$ comes first, and by $1-\tfrac{\lambda_1}{\lambda_2}\lt0$ if $\tfrac1{\lambda_2}$ comes first.
+:proof
+In [[.poly]] the product $(1-\tfrac\lambda{\lambda_1})(1-\tfrac\lambda{\lambda_2})$ is 0 for both eigenvalues. After one step with $\tfrac1{\lambda_1}$ the first mode is gone and the second has the stated factor. The other order is the same with the roles exchanged.
+:text
+In the example $\tfrac1{\lambda_1}=0.764$ and $\tfrac1{\lambda_2}=5.236$. With the small step first the prediction goes $0,\ 0.382,\ -1$. With the large step first it goes $0,\ 2.618,\ -1$, because the first mode is multiplied by $1-6.854=-5.854$ in between. Choose both orders in the experiment. With rounding errors the bad order is dangerous: whatever error the first step makes in the first mode is multiplied by the large factor. This is the reason why the *order* of a good sequence of steps is a subject of its own, see [[rs-anytime]]. Note also what these steps need: the eigenvalues of the prompt. A trained layer has one fixed step for all prompts.
+:prop soft | Softmax weights are not the signed linear weights
+Fix keys $x_i$, a query $x$ and values $\eta y_i$ with $\eta\gt0$. Suppose all $y_i=c\gt0$ and $\ip{x_i}x\lt0$ for all $i$. One layer of linear attention returns the negative number $\tfrac{\eta c}n\sum_i\ip{x_i}x$. Softmax attention with the weights $p_i\propto e^{\ip{x_i}x/\tau}$ returns $\eta c\gt0$ for every temperature $\tau\gt0$. So no temperature and no positive rescaling of the output makes the two layers equal.
+:proof
+All terms of the linear sum are negative. The softmax weights are positive and add up to 1, so the output is $\sum_ip_i\eta c=\eta c$. A positive factor does not change the sign.
+:text
+**Which equality fails, and which does not.** The bookkeeping of residuals in [[fr-icl-o-depth]] is not the problem. What fails is the replacement of the weight $\tfrac1n\ip{x_i}x$ by $p_i$. The conclusion is limited to this replacement: the same keys, the same query, the same values, one head. It says nothing about what a transformer with softmax can compute with other parameters. Two heads already come close:
+:prop heads | Two softmax heads approximate centered linear attention
+Let $a_i=\ip{x_i}x$ and $\bar a=\tfrac1n\sum_ia_i$. Let $p_i^\pm\propto e^{\pm\delta a_i}$ be the softmax weights with the query $\pm\delta x$. Then for all numbers $r_i$
+$$\frac1{2\delta}\sum_i(p_i^+-p_i^-)\,r_i\ \longrightarrow\ \frac1n\sum_i(a_i-\bar a)\,r_i\qquad(\delta\to0).$$
+:proof
+%step Differentiate the weights
+Let $p_i(\delta)=e^{\delta a_i}/\sum_je^{\delta a_j}$. Then $p_i(0)=\tfrac1n$ and $p_i'(\delta)=p_i(\delta)\big(a_i-\sum_jp_j(\delta)a_j\big)$, so $p_i'(0)=\tfrac1n(a_i-\bar a)$.
+%why This is the usual derivative of softmax. The mean $\bar a$ appears because the weights must keep the sum 1.
+%step Take the symmetric difference
+$p_i^\pm=p_i(\pm\delta)$, and $\tfrac{p_i(\delta)-p_i(-\delta)}{2\delta}\to p_i'(0)$. Multiply by $r_i$ and add up finitely many terms.
+:text
+If the residuals have mean 0, the term with $\bar a$ disappears and the limit is exactly the linear layer. If not, one more head with constant weights can supply the mean. This is again a statement about *possible* parameters, with large output weights $\tfrac1{2\delta}$. It does not say that training finds them.
+:text
+**Three kinds of statements.** They are often reported with the same sentence, "transformers do gradient descent in context". They differ in what is quantified.
+- *A construction.* [[fr-icl-o-depth]]. For **every** prompt, $n$ and $k$ **there are** parameters of a linear attention model with $k$ layers whose output equals $k$ steps. It does not follow that a trained model has these parameters.
+- *A training theorem.* [[fr-icl-t3]]. For **one** layer of linear attention, Gaussian inputs with a fixed covariance, linear tasks without noise, the population loss and gradient flow from the initialization of the paper, training **converges** to one preconditioned step. It does not follow that a deeper model, a model with softmax or a model trained with finitely many prompts converges to several steps.
+- *An observation.* In experiments on trained transformers the predictions agree closely with those of least squares or ridge regression on the tested distributions, dimensions and prompt lengths. It does not follow that the model computes them by gradient descent, because different algorithms can have the same outputs on the tested prompts, nor that the agreement continues for longer prompts or other inputs.
+:check A paper trains a softmax transformer with 8 layers on linear regression and shows that its predictions are close to 8 steps of gradient descent on held-out prompts of the training distribution. Write one stronger claim that this evidence does not support.
+:answer For example: "Layer $j$ computes step $j$." The comparison was made at the output only. Another one: "On prompts with a different input covariance the model still agrees with gradient descent." By [[fr-icl-t3]] even the one-layer linear model fixes a preconditioner for the training covariance, so there is a reason to doubt it.
+:practice
+:problem p-stable | The stability boundary | 1
+Skill: reading convergence off the spectrum. About 12 minutes.
+
+For the prompt of this section, (a) find all constant steps for which the layers converge for all labels. (b) Describe both modes for $\eta=\tfrac1{\lambda_1}$, $\eta=\tfrac2{\lambda_1}$ and $\eta=2$. (c) Check your answers in the experiment with 12 layers.
+:hint The factors are $1-1.309\,\eta$ and $1-0.191\,\eta$.
+:sol
+(a) $0\lt\eta\lt\tfrac2{1.309}=1.528$.
+
+(b) $\eta=0.764$: the first mode is gone after one layer, the second has the factor $1-0.1459=0.854$. $\eta=1.528$: the first mode has the factor $-1$, it changes its sign and keeps its size, and the second has the factor $0.708$. The predictions do not converge, they approach an alternation between two values. $\eta=2$: the factors are $-1.618$ and $0.618$. The first mode grows and changes its sign, the second one shrinks.
+
+(c) For $\eta=2$ the prediction after 12 layers has the error $-0.618\cdot(1.618)^{12}+1.618\cdot(0.618)^{12}\approx-199$.
+:problem p-token | One long token | 2
+Skill: changing the data and predicting the consequence. About 18 minutes.
+
+Replace $x_2=(1,1)$ by $x_2=(3,3)$ and $y_2=1$ by $3$, so that the equation stays the same. (a) Does the exact fit change? (b) Compute $G$, its eigenvalues and the largest stable step. (c) What happens with $\eta=1$? (d) A layer normalizes every input to length 1 and divides the label by the same number. Which quantities change?
+:hint For a symmetric $2\times2$ matrix use the trace and the determinant.
+:sol
+(a) No. The equation $3w_1+3w_2=3$ is the old one, multiplied by 3. The exact solution is still $(2,-1)$.
+
+(b) $G=\tfrac12\begin{pmatrix}1+9&9\\9&9\end{pmatrix}=\begin{pmatrix}5&4.5\\4.5&4.5\end{pmatrix}$, trace $9.5$, determinant $22.5-20.25=2.25$. The eigenvalues are $\tfrac{9.5\pm\sqrt{90.25-9}}2=9.257$ and $0.243$. The largest stable step is $0.216$.
+
+(c) The factor of the first mode is $-8.257$. The layers diverge: the same construction, the same task, a different scale of one token.
+
+(d) The exact solution stays the same when the equations have an exact solution. $G$ changes: with rows $(1,0)$ and $\tfrac1{\sqrt2}(1,1)$ the trace is 1, so $\lambda_{\max}\lt1$ and every $\eta\le2$ is stable. If the equations contradict each other, the normalization also changes the weights of the examples, and then the least squares solution is a different one.
+:problem p-pre | One layer with a matrix | 2
+Skill: separating what depends on the prompt from what is fixed. About 18 minutes.
+
+A linear attention layer with the weights $\tfrac1n\ip{x_i}{Px}$, $P$ symmetric positive definite, is applied $k$ times with the residual updates of [[fr-icl-o-depth]] changed in the same way. (a) Show that it runs $w_{j+1}=w_j+\tfrac1nPX^T(y-Xw_j)$. (b) Find the error formula. (c) For which $P$ does one layer solve every consistent problem with this $G$, if $G$ is invertible? (d) Why is this no contradiction to [[fr-icl-t3]]?
+:hint $\ip{x_i}{Px}=\ip{Px_i}x$.
+:sol
+(a) The query prediction grows by $\tfrac1n\sum_ir_i\ip{Px_i}x=\ip{\tfrac1nPX^Tr}x$, and with $r=y-Xw_j$ this is the stated update. The residuals of the examples change by the inner products with $x_j$, as before.
+
+(b) $w_k-w^\star=(I-PG)^k(w_0-w^\star)$. For $w_0=0$ and invertible $G$ the start error is $-w^\star$.
+
+(c) $P=G^{-1}$, since then $I-PG=0$.
+
+(d) $G$ belongs to the prompt, and a trained layer has one fixed $P$ for all prompts. The theorem says that training with prompts of length $N$ from $N(0,\Lambda)$ finds $P=\Gamma^{-1}$ with $\Gamma=(1+\tfrac1N)\Lambda+\tfrac{\tr\Lambda}NI$. This is the best fixed matrix, and it is not the inverse of the $G$ of any particular prompt.
+:problem p-assess | Assessment: a claim about depth | 3
+Skill: turning a sentence from a paper into a statement that can be checked. About 30 minutes.
+
+A preprint states: "Since $k$ layers implement $k$ steps of gradient descent, a linear transformer with $k\ge\kappa\log(1/\eps)$ layers solves every in-context regression problem with condition number at most $\kappa$ up to the relative error $\eps$." Let $G$ be invertible with eigenvalues in $[\mu,L]$ and $\kappa=\tfrac L\mu$. (a) Prove a correct version for the step $\eta=\tfrac1L$, with the error $\norm{w_k-w^\star}$. (b) Which information must the parameters of the model contain, and for which set of prompts does one model work? (c) Give a prompt with $\kappa=1$ on which the model of (b) fails. (d) State what would be needed to turn the result into one about trained models.
+:hint In (a) use $1-t\le e^{-t}$.
+:hint In (c) change the scale of all inputs.
+:sol
+(a) All factors $1-\tfrac\lambda L$ lie in $[0,1-\tfrac1\kappa]$. So $\norm{w_k-w^\star}\le(1-\tfrac1\kappa)^k\norm{w^\star}\le e^{-k/\kappa}\norm{w^\star}$, which is at most $\eps\norm{w^\star}$ for $k\ge\kappa\log\tfrac1\eps$.
+
+(b) The number $L$, through $\eta=\tfrac1L$. One model works for all prompts with $\lambda_{\max}(G)\le L$ and $\lambda_{\min}(G)\ge\mu$. Both ends are absolute bounds. The condition number alone is not enough.
+
+(c) Two orthogonal inputs of length $\ell$ in $\R^2$: $G=\tfrac{\ell^2}2I$, $\kappa=1$. With the step $\tfrac1L$ the factor is $1-\tfrac{\ell^2}{2L}$. For $\ell^2\gt4L$ it is below $-1$, and the layers diverge.
+
+(d) A theorem that says: a stated training method on a stated distribution of prompts reaches parameters whose output is close to that of the construction, with an error that depends on depth, number of prompts and time. The construction shows only that the minimum of the training loss is at most the loss of $k$ steps.
+:rubric
+**10 points.** (a) 3: factor per eigenvalue (1), range of the factors for this step (1), exponential bound (1). (b) 2: the model contains a step (1), the class of prompts is given by absolute bounds (1). (c) 3: a prompt with condition number 1 (1), the factor (1), the conclusion (1). (d) 2: a convergence statement about training (1), the correct reading of the construction as an upper bound for the smallest loss (1).
+:wrong
+"By (a) the error is at most $e^{-k/\kappa}$, and $\kappa$ does not change when all inputs are multiplied by a constant. So the model works for all scales." The bound in (a) was proved for $\eta=\tfrac1L$ with the $L$ of *this* prompt. If the inputs change and the step stays, the assumption of the proof is violated, although $\kappa$ is the same.
+:memo
+- **Error after $k$ layers.** $w_k-w^\star=-\prod_j(I-\eta_jG)w^\star$, one factor $1-\eta\lambda$ per eigenvalue.
+- **Stability.** $0\lt\eta\lt2/\lambda_{\max}(G)$. Small eigenvalues decide the speed, and the training loss hardly shows them.
+- **Softmax.** Positive weights with sum 1. They cannot replace signed weights, but two heads approximate centered linear attention.
+- **Three statements.** Parameters exist, training finds them, a trained model behaves like this on tested prompts.
+=== after:fr-icl-set1
+:note Continue with this problem
+The section [[fr-icl-opt|Can a layer implement an optimizer?]] runs these two layers step by step, lets you change the prompt, and explains why the prediction after two layers is no better than the one at the start. [[fr-icl-lab-attn|Open the experiment.]]

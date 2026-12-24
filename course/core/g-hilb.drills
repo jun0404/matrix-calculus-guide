@@ -1,0 +1,39 @@
+=== adjoint
+:drill d1 | The shift
+On $\ell^2$ let $S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$. Find $S^*$, $S^*S$ and $SS^*$.
+:hint
+Write $\ip{Sx}y=\sum_kx_ky_{k+1}$.
+:sol
+$S^*(y_1,y_2,\dots)=(y_2,y_3,\dots)$. $S^*S=I$, and $SS^*y=(0,y_2,y_3,\dots)$. An isometry need not be invertible.
+:drill d2 | Point evaluation
+Is $f\mapsto f(0)$ bounded on the continuous functions with the norm of $L^2[0,1]$?
+:hint
+Try $f_n(t)=\max(0,1-nt)$.
+:sol
+No. $f_n(0)=1$ and $\norm{f_n}^2=\tfrac1{3n}\to0$. In a reproducing kernel Hilbert space it is bounded, by definition.
+=== compact
+:drill d3 | A Hilbert-Schmidt norm
+Compute $\sum_j\norm{Te_j}^2$ for $T=\operatorname{diag}(1,\tfrac12,\tfrac14,\dots)$ on $\ell^2$, and the operator norm.
+:hint
+A geometric series with ratio $\tfrac14$.
+:sol
+$\tfrac1{1-1/4}=\tfrac43$, and the operator norm is 1.
+:drill d4 | Compact or not
+Decide for $\operatorname{diag}(1+\tfrac1k)$, $\operatorname{diag}\big(\tfrac{(-1)^k}k\big)$ and the shift $S$.
+:hint
+Apply the operator to $e_k$.
+:sol
+Not compact ($\norm{Te_k}\to1$). Compact ($|d_k|\to0$). Not compact ($\norm{Se_k}=1$).
+=== rkhs
+:drill d5 | A kernel with rank two
+Let $k(x,u)=1+xu$ and let $P$ put mass $\tfrac12$ on each of $\pm1$. Find the positive eigenvalues of $T_k$.
+:hint
+Try $f=1$ and $f(x)=x$.
+:sol
+$T_k1=\E(1+xU)=1$ and $T_kx=\E(1+xU)U=x$. The eigenvalues are $1,1$, and their sum is $\E k(X,X)=2$.
+:drill d6 | The same from data
+For the sample $1,1,-1,-1$ write $\tfrac14\mathbf K$ for the kernel of the last drill and find its positive eigenvalues.
+:hint
+$k=2$ for equal points and 0 for opposite ones.
+:sol
+Two diagonal blocks $\tfrac24\begin{pmatrix}1&1\\1&1\end{pmatrix}$, each with the eigenvalue $\tfrac12\cdot2=1$. So $1,1,0,0$.

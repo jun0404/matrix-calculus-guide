@@ -1,0 +1,33 @@
+=== flow
+:drill d1 | A tangent kernel by hand
+$f_w(x)=w_1w_2x$ at $w=(1,2)$, training points $x=1,2$, loss $\tfrac1{2n}\norm r^2$. Compute $K$.
+:hint
+$\nabla_wf=(w_2x,w_1x)$ with squared length $5x^2$.
+:sol
+$K=\tfrac52\begin{pmatrix}1&2\\2&4\end{pmatrix}$, of rank one.
+:drill d2 | A drift bound
+$\norm{K_s-\bar K}\le0.01$, $\norm{r_0}=3$. Bound $\norm{r_t-\bar r_t}$ at $t=5$, and for all $t$ if both kernels are at least $0.2I$.
+:hint
+$\delta t\norm{r_0}$ and $\tfrac{\delta}{e\mu}\norm{r_0}$.
+:sol
+$0.15$ and $0.0552$.
+=== regimes
+:drill d3 | Movement of a feature
+For $m=10^4$ and $\rho_t=2$ bound the movement of one weight vector for $a=\tfrac12$ and $a=1$.
+:hint
+$m^{a-1}\rho_t$.
+:sol
+$0.02$ and $2$.
+:drill d4 | A final kernel
+$K_0=2$, $f_0=0$, $y=1$. Compute $K_\infty$ for $c=1$ and for $c=\tfrac1{100}$.
+:hint
+$\sqrt{4+4c}$.
+:sol
+$2.828$ and $2.010$.
+=== order
+:drill d5 | Depth and width
+Compute $(1+\tfrac2m)^\ell$ for $m=100$ and $\ell=10,100,1000$ and compare with $1+\tfrac{2\ell}m$.
+:hint
+$\log1.02=0.0198$.
+:sol
+$1.219$, $7.24$ and $3.98\cdot10^8$, against $1.2$, $3$ and $21$.

@@ -1,0 +1,125 @@
+# g-log
+=== g-log-walk
+You have $n$ random signs in a row and may choose one position. You receive the sum of all signs up to that position, and you choose *after* seeing the signs. Is your expected gain of order $\sqrt n$, or is it larger because you can choose among $n+1$ positions?
+:a It feels as if $n+1$ choices must help more than two. Try it: with $n=4$ the expected gain is $\tfrac{19}{16}\approx1.19$, and with only the two choices "nothing" and "everything" it is $\tfrac34$. Keep your answer for large $n$ in mind. The unit decides the question.
+:c abs(19/16-1.1875)<1e-12
+=== g-log-sharp
+Among all paths of length $n$ that reach the level $j$, do more of them end above $j$ or below $j$?
+:a Equally many. After the first visit of $j$ the future is symmetric: flipping all later signs turns an end point above $j$ into one below $j$, and back.
+=== g-log-scales
+A union bound over a million almost identical events, and a union bound over a million unrelated events, give the same number. For which of the two is it far from the truth?
+:a For the almost identical events. Their union has nearly the probability of one of them. The union bound sees only the number of events, not how much they overlap.
+# g-place
+=== g-place-set
+You know that $f_n(x)\to f(x)$ for every fixed $x$. You choose a point $x_n$ after you have seen $f_n$. Does $f_n(x_n)-f(x_n)$ go to 0?
+:a Not in general. For $f_n(x)=x^n$ and $x_n=1-\tfrac1n$ the difference goes to $e^{-1}$. In learning theory the point is a predictor that was chosen with the data, and this is why pointwise laws of large numbers are not enough.
+# g-hilb
+=== g-hilb-adjoint
+Minimize $\sum_k(\tfrac{x_k}k-\tfrac1k)^2$ over all sequences with $\sum x_k^2\lt\infty$. What is the smallest value, and which $x$ reaches it?
+:a The infimum is 0, approached by $(1,\dots,1,0,0,\dots)$. No square-summable sequence reaches it. A least squares problem without a solution does not exist in finite dimensions.
+=== g-hilb-compact
+A continuous function on a closed bounded set of $\R^d$ has a maximum. Is there a bounded quadratic form on the unit ball of a Hilbert space without a maximum?
+:a Yes: $\int_0^1tf(t)^2dt$ for $\int f^2\le1$. The supremum is 1. To come close to it, $f$ has to concentrate near $t=1$, and no function sits exactly there.
+=== g-hilb-rkhs
+The kernel matrix of $n$ points has $n$ eigenvalues. After division by $n$, do the largest ones settle down as $n$ grows?
+:a Yes, with an error of order $1/\sqrt n$. The limit is the spectrum of an operator that depends on the kernel and on the law of the data. The size of the matrix grows, but all these matrices approximate the same object.
+# g-weak
+=== g-weak-events
+$X_n=\tfrac1n$ converges to $0$. Does $P(X_n\le0)$ converge to $P(0\le0)$?
+:a No: $P(X_n\le0)=0$ for all $n$, and the limit probability is 1. The event has its boundary exactly where the limit has its mass.
+=== g-weak-bounded
+Every sequence of laws on $[0,1]$ has a subsequence that converges in law. Is this true for laws on the whole line?
+:a No. The point masses $\delta_n$ run away to infinity. If the mass stays in bounded regions up to a small rest, uniformly in $n$, the statement is true again.
+=== g-weak-w2
+A model produces a perfect sample with probability $1-\tfrac1n$ and the value $\sqrt n$ otherwise. The target is the constant 0. Is the model good for large $n$?
+:a In total variation yes, the error is $\tfrac1n$. In mean square no, $\E X^2=1$ for every $n$. "Good" depends on the distance, and the two answers are both correct.
+# g-emp
+=== g-emp-uniform
+For every fixed finite set $A$ the share of data points in $A$ goes to $P(A)=0$ if $P$ has a density. Is the largest share over all finite sets small for large $n$?
+:a No, it is 1 for every $n$: take the sample itself as $A$. The set depends on the data. This is the difference between checking one hypothesis and choosing the best of many.
+=== g-emp-rates
+Two models have risks that differ by $0.001$. Do you need about $10^6$ observations to find the better one, as the size of a standard error $1/\sqrt n$ suggests?
+:a Only if their losses fluctuate independently. If the two models agree on almost every observation, the *difference* of the losses has a small variance, and far fewer observations are enough.
+=== g-emp-near
+The class of all Lipschitz functions is large. Does the error of least squares depend on the size of the whole class?
+:a Only on the size of the class near the true function. The estimator will be close to it, so functions that are far away do not compete.
+# g-lan
+=== g-lan-scale
+How far must two normal means be apart so that 100 observations with variance 1 can tell them apart, but not with certainty?
+:a About $0.1$ to $0.4$, a few multiples of $1/\sqrt{100}$. On this scale the likelihood ratio stays random for every sample size. All of large-sample theory happens there.
+=== g-lan-smooth
+The density $\tfrac12e^{-|x-\theta|}$ has a kink and no derivative at $x=\theta$. Can the usual large-sample theory hold for $\theta$?
+:a Yes. What counts is the mean square of the error of the linear approximation, and one point does not contribute to an integral.
+=== g-lan-failure
+The largest of $n$ uniform observations on $(0,\theta)$ estimates $\theta$. Is its error of order $1/\sqrt n$ or $1/n$?
+:a Of order $1/n$: the gaps between neighboring observations have the length $\theta/n$. The mean of the sample, doubled, has an error of order $1/\sqrt n$. The information about an edge sits in the extreme observation.
+# g-func
+=== g-func-curve
+The mean of a sample has the variance $\sigma^2/n$ whatever the shape of the law is. Does the median have a variance formula that depends only on $\sigma^2$?
+:a No. It depends on the height of the density at the median. If few observations fall near the middle, the median moves a lot.
+=== g-func-paths
+You add a small amount $\eps$ of mass at the point $x$ to a law and rescale. How much do the mean and the variance change, per $\eps$?
+:a The mean by $x-\mu$, the variance by $(x-\mu)^2-\sigma^2$. These are the influence functions. They say which observations matter for the estimate.
+=== g-func-score
+You estimate a slope $\theta$ and need two regression functions first. Each has an error of 10 percent. Must the error in $\theta$ be of the size 10 percent?
+:a Not if the equation for $\theta$ contains the errors only as products. Then it is of the size 1 percent. The unit constructs such an equation.
+# g-mini
+=== g-mini-tests
+A colleague shows that three well-known estimators have an error of at least $c/n$. Is this a lower bound for the problem?
+:a No. It says something about three estimators. A lower bound for the problem must cover every function of the data, so it cannot look at estimators one by one. It looks at the laws of the data.
+=== g-mini-sparsemean
+You observe $10^6$ noisy numbers. Ten of them have a mean different from 0, and you do not know which ones. How large must these means be, in units of the noise, so that you can see them?
+:a About 5. The largest of a million pure noise values is about $\sqrt{2\log10^6}\approx5.3$. An effect of size 2 disappears in the crowd. This is the origin of the logarithm.
+=== g-mini-cube
+A smooth curve may have many small bumps. Which bumps are the worst ones for an estimator: many tiny ones or a few large ones?
+:a The ones that are just invisible in the noise. Larger bumps would be detected, smaller ones would cost little. The lower bound is found by looking for this size.
+# g-lasso
+=== g-lasso-lassobasic
+You have 200 observations and 1000 candidate variables. Least squares has infinitely many solutions with error 0. Can any method predict well?
+:a Yes, if only a few variables matter. The method must prefer simple solutions. The question is how much the variables may overlap.
+=== g-lasso-design
+A variable is entered twice in a data set by mistake. Which results of a regression are damaged: the predictions or the coefficients?
+:a The coefficients of the two copies. Only their sum has a meaning. The predictions do not change.
+=== g-lasso-interpolate
+A model reproduces 100 noisy measurements exactly, including the noise. Must its prediction for a new point be bad?
+:a Not necessarily. If the model has thousands of directions that hardly matter for the prediction, the noise can be hidden there.
+# g-opt
+=== g-opt-primal
+You minimize a cost under a budget. How much is one more unit of budget worth?
+:a The multiplier of the constraint, if it exists. It is the slope of the optimal cost as a function of the budget. At a kink or at a point where the budget is just enough for one plan it may not exist.
+=== g-opt-select
+The equation $w_1+w_2=2$ has many solutions. Gradient descent on $(w_1+w_2-2)^2$ starts at 0. Which solution does it find, and could another method find another one?
+:a $(1,1)$, because both coordinates always receive the same gradient. If the second coordinate has a step size three times as large, the answer is $(0.5,1.5)$. The loss is 0 in both cases.
+=== g-opt-noise
+SGD with a constant step does not converge. Is the law of its iterates after a long time a normal law?
+:a For very small steps approximately. For larger steps it keeps the shape of the noise. With random signs and a suitable step it is exactly uniform.
+# g-flow
+=== g-flow-flow
+Two systems of linear equations $\dot r=-Kr$ and $\dot r=-\bar Kr$ have almost the same matrix. Are their solutions close for all times?
+:a For a fixed time yes. For all times only if both decay in every direction that matters. If $\bar K$ has a direction in which nothing decays and $K$ decays there very slowly, the solutions separate after a long time.
+=== g-flow-regimes
+A network of $m$ neurons must change its output by 1. Is it enough that every neuron changes a little, or must every neuron change a lot?
+:a This depends on how the output is scaled. With the factor $\tfrac1{\sqrt m}$ changes of the size $\tfrac1{\sqrt m}$ are enough, if they point in the same direction. With $\tfrac1m$ each neuron must change by about 1.
+=== g-flow-order
+A formula is correct up to an error of order $\tfrac1{m^2}$ for every fixed depth. Is it correct for a network with depth equal to its width?
+:a Not necessarily. The constant in front of $\tfrac1{m^2}$ can grow like the square of the depth, and then the error is of order 1.
+# g-rev
+=== g-rev-denoise
+A network is asked to predict the noise that was added to an image. Can it ever reach loss 0?
+:a No. The same noisy image can come from different pairs of image and noise. The best prediction is the average of the possible noises, and the rest of the loss stays.
+=== g-rev-generators
+A film of diffusing particles is played backward. Does it look like a diffusion?
+:a Yes, but with an additional drift toward the regions of high density. Without this drift the particles in the backward film would not find their way back.
+=== g-rev-measure
+A positive random process has no drift, so each small step has mean 0 given the past. Must its mean stay constant?
+:a Not always. The steps can become so large that the mean is lost in rare events that escape. Then the process is a local martingale and not a martingale, and it is useless as a density.
+# g-ot
+=== g-ot-plans
+Two heaps of sand lie on a line. How do you move one into the shape of the other with the smallest mean squared distance per grain?
+:a Keep the order: the leftmost grain goes to the leftmost place, and so on. If two grains cross, exchanging their goals never makes the cost larger.
+=== g-ot-maps
+There are many ways to turn one Gaussian cloud into another one of the same shape, for example with an additional rotation. Which one moves the points least?
+:a The one without rotation, more precisely a symmetric positive definite matrix. It is the gradient of a convex function, and this is the general test for the best way.
+=== g-ot-distances
+The true law sits on two points. The model returns these points with a tiny blur. Is the model good?
+:a For the eye and for the transport distance it is almost perfect. For total variation it is as bad as possible, because it never hits the two points exactly.

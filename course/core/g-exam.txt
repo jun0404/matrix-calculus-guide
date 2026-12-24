@@ -1,0 +1,196 @@
+# g-exam G14
+label: Module G14
+title: Two Qualifying-Style Examinations with Marking Guides
+short: Two examinations
+src: New graduate module. One examination for each semester.
+These two papers have the form of a written qualifying examination. They ask you to choose a method, to prove, and to judge the scope of a claim. No question can be answered by quoting a theorem of the course alone.
+:goal
+- Work for three hours without the course.
+- Mark your own paper with a guide, point by point.
+- Turn lost points into a list of sections to repeat.
+:note Rules
+**Time.** 180 minutes for each paper. Every question has 25 points. Questions 1 to 4 are all required. A pass is 60 points with at least 10 points in three questions.
+
+**Allowed.** Paper, a pen, and one sheet with your own notes. Close the solutions before you start. They stay closed until you open them.
+
+**After the paper.** Mark a solution step only if it is written on your paper. "I would have known this" is no point. Each marking guide ends with the sections to repeat. Put these questions on your review list.
+=== one | Examination I: analysis, probability, inference, learning theory
+:problem i1 | Question I.1: limits of laws and moments | 3
+$X_n$ has the law $\mu_n=(1-p_n)N(0,1)+p_nN(0,s_n^2)$ with $p_n\to0$ and $s_n\ge1$.
+
+(a) (6 points) Prove $\mu_n\Rightarrow N(0,1)$ and bound the total variation distance.
+
+(b) (7 points) Find a necessary and sufficient condition on $(p_n,s_n)$ for $W_2(\mu_n,N(0,1))\to0$. Prove both directions.
+
+(c) (6 points) Let $\bar X$ be the mean of $n$ independent copies of $X_n$. For $p_n=\tfrac1{n^2}$, $s_n=n$ find the limit law of $\sqrt n\bar X$ and the limit of its variance. Are they compatible?
+
+(d) (6 points) A colleague concludes from (c) that confidence intervals of the form $\bar X\pm1.96/\sqrt n$ have coverage tending to 95 percent, and that the mean squared error of $\bar X$ is approximately $\tfrac1n$. Judge both statements.
+:sol
+(a) For $|f|\le1$, $|\int fd\mu_n-\int fdN(0,1)|\le2p_n$. So the laws converge, and $\mathrm{TV}\le p_n$.
+
+(b) The second moment is $1-p_n+p_ns_n^2$. By [[g-weak-main]] and (a), $W_2\to0$ if and only if the second moments converge to 1, that is $p_ns_n^2\to0$ (since $p_n\to0$). Direct proof of one direction: $|\sqrt{1-p_n+p_ns_n^2}-1|\le W_2$. Of the other: couple $X_n=Z$ with probability $1-p_n$ and $X_n=s_nZ$ otherwise, with the same $Z$. The cost is $p_n(s_n-1)^2\le p_ns_n^2$.
+
+(c) The probability that at least one of the $n$ copies comes from the second component is at most $np_n=\tfrac1n\to0$. On the complement $\sqrt n\bar X$ has the law of $\sqrt n\bar Z$, which is $N(0,1)$. So $\sqrt n\bar X\Rightarrow N(0,1)$. The variance is $\Var X_n=1-p_n+p_ns_n^2=2-\tfrac1{n^2}\to2$. There is no contradiction: $n\bar X^2$ is not uniformly integrable.
+
+(d) The first statement is correct, because coverage is the probability of an event with a boundary of measure 0 under the limit. The second is wrong: the mean squared error is about $\tfrac2n$. Half of it comes from events with a probability of about $\tfrac1n$.
+:rubric
+**(a) 6:** bound for bounded functions 3, conclusion for the law 1, total variation 2. **(b) 7:** second moment 2, necessity by a bound for all couplings 2, sufficiency by a coupling or by the theorem 3. **(c) 6:** the rare event 2, limit law 2, variance 1, reason for the difference 1. **(d) 6:** coverage correct with a reason 3, squared error wrong with the right value 3.
+
+**Repeat if points were lost:** (a) and (b) [[g-weak-main]], (c) [[g-weak-moments]], (d) [[g-weak-port]].
+:problem i2 | Question I.2: complexity of a class | 3
+Let $x_1\lt\dots\lt x_n$ be fixed and $\mathcal F_k$ the class of functions $\sum_{j=1}^k\mathbf 1\{a_j\lt x\le b_j\}$ with $a_1\le b_1\le a_2\le\dots\le b_k$ (unions of at most $k$ disjoint intervals).
+
+(a) (5 points) Write $n\widehat{\mathfrak R}_n(\mathcal F_k)$ as the mean of a maximum over the walk $S$.
+
+(b) (6 points) Prove $\widehat{\mathfrak R}_n(\mathcal F_k)\le\tfrac{Ck}{\sqrt n}$.
+
+(c) (8 points) Prove a better bound of the form $C\sqrt{\tfrac{k\log(en/k)}n}$ for $k\le n$, by counting patterns.
+
+(d) (6 points) For $k=n$ compute the complexity and check whether (b) and (c) are of the right order there. For fixed $k$ and $n\to\infty$, which bound is better, and what does this say about the logarithm in (c)?
+:hint For (c) a pattern is determined by at most $2k$ positions.
+:sol
+(a) $n\widehat{\mathfrak R}_n=\E\max\sum_{j\le k}(S_{q_j}-S_{p_j})$ over $0\le p_1\le q_1\le p_2\le\dots\le q_k\le n$.
+
+(b) Each difference is at most $\max_iS_i-\min_iS_i$. So the maximum is at most $k(\max S-\min S)$, with the mean $2k\,\E\max S\le2k\sqrt n$ by symmetry and [[g-log-exactmean]].
+
+(c) A pattern is determined by the $2k$ positions in $\{0,\dots,n\}$. The number of patterns is at most $\binom{n+2k}{2k}\le\big(\tfrac{e(n+2k)}{2k}\big)^{2k}\le\big(\tfrac{3en}{2k}\big)^{2k}$ for $k\le n$. Each pattern has length at most $\sqrt n$. Massart's lemma gives $\sqrt{\tfrac{4k\log(3en/(2k))}n}$, and $\log\tfrac{3en}{2k}\le2\log\tfrac{en}k$.
+
+(d) For $k=n$ every sign pattern can be selected: take exactly the points with $\epsilon_i=1$. So $\widehat{\mathfrak R}_n=\tfrac12$. (b) gives $C\sqrt n$, useless. (c) gives a constant, the right order. For fixed $k$, (b) is of order $\tfrac1{\sqrt n}$ and (c) of order $\sqrt{\tfrac{\log n}n}$. So for fixed $k$ the logarithm belongs to the proof. (In fact chaining gives $C\sqrt{k/n}$ for all $k\le n$, because this class has a VC dimension of at most $2k$.)
+:rubric
+**(a) 5:** differences of the walk 3, order of the positions 2. **(b) 6:** bound by the range 3, mean of the range 3. **(c) 8:** counting 4, Massart with the right length 2, simplification 2. **(d) 6:** value $\tfrac12$ with the reason 3, comparison 2, statement about the logarithm 1.
+
+**Repeat if points were lost:** (a) [[g-log-ties]], (b) [[g-log-main]], (c) [[gen-p2]], (d) [[g-log-chain]].
+:problem i3 | Question I.3: a model that is not regular | 3
+$X_1,\dots,X_n$ are independent with density $p_\theta(x)=2(x-\theta)$ for $\theta\lt x\lt\theta+1$.
+
+(a) (6 points) Find the limit law of $\sqrt n(M-\theta)$ with $M=\min X_i$.
+
+(b) (6 points) Show that the squared Hellinger distance between $\theta$ and $\theta+u$ is at least $u^2$ for $0\lt u\lt1$, and that it is not $O(u^2)$. (Consider both ends of the interval.)
+
+(c) (7 points) Find an estimator with an error of order $\tfrac1n$ and prove it. Which end of the support does it use?
+
+(d) (6 points) Can any estimator have an error of smaller order than $\tfrac1n$? Prove your answer with two hypotheses.
+:hint At the upper end the density jumps from 2 to 0.
+:sol
+(a) $P(X-\theta\le t)=t^2$, so $P(\sqrt n(M-\theta)\gt t)=(1-\tfrac{t^2}n)^n\to e^{-t^2}$.
+
+(b) On $(\theta,\theta+u)$ the second density is 0: contribution $\int_0^u2x\,dx=u^2$. On $(\theta+1,\theta+1+u)$ the first density is 0: contribution $\int_{1-u}^12x\,dx=2u-u^2$. So the squared distance is at least $2u$, which is not $O(u^2)$.
+
+(c) $\hat\theta=\max X_i-1$. $P(\theta+1-\max X_i\gt\tfrac tn)=\big((1-\tfrac tn)^2\big)^n\to e^{-2t}$. So $n(\theta-\hat\theta)\Rightarrow\operatorname{Exp}$ with mean $\tfrac12$. It uses the upper end, where the density jumps. The lower end has density 0 and carries less information.
+
+(d) No. The squared distance is at most $4u$: the two ends contribute $u^2+(2u-u^2)=2u$, and in the middle $\big(\sqrt{2x}-\sqrt{2(x-u)}\big)^2\le2u$, because $(\sqrt a-\sqrt b)^2\le|a-b|$. For $u=\tfrac1{4n}$, $nH^2\le1$, and by [[g-lan-p-hell]] every test between $\theta$ and $\theta+u$ has error probabilities with a sum of at least $\tfrac18$. By [[fr-map-o-twopoint]] the squared error is at least of order $u^2$, that is $\tfrac1{n^2}$.
+:rubric
+**(a) 6:** distribution function 3, limit 3. **(b) 6:** lower end 2, upper end 3, conclusion 1. **(c) 7:** estimator 3, limit law or a bound 3, the role of the jump 1. **(d) 6:** upper bound of the distance 3, reduction to a test 3.
+
+**Repeat if points were lost:** (a) to (c) [[g-lan-unif]], (d) [[g-lan-p-hell]] and [[fr-map-o-twopoint]].
+:problem i4 | Question I.4: nuisance functions | 3
+Observations $(Y,R,X)$ as in a study with missing outcomes: $Y$ is seen only if $R=1$, $\E[Y\mid R,X]=\mu_0(X)$, $\pi_0(X)=P(R=1\mid X)\ge0.1$. The parameter is $\theta_0=\E Y$.
+
+(a) (5 points) Show that $\E\tfrac{RY}{\pi_0(X)}=\theta_0$. Compute the first-order error of the estimator $\tfrac1n\sum\tfrac{R_iY_i}{\hat\pi(X_i)}$ with respect to an error $\delta\pi$ of $\hat\pi$.
+
+(b) (7 points) For $\psi=\mu(X)+\tfrac R{\pi(X)}(Y-\mu(X))-\theta$ prove the exact formula for $\E\psi$ at $\theta_0$ and arbitrary $(\mu,\pi)$, $\pi\ge0.1$.
+
+(c) (7 points) State and prove a limit theorem for the cross-fitted estimator. Name each assumption where you use it.
+
+(d) (6 points) The data contain 3 visits per person. The authors use folds of visits and the standard error of independent rows. List the two errors, say which of them is repaired by folds of persons, and how the other is repaired.
+:sol
+(a) $\E[RY\mid X]=\pi_0(X)\mu_0(X)$. With $\hat\pi=\pi_0+\delta\pi$ the mean is $\E\tfrac{\pi_0\mu_0}{\pi_0+\delta\pi}=\theta_0-\E\tfrac{\mu_0\delta\pi}{\pi_0}+O(\delta\pi^2)$, linear in the error.
+
+(b) $\E[\psi\mid X]=\mu+\tfrac{\pi_0}\pi(\mu_0-\mu)-\theta_0$, so $\E\psi=\E(\mu-\mu_0)\tfrac{\pi-\pi_0}\pi$.
+
+(c) **Theorem.** Let $\hat\mu,\hat\pi$ for fold $k$ depend only on the other folds, $|Y|,|\hat\mu|\le C$, $\hat\pi\ge0.1$, $\norm{\hat\mu-\mu_0}_2+\norm{\hat\pi-\pi_0}_2\to0$ and $\norm{\hat\mu-\mu_0}_2\norm{\hat\pi-\pi_0}_2=o(n^{-1/2})$ in probability. Then $\sqrt n(\hat\theta-\theta_0)\Rightarrow N(0,\Var\psi_0)$ with $\psi_0$ at the true functions. *Proof.* Write $\sqrt n(\hat\theta-\theta_0)=\tfrac1{\sqrt n}\sum\psi_0(W_i)+\tfrac1{\sqrt n}\sum(\hat\psi-\psi_0)(W_i)$. Given the other folds the second sum has independent terms in fold $k$ (cross-fitting). Their mean is at most $10\norm{\hat\mu-\mu_0}\norm{\hat\pi-\pi_0}=o_P(n^{-1/2})$ by (b). Their variance is at most $C'(\norm{\hat\mu-\mu_0}^2+\norm{\hat\pi-\pi_0}^2)\to0$, since all quantities are bounded and $\pi\ge0.1$. Chebyshev's inequality gives $o_P(1)$. The first sum converges by the central limit theorem.
+
+(d) First, visits of one person in different folds: the nuisance functions depend on the scored person, and the conditional argument in (c) fails. Folds of persons repair this. Second, the standard error treats 3 correlated visits as independent. One has to add the values of $\hat\psi$ for each person and use the variance of these sums. Folds of persons alone do not repair it.
+:rubric
+**(a) 5:** identification 2, linear error 3. **(b) 7:** conditional mean 3, product form 4. **(c) 7:** complete statement 3, bias by the product 2, variance with cross-fitting 2. **(d) 6:** both errors named 2, correct repair for each 4.
+
+**Repeat if points were lost:** (a) and (b) [[g-func-exact]] and [[g-func-p-aipw]], (c) [[g-func-dml]], (d) [[g-func-cluster]].
+=== two | Examination II: optimization, high dimensions, networks, diffusion
+:problem ii1 | Question II.1: which solution? | 3
+$X\in\R^{n\times d}$ has rank $n\lt d$, $L(w)=\tfrac1{2n}\norm{Xw-y}^2$.
+
+(a) (7 points) Gradient flow $\dot w=-P\nabla L(w)$ with fixed $P\succ0$ starts at $w_0$. Find the limit and the quantity that it minimizes. Prove both.
+
+(b) (6 points) Now the metric changes once: $P=I$ up to the time $\tau$, afterwards $P=\operatorname{diag}(p)$. Show with $n=1$, $d=2$ that the limit depends on $\tau$ and is not the minimizer of a norm of either kind.
+
+(c) (6 points) For $\hat w_\mu=\argmin L(w)+\tfrac\mu2(w-w_0)^TP^{-1}(w-w_0)$ show that $\hat w_\mu$ converges for $\mu\to0$ to the limit in (a).
+
+(d) (6 points) "Since training and ridge regression with small penalty have the same limit, early stopping is the same as ridge." Give a correct statement and one numerical example that shows that the two are not equal.
+:sol
+(a) With $w=P^{1/2}v$, $\tilde X=XP^{1/2}$: $\dot v=-\tfrac1n\tilde X^T(\tilde Xv-y)$. The component in the null space of $\tilde X$ is constant, the residual $e=\tilde Xv-y$ satisfies $\dot e=-\tfrac1n\tilde X\tilde X^Te$ and tends to 0, because $\tilde X\tilde X^T\succ0$. So $w_\infty=w_0+PX^T(XPX^T)^{-1}(y-Xw_0)$. Among the solutions it minimizes $(w-w_0)^TP^{-1}(w-w_0)$, because $v_\infty-v_0$ lies in the range of $\tilde X^T$, which is orthogonal to the null space.
+
+(b) $X=(1,1)$, $y=2$, $w_0=0$. In the first phase $w=(a,a)$ with $a=1-e^{-2\tau}$. The second phase starts there and adds a multiple of $(p_1,p_2)$ until the sum is 2: $w_\infty=(a,a)+\tfrac{2-2a}{p_1+p_2}(p_1,p_2)$. For $p=(1,3)$: $w_\infty=\big(a+\tfrac{1-a}2,\ a+\tfrac{3(1-a)}2\big)$. For $0\lt\tau\lt\infty$ it lies strictly between $(1,1)$ and $(0.5,1.5)$, the minimizers of the two norms.
+
+(c) $\hat w_\mu=w_0+PX^T(XPX^T+n\mu I)^{-1}(y-Xw_0)$ from the normal equations. $XPX^T$ is invertible, so the inverse converges.
+
+(d) Correct: in each eigenmode $\lambda$ early stopping at time $t$ multiplies by $1-e^{-t\lambda}$ and ridge by $\tfrac\lambda{\lambda+\mu}$. With $\mu=\tfrac1t$ they agree up to constant factors. Example $\lambda=1$, $t=1$: $0.632$ and $0.5$.
+:rubric
+**(a) 7:** change of variables 2, conserved component 2, limit 2, minimality 1. **(b) 6:** first phase 2, second phase 2, comparison 2. **(c) 6:** formula 3, limit 3. **(d) 6:** filters 3, statement with constants 1, example 2.
+
+**Repeat if points were lost:** (a) to (c) [[g-opt-precond]], (d) [[g-cum-e2]].
+:problem ii2 | Question II.2: sparsity from both sides | 3
+$Y=\theta+\epsilon Z$ in $\R^d$, $Z\sim N(0,I)$, and $\theta$ has at most $s$ nonzero entries, all of them nonnegative. Loss $\norm{\hat\theta-\theta}^2$.
+
+(a) (7 points) Give an estimator that uses the sign information and prove an upper bound of order $\epsilon^2s\log(ed/s)$.
+
+(b) (8 points) Prove a lower bound of the same order for $d\ge100s$. You may use the packing lemma of the course without proof. State it exactly.
+
+(c) (5 points) Does the sign information change the rate? Compare with the class without the restriction, and explain which part of your proof answers the question.
+
+(d) (5 points) A competitor proposes an estimator with the risk $\epsilon^2s$ on all $\theta$ with one *fixed* support that he does not tell you. Why is this no contradiction to (b)?
+:sol
+(a) $\hat\theta_i=(Y_i-\lambda)_+$ with $\lambda=\epsilon\sqrt{2\log(ed/s)}$. For $\theta_i=0$ the mean square is $\epsilon^2\E(Z-\tau)_+^2\le\tfrac12\epsilon^2e^{-\tau^2/2}=\tfrac{\epsilon^2s}{2ed}$. For $\theta_i\gt0$: $|(\theta_i+\epsilon Z_i-\lambda)_+-\theta_i|\le\lambda+\epsilon|Z_i|$, since $u\mapsto u_+$ is a contraction and $\theta_i=(\theta_i)_+$. So the mean square is at most $2\lambda^2+2\epsilon^2$. Sum: $\epsilon^2s\big(4\log\tfrac{ed}s+2+\tfrac1{2e}\big)$.
+
+(b) Lemma: for $d\ge100s$ there are $M$ sets of $s$ elements with pairwise intersections smaller than $\tfrac s2$ and $\log M\ge\max(4\log2,\tfrac s4\log\tfrac{ed}s)$. Take $\theta_S=a\mathbf 1_S$, $a\gt0$. They are nonnegative. $\norm{\theta_S-\theta_T}^2\ge a^2s$ and $\KL\le\tfrac{sa^2}{\epsilon^2}$. With $\tfrac{sa^2}{\epsilon^2}=\tfrac14\log M$ Fano's inequality gives an error probability of at least $\tfrac12$, and the risk is at least $\tfrac{a^2s}4\cdot\tfrac12=\tfrac{\epsilon^2\log M}{32}\ge\tfrac{\epsilon^2s}{128}\log\tfrac{ed}s$.
+
+(c) No. The hypotheses in the lower bound have positive entries only. So the lower bound for the full class was already a lower bound for the smaller class. The difficulty is the position of the entries, not their sign.
+
+(d) The class in (b) contains all supports. An estimator that is good on one support is bad on others. The supremum over the class sees the others.
+:rubric
+**(a) 7:** estimator 2, zero coordinates 2, nonzero coordinates 2, sum 1. **(b) 8:** exact lemma 2, hypotheses 1, distance and divergence 2, balance 2, conclusion 1. **(c) 5:** answer 2, reason from the hypotheses 3. **(d) 5:** the class 3, the supremum 2.
+
+**Repeat if points were lost:** (a) and (b) [[g-mini-sparse]], (c) and (d) [[g-mini-point]] and [[g-mini-p-assess]].
+:problem ii3 | Question II.3: width, time and features | 3
+$f(x)=m^{-a}\sum_{j\le m}u_jw_jx$ with scalar input, both layers trained with the clock $m^{2a-1}$ on one point $x=1$ with label $y$ and loss $\tfrac12(f-y)^2$. The entries at the start are independent $N(0,1)$.
+
+(a) (7 points) Derive the equations for $f$ and $K=\tfrac1m(\norm u^2+\norm w^2)$ and find a conserved quantity.
+
+(b) (6 points) Find the limit of $K_\infty$ for $m\to\infty$, $a=\tfrac12$ and $a=1$, fixed $y$. State the order of the limits that you take.
+
+(c) (6 points) For $a=\tfrac12$ let $y=\sqrt m\,z$. Find the limit of $K_\infty$. Which general statement about "lazy training" does this correct?
+
+(d) (6 points) A network with $L$ layers has a quantity with exact value $(1+\tfrac cm)^L$. An article proves $1+\tfrac{cL}m+O(m^{-2})$ for fixed $L$ and applies it to $L=m$. Compute the error in the limit for $c=1$, and say what the article would have to prove.
+:sol
+(a) $\dot u=-m^{a-1}w(f-y)$, $\dot w=-m^{a-1}u(f-y)$. $\dot f=-K(f-y)$, $\dot K=-4m^{2a-2}f(f-y)$. $K^2-4m^{2a-2}f^2$ is constant.
+
+(b) Training converges for fixed $m$: $K$ stays positive as long as $f\neq y$ (if $K_0\gt2m^{a-1}|f_0|$, which holds by $2|u_jw_j|\le u_j^2+w_j^2$ almost surely, then $K^2\ge K_0^2-4m^{2a-2}f_0^2\gt0$). So first $t\to\infty$, then $m\to\infty$: $K_\infty^2=K_0^2+4m^{2a-2}(y^2-f_0^2)$. $K_0\to2$. For $a=\tfrac12$, $f_0=O_P(1)$ and $K_\infty\to2$. For $a=1$, $f_0\to0$ and $K_\infty\to2\sqrt{1+y^2}$.
+
+(c) $K_\infty^2\to4+4z^2$. Wide networks in the scaling $m^{-1/2}$ are lazy only for outputs of order 1. The size of the target compared with $\sqrt m$ matters.
+
+(d) $(1+\tfrac1m)^m\to e=2.718$, against $1+1=2$. The error is $0.718$ and does not go to 0. The article would need a remainder that is uniform in $L\le m$, or an expansion in the variable $\tfrac Lm$ to all orders.
+:rubric
+**(a) 7:** two equations 4, conserved quantity 3. **(b) 6:** formula 2, both limits 3, order of the limits 1. **(c) 6:** limit 3, corrected statement 3. **(d) 6:** error 3, missing uniformity 3.
+
+**Repeat if points were lost:** (a) to (c) [[g-flow-exactk]], (d) [[g-flow-depth]].
+:problem ii4 | Question II.4: a sampler and its theorem | 3
+Data $q_0=\tfrac12\delta_{-1}+\tfrac12\delta_1$ on the line, forward process $dX=-X\,dt+\sqrt2\,dB$, $\gamma=N(0,1)$.
+
+(a) (6 points) Compute the score of $q_t$ and the behavior of its Lipschitz constant for $t\to0$.
+
+(b) (6 points) Bound $\mathrm{TV}(q_T,\gamma)$ without using $\KL(q_0\|\gamma)$, and evaluate your bound for $T=4$.
+
+(c) (7 points) The sampler uses a score with $\E\norm{\hat g-\nabla\log q_t}^2\le\eps^2$ at all times (exact solver) and stops at $\delta\gt0$. Prove a bound for the total variation distance between its output and $q_\delta$. Name the measure, the filtration and the direction of the divergence. Localize where necessary.
+
+(d) (6 points) A user asks: "What is the probability that the output is exactly $1$ or $-1$? And how far is the output from the data?" Answer both with the correct distances for $\delta=0.01$.
+:sol
+(a) $q_t=\tfrac12N(-\alpha,s^2)+\tfrac12N(\alpha,s^2)$, $\alpha=e^{-t}$, $s^2=1-e^{-2t}$. $\nabla\log q_t(x)=\tfrac{\alpha\tanh(\alpha x/s^2)-x}{s^2}$. The slope at 0 is $\tfrac{\alpha^2-s^2}{s^4}\approx\tfrac1{4t^2}$ for small $t$.
+
+(b) $W_2(q_0,\gamma)^2=\E(\operatorname{sign}Z-Z)^2=2-2\sqrt{2/\pi}=0.404$. By [[g-ot-smooth]] $\KL(q_T\|\gamma)\le\tfrac{0.404}{2(e^{2T}-1)}$, and by Pinsker $\mathrm{TV}\le\tfrac{0.636}{2\sqrt{e^{8}-1}}=0.0058$.
+
+(c) Let $R$ be the law of the true reversed process $Y$ on $[0,T-\delta]$ and $\hat R$ that of the sampler with the same start $q_T$. Under $\hat R$ the driving noise is a Brownian motion for the filtration of the sampler path. $\theta=\sqrt2(\nabla\log q-\hat g)$. Stop at $\tau_n$, the first time with $\int\theta^2\ge n$. The stopped exponential has mean 1, and under $Q_n$ the path has the law of $Y$ up to $\tau_n$ (the true drift is Lipschitz on $[\delta,T]$, so the equation has one solution). $R(\tau_n\lt T-\delta)\le\tfrac1n\E_R\int\theta^2\le\tfrac{2\eps^2(T-\delta)}n\to0$. So $\KL(R\|\hat R)=\tfrac12\E_R\int\theta^2\le\eps^2(T-\delta)$. The direction is from the true law, because the score error is measured under it. Pinsker gives $\eps\sqrt{(T-\delta)/2}$. The start from $\gamma$ adds $\mathrm{TV}(q_T,\gamma)$ by data processing.
+
+(d) The probability is 0: the output has a density. In total variation the output is at distance 1 from the data for every quality of the score. In transport distance $W_2(q_\delta,q_0)^2\le\delta^2+2\delta=0.0201$, so $0.142$. This compares the *smoothed* law with the data. For the output one can add the bound of (c) only for functions that are bounded and Lipschitz.
+:rubric
+**(a) 6:** score 3, slope 2, behavior 1. **(b) 6:** transport distance or a simpler coupling 3, regularization bound 2, number 1. **(c) 7:** drift difference 1, measure and filtration 1, localization 2, limit 1, direction 1, result with the start 1. **(d) 6:** probability 0 2, distance 1 in total variation 1, transport bound 2, combination 1.
+
+**Repeat if points were lost:** (a) [[g-rev-score]], (b) [[g-ot-smooth]], (c) [[g-rev-crit]] and [[fr-diff-compare]], (d) [[g-ot-stop]].

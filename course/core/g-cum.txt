@@ -1,0 +1,327 @@
+# g-cum G13
+label: Module G13
+title: Cumulative Problem Sets for the Seven Graduate Sequences
+short: Cumulative problem sets
+src: New graduate module. Seven sets of five problems, one set for each sequence.
+After a unit you know which tool the next problem needs, because it is the tool of the unit. Here you do not know. Every set mixes the units of one sequence and contains five kinds of work: a calculation, a proof with a missing lemma that you have to find, a proof without help, a converse that fails, and a transfer to a new situation.
+:goal
+- Choose the tool yourself.
+- Write proofs that another person can check.
+- Find counterexamples to plausible converses.
+:note How to work with a set
+**Time.** Plan 3 to 4 hours for a set, in two sittings. Write your solution before you open ours. For a proof with a missing lemma first write down what you would need, then prove it.
+
+**Record.** Use the menu "My result" at each problem. "Solved with help" is an honest and useful mark. It puts nothing in your way, and the review list offers a related question later.
+
+**Which units belong to which set.** A: [[g-hilb]] and [[g-weak]]. B: [[g-log]] and [[g-emp]]. C: [[g-lan]] and [[g-func]]. D: [[g-mini]] and [[g-lasso]]. E: [[g-opt]]. F: [[g-flow]] and the section on attention in [[fr-icl]]. G: [[g-rev]], [[g-ot]] and the section on solvers in [[fr-diff]].
+=== a | Set A: Hilbert spaces and weak convergence
+:problem a1 | Calculation: a kernel of rank two | 2
+Let $P$ be uniform on $[-1,1]$ and $k(x,u)=1+xu$. (a) Find the positive eigenvalues and eigenfunctions of $T_k$ and check the trace. (b) Compute $f_\lambda=T_k(T_k+\lambda)^{-1}f$ for $f(x)=1+x$. (c) Compute $\norm{f_\lambda-f}_{L^2(P)}^2$ and its order for $\lambda\to0$. (d) What is the effective dimension $N(\lambda)$?
+:sol
+(a) $T_k1=1$ and $T_kx=x\,\E U^2=\tfrac x3$. The eigenvalues are $1$ and $\tfrac13$, with sum $\tfrac43=\E(1+X^2)$.
+
+(b) $f_\lambda=\tfrac1{1+\lambda}+\tfrac{1/3}{1/3+\lambda}x=\tfrac1{1+\lambda}+\tfrac x{1+3\lambda}$.
+
+(c) $\big(\tfrac\lambda{1+\lambda}\big)^2+\tfrac13\big(\tfrac{3\lambda}{1+3\lambda}\big)^2$, of order $4\lambda^2$.
+
+(d) $\tfrac1{1+\lambda}+\tfrac1{1+3\lambda}$.
+:problem a2 | Missing lemma: eigenvectors of a limit | 3
+Let $T$ be compact on a Hilbert space, let $T_n$ be bounded operators with $\norm{T_n-T}_{op}\to0$, and let $T_nx_n=\lambda_nx_n$ with $\norm{x_n}=1$, $\lambda_n\to\lambda\ne0$. Show that a subsequence of $(x_n)$ converges in norm to an eigenvector of $T$ for $\lambda$. First formulate the lemma that replaces compactness of the unit ball. Where does the claim fail for $\lambda=0$?
+:hint Which sequence converges in norm: $x_n$ or $Tx_n$?
+:sol
+**Lemma.** If $\norm{x_n}=1$ and $T$ is compact, a subsequence of $Tx_n$ converges in norm. *Proof.* A subsequence converges weakly to some $x$ ([[g-hilb-weakprop]]), and compactness gives $Tx_n\to Tx$.
+
+**Claim.** $\norm{\lambda_nx_n-Tx_n}=\norm{(T_n-T)x_n}\to0$. Along the subsequence $\lambda_nx_n\to Tx$, so $x_n\to\tfrac1\lambda Tx$ in norm because $\lambda\ne0$. The limit has norm 1. It is also the weak limit $x$. So $x=\tfrac1\lambda Tx$ and $\norm x=1$.
+
+For $\lambda=0$: $T=0$, $T_n=\tfrac1nI$ and $x_n=e_n$ orthonormal. Then $\lambda_n=\tfrac1n\to0$, and no subsequence of $e_n$ converges in norm.
+:problem a3 | Proof: a moment bound upgrades convergence | 2
+Let $\mu_n\Rightarrow\mu$ on $\R$ and $\sup_n\int|x|^{2+\eps}d\mu_n\le M$ for some $\eps\gt0$. (a) Prove $W_2(\mu_n,\mu)\to0$. (b) Prove the quantitative statement: if $W_1(\mu_n,\mu)=\delta_n$ for the quantile coupling, then $W_2(\mu_n,\mu)^2\le C\,\delta_n^{\eps/(1+\eps)}$ with a constant that depends on $M$ and $\eps$.
+:hint In (b) interpolate with Hölder's inequality between the powers $1$ and $2+\eps$ of $|X-Y|$.
+:sol
+(a) $x^2$ is uniformly integrable, so the second moments converge ([[g-weak-moments]]), and [[g-weak-main]] applies.
+
+(b) Let $D=|X_n-X|$ for the quantile coupling, $\E D=\delta_n$ and $\E D^{2+\eps}\le2^{1+\eps}(M+M)$, since the limit law satisfies the same moment bound by Fatou. Write $D^2=D^{a}\cdot D^{2-a}$ with $a=\tfrac\eps{1+\eps}$. Hölder's inequality with the exponents $\tfrac1a$ and $\tfrac1{1-a}$ gives $\E D^2\le(\E D)^a\big(\E D^{(2-a)/(1-a)}\big)^{1-a}$, and $\tfrac{2-a}{1-a}=2+\eps$. So $C=(2^{2+\eps}M)^{1/(1+\eps)}$.
+:problem a4 | Failed converse: densities | 2
+Scheffé's lemma says: if densities $f_n$ converge pointwise to a density $f$, the laws converge in total variation, and therefore in law. Show that the converse fails: give laws on $[0,1]$ with densities $f_n$ that converge in law to the uniform law, although $f_n(x)$ converges for almost no $x$ and the total variation distance stays away from 0. Compute $W_2$.
+:hint Oscillation.
+:sol
+$f_n(x)=1+\sin(2\pi nx)$. $F_n(x)=x+\tfrac{1-\cos(2\pi nx)}{2\pi n}\to x$ uniformly, so the laws converge. $\mathrm{TV}=\tfrac12\int_0^1|\sin(2\pi nx)|dx=\tfrac1\pi$ for every $n$. For irrational $x$ the numbers $nx$ modulo 1 are dense, so $f_n(x)$ does not converge.
+
+For $W_2$: $|F_n(x)-x|\le\tfrac1{\pi n}$ and $F_n(x)\ge x$. If $F_n(x)\ge u$ first happens at $x=F_n^{-1}(u)$, then $u=F_n(x)$ and $|u-x|\le\tfrac1{\pi n}$. So $W_2\le\tfrac1{\pi n}\to0$.
+:problem a5 | Transfer: comparing laws with a kernel | 3
+Let $k$ be a bounded continuous kernel on $\R^d$ with a separable space $\mathcal H$, and let $m_\mu=\int k_x\,d\mu(x)\in\mathcal H$. (a) Show $\norm{m_\mu-m_\nu}^2=\E k(X,X')-2\E k(X,Y)+\E k(Y,Y')$ with independent copies. (b) Show that $\mu_n\Rightarrow\mu$ implies $\norm{m_{\mu_n}-m_\mu}\to0$. (c) Show that the converse fails for $k(x,u)=1+xu$ on $[-1,1]$. (d) A two-sample test uses this norm. What does (c) say about it?
+:hint For (b) apply convergence in law to the pairs of independent variables.
+:sol
+(a) $\ip{m_\mu}{m_\nu}=\int\int k(x,u)d\mu(x)d\nu(u)$ by the reproducing property. Expand the square.
+
+(b) $k$ is bounded and continuous on $\R^d\times\R^d$. The product laws $\mu_n\otimes\mu_n$ and $\mu_n\otimes\mu$ converge in law to $\mu\otimes\mu$ (independent pairs with converging marginals). So all three terms in (a) converge to $\E k(X,X')$ for the law $\mu$, and the sum tends to 0.
+
+(c) $m_\mu(u)=1+u\,\E X$. All laws with the same mean have the same $m_\mu$, for example $\delta_0$ and the uniform law on $\{-1,1\}$.
+
+(d) With this kernel the test sees only differences of the mean. A kernel for which $\mu\mapsto m_\mu$ is one to one is called characteristic. The Gaussian kernel has this property.
+=== b | Set B: empirical processes and generalization
+:problem b1 | Calculation: intervals on three points | 1
+(a) Compute $\E\max_{0\le i\le j\le3}(S_j-S_i)$ and the empirical complexity of intervals on three distinct points. (b) Compare with thresholds. (c) Give the bound of Massart's lemma for both classes.
+:sol
+(a) The maxima for $+++,++-,+-+,+--,-++,-+-,--+,---$ are $3,2,1,1,2,1,1,0$ with the sum 11. So the mean is $\tfrac{11}8$ and the complexity $\tfrac{11}{24}=0.458$.
+
+(b) Thresholds: $\tfrac8{24}=0.333$ ([[g-log-p-three]]).
+
+(c) Intervals: 7 patterns, $\sqrt{2\log7/3}=1.14$. Thresholds: 4 patterns, $\sqrt{2\log4/3}=0.96$.
+:problem b2 | Missing lemma: a union of classes | 2
+Let $\mathcal F,\mathcal G$ be classes with $\widehat{\mathfrak R}_n(\mathcal F)\le a$ and $\widehat{\mathfrak R}_n(\mathcal G)\le b$. (a) Prove $\widehat{\mathfrak R}_n(\mathcal F\cup\mathcal G)\le a+b$ if both classes contain the function 0. (b) Show that this is false in general. (c) Find and prove a corrected bound for functions with values in $[-1,1]$.
+:hint What do you know about $\sup_{\mathcal F}$ if $0\in\mathcal F$?
+:sol
+(a) **Lemma.** If $0\in\mathcal F$, then $A=\sup_{\mathcal F}\tfrac1n\sum\epsilon_if(x_i)\ge0$ for every sign vector. The same holds for $B$ from $\mathcal G$. For nonnegative numbers $\max(A,B)\le A+B$. Take the mean.
+
+(b) $\mathcal F=\{1\}$ and $\mathcal G=\{-1\}$ have complexity 0, and the union has $\E\tfrac1n|S_n|\gt0$.
+
+(c) Choose $f_0\in\mathcal F$, $g_0\in\mathcal G$. Adding a fixed function does not change the complexity, since $\E\epsilon_i=0$. So $\max(A,B)\le\big(A-A_0\big)+\big(B-B_0\big)+\max(A_0,B_0)$ with $A_0=\tfrac1n\sum\epsilon_if_0(x_i)$, $B_0$ similarly, because $A-A_0\ge0$ and $B-B_0\ge0$. The mean is at most $a+b+\E\max(A_0,B_0)$, and by [[g-log-inc]] or directly $\E\max(A_0,B_0)=\tfrac12\E|A_0-B_0|\le\tfrac12\cdot\tfrac2{\sqrt n}=\tfrac1{\sqrt n}$.
+:problem b3 | Proof: no noise, fast rate | 2
+A finite class $\mathcal F$ of $N$ classifiers contains one with risk 0. Let $\hat f$ be any member with empirical error 0. (a) Prove directly, without Bernstein's inequality, that with probability at least $1-\delta$ its risk is at most $\tfrac{\log(N/\delta)}n$. (b) Derive a bound for the expected risk. (c) Compare with [[g-emp-fast]]: which $B$ applies?
+:sol
+(a) Let $\eps=\tfrac{\log(N/\delta)}n$. A fixed $f$ with risk larger than $\eps$ makes no error on $n$ independent points with probability at most $(1-\eps)^n\le e^{-n\eps}=\tfrac\delta N$. By the union bound with probability at least $1-\delta$ no such $f$ has empirical error 0. On this event the risk of $\hat f$ is at most $\eps$.
+
+(b) $\E R=\int_0^1P(R\gt u)du\le\int_0^1\min(1,Ne^{-nu})du\le\tfrac{\log N+1}n$.
+
+(c) $f^\star$ has loss 0, so $g_f=\ell_f\in\{0,1\}$ and $Pg_f^2=Pg_f$, $B=1$. The theorem gives $\tfrac{14}3$ in place of the constant 1.
+:problem b4 | Failed converse: fast without the condition | 2
+[[g-emp-fast]] says: the Bernstein condition implies a fast rate. (a) Show that the converse fails: give a class with two functions, a bounded loss and a law for which the condition fails for every $B$, and ERM has excess risk 0 for every $n$. (b) Now let the two constant classifiers have different risks, $P(Y=1)=\tfrac12+\gamma$ with a small $\gamma\gt0$. Show that the constant $B$ is then really paid: for some $n$ the expected excess risk is at least $c\tfrac Bn$ with an absolute constant $c\gt0$. (c) What do (a) and (b) say together about the role of the condition?
+:hint In (a) the two functions have the same risk.
+:hint In (b) take $n$ close to $\tfrac1{4\gamma^2}$.
+:sol
+(a) Two constant classifiers with $P(Y=1)=\tfrac12$. Both have the risk $\tfrac12$, so $Pg=0$ and $Pg^2=1$. No $B$ satisfies $1\le B\cdot0$. Whatever ERM chooses, the excess risk is 0.
+
+(b) $Pg=2\gamma$, $Pg^2=1$, $B=\tfrac1{2\gamma}$. For $n\approx\tfrac1{4\gamma^2}$ we have $\gamma\approx\tfrac1{2\sqrt n}$, and ERM chooses the wrong constant with a probability of about $\Phi(-1)=0.16$ ([[g-emp-slow]]). So the expected excess risk is about $0.16\cdot2\gamma=\tfrac{0.16}{\sqrt n}$. Since $B=\sqrt n$, this is $0.16\,\tfrac Bn$.
+
+(c) The condition is sufficient and not necessary. It can fail where the choice between two functions does not matter. Where the choice matters and the losses differ often, its constant is the true price.
+:problem b5 | Transfer: richer classes | 3
+For the regression model of [[g-emp-loc]] suppose the entropy in balls satisfies $\log N(\eps)\le K\eps^{-p}$ with $p\gt2$. (a) Why does the bound $G(r)\le\tfrac C{\sqrt n}\int_0^r\sqrt{\log N}$ fail? (b) Stop the chaining at a scale $\delta$ and use $\tfrac1n\sum\eps_ih(x_i)\le\norm\eps_n\norm h_n$ below it. Show $G(r)\le C'\big(\delta+n^{-1/2}\delta^{1-p/2}\big)$. (c) Optimize and give the rate for $\E\norm{\hat f-f^\star}_n^2$. (d) The minimax rate for such classes is $n^{-2/(2+p)}$ (quoted). Compare. What are the two possible explanations of the gap?
+:sol
+(a) $\int_0^r\eps^{-p/2}d\eps=\infty$ for $p\ge2$.
+
+(b) Replace each $h$ by the nearest element of a $\delta$-cover. The error is at most $\sigma\norm\eps_n\delta$ with mean at most $\sigma\delta$. The chain from $\delta$ to $r$ costs $\tfrac C{\sqrt n}\int_\delta^r\sqrt K\eps^{-p/2}d\eps\le\tfrac{C\sqrt K}{(p/2-1)\sqrt n}\delta^{1-p/2}$.
+
+(c) $\delta=n^{-1/p}$ balances both terms: $n^{-1/2}n^{-1/p+1/2}=n^{-1/p}$. So $G(r)\le C''n^{-1/p}$ for all $r$, and $r_\star^2$ is of order $n^{-1/p}$.
+
+(d) $\tfrac1p\lt\tfrac2{2+p}$ for $p\gt2$, so the bound is worse. Either the analysis loses something, or least squares itself is not optimal. For some classes the second is true: least squares over the full class can be suboptimal for $p\gt2$ (Birgé and Massart 1993, quoted). A gap between two bounds alone does not say which explanation holds.
+=== c | Set C: likelihood, influence and nuisance
+:problem c1 | Calculation: a scale-free ratio | 2
+$T(P)=\tfrac{\E X^2}{(\E X)^2}$ for positive $X$. (a) Derive the influence function. (b) Evaluate it and its variance for $X\sim\operatorname{Exp}(1)$. (c) Give an approximate 95 percent interval for $T$ from $n=400$ observations of an exponential law if the plug-in estimate is $2.1$, using the variance from (b).
+:hint For (b) use $\E X^k=k!$.
+:sol
+(a) With $\mu=\E X$, $m_2=\E X^2$: $\varphi(x)=\tfrac{x^2-m_2}{\mu^2}-\tfrac{2m_2(x-\mu)}{\mu^3}$.
+
+(b) $\mu=1$, $m_2=2$: $\varphi=x^2-2-4(x-1)=x^2-4x+2$. $\E\varphi^2=\E X^4-8\E X^3+20\E X^2-16\E X+4=24-48+40-16+4=4$.
+
+(c) $2.1\pm1.96\cdot\tfrac2{20}=2.1\pm0.196$. The value 2 is inside.
+:problem c2 | Missing lemma: one step is enough | 3
+Let $\theta\mapsto\dot\ell_\theta(x)$ be differentiable near $\theta_0$ with $|\ddot\ell_\theta(x)-\ddot\ell_{\theta_0}(x)|\le M(x)|\theta-\theta_0|$, $\E M\lt\infty$, $\E\dot\ell_{\theta_0}=0$, $\E\dot\ell_{\theta_0}^2=-\E\ddot\ell_{\theta_0}=I\in(0,\infty)$. Let $\tilde\theta$ satisfy $\sqrt n(\tilde\theta-\theta_0)=O_P(1)$. Show that $\hat\theta=\tilde\theta+\tfrac1{nI}\sum\dot\ell_{\tilde\theta}(X_i)$ satisfies $\sqrt n(\hat\theta-\theta_0)\Rightarrow N(0,\tfrac1I)$. Formulate the lemma about $\tfrac1{\sqrt n}\sum(\dot\ell_{\tilde\theta}-\dot\ell_{\theta_0})$ first. Does the variance of $\tilde\theta$ matter?
+:sol
+**Lemma.** $\tfrac1{\sqrt n}\sum\big(\dot\ell_{\tilde\theta}(X_i)-\dot\ell_{\theta_0}(X_i)\big)=-I\sqrt n(\tilde\theta-\theta_0)+o_P(1)$. *Proof.* By the mean value theorem the left side is $\sqrt n(\tilde\theta-\theta_0)\cdot\tfrac1n\sum\ddot\ell_{\theta_i}(X_i)$ with points $\theta_i$ between $\theta_0$ and $\tilde\theta$. The mean differs from $\tfrac1n\sum\ddot\ell_{\theta_0}(X_i)$ by at most $|\tilde\theta-\theta_0|\tfrac1n\sum M(X_i)=o_P(1)$, and this mean tends to $-I$.
+
+**Claim.** $\sqrt n(\hat\theta-\theta_0)=\sqrt n(\tilde\theta-\theta_0)+\tfrac1{I\sqrt n}\sum\dot\ell_{\tilde\theta}=\sqrt n(\tilde\theta-\theta_0)+\tfrac1{I\sqrt n}\sum\dot\ell_{\theta_0}-\sqrt n(\tilde\theta-\theta_0)+o_P(1)$. The first estimator cancels. The central limit theorem gives $N(0,\tfrac I{I^2})$. The variance of $\tilde\theta$ does not matter, only its rate.
+:problem c3 | Proof: an orthogonal score with an instrument | 2
+$Y=\theta_0D+g_0(X)+U$ with $\E[U\mid X,Z]=0$, but $D$ may be correlated with $U$. Let $m_0=\E[Z\mid X]$, $\ell_0=\E[Y\mid X]$, $r_0=\E[D\mid X]$ and $\psi=(Z-m(X))\big[Y-\ell(X)-\theta(D-r(X))\big]$. (a) Derive the exact value of $\E\psi$ at $\theta_0$ for $m_0+\delta m$, $\ell_0+\delta\ell$, $r_0+\delta r$. (b) Which rates are needed? (c) What is the identification condition, and what happens if it nearly fails?
+:sol
+(a) With $V=Z-m_0$: $Y-\ell_0-\theta_0(D-r_0)=U$, because $\ell_0=\theta_0r_0+g_0+\E[U\mid X]$ and the last term is 0. So $\psi=(V-\delta m)(U-\delta\ell+\theta_0\delta r)$. $\E VU=0$ since $\E[U\mid X,Z]=0$. The products of $V$ or $U$ with functions of $X$ have mean 0. There remains $\E\delta m\,\delta\ell-\theta_0\E\delta m\,\delta r$.
+
+(b) $\norm{\delta m}\big(\norm{\delta\ell}+\norm{\delta r}\big)=o(n^{-1/2})$. There is no square of a single error.
+
+(c) $\E V(D-r_0)\ne0$. The estimator divides by an estimate of this number. If it is of order $n^{-1/2}$, the ratio has no normal limit ([[g-weak-p-ratio]]), and the bias terms are divided by a small number as well.
+:problem c4 | Failed converse: contiguous and still different | 2
+(a) Show: if $\mathrm{TV}(P_n,Q_n)\to0$, then $P_n$ and $Q_n$ are contiguous to each other. (b) Show that the converse fails, and compute the limit of the total variation distance in your example. (c) Show: if $Q_n\triangleleft P_n$, no sequence of tests has both error probabilities tending to 0.
+:sol
+(a) $|P_n(A_n)-Q_n(A_n)|\le\mathrm{TV}\to0$.
+
+(b) $P_n=N(0,1)^{\otimes n}$, $Q_n=N(\tfrac h{\sqrt n},1)^{\otimes n}$. They are contiguous in both directions ([[g-lan-p-cont]]). The distance equals that of $N(0,1)$ and $N(h,1)$, which is $2\Phi(\tfrac{|h|}2)-1\gt0$ for every $n$.
+
+(c) Let $A_n$ be the rejection regions with $P_n(A_n)\to0$. Then $Q_n(A_n)\to0$, so the second error tends to 1.
+:problem c5 | Transfer: the area under a curve | 3
+Scores of $m$ negative cases have the law $F$, scores of $n$ positive cases the law $G$, independent, both continuous. $T=P(X\lt Y)$ is the area under the ROC curve. (a) Derive the influence functions with respect to $F$ and to $G$ with paths. (b) Derive the asymptotic variance of the plug-in estimate for $m=n$. (c) Evaluate it for $F=G$. (d) In a study every patient contributes several positive and negative images. What has to be changed?
+:sol
+(a) $T=\int F(y)\,dG(y)=\int(1-G(x))\,dF(x)$. Along $dG_t=(1+ts)dG$ the derivative is $\E F(Y)s(Y)$, so $\varphi_G(y)=F(y)-T$. Along paths in $F$: $\varphi_F(x)=1-G(x)-T$.
+
+(b) $\sqrt n(\hat T-T)$ has the limit $N(0,\Var F(Y)+\Var G(X))$. (The plug-in estimate is a two-sample average. The remaining term is of order $\tfrac1n$.)
+
+(c) $F(Y)$ and $G(X)$ are uniform, so the variance is $\tfrac1{12}+\tfrac1{12}=\tfrac16$.
+
+(d) The unit of independence is the patient. For each patient add the values of $\varphi_F$ and $\varphi_G$ of all images, with the right weights, and estimate the variance from these sums.
+=== d | Set D: minimax bounds, sparsity, interpolation
+:problem d1 | Calculation: a threshold and its risk | 1
+$d=10^4$, $s=20$, $\sigma=1$, $n=500$. (a) Compute $\ell=\log(ed/s)$ and $\lambda$. (b) Evaluate the bound $\epsilon^2s(4\ell+2+\tfrac1e)$ and the lower bound of [[g-mini-sparse]]. (c) Compare with the risk of the raw mean. (d) Which part of the upper bound is due to the zero coordinates?
+:sol
+(a) $\tfrac{ed}s=1359.1$, $\ell=7.215$. $\lambda=\sqrt{2\cdot7.215/500}=0.1699$.
+
+(b) $0.002\cdot20\cdot31.23=1.249$ and $\tfrac1{128}\cdot0.002\cdot20\cdot7.215=0.00225$.
+
+(c) $\tfrac{10^4}{500}=20$.
+
+(d) At most $\epsilon^2\tfrac se=0.0147$, about 1 percent.
+:problem d2 | Missing lemma: finding the support | 3
+Sparse mean with $\theta=a\mathbf 1_S$, $|S|=s$, $s\lt d$. Show: if $\tfrac{na^2}{\sigma^2}\le\tfrac12\log(d-s+1)-\log2$, then for every estimator $\hat S$ there is an $S$ with $P(\hat S\ne S)\ge\tfrac12$. The hypotheses of [[g-mini-sparse]] are not suitable here. Which ones are?
+:hint Supports that are far apart are easy to distinguish. You want the opposite.
+:sol
+**Lemma (hypotheses).** Fix a set $S_0$ with $s-1$ elements and let $S_j=S_0\cup\{j\}$ for the $M=d-s+1$ elements $j\notin S_0$. Any two of the vectors $a\mathbf 1_{S_j}$ have the squared distance $2a^2$, so the divergence is $\tfrac n{2\sigma^2}2a^2=\tfrac{na^2}{\sigma^2}$.
+
+By [[g-mini-fano]] the error probability is at least $1-\tfrac{na^2/\sigma^2+\log2}{\log M}\ge1-\tfrac12$ under the assumption. (It requires $\log M\gt0$. If the right side of the assumption is negative there is nothing to show.) The maximum over $S$ is at least the mean. The condition does not contain $s\log(d/s)$: finding the support fails already if *one* element cannot be located.
+:problem d3 | Proof: when the support is found | 2
+Orthogonal design $X^TX=nI$, $Z_j=\tfrac1nX_j^TY$. Let $\hat S=\{j:|Z_j|\gt\lambda\}$ with $\lambda=\sigma\sqrt{\tfrac{2\log(2d/\delta)}n}$. (a) Prove that $P(\hat S=S)\ge1-\delta$ if $\min_{j\in S}|\theta_j|\gt2\lambda$. (b) Compare the condition with the impossibility result of the previous problem. (c) Give an example that shows that small coefficients are a problem for the support but not for the risk.
+:sol
+(a) With probability at least $1-\delta$ all $|Z_j-\theta_j|\le\lambda$. For $j\notin S$, $|Z_j|\le\lambda$. For $j\in S$, $|Z_j|\ge|\theta_j|-\lambda\gt\lambda$.
+
+(b) Sufficient: $a^2\gt\tfrac{8\sigma^2\log(2d/\delta)}n$. Impossible: $a^2\le\tfrac{\sigma^2}n\big(\tfrac12\log(d-s+1)-\log2\big)$. The same order for $s\le\tfrac d2$, with different constants.
+
+(c) One additional coefficient of size $\tfrac{0.1\sigma}{\sqrt n}$ is practically never found. Leaving it out costs $0.01\tfrac{\sigma^2}n$ in squared error, less than estimating it.
+:problem d4 | Failed converse: exchanging quantifiers | 2
+A minimax lower bound says: for every estimator there is a $\theta\in\Theta$ with risk at least $r$. (a) Write the statement with exchanged quantifiers. (b) Show that it is false for *every* model and every loss with $L(\theta,\theta)=0$ and $r\gt0$. (c) A paper writes "at the least favorable parameter $\theta_0$ no estimator has a risk below $r$". Correct the sentence.
+:sol
+(a) There is a $\theta\in\Theta$ such that every estimator has a risk of at least $r$ at $\theta$.
+
+(b) For a given $\theta$ take the constant estimator $\hat\theta=\theta$. Its risk at $\theta$ is 0.
+
+(c) "For the least favorable *prior* no estimator has an average risk below $r$." Or: "every estimator that is uniformly good near $\theta_0$ has at some parameter near $\theta_0$ a risk of at least $r$."
+:problem d5 | Transfer: groups of coordinates | 3
+$Y=\theta+\epsilon Z$ in $\R^{mk}$, the coordinates form $m$ groups of size $k$, and at most $s$ groups of $\theta$ are nonzero. (a) Show $P(\norm z\ge\sqrt k+u)\le e^{-u^2/2}$ for $z\sim N(0,I_k)$, using that the norm is 1-Lipschitz and $\E\norm z\le\sqrt k$. (b) Shrink every group in length by $\lambda=\epsilon(\sqrt k+u)$ with $u^2=2\log\tfrac{em}s$. Show that the risk is at most $\epsilon^2s\big(6k+8\log\tfrac{em}s+1\big)$. (c) Prove a lower bound of the same order with two subproblems. (d) When is the group method much better than soft thresholding of single coordinates?
+:hint For (a) use Gaussian concentration ([[lc-thm-herbst]]). For (b) integrate the tail.
+:sol
+(a) Concentration of a 1-Lipschitz function gives $P(\norm z\ge\E\norm z+u)\le e^{-u^2/2}$.
+
+(b) Zero groups: the error is $\epsilon(\norm z-\sqrt k-u)_+$ with mean square at most $\epsilon^2\int_0^\infty2v\,e^{-(u+v)^2/2}dv\le2\epsilon^2e^{-u^2/2}=\tfrac{2\epsilon^2s}{em}$. All together at most $\epsilon^2s\tfrac2e$. Nonzero groups: the error is at most $\lambda+\epsilon\norm z$, with mean square at most $2\lambda^2+2\epsilon^2k\le\epsilon^2(4k+4u^2+2k)$. With $u^2=2\log\tfrac{em}s$ the sum over $s$ groups is $\epsilon^2s(6k+8\log\tfrac{em}s)$.
+
+(c) If the $s$ nonzero groups are known, the minimax risk is $\epsilon^2sk$. If only the first coordinate of each group may be nonzero, it is the sparse problem with $m$ coordinates and has the lower bound $\tfrac1{128}\epsilon^2s\log\tfrac{em}s$. The larger of the two is at least half of their sum.
+
+(d) Single coordinates cost $\epsilon^2sk\log\tfrac{em}s$ (up to constants) if all entries of the groups are nonzero. The group method pays the logarithm once per group. The gain is large if $k$ is large and the groups are really full.
+=== e | Set E: optimization and implicit bias
+:problem e1 | Calculation: two limits | 1
+$X=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$, $y=(1,2)$, start 0. (a) Compute the limit of gradient descent. (b) Compute the limit for $P=\operatorname{diag}(1,1,4)$. (c) Compare the predictions for the inputs $(1,1,2)$ and $(1,0,0)$. (d) For which inputs do all limits agree?
+:sol
+(a) $(XX^T)^{-1}=\tfrac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, so $a=(0,1)$ and $w=X^Ta=(0,1,1)$.
+
+(b) $XPX^T=\begin{pmatrix}5&4\\4&5\end{pmatrix}$, $a=\tfrac19(5-8,\,-4+10)=(-\tfrac13,\tfrac23)$ and $w=PX^Ta=(-\tfrac13,\tfrac23,\tfrac43)$.
+
+(c) $(1,1,2)$: $3$ and $3$. $(1,0,0)$: $0$ and $-\tfrac13$.
+
+(d) For inputs in the span of the rows of $X$. $(1,1,2)$ is the sum of the two rows.
+:problem e2 | Missing lemma: early stopping and ridge | 3
+Gradient descent from 0 with step $\eta$, $\eta\lambda_{\max}\le1$, multiplies the component of the least squares solution in the mode $\lambda$ by $g_k(\lambda)=1-(1-\eta\lambda)^k$. Ridge with penalty $\mu=\tfrac1{\eta k}$ multiplies it by $h(\lambda)=\tfrac\lambda{\lambda+\mu}$. Show $c\,h\le g_k\le2h$ with an absolute constant $c\gt0$, and conclude that both methods have variances of the same order for noisy least squares. Which elementary inequality is the missing lemma?
+:hint Compare both functions with $\min(1,\eta k\lambda)$.
+:sol
+**Lemma.** For $t\ge0$, $(1-\tfrac1e)\min(1,t)\le1-e^{-t}\le\min(1,t)$ and $\tfrac12\min(1,t)\le\tfrac t{1+t}\le\min(1,t)$. *Proof.* $1-e^{-t}$ is concave, so on $[0,1]$ it lies above the chord, and for $t\ge1$ it is at least $1-\tfrac1e$. The other claims are elementary.
+
+Let $t=\eta k\lambda$. $h=\tfrac t{1+t}$. By Bernoulli's inequality $(1-\eta\lambda)^k\ge1-t$, and it is nonnegative, so $g_k\le\min(1,t)\le2h$. And $(1-\eta\lambda)^k\le e^{-t}$, so $g_k\ge(1-\tfrac1e)\min(1,t)\ge(1-\tfrac1e)h$.
+
+The variance of both estimators in the mode $\lambda$ is $\tfrac{\sigma^2}{n\lambda}$ times the square of the factor. So the variances differ at most by the factor 4 in one direction and $(1-\tfrac1e)^{-2}$ in the other.
+:problem e3 | Proof: projecting on one equation at a time | 3
+Let $Xw=y$ be solvable with nonzero rows $x_i$. The method of Kaczmarz goes through the rows cyclically and sets $w\leftarrow w-\tfrac{\ip{x_i}w-y_i}{\norm{x_i}^2}x_i$. (a) Show that each step is the projection on the hyperplane $\ip{x_i}w=y_i$. (b) Show that the distance to every solution does not increase, and by how much it decreases. (c) Prove that the iterates converge to the solution that is closest to the start. (d) Interpret the method as SGD.
+:hint In (c) use a convergent subsequence and show that its limit solves all equations.
+:sol
+(a) The new point satisfies the equation, and the step is orthogonal to the hyperplane.
+
+(b) For a solution $z$, Pythagoras gives $\norm{w_{new}-z}^2=\norm{w-z}^2-\tfrac{(\ip{x_i}w-y_i)^2}{\norm{x_i}^2}$.
+
+(c) By (b) the sum of the squared steps is finite, so the steps tend to 0. The iterates are bounded. Let a subsequence of the iterates at the start of a cycle converge to $\bar w$. All iterates of these cycles converge to $\bar w$ as well, because the steps tend to 0. So the residual of each equation at $\bar w$ is 0 and $\bar w$ is a solution. By (b) with $z=\bar w$ the distance to $\bar w$ is monotone, so the whole sequence converges to $\bar w$. All steps lie in the span of the rows, so $\bar w-w_0$ lies in it and is orthogonal to the null space of $X$. So $\bar w$ is the projection of $w_0$ on the set of solutions.
+
+(d) It is SGD with batch size 1 on $\tfrac12(\ip{x_i}w-y_i)^2$ with the step $\tfrac1{\norm{x_i}^2}$. On a solvable system a constant step converges, because the noise vanishes at the solution.
+:problem e4 | Failed converse: multipliers without Slater | 2
+Slater's condition implies that a multiplier exists. (a) Give a convex problem in one variable without a strictly admissible point for which a multiplier exists. (b) Compare with [[g-opt-gap]], which has the same constraint. (c) Which property of the value function $p(u)$ is equivalent to the existence of a multiplier?
+:sol
+(a) Minimize $x^2$ subject to $x^2\le0$. The only admissible point is 0. With $\mu=0$ (or any $\mu\ge0$), $\inf_x(x^2+\mu x^2)=0$, the optimal value.
+
+(b) There the objective is $x$ with slope 1 at the solution, and $p(u)=-\sqrt u$ has an infinite slope. Here $p(u)=0$ for $u\ge0$ and $\infty$ for $u\lt0$. A supporting line with slope 0 exists.
+
+(c) $p$ has a subgradient at $u=0$, that is a supporting line with finite slope. Slater's condition makes $p$ finite around 0, which is sufficient.
+:problem e5 | Transfer: momentum and the noise floor | 3
+On the noisy quadratic consider $v_{k+1}=\beta v_k-(\lambda w_k+\xi_{k+1})$, $w_{k+1}=w_k+\eta v_{k+1}$ with $0\le\beta\lt1$. (a) Show $w_{k+1}=(1+\beta-\eta\lambda)w_k-\beta w_{k-1}-\eta\xi_{k+1}$. (b) Compute the stationary variance. (c) Compare for small $\eta\lambda$ with SGD without momentum. (d) A paper finds that momentum $0.9$ "increases the noise by a factor of 10". Under which comparison is this true?
+:hint For $w_{k+1}=a_1w_k+a_2w_{k-1}+e$, multiply the recursion by $w_{k+1}$, $w_k$ and take means.
+:sol
+(a) $\eta v_{k+1}=\beta(w_k-w_{k-1})-\eta(\lambda w_k+\xi_{k+1})$.
+
+(b) With $a_1=1+\beta-\eta\lambda$, $a_2=-\beta$ and $c_j=\E w_kw_{k-j}$: $c_1=a_1c_0+a_2c_1$ and $c_0=a_1c_1+a_2c_2+\eta^2\sigma^2$, $c_2=a_1c_1+a_2c_0$. Solving, $c_0=\tfrac{(1-a_2)\eta^2\sigma^2}{(1+a_2)\big((1-a_2)^2-a_1^2\big)}=\tfrac{(1+\beta)\,\eta\sigma^2}{(1-\beta)\,\lambda\,\big(2(1+\beta)-\eta\lambda\big)}$.
+
+(c) For small $\eta\lambda$, $c_0\approx\tfrac{\eta}{1-\beta}\cdot\tfrac{\sigma^2}{2\lambda}$. This is SGD with the step $\tfrac\eta{1-\beta}$.
+
+(d) At the same $\eta$. At the same effective step $\tfrac\eta{1-\beta}$ the noise floor is the same to first order.
+=== f | Set F: networks and attention
+:problem f1 | Calculation: how far does the kernel go? | 1
+In [[g-flow-exactk]] let $K_0=2$, $f_0=0$. (a) Compute $K_\infty$ for $m=100$, $a=\tfrac12$ and $y=1,10,30$. (b) For which $y$ does the kernel grow by 10 percent? (c) The same questions for $a=1$.
+:sol
+(a) $\sqrt{4+\tfrac{4y^2}{100}}$: $2.010$, $2.828$, $6.325$.
+
+(b) $\tfrac{4y^2}{100}=4(1.21-1)$, $y^2=21$, $y=4.58$.
+
+(c) $\sqrt{4+4y^2}$: $2.83$, $20.1$, $60.0$. Growth by 10 percent at $y=0.458$.
+:problem f2 | Missing lemma: discrete steps with a moving kernel | 2
+$r_{k+1}=(I-\eta K_k)r_k$ and $\bar r_{k+1}=(I-\eta\bar K)\bar r_k$ with $r_0=\bar r_0$, all kernels symmetric with eigenvalues in $[0,\tfrac1\eta]$, and $\norm{K_k-\bar K}\le\delta$. Show $\norm{r_k-\bar r_k}\le k\eta\delta\norm{r_0}$. Which discrete formula replaces Duhamel's integral? Where is $\eta K\preceq I$ used, and what happens for eigenvalues up to $\tfrac2\eta$?
+:sol
+**Lemma.** $r_k-\bar r_k=-\eta\sum_{j\lt k}(I-\eta\bar K)^{k-1-j}(K_j-\bar K)r_j$. *Proof.* With $A=I-\eta\bar K$: $r_{j+1}-Ar_j=-\eta(K_j-\bar K)r_j$. Multiply by $A^{k-1-j}$ and add over $j$. The left side telescopes to $r_k-A^kr_0$.
+
+All factors $I-\eta K_j$ and $I-\eta\bar K$ have eigenvalues in $[0,1]$, so norms do not grow and $\norm{r_j}\le\norm{r_0}$. Each of the $k$ terms is at most $\eta\delta\norm{r_0}$. For eigenvalues in $[0,\tfrac2\eta]$ the factors have eigenvalues in $[-1,1]$ and the same proof works.
+:problem f3 | Proof: the kernel at the start | 2
+Model [[g-flow-model]] with $|\sigma'|\le1$. (a) Prove that for fixed $x,x'$ in the unit ball and the initial weights, $P\big(|K_0(x,x')-\E K_0(x,x')|\ge t\big)\le2e^{-mt^2/2}$. (b) Conclude for $n$ points a bound for $\norm{K_0-\E K_0}_{op}$ of the matrix with factor $\tfrac1n$. (c) How large must $m$ be so that the smallest eigenvalue of $K_0$ is at least half of that of $\E K_0$, $\mu$, with probability $1-\delta$?
+:sol
+(a) $K_0(x,x')$ is a mean of $m$ independent variables with values in $[-1,1]$. This is Hoeffding's inequality.
+
+(b) With probability at least $1-\delta$ all $n^2$ entries deviate by at most $t=\sqrt{\tfrac{2\log(2n^2/\delta)}m}$. The matrix with the factor $\tfrac1n$ then deviates by at most $t$ in operator norm.
+
+(c) $t\le\tfrac\mu2$, that is $m\ge\tfrac{8\log(2n^2/\delta)}{\mu^2}$. Here $\mu$ contains the factor $\tfrac1n$ and is usually much smaller than $\tfrac1n$ for large $n$.
+:problem f4 | Failed converse: a constant kernel on the training set | 2
+If the model is linear in its parameters, the tangent kernel is constant. (a) Give a model with one parameter $w$ and one training point $x=1$ for which $K_t$ at the training point is constant for all $t$, but the model is not linear in $w$ and the prediction at $x=2$ differs from that of the kernel method with the initial kernel. (b) Which additional quantity would one have to monitor to exclude this?
+:hint Let the nonlinear part vanish at $x=1$.
+:sol
+(a) $f_w(x)=wx+\tfrac{w^2}2(x-1)$. At $x=1$, $\partial_wf=1$ for every $w$, so $K_t=1$. Training from $w=0$ gives $w\to y$. At $x=2$ the prediction is $2y+\tfrac{y^2}2$. The kernel method uses $\partial_wf_0(2)=2$ and predicts $2y$.
+
+(b) The kernel between training and test points, $K_t(x,x_i)$, or the change of the gradients at the test points.
+:problem f5 | Transfer: attention under a changed covariance | 2
+A one-layer linear attention model was trained as in [[fr-icl-t3]] with $\Lambda=I_d$ and $N$ examples per prompt. At test time the inputs have the covariance $cI_d$, $c\gt0$, and the prompt has $M\to\infty$ examples without noise. (a) Find the limit prediction. (b) Compute the mean squared error for tasks $w\sim N(0,I_d)$ and a query with the test covariance. (c) For which $c$ is the model better at test time than on the training covariance? (d) Would $k$ steps of gradient descent with a fixed step behave better? What about one step with a step size that is computed from the prompt?
+:sol
+(a) $\Gamma=\big(1+\tfrac1N+\tfrac dN\big)I=\gamma I$ and $\tfrac1M\sum y_ix_i\to cw$. The prediction is $\tfrac c\gamma\ip{x}w$.
+
+(b) $\E\big(\tfrac c\gamma-1\big)^2\ip xw^2=\big(\tfrac c\gamma-1\big)^2cd$.
+
+(c) Relative to the size $cd$ of the target: $\big(\tfrac c\gamma-1\big)^2$ against $\big(\tfrac1\gamma-1\big)^2$. Better for $1\lt c\lt2\gamma-1$, perfect for $c=\gamma$, because the trained model shrinks too much for long prompts. For $c\gt2\gamma$ the relative error exceeds 1.
+
+(d) With a fixed step $\eta$ the factor is $(1-\eta c)^k$, which diverges for $c\gt\tfrac2\eta$. A step $\eta=\tfrac1{\hat c}$ from the prompt gives factor 0 in the limit. This needs an operation (a quotient) that one linear attention layer does not have.
+=== g | Set G: diffusions and transport
+:problem g1 | Calculation: three distances after one unit of time | 1
+$q_0=N(0,4)$ on the line, forward process $X_t=e^{-t}X_0+\sqrt{1-e^{-2t}}Z$. For $t=1$ compute (a) $\KL(q_1\|\gamma)$, (b) $W_2(q_1,\gamma)$, (c) the bounds of [[g-ot-smooth]] for both, (d) the bound for the divergence by $e^{-2t}\KL(q_0\|\gamma)$.
+:sol
+$v=1+3e^{-2}=1.4060$. (a) $\tfrac12(v-1-\log v)=\tfrac12(0.4060-0.3408)=0.0326$. (b) $\sqrt v-1=0.1857$. (c) $W_2(q_0,\gamma)=1$: $\tfrac1{2(e^2-1)}=0.0783$ and $e^{-1}=0.3679$. (d) $\KL(q_0\|\gamma)=\tfrac12(3-\log4)=0.8069$, times $0.1353$ is $0.1092$. Here the transport bound is better.
+:problem g2 | Missing lemma: two errors in one chain | 2
+A sampler starts from $p_0$ in place of $q_0'$, and its drift differs from the true one. Let $R$ be the true path law, $\hat R$ the law with the wrong drift and the right start, $\hat R'$ with the wrong drift and the wrong start. Suppose $\KL(R\|\hat R)\le\eps^2$ and $\mathrm{TV}(p_0,q_0')\le\eta$. Prove $\mathrm{TV}(\text{end of }\hat R',\text{end of }R)\le\eta+\tfrac\eps{\sqrt2}$. State the lemma about total variation that you need for the first part, and prove it.
+:sol
+**Lemma (data processing).** If two initial laws are sent through the same random transition $Q(x,\cdot)$, the total variation distance does not increase. *Proof.* For an event $A$, $\int Q(x,A)(p_0-q_0')(dx)\le\sup_{0\le f\le1}\int f\,d(p_0-q_0')=\mathrm{TV}(p_0,q_0')$.
+
+$\hat R'$ and $\hat R$ have the same transition and different starts, so their end laws differ by at most $\eta$. The end laws of $\hat R$ and $R$ differ by at most $\mathrm{TV}(\hat R,R)\le\sqrt{\tfrac12\KL(R\|\hat R)}\le\tfrac\eps{\sqrt2}$ by Pinsker. Add, by the triangle inequality.
+:problem g3 | Proof: smoothing two laws | 2
+Let $N_s=N(0,s^2I_d)$ and let $\mu*N_s$ be the law of $X+sZ$. Prove for all laws with finite second moments (a) $W_2(\mu*N_s,\nu*N_s)\le W_2(\mu,\nu)$, (b) $\KL(\mu*N_s\|\nu*N_s)\le\tfrac{W_2(\mu,\nu)^2}{2s^2}$, (c) $\mathrm{TV}(\mu*N_s,\nu*N_s)\le\tfrac{W_2(\mu,\nu)}{2s}$. (d) Show with point masses that (b) is an equality in some cases.
+:sol
+(a) Use the same $Z$ for both variables of an optimal coupling.
+
+(b) Both laws are mixtures over the optimal coupling $(X,Y)$ of $N(X,s^2I)$ and $N(Y,s^2I)$. The divergence is convex in the pair and equals $\tfrac{\norm{x-y}^2}{2s^2}$ for the components.
+
+(c) Pinsker: $\sqrt{\tfrac12\cdot\tfrac{W_2^2}{2s^2}}$.
+
+(d) $\mu=\delta_a$, $\nu=\delta_b$.
+:problem g4 | Failed converse: close laws, distant scores | 3
+If the scores of two laws are close in a suitable sense along the whole diffusion, the samples are close. (a) Show that the converse fails: give densities $p_n$ on the circle $[0,1)$ with $W_2(p_n,q)\to0$, $q$ uniform, and $\int(\partial_x\log p_n-\partial_x\log q)^2p_n\to\infty$. (b) Give an example in which also $\KL(p_n\|q)\to0$. (c) What does this mean for evaluating a diffusion model by its score error at time 0?
+:hint $p_n=1+a_n\sin(2\pi nx)$.
+:sol
+(a) $a_n=\tfrac12$: $W_2\to0$ as in set A. $\int\tfrac{(p_n')^2}{p_n}\ge\tfrac23\int(\pi n\cos2\pi nx)^2dx=\tfrac{\pi^2n^2}3\to\infty$, since $p_n\le\tfrac32$.
+
+(b) $a_n=n^{-1/2}$. $\KL(p_n\|q)=\int p_n\log p_n\le\int a_n\sin\cdot(1+a_n\sin)=\tfrac{a_n^2}2\to0$ (using $\log(1+u)\le u$), while the Fisher information is of order $a_n^2n^2=n$.
+
+(c) A large score error at time 0 does not imply bad samples. The theorem bounds the output by the score error integrated over all noise levels, and noise removes fast oscillations quickly. An evaluation at one small noise level can be misleading in both directions.
+:problem g5 | Transfer: multiplying the score | 3
+Data $N(0,v_0)$, and somebody wants samples from the sharper law $q_0^c$ (normalized), $c\gt1$. He replaces the score $g$ by $c\,g$ in the deterministic sampler, exact start $N(0,v_T)$. (a) What is the target law? (b) Compute the variance of the output. (c) Show that it tends to 0 for $T\to\infty$ and never equals the target variance in general. (d) Find the correct score for the target. (e) What does this say about "guidance" that multiplies a score difference?
+:hint $\int_0^T\tfrac{dt}{v_t}=T+\tfrac12\log\tfrac{v_T}{v_0}$.
+:sol
+(a) $q_0^c\propto e^{-cx^2/(2v_0)}$, so $N(0,\tfrac{v_0}c)$.
+
+(b) $\dot Z=\big(1-\tfrac c{v_{T-s}}\big)Z$. The logarithm of the factor is $T-cT-\tfrac c2\log\tfrac{v_T}{v_0}$, so the variance is $v_T\,e^{-2(c-1)T}\big(\tfrac{v_0}{v_T}\big)^c$.
+
+(c) $v_T\to1$, so it behaves like $v_0^ce^{-2(c-1)T}\to0$. The target variance does not depend on $T$.
+
+(d) The forward process started from $N(0,\tfrac{v_0}c)$ has the variance $1+(\tfrac{v_0}c-1)e^{-2t}$ at time $t$ and the score $-x$ divided by this number. It is not $c$ times the old score: $q_t^c$ and $(q_0^c)_t$ are different laws for $t\gt0$.
+
+(e) Multiplying scores at all noise levels does not sample from the corresponding power or product of the data laws. The result depends on the horizon and on the sampler. A claim about its target needs its own argument.

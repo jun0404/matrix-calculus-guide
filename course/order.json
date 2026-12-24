@@ -127,6 +127,7 @@
     "mp-change",
     "mp-cond",
     "mp-lln",
+    "g-weak",
     "m11",
     "sgd"
    ]
@@ -152,7 +153,8 @@
     "st-int",
     "st-multi",
     "mm-lmm",
-    "mm-var"
+    "mm-var",
+    "g-lan"
    ],
    "alias": [
     "part-mixed"
@@ -184,13 +186,21 @@
     "This part asks why a model fitted to a sample works on new data. Generalization bounds come from concentration, Rademacher complexity, margins, PAC-Bayes arguments and algorithmic stability. Matrix concentration handles random designs and spectral estimation. Kernels, random features and the neural tangent kernel connect wide networks to linear models through linearization, the first idea of the course."
    ],
    "modules": [
+    "g-place",
     "gen",
+    "g-log",
     "lt-local",
     "lt-margin",
     "lt-stab",
     "lt-online",
     "lt-rd",
-    "kern"
+    "kern",
+    "g-hilb",
+    "g-emp",
+    "g-func",
+    "g-mini",
+    "g-lasso",
+    "g-opt"
    ]
   },
   {
@@ -208,7 +218,8 @@
     "dl-init",
     "dl-linear",
     "dl-curv",
-    "dl-ntk"
+    "dl-ntk",
+    "g-flow"
    ]
   },
   {
@@ -245,11 +256,15 @@
     "sp-ito",
     "sp-num",
     "sp-anal",
+    "g-rev",
     "sp-exit",
     "sp-erg",
     "sp-samp",
     "sp-ml",
     "dl-gen",
+    "g-ot",
+    "g-cum",
+    "g-exam",
     "sp-spde"
    ]
   },
@@ -281,7 +296,8 @@
     "fr-slt",
     "fr-ai",
     "fr-other",
-    "fr-synth"
+    "fr-synth",
+    "g-sem"
    ]
   }
  ],

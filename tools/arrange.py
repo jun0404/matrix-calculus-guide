@@ -58,6 +58,52 @@ SECTION = {'lsp-map': ('la-sym-map', 'L3'), 'lsp-eig': ('la-schur-s2', 'L5'), 'l
            'lsp-trace': ('la-svd-s4', 'L6'), 'lsp-dk': ('la-pert-s2', 'L7'), 'lsp-maj': ('la-pert-s3', 'L7'), 'lsp-graph': ('la-graph-s1', 'L8'), 'lsp-mc': ('la-graph-s3', 'L8')}
 
 
+def graduate(page):
+    """The graduate reader (tools/ui): start screen, routes, proof views, attempts, search. Every change of the page is listed here."""
+    ui = lambda f: open(os.path.join(ROOT, 'tools', 'ui', f), encoding='utf-8').read()
+
+    def r(a, b, n=1):
+        nonlocal page
+        assert page.count(a) == n, (page.count(a), a[:100]); page = page.replace(a, b)
+    r("  function enhance(scope) {\n", ui('grad.js') + "  function enhance(scope) {\n")
+    r("    requestAnimationFrame(function () { markWide(scope); });\n  }\n  function markWide", "    GR.enhance(scope);\n    requestAnimationFrame(function () { markWide(scope); });\n  }\n  function markWide")
+    r("p.closest('.ptools, .ovw, .mpgen, button, script, style')", "p.closest('.ptools, .ovw, .mpgen, .gx, .lablive, .labwords > summary, .laberr, button, script, style')")
+    r("store.set('spot', { ch: CH[cur].id, sec: sec || null }); }, 500)", "store.set('spot', GR.spot(sec)); }, 500)")
+    i = page.index("  function paintResume() {"); j = page.index("  /* ---------- back pill ---------- */"); page = page[:i] + "  function paintResume() { GR.home(); }\n\n" + page[j:]
+    r("    var pi = cur > 0 ? cur - 1 : -1, ni = cur < 0 ? 0 : (cur < CH.length - 1 ? cur + 1 : -1);\n", "    var pi = GR.near(cur, -1), ni = GR.near(cur, 1);\n")
+    r("    paintDone();\n  }\n  function inlineMath", "    GR.openPart();\n    paintDone();\n  }\n  function inlineMath")
+    i = page.index("    if (p) h += '<a class=\"pv\" href"); j = page.index("    return h + '</nav>';\n", i); page = page[:i] + "    h += GR.pager(i);\n" + page[j:]
+    r("    h += '</div></div>';\n    return h;", "    h += '</div><div id=\"grhead\">' + GR.head(c) + '</div></div>';\n    return h;")
+    r("      Pad.open(padB.getAttribute('data-pad'), padB.getAttribute('data-pad-title') || 'Notes', box || (gotoA ? document.getElementById(gotoA) : null));\n",
+      "      Pad.open(padB.getAttribute('data-pad'), padB.getAttribute('data-pad-title') || 'Notes', box ? null : (gotoA ? document.getElementById(gotoA) : null));\n      if (box) GR.exOpen(box);\n")
+    r("textContent = solved[id] ? 'Solved' : 'Mark solved';\n      paintDone(); return;", "textContent = solved[id] ? 'Solved' : 'Mark solved';\n      GR.toggled(id); paintDone(); return;")
+    r("    function close() { el.classList.remove('open');", "    function close() { document.body.classList.remove('exview'); $('#exq').hidden = true; el.classList.remove('open');")
+    r('<body>\n<header class="appbar">', '<body>\n<button class="skipl" type="button" data-gr="skip">Skip to the text</button>\n<header class="appbar">')
+    # following a link on the same page: the browser scrolls before the address changes. The old place must not be overwritten in this moment
+    r("    scrollMem[histKey] = window.scrollY;\n", "    if (Date.now() - held > 800) scrollMem[histKey] = window.scrollY;\n")
+    r("scrollMem = {}, forceY = null;\n", "scrollMem = {}, forceY = null, held = 0;\n")
+    r("    var st = null; try { st = history.state; } catch (e) { st = null; }\n", "    held = 0;\n    var st = null; try { st = history.state; } catch (e) { st = null; }\n")
+    r("      if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }\n", "      if ('#' + target === location.hash) { e.preventDefault(); if (!goAnchor(target)) route(); return; }\n      scrollMem[histKey] = window.scrollY; held = Date.now();\n")
+    # an address near the end of a page is reached before the rest of the page exists. Go there once more when the page is complete, unless the reader has moved
+    r("          if (pendingAnchor && goAnchor(pendingAnchor)) pendingAnchor = null;\n", "          if (pendingAnchor && goAnchor(pendingAnchor)) { landed = pendingAnchor; landY = window.scrollY; pendingAnchor = null; }\n")
+    r("      var data = r[0], blocks = data.blocks, next = 0;\n", "      var data = r[0], blocks = data.blocks, next = 0, landed = null, landY = 0;\n")
+    r("        if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }\n        if (pendingY)", "        if (landed && Math.abs(window.scrollY - landY) < 3) goAnchor(landed);\n        if (pendingAnchor) { goAnchor(pendingAnchor); pendingAnchor = null; }\n        if (pendingY)")
+    r("  applySettings();\n  paintDone();\n  route();\n", "  GR.toc();\n  applySettings();\n  paintDone();\n  route();\n")
+    r("var txt = b.c.map(function (t) { return typeof t === 'string' ? t.replace(/<[^>]+>/g, ' ') : ' ' + t[0] + (t[2] || '') + ' '; }).join('')",
+      "var txt = b.c.map(function (t) { return typeof t === 'string' ? t : ' ' + t[0].replace(/</g, '&lt;') + (t[2] || '') + ' '; }).join('').replace(/<details class=\"(sol|ans|rubric|hint)[^>]*>[^]*?<\\/details>/g, ' [solution hidden] ').replace(/<[^>]+>/g, ' ')")
+    i = page.index("  function runSearch() {"); j = page.index("  function fullText() {"); page = page[:i] + ui('search.js') + page[j:]
+    r('<p><a class="btn small" id="peek-go" href="#start">Open it</a></p>', '<p><a class="btn small" id="peek-go" href="#start">Open it</a> <button class="btn small" type="button" data-gr="peekpin">Pin it beside the text</button></p>')
+    r('  <div class="sheet-body">\n    <ul class="results" id="results"></ul>', '  <details class="filters sfilters" id="sfilters"></details>\n  <div class="sheet-body">\n    <ul class="results" id="results"></ul>')
+    i = page.index('  <div class="cta">\n    <a class="btn primary" id="resume"'); j = page.index('</header>', i)
+    k = page.index('  <p class="sub">'); lead = page[k:page.index('</p>', k) + 4]                     # the long lead stands below the entries, so that a phone shows them first
+    page = page.replace(lead, '  <p class="sub">Proof-based mathematics for reading and writing machine learning theory. Three ways in:</p>');
+    i = page.index('  <div class="cta">\n    <a class="btn primary" id="resume"'); j = page.index('</header>', i)
+    page = page[:i] + '  <div id="entry"><p><a class="btn primary" href="#intro">Start here</a></p></div>\n  <div class="cta"><button class="btn" type="button" data-act="search">Search the guide</button></div>\n' + lead.replace('class="sub"', 'class="sub lead2"') + '\n' + page[j:]
+    r('<button class="backpill" id="backpill"', '<aside id="pinbox" aria-label="Pinned statements" hidden></aside>\n<section id="exq" aria-label="Exercise" hidden></section>\n<section class="sheet" id="review" aria-label="Review list">\n  <div class="sheet-head"><span class="ttl">Review list</span><button class="ib" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>\n  <div class="sheet-body" id="review-body"></div>\n</section>\n<button class="backpill" id="backpill"')
+    k = page.index('</style>'); page = page[:k] + ui('grad.css') + '.sfilters>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.86rem;padding:.3rem 0}.filters.sfilters{display:block}\n' + page[k:]
+    return page
+
+
 def relink(text):
     def one(m):
         new, lab = SECTION[m.group(2)]
@@ -206,6 +252,7 @@ def arrange(page, D, searches):
     a = "  function enhance(scope) {\n    $$('.mpgen[data-gen]', scope).forEach(GEN.mount);\n"
     assert page.count(a) == 1                                         # the planner of Appendix G
     page = page.replace(a, open(os.path.join(ROOT, 'tools', 'cal.js'), encoding='utf-8').read() + a + "    $$('.calapp[data-cal]', scope).forEach(CAL.mount);\n")
+    page = graduate(page)
     for a, b in (('The core modules develop the main proofs, and each result is labeled', 'Every module starts from its definitions, proves its first propositions and builds the theorems on them, and each result is labeled'),
                  ('and every section ends with study notes.', 'and most sections end with study notes.'),
                  ('</style>', '.box.prf{display:flow-root}\ndetails.moved{margin:1.1rem 0 .4rem;border-top:1px solid var(--border);padding-top:.5rem}\ndetails.moved>summary{font-weight:600;color:var(--text-muted)}\ndetails.moved p.uses{font-family:var(--font-sans);font-size:.8rem;color:var(--text-muted);margin:.25rem 0}\n.movedrest{font-size:.9rem;color:var(--text-muted);margin-bottom:.6rem}\n</style>')):               # the end sign of a proof stays inside its box

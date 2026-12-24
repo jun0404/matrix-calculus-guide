@@ -1,0 +1,10 @@
+# fr-eval 81
+=== after:fr-eval-set5
+:prove
+E-values can be combined over experiments, even if the decision to continue depends on the results.
+
+**Task.** Let $E_1$ be an e-variable for a hypothesis, computed from the first data set. After seeing it, somebody decides whether to run a second experiment and which e-variable $E_2$ to use, with $\E[E_2\mid\text{first data}]\le1$ under the hypothesis. Without a second experiment put $E_2=1$. Prove that $E_1E_2$ is an e-variable, and derive a test with level $\alpha$. Show with an example that the same procedure is not valid for p-values that are multiplied or replaced by the better one.
+:sol
+$\E E_1E_2=\E\big[E_1\,\E[E_2\mid\text{first data}]\big]\le\E E_1\le1$. By Markov's inequality $P(E_1E_2\ge\tfrac1\alpha)\le\alpha$.
+
+For p-values: run a second experiment only if $p_1\gt\alpha$ and report the smaller one. For independent uniform values the probability that the reported value is at most $\alpha$ is $1-(1-\alpha)^2\approx2\alpha$.

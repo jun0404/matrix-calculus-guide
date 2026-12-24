@@ -42,7 +42,7 @@ The training set is $\{-1,+1\}$ on the line. In the process of [[fr-diff-d1]] le
 :problem set4 | How score errors add up | 2
 Skill: using the divergence between path laws. About 14 minutes.
 
-Two reverse processes have the drifts $y+2s(y,t)$ and $y+2\hat s(y,t)$, the noise $\sqrt2\,dB$ and the same start. (a) Show with [[sp-anal-girsanov]] that the divergence between the path laws is $\int_0^T\E\norm{s-\hat s}^2dt$. (b) The root mean square error of the score is $0.05$ at every time, and $T=4$. Bound the total variation distance of the samples. (c) The theorem [[fr-diff-t2]] has a term that shrinks with $T$. Which error does it describe, and which $T$ is best?
+Two reverse processes have the drifts $y+2s(y,t)$ and $y+2\hat s(y,t)$, the noise $\sqrt2\,dB$ and the same start. (a) Show with [[sp-anal-gir]] that the divergence between the path laws is $\int_0^T\E\norm{s-\hat s}^2dt$. (b) The root mean square error of the score is $0.05$ at every time, and $T=4$. Bound the total variation distance of the samples. (c) The theorem [[fr-diff-t2]] has a term that shrinks with $T$. Which error does it describe, and which $T$ is best?
 :sol
 (a) For a drift difference $\delta$ and noise $\sigma$ the divergence is $\tfrac1{2\sigma^2}\int\E\norm\delta^2dt$. Here $\delta=2(s-\hat s)$ and $\sigma^2=2$, so the factor is $\tfrac{4}{4}=1$.
 

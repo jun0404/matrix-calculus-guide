@@ -1,0 +1,10 @@
+# fr-calib 83
+=== after:fr-calib-set6
+:prove
+A measured calibration error is positive even for a perfect predictor.
+
+**Task.** A predictor takes $m$ values $v_1,\dots,v_m$ and is perfectly calibrated. From $n$ independent observations one computes $\hat C=\sum_j\tfrac{n_j}n|\bar y_j-v_j|$, where $n_j$ is the number of predictions $v_j$ and $\bar y_j$ the mean outcome there. Prove $\E\hat C\le\tfrac12\sqrt{\tfrac mn}$. What follows for comparing two models with different numbers of bins?
+:sol
+Given the counts, $\E|\bar y_j-v_j|\le\sqrt{\tfrac{v_j(1-v_j)}{n_j}}\le\tfrac1{2\sqrt{n_j}}$. So $\E\hat C\le\tfrac1{2n}\sum_j\E\sqrt{n_j}\le\tfrac1{2n}\sqrt{m\sum_jn_j}=\tfrac12\sqrt{\tfrac mn}$ by Cauchy-Schwarz.
+
+The model with more bins has a larger bias upward. A difference of the measured errors that is smaller than $\tfrac12\sqrt{m/n}$ can come from this effect alone.

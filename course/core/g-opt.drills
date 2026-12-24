@@ -1,0 +1,39 @@
+=== primal
+:drill d1 | A conjugate
+Compute $g^*$ for $g(z)=\tfrac12(z-3)^2$.
+:hint
+Maximize $zy-\tfrac12(z-3)^2$ at $z=3+y$.
+:sol
+$g^*(y)=3y+\tfrac12y^2$.
+:drill d2 | A multiplier
+Minimize $x_1^2+x_2^2$ subject to $x_1+x_2\ge2$. Give the solution and the multiplier.
+:hint
+$2x_i=\mu$.
+:sol
+$x=(1,1)$, $\mu=2$. The value for the bound $2+u$ is $\tfrac{(2+u)^2}2\approx2+2u$, so the multiplier is the slope.
+=== select
+:drill d3 | A preconditioned limit
+$X=(1,1)$, $y=6$, $P=\operatorname{diag}(2,1)$, $w_0=0$. Find $w_\infty$ and the value of the minimized norm $w^TP^{-1}w$.
+:hint
+$PX^T=(2,1)$ and $XPX^T=3$.
+:sol
+$w_\infty=(4,2)$ and $\tfrac{16}2+\tfrac41=12$. For $(3,3)$ the same norm is $13.5$.
+:drill d4 | From another start
+The same with $w_0=(1,-1)$.
+:hint
+$Xw_0=0$.
+:sol
+$w_\infty=(1,-1)+(4,2)=(5,1)$.
+=== noise
+:drill d5 | A noise floor
+$\lambda=2$, $\sigma=1$, $\eta=0.1$. Compute $v_\infty$ and the value of the diffusion approximation.
+:hint
+$\eta\lambda=0.2$.
+:sol
+$\tfrac{0.1}{2\cdot1.8}=0.02778$ and $\tfrac{0.1}4=0.025$. The ratio is $0.9=1-\tfrac{0.2}2$.
+:drill d6 | Four signs
+For signs, $\lambda=\tfrac12$ and $\eta=1$ list the possible values of $\eta(\xi_0+\tfrac12\xi_1)$ and compare with the uniform law on $[-2,2]$.
+:hint
+Four values.
+:sol
+$\pm1.5,\pm0.5$: equally spaced centers of four intervals of length 1. Each further sign halves the spacing.

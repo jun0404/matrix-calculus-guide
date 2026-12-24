@@ -1,0 +1,13 @@
+# fr-icl 79
+=== after:fr-icl-set6
+:prove
+[[fr-icl-heads]] is a limit statement. You can make it quantitative.
+
+**Task.** Let $a_i$ be the inner products, $R=\max_{i,j}|a_i-a_j|$ and $\rho=\max|r_i|$. Prove that for every $\delta\gt0$
+$$\Big|\frac1{2\delta}\sum_i(p_i^+-p_i^-)r_i-\frac1n\sum_i(a_i-\bar a)r_i\Big|\le\frac56\,\delta^2R^3\rho .$$
+What does this say about the size of the output weights that are needed for an error $\eps$?
+:hint Let $F(\delta)=\sum_ip_i(\delta)r_i$. Express $F'''$ with central moments of $a$ under the weights.
+:sol
+With means under the weights $p(\delta)$: $p_i'=p_i(a_i-\bar a_\delta)$, $p_i''=p_i\big[(a_i-\bar a_\delta)^2-V\big]$ and $p_i'''=p_i\big[(a_i-\bar a_\delta)^3-3V(a_i-\bar a_\delta)-m_3\big]$ with the variance $V\le R^2$ and the third central moment $|m_3|\le R^3$. So $|F'''|\le5R^3\rho$. By Taylor's formula $|F(\delta)-F(-\delta)-2\delta F'(0)|\le2\cdot\tfrac{\delta^3}6\cdot5R^3\rho$. Divide by $2\delta$.
+
+An error $\eps$ needs $\delta\approx\sqrt{\eps/(R^3\rho)}$, and the output weight $\tfrac1{2\delta}$ grows like $\eps^{-1/2}$.

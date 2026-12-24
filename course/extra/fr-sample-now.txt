@@ -1,0 +1,10 @@
+# fr-sample 78
+=== after:fr-sample-set5
+:prove
+A coupling bound implies a functional inequality.
+
+**Task.** Let $\pi\propto e^{-U}$ with $\nabla^2U\succeq\lambda I$, $\lambda\gt0$. Prove the Poincaré inequality $\Var_\pi f\le\tfrac1\lambda\E_\pi\norm{\nabla f}^2$ for smooth $f$ with bounded gradient, from the synchronous coupling in [[g-ot-contract]]. You may use that $P_tf(x)=\E[f(X_t)\mid X_0=x]$ satisfies $\tfrac d{dt}\E_\pi(P_tf)^2=-2\E_\pi\norm{\nabla P_tf}^2$.
+:sol
+Two solutions with the same noise and starts $x,y$ satisfy $\norm{X_t-Y_t}\le e^{-\lambda t}\norm{x-y}$. So $|P_tf(x)-P_tf(y)|\le\E|f(X_t)-f(Y_t)|$, and for $y\to x$: $\norm{\nabla P_tf(x)}\le e^{-\lambda t}\,\E[\norm{\nabla f(X_t)}\mid X_0=x]$. By Jensen and stationarity $\E_\pi\norm{\nabla P_tf}^2\le e^{-2\lambda t}\E_\pi\norm{\nabla f}^2$.
+
+$P_tf\to\E_\pi f$ in $L^2(\pi)$, because its gradient tends to 0 and $\pi$ has a second moment. Hence $\Var_\pi f=2\int_0^\infty\E_\pi\norm{\nabla P_tf}^2dt\le2\int_0^\infty e^{-2\lambda t}dt\ \E_\pi\norm{\nabla f}^2=\tfrac1\lambda\E_\pi\norm{\nabla f}^2$.

@@ -1,0 +1,243 @@
+# g-func G6
+label: Module G6
+title: Functional Derivatives, Influence Functions and Orthogonal Scores
+short: Influence functions and orthogonal scores
+src: New graduate module. It continues Modules 30 and G5.
+A treatment effect is one number. To estimate it one often needs two regression functions first, and a flexible learner estimates them slowly, perhaps with an error of order $n^{-1/4}$. Does this error enter the estimate of the effect with the same size? It depends on the equation that defines the estimator. This unit treats estimators as functions of the empirical law, differentiates them, and finds equations in which the first derivative with respect to the slow part is zero.
+:unit
+question: When may a nuisance function be estimated slowly without damage to a parameter that is estimated at the rate $1/\sqrt n$?
+target: The exact perturbation of the partialled-out score ([[.exact]]) and the normal limit with cross-fitting ([[.dml]]).
+needs: Delta method ([[mp-lln-delta]]), influence function ([[st-asym-def-if]]), Le Cam's third lemma ([[g-lan-third]]), conditional expectation as projection ([[mp-cond-ce]]).
+later: Semiparametric arguments in seminar papers on causal inference and evaluation.
+counter: Rows of the same subject in both folds: the estimate shrinks by a fixed factor ([[.cluster]]).
+use: Reading a result on debiased or double machine learning and checking its product rate.
+ready: You can compute the exact bias of a new score and state which products must be small ([[.p-assess]]).
+next: [[.p-quant]]
+:goal
+- Differentiate a functional in the direction of a function.
+- Derive the limit law of a quantile and see where it fails.
+- Compute an influence function with paths.
+- Prove that a score is orthogonal and derive what cross-fitting has to do.
+:gloss
+$\phi'_F(h)$ | linear in $h$ | none | [[.had]] | Hadamard derivative of $\phi$ at $F$ in the direction $h$
+$F_n$ | random function | $\tfrac1n\sum\mathbf 1\{X_i\le\cdot\}$ | [[.had]] | empirical distribution function
+$\varphi$ | function with $P\varphi=0$ | per observation | [[.path]] | influence function of a parameter
+$m_0,\ \ell_0$ | functions of $x$ | none | [[.plm]] | $\E[D\mid X]$ and $\E[Y\mid X]$
+$\delta m,\ \delta\ell$ | functions of $x$ | none | [[.exact]] | errors $m-m_0$ and $\ell-\ell_0$
+$V,\ U$ | random variables | none | [[.plm]] | $V=D-m_0(X)$ and the outcome noise
+=== curve | Differentiating a function of a function
+The delta method needs a derivative. If the estimator is $\phi(F_n)$ with a distribution function $F_n$, the derivative must be taken in a space of functions. The following notion is just strong enough.
+:def had | Hadamard derivative
+Let $\phi$ map a subset $\mathbb D$ of a normed space of functions to $\R$, let $F\in\mathbb D$, and let $\mathbb D_0$ be a set of directions. $\phi$ is **Hadamard differentiable** at $F$ tangentially to $\mathbb D_0$ if there is a continuous linear $\phi'_F$ with
+$$\frac{\phi(F+t_nh_n)-\phi(F)}{t_n}\to\phi'_F(h)$$
+for all $t_n\to0$, $h_n\to h\in\mathbb D_0$ with $F+t_nh_n\in\mathbb D$.
+:text
+The directions $h_n$ may change with $n$, but they converge. This is what one needs, because $\sqrt n(F_n-F)$ is a random direction that converges in law.
+:thm delta | Functional delta method
+Let ‹h1|$\phi$ be Hadamard differentiable at $F$ tangentially to $\mathbb D_0$›, and let ‹h2|$r_n(F_n-F)\Rightarrow G$ in the normed space with $r_n\to\infty$ and $G\in\mathbb D_0$ almost surely›. Then $r_n\big(\phi(F_n)-\phi(F)\big)\Rightarrow\phi'_F(G)$.
+:proof
+%step Replace convergence in law by convergence of points
+%use h2
+We use the representation theorem: there are versions $\tilde F_n$ with the law of $F_n$ and $\tilde G$ with the law of $G$ such that $h_n=r_n(\tilde F_n-F)\to\tilde G$ almost surely. On the line this is [[g-weak-skor]]. In function spaces it is quoted (van der Vaart and Wellner 1996, Section 1.10, for limits with separable range).
+%step Differentiate along the path
+%gap Conclude for the versions, and then for the original variables. Which form of differentiability is used, and why would directional derivatives for fixed $h$ not be enough? | Put $t_n=1/r_n$. | "$\phi(F+t_nh)-\phi(F)\approx t_n\phi'(h)$ for each fixed direction $h$, now insert $h=h_n$." The direction changes with $n$. An error that is $o(t_n)$ for each fixed $h$ need not be $o(t_n)$ along a moving sequence.
+%use h1
+$r_n(\phi(\tilde F_n)-\phi(F))=\tfrac{\phi(F+t_nh_n)-\phi(F)}{t_n}\to\phi'_F(\tilde G)$ almost surely. Almost sure convergence implies convergence in law, and the laws are the same as for the original variables.
+%end
+:hyps
+h1 | needed | At a distribution function with density 0 at the quantile the quantile is not differentiable, and the rate changes ([[.flat]]).
+h2 | setting | For $\sqrt n(F_n-F)$ with the supremum norm this is Donsker's theorem: the limit is $\mathbb B\circ F$ with a Brownian bridge $\mathbb B$ (quoted, van der Vaart 1998, Theorem 19.3).
+:thm quant | The derivative of a quantile
+Let $0\lt u\lt1$ and $\phi(F)=F^{-1}(u)=\min\{x:F(x)\ge u\}$. Suppose ‹h1|$F$ has at $q=F^{-1}(u)$ the derivative $f(q)\gt0$›. Then $\phi$ is Hadamard differentiable at $F$ tangentially to the functions $h$ that are continuous at $q$, in the supremum norm, with
+$$\phi'_F(h)=-\frac{h(q)}{f(q)} .$$
+For the sample quantile $\hat q$ of independent observations, $\sqrt n(\hat q-q)\Rightarrow N\Big(0,\dfrac{u(1-u)}{f(q)^2}\Big)$.
+:proof
+%step The perturbed quantile converges
+%use h1
+Let $H_t=F+th_t$ be distribution functions with $h_t\to h$ uniformly, and $q_t=H_t^{-1}(u)$. For $\eps\gt0$, $F(q-\eps)\lt u\lt F(q+\eps)$, because $F$ is increasing and has a positive derivative at $q$. Since $H_t\to F$ uniformly, $H_t(q-\eps)\lt u\lt H_t(q+\eps)$ for small $t$, so $|q_t-q|\le\eps$.
+%step Two inequalities
+By definition of the quantile $H_t(q_t-t^2)\le u\le H_t(q_t)$. (The shift $t^2$ takes care of a jump of $H_t$ at $q_t$.)
+%step Insert the derivative
+%gap Derive the limit of $(q_t-q)/t$ from the two inequalities. | $F(q_t)-F(q)=(q_t-q)(f(q)+o(1))$ and $h_t(q_t)\to h(q)$. | "Differentiate $H_t(q_t)=u$ in $t$." The equation need not hold, because $H_t$ may jump. For the empirical distribution function it is usually false. The inequalities hold always.
+%use h1
+$F(q)=u$ since $F$ is continuous at $q$. The right inequality gives $0\le F(q_t)-F(q)+th_t(q_t)=(q_t-q)(f(q)+o(1))+th(q)+o(t)$. Here $h_t(q_t)\to h(q)$, because $h_t\to h$ uniformly and $h$ is continuous at $q$. The left inequality gives the opposite sign up to $o(t)$. Divide by $t$.
+%end
+%step The sample quantile
+%use h1
+A direct proof without function spaces: $\hat q\le y$ if and only if $F_n(y)\ge u$. For $y=q+\tfrac x{\sqrt n}$, $nF_n(y)$ is binomial with the parameter $F(y)=u+\tfrac{xf(q)}{\sqrt n}+o(n^{-1/2})$. By the central limit theorem (for binomial variables with a converging parameter) $P\big(\sqrt n(F_n(y)-F(y))\ge\sqrt n(u-F(y))\big)\to P\big(\sqrt{u(1-u)}\,Z\ge-xf(q)\big)=\Phi\Big(\tfrac{xf(q)}{\sqrt{u(1-u)}}\Big)$.
+:hyps
+h1 | needed | See the next example, where $f(q)=0$ or where the quantile is not unique.
+:ex flat | Where the linearization fails
+*A flat point.* Let $F(x)=\tfrac12+4x^3$ for $|x|\le\tfrac12$. The median is $0$ and $f(0)=0$. With $y=xn^{-1/6}$, $F(y)-\tfrac12=4x^3n^{-1/2}$, and the argument of step 4 gives $P(n^{1/6}\hat q\le x)\to\Phi(8x^3)$. The rate is $n^{-1/6}$ and the limit is not normal.
+
+*A gap.* Let $P$ be uniform on $[0,1]\cup[2,3]$. Every point of $[1,2]$ is a median. For odd $n$ the sample median is in the left interval if and only if more than half of the points are there, which has probability $\tfrac12$. It does not converge at all.
+:check In a report the median waiting time comes with a standard error of the form $\tfrac1{2\sqrt n\,\hat f(\hat q)}$. The histogram shows a deep valley at the median. What should you conclude?
+:answer The estimated density in the denominator is small and unstable, and the normal approximation is poor, since the limit theorem needs $f(q)\gt0$. An interval from order statistics, which uses only the binomial law of $F_n(q)$, stays valid.
+:memo
+- **Hadamard.** The directions $h_n$ may move, as long as they converge.
+- **Delta method.** $r_n(F_n-F)\Rightarrow G$ gives $r_n(\phi(F_n)-\phi(F))\Rightarrow\phi_F'(G)$.
+- **Quantile.** $\phi'_F(h)=-h(q)/f(q)$, asymptotic variance $u(1-u)/f(q)^2$. It needs $f(q)\gt0$.
+=== paths | Influence functions from paths
+:def path | Influence function of a parameter
+Let $T(P)$ be a real parameter of a law $P$. For a bounded function $s$ with $\E_Ps=0$ and small $t$, $dP_t=(1+ts)\,dP$ is a law, and $s$ is the score of this path at $t=0$. $T$ has the **influence function** $\varphi$ at $P$ if $\E_P\varphi=0$, $\E_P\varphi^2\lt\infty$ and
+$$\frac d{dt}T(P_t)\Big|_{t=0}=\E_P\,\varphi s\qquad\text{for all such }s .$$
+:text
+There is at most one: the bounded $s$ with mean 0 are dense in the functions of $L^2(P)$ with mean 0, so the difference of two influence functions is orthogonal to itself.
+:ex three | Three influence functions
+*Mean.* $T(P_t)=\E X(1+ts)$, so the derivative is $\E Xs=\E(X-\mu)s$, and $\varphi=x-\mu$.
+
+*Variance.* $T(P_t)=\E X^2(1+ts)-(\E X(1+ts))^2$ has the derivative $\E X^2s-2\mu\E Xs$. Center it: $\varphi=(x-\mu)^2-\sigma^2$.
+
+*Quantile.* The direction is $h(x)=\E s\mathbf 1\{X\le x\}$. By [[.quant]] the derivative is $-\tfrac{h(q)}{f(q)}$, so $\varphi(x)=-\tfrac{\mathbf 1\{x\le q\}-u}{f(q)}$. Its variance is $\tfrac{u(1-u)}{f(q)^2}$, as in the limit theorem.
+:prop one | All good estimators have the same influence function
+Let $\hat T_n$ satisfy $\sqrt n(\hat T_n-T(P))=\tfrac1{\sqrt n}\sum\psi(X_i)+o_P(1)$ with $\E\psi=0$, $\E\psi^2\lt\infty$, and suppose ‹h1|$\hat T_n$ is regular›: under $P^n_{1/\sqrt n}$ (the path with score $s$ at $t=\tfrac1{\sqrt n}$) $\sqrt n(\hat T_n-T(P_{1/\sqrt n}))$ has the same limit law as under $P^n$, for every bounded $s$ with mean 0. If $T$ has the influence function $\varphi$, then $\psi=\varphi$.
+:proof
+%step The shift by the third lemma
+The path is differentiable in quadratic mean with score $s$. So by [[g-lan-lan]] and [[g-lan-third]], under $P^n_{1/\sqrt n}$ the variable $\sqrt n(\hat T_n-T(P))$ has the limit $N(\E\psi s,\E\psi^2)$.
+%step The shift by the definition
+%use h1
+$\sqrt n(T(P_{1/\sqrt n})-T(P))\to\E\varphi s$. By regularity the limit of $\sqrt n(\hat T_n-T(P))$ is $N(\E\varphi s,\E\psi^2)$.
+%step Compare
+$\E(\psi-\varphi)s=0$ for all bounded $s$ with mean 0. So $\psi=\varphi$.
+%why This is the reason why one can compute the best possible asymptotic variance of a parameter *before* one has an estimator: it is $\E\varphi^2$. The argument is for the model of all laws. If the model is smaller, more functions $\psi$ are possible, and one can choose the one with the smallest variance.
+:hyps
+h1 | needed | The estimator of [[g-lan-p-hodges]] is not regular at $\theta=0$. There $\psi=0$ although $\varphi=x$.
+:check What is the influence function of $T(P)=(\E X)^2$, and what does it say at $\E X=0$?
+:answer $\varphi=2\mu(x-\mu)$ by the chain rule. At $\mu=0$ it is 0. The first-order term vanishes, $\bar X^2$ has an error of order $\tfrac1n$, and $n\bar X^2$ has a $\chi^2$ limit after scaling. A vanishing influence function announces a different limit law.
+:memo
+- **Path.** $dP_t=(1+ts)dP$. Derivative of $T$ equals $\E\varphi s$.
+- **Examples.** Mean $x-\mu$, variance $(x-\mu)^2-\sigma^2$, quantile $-(\mathbf 1\{x\le q\}-u)/f(q)$.
+- **Meaning.** Every regular, asymptotically linear estimator in the model of all laws has this function, and its variance is the variance bound.
+=== score | A score that does not feel the nuisance functions
+:def plm | Partially linear model
+We observe independent copies of $W=(Y,D,X)$ with
+$$Y=\theta_0D+g_0(X)+U,\qquad\E[U\mid D,X]=0 .$$
+Let $m_0(X)=\E[D\mid X]$, $V=D-m_0(X)$, and $\ell_0(X)=\E[Y\mid X]=\theta_0m_0(X)+g_0(X)$. The parameter is $\theta_0$. The functions are nuisance. **Identification** needs $\E V^2\gt0$: some variation of $D$ remains when $X$ is known.
+:text
+**A naive way.** Estimate $g_0$ by $\hat g$ and solve $\tfrac1n\sum D_i(Y_i-\hat g(X_i)-\theta D_i)=0$. With $\delta g=\hat g-g_0$ the mean of this equation at $\theta_0$ is $-\E D\,\delta g(X)=-\E m_0(X)\delta g(X)$. It is linear in the error. If $\delta g$ is of size $n^{-1/4}$, so is the bias, and it is much larger than $n^{-1/2}$.
+:thm exact | The partialled-out score and its exact perturbation
+Let $\psi(W;\theta,m,\ell)=(D-m(X))\big[Y-\ell(X)-\theta(D-m(X))\big]$. For all $m=m_0+\delta m$ and $\ell=\ell_0+\delta\ell$ with ‹h1|square-integrable errors›,
+$$\E\,\psi(W;\theta_0,m,\ell)=\E[\delta m\,\delta\ell]-\theta_0\,\E[(\delta m)^2] .$$
+In particular the mean is 0 at $(m_0,\ell_0)$, and its derivative in every direction $(\delta m,\delta\ell)$ is 0.
+:proof
+%step Write everything with $U$ and $V$
+$Y-\ell_0(X)=\theta_0V+U$, by subtracting $\ell_0=\theta_0m_0+g_0$. So $D-m=V-\delta m$ and
+$$Y-\ell-\theta_0(D-m)=\theta_0V+U-\delta\ell-\theta_0V+\theta_0\delta m=U-\delta\ell+\theta_0\delta m .$$
+%step Multiply and take the mean
+%gap Which of the six products have mean 0, and by which property of the conditional expectation? | $\delta m,\delta\ell$ are functions of $X$. $V$ has mean 0 given $X$, and $U$ has mean 0 given $(D,X)$. | "$U$ and $V$ are uncorrelated with everything, so all mixed terms vanish." The product $\delta m\cdot\delta\ell$ contains neither $U$ nor $V$ and does not vanish. And $\E UV=0$ needs $\E[U\mid D,X]=0$. The condition $\E[U\mid X]=0$ would not be enough: then the treatment may be related to the noise.
+%use h1
+$$\E(V-\delta m)(U-\delta\ell+\theta_0\delta m)=\underbrace{\E VU}_{0}-\underbrace{\E V\delta\ell}_0+\theta_0\underbrace{\E V\delta m}_0-\underbrace{\E\delta m\,U}_0+\E\delta m\,\delta\ell-\theta_0\E(\delta m)^2 .$$
+%end
+%step The derivative
+Replace $(\delta m,\delta\ell)$ by $(r\,\delta m,r\,\delta\ell)$. The mean is $r^2(\dots)$, and its derivative at $r=0$ is 0. This property is called **Neyman orthogonality**.
+:hyps
+h1 | setting | It makes all six means finite, together with $\E U^2,\E V^2\lt\infty$.
+:text
+The formula is exact. It shows which rates are needed: the bias is at most $\norm{\delta m}_2\norm{\delta\ell}_2+|\theta_0|\norm{\delta m}_2^2$ with the norm of $L^2(P)$. It is $o(n^{-1/2})$ if for example both errors are $o(n^{-1/4})$. It is *not* enough that $\ell$ is estimated very well and $m$ badly, because $(\delta m)^2$ appears alone.
+:thm dml | Normal limit with cross-fitting
+Split the $n$ independent observations into $K$ folds of equal size, $K$ fixed. For each fold $k$ let $\hat m_k,\hat\ell_k$ be computed ‹h1|only from the other folds›. Let $\hat\theta$ solve $\sum_k\sum_{i\in k}\psi(W_i;\theta,\hat m_k,\hat\ell_k)=0$. Assume $\E V^2\gt0$, $\E[U^2\mid D,X]\le C$, $\E[V^2\mid X]\le C$, ‹h2|errors $|\delta m|,|\delta\ell|\le C$›, and in probability ‹h3|$\norm{\delta m}_2+\norm{\delta\ell}_2\to0$ and $\norm{\delta m}_2\big(\norm{\delta\ell}_2+\norm{\delta m}_2\big)=o(n^{-1/2})$›. Then
+$$\sqrt n(\hat\theta-\theta_0)\Rightarrow N\Big(0,\frac{\E V^2U^2}{(\E V^2)^2}\Big) .$$
+:proof
+%step Solve for the estimator
+$\psi$ is linear in $\theta$. So
+$$\hat\theta-\theta_0=\frac{\frac1n\sum_i\psi(W_i;\theta_0,\hat m,\hat\ell)}{\frac1n\sum_i(D_i-\hat m(X_i))^2},$$
+where each $i$ uses the functions of its fold.
+%step The numerator, fold by fold
+%gap Show that replacing $(\hat m,\hat\ell)$ by $(m_0,\ell_0)$ changes $\tfrac1{\sqrt n}\sum\psi$ by $o_P(1)$. What does one condition on? | Given the other folds, $\hat m_k$ and $\hat\ell_k$ are fixed functions, and the observations of fold $k$ are still independent with law $P$. | "The errors tend to 0, so the sum changes by $o(1)$." The sum has $n$ terms and is divided only by $\sqrt n$. One needs that the *mean* of the change is $o(n^{-1/2})$, which is the orthogonality, and that its *variance* goes to 0, which uses the independence of the functions from the observations.
+%use h1 h2 h3
+Let $R_i=\psi(W_i;\theta_0,\hat m,\hat\ell)-V_iU_i=-V\delta\ell+\theta_0V\delta m-U\delta m+\delta m\,\delta\ell-\theta_0(\delta m)^2$. Given the other folds, the $R_i$ of fold $k$ are independent with the mean $b_k=\E\delta m\delta\ell-\theta_0\E(\delta m)^2=o_P(n^{-1/2})$ by [[.exact]], and with a variance of at most $C'(\norm{\delta m}_2^2+\norm{\delta\ell}_2^2)=o_P(1)$ because the errors and the conditional variances are bounded. By Chebyshev's inequality, conditionally, $\tfrac1{\sqrt n}\sum_{i\in k}R_i=\sqrt n\tfrac{b_k}K+o_P(1)=o_P(1)$. There are $K$ folds.
+%end
+%step The denominator
+%use h1 h2 h3
+In the same way $\tfrac1n\sum(D_i-\hat m(X_i))^2=\tfrac1n\sum(V_i-\delta m(X_i))^2\to\E V^2$ in probability.
+%step Conclude
+$\tfrac1{\sqrt n}\sum V_iU_i\Rightarrow N(0,\E V^2U^2)$ by the central limit theorem, and Slutsky's theorem ([[mp-lln-slutsky]]) gives the claim.
+:hyps
+h1 | needed | See [[.overfit]] for the same data in both roles and [[.cluster]] for dependent rows.
+h2 | weaker | Bounded errors can be replaced by a bound on a moment of order larger than 2. The original theorem uses moment conditions of this type.
+h3 | needed | If $\norm{\delta m}_2=\norm{\delta\ell}_2=an^{-1/4}$ and the two errors are not orthogonal, $\sqrt n$ times the bias stays of order 1, and confidence intervals are centered at the wrong place. [[g-sem-drift]] computes the limit.
+:ex overfit | The same data twice
+Let the $X_i$ be distinct and let $\hat m$ interpolate: $\hat m(X_i)=D_i$ on the data used for the score. Then all $D_i-\hat m(X_i)$ are 0, numerator and denominator are 0, and $\hat\theta$ is not defined. A learner that interpolates only partly makes the residuals too small. In the exact formula this is the term $\E V\delta m$: it is 0 only if $\delta m$ is a function of $X$ that does not depend on the noise $V$ of the same observation.
+:ex cluster | Two rows of one subject
+Each subject $i$ has a covariate $X_i$ with a continuous law and two rows $j=1,2$ with $D_{ij}=a_i+e_{ij}$, $Y_{ij}=\theta_0D_{ij}+U_{ij}$, all variables independent with mean 0, $\Var a=\sigma_a^2$, $\Var e=\sigma_e^2$. Then $m_0=0$ and $\ell_0=0$. Suppose $m_0$ is known, and $\hat\ell$ is the nearest neighbor rule: it returns the outcome of the training row with the closest $X$.
+
+- *Folds by subject.* The nearest training row belongs to another subject. $\delta\ell(X_i)$ is independent of $V_{i1}=D_{i1}$, so $\E V\delta\ell=0$, and $\hat\theta\to\theta_0$, although the nearest neighbor rule itself is not consistent.
+- *Folds by row.* Row 1 is in the score fold, row 2 in the training fold. The nearest row is the other row of the *same* subject, $\hat\ell(X_i)=Y_{i2}$. Now $\E V_{i1}\delta\ell(X_i)=\E(a_i+e_{i1})\theta_0(a_i+e_{i2})=\theta_0\sigma_a^2$, and
+$$\hat\theta\to\frac{\E V_{i1}(Y_{i1}-Y_{i2})}{\E V_{i1}^2}=\theta_0\,\frac{\sigma_e^2}{\sigma_a^2+\sigma_e^2} .$$
+
+The estimate shrinks by the share of the variance that lies within subjects, and no sample size repairs it. **The unit of independence is the subject.** The folds and the standard errors must be formed by subjects.
+:check A paper estimates $m_0$ with error $\norm{\delta m}_2\approx n^{-1/5}$ and $\ell_0$ with $\norm{\delta\ell}_2\approx n^{-2/5}$. Is the condition of [[.dml]] satisfied?
+:answer The product $\norm{\delta m}\norm{\delta\ell}\approx n^{-3/5}$ is small enough. But $\norm{\delta m}_2^2\approx n^{-2/5}$ is larger than $n^{-1/2}$. The condition fails unless $\theta_0=0$.
+:memo
+- **Score.** $(D-m)\big[Y-\ell-\theta(D-m)\big]$.
+- **Exact perturbation at $\theta_0$.** $\E[\delta m\,\delta\ell]-\theta_0\E[(\delta m)^2]$. No linear term.
+- **Rates.** Both products must be $o(n^{-1/2})$, for example both errors $o(n^{-1/4})$.
+- **Cross-fitting.** It makes the nuisance functions fixed, given the other folds. Folds are formed by independent units.
+=== practice | Problems and assessment
+:practice
+:problem p-quant | Median against mean | 1
+(a) Give the asymptotic variances of the sample median for $N(\mu,\sigma^2)$, for the Laplace density $\tfrac12e^{-|x-\mu|}$ and for the uniform law on $[0,1]$. (b) Compare each with the variance of the mean. (c) For which law is the ratio (median to mean) smallest among the three?
+:sol
+(a) $\tfrac1{4f(q)^2}$: $\tfrac{2\pi\sigma^2}4=\tfrac{\pi\sigma^2}2$, $\tfrac1{4/4}=1$, and $\tfrac14$.
+
+(b) Mean: $\sigma^2$, $2$, $\tfrac1{12}$. Ratios: $1.571$, $0.5$, $3$.
+
+(c) Laplace. The median is better only if the density has a high peak in the middle.
+:problem p-ifvar | A product of parameters | 2
+(a) Derive the influence function of the covariance $T(P)=\E XY-\E X\E Y$ with a path. (b) Derive that of the regression slope $\beta=\tfrac{\Cov(X,Y)}{\Var X}$ with the quotient rule. (c) Compare the resulting asymptotic variance with the sandwich formula of [[st-asym-ex-sandwich]].
+:hint Center with $\bar x=x-\E X$, $\bar y=y-\E Y$.
+:sol
+(a) $\tfrac d{dt}T(P_t)=\E XYs-\E Xs\,\E Y-\E X\,\E Ys=\E\bar X\bar Ys$ (since $\E s=0$). So $\varphi=\bar x\bar y-T$.
+
+(b) $\varphi_\beta=\tfrac{\bar x\bar y-\Cov}{\Var X}-\beta\tfrac{\bar x^2-\Var X}{\Var X}=\tfrac{\bar x(\bar y-\beta\bar x)}{\Var X}$.
+
+(c) $\E\varphi_\beta^2=\tfrac{\E\bar X^2(\bar Y-\beta\bar X)^2}{(\Var X)^2}$, which is the sandwich variance for the slope, valid also with unequal noise.
+:problem p-naive | How large is the bias? | 2
+In the partially linear model let $m_0(x)=x$, $X$ with $\E X=0$, $\E X^2=1$, $\E V^2=1$, and let the errors be $\delta g=\delta\ell=an^{-1/4}x$ and $\delta m=bn^{-1/4}x$. (a) Compute $\sqrt n$ times the limit bias of the naive estimator and of the orthogonal one. (b) For which $n$ does the naive bias exceed a standard error of $\tfrac1{\sqrt n}$ for $a=0.5$? (c) What happens to the orthogonal estimator if $n^{-1/4}$ is replaced by $n^{-0.3}$?
+:hint Divide the mean of each score by the derivative with respect to $\theta$.
+:sol
+(a) Naive: the mean at $\theta_0$ is $-\E m_0\delta g=-an^{-1/4}$, the derivative in $\theta$ is $-\E D^2=-2$. The estimator is shifted by $-\tfrac a2n^{-1/4}$, times $\sqrt n$ this is $-\tfrac a2n^{1/4}\to\infty$ in size. Orthogonal: the mean is $(ab-\theta_0b^2)n^{-1/2}$, the denominator tends to 1, so $\sqrt n$ times the shift is $ab-\theta_0b^2$, a constant.
+
+(b) $0.25\,n^{1/4}\gt1$ for $n\gt256$.
+
+(c) The shift times $\sqrt n$ is $(ab-\theta_0b^2)n^{-0.1}\to0$.
+:problem p-aipw | The score for an average outcome | 3
+$W=(R,RY,X)$: $Y$ is observed only if $R=1$. Assume $\E[Y\mid R,X]=\mu_0(X)$ and $\pi_0(X)=P(R=1\mid X)\ge c\gt0$. The parameter is $\theta_0=\E Y$. Let
+$$\psi=\mu(X)+\frac{R}{\pi(X)}(Y-\mu(X))-\theta .$$
+(a) Show that at $\theta_0$ and for all $\mu,\pi$ with $\pi\ge c$: $\E\psi=\E\Big[\big(1-\tfrac{\pi_0}\pi\big)(\mu-\mu_0)\Big]$. (b) Bound the bias by a product of norms. (c) What is true if $\pi=\pi_0$ and $\mu$ is completely wrong? If $\mu=\mu_0$ and $\pi$ is wrong? (d) Compare with [[.exact]]: which term is missing here, and what does it mean for the required rates?
+:hint Take the conditional mean given $X$ first.
+:sol
+(a) $\E[\psi\mid X]=\mu+\tfrac{\pi_0}\pi(\mu_0-\mu)-\theta_0$. Subtract $\E\mu_0(X)=\theta_0$: the mean is $\E\big[(\mu-\mu_0)(1-\tfrac{\pi_0}\pi)\big]$.
+
+(b) $\big|\E\tfrac{(\pi-\pi_0)(\mu-\mu_0)}\pi\big|\le\tfrac1c\norm{\pi-\pi_0}_2\norm{\mu-\mu_0}_2$.
+
+(c) The mean is 0 in both cases. The score is **doubly robust**. (The variance does change.)
+
+(d) There is no square of a single error. A slow estimate of one function can be compensated by a fast estimate of the other: $n^{-1/8}$ and $n^{-0.4}$ are allowed. In the partially linear model $\theta_0\E(\delta m)^2$ forces $m$ to be estimated with $o(n^{-1/4})$.
+:problem p-square | A parameter that is quadratic in the density | 2
+$T(P)=\int p(x)^2dx$ for a bounded density $p$. (a) Find the influence function. (b) Let $\hat p$ be computed from a second sample. Show that the plug-in $\int\hat p^2$ has an error that is linear in $\hat p-p$. (c) Show that $\hat T=\tfrac2n\sum\hat p(X_i)-\int\hat p^2$ has the conditional mean $T(P)-\int(\hat p-p)^2$. (d) Which rate for $\hat p$ gives $\sqrt n$-inference with $\hat T$?
+:sol
+(a) $\tfrac d{dt}\int p^2(1+ts)^2=2\int p^2s=\E2p(X)s$. So $\varphi=2(p(x)-T(P))$.
+
+(b) $\int\hat p^2-\int p^2=2\int p(\hat p-p)+\int(\hat p-p)^2$.
+
+(c) Given $\hat p$, $\E\hat T=2\int\hat pp-\int\hat p^2=\int p^2-\int(\hat p-p)^2$.
+
+(d) $\norm{\hat p-p}_2=o(n^{-1/4})$. The correction $\tfrac2n\sum\hat p(X_i)-2\int\hat p^2$ is the mean of the estimated influence function. This way of removing the first-order error works in general and is called a one-step correction.
+:problem p-assess | Assessment: referee a causal estimate | 3
+A paper estimates $\theta_0$ in the partially linear model from $n=20000$ rows of $2000$ patients (10 visits each). Both nuisance functions are fitted by a flexible learner. Five folds are formed by random *rows*. The standard error is computed as $\hat\sigma/\sqrt{20000}$. The authors write: "By orthogonality the estimator is insensitive to errors of the learner, so the choice of the learner and of the folds does not matter." (a) Which two different facts does the proof of [[.dml]] use, and which of them is orthogonality? (b) Show with a model of the type of [[.cluster]] that the row folds can produce a bias that does not vanish. Take the case $\sigma_a^2=3\sigma_e^2$. (c) Write the estimator and a valid standard error for folds by patient. (d) The learner has cross-validated errors $\norm{\delta m}_2\approx\norm{\delta\ell}_2\approx0.12$, measured on new patients, and $\theta_0\approx1$, $\E V^2\approx1$. Give the largest bias that [[.exact]] allows and compare it with a standard error of $0.02$. (e) State a conclusion that the data support.
+:hint In (c) sum the scores within each patient.
+:sol
+(a) First, given the training data the nuisance functions are fixed, and the scores in the fold are independent of them (cross-fitting). Second, the mean of the score at $\theta_0$ has no linear term in the errors (orthogonality). The first fact fails with row folds.
+
+(b) With $m_0$ known and a nearest neighbor rule for $\ell$, the limit is $\theta_0\tfrac{\sigma_e^2}{\sigma_a^2+\sigma_e^2}=\tfrac{\theta_0}4$. For 10 visits the nearest training rows are other visits of the same patient, with the same calculation.
+
+(c) Form folds of patients. $\hat\theta=\tfrac{\sum_i\sum_j\hat V_{ij}(Y_{ij}-\hat\ell(X_{ij}))}{\sum_i\sum_j\hat V_{ij}^2}$. With $S_i=\sum_j\hat V_{ij}\big(Y_{ij}-\hat\ell(X_{ij})-\hat\theta\hat V_{ij}\big)$ the variance is estimated by $\tfrac{\sum_iS_i^2}{(\sum_i\sum_j\hat V_{ij}^2)^2}$, a sum over $2000$ independent patients.
+
+(d) $|\E\delta m\delta\ell|+\theta_0\E(\delta m)^2\le0.0144+0.0144=0.029$. This is an upper bound. It is larger than the standard error, so the bias is not shown to be negligible.
+
+(e) For example: "With folds by patient and standard errors clustered by patient the estimate is ... The nuisance error on new patients allows a bias of up to about 0.03, so the interval should be widened or the learner improved. The row-fold estimate is not reliable."
+:rubric
+**10 points.** (a) 2. (b) 2: model with a subject effect (1), limit $\theta_0/4$ (1). (c) 3: patient folds (1), estimator (1), clustered variance (1). (d) 2: both terms (1), comparison (1). (e) 1: a statement with its limits.
+:wrong
+For (b): "Rows of the same patient are correlated, so the variance is larger than reported, but the estimate itself is still consistent because of orthogonality." The variance claim is right, the second part is not. Orthogonality removes errors that are functions of $X$ and independent of the noise of the scored row. With row folds the fitted function contains the patient effect $a_i$, which is part of $V$ of the scored row.

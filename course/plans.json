@@ -1821,14 +1821,14 @@
 "lesson": true
 },
 "rs-anytime": {
-"minutes": 70,
-"core": 70,
+"minutes": 71,
+"core": 71,
 "sessions": [
 {
-"min": 70,
-"core": 70,
+"min": 71,
+"core": 71,
 "act": [
-12,
+13,
 0,
 53
 ],
@@ -1847,6 +1847,1726 @@
 }
 ],
 "lesson": true
+},
+"g-cum": {
+"minutes": 1302,
+"core": 726,
+"sessions": [
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-a1",
+"g-cum-a3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-a1\">G13.1</a> and <a class=\"ref\" href=\"#g-cum-a3\">G13.3</a>."
+},
+{
+"min": 65,
+"core": 30,
+"act": [
+0,
+0,
+55
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-a2\">Problem G13.2</a>"
+],
+"do": [
+"g-cum-a2",
+"g-cum-a4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-a2\">G13.2</a> and <a class=\"ref\" href=\"#g-cum-a4\">G13.4</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-a5\">Problem G13.5</a>"
+],
+"do": [
+"g-cum-a5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-a5\">Problem G13.5</a>."
+},
+{
+"min": 56,
+"core": 56,
+"act": [
+0,
+0,
+46
+],
+"hard": [],
+"do": [
+"g-cum-b1",
+"g-cum-b2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-b1\">G13.6</a> and <a class=\"ref\" href=\"#g-cum-b2\">G13.7</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-b3",
+"g-cum-b4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-b3\">G13.8</a> and <a class=\"ref\" href=\"#g-cum-b4\">G13.9</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-b5\">Problem G13.10</a>"
+],
+"do": [
+"g-cum-b5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-b5\">Problem G13.10</a>."
+},
+{
+"min": 73,
+"core": 38,
+"act": [
+0,
+0,
+63
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-c2\">Problem G13.12</a>"
+],
+"do": [
+"g-cum-c1",
+"g-cum-c2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-c1\">G13.11</a> and <a class=\"ref\" href=\"#g-cum-c2\">G13.12</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-c3",
+"g-cum-c4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-c3\">G13.13</a> and <a class=\"ref\" href=\"#g-cum-c4\">G13.14</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-c5\">Problem G13.15</a>"
+],
+"do": [
+"g-cum-c5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-c5\">Problem G13.15</a>."
+},
+{
+"min": 67,
+"core": 32,
+"act": [
+0,
+0,
+57
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-d2\">Problem G13.17</a>"
+],
+"do": [
+"g-cum-d1",
+"g-cum-d2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-d1\">G13.16</a> and <a class=\"ref\" href=\"#g-cum-d2\">G13.17</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-d3",
+"g-cum-d4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-d3\">G13.18</a> and <a class=\"ref\" href=\"#g-cum-d4\">G13.19</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-d5\">Problem G13.20</a>"
+],
+"do": [
+"g-cum-d5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-d5\">Problem G13.20</a>."
+},
+{
+"min": 79,
+"core": 32,
+"act": [
+0,
+0,
+69
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e3\">Problem G13.23</a>"
+],
+"do": [
+"g-cum-e1",
+"g-cum-e3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-e1\">G13.21</a> and <a class=\"ref\" href=\"#g-cum-e3\">G13.23</a>."
+},
+{
+"min": 73,
+"core": 38,
+"act": [
+0,
+0,
+63
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e2\">Problem G13.22</a>"
+],
+"do": [
+"g-cum-e2",
+"g-cum-e4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-e2\">G13.22</a> and <a class=\"ref\" href=\"#g-cum-e4\">G13.24</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e5\">Problem G13.25</a>"
+],
+"do": [
+"g-cum-e5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-e5\">Problem G13.25</a>."
+},
+{
+"min": 72,
+"core": 72,
+"act": [
+0,
+0,
+62
+],
+"hard": [],
+"do": [
+"g-cum-f1",
+"g-cum-f2",
+"g-cum-f4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-f1\">G13.26</a>, <a class=\"ref\" href=\"#g-cum-f2\">G13.27</a> and <a class=\"ref\" href=\"#g-cum-f4\">G13.29</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+0,
+0,
+60
+],
+"hard": [],
+"do": [
+"g-cum-f3",
+"g-cum-f5"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-f3\">G13.28</a> and <a class=\"ref\" href=\"#g-cum-f5\">G13.30</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+0,
+0,
+54
+],
+"hard": [],
+"do": [
+"g-cum-g1",
+"g-cum-g3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-g1\">G13.31</a> and <a class=\"ref\" href=\"#g-cum-g3\">G13.33</a>."
+},
+{
+"min": 73,
+"core": 30,
+"act": [
+0,
+0,
+63
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-g4\">Problem G13.34</a>"
+],
+"do": [
+"g-cum-g2",
+"g-cum-g4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-g2\">G13.32</a> and <a class=\"ref\" href=\"#g-cum-g4\">G13.34</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-g5\">Problem G13.35</a>"
+],
+"do": [
+"g-cum-g5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-g5\">Problem G13.35</a>."
+}
+]
+},
+"g-emp": {
+"minutes": 288,
+"core": 227,
+"sessions": [
+{
+"min": 75,
+"core": 75,
+"act": [
+33,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-emp-d1",
+"g-emp-d2",
+"g-emp-p-sets"
+],
+"read": [
+"g-emp-uniform",
+"g-emp-rates"
+],
+"text": "Read <a class=\"ref\" href=\"#g-emp-uniform\">One function, all functions, and the supremum</a> and <a class=\"ref\" href=\"#g-emp-rates\">Fast rates: small excess risk, small variance</a>. Practice: <a class=\"ref\" href=\"#g-emp-d1\">Drills G4.1</a> to <a class=\"ref\" href=\"#g-emp-d2\">G4.2</a>. Then <a class=\"ref\" href=\"#g-emp-p-sets\">Problem G4.1</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+4,
+4,
+56
+],
+"hard": [],
+"do": [
+"g-emp-d3",
+"g-emp-d4",
+"g-emp-p-donsker",
+"g-emp-p-inside"
+],
+"read": [
+"g-emp-near"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-fast\">Theorem G4.5</a> (Fast rate for a finite class) from memory. Read <a class=\"ref\" href=\"#g-emp-near\">Localization: complexity near the target</a> up to <a class=\"ref\" href=\"#g-emp-loc\">Definition G4.8</a>. Practice: <a class=\"ref\" href=\"#g-emp-d3\">Drills G4.3</a> to <a class=\"ref\" href=\"#g-emp-d4\">G4.4</a>. Then Problems <a class=\"ref\" href=\"#g-emp-p-donsker\">G4.5</a> and <a class=\"ref\" href=\"#g-emp-p-inside\">G4.3</a>."
+},
+{
+"min": 78,
+"core": 78,
+"act": [
+18,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-emp-d5",
+"g-emp-d6",
+"g-emp-p-solve",
+"g-emp-p-mono"
+],
+"read": [
+"g-emp-near"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-gc\">Theorem G4.3</a> (A uniform law from covering numbers) from memory. Read <a class=\"ref\" href=\"#g-emp-near\">Localization: complexity near the target</a> from <a class=\"ref\" href=\"#g-emp-local\">Theorem G4.9</a> on. Practice: <a class=\"ref\" href=\"#g-emp-d5\">Drills G4.5</a> to <a class=\"ref\" href=\"#g-emp-d6\">G4.6</a>. Then Problems <a class=\"ref\" href=\"#g-emp-p-solve\">G4.2</a> and <a class=\"ref\" href=\"#g-emp-p-mono\">G4.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-emp-p-assess\">Problem G4.6</a>"
+],
+"do": [
+"g-emp-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-emp-local\">Theorem G4.9</a> (Risk of least squares by a fixed point) from memory. Solve <a class=\"ref\" href=\"#g-emp-p-assess\">Problem G4.6</a>."
+}
+]
+},
+"g-exam": {
+"minutes": 480,
+"core": 0,
+"sessions": [
+{
+"min": 120,
+"core": 0,
+"act": [
+0,
+0,
+110
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i1\">Problem G14.1</a>",
+"<a class=\"ref\" href=\"#g-exam-i2\">Problem G14.2</a>"
+],
+"do": [
+"g-exam-i1",
+"g-exam-i2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-exam-i1\">G14.1</a> and <a class=\"ref\" href=\"#g-exam-i2\">G14.2</a>."
+},
+{
+"min": 120,
+"core": 0,
+"act": [
+0,
+0,
+110
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i3\">Problem G14.3</a>",
+"<a class=\"ref\" href=\"#g-exam-i4\">Problem G14.4</a>"
+],
+"do": [
+"g-exam-i3",
+"g-exam-i4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-exam-i3\">G14.3</a> and <a class=\"ref\" href=\"#g-exam-i4\">G14.4</a>."
+},
+{
+"min": 120,
+"core": 0,
+"act": [
+0,
+0,
+110
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii1\">Problem G14.5</a>",
+"<a class=\"ref\" href=\"#g-exam-ii2\">Problem G14.6</a>"
+],
+"do": [
+"g-exam-ii1",
+"g-exam-ii2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-exam-ii1\">G14.5</a> and <a class=\"ref\" href=\"#g-exam-ii2\">G14.6</a>."
+},
+{
+"min": 120,
+"core": 0,
+"act": [
+0,
+0,
+110
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii3\">Problem G14.7</a>",
+"<a class=\"ref\" href=\"#g-exam-ii4\">Problem G14.8</a>"
+],
+"do": [
+"g-exam-ii3",
+"g-exam-ii4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-exam-ii3\">G14.7</a> and <a class=\"ref\" href=\"#g-exam-ii4\">G14.8</a>."
+}
+]
+},
+"g-flow": {
+"minutes": 275,
+"core": 214,
+"sessions": [
+{
+"min": 70,
+"core": 70,
+"act": [
+28,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-flow-d1",
+"g-flow-d2",
+"g-flow-p-tent"
+],
+"read": [
+"g-flow-flow",
+"g-flow-regimes"
+],
+"text": "Read <a class=\"ref\" href=\"#g-flow-flow\">Residuals and a moving kernel</a> and <a class=\"ref\" href=\"#g-flow-regimes\">One two-layer model in two regimes</a> up to <a class=\"ref\" href=\"#g-flow-move\">Proposition G10.6</a>. Practice: <a class=\"ref\" href=\"#g-flow-d1\">Drills G10.1</a> to <a class=\"ref\" href=\"#g-flow-d2\">G10.2</a>. Then <a class=\"ref\" href=\"#g-flow-p-tent\">Problem G10.3</a>."
+},
+{
+"min": 71,
+"core": 71,
+"act": [
+11,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-flow-d3",
+"g-flow-d4",
+"g-flow-p-norm",
+"g-flow-p-one"
+],
+"read": [
+"g-flow-regimes"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-drift\">Theorem G10.3</a> (A moving kernel on a finite interval) from memory. Read <a class=\"ref\" href=\"#g-flow-regimes\">One two-layer model in two regimes</a> from <a class=\"ref\" href=\"#g-flow-lazy\">Theorem G10.7</a> on. Practice: <a class=\"ref\" href=\"#g-flow-d3\">Drills G10.3</a> to <a class=\"ref\" href=\"#g-flow-d4\">G10.4</a>. Then Problems <a class=\"ref\" href=\"#g-flow-p-norm\">G10.2</a> and <a class=\"ref\" href=\"#g-flow-p-one\">G10.4</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+11,
+2,
+50
+],
+"hard": [],
+"do": [
+"g-flow-p-mode",
+"g-flow-d5",
+"g-flow-p-log"
+],
+"read": [
+"g-flow-order"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-exactk\">Theorem G10.8</a> (The kernel of a linear two-layer model, exactly) from memory. Read <a class=\"ref\" href=\"#g-flow-order\">Which limit was taken first?</a>. Practice: <a class=\"ref\" href=\"#g-flow-d5\">Drill G10.5</a>. Then Problems <a class=\"ref\" href=\"#g-flow-p-mode\">G10.1</a> and <a class=\"ref\" href=\"#g-flow-p-log\">G10.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-flow-p-assess\">Problem G10.6</a>"
+],
+"do": [
+"g-flow-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-flow-lazy\">Theorem G10.7</a> (Kernel scaling stays close to its kernel on a finite interval) from memory. Solve <a class=\"ref\" href=\"#g-flow-p-assess\">Problem G10.6</a>."
+}
+]
+},
+"g-func": {
+"minutes": 321,
+"core": 203,
+"sessions": [
+{
+"min": 68,
+"core": 68,
+"act": [
+31,
+8,
+18
+],
+"hard": [],
+"do": [
+"g-func-d1",
+"g-func-d2",
+"g-func-d3",
+"g-func-d4",
+"g-func-p-quant"
+],
+"read": [
+"g-func-curve",
+"g-func-paths"
+],
+"text": "Read <a class=\"ref\" href=\"#g-func-curve\">Differentiating a function of a function</a> and <a class=\"ref\" href=\"#g-func-paths\">Influence functions from paths</a>. Practice: <a class=\"ref\" href=\"#g-func-d1\">Drills G6.1</a> to <a class=\"ref\" href=\"#g-func-d4\">G6.4</a>. Then <a class=\"ref\" href=\"#g-func-p-quant\">Problem G6.1</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+0,
+0,
+60
+],
+"hard": [],
+"do": [
+"g-func-p-ifvar",
+"g-func-p-square"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-quant\">Theorem G6.3</a> (The derivative of a quantile) from memory. Solve Problems <a class=\"ref\" href=\"#g-func-p-ifvar\">G6.2</a> and <a class=\"ref\" href=\"#g-func-p-square\">G6.5</a>."
+},
+{
+"min": 65,
+"core": 65,
+"act": [
+23,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-func-d5",
+"g-func-d6",
+"g-func-p-naive"
+],
+"read": [
+"g-func-score"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-func-delta\">Theorem G6.2</a> (Functional delta method) from memory. Read <a class=\"ref\" href=\"#g-func-score\">A score that does not feel the nuisance functions</a>. Practice: <a class=\"ref\" href=\"#g-func-d5\">Drills G6.5</a> to <a class=\"ref\" href=\"#g-func-d6\">G6.6</a>. Then <a class=\"ref\" href=\"#g-func-p-naive\">Problem G6.3</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-func-p-aipw\">Problem G6.4</a>"
+],
+"do": [
+"g-func-p-aipw"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-dml\">Theorem G6.10</a> (Normal limit with cross-fitting) from memory. Solve <a class=\"ref\" href=\"#g-func-p-aipw\">Problem G6.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-func-p-assess\">Problem G6.6</a>"
+],
+"do": [
+"g-func-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-exact\">Theorem G6.9</a> (The partialled-out score and its exact perturbation) from memory. Solve <a class=\"ref\" href=\"#g-func-p-assess\">Problem G6.6</a>."
+}
+]
+},
+"g-hilb": {
+"minutes": 315,
+"core": 254,
+"sessions": [
+{
+"min": 64,
+"core": 64,
+"act": [
+22,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-hilb-d1",
+"g-hilb-d2",
+"g-hilb-p-ridge"
+],
+"read": [
+"g-hilb-adjoint"
+],
+"text": "Read <a class=\"ref\" href=\"#g-hilb-adjoint\">Bounded operators, adjoints and least squares</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d1\">Drills G2.1</a> to <a class=\"ref\" href=\"#g-hilb-d2\">G2.2</a>. Then <a class=\"ref\" href=\"#g-hilb-p-ridge\">Problem G2.2</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+23,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-hilb-d3",
+"g-hilb-d4",
+"g-hilb-p-weaknl"
+],
+"read": [
+"g-hilb-compact"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-ls\">Theorem G2.5</a> (Least squares in Hilbert space) from memory. Read <a class=\"ref\" href=\"#g-hilb-compact\">The unit ball is not compact, and what to do about it</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d3\">Drills G2.3</a> to <a class=\"ref\" href=\"#g-hilb-d4\">G2.4</a>. Then <a class=\"ref\" href=\"#g-hilb-p-weaknl\">Problem G2.4</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+18,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-hilb-d5",
+"g-hilb-d6",
+"g-hilb-p-brown"
+],
+"read": [
+"g-hilb-rkhs"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-spec\">Theorem G2.11</a> (Spectral theorem for compact self-adjoint operators) from memory. Read <a class=\"ref\" href=\"#g-hilb-rkhs\">Kernels: one operator, three appearances</a>. Practice: <a class=\"ref\" href=\"#g-hilb-d5\">Drills G2.5</a> to <a class=\"ref\" href=\"#g-hilb-d6\">G2.6</a>. Then <a class=\"ref\" href=\"#g-hilb-p-brown\">Problem G2.3</a>."
+},
+{
+"min": 60,
+"core": 60,
+"act": [
+0,
+0,
+50
+],
+"hard": [],
+"do": [
+"g-hilb-p-diag",
+"g-hilb-p-eff"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-kernel\">Theorem G2.15</a> (One spectrum, and its estimation) from memory. Solve Problems <a class=\"ref\" href=\"#g-hilb-p-diag\">G2.1</a> and <a class=\"ref\" href=\"#g-hilb-p-eff\">G2.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>"
+],
+"do": [
+"g-hilb-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-hilb-rep\">Theorem G2.14</a> (Representer theorem, with existence) from memory. Solve <a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>."
+}
+]
+},
+"g-lan": {
+"minutes": 295,
+"core": 244,
+"sessions": [
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-lan-d1",
+"g-lan-d2",
+"g-lan-p-exp"
+],
+"read": [
+"g-lan-scale",
+"g-lan-smooth"
+],
+"text": "Read <a class=\"ref\" href=\"#g-lan-scale\">The scale at which two laws are hard to separate</a> and <a class=\"ref\" href=\"#g-lan-smooth\">Differentiability in quadratic mean and the main theorem</a> up to <a class=\"ref\" href=\"#g-lan-lap\">Example G5.7</a>. Practice: <a class=\"ref\" href=\"#g-lan-d1\">Drills G5.1</a> to <a class=\"ref\" href=\"#g-lan-d2\">G5.2</a>. Then <a class=\"ref\" href=\"#g-lan-p-exp\">Problem G5.4</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-lan-d3",
+"g-lan-d4",
+"g-lan-p-mix",
+"g-lan-d5",
+"g-lan-d6"
+],
+"read": [
+"g-lan-smooth",
+"g-lan-failure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-center\">Lemma G5.6</a> (The score has mean 0) from memory. Read <a class=\"ref\" href=\"#g-lan-smooth\">Differentiability in quadratic mean and the main theorem</a> from <a class=\"ref\" href=\"#g-lan-lan\">Theorem G5.8</a> on and <a class=\"ref\" href=\"#g-lan-failure\">Two models that are not regular</a>. Practice: <a class=\"ref\" href=\"#g-lan-d3\">Drills G5.3</a> to <a class=\"ref\" href=\"#g-lan-d6\">G5.6</a>. Then <a class=\"ref\" href=\"#g-lan-p-mix\">Problem G5.5</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+0,
+0,
+64
+],
+"hard": [],
+"do": [
+"g-lan-p-hell",
+"g-lan-p-hodges"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-unif\">Theorem G5.10</a> (The end point of a uniform law) from memory. Solve Problems <a class=\"ref\" href=\"#g-lan-p-hell\">G5.2</a> and <a class=\"ref\" href=\"#g-lan-p-hodges\">G5.3</a>."
+},
+{
+"min": 75,
+"core": 24,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-lan-p-assess\">Problem G5.6</a>"
+],
+"do": [
+"g-lan-p-cont",
+"g-lan-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-lan\">Theorem G5.8</a> (Local asymptotic normality) from memory. Solve Problems <a class=\"ref\" href=\"#g-lan-p-cont\">G5.1</a> and <a class=\"ref\" href=\"#g-lan-p-assess\">G5.6</a>."
+}
+]
+},
+"g-lasso": {
+"minutes": 283,
+"core": 222,
+"sessions": [
+{
+"min": 77,
+"core": 77,
+"act": [
+17,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-lasso-d1",
+"g-lasso-d2",
+"g-lasso-p-lambda",
+"g-lasso-p-orth"
+],
+"read": [
+"g-lasso-lassobasic"
+],
+"text": "Read <a class=\"ref\" href=\"#g-lasso-lassobasic\">Two guarantees with different assumptions</a>. Practice: <a class=\"ref\" href=\"#g-lasso-d1\">Drills G8.1</a> to <a class=\"ref\" href=\"#g-lasso-d2\">G8.2</a>. Then Problems <a class=\"ref\" href=\"#g-lasso-p-lambda\">G8.1</a> and <a class=\"ref\" href=\"#g-lasso-p-orth\">G8.2</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+30,
+2,
+32
+],
+"hard": [],
+"do": [
+"g-lasso-p-near",
+"g-lasso-d3"
+],
+"read": [
+"g-lasso-design",
+"g-lasso-interpolate"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-fast\">Theorem G8.5</a> (Prediction and estimation under the restricted eigenvalue condition) from memory. Read <a class=\"ref\" href=\"#g-lasso-design\">What a duplicated column destroys, and what a random design provides</a> and <a class=\"ref\" href=\"#g-lasso-interpolate\">Fitting noise without harm</a>. Practice: <a class=\"ref\" href=\"#g-lasso-d3\">Drill G8.3</a>. Then <a class=\"ref\" href=\"#g-lasso-p-near\">Problem G8.3</a>."
+},
+{
+"min": 71,
+"core": 71,
+"act": [
+0,
+5,
+56
+],
+"hard": [],
+"do": [
+"g-lasso-d4",
+"g-lasso-d5",
+"g-lasso-p-peak",
+"g-lasso-p-conv"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-benign\">Theorem G8.8</a> (A tail that acts as a ridge penalty) from memory. Practice: <a class=\"ref\" href=\"#g-lasso-d4\">Drills G8.4</a> to <a class=\"ref\" href=\"#g-lasso-d5\">G8.5</a>. Then Problems <a class=\"ref\" href=\"#g-lasso-p-peak\">G8.4</a> and <a class=\"ref\" href=\"#g-lasso-p-conv\">G8.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-lasso-p-assess\">Problem G8.6</a>"
+],
+"do": [
+"g-lasso-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lasso-slow\">Theorem G8.3</a> (Prediction without any condition on the design) from memory. Solve <a class=\"ref\" href=\"#g-lasso-p-assess\">Problem G8.6</a>."
+}
+]
+},
+"g-log": {
+"minutes": 356,
+"core": 266,
+"sessions": [
+{
+"min": 65,
+"core": 65,
+"act": [
+38,
+17,
+0
+],
+"hard": [],
+"do": [
+"g-log-d1",
+"g-log-d2",
+"g-log-d3",
+"g-log-d4",
+"g-log-d5",
+"g-log-d6",
+"g-log-d7",
+"g-log-d8"
+],
+"read": [
+"g-log-walk",
+"g-log-sharp"
+],
+"text": "Read <a class=\"ref\" href=\"#g-log-walk\">A bound, a question and a first calculation</a> and <a class=\"ref\" href=\"#g-log-sharp\">The exact order: reflection above, moments below</a>. Practice: <a class=\"ref\" href=\"#g-log-d1\">Drills G1.1</a> to <a class=\"ref\" href=\"#g-log-d8\">G1.8</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-log-p-weights",
+"g-log-p-risk"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-main\">Theorem G1.6</a> (The complexity of thresholds) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-weights\">G1.5</a> and <a class=\"ref\" href=\"#g-log-p-risk\">G1.6</a>."
+},
+{
+"min": 77,
+"core": 34,
+"act": [
+0,
+0,
+67
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-log-p-blocks\">Problem G1.4</a>"
+],
+"do": [
+"g-log-p-exact",
+"g-log-p-blocks"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-doob\">Proposition G1.7</a> (A second proof of the upper bound) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-exact\">G1.2</a> and <a class=\"ref\" href=\"#g-log-p-blocks\">G1.4</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-log-p-int\">Problem G1.7</a>"
+],
+"do": [
+"g-log-p-three",
+"g-log-p-int"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-log-exactmean\">Proposition G1.5</a> (The mean of the maximum) from memory. Solve Problems <a class=\"ref\" href=\"#g-log-p-three\">G1.1</a> and <a class=\"ref\" href=\"#g-log-p-int\">G1.7</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-log-d9",
+"g-log-d10",
+"g-log-d11",
+"g-log-d12",
+"g-log-p-mono"
+],
+"read": [
+"g-log-scales"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-log-reflect\">Lemma G1.4</a> (Reflection principle) from memory. Read <a class=\"ref\" href=\"#g-log-scales\">What counting ignores: distance between patterns</a>. Practice: <a class=\"ref\" href=\"#g-log-d9\">Drills G1.9</a> to <a class=\"ref\" href=\"#g-log-d12\">G1.12</a>. Then <a class=\"ref\" href=\"#g-log-p-mono\">Problem G1.3</a>."
+}
+]
+},
+"g-mini": {
+"minutes": 298,
+"core": 204,
+"sessions": [
+{
+"min": 82,
+"core": 82,
+"act": [
+35,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-mini-d1",
+"g-mini-d2",
+"g-mini-d3",
+"g-mini-d4",
+"g-mini-p-known"
+],
+"read": [
+"g-mini-tests",
+"g-mini-sparsemean"
+],
+"text": "Read <a class=\"ref\" href=\"#g-mini-tests\">From estimation to testing</a> and <a class=\"ref\" href=\"#g-mini-sparsemean\">The sparse mean: both bounds</a>. Practice: <a class=\"ref\" href=\"#g-mini-d1\">Drills G7.1</a> to <a class=\"ref\" href=\"#g-mini-d4\">G7.4</a>. Then <a class=\"ref\" href=\"#g-mini-p-known\">Problem G7.2</a>."
+},
+{
+"min": 69,
+"core": 69,
+"act": [
+3,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-mini-p-adapt",
+"g-mini-p-privacy"
+],
+"read": [
+"g-mini-cube"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-sparse\">Theorem G7.5</a> (Minimax risk of a sparse mean) from memory. Read <a class=\"ref\" href=\"#g-mini-cube\">Many independent decisions: smooth functions</a>. Solve Problems <a class=\"ref\" href=\"#g-mini-p-adapt\">G7.3</a> and <a class=\"ref\" href=\"#g-mini-p-privacy\">G7.5</a>."
+},
+{
+"min": 72,
+"core": 25,
+"act": [
+11,
+4,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-mini-p-assess\">Problem G7.6</a>"
+],
+"do": [
+"g-mini-d5",
+"g-mini-d6",
+"g-mini-p-assess"
+],
+"read": [
+"g-mini-cube"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-pack\">Lemma G7.4</a> (Many sparse sets with small overlap) from memory. Read <a class=\"ref\" href=\"#g-mini-cube\">Many independent decisions: smooth functions</a> from <a class=\"ref\" href=\"#g-mini-assouad\">Proposition G7.6</a> on. Practice: <a class=\"ref\" href=\"#g-mini-d5\">Drills G7.5</a> to <a class=\"ref\" href=\"#g-mini-d6\">G7.6</a>. Then <a class=\"ref\" href=\"#g-mini-p-assess\">Problem G7.6</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-mini-p-class\">Problem G7.4</a>"
+],
+"do": [
+"g-mini-p-two",
+"g-mini-p-class"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-mini-lip\">Theorem G7.7</a> (Lipschitz regression has the rate ⟦n^{-2/3}⟧) from memory. Solve Problems <a class=\"ref\" href=\"#g-mini-p-two\">G7.1</a> and <a class=\"ref\" href=\"#g-mini-p-class\">G7.4</a>."
+}
+]
+},
+"g-opt": {
+"minutes": 314,
+"core": 253,
+"sessions": [
+{
+"min": 63,
+"core": 63,
+"act": [
+20,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-opt-d1",
+"g-opt-d2",
+"g-opt-p-dualsvm"
+],
+"read": [
+"g-opt-primal"
+],
+"text": "Read <a class=\"ref\" href=\"#g-opt-primal\">A second problem with the same value</a>. Practice: <a class=\"ref\" href=\"#g-opt-d1\">Drills G9.1</a> to <a class=\"ref\" href=\"#g-opt-d2\">G9.2</a>. Then <a class=\"ref\" href=\"#g-opt-p-dualsvm\">Problem G9.2</a>."
+},
+{
+"min": 61,
+"core": 61,
+"act": [
+15,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-opt-p-kink",
+"g-opt-d3",
+"g-opt-d4"
+],
+"read": [
+"g-opt-select"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-fenchel\">Theorem G9.1</a> (Fenchel duality) from memory. Read <a class=\"ref\" href=\"#g-opt-select\">Gradient descent selects by its start and its metric</a>. Practice: <a class=\"ref\" href=\"#g-opt-d3\">Drills G9.3</a> to <a class=\"ref\" href=\"#g-opt-d4\">G9.4</a>. Then <a class=\"ref\" href=\"#g-opt-p-kink\">Problem G9.3</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+0,
+0,
+54
+],
+"hard": [],
+"do": [
+"g-opt-p-null",
+"g-opt-p-precond"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-precond\">Theorem G9.5</a> (Limit of preconditioned gradient descent) from memory. Solve Problems <a class=\"ref\" href=\"#g-opt-p-null\">G9.1</a> and <a class=\"ref\" href=\"#g-opt-p-precond\">G9.4</a>."
+},
+{
+"min": 65,
+"core": 65,
+"act": [
+22,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-opt-d5",
+"g-opt-d6",
+"g-opt-p-lr"
+],
+"read": [
+"g-opt-noise"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-active\">Proposition G9.4</a> (The solution as a function of the data) from memory. Read <a class=\"ref\" href=\"#g-opt-noise\">Constant steps, decreasing steps, averages</a>. Practice: <a class=\"ref\" href=\"#g-opt-d5\">Drills G9.5</a> to <a class=\"ref\" href=\"#g-opt-d6\">G9.6</a>. Then <a class=\"ref\" href=\"#g-opt-p-lr\">Problem G9.5</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-opt-p-assess\">Problem G9.6</a>"
+],
+"do": [
+"g-opt-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-opt-const\">Theorem G9.7</a> (Constant step on a noisy quadratic) from memory. Solve <a class=\"ref\" href=\"#g-opt-p-assess\">Problem G9.6</a>."
+}
+]
+},
+"g-ot": {
+"minutes": 326,
+"core": 265,
+"sessions": [
+{
+"min": 75,
+"core": 75,
+"act": [
+29,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-ot-d1",
+"g-ot-d2",
+"g-ot-d3",
+"g-ot-d4",
+"g-ot-p-gaussproc"
+],
+"read": [
+"g-ot-plans",
+"g-ot-maps"
+],
+"text": "Read <a class=\"ref\" href=\"#g-ot-plans\">Couplings and the line</a> and <a class=\"ref\" href=\"#g-ot-maps\">When is a map optimal?</a>. Practice: <a class=\"ref\" href=\"#g-ot-d1\">Drills G12.1</a> to <a class=\"ref\" href=\"#g-ot-d4\">G12.4</a>. Then <a class=\"ref\" href=\"#g-ot-p-gaussproc\">Problem G12.2</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-ot-p-fid",
+"g-ot-p-dual"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-gauss\">Theorem G12.6</a> (The distance of two Gaussian laws) from memory. Solve Problems <a class=\"ref\" href=\"#g-ot-p-fid\">G12.3</a> and <a class=\"ref\" href=\"#g-ot-p-dual\">G12.4</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+22,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-ot-d5",
+"g-ot-d6",
+"g-ot-p-start"
+],
+"read": [
+"g-ot-distances"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-line\">Theorem G12.3</a> (On the line the quantile coupling is optimal) from memory. Read <a class=\"ref\" href=\"#g-ot-distances\">Atoms, early stopping and a rate by coupling</a>. Practice: <a class=\"ref\" href=\"#g-ot-d5\">Drills G12.5</a> to <a class=\"ref\" href=\"#g-ot-d6\">G12.6</a>. Then <a class=\"ref\" href=\"#g-ot-p-start\">Problem G12.5</a>."
+},
+{
+"min": 60,
+"core": 60,
+"act": [
+0,
+0,
+50
+],
+"hard": [],
+"do": [
+"g-ot-p-line",
+"g-ot-p-well"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-smooth\">Theorem G12.9</a> (From transport distance to divergence) from memory. Solve Problems <a class=\"ref\" href=\"#g-ot-p-line\">G12.1</a> and <a class=\"ref\" href=\"#g-ot-p-well\">G12.6</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-ot-p-assess\">Problem G12.7</a>"
+],
+"do": [
+"g-ot-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-ot-contract\">Proposition G12.10</a> (Convergence by coupling for a convex potential) from memory. Solve <a class=\"ref\" href=\"#g-ot-p-assess\">Problem G12.7</a>."
+}
+]
+},
+"g-place": {
+"minutes": 139,
+"core": 139,
+"sessions": [
+{
+"min": 69,
+"core": 69,
+"act": [
+3,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-place-p-unif",
+"g-place-p-cond"
+],
+"read": [
+"g-place-set"
+],
+"text": "Read <a class=\"ref\" href=\"#g-place-set\">The four questions</a>. Solve Problems <a class=\"ref\" href=\"#g-place-p-unif\">G0.1</a> and <a class=\"ref\" href=\"#g-place-p-cond\">G0.2</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+0,
+0,
+60
+],
+"hard": [],
+"do": [
+"g-place-p-spec",
+"g-place-p-taylor"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-place-p-spec\">G0.3</a> and <a class=\"ref\" href=\"#g-place-p-taylor\">G0.4</a>."
+}
+]
+},
+"g-rev": {
+"minutes": 270,
+"core": 209,
+"sessions": [
+{
+"min": 70,
+"core": 70,
+"act": [
+10,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-rev-d1",
+"g-rev-d2",
+"g-rev-p-tweedie",
+"g-rev-p-dsm"
+],
+"read": [
+"g-rev-denoise"
+],
+"text": "Read <a class=\"ref\" href=\"#g-rev-denoise\">The score is a projection</a>. Practice: <a class=\"ref\" href=\"#g-rev-d1\">Drills G11.1</a> to <a class=\"ref\" href=\"#g-rev-d2\">G11.2</a>. Then Problems <a class=\"ref\" href=\"#g-rev-p-tweedie\">G11.1</a> and <a class=\"ref\" href=\"#g-rev-p-dsm\">G11.5</a>."
+},
+{
+"min": 69,
+"core": 69,
+"act": [
+23,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-rev-d3",
+"g-rev-d4",
+"g-rev-p-family"
+],
+"read": [
+"g-rev-generators",
+"g-rev-measure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-score\">Theorem G11.1</a> (Score, denoiser and the regression that finds them) from memory. Read <a class=\"ref\" href=\"#g-rev-generators\">Forward equation, probability flow, reversed generator</a> and <a class=\"ref\" href=\"#g-rev-measure\">A change of measure that is really one</a> up to <a class=\"ref\" href=\"#g-rev-crit\">Theorem G11.5</a>. Practice: <a class=\"ref\" href=\"#g-rev-d3\">Drills G11.3</a> to <a class=\"ref\" href=\"#g-rev-d4\">G11.4</a>. Then <a class=\"ref\" href=\"#g-rev-p-family\">Problem G11.2</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+10,
+4,
+46
+],
+"hard": [],
+"do": [
+"g-rev-d5",
+"g-rev-d6",
+"g-rev-p-novikov",
+"g-rev-p-ou"
+],
+"read": [
+"g-rev-measure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-crit\">Theorem G11.5</a> (When the exponential has mean 1) from memory. Read <a class=\"ref\" href=\"#g-rev-measure\">A change of measure that is really one</a> from <a class=\"ref\" href=\"#g-rev-bessel\">Example G11.6</a> on. Practice: <a class=\"ref\" href=\"#g-rev-d5\">Drills G11.5</a> to <a class=\"ref\" href=\"#g-rev-d6\">G11.6</a>. Then Problems <a class=\"ref\" href=\"#g-rev-p-novikov\">G11.3</a> and <a class=\"ref\" href=\"#g-rev-p-ou\">G11.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-rev-p-assess\">Problem G11.6</a>"
+],
+"do": [
+"g-rev-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-rev-klpath\">Proposition G11.7</a> (Path divergence with the direction) from memory. Solve <a class=\"ref\" href=\"#g-rev-p-assess\">Problem G11.6</a>."
+}
+]
+},
+"g-sem": {
+"minutes": 709,
+"core": 548,
+"sessions": [
+{
+"min": 75,
+"core": 75,
+"act": [
+65,
+0,
+0
+],
+"hard": [],
+"do": [],
+"read": [
+"g-sem-emp"
+],
+"text": "Read <a class=\"ref\" href=\"#g-sem-emp\">Seminar 1. From one cover to a fixed point</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-sem-p-entropy\">Problem G15.1</a>"
+],
+"do": [
+"g-sem-p-entropy"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-three\">Proposition G15.1</a> (Three bounds for one entropy) from memory. Solve <a class=\"ref\" href=\"#g-sem-p-entropy\">Problem G15.1</a>."
+},
+{
+"min": 75,
+"core": 75,
+"act": [
+65,
+0,
+0
+],
+"hard": [],
+"do": [],
+"read": [
+"g-sem-inf"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-three\">Proposition G15.1</a> (Three bounds for one entropy) from memory. Read <a class=\"ref\" href=\"#g-sem-inf\">Seminar 2. An error that is just too large</a> up to <a class=\"ref\" href=\"#g-sem-drift\">Proposition G15.2</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-sem-p-skew\">Problem G15.2</a>"
+],
+"do": [
+"g-sem-p-skew"
+],
+"read": [
+"g-sem-inf"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-drift\">Proposition G15.2</a> (At the boundary the limit is shifted) from memory. Read the rest of <a class=\"ref\" href=\"#g-sem-inf\">Seminar 2. An error that is just too large</a>. Solve <a class=\"ref\" href=\"#g-sem-p-skew\">Problem G15.2</a>."
+},
+{
+"min": 55,
+"core": 55,
+"act": [
+45,
+0,
+0
+],
+"hard": [],
+"do": [],
+"read": [
+"g-sem-mini"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-three\">Proposition G15.1</a> (Three bounds for one entropy) from memory. Read <a class=\"ref\" href=\"#g-sem-mini\">Seminar 3. Interpolation against a lower bound</a> up to <a class=\"ref\" href=\"#g-sem-targets\">Proposition G15.3</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+20,
+0,
+32
+],
+"hard": [],
+"do": [
+"g-sem-p-target"
+],
+"read": [
+"g-sem-mini"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-targets\">Proposition G15.3</a> (One estimator, three risks) from memory. Read the rest of <a class=\"ref\" href=\"#g-sem-mini\">Seminar 3. Interpolation against a lower bound</a>. Solve <a class=\"ref\" href=\"#g-sem-p-target\">Problem G15.3</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+64,
+0,
+0
+],
+"hard": [],
+"do": [],
+"read": [
+"g-sem-net"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-drift\">Proposition G15.2</a> (At the boundary the limit is shifted) from memory. Read <a class=\"ref\" href=\"#g-sem-net\">Seminar 4. Which parameters converge?</a> up to <a class=\"ref\" href=\"#g-sem-newtask\">Proposition G15.4</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+22,
+0,
+32
+],
+"hard": [],
+"do": [
+"g-sem-p-cov"
+],
+"read": [
+"g-sem-net"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-newtask\">Proposition G15.4</a> (The exact error of a preconditioned step on a new task) from memory. Read the rest of <a class=\"ref\" href=\"#g-sem-net\">Seminar 4. Which parameters converge?</a>. Solve <a class=\"ref\" href=\"#g-sem-p-cov\">Problem G15.4</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+60,
+0,
+0
+],
+"hard": [],
+"do": [],
+"read": [
+"g-sem-diff"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-three\">Proposition G15.1</a> (Three bounds for one entropy) from memory. Read <a class=\"ref\" href=\"#g-sem-diff\">Seminar 5. Target, metric and solver</a>."
+},
+{
+"min": 63,
+"core": 16,
+"act": [
+6,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-sem-p-solver\">Problem G15.5</a>"
+],
+"do": [
+"g-sem-p-solver"
+],
+"read": [
+"g-sem-diff"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-targets\">Proposition G15.3</a> (One estimator, three risks) from memory. Read <a class=\"ref\" href=\"#g-sem-diff\">Seminar 5. Target, metric and solver</a> from <a class=\"ref\" href=\"#g-sem-solvers\">Proposition G15.5</a> on. Solve <a class=\"ref\" href=\"#g-sem-p-solver\">Problem G15.5</a>."
+},
+{
+"min": 57,
+"core": 57,
+"act": [
+23,
+0,
+24
+],
+"hard": [],
+"do": [
+"g-sem-p-random"
+],
+"read": [
+"g-sem-cap"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-sem-solvers\">Proposition G15.5</a> (Three solvers for the easiest target) from memory. Read <a class=\"ref\" href=\"#g-sem-cap\">The capstone. One claim, proved, computed and changed</a>. Solve <a class=\"ref\" href=\"#g-sem-p-random\">Problem G15.6</a>."
+}
+]
+},
+"g-weak": {
+"minutes": 288,
+"core": 227,
+"sessions": [
+{
+"min": 78,
+"core": 78,
+"act": [
+35,
+5,
+28
+],
+"hard": [],
+"do": [
+"g-weak-d1",
+"g-weak-d2",
+"g-weak-p-ratio"
+],
+"read": [
+"g-weak-events",
+"g-weak-bounded"
+],
+"text": "Read <a class=\"ref\" href=\"#g-weak-events\">What convergence in law says about events</a> and <a class=\"ref\" href=\"#g-weak-bounded\">When a subsequence converges</a> up to <a class=\"ref\" href=\"#g-weak-moments\">Proposition G3.9</a>. Practice: <a class=\"ref\" href=\"#g-weak-d1\">Drills G3.1</a> to <a class=\"ref\" href=\"#g-weak-d2\">G3.2</a>. Then <a class=\"ref\" href=\"#g-weak-p-ratio\">Problem G3.2</a>."
+},
+{
+"min": 75,
+"core": 75,
+"act": [
+16,
+8,
+40
+],
+"hard": [],
+"do": [
+"g-weak-d3",
+"g-weak-d4",
+"g-weak-p-ev",
+"g-weak-p-tightfam",
+"g-weak-d5",
+"g-weak-d6"
+],
+"read": [
+"g-weak-bounded",
+"g-weak-w2"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-prok\">Theorem G3.6</a> (Helly and Prokhorov on the line) from memory. Read the rest of <a class=\"ref\" href=\"#g-weak-bounded\">When a subsequence converges</a> and <a class=\"ref\" href=\"#g-weak-w2\">A distance that sees the second moment</a>. Practice: <a class=\"ref\" href=\"#g-weak-d3\">Drills G3.3</a> to <a class=\"ref\" href=\"#g-weak-d6\">G3.6</a>. Then Problems <a class=\"ref\" href=\"#g-weak-p-ev\">G3.1</a> and <a class=\"ref\" href=\"#g-weak-p-tightfam\">G3.5</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+0,
+0,
+64
+],
+"hard": [],
+"do": [
+"g-weak-p-estimator",
+"g-weak-p-tvw"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-main\">Theorem G3.12</a> (⟦W_2⟧-convergence on the line) from memory. Solve Problems <a class=\"ref\" href=\"#g-weak-p-estimator\">G3.4</a> and <a class=\"ref\" href=\"#g-weak-p-tvw\">G3.3</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-weak-p-assess\">Problem G3.6</a>"
+],
+"do": [
+"g-weak-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-weak-port\">Theorem G3.1</a> (Portmanteau theorem) from memory. Solve <a class=\"ref\" href=\"#g-weak-p-assess\">Problem G3.6</a>."
+}
+]
 },
 "mp-change": {
 "minutes": 260,
@@ -6966,65 +8686,63 @@
 ]
 },
 "fr-ai": {
-"minutes": 123,
-"core": 123,
+"minutes": 138,
+"core": 138,
 "sessions": [
 {
-"min": 61,
-"core": 61,
+"min": 72,
+"core": 72,
 "act": [
-25,
+40,
 0,
-26
+22
 ],
 "hard": [],
 "do": [
 "fr-ai-set1",
-"fr-ai-set3"
+"fr-ai-set2"
 ],
 "read": [
 "fr-ai-o",
 "fr-ai-main",
 "fr-ai-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-ai-o\">The objects of this module: claim, formal statement, proof, dependencies</a>, <a class=\"ref\" href=\"#fr-ai-main\">Evidence so far and consequences for practice</a> and <a class=\"ref\" href=\"#fr-ai-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-ai-set1\">87.1</a> and <a class=\"ref\" href=\"#fr-ai-set3\">87.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-ai-o\">The objects of this module: claim, formal statement, proof, dependencies</a>, <a class=\"ref\" href=\"#fr-ai-main\">Evidence so far and consequences for practice</a> and <a class=\"ref\" href=\"#fr-ai-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-ai-set1\">87.1</a> and <a class=\"ref\" href=\"#fr-ai-set2\">87.2</a>."
 },
 {
-"min": 62,
-"core": 62,
+"min": 66,
+"core": 66,
 "act": [
 0,
 0,
-52
+56
 ],
 "hard": [],
 "do": [
-"fr-ai-set2",
+"fr-ai-set3",
 "fr-ai-set4",
 "fr-ai-set5",
 "fr-ai-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-ai-o-anc\">Proposition 87.0.7</a> (A result is as safe as its ancestors) from memory. Solve Problems <a class=\"ref\" href=\"#fr-ai-set2\">87.2</a>, <a class=\"ref\" href=\"#fr-ai-set4\">87.4</a>, <a class=\"ref\" href=\"#fr-ai-set5\">87.5</a> and <a class=\"ref\" href=\"#fr-ai-set6\">87.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-ai-o-anc\">Proposition 87.0.7</a> (A result is as safe as its ancestors) from memory. Solve Problems <a class=\"ref\" href=\"#fr-ai-set3\">87.3</a>, <a class=\"ref\" href=\"#fr-ai-set4\">87.4</a>, <a class=\"ref\" href=\"#fr-ai-set5\">87.5</a> and <a class=\"ref\" href=\"#fr-ai-set6\">87.6</a>."
 }
 ]
 },
 "fr-asym": {
-"minutes": 132,
-"core": 132,
+"minutes": 147,
+"core": 147,
 "sessions": [
 {
-"min": 68,
-"core": 68,
+"min": 73,
+"core": 73,
 "act": [
-48,
+63,
 0,
-10
+0
 ],
 "hard": [],
-"do": [
-"fr-asym-set1"
-],
+"do": [],
 "read": [
 "fr-asym-o",
 "fr-asym-technique-1-random-matrix-th",
@@ -7034,44 +8752,43 @@
 "fr-asym-what-changed-in-2025-and-202",
 "fr-asym-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-asym-o\">Build it from definitions: exact risk in two solvable cases</a>, <a class=\"ref\" href=\"#fr-asym-technique-1-random-matrix-th\">Technique 1: random matrix theory</a>, <a class=\"ref\" href=\"#fr-asym-technique-2-approximate-mess\">Technique 2: approximate message passing (AMP)</a>, <a class=\"ref\" href=\"#fr-asym-technique-3-the-convex-gauss\">Technique 3: the convex Gaussian min-max theorem (CGMT)</a>, <a class=\"ref\" href=\"#fr-asym-technique-4-universality\">Technique 4: universality</a>, <a class=\"ref\" href=\"#fr-asym-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-asym-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-asym-set1\">Problem 73.1</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-asym-o\">Build it from definitions: exact risk in two solvable cases</a>, <a class=\"ref\" href=\"#fr-asym-technique-1-random-matrix-th\">Technique 1: random matrix theory</a>, <a class=\"ref\" href=\"#fr-asym-technique-2-approximate-mess\">Technique 2: approximate message passing (AMP)</a>, <a class=\"ref\" href=\"#fr-asym-technique-3-the-convex-gauss\">Technique 3: the convex Gaussian min-max theorem (CGMT)</a>, <a class=\"ref\" href=\"#fr-asym-technique-4-universality\">Technique 4: universality</a>, <a class=\"ref\" href=\"#fr-asym-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-asym-problems\">Problems with solutions</a>."
 },
 {
-"min": 64,
-"core": 64,
+"min": 74,
+"core": 74,
 "act": [
 0,
 0,
-54
+64
 ],
 "hard": [],
 "do": [
+"fr-asym-set1",
 "fr-asym-set2",
 "fr-asym-set3",
 "fr-asym-set4",
 "fr-asym-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-asym-t5\">Theorem 73.5</a> (Gordon comparison in convex form, Thrampoulidis, Abbasi and Hassibi 2016) from memory. Solve Problems <a class=\"ref\" href=\"#fr-asym-set2\">73.2</a>, <a class=\"ref\" href=\"#fr-asym-set3\">73.3</a>, <a class=\"ref\" href=\"#fr-asym-set4\">73.4</a> and <a class=\"ref\" href=\"#fr-asym-set5\">73.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-asym-t5\">Theorem 73.5</a> (Gordon comparison in convex form, Thrampoulidis, Abbasi and Hassibi 2016) from memory. Solve Problems <a class=\"ref\" href=\"#fr-asym-set1\">73.1</a>, <a class=\"ref\" href=\"#fr-asym-set2\">73.2</a>, <a class=\"ref\" href=\"#fr-asym-set3\">73.3</a>, <a class=\"ref\" href=\"#fr-asym-set4\">73.4</a> and <a class=\"ref\" href=\"#fr-asym-set5\">73.5</a>."
 }
 ]
 },
 "fr-bayes": {
-"minutes": 132,
-"core": 114,
+"minutes": 147,
+"core": 129,
 "sessions": [
 {
-"min": 68,
-"core": 68,
+"min": 69,
+"core": 69,
 "act": [
-44,
+59,
 0,
-14
+0
 ],
 "hard": [],
-"do": [
-"fr-bayes-set1"
-],
+"do": [],
 "read": [
 "fr-bayes-o",
 "fr-bayes-new",
@@ -7082,46 +8799,46 @@
 "fr-bayes-choose",
 "fr-bayes-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-bayes-o\">The objects of this module: contraction, coverage, and two cases that can be computed</a>, <a class=\"ref\" href=\"#fr-bayes-new\">What changed in late 2026</a>, <a class=\"ref\" href=\"#fr-bayes-freq\">A. Frequentist behaviour of posterior distributions</a>, <a class=\"ref\" href=\"#fr-bayes-mix\">B. Mixtures, clustering and singular models</a>, <a class=\"ref\" href=\"#fr-bayes-prior\">C. Priors, model selection and semiparametric problems</a>, <a class=\"ref\" href=\"#fr-bayes-comp\">D. Computation: samplers, variational inference, empirical Bayes</a>, <a class=\"ref\" href=\"#fr-bayes-choose\">Which problems to pick, and discussion outside journals</a> and <a class=\"ref\" href=\"#fr-bayes-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-bayes-set1\">Problem 89.1</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-bayes-o\">The objects of this module: contraction, coverage, and two cases that can be computed</a>, <a class=\"ref\" href=\"#fr-bayes-new\">What changed in late 2026</a>, <a class=\"ref\" href=\"#fr-bayes-freq\">A. Frequentist behaviour of posterior distributions</a>, <a class=\"ref\" href=\"#fr-bayes-mix\">B. Mixtures, clustering and singular models</a>, <a class=\"ref\" href=\"#fr-bayes-prior\">C. Priors, model selection and semiparametric problems</a>, <a class=\"ref\" href=\"#fr-bayes-comp\">D. Computation: samplers, variational inference, empirical Bayes</a>, <a class=\"ref\" href=\"#fr-bayes-choose\">Which problems to pick, and discussion outside journals</a> and <a class=\"ref\" href=\"#fr-bayes-problems\">Problems with solutions</a>."
 },
 {
-"min": 64,
-"core": 46,
+"min": 78,
+"core": 60,
 "act": [
 0,
 0,
-54
+68
 ],
 "hard": [
 "<a class=\"ref\" href=\"#fr-bayes-set4\">Problem 89.4</a>"
 ],
 "do": [
+"fr-bayes-set1",
 "fr-bayes-set2",
 "fr-bayes-set3",
 "fr-bayes-set4",
 "fr-bayes-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-bayes-o-many\">Theorem 89.0.5</a> (A credible ball can miss almost surely) from memory. Solve Problems <a class=\"ref\" href=\"#fr-bayes-set2\">89.2</a>, <a class=\"ref\" href=\"#fr-bayes-set3\">89.3</a>, <a class=\"ref\" href=\"#fr-bayes-set4\">89.4</a> and <a class=\"ref\" href=\"#fr-bayes-set5\">89.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-bayes-o-many\">Theorem 89.0.5</a> (A credible ball can miss almost surely) from memory. Solve Problems <a class=\"ref\" href=\"#fr-bayes-set1\">89.1</a>, <a class=\"ref\" href=\"#fr-bayes-set2\">89.2</a>, <a class=\"ref\" href=\"#fr-bayes-set3\">89.3</a>, <a class=\"ref\" href=\"#fr-bayes-set4\">89.4</a> and <a class=\"ref\" href=\"#fr-bayes-set5\">89.5</a>."
 }
 ]
 },
 "fr-calib": {
-"minutes": 124,
-"core": 124,
+"minutes": 139,
+"core": 139,
 "sessions": [
 {
-"min": 63,
-"core": 63,
+"min": 66,
+"core": 66,
 "act": [
-29,
+44,
 0,
-24
+12
 ],
 "hard": [],
 "do": [
-"fr-calib-set1",
-"fr-calib-set3"
+"fr-calib-set1"
 ],
 "read": [
 "fr-calib-o",
@@ -7131,37 +8848,38 @@
 "fr-calib-what-changed-in-2025-and-202",
 "fr-calib-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-calib-o\">Build it from definitions: calibrated predictions</a>, <a class=\"ref\" href=\"#fr-calib-sequential-calibration\">Sequential calibration</a>, <a class=\"ref\" href=\"#fr-calib-from-calibration-to-decision\">From calibration to decisions: swap regret</a>, <a class=\"ref\" href=\"#fr-calib-multicalibration-and-omnipre\">Multicalibration and omniprediction</a>, <a class=\"ref\" href=\"#fr-calib-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-calib-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-calib-set1\">83.1</a> and <a class=\"ref\" href=\"#fr-calib-set3\">83.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-calib-o\">Build it from definitions: calibrated predictions</a>, <a class=\"ref\" href=\"#fr-calib-sequential-calibration\">Sequential calibration</a>, <a class=\"ref\" href=\"#fr-calib-from-calibration-to-decision\">From calibration to decisions: swap regret</a>, <a class=\"ref\" href=\"#fr-calib-multicalibration-and-omnipre\">Multicalibration and omniprediction</a>, <a class=\"ref\" href=\"#fr-calib-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-calib-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-calib-set1\">Problem 83.1</a>."
 },
 {
-"min": 61,
-"core": 61,
+"min": 73,
+"core": 73,
 "act": [
 0,
 0,
-51
+63
 ],
 "hard": [],
 "do": [
 "fr-calib-set2",
+"fr-calib-set3",
 "fr-calib-set4",
 "fr-calib-set5",
 "fr-calib-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-calib-t4\">Theorem 83.4</a> (Omniprediction, informal, Gopalan, Kalai, Reingold, Sharan and Wieder 2021) from memory. Solve Problems <a class=\"ref\" href=\"#fr-calib-set2\">83.2</a>, <a class=\"ref\" href=\"#fr-calib-set4\">83.4</a>, <a class=\"ref\" href=\"#fr-calib-set5\">83.5</a> and <a class=\"ref\" href=\"#fr-calib-set6\">83.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-calib-t4\">Theorem 83.4</a> (Omniprediction, informal, Gopalan, Kalai, Reingold, Sharan and Wieder 2021) from memory. Solve Problems <a class=\"ref\" href=\"#fr-calib-set2\">83.2</a>, <a class=\"ref\" href=\"#fr-calib-set3\">83.3</a>, <a class=\"ref\" href=\"#fr-calib-set4\">83.4</a>, <a class=\"ref\" href=\"#fr-calib-set5\">83.5</a> and <a class=\"ref\" href=\"#fr-calib-set6\">83.6</a>."
 }
 ]
 },
 "fr-conf": {
-"minutes": 126,
-"core": 126,
+"minutes": 141,
+"core": 141,
 "sessions": [
 {
-"min": 60,
-"core": 60,
+"min": 75,
+"core": 75,
 "act": [
-40,
+55,
 0,
 10
 ],
@@ -7199,108 +8917,145 @@
 ]
 },
 "fr-diff": {
-"minutes": 139,
-"core": 119,
+"minutes": 280,
+"core": 225,
 "sessions": [
 {
-"min": 75,
-"core": 55,
+"min": 68,
+"core": 68,
 "act": [
-45,
+58,
 0,
-20
+0
 ],
-"hard": [
-"<a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>"
-],
-"do": [
-"fr-diff-set1"
-],
+"hard": [],
+"do": [],
 "read": [
 "fr-diff-o",
 "fr-diff-setup",
 "fr-diff-sampling-given-an-accurate-s",
+"fr-diff-solver"
+],
+"text": "Read <a class=\"ref\" href=\"#fr-diff-o\">Build it from definitions: a Gaussian case where every error can be computed</a>, <a class=\"ref\" href=\"#fr-diff-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-diff-sampling-given-an-accurate-s\">Sampling given an accurate score</a> and <a class=\"ref\" href=\"#fr-diff-solver\">Which error survives a better solver?</a> up to <a class=\"ref\" href=\"#fr-diff-test\">Example 77.A.5</a>."
+},
+{
+"min": 68,
+"core": 68,
+"act": [
+24,
+0,
+34
+],
+"hard": [],
+"do": [
+"fr-diff-p-score",
+"fr-diff-p-long"
+],
+"read": [
+"fr-diff-solver",
 "fr-diff-learning-the-score-statistic",
 "fr-diff-why-trained-models-do-not-co",
 "fr-diff-what-changed-in-2025-and-202",
 "fr-diff-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-diff-o\">Build it from definitions: a Gaussian case where every error can be computed</a>, <a class=\"ref\" href=\"#fr-diff-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-diff-sampling-given-an-accurate-s\">Sampling given an accurate score</a>, <a class=\"ref\" href=\"#fr-diff-learning-the-score-statistic\">Learning the score: statistical rates</a>, <a class=\"ref\" href=\"#fr-diff-why-trained-models-do-not-co\">Why trained models do not copy the training set</a>, <a class=\"ref\" href=\"#fr-diff-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-diff-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-diff-two\">Theorem 77.A.1</a> (Two samplers, one family of laws) from memory. Read <a class=\"ref\" href=\"#fr-diff-solver\">Which error survives a better solver?</a> from <a class=\"ref\" href=\"#fr-diff-compare\">Proposition 77.A.6</a> on, <a class=\"ref\" href=\"#fr-diff-learning-the-score-statistic\">Learning the score: statistical rates</a>, <a class=\"ref\" href=\"#fr-diff-why-trained-models-do-not-co\">Why trained models do not copy the training set</a>, <a class=\"ref\" href=\"#fr-diff-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-diff-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-diff-p-score\">77.6</a> and <a class=\"ref\" href=\"#fr-diff-p-long\">77.7</a>."
 },
 {
-"min": 64,
-"core": 64,
+"min": 75,
+"core": 55,
+"act": [
+15,
+0,
+50
+],
+"hard": [
+"<a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>"
+],
+"do": [
+"fr-diff-set1",
+"fr-diff-set2",
+"fr-diff-set3"
+],
+"read": [
+"fr-diff-problems"
+],
+"text": "Recall <a class=\"ref\" href=\"#fr-diff-t3\">Theorem 77.3</a> (Oko, Akiyama and Suzuki 2023, informal) from memory. Read the rest of <a class=\"ref\" href=\"#fr-diff-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-diff-set1\">77.1</a>, <a class=\"ref\" href=\"#fr-diff-set2\">77.2</a> and <a class=\"ref\" href=\"#fr-diff-set3\">77.3</a>."
+},
+{
+"min": 69,
+"core": 34,
 "act": [
 0,
 0,
-54
+59
 ],
-"hard": [],
+"hard": [
+"<a class=\"ref\" href=\"#fr-diff-p-assess\">Problem 77.8</a>"
+],
 "do": [
-"fr-diff-set2",
-"fr-diff-set3",
+"fr-diff-p-assess",
 "fr-diff-set4",
 "fr-diff-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-diff-t3\">Theorem 77.3</a> (Oko, Akiyama and Suzuki 2023, informal) from memory. Solve Problems <a class=\"ref\" href=\"#fr-diff-set2\">77.2</a>, <a class=\"ref\" href=\"#fr-diff-set3\">77.3</a>, <a class=\"ref\" href=\"#fr-diff-set4\">77.4</a> and <a class=\"ref\" href=\"#fr-diff-set5\">77.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-diff-t2\">Theorem 77.2</a> (Chen, Chewi, Li, Li, Salim and Zhang 2022) from memory. Solve Problems <a class=\"ref\" href=\"#fr-diff-p-assess\">77.8</a>, <a class=\"ref\" href=\"#fr-diff-set4\">77.4</a> and <a class=\"ref\" href=\"#fr-diff-set5\">77.5</a>."
 }
 ]
 },
 "fr-eos": {
-"minutes": 124,
-"core": 124,
+"minutes": 139,
+"core": 139,
 "sessions": [
 {
-"min": 63,
-"core": 63,
+"min": 68,
+"core": 68,
 "act": [
-18,
+33,
 0,
-35
+25
 ],
 "hard": [],
 "do": [
 "fr-eos-set1",
-"fr-eos-set2",
-"fr-eos-set3"
+"fr-eos-set2"
 ],
 "read": [
 "fr-eos-o",
 "fr-eos-main",
 "fr-eos-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-eos-o\">Build it from definitions: what happens beyond the stability limit</a>, <a class=\"ref\" href=\"#fr-eos-main\">What is known</a> and <a class=\"ref\" href=\"#fr-eos-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-eos-set1\">85.1</a>, <a class=\"ref\" href=\"#fr-eos-set2\">85.2</a> and <a class=\"ref\" href=\"#fr-eos-set3\">85.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-eos-o\">Build it from definitions: what happens beyond the stability limit</a>, <a class=\"ref\" href=\"#fr-eos-main\">What is known</a> and <a class=\"ref\" href=\"#fr-eos-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-eos-set1\">85.1</a> and <a class=\"ref\" href=\"#fr-eos-set2\">85.2</a>."
 },
 {
-"min": 61,
-"core": 61,
+"min": 71,
+"core": 71,
 "act": [
 0,
 0,
-51
+61
 ],
 "hard": [],
 "do": [
+"fr-eos-set3",
 "fr-eos-set4",
 "fr-eos-set5",
 "fr-eos-set6",
 "fr-eos-set7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-eos-o-orbit\">Theorem 85.0.3</a> (A bounded oscillation) from memory. Solve Problems <a class=\"ref\" href=\"#fr-eos-set4\">85.4</a>, <a class=\"ref\" href=\"#fr-eos-set5\">85.5</a>, <a class=\"ref\" href=\"#fr-eos-set6\">85.6</a> and <a class=\"ref\" href=\"#fr-eos-set7\">85.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-eos-o-orbit\">Theorem 85.0.3</a> (A bounded oscillation) from memory. Solve Problems <a class=\"ref\" href=\"#fr-eos-set3\">85.3</a>, <a class=\"ref\" href=\"#fr-eos-set4\">85.4</a>, <a class=\"ref\" href=\"#fr-eos-set5\">85.5</a>, <a class=\"ref\" href=\"#fr-eos-set6\">85.6</a> and <a class=\"ref\" href=\"#fr-eos-set7\">85.7</a>."
 }
 ]
 },
 "fr-eval": {
-"minutes": 137,
-"core": 119,
+"minutes": 152,
+"core": 134,
 "sessions": [
 {
-"min": 66,
-"core": 66,
+"min": 81,
+"core": 81,
 "act": [
-46,
+61,
 0,
 10
 ],
@@ -7340,20 +9095,20 @@
 ]
 },
 "fr-gaps": {
-"minutes": 125,
-"core": 125,
+"minutes": 140,
+"core": 140,
 "sessions": [
 {
-"min": 60,
-"core": 60,
+"min": 69,
+"core": 69,
 "act": [
-32,
+47,
 0,
-18
+12
 ],
 "hard": [],
 "do": [
-"fr-gaps-set2"
+"fr-gaps-set1"
 ],
 "read": [
 "fr-gaps-o",
@@ -7362,91 +9117,127 @@
 "fr-gaps-what-changed-in-2025-and-202",
 "fr-gaps-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-gaps-o\">Build it from definitions: when two laws cannot be told apart</a>, <a class=\"ref\" href=\"#fr-gaps-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-gaps-how-the-other-frameworks-rel\">How the other frameworks relate</a>, <a class=\"ref\" href=\"#fr-gaps-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-gaps-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-gaps-set2\">Problem 74.2</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-gaps-o\">Build it from definitions: when two laws cannot be told apart</a>, <a class=\"ref\" href=\"#fr-gaps-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-gaps-how-the-other-frameworks-rel\">How the other frameworks relate</a>, <a class=\"ref\" href=\"#fr-gaps-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-gaps-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-gaps-set1\">Problem 74.1</a>."
 },
 {
-"min": 65,
-"core": 65,
+"min": 71,
+"core": 71,
 "act": [
 0,
 0,
-55
+61
 ],
 "hard": [],
 "do": [
-"fr-gaps-set1",
+"fr-gaps-set2",
 "fr-gaps-set3",
 "fr-gaps-set4",
 "fr-gaps-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-gaps-o-add\">Theorem 74.0.3</a> (A signal in Gaussian noise) from memory. Solve Problems <a class=\"ref\" href=\"#fr-gaps-set1\">74.1</a>, <a class=\"ref\" href=\"#fr-gaps-set3\">74.3</a>, <a class=\"ref\" href=\"#fr-gaps-set4\">74.4</a> and <a class=\"ref\" href=\"#fr-gaps-set5\">74.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-gaps-o-add\">Theorem 74.0.3</a> (A signal in Gaussian noise) from memory. Solve Problems <a class=\"ref\" href=\"#fr-gaps-set2\">74.2</a>, <a class=\"ref\" href=\"#fr-gaps-set3\">74.3</a>, <a class=\"ref\" href=\"#fr-gaps-set4\">74.4</a> and <a class=\"ref\" href=\"#fr-gaps-set5\">74.5</a>."
 }
 ]
 },
 "fr-icl": {
-"minutes": 127,
-"core": 109,
+"minutes": 270,
+"core": 222,
 "sessions": [
 {
-"min": 68,
-"core": 68,
+"min": 63,
+"core": 63,
 "act": [
-30,
+53,
 0,
-28
+0
 ],
 "hard": [],
-"do": [
-"fr-icl-set1",
-"fr-icl-set2"
-],
+"do": [],
 "read": [
 "fr-icl-o",
 "fr-icl-setup",
 "fr-icl-main-results",
+"fr-icl-opt"
+],
+"text": "Read <a class=\"ref\" href=\"#fr-icl-o\">Build it from definitions: attention as one step of gradient descent</a>, <a class=\"ref\" href=\"#fr-icl-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-icl-main-results\">Main results</a> and <a class=\"ref\" href=\"#fr-icl-opt\">Can a layer implement an optimizer? An experiment and its limits</a> up to <a class=\"ref\" href=\"#fr-icl-heads\">Proposition 79.A.5</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+4,
+0,
+48
+],
+"hard": [],
+"do": [
+"fr-icl-p-stable",
+"fr-icl-p-token",
+"fr-icl-p-pre"
+],
+"read": [
+"fr-icl-opt"
+],
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-poly\">Theorem 79.A.1</a> (The error is a polynomial in ⟦G⟧) from memory. Read the rest of <a class=\"ref\" href=\"#fr-icl-opt\">Can a layer implement an optimizer? An experiment and its limits</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-p-stable\">79.7</a>, <a class=\"ref\" href=\"#fr-icl-p-token\">79.8</a> and <a class=\"ref\" href=\"#fr-icl-p-pre\">79.9</a>."
+},
+{
+"min": 72,
+"core": 42,
+"act": [
+18,
+0,
+44
+],
+"hard": [
+"<a class=\"ref\" href=\"#fr-icl-p-assess\">Problem 79.10</a>"
+],
+"do": [
+"fr-icl-p-assess",
+"fr-icl-set1"
+],
+"read": [
 "fr-icl-what-changed-in-2025-and-202",
 "fr-icl-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-icl-o\">Build it from definitions: attention as one step of gradient descent</a>, <a class=\"ref\" href=\"#fr-icl-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-icl-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-icl-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-icl-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-set1\">79.1</a> and <a class=\"ref\" href=\"#fr-icl-set2\">79.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-t3\">Theorem 79.3</a> (Trained linear attention, Zhang, Frei and Bartlett 2023) from memory. Read <a class=\"ref\" href=\"#fr-icl-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-icl-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-p-assess\">79.10</a> and <a class=\"ref\" href=\"#fr-icl-set1\">79.1</a>."
 },
 {
-"min": 59,
-"core": 41,
+"min": 73,
+"core": 55,
 "act": [
 0,
 0,
-49
+63
 ],
 "hard": [
 "<a class=\"ref\" href=\"#fr-icl-set4\">Problem 79.4</a>"
 ],
 "do": [
+"fr-icl-set2",
 "fr-icl-set3",
 "fr-icl-set4",
 "fr-icl-set5",
 "fr-icl-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-icl-t3\">Theorem 79.3</a> (Trained linear attention, Zhang, Frei and Bartlett 2023) from memory. Solve Problems <a class=\"ref\" href=\"#fr-icl-set3\">79.3</a>, <a class=\"ref\" href=\"#fr-icl-set4\">79.4</a>, <a class=\"ref\" href=\"#fr-icl-set5\">79.5</a> and <a class=\"ref\" href=\"#fr-icl-set6\">79.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-heads\">Proposition 79.A.5</a> (Two softmax heads approximate centered linear attention) from memory. Solve Problems <a class=\"ref\" href=\"#fr-icl-set2\">79.2</a>, <a class=\"ref\" href=\"#fr-icl-set3\">79.3</a>, <a class=\"ref\" href=\"#fr-icl-set4\">79.4</a>, <a class=\"ref\" href=\"#fr-icl-set5\">79.5</a> and <a class=\"ref\" href=\"#fr-icl-set6\">79.6</a>."
 }
 ]
 },
 "fr-index": {
-"minutes": 127,
-"core": 127,
+"minutes": 142,
+"core": 142,
 "sessions": [
 {
-"min": 65,
-"core": 65,
+"min": 68,
+"core": 68,
 "act": [
-27,
+42,
 0,
-28
+16
 ],
 "hard": [],
 "do": [
-"fr-index-set1",
 "fr-index-set2"
 ],
 "read": [
@@ -7457,43 +9248,44 @@
 "fr-index-what-changed-in-2025-and-202",
 "fr-index-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-index-o\">Build it from definitions: Hermite polynomials and the size of the first signal</a>, <a class=\"ref\" href=\"#fr-index-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-index-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-index-multi-index-models\">Multi-index models</a>, <a class=\"ref\" href=\"#fr-index-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-index-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-index-set1\">75.1</a> and <a class=\"ref\" href=\"#fr-index-set2\">75.2</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-index-o\">Build it from definitions: Hermite polynomials and the size of the first signal</a>, <a class=\"ref\" href=\"#fr-index-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-index-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-index-multi-index-models\">Multi-index models</a>, <a class=\"ref\" href=\"#fr-index-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-index-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-index-set2\">Problem 75.2</a>."
 },
 {
-"min": 62,
-"core": 62,
+"min": 74,
+"core": 74,
 "act": [
 0,
 0,
-52
+64
 ],
 "hard": [],
 "do": [
+"fr-index-set1",
 "fr-index-set3",
 "fr-index-set4",
 "fr-index-set5",
 "fr-index-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-index-t2\">Theorem 75.2</a> (Ben Arous, Gheissari and Jagannath 2020) from memory. Solve Problems <a class=\"ref\" href=\"#fr-index-set3\">75.3</a>, <a class=\"ref\" href=\"#fr-index-set4\">75.4</a>, <a class=\"ref\" href=\"#fr-index-set5\">75.5</a> and <a class=\"ref\" href=\"#fr-index-set6\">75.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-index-t2\">Theorem 75.2</a> (Ben Arous, Gheissari and Jagannath 2020) from memory. Solve Problems <a class=\"ref\" href=\"#fr-index-set1\">75.1</a>, <a class=\"ref\" href=\"#fr-index-set3\">75.3</a>, <a class=\"ref\" href=\"#fr-index-set4\">75.4</a>, <a class=\"ref\" href=\"#fr-index-set5\">75.5</a> and <a class=\"ref\" href=\"#fr-index-set6\">75.6</a>."
 }
 ]
 },
 "fr-lang": {
-"minutes": 126,
-"core": 126,
+"minutes": 141,
+"core": 141,
 "sessions": [
 {
-"min": 63,
-"core": 63,
+"min": 74,
+"core": 74,
 "act": [
-39,
+54,
 0,
-14
+10
 ],
 "hard": [],
 "do": [
-"fr-lang-set2"
+"fr-lang-set1"
 ],
 "read": [
 "fr-lang-o",
@@ -7502,44 +9294,42 @@
 "fr-lang-statistical-lower-bounds-on",
 "fr-lang-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-lang-o\">Build it from definitions: learning a language against generating from it</a>, <a class=\"ref\" href=\"#fr-lang-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-lang-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-lang-statistical-lower-bounds-on\">Statistical lower bounds on hallucination</a> and <a class=\"ref\" href=\"#fr-lang-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-lang-set2\">Problem 80.2</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-lang-o\">Build it from definitions: learning a language against generating from it</a>, <a class=\"ref\" href=\"#fr-lang-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-lang-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-lang-statistical-lower-bounds-on\">Statistical lower bounds on hallucination</a> and <a class=\"ref\" href=\"#fr-lang-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-lang-set1\">Problem 80.1</a>."
 },
 {
-"min": 63,
-"core": 63,
+"min": 67,
+"core": 67,
 "act": [
 0,
 0,
-53
+57
 ],
 "hard": [],
 "do": [
-"fr-lang-set1",
+"fr-lang-set2",
 "fr-lang-set3",
 "fr-lang-set4",
 "fr-lang-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-lang-t5\">Theorem 80.5</a> (Kalai and Vempala 2023, informal) from memory. Solve Problems <a class=\"ref\" href=\"#fr-lang-set1\">80.1</a>, <a class=\"ref\" href=\"#fr-lang-set3\">80.3</a>, <a class=\"ref\" href=\"#fr-lang-set4\">80.4</a> and <a class=\"ref\" href=\"#fr-lang-set5\">80.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-lang-t5\">Theorem 80.5</a> (Kalai and Vempala 2023, informal) from memory. Solve Problems <a class=\"ref\" href=\"#fr-lang-set2\">80.2</a>, <a class=\"ref\" href=\"#fr-lang-set3\">80.3</a>, <a class=\"ref\" href=\"#fr-lang-set4\">80.4</a> and <a class=\"ref\" href=\"#fr-lang-set5\">80.5</a>."
 }
 ]
 },
 "fr-map": {
-"minutes": 122,
-"core": 122,
+"minutes": 137,
+"core": 137,
 "sessions": [
 {
-"min": 60,
-"core": 60,
+"min": 65,
+"core": 65,
 "act": [
-40,
+55,
 0,
-10
+0
 ],
 "hard": [],
-"do": [
-"fr-map-set1"
-],
+"do": [],
 "read": [
 "fr-map-o",
 "fr-map-organized",
@@ -7549,83 +9339,97 @@
 "fr-map-tools",
 "fr-map-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-map-o\">The objects of this part: rates, quantifiers, and one problem solved completely</a>, <a class=\"ref\" href=\"#fr-map-organized\">How this part is organized and how deeply the sources were read</a>, <a class=\"ref\" href=\"#fr-map-questions\">Four questions that organize the field</a>, <a class=\"ref\" href=\"#fr-map-themes\">Six themes</a>, <a class=\"ref\" href=\"#fr-map-evidence\">Evidence on what is active in 2026</a>, <a class=\"ref\" href=\"#fr-map-tools\">Established core tools</a> and <a class=\"ref\" href=\"#fr-map-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-map-set1\">Problem 72.1</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-map-o\">The objects of this part: rates, quantifiers, and one problem solved completely</a>, <a class=\"ref\" href=\"#fr-map-organized\">How this part is organized and how deeply the sources were read</a>, <a class=\"ref\" href=\"#fr-map-questions\">Four questions that organize the field</a>, <a class=\"ref\" href=\"#fr-map-themes\">Six themes</a>, <a class=\"ref\" href=\"#fr-map-evidence\">Evidence on what is active in 2026</a>, <a class=\"ref\" href=\"#fr-map-tools\">Established core tools</a> and <a class=\"ref\" href=\"#fr-map-problems\">Problems with solutions</a>."
 },
 {
-"min": 62,
-"core": 62,
+"min": 72,
+"core": 72,
 "act": [
 0,
 0,
-52
+62
 ],
 "hard": [],
 "do": [
+"fr-map-set1",
 "fr-map-set2",
 "fr-map-set3",
 "fr-map-set4",
 "fr-map-set5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-map-o-exact\">Theorem 72.0.7</a> (The exact constant) from memory. Solve Problems <a class=\"ref\" href=\"#fr-map-set2\">72.2</a>, <a class=\"ref\" href=\"#fr-map-set3\">72.3</a>, <a class=\"ref\" href=\"#fr-map-set4\">72.4</a> and <a class=\"ref\" href=\"#fr-map-set5\">72.5</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-map-o-exact\">Theorem 72.0.7</a> (The exact constant) from memory. Solve Problems <a class=\"ref\" href=\"#fr-map-set1\">72.1</a>, <a class=\"ref\" href=\"#fr-map-set2\">72.2</a>, <a class=\"ref\" href=\"#fr-map-set3\">72.3</a>, <a class=\"ref\" href=\"#fr-map-set4\">72.4</a> and <a class=\"ref\" href=\"#fr-map-set5\">72.5</a>."
 }
 ]
 },
 "fr-other": {
-"minutes": 146,
-"core": 146,
+"minutes": 171,
+"core": 171,
 "sessions": [
 {
-"min": 69,
-"core": 69,
+"min": 58,
+"core": 58,
 "act": [
-33,
+48,
 0,
-26
+0
 ],
 "hard": [],
-"do": [
-"fr-other-set2",
-"fr-other-set3"
-],
+"do": [],
 "read": [
 "fr-other-o",
 "fr-other-main",
 "fr-other-more",
 "fr-other-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-other-o\">Build it from definitions: first results for four of the lines</a>, <a class=\"ref\" href=\"#fr-other-main\">Six further lines</a>, <a class=\"ref\" href=\"#fr-other-more\">Three more first results: replicability, combining data, quantum states</a> and <a class=\"ref\" href=\"#fr-other-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-other-set2\">88.2</a> and <a class=\"ref\" href=\"#fr-other-set3\">88.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-other-o\">Build it from definitions: first results for four of the lines</a>, <a class=\"ref\" href=\"#fr-other-main\">Six further lines</a>, <a class=\"ref\" href=\"#fr-other-more\">Three more first results: replicability, combining data, quantum states</a> and <a class=\"ref\" href=\"#fr-other-problems\">Problems with solutions</a>."
 },
 {
-"min": 77,
-"core": 77,
+"min": 60,
+"core": 60,
 "act": [
 0,
 0,
-67
+50
 ],
 "hard": [],
 "do": [
 "fr-other-set1",
+"fr-other-set2",
+"fr-other-set3",
+"fr-other-set5"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#fr-other-helstrom\">Theorem 88.1.5</a> (How well two states can be told apart) from memory. Solve Problems <a class=\"ref\" href=\"#fr-other-set1\">88.1</a>, <a class=\"ref\" href=\"#fr-other-set2\">88.2</a>, <a class=\"ref\" href=\"#fr-other-set3\">88.3</a> and <a class=\"ref\" href=\"#fr-other-set5\">88.5</a>."
+},
+{
+"min": 53,
+"core": 53,
+"act": [
+0,
+0,
+43
+],
+"hard": [],
+"do": [
 "fr-other-set4",
-"fr-other-set5",
 "fr-other-set6",
 "fr-other-set7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-other-helstrom\">Theorem 88.1.5</a> (How well two states can be told apart) from memory. Solve Problems <a class=\"ref\" href=\"#fr-other-set1\">88.1</a>, <a class=\"ref\" href=\"#fr-other-set4\">88.4</a>, <a class=\"ref\" href=\"#fr-other-set5\">88.5</a>, <a class=\"ref\" href=\"#fr-other-set6\">88.6</a> and <a class=\"ref\" href=\"#fr-other-set7\">88.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-other-pool\">Proposition 88.1.3</a> (Combining a small unbiased and a large biased study) from memory. Solve Problems <a class=\"ref\" href=\"#fr-other-set4\">88.4</a>, <a class=\"ref\" href=\"#fr-other-set6\">88.6</a> and <a class=\"ref\" href=\"#fr-other-set7\">88.7</a>."
 }
 ]
 },
 "fr-sample": {
-"minutes": 128,
-"core": 110,
+"minutes": 143,
+"core": 125,
 "sessions": [
 {
-"min": 62,
-"core": 62,
+"min": 77,
+"core": 77,
 "act": [
-40,
+55,
 0,
 12
 ],
@@ -7668,21 +9472,21 @@
 ]
 },
 "fr-scaling": {
-"minutes": 123,
-"core": 123,
+"minutes": 138,
+"core": 138,
 "sessions": [
 {
-"min": 60,
-"core": 60,
+"min": 74,
+"core": 74,
 "act": [
-22,
+37,
 0,
-28
+27
 ],
 "hard": [],
 "do": [
 "fr-scaling-set1",
-"fr-scaling-set3"
+"fr-scaling-set2"
 ],
 "read": [
 "fr-scaling-o",
@@ -7692,90 +9496,89 @@
 "fr-scaling-what-changed-in-2025-and-202",
 "fr-scaling-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-scaling-o\">Build it from definitions: how a power law arises</a>, <a class=\"ref\" href=\"#fr-scaling-three-limits-of-a-two-layer\">Three limits of a two-layer network</a>, <a class=\"ref\" href=\"#fr-scaling-dynamical-mean-field-theory\">Dynamical mean field theory (DMFT)</a>, <a class=\"ref\" href=\"#fr-scaling-scaling-laws-from-solvable-m\">Scaling laws from solvable models</a>, <a class=\"ref\" href=\"#fr-scaling-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-scaling-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-scaling-set1\">76.1</a> and <a class=\"ref\" href=\"#fr-scaling-set3\">76.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-scaling-o\">Build it from definitions: how a power law arises</a>, <a class=\"ref\" href=\"#fr-scaling-three-limits-of-a-two-layer\">Three limits of a two-layer network</a>, <a class=\"ref\" href=\"#fr-scaling-dynamical-mean-field-theory\">Dynamical mean field theory (DMFT)</a>, <a class=\"ref\" href=\"#fr-scaling-scaling-laws-from-solvable-m\">Scaling laws from solvable models</a>, <a class=\"ref\" href=\"#fr-scaling-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-scaling-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-scaling-set1\">76.1</a> and <a class=\"ref\" href=\"#fr-scaling-set2\">76.2</a>."
 },
 {
-"min": 63,
-"core": 63,
+"min": 64,
+"core": 64,
 "act": [
 0,
 0,
-53
+54
 ],
 "hard": [],
 "do": [
-"fr-scaling-set2",
+"fr-scaling-set3",
 "fr-scaling-set4",
 "fr-scaling-set5",
 "fr-scaling-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-scaling-t3\">Theorem 76.3</a> (Dynamical dichotomy, informal, Yang and Hu 2020) from memory. Solve Problems <a class=\"ref\" href=\"#fr-scaling-set2\">76.2</a>, <a class=\"ref\" href=\"#fr-scaling-set4\">76.4</a>, <a class=\"ref\" href=\"#fr-scaling-set5\">76.5</a> and <a class=\"ref\" href=\"#fr-scaling-set6\">76.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-scaling-t3\">Theorem 76.3</a> (Dynamical dichotomy, informal, Yang and Hu 2020) from memory. Solve Problems <a class=\"ref\" href=\"#fr-scaling-set3\">76.3</a>, <a class=\"ref\" href=\"#fr-scaling-set4\">76.4</a>, <a class=\"ref\" href=\"#fr-scaling-set5\">76.5</a> and <a class=\"ref\" href=\"#fr-scaling-set6\">76.6</a>."
 }
 ]
 },
 "fr-slt": {
-"minutes": 123,
-"core": 105,
+"minutes": 138,
+"core": 120,
 "sessions": [
 {
-"min": 61,
-"core": 61,
+"min": 70,
+"core": 70,
 "act": [
-21,
+36,
 0,
-30
+24
 ],
 "hard": [],
 "do": [
-"fr-slt-set2",
-"fr-slt-set3"
+"fr-slt-set1",
+"fr-slt-set2"
 ],
 "read": [
 "fr-slt-o",
 "fr-slt-main",
 "fr-slt-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-slt-o\">Build it from definitions: the volume of good parameters</a>, <a class=\"ref\" href=\"#fr-slt-main\">Free energy, the learning coefficient and its local version</a> and <a class=\"ref\" href=\"#fr-slt-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-slt-set2\">86.2</a> and <a class=\"ref\" href=\"#fr-slt-set3\">86.3</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-slt-o\">Build it from definitions: the volume of good parameters</a>, <a class=\"ref\" href=\"#fr-slt-main\">Free energy, the learning coefficient and its local version</a> and <a class=\"ref\" href=\"#fr-slt-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-slt-set1\">86.1</a> and <a class=\"ref\" href=\"#fr-slt-set2\">86.2</a>."
 },
 {
-"min": 62,
-"core": 44,
+"min": 68,
+"core": 50,
 "act": [
 0,
 0,
-52
+58
 ],
 "hard": [
 "<a class=\"ref\" href=\"#fr-slt-set6\">Problem 86.6</a>"
 ],
 "do": [
-"fr-slt-set1",
+"fr-slt-set3",
 "fr-slt-set4",
 "fr-slt-set5",
 "fr-slt-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-slt-t1\">Theorem 86.1</a> (Watanabe, free energy asymptotics) from memory. Solve Problems <a class=\"ref\" href=\"#fr-slt-set1\">86.1</a>, <a class=\"ref\" href=\"#fr-slt-set4\">86.4</a>, <a class=\"ref\" href=\"#fr-slt-set5\">86.5</a> and <a class=\"ref\" href=\"#fr-slt-set6\">86.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-slt-t1\">Theorem 86.1</a> (Watanabe, free energy asymptotics) from memory. Solve Problems <a class=\"ref\" href=\"#fr-slt-set3\">86.3</a>, <a class=\"ref\" href=\"#fr-slt-set4\">86.4</a>, <a class=\"ref\" href=\"#fr-slt-set5\">86.5</a> and <a class=\"ref\" href=\"#fr-slt-set6\">86.6</a>."
 }
 ]
 },
 "fr-step": {
-"minutes": 126,
-"core": 126,
+"minutes": 141,
+"core": 141,
 "sessions": [
 {
 "min": 66,
 "core": 66,
 "act": [
-29,
+44,
 0,
-27
+12
 ],
 "hard": [],
 "do": [
-"fr-step-set1",
-"fr-step-set2"
+"fr-step-set1"
 ],
 "read": [
 "fr-step-o",
@@ -7785,43 +9588,43 @@
 "fr-step-the-anytime-question-and-its",
 "fr-step-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-step-o\">Build it from definitions: step schedules on one quadratic</a>, <a class=\"ref\" href=\"#fr-step-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-step-the-performance-estimation-p\">The performance estimation problem</a>, <a class=\"ref\" href=\"#fr-step-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-step-the-anytime-question-and-its\">The anytime question and its 2026 status</a> and <a class=\"ref\" href=\"#fr-step-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-step-set1\">84.1</a> and <a class=\"ref\" href=\"#fr-step-set2\">84.2</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-step-o\">Build it from definitions: step schedules on one quadratic</a>, <a class=\"ref\" href=\"#fr-step-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-step-the-performance-estimation-p\">The performance estimation problem</a>, <a class=\"ref\" href=\"#fr-step-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-step-the-anytime-question-and-its\">The anytime question and its 2026 status</a> and <a class=\"ref\" href=\"#fr-step-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-step-set1\">Problem 84.1</a>."
 },
 {
-"min": 60,
-"core": 60,
+"min": 75,
+"core": 75,
 "act": [
 0,
 0,
-50
+65
 ],
 "hard": [],
 "do": [
+"fr-step-set2",
 "fr-step-set3",
 "fr-step-set4",
 "fr-step-set5",
 "fr-step-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-step-t3\">Theorem 84.3</a> (Silver stepsize schedule, Altschuler and Parrilo 2023) from memory. Solve Problems <a class=\"ref\" href=\"#fr-step-set3\">84.3</a>, <a class=\"ref\" href=\"#fr-step-set4\">84.4</a>, <a class=\"ref\" href=\"#fr-step-set5\">84.5</a> and <a class=\"ref\" href=\"#fr-step-set6\">84.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-step-t3\">Theorem 84.3</a> (Silver stepsize schedule, Altschuler and Parrilo 2023) from memory. Solve Problems <a class=\"ref\" href=\"#fr-step-set2\">84.2</a>, <a class=\"ref\" href=\"#fr-step-set3\">84.3</a>, <a class=\"ref\" href=\"#fr-step-set4\">84.4</a>, <a class=\"ref\" href=\"#fr-step-set5\">84.5</a> and <a class=\"ref\" href=\"#fr-step-set6\">84.6</a>."
 }
 ]
 },
 "fr-synth": {
-"minutes": 124,
-"core": 124,
+"minutes": 139,
+"core": 139,
 "sessions": [
 {
-"min": 61,
-"core": 61,
+"min": 64,
+"core": 64,
 "act": [
-25,
+40,
 0,
-26
+14
 ],
 "hard": [],
 "do": [
-"fr-synth-set1",
 "fr-synth-set2"
 ],
 "read": [
@@ -7831,25 +9634,26 @@
 "fr-synth-coverage",
 "fr-synth-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-synth-o\">A complete small research exercise, with a model solution</a>, <a class=\"ref\" href=\"#fr-synth-patterns\">Proof patterns that recur across topics</a>, <a class=\"ref\" href=\"#fr-synth-guidance\">Practical guidance</a>, <a class=\"ref\" href=\"#fr-synth-coverage\">Coverage and limits of this part</a> and <a class=\"ref\" href=\"#fr-synth-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-synth-set1\">90.1</a> and <a class=\"ref\" href=\"#fr-synth-set2\">90.2</a>."
+"text": "Read <a class=\"ref\" href=\"#fr-synth-o\">A complete small research exercise, with a model solution</a>, <a class=\"ref\" href=\"#fr-synth-patterns\">Proof patterns that recur across topics</a>, <a class=\"ref\" href=\"#fr-synth-guidance\">Practical guidance</a>, <a class=\"ref\" href=\"#fr-synth-coverage\">Coverage and limits of this part</a> and <a class=\"ref\" href=\"#fr-synth-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-synth-set2\">Problem 90.2</a>."
 },
 {
-"min": 63,
-"core": 63,
+"min": 75,
+"core": 75,
 "act": [
 0,
 0,
-53
+65
 ],
 "hard": [],
 "do": [
+"fr-synth-set1",
 "fr-synth-set3",
 "fr-synth-set4",
 "fr-synth-set5",
 "fr-synth-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-synth-o-onehot\">Theorem 90.0.3</a> (Part 2, the condition that cannot be removed) from memory. Solve Problems <a class=\"ref\" href=\"#fr-synth-set3\">90.3</a>, <a class=\"ref\" href=\"#fr-synth-set4\">90.4</a>, <a class=\"ref\" href=\"#fr-synth-set5\">90.5</a> and <a class=\"ref\" href=\"#fr-synth-set6\">90.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-synth-o-onehot\">Theorem 90.0.3</a> (Part 2, the condition that cannot be removed) from memory. Solve Problems <a class=\"ref\" href=\"#fr-synth-set1\">90.1</a>, <a class=\"ref\" href=\"#fr-synth-set3\">90.3</a>, <a class=\"ref\" href=\"#fr-synth-set4\">90.4</a>, <a class=\"ref\" href=\"#fr-synth-set5\">90.5</a> and <a class=\"ref\" href=\"#fr-synth-set6\">90.6</a>."
 }
 ]
 },
@@ -8047,15 +9851,15 @@
 ]
 },
 "gen": {
-"minutes": 598,
-"core": 454,
+"minutes": 609,
+"core": 465,
 "sessions": [
 {
-"min": 62,
-"core": 62,
+"min": 67,
+"core": 67,
 "act": [
 28,
-25,
+29,
 0
 ],
 "hard": [],
@@ -8071,27 +9875,27 @@
 "gen-finite-dr2",
 "gen-finite-dr3",
 "gen-finite-dr4",
-"gen-finite-dr5"
+"gen-finite-dr5",
+"gen-finite-dr6",
+"gen-finite-dr7"
 ],
 "read": [
 "gen-o",
 "gen-setup",
 "gen-finite"
 ],
-"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr5\">41.12</a>."
+"text": "Read <a class=\"ref\" href=\"#gen-o\">The objects of this module: predictor, loss, best possible predictor</a>, <a class=\"ref\" href=\"#gen-setup\">Risks and the error decomposition</a> and <a class=\"ref\" href=\"#gen-finite\">Finite classes</a>. Practice: <a class=\"ref\" href=\"#gen-setup-dr1\">Drills 41.1</a> to <a class=\"ref\" href=\"#gen-finite-dr7\">41.14</a>."
 },
 {
-"min": 62,
-"core": 62,
+"min": 68,
+"core": 68,
 "act": [
-14,
-19,
+23,
+15,
 20
 ],
 "hard": [],
 "do": [
-"gen-finite-dr6",
-"gen-finite-dr7",
 "gen-p4",
 "gen-rad-dr1",
 "gen-rad-dr2",
@@ -8105,7 +9909,7 @@
 "read": [
 "gen-rad"
 ],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-finite-dr6\">Drills 41.13</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and <a class=\"ref\" href=\"#gen-p4\">Problem 41.4</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-finite\">Theorem 41.3</a> (Uniform deviations for a finite class) from memory. Read <a class=\"ref\" href=\"#gen-rad\">Rademacher complexity</a>. Practice: <a class=\"ref\" href=\"#gen-rad-dr1\">Drills 41.15</a> to <a class=\"ref\" href=\"#gen-rad-dr7\">41.21</a>. Then <a class=\"ref\" href=\"#gen-bk-ex1\">Example 41.10</a> and <a class=\"ref\" href=\"#gen-p4\">Problem 41.4</a>."
 },
 {
 "min": 70,
@@ -8121,10 +9925,10 @@
 "gen-bk-p4",
 "gen-bk-p7",
 "gen-bk-p9",
-"gen-p2"
+"gen-p3"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p1\">41.1</a>, <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p2\">41.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-hp\">Theorem 41.6</a> (A high-probability bound) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p1\">41.1</a>, <a class=\"ref\" href=\"#gen-bk-p4\">41.14</a>, <a class=\"ref\" href=\"#gen-bk-p7\">41.17</a>, <a class=\"ref\" href=\"#gen-bk-p9\">41.19</a> and <a class=\"ref\" href=\"#gen-p3\">41.3</a>."
 },
 {
 "min": 70,
@@ -8136,12 +9940,12 @@
 ],
 "hard": [],
 "do": [
-"gen-p3",
 "gen-bk-p1",
-"gen-bk-p3"
+"gen-bk-p3",
+"gen-bk-p5"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-symm\">Theorem 41.5</a> (Symmetrization) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p3\">41.3</a>, <a class=\"ref\" href=\"#gen-bk-p1\">41.11</a> and <a class=\"ref\" href=\"#gen-bk-p3\">41.13</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-symm\">Theorem 41.5</a> (Symmetrization) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p1\">41.11</a>, <a class=\"ref\" href=\"#gen-bk-p3\">41.13</a> and <a class=\"ref\" href=\"#gen-bk-p5\">41.15</a>."
 },
 {
 "min": 65,
@@ -8155,11 +9959,11 @@
 "<a class=\"ref\" href=\"#gen-bk-p2\">Problem 41.12</a>"
 ],
 "do": [
-"gen-bk-p5",
+"gen-bk-p8",
 "gen-bk-p2"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-decomp\">Theorem 41.2</a> (Error decomposition) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p5\">41.15</a> and <a class=\"ref\" href=\"#gen-bk-p2\">41.12</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-decomp\">Theorem 41.2</a> (Error decomposition) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p8\">41.18</a> and <a class=\"ref\" href=\"#gen-bk-p2\">41.12</a>."
 },
 {
 "min": 73,
@@ -8199,11 +10003,11 @@
 "gen-linear-dr5",
 "gen-linear-dr6",
 "gen-linear-dr7",
-"gen-p5",
+"gen-p2",
 "gen-p6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-contract\">Theorem 41.8</a> (Contraction principle) from memory. Practice: <a class=\"ref\" href=\"#gen-linear-dr5\">Drills 41.26</a> to <a class=\"ref\" href=\"#gen-linear-dr7\">41.28</a>. Then Problems <a class=\"ref\" href=\"#gen-p5\">41.5</a> and <a class=\"ref\" href=\"#gen-p6\">41.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-contract\">Theorem 41.8</a> (Contraction principle) from memory. Practice: <a class=\"ref\" href=\"#gen-linear-dr5\">Drills 41.26</a> to <a class=\"ref\" href=\"#gen-linear-dr7\">41.28</a>. Then Problems <a class=\"ref\" href=\"#gen-p2\">41.2</a> and <a class=\"ref\" href=\"#gen-p6\">41.6</a>."
 },
 {
 "min": 65,
@@ -8217,11 +10021,11 @@
 "<a class=\"ref\" href=\"#gen-p7\">Problem 41.7</a>"
 ],
 "do": [
-"gen-bk-p8",
+"gen-p5",
 "gen-p7"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#gen-thm-linear\">Theorem 41.7</a> (Rademacher complexity of norm-bounded linear predictors) from memory. Solve Problems <a class=\"ref\" href=\"#gen-bk-p8\">41.18</a> and <a class=\"ref\" href=\"#gen-p7\">41.7</a>."
+"text": "Recall <a class=\"ref\" href=\"#gen-thm-linear\">Theorem 41.7</a> (Rademacher complexity of norm-bounded linear predictors) from memory. Solve Problems <a class=\"ref\" href=\"#gen-p5\">41.5</a> and <a class=\"ref\" href=\"#gen-p7\">41.7</a>."
 },
 {
 "min": 60,
