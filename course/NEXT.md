@@ -4,7 +4,7 @@ Branch `course-revision`, built on the course as it was at `c41a604`. Published 
 28 (`ae00456`) and 29 (`2c51ef6`). Update this file at the end of
 every batch.
 
-## Graduate curriculum and reader (branch `graduate-route`, not published)
+## Graduate curriculum and reader (published 2026-12-24 with pull request 30, `42624dc`)
 
 The brief is `docs/graduate-brief.md`, the report with inventory, map of old addresses, sources, tests and open points is
 `docs/graduate-report.md`. New: Modules G0 to G15 (`course/core/g-*.txt`), sections 77.A and 79.A, the tasks `course/extra/*-now.txt`,

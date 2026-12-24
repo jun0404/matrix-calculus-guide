@@ -1,6 +1,6 @@
 # Report on the graduate curriculum and reader
 
-State of 24 December 2026, branch `graduate-route`. The live site is unchanged. The brief is [graduate-brief.md](graduate-brief.md).
+State of 24 December 2026. Published on the live site the same day with pull request 30 (merge commit `42624dc`). The brief is [graduate-brief.md](graduate-brief.md).
 
 **In short.** Sixteen new modules (G0 to G15) with 203 exercises, new sections in Modules 77 and 79, a task "What can I now prove?" in every research module, three experiments, a new first screen with three routes, proof views, a focused exercise view, a review list, search filters, and two semester plans of 12 weeks. No original item was lost.
 
@@ -57,7 +57,7 @@ New exercise results, routes, the review list and "I knew this before" are store
 
 ## 3. The two semester plans
 
-The full plans with every session, problem number and time are in [Appendix G](https://mathematics-of-machine-learning.vercel.app/#appG-sem) (after publication). They are generated from `course/semesters.json` and the study plans of the modules. The hours contain the sessions, 45 minutes for the proof assignment and 10 minutes of review for each session. They are estimates.
+The full plans with every session, problem number and time are in [Appendix G](https://mathematics-of-machine-learning.vercel.app/#appG-sem). They are generated from `course/semesters.json` and the study plans of the modules. The hours contain the sessions, 45 minutes for the proof assignment and 10 minutes of review for each session. They are estimates.
 
 ### Semester 1. Analysis, probability, inference and learning theory
 | Week | Topic | Theorem of the week | Modules | Hours |
@@ -95,7 +95,7 @@ Week 13 of each semester is an examination of 180 minutes, week 14 of the second
 
 ## 4. Mathematical corrections
 
-In text that is already on the live site:
+In text that was on the live site before this revision:
 
 | Item | What was wrong | Now |
 |---|---|---|
@@ -105,7 +105,7 @@ In text that is already on the live site:
 
 In drafts of this revision, found before anything was shown: a constant in the fast rate theorem (now 2B + 8/3), a false counterexample for a bounded penalty in G2, two wrong sample numbers in the section on solvers, one part of a cumulative problem that could not be solved, one clumsy bound in Examination I.
 
-In the reader, also on the live site: after a jump to another place **on the same page**, "Back" did not return to the old line. Addresses near the end of a page stopped too early. Both are repaired on this branch.
+In the reader, before this revision also on the live site: after a jump to another place **on the same page**, "Back" did not return to the old line. Addresses near the end of a page stopped too early. Both are repaired.
 
 ## 5. Sources and how far they were read
 
