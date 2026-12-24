@@ -1,0 +1,170 @@
+# fr-diff 77
+items: 77.A
+problems: 5
+before: fr-diff-learning-the-score-statistic
+=== solver | Which error survives a better solver?
+A sampler can go wrong in three places: it starts from the wrong law, it uses a wrong score, and it solves its equation only approximately. With Gaussian data every one of these errors has a formula. So one can change one thing at a time and see which error a better solver removes.
+:unit
+question: Two samplers have the same law at every time. How can the same mistake at the start cost one of them almost three times as much?
+target: The laws of both samplers in closed form ([[.two]]), the effect of a wrong start ([[.start]]), and a careful comparison of [[fr-diff-t2]] with its source ([[.compare]]).
+needs: [[fr-diff-o-flow]], [[sp-ito-formula|Itô's formula]], linear stochastic equations ([[sp-ito]]), Girsanov's theorem ([[sp-anal-gir]]).
+later: The same linear calculations are the test cases for every sampler in this module.
+counter: For data variance 1 the deterministic paths do not move at all, and the random ones never stop.
+use: Deciding whether an error term in a sampling theorem can be reduced by more steps.
+ready: You can say for a new scheme which of its errors vanish with the step size ([[.p-assess]]).
+next: [[.p-score]]
+:gloss
+$v_t$ | positive number | $v_t=1+(v_0-1)e^{-2t}$ | [[.two]] | variance of the forward process at time $t$
+$s$ | time in $[0,T]$ | $s=T-t$ | [[.two]] | clock of the samplers, it increases from noise to data
+$Y_s$ | random variable | noise $\sqrt2\,dB_s$ | [[.two]] | random sampler
+$Z_s$ | random variable | no noise | [[.two]] | deterministic sampler
+$W_2$ | distance of laws | none | [[fr-diff-o-w2]] | for centered Gaussians the difference of the standard deviations
+$b_k$ | vector | none | [[.frozen]] | score estimate at the left end of step $k$
+:thm two | Two samplers, one family of laws
+Let $dX_t=-X_t\,dt+\sqrt2\,dW_t$ with ‹h1|$X_0\sim N(0,v_0)$, $v_0\gt0$,› independent of $W$. Then $X_t\sim N(0,v_t)$ with $v_t=1+(v_0-1)e^{-2t}$, and the score of its law is $-x/v_t$. Let $s=T-t$ and
+$$dY_s=\Big(1-\frac2{v_{T-s}}\Big)Y_s\,ds+\sqrt2\,dB_s,\qquad\dot Z_s=\Big(1-\frac1{v_{T-s}}\Big)Z_s,$$
+with ‹h2|$Y_0,Z_0\sim N(0,v_T)$, $Y_0$ independent of $B$›. Then $Y_s$ and $Z_s$ both have the law $N(0,v_{T-s})$ for every $s\in[0,T]$.
+:proof
+%step The forward process
+%use h1
+$X_t=e^{-t}X_0+\sqrt2\int_0^te^{-(t-u)}dW_u$. The two parts are independent centered Gaussians with the variances $e^{-2t}v_0$ and $2\int_0^te^{-2(t-u)}du=1-e^{-2t}$. The density $\propto e^{-x^2/(2v_t)}$ has the logarithmic derivative $-x/v_t$.
+%step Both laws stay Gaussian
+Both equations are linear with a bounded coefficient $a(s)$. With $\Phi(s)=\exp\int_0^sa(u)du$ the solutions are $Z_s=\Phi(s)Z_0$ and $Y_s=\Phi(s)\big(Y_0+\sqrt2\int_0^s\Phi(u)^{-1}dB_u\big)$. The integral of a deterministic function is Gaussian and independent of $Y_0$. So the laws are centered Gaussians, and only the variances have to be found.
+%why Without this step equal variances would prove nothing about the laws. The claim uses that the coefficient does not depend on the state.
+%step The variance equations
+%gap Let $m(s)=\E Y_s^2$. Find its differential equation, and show that $m(s)=v_{T-s}$ solves it. | Itô's formula for $Y^2$. The derivative of $v_{T-s}$ in $s$ is $-v'_{T-s}$ with $v'=2(1-v)$. | "$\tfrac d{ds}\E Y^2=2a\,\E Y^2$ for both processes, as in ordinary calculus." For the random sampler this forgets the quadratic variation of $\sqrt2B$, which adds 2. Then the two variances could not agree, because the drifts are different.
+%use h2
+Itô's formula gives $d(Y^2)=2Y\,dY+2\,ds$, and the stochastic integral has mean 0 because $\E Y_s^2$ is bounded on $[0,T]$. So $m'=2\big(1-\tfrac2{v_{T-s}}\big)m+2$. For $Z$, $n(s)=\E Z_s^2$ satisfies $n'=2\big(1-\tfrac1{v_{T-s}}\big)n$. Put $u(s)=v_{T-s}$. Then $u'=-2(1-u)=2u-2$. This is $2(1-\tfrac2u)u+2$ and also $2(1-\tfrac1u)u$. So $u$ solves both equations with the correct start value, and linear equations have only one solution.
+%end
+:hyps
+h1 | needed | For other data the laws agree as well ([[sp-anal]]), but they are not Gaussian, and the variance does not determine them. The formulas of this section are special to Gaussian data.
+h2 | needed | Both statements fail for another start. [[.start]] computes by how much.
+:prop qv | The paths are different
+On $[0,s]$ the quadratic variation of $Y$ is $2s$ and that of $Z$ is 0. For $v_0=1$, $Z_s=Z_0$ for all $s$, and $\Cov(Y_0,Y_s)=e^{-s}$.
+:proof
+$Z$ is continuously differentiable. $Y$ is a process with bounded variation plus $\sqrt2B$, so its quadratic variation is that of $\sqrt2B$. For $v_0=1$, $v_t=1$ for all $t$. Then $\dot Z=0$ and $dY=-Y\,ds+\sqrt2\,dB$, so $\E[Y_s\mid Y_0]=e^{-s}Y_0$.
+:text
+So at $v_0=1$ both samplers have the law $N(0,1)$ at every single time. But the pair $(Z_0,Z_s)$ has correlation 1 and the pair $(Y_0,Y_s)$ has correlation $e^{-s}$. **Equal laws at each time are not equal laws of the paths.** A picture of histograms at fixed times can support only the first statement.
+:lab samp | Change one thing at a time
+For $v_0=4$ and $T=1$ the law at time $T$ has the variance $v_1=1+3e^{-2}=1.4060$. All values below are $W_2$ distances to the data law $N(0,4)$.
+
+- Everything exact: both samplers have the error 0.
+- Only the start is wrong, $N(0,1)$ in place of $N(0,v_1)$: random sampler $0.114456$, deterministic sampler $0.313305$.
+
+These are Wasserstein distances. They are not total variation distances.
+:prop start | The price of a wrong start
+Start both samplers from $N(0,\sigma^2)$ in place of $N(0,v_T)$. At $s=T$ the variances are
+$$\Var Z_T=\frac{v_0}{v_T}\,\sigma^2,\qquad\Var Y_T=v_0+e^{-2T}\Big(\frac{v_0}{v_T}\Big)^2(\sigma^2-v_T) .$$
+:proof
+%step An integral
+From $v'=2(1-v)$ we get $\tfrac1{v}=1+\tfrac12\tfrac{v'}{v}$. So $\int_0^T\tfrac{dt}{v_t}=T+\tfrac12\log\tfrac{v_T}{v_0}$.
+%step The two factors
+%gap Compute $\Phi(T)$ for both samplers, and then the effect of a wrong variance at the start. Why is it enough to know $\Phi$? | The equation for the difference of two variances is homogeneous. | "The random sampler adds noise, so its error is larger." The noise is the same with the right and with the wrong start. It cancels in the difference. What remains is the factor $\Phi(T)^2$, and this factor is smaller for the random sampler because of its stronger drift.
+For $Z$: $\log\Phi(T)=T-\int_0^T\tfrac{dt}{v_t}=\tfrac12\log\tfrac{v_0}{v_T}$. For $Y$: $\log\Phi(T)=T-2\int_0^T\tfrac{dt}{v_t}=-T+\log\tfrac{v_0}{v_T}$. The variance equation is linear. So the difference between the variance with the start $\sigma^2$ and the variance with the start $v_T$ is multiplied by $\Phi(T)^2$. With the start $v_T$ the end value is $v_0$ in both cases.
+%end
+:text
+For $v_0=4$, $T=1$, $\sigma^2=1$: $\Var Z_1=\tfrac4{1.4060}=2.8449$ and $\Var Y_1=4-0.4060\cdot0.1353\cdot8.0937=3.5553$. The errors are $|\sqrt{2.8449}-2|=0.313305$ and $|\sqrt{3.5553}-2|=0.114456$. Problem [[fr-diff-set1]] found the same values with conditional means. More steps cannot reduce these numbers, because they belong to the exact equations.
+:prop frozen | The transition with a frozen score
+On $[kh,(k+1)h]$ let $dY=(Y+2b_k)\,ds+\sqrt2\,dB$, where $b_k$ depends only on $Y_{kh}$. Then
+$$Y_{(k+1)h}=e^hY_{kh}+2(e^h-1)\,b_k+\sqrt{e^{2h}-1}\;\xi_k$$
+with $\xi_k\sim N(0,I)$ independent of the past. Euler's scheme for the same equation is $Y_{(k+1)h}=Y_{kh}+h(Y_{kh}+2b_k)+\sqrt{2h}\,\xi_k$.
+:proof
+Multiply by $e^{-(s-kh)}$. Then $d\big(e^{-(s-kh)}Y\big)=e^{-(s-kh)}(2b_k\,ds+\sqrt2\,dB)$. Integrate over the step and multiply by $e^h$. The drift part is $2b_k(e^h-1)$. The noise part is Gaussian with the variance $2\int_0^he^{2(h-u)}du=e^{2h}-1$ per coordinate.
+:ex test | A test with a known answer
+Let $v_0=1$, so the score is $-x$ and the exact sampler keeps the variance 1. Take one step with $h=0.1$ from $N(0,1)$.
+- Frozen score: the factor is $e^h-2(e^h-1)=2-e^h=0.894829$, and the new variance is $0.800719+0.221403=1.022122$.
+- Euler: the factor is $1-h=0.9$, and the new variance is $0.81+0.2=1.01$.
+
+The scheme with a frozen score solves the linear part exactly, and it is *worse* here. The error comes from the frozen score. The better treatment of the rest does not remove it, and Euler profits from a partial cancellation. After many steps the variances approach $\tfrac{e^h+1}{3-e^h}=1.1110$ and $\tfrac1{1-h/2}=1.0526$.
+:text
+**The theorem and its source, side by side.** [[fr-diff-t2]] is stated after Chen, Chewi, Li, Li, Salim and Zhang (arXiv 2209.11215, version 3). The proof in this guide takes another route in one step and arrives at a different middle term. Here are both versions with their own conditions.
+:prop compare | Two versions of one theorem
+Let $dY_s=\big(Y_s+2s_\theta(Y_{kh},T-kh)\big)ds+\sqrt2\,dB_s$ on $[kh,(k+1)h)$, $Y_0\sim\gamma=N(0,I_d)$, $T=Nh$, with the output law $p$. This is equation (2.8) of the paper. Assume for some $L\ge1$: ‹h1|$\nabla\log q_t$ is $L$-Lipschitz for every $t\ge0$›, ‹h2|$m_2^2=\E\norm{X_0}^2\lt\infty$›, and ‹h3|the score error is at most $\eps^2$ in $L^2(q_{t})$ at the times $t=T-kh$›.
+
+- **The source** (Theorem 2 there): for $h\lesssim\tfrac1L$, up to an absolute constant,
+$$\mathrm{TV}(p,q_0)\lesssim\sqrt{\KL(q_0\|\gamma)}\,e^{-T}+(L\sqrt{dh}+Lm_2h)\sqrt T+\eps\sqrt T .$$
+- **The proof in this guide**: for $h\le1$ and $T\ge1$,
+$$\mathrm{TV}(p,q_0)\le\sqrt{\tfrac12\KL(q_0\|\gamma)}\,e^{-T}+\sqrt{dLh(1+9T)}+\eps\sqrt T .$$
+:proof
+The second bound is proved below the theorem. We go through the four places where an argument of this kind can fail, and give the details that the proof uses without comment.
+%step Uniform control of the score
+%use h1 h2
+**Claim.** If $q$ is a positive density with $L$-Lipschitz $\nabla\log q$ and a finite second moment, then $\int\norm{\nabla\log q}^2q\le dL$.
+
+Let $\chi_R$ be a smooth function with $\chi_R=1$ on the ball of radius $R$, $\chi_R=0$ outside the ball of radius $2R$, and $\norm{\nabla\chi_R}\le\tfrac2R$. A Lipschitz field is differentiable almost everywhere with $|\Delta\log q|\le dL$, and one can integrate by parts against a function with compact support:
+$$\int\chi_R\norm{\nabla\log q}^2q=\int\chi_R\ip{\nabla q}{\nabla\log q}=-\int\chi_R\,q\,\Delta\log q-\int q\,\ip{\nabla\chi_R}{\nabla\log q} .$$
+The first term is at most $dL$. In the second, $\norm{\nabla\log q(x)}\le c+L\norm x$, so it is at most $\tfrac2R\int_{\norm x\ge R}(c+L\norm x)q\to0$. Let $R\to\infty$.
+%why This is assumption (i) in its integrated form. It replaces the pointwise bound of the score by $L\norm x+c$, which would bring in the second moment. This is the reason why the term with $m_2$ disappears.
+%step Integration by parts in the identity for $G_t$
+%use h1 h2
+With $a=e^{-(t-s)}$, $q_t(y)=\int q_s(x)\phi(y-ax)dx$. Here $\nabla_y\phi(y-ax)=-\tfrac1a\nabla_x\phi(y-ax)$. With the same functions $\chi_R$, and since $\phi$ is bounded and $\int\norm{\nabla q_s}\le(dL)^{1/2}$, the boundary terms vanish and $\nabla q_t(y)=\tfrac1a\int\nabla q_s(x)\phi(y-ax)dx$. Divide by $q_t(y)$: $\nabla\log q_t(X_t)=\tfrac1a\E[\nabla\log q_s(X_s)\mid X_t]$.
+%step Localization and the direction of the divergence
+%gap Which of the two divergences $\KL(\text{true}\,\|\,\text{algorithm})$ and $\KL(\text{algorithm}\,\|\,\text{true})$ does the argument bound? Why does it matter for the assumption on the score error? | In Girsanov's formula the mean of $\tfrac12\int\norm\theta^2$ is taken under the first law. | "Total variation is symmetric, so the direction is irrelevant." The final bound is symmetric, but the way to it is not. The score error is assumed to be small on average *under $q_t$*, the law of the true process. In the other direction one would need the error along the path of the algorithm, about which nothing is assumed.
+%use h1 h2 h3
+The measure $Q_n$ gives the path the law of the true reversed process up to the time $\tau_n$. So $\KL(Q_n\|\Prob)=\tfrac12\E_{Q_n}\int\norm\theta^2$ is a mean under the true process, and there $X_{T-kh}\sim q_{T-kh}$, as assumption (iii) requires. Novikov's condition holds for the stopped $\theta$ because its integral is bounded by $2n$. Up to $\tau_n$ the drift of the true process is $x+2\nabla\log q_{T-s}(x)$. It is Lipschitz in $x$ uniformly in $s$, and its value at 0 is bounded, because $\norm{\nabla\log q_t(0)}\le\E\norm{\nabla\log q_t(X_t)}+L\,\E\norm{X_t}$. So the equation has one solution for a given noise, and the law up to $\tau_n$ is determined. The limit $n\to\infty$ needs only $\Prob(\tau_n\lt T)\to0$ under the true law, which follows from $\E D\lt\infty$ by Markov's inequality.
+%end
+%step The telescoping sum
+%use h1
+With $I(t)=\E\norm{\nabla\log q_t(X_t)}^2$ and $t_k=T-kh$,
+$$\sum_{k\lt N}\big(e^{2h}I(t_{k+1})-I(t_k)\big)=(e^{2h}-1)\sum_{k\lt N}I(t_{k+1})+I(0)-I(T) .$$
+Each $I$ is at most $dL$ by step 1, also $I(0)$. Multiplied by $h$ this is at most $(e^{2h}-1)T\,dL+h\,dL\le hdL(7T+1)$ for $h\le1$. The other term of the proof adds $2hT\,dL$. Together $hdL(1+9T)$, as stated.
+:hyps
+h1 | needed | For the uniform law on two points $\nabla\log q_t$ has a Lipschitz constant that explodes for $t\to0$, and the output law has a density while $q_0$ has none. So $\mathrm{TV}=1$ for every step size. Theorems for such data stop the sampler at a time $\delta\gt0$ and compare with $q_\delta$, as in Corollary 3 of the paper. This changes the target.
+h2 | weaker | In the second version the size of $m_2$ does not enter the bound. It enters the argument, in the uniqueness of the solution and in the boundary terms. The first term is finite only if $\KL(q_0\|\gamma)\lt\infty$, and then the second moment is finite as well.
+h3 | setting | Both versions need the error only at the grid times and only under the true laws.
+:text
+**What is and what is not claimed.** The second version is not in the cited version of the paper. It is proved here, under the conditions $h\le1$, $T\ge1$. The identity $\nabla\log q_t(X_t)=e^{t-s}\E[\nabla\log q_s(X_s)\mid X_t]$ is the tool that later work of Benton, De Bortoli, Doucet and Deligiannidis uses to remove the Lipschitz assumption, see the source note after the theorem. Since $L\ge1$ always holds, $\sqrt L\le L$, and for $T\ge1$ the second version implies the first one with the constant 4. No statement is made about optimality in $d$, $L$ or $h$.
+:check The bound contains $\sqrt{dLh(1+9T)}$. Which of the errors in the experiment does it describe, and what does it say about the exact solution of the equation with a wrong start?
+:answer It describes the change of the score within one step, the error of the solver with a frozen score. A wrong start is the first term, $\sqrt{\KL(q_0\|\gamma)/2}\,e^{-T}$. It does not depend on $h$ and survives every solver.
+:practice
+:problem p-score | A score that is wrong by a factor | 2
+Skill: comparing the two samplers under a model error. About 18 minutes.
+
+Let $v_0=1$ and replace the score $-x$ by $-cx$ with $c\gt0$. Both samplers start from $N(0,1)$ and are solved exactly. (a) Find the variance of the deterministic sampler at time $T$. (b) Find that of the random sampler for $c\ne\tfrac12$ and its limit for $T\to\infty$. (c) Compare for $c=1.1$, $T=1$ and $T=5$. (d) Which sampler can repair a wrong score, and to what extent?
+:hint The equations are $\dot Z=(1-c)Z$ and $dY=(1-2c)Y\,ds+\sqrt2\,dB$.
+:sol
+(a) $e^{2(1-c)T}$.
+
+(b) $m'=2(1-2c)m+2$ has the constant solution $\tfrac1{2c-1}$. So $m(T)=\tfrac1{2c-1}+\big(1-\tfrac1{2c-1}\big)e^{-2(2c-1)T}$. For $c\gt\tfrac12$ the limit is $\tfrac1{2c-1}$, for $c\lt\tfrac12$ the variance grows without bound.
+
+(c) $T=1$: deterministic $e^{-0.2}=0.8187$, random $0.8333+0.1667\,e^{-2.4}=0.8485$. $T=5$: deterministic $e^{-1}=0.3679$, random $0.8333$, equal to the limit up to about $10^{-6}$.
+
+(d) Neither repairs it. The error of the random sampler stays bounded, because it forgets old mistakes while it makes new ones. The deterministic sampler adds them up.
+:problem p-long | Many steps of a wrong scheme | 2
+Skill: a fixed point of a variance recursion. About 16 minutes.
+
+Let $v_0=1$ and use the exact score. (a) Derive the limits of the variance for the scheme with a frozen score and for Euler's scheme as the number of steps goes to infinity with fixed $h$. (b) Expand both to first order in $h$. (c) For which $h$ does each scheme fail to have a limit?
+:hint A recursion $m\mapsto a^2m+b^2$ has the fixed point $\tfrac{b^2}{1-a^2}$.
+:sol
+(a) Let $E=e^h$. Frozen score: $a=2-E$, $b^2=E^2-1$, and $1-a^2=(E-1)(3-E)$. The limit is $\tfrac{E+1}{3-E}$. Euler: $a=1-h$, $b^2=2h$, limit $\tfrac{2h}{h(2-h)}=\tfrac1{1-h/2}$.
+
+(b) $\tfrac{2+h}{2-h}\approx1+h$ and $1+\tfrac h2$. Both errors are of first order. The constant of the frozen scheme is twice as large.
+
+(c) The limit exists if $|a|\lt1$: $e^h\lt3$, that is $h\lt1.0986$, and $h\lt2$.
+:problem p-assess | Assessment: assign every error | 3
+Skill: reading a sampling theorem term by term. About 35 minutes.
+
+Data $N(0,v_0)$ with $v_0\gt0$, horizon $T$, start $N(0,1)$, Euler's scheme with $N$ steps, score $-cx/v_t$. A report shows that the $W_2$ error of the deterministic sampler falls from $0.37$ to $0.31$ when $N$ grows from 10 to 1000, for $v_0=4$, $T=1$, $c=1$. (a) Which value does the error approach? Prove it. (b) The authors conclude that the network must be retrained. Is this supported? (c) They change to the random sampler and find $0.114$ for large $N$. State exactly which error became smaller and why. (d) They then claim: "The random sampler is better in total variation as well." What would have to be computed? Do it for $N\to\infty$ up to the final integral.
+:hint In (a) Euler's scheme for a linear equation with a smooth coefficient converges to the exact solution.
+:hint In (d) both laws are centered Gaussians.
+:sol
+(a) $0.3133$. Euler's factor is $\prod_k\big(1+ha(s_k)\big)$ with $a(s)=1-\tfrac1{v_{T-s}}$. Its logarithm is a Riemann sum plus an error of order $h$, so it converges to $\int_0^Ta=\tfrac12\log\tfrac{v_0}{v_T}$. By [[.start]] the limit law is $N(0,\tfrac{v_0}{v_T})$, and $\big|\sqrt{4/1.4060}-2\big|=0.3133$.
+
+(b) No. The score is exact in this experiment ($c=1$). The remaining error comes from the start, and it can be reduced by a larger $T$ or a better start law.
+
+(c) The error of the start. With the same wrong start the random sampler multiplies the wrong part of the variance by $e^{-2T}(v_0/v_T)^2=1.095$ and the deterministic one by $v_0/v_T=2.845$. The score and the limit $N\to\infty$ are the same in both cases.
+
+(d) The total variation distance between $N(0,\sigma_1^2)$ and $N(0,4)$ for $\sigma_1^2=3.5553$ and $2.8449$. For $\sigma_1\lt2$ the densities cross at $\pm x_1$ with $x_1^2=\log\tfrac4{\sigma_1^2}\big/\big(\tfrac1{\sigma_1^2}-\tfrac14\big)$, and the distance is $2\big[\Phi(x_1/\sigma_1)-\Phi(x_1/2)\big]$ with the normal distribution function $\Phi$. This gives $0.0285$ and $0.0823$. So the claim is true here, but it needed this calculation. The $W_2$ values alone do not imply it.
+:rubric
+**10 points.** (a) 3: limit of the product (1), closed form (1), value (1). (b) 2: the score is exact (1), the start is the cause, with a remedy that fits (1). (c) 2: both factors (1), everything else unchanged (1). (d) 3: formula with the crossing point (2), values or a correct reduction to $\Phi$ (1).
+:wrong
+"The error does not vanish for $N\to\infty$, so the scheme is not convergent." The scheme converges to the solution of *its* equation with *its* start. This solution has the wrong law. Convergence of a solver and correctness of the model are two statements.
+:memo
+- **Same laws, different paths.** Drift $1-\tfrac2v$ with noise, or $1-\tfrac1v$ without. Quadratic variation $2s$ or 0.
+- **Wrong start.** The factors for the wrong part of the variance are $e^{-2T}(v_0/v_T)^2$ and $v_0/v_T$.
+- **Frozen score.** $Y_{k+1}=e^hY_k+2(e^h-1)b_k+\sqrt{e^{2h}-1}\,\xi_k$.
+- **Three errors of a sampler.** Start, score, solver. Only the last one vanishes for $h\to0$.
+- **Direction.** The divergence is taken from the true path law to that of the algorithm, because the score error is measured under the true law.
+=== after:fr-diff-t2
+:note The theorem and its source
+[[fr-diff-compare]] puts this theorem next to the statement in version 3 of the paper, with the conditions of each, and checks the proof below step by step.

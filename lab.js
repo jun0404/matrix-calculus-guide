@@ -88,15 +88,15 @@
     else window.prompt('Copy this link', u);
   }
   function lines(box, series, o) {                            // a line chart. series: {y:[..], x:[..], c:color, d:dash, t:name}
-    var W = wide(box), Hh = o.h || 220, l = 46, r = 12, t = 12, b = 30, xs = [], ys = [];
+    var W = wide(box), Hh = o.h || 220, l = 46, r = 12, t = 12, b = o.xl ? 46 : 30, xs = [], ys = [];
     series.forEach(function (s) { s.y.forEach(function (v, i) { if (isFinite(v)) { ys.push(v); xs.push(s.x ? s.x[i] : i); } }); });
     if (o.yin) ys = ys.concat(o.yin);
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys); if (y1 - y0 < 1e-9) { y0 -= 1; y1 += 1; } if (x1 === x0) x1 = x0 + 1; var p = (y1 - y0) * 0.07; y0 -= p; y1 += p;
     var X = function (v) { return l + (W - l - r) * (v - x0) / (x1 - x0); }, Y = function (v) { return Hh - b - (Hh - t - b) * (v - y0) / (y1 - y0); };
     box.innerHTML = ''; var s = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': o.label }, box);
     ticks(y0, y1, 4).forEach(function (v) { el('line', { x1: l, x2: W - r, y1: Y(v), y2: Y(v), 'class': 'gr' }, s); el('text', { x: l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, s, String(+v.toPrecision(3)).replace('-', '\u2212')); });
-    ticks(x0, x1, 6).forEach(function (v) { el('text', { x: X(v), y: Hh - 10, 'text-anchor': 'middle' }, s, String(+v.toPrecision(3))); });
-    if (o.xl) el('text', { x: W - r, y: Hh - 10, 'text-anchor': 'end', 'class': 'ax' }, s, o.xl);
+    ticks(x0, x1, 6).forEach(function (v) { el('text', { x: X(v), y: Hh - b + 20, 'text-anchor': 'middle' }, s, String(+v.toPrecision(3))); });
+    if (o.xl) el('text', { x: W - r, y: Hh - 6, 'text-anchor': 'end', 'class': 'ax' }, s, o.xl);
     series.forEach(function (q) { var d = ''; q.y.forEach(function (v, i) { if (isFinite(v)) d += (d ? 'L' : 'M') + X(q.x ? q.x[i] : i).toFixed(1) + ' ' + Y(v).toFixed(1); }); el('path', { d: d, fill: 'none', stroke: q.c, 'stroke-width': q.w || 2, 'stroke-dasharray': q.d || 'none', 'stroke-linejoin': 'round' }, s); if (q.dots) q.y.forEach(function (v, i) { el('circle', { cx: X(q.x ? q.x[i] : i), cy: Y(v), r: 3, fill: q.c }, s); }); });
     return { X: X, Y: Y, svg: s };
   }
@@ -200,5 +200,117 @@
     R.fig.addEventListener('pointercancel', function () { drag = false; });
     var ts = st.tie.map(Number).join(''); R.pre.value = st.s.length === 4 && st.s.join() === S0.join() ? (ts === '0000' ? '0' : ts === '0100' ? '1' : ts === '0111' ? '2' : '3') : '3';
     all(); onWidth(R.fig, draw);
+  };
+
+  function refs(box) { var R = {}; box.querySelectorAll('[data-r]').forEach(function (e) { R[e.getAttribute('data-r')] = e; }); return R; }
+  function num(v, d, lo, hi) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; }
+  function list(a) { return a.map(function (x) { return +(+x).toPrecision(6); }).join('_'); }
+  function vec(w) { return '(' + fmt(w[0]) + ', ' + fmt(w[1]) + ')'; }
+  function six(x) { return isFinite(x) && x < 1e6 ? x.toFixed(6) : fmt(x); }
+  var CA = 'var(--fig-a)', CB = 'var(--fig-b)', CC = 'var(--fig-c)', CT = 'var(--text-muted)';
+
+  /* ---------- 2. attention and gradient descent ---------- */
+  root.LAB.reg.attn = function (box, host, H) {
+    var D0 = { X: [[1, 0], [1, 1]], y: [2, 1], q: [0, 1], eta: 1, K: 4, sch: 'c', k: 0, soft: false }, st;
+    var q0 = query('attn') || {};
+    function start(o) {
+      st = JSON.parse(JSON.stringify(D0)); if (!o) return;
+      if (o.d) { var v = o.d.split('_').map(Number); if (v.length >= 3 && v.length <= 15 && v.length % 3 === 0 && v.every(isFinite)) { st.X = []; st.y = []; for (var i = 0; i < v.length; i += 3) { st.X.push([v[i], v[i + 1]]); st.y.push(v[i + 2]); } } }
+      if (o.q) { var w = o.q.split('_').map(Number); if (w.length === 2 && w.every(isFinite)) st.q = w; }
+      st.eta = num(o.e, 1, -20, 20); st.K = Math.round(num(o.K, 4, 1, 60)); st.k = Math.min(st.K, Math.round(num(o.k, 0, 0, 60))); if ('cab'.indexOf(o.s) >= 0 && o.s) st.sch = o.s; st.soft = o.m === '1';
+    }
+    start(q0);
+    box.innerHTML = '<div class="labbig" aria-live="polite"><span data-r="big"></span></div>' +
+      '<div class="labbar"><button class="btn small" type="button" data-r="back">One layer back</button><button class="btn small primary" type="button" data-r="fwd">One layer forward</button><button class="btn small" type="button" data-r="end">Last layer</button><button class="btn small" type="button" data-r="reset">Reset</button></div>' +
+      '<div class="two"><div><h4>Attention: residuals and contributions</h4><div data-r="A"></div></div><div><h4>Gradient descent: the weight</h4><div data-r="G"></div></div></div>' +
+      '<label class="labcheck"><input type="checkbox" data-r="soft"> Compare with softmax weights (same keys, query and values)</label><div data-r="S"></div>' +
+      '<details open><summary>Change the prompt, the step or the number of layers</summary><div data-r="E"></div><div class="labbar"><label>Steps <select data-r="sch"><option value="c">the same step in every layer</option><option value="a">1/larger eigenvalue, then 1/smaller</option><option value="b">1/smaller eigenvalue, then 1/larger</option></select></label><label>Step size <input type="number" step="any" data-r="eta" inputmode="decimal"></label><label>Layers <input type="number" min="1" max="60" step="1" data-r="K" inputmode="numeric"></label></div></details>' +
+      '<div class="labfig" data-r="fig"></div><p class="labhint">Prediction for the query after each layer. The dashed line is the exact fit.</p>' +
+      '<details><summary>The two eigenmodes</summary><div data-r="M"></div></details><details><summary>All layers as a table</summary><div data-r="T"></div></details>' +
+      '<p class="labfoot"><button class="btn small" type="button" data-r="share">Copy a link to this setting</button></p>';
+    var R = refs(box), last = null;
+    function etas() { var G = M.gram(st.X), e = M.eig2(G[0], G[1], G[2]), a = []; if (st.sch !== 'c' && e[1] > 1e-9) { a = st.sch === 'a' ? [1 / e[0], 1 / e[1]] : [1 / e[1], 1 / e[0]]; return a; } for (var i = 0; i < st.K; i++) a.push(st.eta); return a; }
+    function editor() {
+      R.E.innerHTML = '<div class="tablewrap"><table class="num labedit"><tr><th scope="col">Token</th><th scope="col">x, first</th><th scope="col">x, second</th><th scope="col">y</th><th scope="col"></th></tr>' + st.X.map(function (x, i) { return '<tr><th scope="row">example ' + (i + 1) + '</th>' + [x[0], x[1], st.y[i]].map(function (v, j) { return '<td><input type="number" step="any" inputmode="decimal" data-c="' + i + ',' + j + '" value="' + v + '" aria-label="example ' + (i + 1) + ', ' + ['first coordinate', 'second coordinate', 'label'][j] + '"></td>'; }).join('') + '<td>' + (st.X.length > 1 ? '<button class="btn small" type="button" data-del="' + i + '" aria-label="Remove example ' + (i + 1) + '">Remove</button>' : '') + '</td></tr>'; }).join('') +
+        '<tr><th scope="row">query</th>' + [0, 1].map(function (j) { return '<td><input type="number" step="any" inputmode="decimal" data-c="q,' + j + '" value="' + st.q[j] + '" aria-label="query, coordinate ' + (j + 1) + '"></td>'; }).join('') + '<td></td><td></td></tr></table></div>' + (st.X.length < 5 ? '<p><button class="btn small" type="button" data-add="1">Add an example</button></p>' : '');
+    }
+    function draw() {
+      var es = etas(), run = M.gd(st.X, st.y, st.q, es), w = M.exactFit(st.X, st.y), ex = M.dot(w, st.q), n = st.X.length, G = M.gram(st.X), ev = M.eig2(G[0], G[1], G[2]); last = run;
+      if (st.k > es.length) st.k = es.length; var k = st.k, s = k ? run[k - 1] : null, two = st.sch !== 'c' && es.length === 2;
+      R.big.innerHTML = 'After <strong>' + k + '</strong> of ' + es.length + ' layers the prediction for the query is <strong>' + fmt(s ? s.pred2 : 0) + '</strong>. The exact fit gives <strong>' + fmt(ex) + '</strong>.' + (st.sch !== 'c' && !two ? ' The matrix has rank one, so there is only one reciprocal step. The step size below is used.' : '');
+      R.back.disabled = k === 0; R.fwd.disabled = k >= es.length; R.end.disabled = k >= es.length;
+      if (!s) {
+        R.A.innerHTML = '<p>Start: every example carries its label as the residual, and the query carries the prediction 0.</p>' + table(['i', 'residual', '\u27e8x<sub>i</sub>, x\u27e9'], st.y.map(function (y, i) { return [i + 1, fmt(y), fmt(M.dot(st.X[i], st.q))]; }));
+        R.G.innerHTML = '<p>Start: w = (0, 0). Residuals y \u2212 Xw are the labels.</p>'; R.S.innerHTML = '';
+      } else {
+        R.A.innerHTML = '<p>Layer ' + k + ', step ' + fmt(s.eta) + '. Both sides use the residuals before the update.</p>' + table(['i', 'residual before', '\u27e8x<sub>i</sub>, x\u27e9', 'contribution'], s.r.map(function (r, i) { return [i + 1, fmt(r), fmt(s.ip[i]), fmt(s.con[i])]; }).concat([['sum', '', '', '<strong>' + fmt(s.con.reduce(function (a, b) { return a + b; }, 0)) + '</strong>']])) + '<p>Prediction: ' + fmt(s.pred) + (s.pred2 < s.pred ? ' \u2212 ' : ' + ') + fmt(Math.abs(s.pred2 - s.pred)) + ' = <strong>' + fmt(s.pred2) + '</strong></p>';
+        R.G.innerHTML = '<p>Step ' + k + '. The update is the step times the mean of residual times input.</p>' + table(['Quantity', 'Value'], [['w before', vec(s.w)], ['residuals y \u2212 Xw', s.rg.map(function (r) { return fmt(r); }).join(', ')], ['update of w', vec(s.dw)], ['w after', '<strong>' + vec(s.w2) + '</strong>']]) + '<p>Prediction \u27e8w, x\u27e9 = <strong>' + fmt(s.predw2) + '</strong>. ' + (Math.abs(s.predw2 - s.pred2) < 1e-7 * (1 + Math.abs(s.pred2)) ? 'Equal to the attention side, up to rounding.' : 'The two sides differ by rounding: ' + fmt(s.predw2 - s.pred2) + '.') + '</p>';
+        R.S.innerHTML = !st.soft ? '' : table(['i', 'weight, linear: \u27e8x<sub>i</sub>, x\u27e9/n', 'weight, softmax', 'contribution with softmax'], s.r.map(function (r, i) { return [i + 1, fmt(s.ip[i] / n), fmt(s.sm[i]), fmt(s.consm[i])]; }).concat([['sum', fmt(s.ip.reduce(function (a, b) { return a + b; }, 0) / n), '1.0000', '<strong>' + fmt(s.softmax) + '</strong>']])) + '<p>In this layer the linear sum is ' + fmt(s.pred2 - s.pred) + ' and the softmax sum is ' + fmt(s.softmax) + '. Softmax weights are positive and add up to 1. The linear weights have no such restriction. So the equality that fails is the one between the weights, not the bookkeeping of residuals.</p>';
+      }
+      var P = [0].concat(run.map(function (x) { return x.pred2; })), cut = P.map(function (v) { return Math.abs(v) < 1e4 ? v : NaN; }), pl = lines(R.fig, [{ y: cut, c: CA, w: 2.4 }, { y: P.map(function () { return ex; }), c: CB, d: '6 5' }], { h: 210, label: 'Prediction after each layer and exact fit', xl: 'layer', yin: [0, ex] });
+      if (isFinite(cut[k])) el('circle', { cx: pl.X(k), cy: pl.Y(cut[k]), r: 6, fill: CA }, pl.svg);
+      R.M.innerHTML = table(['eigenvalue \u03bb of X\u1d40X/n', 'factor of one step 1 \u2212 \u03b7\u03bb', 'what happens', 'factor after ' + k + ' layers'], ev.map(function (l) { var f = es.map(function (e) { return 1 - e * l; }), g = f[0], pr = f.slice(0, k).reduce(function (a, b) { return a * b; }, 1); return [fmt(l, 6), two ? f.map(function (x) { return fmt(x); }).join(', then ') : fmt(g), two ? 'removed by its own step' : Math.abs(l) < 1e-12 ? 'never changes: no information in the data' : Math.abs(g) < 1e-9 ? 'gone after one step' : Math.abs(Math.abs(g) - 1) < 1e-9 ? 'on the boundary: the error keeps its size' + (g < 0 ? ' and changes its sign' : '') : Math.abs(g) > 1 ? 'grows' + (g < 0 ? ' and changes its sign' : '') : g < 0 ? 'shrinks and changes its sign' : 'shrinks', fmt(pr)]; })) + '<p>' + (ev[0] > 0 ? 'A constant step is stable for 0 &lt; \u03b7 &lt; 2/\u03bb<sub>max</sub> = ' + fmt(2 / ev[0]) + '.' : 'All inputs are zero. Nothing can be learned.') + '</p>';
+      R.T.innerHTML = table(['layer', 'step', 'w', 'residuals', 'prediction'], [[0, '', '(0, 0)', st.y.map(function (y) { return fmt(y); }).join(', '), fmt(0)]].concat(run.map(function (x, i) { return [i + 1, fmt(x.eta), vec(x.w2), x.r2.map(function (r) { return fmt(r); }).join(', '), fmt(x.pred2)]; })).map(function (r, i) { r.cls = i === k ? 'cur' : ''; return r; }));
+      R.eta.value = st.eta; R.K.value = st.K; R.sch.value = st.sch; R.soft.checked = st.soft; R.eta.disabled = R.K.disabled = two;
+    }
+    R.fwd.addEventListener('click', function () { st.k++; draw(); }); R.back.addEventListener('click', function () { st.k--; draw(); }); R.end.addEventListener('click', function () { st.k = etas().length; draw(); });
+    R.reset.addEventListener('click', function () { start(null); editor(); draw(); });
+    R.soft.addEventListener('change', function () { st.soft = R.soft.checked; if (st.soft && !st.k) st.k = 1; draw(); });
+    R.sch.addEventListener('change', function () { st.sch = R.sch.value; if (st.sch !== 'c') st.k = Math.min(st.k, 2); draw(); });
+    R.eta.addEventListener('change', function () { st.eta = num(R.eta.value, 1, -20, 20); draw(); }); R.K.addEventListener('change', function () { st.K = Math.round(num(R.K.value, 4, 1, 60)); draw(); });
+    R.E.addEventListener('change', function (e) { var c = e.target.getAttribute('data-c'); if (!c) return; c = c.split(','); var j = +c[1], old = c[0] === 'q' ? st.q[j] : j < 2 ? st.X[+c[0]][j] : st.y[+c[0]], v = num(e.target.value, old, -50, 50); e.target.value = v; if (c[0] === 'q') st.q[j] = v; else if (j < 2) st.X[+c[0]][j] = v; else st.y[+c[0]] = v; draw(); });
+    R.E.addEventListener('click', function (e) { var d = e.target.closest('[data-del]'); if (d) { var i = +d.getAttribute('data-del'); st.X.splice(i, 1); st.y.splice(i, 1); editor(); draw(); var f = R.E.querySelector('input'); if (f) f.focus(); } else if (e.target.closest('[data-add]')) { st.X.push([0, 1]); st.y.push(0); editor(); draw(); var g = R.E.querySelector('[data-c="' + (st.X.length - 1) + ',0"]'); if (g) g.focus(); } });
+    R.share.addEventListener('click', function () { var d = []; st.X.forEach(function (x, i) { d.push(x[0], x[1], st.y[i]); }); share('attn', host, { d: list(d), q: list(st.q), e: st.eta, K: st.K, k: st.k, s: st.sch, m: st.soft ? 1 : 0 }, H); });
+    editor(); draw(); onWidth(R.fig, draw);
+  };
+
+  /* ---------- 3. two samplers ---------- */
+  root.LAB.reg.samp = function (box, host, H) {
+    var D0 = { v0: 4, T: 1, N: 20, c: 1, init: 'exact', solver: 'exact', kind: 'sde', seed: 1, view: 'paths' }, st, stop = null, o = query('samp') || {};
+    st = JSON.parse(JSON.stringify(D0));
+    ['v0', 'T', 'N', 'c', 'seed'].forEach(function (k) { if (o[k] !== undefined) st[k] = num(o[k], D0[k], k === 'v0' ? 0.05 : k === 'T' ? 0.05 : k === 'N' ? 1 : 0, k === 'N' ? 200 : k === 'T' ? 8 : k === 'v0' ? 25 : k === 'c' ? 3 : 1e6); }); st.N = Math.round(st.N);
+    if (o.init === 'normal') st.init = 'normal'; if (/^(euler|frozen)$/.test(o.solver)) st.solver = o.solver; if (o.view === 'var' || o.view === 'end') st.view = o.view;
+    var SN = { exact: 'exact solution', euler: 'Euler', frozen: 'frozen score' };
+    box.innerHTML = '<div class="labbar"><label>Start <select data-r="init"><option value="exact">the exact law at time T</option><option value="normal">standard normal</option></select></label><label>Solver <select data-r="solver"><option value="exact">exact solution</option><option value="euler">Euler</option><option value="frozen">frozen score</option></select></label><label>Steps <input type="number" min="1" max="200" step="1" data-r="N" inputmode="numeric"></label></div>' +
+      '<div class="labbar"><label>Data variance <input type="number" step="any" data-r="v0" inputmode="decimal"></label><label>Horizon T <input type="number" step="any" data-r="T" inputmode="decimal"></label><label>Score multiplied by <input type="number" step="any" data-r="c" inputmode="decimal"></label><button class="btn small" type="button" data-r="seed">New noise</button><button class="btn small" type="button" data-r="reset">Reset</button></div>' +
+      '<p class="labhint" data-r="diff"></p><div class="labtabs" role="group" aria-label="What to show"><button class="btn small" type="button" data-v="paths">Single paths</button><button class="btn small" type="button" data-v="var">Laws at each time</button><button class="btn small" type="button" data-v="end">Error at the end</button></div>' +
+      '<div data-r="out"></div><div class="labfig" data-r="fig"></div><div data-r="leg"></div><div data-r="tab"></div><p class="labfoot"><button class="btn small" type="button" data-r="share">Copy a link to this setting</button></p>';
+    var R = refs(box);
+    function opt(kind) { return { kind: kind, solver: st.solver, v0: st.v0, T: st.T, N: st.N, c: st.c, init: st.init }; }
+    function sim(steps, kind, z, s0) { var y = z() * s0, out = [y], k; for (k = 0; k < steps.length; k++) { y = steps[k][0] * y + (steps[k][1] ? steps[k][1] * z() : 0); out.push(y); } return out; }
+    function draw() {
+      if (stop) { stop(); stop = null; }
+      ['v0', 'T', 'N', 'c', 'init', 'solver'].forEach(function (k) { R[k].value = st[k]; }); box.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === st.view)); });
+      var ch = []; if (st.init !== 'exact') ch.push('the start'); if (st.solver !== 'exact') ch.push('the solver'); if (st.c !== 1) ch.push('the score');
+      R.diff.textContent = ch.length === 0 ? 'Everything is exact now. Both samplers must return the data law.' : ch.length === 1 ? 'Changed against the exact samplers: ' + ch[0] + '. All error at the end comes from this change.' : 'Changed against the exact samplers: ' + ch.join(', ') + '. Several changes act together, so the error at the end cannot be assigned to one of them.';
+      var S = M.variances(opt('sde')), O = M.variances(opt('ode')), h = S.h, t = S.v.map(function (_, k) { return k * h; }), vt = t.map(function (s) { return M.vt(st.v0, st.T - s); }), s0 = Math.sqrt(S.v[0]);
+      R.leg.innerHTML = legend([[CA, '', 'random sampler'], [CB, '7 4', 'deterministic sampler']].concat(st.view === 'var' ? [[CT, '2 4', 'exact law']] : []));
+      if (st.view === 'paths') {
+        var z = M.normal(M.rng(st.seed)), ser = [], qa = 0, q0 = 0, F = Math.max(1, Math.ceil(200 / st.N));
+        for (var p = 0; p < 4; p++) { var y0 = z(), a = [y0 * s0], b = [y0 * s0]; for (var k = 0; k < st.N; k++) { a.push(S.steps[k][0] * a[k] + S.steps[k][1] * z()); b.push(O.steps[k][0] * b[k]); } ser.push({ x: t, y: a, c: CA, w: 1.4 }); ser.push({ x: t, y: b, c: CB, w: 2, d: '7 4' }); if (p === 0) { for (k = 0; k < st.N; k++) { qa += Math.pow(a[k + 1] - a[k], 2); q0 += Math.pow(b[k + 1] - b[k], 2); } } }
+        lines(R.fig, ser, { h: 260, label: 'Four starting points, each with one random and one deterministic path', xl: 'reversed time s' });
+        R.out.innerHTML = '<p>Four starting points. From each one starts one random and one deterministic path. For the first pair the sum of squared increments over the ' + st.N + ' steps is <strong>' + fmt(qa) + '</strong> for the random path and <strong>' + fmt(q0) + '</strong> for the deterministic one. For many steps they approach 2T = ' + fmt(2 * st.T) + ' and 0. The paths are different objects even where the laws at each time agree.</p>'; R.tab.innerHTML = '';
+      } else if (st.view === 'var') {
+        lines(R.fig, [{ x: t, y: vt, c: CT, d: '2 4', w: 3 }, { x: t, y: S.v, c: CA, w: 2 }, { x: t, y: O.v, c: CB, d: '7 4', w: 2 }], { h: 240, label: 'Variance at each time', xl: 'reversed time s', yin: [0] });
+        R.out.innerHTML = '<p>All laws are centered Gaussians, so the variance describes them completely. The curves are exact calculations. The table adds a simulation with 4000 paths and its uncertainty.</p>'; mc(S, O, t, vt);
+      } else {
+        R.fig.innerHTML = ''; R.leg.innerHTML = ''; var row = function (n, V) { var v = V.v[st.N]; return [n, fmt(v), six(M.w2(v, st.v0))]; };
+        var ref = function (kind, init, solver, c) { var v = M.variances({ kind: kind, solver: solver, v0: st.v0, T: st.T, N: st.N, c: c, init: init }).v[st.N]; return six(M.w2(v, st.v0)); };
+        R.out.innerHTML = '<p>Distance W<sub>2</sub> between the law at the end and the data law N(0, ' + fmt(st.v0, 2) + '). This is a Wasserstein distance, not a total variation distance.</p>' + table(['Your setting', 'variance at the end', 'W<sub>2</sub> error'], [row('random sampler', S), row('deterministic sampler', O)]);
+        R.tab.innerHTML = table(['Only this is changed', 'random', 'deterministic'], [['nothing', ref('sde', 'exact', 'exact', 1), ref('ode', 'exact', 'exact', 1)], ['start from N(0,1)', ref('sde', 'normal', 'exact', 1), ref('ode', 'normal', 'exact', 1)], ['Euler with ' + st.N + ' steps', ref('sde', 'exact', 'euler', 1), ref('ode', 'exact', 'euler', 1)], ['frozen score with ' + st.N + ' steps', ref('sde', 'exact', 'frozen', 1), ref('ode', 'exact', 'frozen', 1)], ['score times ' + (st.c === 1 ? '1.1' : fmt(st.c, 2)), ref('sde', 'exact', 'exact', st.c === 1 ? 1.1 : st.c), ref('ode', 'exact', 'exact', st.c === 1 ? 1.1 : st.c)]], 'W<sub>2</sub> error of single changes');
+      }
+    }
+    function mc(S, O, t, vt) {
+      var z = M.normal(M.rng(st.seed + 1000)), n = 4000, N = st.N, pick = [0, 0.25, 0.5, 0.75, 1].map(function (f) { return Math.round(f * N); }).filter(function (k, i, a) { return a.indexOf(k) === i; }), A = pick.map(function () { return 0; }), done = 0, dead = false; stop = function () { dead = true; };
+      function show() { R.tab.innerHTML = table(['time s', 'exact law', 'random, calculated', 'random, simulated', 'deterministic, calculated'], pick.map(function (k, i) { var v = A[i] / Math.max(1, done); return [fmt(t[k], 3), fmt(vt[k]), fmt(S.v[k]), done ? fmt(v, 3) + ' \u00b1 ' + fmt(2 * v * Math.sqrt(2 / done), 3) : '', fmt(O.v[k])]; }), 'Variance at five times, ' + done + ' simulated paths, seed ' + (st.seed + 1000) + ', two standard errors'); }
+      show(); (function go() { if (dead || !host.isConnected) return; for (var j = 0; j < 250 && done < n; j++) { var y = sim(S.steps, 'sde', z, Math.sqrt(S.v[0])); pick.forEach(function (k, i) { A[i] += y[k] * y[k]; }); done++; } if (done < n) setTimeout(go, 0); else show(); })();
+    }
+    var LIM = { v0: [0.05, 25], T: [0.05, 8], N: [1, 200], c: [0, 3] };
+    Object.keys(LIM).forEach(function (k) { R[k].addEventListener('change', function () { st[k] = num(R[k].value, st[k], LIM[k][0], LIM[k][1]); if (k === 'N') st.N = Math.round(st.N); draw(); }); });
+    ['init', 'solver'].forEach(function (k) { R[k].addEventListener('change', function () { st[k] = R[k].value; draw(); }); });
+    box.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { st.view = b.getAttribute('data-v'); draw(); }); });
+    R.seed.addEventListener('click', function () { st.seed++; draw(); }); R.reset.addEventListener('click', function () { st = JSON.parse(JSON.stringify(D0)); draw(); });
+    R.share.addEventListener('click', function () { share('samp', host, { v0: st.v0, T: st.T, N: st.N, c: st.c, init: st.init, solver: st.solver, seed: st.seed, view: st.view }, H); });
+    draw(); onWidth(R.fig, draw);
   };
 })(typeof window === 'undefined' ? globalThis : window);

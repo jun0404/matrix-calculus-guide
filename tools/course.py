@@ -177,18 +177,14 @@ def main():
             proof_ids[i] = f.ch
         old_objs[f.ch] = obj
     # new sections for existing modules
-    added, behind = {}, {}
+    added, behind, later = {}, {}, []
     for f in extras:
         obj = old_objs.get(f.ch) or json.loads(inventory.git_show(BASE, 'ch/%s.json' % f.ch))
         for sid, title, html in f.blocks(LAB):
             if sid is None:
                 continue
             if sid.startswith('after:'):
-                hit = next((b for b in obj['blocks'] if re.search(r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:]), to_text(b['c']))), None)
-                if hit is None:
-                    errors.append('%s: no box %s' % (f.path, sid[6:])); continue
-                t = to_text(hit['c']); at = fnd.box_end(t, re.search(r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:]), t).start())
-                hit['c'] = to_tokens(t[:at] + '\n' + html.rstrip() + t[at:]); behind.setdefault(f.ch, []).append((sid, title, html, None)); continue
+                later.append((f, sid, title, html)); continue
             if f.meta.get('before') not in (None, 'end') and not any(b.get('i') == f.meta['before'] for b in obj['blocks']):
                 errors.append('%s: no section %s to stand before' % (f.path, f.meta['before']))
             ix = [k for k, b in enumerate(obj['blocks']) if 'i' in b and b['i'] == f.meta.get('before')] or [k for k, b in enumerate(obj['blocks']) if (b.get('i') or '').endswith('-practice') and f.meta.get('before') != 'end'] or [len(obj['blocks'])]
@@ -196,6 +192,13 @@ def main():
             nxt = obj['blocks'][ix[0] + 1].get('i') if ix[0] + 1 < len(obj['blocks']) else None
             added.setdefault(f.ch, []).append((sid, title, html, nxt))
         old_objs[f.ch] = obj
+    for f, sid, title, html in later:                 # boxes behind an existing box, when all sections are in place
+        obj = old_objs[f.ch]; pat = r'<div class="box [^>]*\bid="%s"' % re.escape(sid[6:])
+        hit = next((b for b in obj['blocks'] if re.search(pat, to_text(b['c']))), None)
+        if hit is None:
+            errors.append('%s: no box %s' % (f.path, sid[6:])); continue
+        t = to_text(hit['c']); at = fnd.box_end(t, re.search(pat, t).start())
+        hit['c'] = to_tokens(t[:at] + '\n' + html.rstrip() + t[at:]); behind.setdefault(f.ch, []).append((sid, title, html, None))
     # one closed list per section for the lines that moved items leave behind
     folded = {}
     for cid in moved_by_old:

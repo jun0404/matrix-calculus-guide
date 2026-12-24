@@ -7343,33 +7343,68 @@
 ]
 },
 "fr-diff": {
-"minutes": 139,
-"core": 119,
+"minutes": 265,
+"core": 210,
 "sessions": [
 {
-"min": 75,
-"core": 55,
+"min": 65,
+"core": 65,
 "act": [
-45,
+55,
 0,
-20
+0
 ],
-"hard": [
-"<a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>"
-],
-"do": [
-"fr-diff-set1"
-],
+"hard": [],
+"do": [],
 "read": [
 "fr-diff-o",
 "fr-diff-setup",
 "fr-diff-sampling-given-an-accurate-s",
+"fr-diff-solver"
+],
+"text": "Read <a class=\"ref\" href=\"#fr-diff-o\">Build it from definitions: a Gaussian case where every error can be computed</a>, <a class=\"ref\" href=\"#fr-diff-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-diff-sampling-given-an-accurate-s\">Sampling given an accurate score</a> and <a class=\"ref\" href=\"#fr-diff-solver\">Which error survives a better solver?</a> up to <a class=\"ref\" href=\"#fr-diff-frozen\">Proposition 77.A.4</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+18,
+0,
+34
+],
+"hard": [],
+"do": [
+"fr-diff-p-score",
+"fr-diff-p-long"
+],
+"read": [
+"fr-diff-solver"
+],
+"text": "Recall <a class=\"ref\" href=\"#fr-diff-two\">Theorem 77.A.1</a> (Two samplers, one family of laws) from memory. Read <a class=\"ref\" href=\"#fr-diff-solver\">Which error survives a better solver?</a> from <a class=\"ref\" href=\"#fr-diff-test\">Example 77.A.5</a> on. Solve Problems <a class=\"ref\" href=\"#fr-diff-p-score\">77.6</a> and <a class=\"ref\" href=\"#fr-diff-p-long\">77.7</a>."
+},
+{
+"min": 74,
+"core": 19,
+"act": [
+9,
+0,
+55
+],
+"hard": [
+"<a class=\"ref\" href=\"#fr-diff-p-assess\">Problem 77.8</a>",
+"<a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>"
+],
+"do": [
+"fr-diff-p-assess",
+"fr-diff-set1"
+],
+"read": [
 "fr-diff-learning-the-score-statistic",
 "fr-diff-why-trained-models-do-not-co",
 "fr-diff-what-changed-in-2025-and-202",
 "fr-diff-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-diff-o\">Build it from definitions: a Gaussian case where every error can be computed</a>, <a class=\"ref\" href=\"#fr-diff-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-diff-sampling-given-an-accurate-s\">Sampling given an accurate score</a>, <a class=\"ref\" href=\"#fr-diff-learning-the-score-statistic\">Learning the score: statistical rates</a>, <a class=\"ref\" href=\"#fr-diff-why-trained-models-do-not-co\">Why trained models do not copy the training set</a>, <a class=\"ref\" href=\"#fr-diff-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-diff-problems\">Problems with solutions</a>. Solve <a class=\"ref\" href=\"#fr-diff-set1\">Problem 77.1</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-diff-t2\">Theorem 77.2</a> (Chen, Chewi, Li, Li, Salim and Zhang 2022) from memory. Read <a class=\"ref\" href=\"#fr-diff-learning-the-score-statistic\">Learning the score: statistical rates</a>, <a class=\"ref\" href=\"#fr-diff-why-trained-models-do-not-co\">Why trained models do not copy the training set</a>, <a class=\"ref\" href=\"#fr-diff-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-diff-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-diff-p-assess\">77.8</a> and <a class=\"ref\" href=\"#fr-diff-set1\">77.1</a>."
 },
 {
 "min": 64,
@@ -7529,30 +7564,67 @@
 ]
 },
 "fr-icl": {
-"minutes": 127,
-"core": 109,
+"minutes": 255,
+"core": 207,
 "sessions": [
 {
-"min": 68,
-"core": 68,
+"min": 63,
+"core": 63,
 "act": [
-30,
+53,
 0,
-28
+0
 ],
 "hard": [],
-"do": [
-"fr-icl-set1",
-"fr-icl-set2"
-],
+"do": [],
 "read": [
 "fr-icl-o",
 "fr-icl-setup",
 "fr-icl-main-results",
+"fr-icl-opt"
+],
+"text": "Read <a class=\"ref\" href=\"#fr-icl-o\">Build it from definitions: attention as one step of gradient descent</a>, <a class=\"ref\" href=\"#fr-icl-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-icl-main-results\">Main results</a> and <a class=\"ref\" href=\"#fr-icl-opt\">Can a layer implement an optimizer? An experiment and its limits</a> up to <a class=\"ref\" href=\"#fr-icl-heads\">Proposition 79.A.5</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+4,
+0,
+48
+],
+"hard": [],
+"do": [
+"fr-icl-p-stable",
+"fr-icl-p-token",
+"fr-icl-p-pre"
+],
+"read": [
+"fr-icl-opt"
+],
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-poly\">Theorem 79.A.1</a> (The error is a polynomial in ⟦G⟧) from memory. Read the rest of <a class=\"ref\" href=\"#fr-icl-opt\">Can a layer implement an optimizer? An experiment and its limits</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-p-stable\">79.7</a>, <a class=\"ref\" href=\"#fr-icl-p-token\">79.8</a> and <a class=\"ref\" href=\"#fr-icl-p-pre\">79.9</a>."
+},
+{
+"min": 71,
+"core": 41,
+"act": [
+3,
+0,
+58
+],
+"hard": [
+"<a class=\"ref\" href=\"#fr-icl-p-assess\">Problem 79.10</a>"
+],
+"do": [
+"fr-icl-p-assess",
+"fr-icl-set1",
+"fr-icl-set2"
+],
+"read": [
 "fr-icl-what-changed-in-2025-and-202",
 "fr-icl-problems"
 ],
-"text": "Read <a class=\"ref\" href=\"#fr-icl-o\">Build it from definitions: attention as one step of gradient descent</a>, <a class=\"ref\" href=\"#fr-icl-setup\">Setup</a>, <a class=\"ref\" href=\"#fr-icl-main-results\">Main results</a>, <a class=\"ref\" href=\"#fr-icl-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-icl-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-set1\">79.1</a> and <a class=\"ref\" href=\"#fr-icl-set2\">79.2</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-t3\">Theorem 79.3</a> (Trained linear attention, Zhang, Frei and Bartlett 2023) from memory. Read <a class=\"ref\" href=\"#fr-icl-what-changed-in-2025-and-202\">What changed in 2025 and 2026</a> and <a class=\"ref\" href=\"#fr-icl-problems\">Problems with solutions</a>. Solve Problems <a class=\"ref\" href=\"#fr-icl-p-assess\">79.10</a>, <a class=\"ref\" href=\"#fr-icl-set1\">79.1</a> and <a class=\"ref\" href=\"#fr-icl-set2\">79.2</a>."
 },
 {
 "min": 59,
@@ -7572,7 +7644,7 @@
 "fr-icl-set6"
 ],
 "read": [],
-"text": "Recall <a class=\"ref\" href=\"#fr-icl-t3\">Theorem 79.3</a> (Trained linear attention, Zhang, Frei and Bartlett 2023) from memory. Solve Problems <a class=\"ref\" href=\"#fr-icl-set3\">79.3</a>, <a class=\"ref\" href=\"#fr-icl-set4\">79.4</a>, <a class=\"ref\" href=\"#fr-icl-set5\">79.5</a> and <a class=\"ref\" href=\"#fr-icl-set6\">79.6</a>."
+"text": "Recall <a class=\"ref\" href=\"#fr-icl-heads\">Proposition 79.A.5</a> (Two softmax heads approximate centered linear attention) from memory. Solve Problems <a class=\"ref\" href=\"#fr-icl-set3\">79.3</a>, <a class=\"ref\" href=\"#fr-icl-set4\">79.4</a>, <a class=\"ref\" href=\"#fr-icl-set5\">79.5</a> and <a class=\"ref\" href=\"#fr-icl-set6\">79.6</a>."
 }
 ]
 },
