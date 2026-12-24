@@ -248,7 +248,7 @@ def check(cid, ref):
         # 7. links
         for m in re.finditer(r'href="#([^"]+)"', MATH.sub('', tn)):
             t = m.group(1)
-            if t not in others and t not in seen and t not in re.findall(r'\bid="([^"]+)"', ''.join(chapter_text(new))):
+            if t not in PAGE and t not in others and t not in seen and t not in re.findall(r'\bid="([^"]+)"', ''.join(chapter_text(new))):
                 errors.append('%s: link to "#%s" has no target' % (where, t))
         # 9. house style
         p = prose(tn)
@@ -258,6 +258,9 @@ def check(cid, ref):
                 errors.append('%s: %s in prose near %r' % (where, name, re.sub(r'\s+', ' ', p[max(0, k - 60):k + 20])))
     notes.append('%s: %d -> %d words of prose (%+d%%)' % (cid, w_old, w_new, round(100.0 * (w_new - w_old) / max(1, w_old))))
     return errors, notes
+
+
+PAGE = set(re.findall(r'<(?:span|section|div|h\d)[^>]*\bid=\\?"(part-[^"\\]+)', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))      # anchors of the start page
 
 
 def main(argv):

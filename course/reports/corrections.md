@@ -20,6 +20,9 @@ is fixed in place by a `replace` edit, which must apply exactly once.
 | Boxes "Stated without proof" in old Modules 6, 28, 30, 37, 43, 44, 52 | Not mistakes. The statements now have complete proofs. | The box is called "Source". The proof follows it. | The modules named |
 | Introduction, table of routes | "A minimal core, about two weeks". | 115 sessions, 31 weeks at 5 hours or 16 weeks at 10 hours, computed from the study plans. | Start here, Appendix G |
 | Introduction, "What you need before starting" | A first university course in linear algebra, multivariable calculus and probability is assumed. | School algebra and calculus of one variable are enough for a start at Module B1. The three subjects are needed only for a start with a later part. | Start here |
+| Problem 77.4, `fr-diff-set4` | The reference to Girsanov's theorem printed the name of a section. | It links to Theorem 67.12. The build now refuses a reference without a number. | Module 77 |
+| Problem 78.4, `fr-sample-set4` | The reference to Tweedie's formula printed the name of a section. | It links to the theorem in Module 29. | Module 78 |
+| Theorem 77.2, `fr-diff-t2` | Not a mistake, an unclear attribution. The proof below the theorem gives a bound that is not in version 3 of the paper. | Proposition 77.A.6 puts both versions next to each other with their conditions and checks the proof step by step. | Module 77 |
 
 The mistakes found and corrected in the pilot (Start here and Module 4, already on `main`) and in Modules M4, S4 and
 R1 are recorded in their own change records, listed in `course/NEXT.md`.

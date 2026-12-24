@@ -4,6 +4,17 @@ Branch `course-revision`, built on the course as it was at `c41a604`. Published 
 28 (`ae00456`) and 29 (`2c51ef6`). Update this file at the end of
 every batch.
 
+## Graduate curriculum and reader (branch `graduate-route`, not published)
+
+The brief is `docs/graduate-brief.md`, the report with inventory, map of old addresses, sources, tests and open points is
+`docs/graduate-report.md`. New: Modules G0 to G15 (`course/core/g-*.txt`), sections 77.A and 79.A, the tasks `course/extra/*-now.txt`,
+`course/semesters.json` (the two semester plans), `course/grad.json` (the routes), `lab.js` (three experiments), `tools/ui/` (the reader),
+`tools/graduate.py`, `tools/graduate_test.py`, `tools/numcheck/g1.py`, `grad.py`, `labs.py`, `seminar.py`, `capstone.py`.
+
+**Next unit, if the work goes on:** read the main theorem of Bartlett, Long, Lugosi and Tsigler (arXiv:1906.11300v3) in full and complete the
+paper view in Seminar 3 (`course/core/g-sem.txt`). Then add proof views (`%why`, `%gap`) to Theorems 30.4, 53.1 and 67.12.
+Outstanding checks: a second reader, Safari, a screen reader, a real phone.
+
 ## Batch of 2026-12-24, third part: times, questions, research problems, stochastic modules, calendars (published)
 
 What the owner asked for: "continue until finish". The four course-wide gaps against the brief are closed.
