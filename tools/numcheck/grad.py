@@ -101,4 +101,18 @@ S1 = np.array([[2., .5], [.5, 1]]); S2 = np.array([[1., -.3], [-.3, 3]]); q = sl
 XX = rng.multivariate_normal([0, 0], S1, 400000); ok('G12 cost', np.mean(np.sum((XX - XX @ A) ** 2, 1)), np.trace(S1 + S2 - 2 * M), .03)
 B = q(np.array([[5., 4], [4, 5]])); ok('G12 problem', [B[0, 0], B[0, 1], 2 + 10 - 2 * np.trace(B)], [2, 1, 4], 1e-9); ok('G12 score that is fooled', 2 - 2 * sqrt(2 / pi), .4042, 1e-4)
 v = 1 - exp(-2); ok('G12 drill', [2 / (2 * (math.e ** 2 - 1)), v - 1 - log(v)], [.1565, .0101], 1e-4); ok('G12 start time', [.5 * log(1 + 4 * 3072 / 4e-4), 2 * sqrt(60) / (2 * sqrt(exp(10) - 1)), sqrt(1e-6 * 60 + .12)], [8.62, .0522, .3465], 5e-3)
+# ---- cumulative sets and examinations
+ok('B1', sum(max(max(S[j] - S[i] for i in range(4) for j in range(i, 4)) for _ in [0]) for S in ([0, a, a + b_, a + b_ + c_] for a in (1, -1) for b_ in (1, -1) for c_ in (1, -1))), 11)
+E = lambda f: quad(lambda x: f(x) * np.exp(-x), 0, 80, 800001); ok('C1', [E(lambda x: x * x - 4 * x + 2), E(lambda x: (x * x - 4 * x + 2) ** 2)], [0, 4], 1e-4)
+l = log(math.e * 1e4 / 20); ok('D1', [l, sqrt(2 * l / 500), .002 * 20 * (4 * l + 2 + 1 / math.e), .002 * 20 * l / 128], [7.215, .1699, 1.249, .002255], 1e-3)
+X = np.array([[1., 0, 1], [0, 1, 1]]); y = np.array([1., 2]); P = np.diag([1, 1, 4.]); ok('E1', np.concatenate([X.T @ np.linalg.solve(X @ X.T, y), P @ X.T @ np.linalg.solve(X @ P @ X.T, y)]), [0, 1, 1, -1 / 3, 2 / 3, 4 / 3])
+be, et, la = .9, .05, 1.; w1 = np.zeros(20000); w0 = np.zeros(20000)
+for _ in range(3000): w1, w0 = (1 + be - et * la) * w1 - be * w0 - et * rng.normal(size=w1.size), w1
+ok('E5', w1.var(), (1 + be) * et / ((1 - be) * la * (2 * (1 + be) - et * la)), .012)
+v = 1 + 3 * exp(-2); ok('G1', [.5 * (v - 1 - log(v)), sqrt(v) - 1, 1 / (2 * (math.e ** 2 - 1)), .5 * (3 - log(4)) * exp(-2)], [.0326, .1857, .0783, .1092], 1e-4)
+v0, c, T = 4., 1.5, 2.; vT = 1 + 3 * exp(-2 * T); z = vT; N = 200000; h = T / N
+for i in range(N): z *= exp(2 * h * (1 - c / (1 + 3 * exp(-2 * (T - (i + .5) * h)))))
+ok('G5', z, vT * exp(-2 * (c - 1) * T) * (v0 / vT) ** c, 1e-6)
+u = np.linspace(1e-6, .2, 50); H2 = [quad(lambda x: (np.sqrt(np.where((x > 0) & (x < 1), 2 * np.clip(x, 0, 1), 0)) - np.sqrt(np.where((x > e) & (x < 1 + e), 2 * np.clip(x - e, 0, 1), 0))) ** 2, -.1, 1.4, 300001) for e in u]; le('Exam I.3 distance from below', 2 * u - 1e-4, H2); le('Exam I.3 distance from above', H2, 4 * u + 1e-4)
+ok('Exam II.4', [sqrt(2 - 2 * sqrt(2 / pi)) / (2 * sqrt(exp(8) - 1)), sqrt(.0201)], [.0058, .1418], 1e-4)
 print('ALL OK' if not bad else '%d FAILED' % bad); sys.exit(bool(bad))

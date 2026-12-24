@@ -1848,6 +1848,351 @@
 ],
 "lesson": true
 },
+"g-cum": {
+"minutes": 1302,
+"core": 736,
+"sessions": [
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-a1",
+"g-cum-a3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-a1\">G13.1</a> and <a class=\"ref\" href=\"#g-cum-a3\">G13.3</a>."
+},
+{
+"min": 65,
+"core": 30,
+"act": [
+0,
+0,
+55
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-a2\">Problem G13.2</a>"
+],
+"do": [
+"g-cum-a2",
+"g-cum-a4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-a2\">G13.2</a> and <a class=\"ref\" href=\"#g-cum-a4\">G13.4</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-a5\">Problem G13.5</a>"
+],
+"do": [
+"g-cum-a5",
+"g-cum-b1"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-a5\">G13.5</a> and <a class=\"ref\" href=\"#g-cum-b1\">G13.6</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-b2",
+"g-cum-b3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-b2\">G13.7</a> and <a class=\"ref\" href=\"#g-cum-b3\">G13.8</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-b5\">Problem G13.10</a>"
+],
+"do": [
+"g-cum-b5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-b5\">Problem G13.10</a>."
+},
+{
+"min": 73,
+"core": 38,
+"act": [
+0,
+0,
+63
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-c2\">Problem G13.12</a>"
+],
+"do": [
+"g-cum-c1",
+"g-cum-c2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-c1\">G13.11</a> and <a class=\"ref\" href=\"#g-cum-c2\">G13.12</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-c3",
+"g-cum-c4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-c3\">G13.13</a> and <a class=\"ref\" href=\"#g-cum-c4\">G13.14</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-c5\">Problem G13.15</a>"
+],
+"do": [
+"g-cum-c5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-c5\">Problem G13.15</a>."
+},
+{
+"min": 67,
+"core": 32,
+"act": [
+0,
+0,
+57
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-d2\">Problem G13.17</a>"
+],
+"do": [
+"g-cum-d1",
+"g-cum-d2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-d1\">G13.16</a> and <a class=\"ref\" href=\"#g-cum-d2\">G13.17</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-d3",
+"g-cum-d4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-d3\">G13.18</a> and <a class=\"ref\" href=\"#g-cum-d4\">G13.19</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-d5\">Problem G13.20</a>"
+],
+"do": [
+"g-cum-d5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-d5\">Problem G13.20</a>."
+},
+{
+"min": 67,
+"core": 32,
+"act": [
+0,
+0,
+57
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e2\">Problem G13.22</a>"
+],
+"do": [
+"g-cum-e1",
+"g-cum-e2"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-e1\">G13.21</a> and <a class=\"ref\" href=\"#g-cum-e2\">G13.22</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e3\">Problem G13.23</a>"
+],
+"do": [
+"g-cum-e3"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-e3\">Problem G13.23</a>."
+},
+{
+"min": 66,
+"core": 66,
+"act": [
+0,
+0,
+56
+],
+"hard": [],
+"do": [
+"g-cum-b4",
+"g-cum-e4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-b4\">G13.9</a> and <a class=\"ref\" href=\"#g-cum-e4\">G13.24</a>."
+},
+{
+"min": 75,
+"core": 28,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-e5\">Problem G13.25</a>"
+],
+"do": [
+"g-cum-e5",
+"g-cum-f1"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-e5\">G13.25</a> and <a class=\"ref\" href=\"#g-cum-f1\">G13.26</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+0,
+0,
+52
+],
+"hard": [],
+"do": [
+"g-cum-f3",
+"g-cum-f4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-f3\">G13.28</a> and <a class=\"ref\" href=\"#g-cum-f4\">G13.29</a>."
+},
+{
+"min": 64,
+"core": 64,
+"act": [
+0,
+0,
+54
+],
+"hard": [],
+"do": [
+"g-cum-f5",
+"g-cum-g1"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-f5\">G13.30</a> and <a class=\"ref\" href=\"#g-cum-g1\">G13.31</a>."
+},
+{
+"min": 62,
+"core": 62,
+"act": [
+0,
+0,
+52
+],
+"hard": [],
+"do": [
+"g-cum-g2",
+"g-cum-g3"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-g2\">G13.32</a> and <a class=\"ref\" href=\"#g-cum-g3\">G13.33</a>."
+},
+{
+"min": 73,
+"core": 30,
+"act": [
+0,
+0,
+63
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-g4\">Problem G13.34</a>"
+],
+"do": [
+"g-cum-f2",
+"g-cum-g4"
+],
+"read": [],
+"text": "Solve Problems <a class=\"ref\" href=\"#g-cum-f2\">G13.27</a> and <a class=\"ref\" href=\"#g-cum-g4\">G13.34</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-cum-g5\">Problem G13.35</a>"
+],
+"do": [
+"g-cum-g5"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-cum-g5\">Problem G13.35</a>."
+}
+]
+},
 "g-emp": {
 "minutes": 288,
 "core": 227,
@@ -1928,6 +2273,148 @@
 ],
 "read": [],
 "text": "Recall <a class=\"ref\" href=\"#g-emp-local\">Theorem G4.9</a> (Risk of least squares by a fixed point) from memory. Solve <a class=\"ref\" href=\"#g-emp-p-assess\">Problem G4.6</a>."
+}
+]
+},
+"g-exam": {
+"minutes": 456,
+"core": 0,
+"sessions": [
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i1\">Problem G14.1</a>"
+],
+"do": [
+"g-exam-i1"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-i1\">Problem G14.1</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i2\">Problem G14.2</a>"
+],
+"do": [
+"g-exam-i2"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-i2\">Problem G14.2</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i3\">Problem G14.3</a>"
+],
+"do": [
+"g-exam-i3"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-i3\">Problem G14.3</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-i4\">Problem G14.4</a>"
+],
+"do": [
+"g-exam-i4"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-i4\">Problem G14.4</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii1\">Problem G14.5</a>"
+],
+"do": [
+"g-exam-ii1"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-ii1\">Problem G14.5</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii2\">Problem G14.6</a>"
+],
+"do": [
+"g-exam-ii2"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-ii2\">Problem G14.6</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii3\">Problem G14.7</a>"
+],
+"do": [
+"g-exam-ii3"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-ii3\">Problem G14.7</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-exam-ii4\">Problem G14.8</a>"
+],
+"do": [
+"g-exam-ii4"
+],
+"read": [],
+"text": "Solve <a class=\"ref\" href=\"#g-exam-ii4\">Problem G14.8</a>."
 }
 ]
 },
