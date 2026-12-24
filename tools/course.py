@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chsrc import ROOT, CH, to_text, to_tokens, build_chapter, dumps
 from check import parse, MATH, prose
 import inventory
-import fnd, sessions
+import fnd, sessions, studycal
 import arrange
 import fold
 
@@ -397,7 +397,19 @@ def main():
     app = build_chapter(arrange.spine(D, order))
     open(os.path.join(CH, 'appF.json'), 'w', encoding='utf-8', newline='\n').write(dumps(app))
     D['ch'].append({'id': 'appF', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix F', 't': 'Every Definition and Result, in Logical Order', 's': 'Definitions and results', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
-    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 1, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', '']]
+    # Appendix G, the study calendars. The introduction names the times of one route
+    chapters = dict((c['id'], ''.join(to_text(b['c']) for b in json.load(open(os.path.join(CH, c['id'] + '.json'), encoding='utf-8'))['blocks'])) for c in D['ch'])
+    load = os.path.join(C, 'reports', 'workload-parts.json'); load = json.load(open(load, encoding='utf-8')) if os.path.exists(load) else None
+    src, cal, wk = studycal.page(D, order, plans, chapters, load)
+    app = build_chapter(src)
+    open(os.path.join(CH, 'appG.json'), 'w', encoding='utf-8', newline='\n').write(dumps(app))
+    open(os.path.join(ROOT, 'cal.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(cal, ensure_ascii=False, separators=(',', ':')))
+    x = next(v for k, v in wk.items() if k.startswith('A minimal core'))
+    t = open(os.path.join(CH, 'intro.json'), encoding='utf-8').read(); assert t.count('{{mincore}}') == 1
+    open(os.path.join(CH, 'intro.json'), 'w', encoding='utf-8', newline='\n').write(t.replace('{{mincore}}', '%d sessions: %d weeks at 5 hours, %d weeks at 10 hours' % (x['n'], x['w'][5], x['w'][10])))
+    D['ch'].append({'id': 'appG', 'k': [c for c in D['ch'] if c['id'] == 'appE'][0]['k'], 'l': 'Appendix G', 't': 'Study Calendars for 3, 5 and 10 Hours a Week', 's': 'Study calendars', 'p': -1, 'secs': [[b['i'], b['t']] for b in app['blocks'] if 'i' in b], 'np': 0})
+    s2 = json.loads(inventory.git_show(BASE, 'search2.json')) + search + [['M', len(D['ch']) - 2, 'appF', 'Appendix F', 'Every Definition and Result, in Logical Order', ''], ['M', len(D['ch']) - 1, 'appG', 'Appendix G', 'Study Calendars for 3, 5 and 10 Hours a Week', '']]
+    s2 += [['S', len(D['ch']) - 1, b['i'], 'Appendix G', b['t'], ''] for b in app['blocks'] if 'i' in b]
     page = arrange.arrange(page, D, [s1, s2])
     m = re.search(r'(<script id="guide-data" type="application/json">)(.*?)(</script>)', page, re.S)
     page = page[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]

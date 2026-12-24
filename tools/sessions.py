@@ -322,9 +322,11 @@ def apply(cid, obj, fixes):
             txt.append(('Then ' if drills else 'Solve ') + join(probs) + '.')
         rows.append('<li><strong>Session %d, %d minutes.</strong> %s</li>' % (n, s['minutes'], ' '.join(txt)))
         rec.read(s['items'])
-        c = sum(x[2] for x in s['items'] if x[0] in ('read', 'drill') or (x[3][0].get('stars') or 1) < 3)
-        core += c + FIXED * c / max(1e-9, sum(x[2] for x in s['items']))
-        data.append({'min': s['minutes'], 'do': [u.get('el_id') or (u['ids'] or [''])[0] for x in s['items'] if x[0] in ('drill', 'problem', 'read2') for u in x[3]],
+        easy = lambda x: x[0] in ('read', 'drill') or (x[3][0].get('stars') or 1) < 3
+        c = sum(x[2] for x in s['items'] if easy(x)); c = round(c + FIXED) if c >= 3 else 0      # the core leaves out the three-star problems
+        core += c
+        act = [round(sum(x[2] for x in s['items'] if x[0] in k)) for k in (('read', 'read2'), ('drill',), ('problem',))]
+        data.append({'min': s['minutes'], 'core': c, 'act': act, 'hard': [link(x[3][0], secs[x[1]]['i']) for x in s['items'] if not easy(x)], 'do': [u.get('el_id') or (u['ids'] or [''])[0] for x in s['items'] if x[0] in ('drill', 'problem', 'read2') for u in x[3]],
                      'read': sorted({secs[x[1]]['i'] for x in s['items'] if x[0] == 'read'}, key=[q['i'] for q in secs].index), 'text': ' '.join(txt)})
     tot = sum(s['minutes'] for s in ses)
     box = ('<div class="box note studyplan" id="%s-plan"><div class="label">Study plan: %d session%s, about %s</div>\n'
@@ -356,8 +358,14 @@ def lesson_plan(cid, obj):
         if 'i' not in b or b['t'].startswith(('Diagnostic', 'Orientation')):
             continue
         t = to_text(b['c']); m = session_minutes(t, cid, b['i'])
-        data.append({'min': round(m['total']), 'read': [b['i']], 'title': b['t'], 'do': [u.get('el_id') or (u['ids'] or [''])[0] for u in inventory.units_of_block(t, cid, b['i']) if u['type'] == 'exer']})
-    return {'minutes': sum(x['min'] for x in data), 'core': sum(x['min'] for x in data), 'sessions': data, 'lesson': True}
+        ex = [u for u in inventory.units_of_block(t, cid, b['i']) if u['type'] == 'exer']
+        dr = [u for u in ex if (u.get('label') or '').startswith('Drill')]; pr = [u for u in ex if u not in dr]
+        act = [round(m['reading'] + m['derivation'] + m['retrieval'] + m['predict']), round(m['drills']), round(m['problems'])]
+        _, d, p = describe([{'i': b['i'], 't': b['t']}], [('drill', 0, 0, [u]) for u in dr] + [('problem', 0, 0, [u]) for u in pr])
+        txt = 'Work through <a class="ref" href="#%s">%s</a>.' % (b['i'], re.sub(r'^(Session \d+|Extra session)\. ', '', b['t'])) + (' Practice: %s.' % join(d) if d else '') + (' %s %s.' % ('Then' if d else 'Solve', join(p)) if p else '')
+        tot = round(m['total'])
+        data.append({'min': tot, 'core': tot, 'act': act, 'hard': [], 'read': [b['i']], 'title': b['t'], 'text': txt, 'do': [u.get('el_id') or (u['ids'] or [''])[0] for u in ex]})
+    return {'minutes': sum(x['min'] for x in data), 'core': sum(x['core'] for x in data), 'sessions': data, 'lesson': True}
 
 
 def hours(m):

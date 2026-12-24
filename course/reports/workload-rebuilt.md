@@ -155,6 +155,26 @@ These modules are divided into sections and not yet into timed sessions. The las
 | Module M9 | The central limit theorem | 1 | 8 | 6 (3) | 0 (0) | 16 |
 | Module M9 | Continuous mapping, Slutsky, delta method | 2 | 9 | 6 (3) | 0 (0) | 18 |
 | Module M9 | Practice problems | 0 | 0 | 0 (0) | 140 (6) | 140 |
+| Module S1 | Information and fair games | 3 | 9 | 10 (5) | 0 (0) | 24 |
+| Module S1 | Stopping | 4 | 12 | 10 (5) | 0 (0) | 28 |
+| Module S1 | Maxima and convergence | 2 | 15 | 11 (5) | 0 (0) | 30 |
+| Module S1 | Three uses in statistics and learning | 2 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S1 | Practice problems | 0 | 0 | 0 (0) | 192 (7) | 192 |
+| Module S2 | How long until it happens? | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S2 | Returning, and the period | 3 | 15 | 8 (4) | 0 (0) | 28 |
+| Module S2 | Branching: survival and extinction | 2 | 12 | 8 (4) | 0 (0) | 24 |
+| Module S2 | Waiting times, counts and compensation | 2 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S2 | Practice problems | 0 | 0 | 0 (0) | 180 (7) | 180 |
+| Module S7 | One step after the other | 3 | 12 | 8 (4) | 0 (0) | 26 |
+| Module S7 | The same path on two grids | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S7 | Paths or averages, and what accuracy costs | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S7 | Long times: a stable scheme with the wrong target | 3 | 15 | 8 (4) | 0 (0) | 29 |
+| Module S7 | Practice problems | 0 | 0 | 0 (0) | 176 (7) | 176 |
+| Module S8 | How long does it stay inside? | 2 | 9 | 8 (4) | 0 (0) | 21 |
+| Module S8 | Which side first, and escape from a well | 3 | 13 | 8 (4) | 0 (0) | 26 |
+| Module S8 | Absorbed or reflected: the density with a boundary | 3 | 12 | 8 (4) | 0 (0) | 25 |
+| Module S8 | A square-root diffusion and the boundary at zero | 3 | 11 | 8 (4) | 0 (0) | 25 |
+| Module S8 | Practice problems | 0 | 0 | 0 (0) | 199 (7) | 199 |
 
 | Module | Title | Total minutes | Sessions |
 |---|---|---|---|
@@ -166,6 +186,10 @@ These modules are divided into sections and not yet into timed sessions. The las
 | Module M7 | Changing Measure: Projection in Hilbert Space, Radon-Nikodym, KL Divergence and Importance Sampling | **210** | 3.1 |
 | Module M8 | Conditioning: Conditional Expectation, Best Prediction and Conditional Laws | **208** | 3.1 |
 | Module M9 | From Samples to Limits: Laws of Large Numbers, Characteristic Functions, the Central Limit Theorem and the Delta Method | **235** | 3.5 |
+| Module S1 | Randomness in Time: Martingales, Stopping Times and Convergence | **299** | 4.4 |
+| Module S2 | Chains and Counts: Hitting Times, Periods, Branching and Waiting | **282** | 4.1 |
+| Module S7 | Numerical Solutions of Stochastic Equations: Paths, Averages and Long Times | **281** | 4.1 |
+| Module S8 | Boundaries and Exit Times: When a Diffusion Leaves, Stops or Is Reflected | **297** | 4.4 |
 
 ## Exceptions to review
 

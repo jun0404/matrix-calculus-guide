@@ -1,0 +1,243 @@
+{
+"parts": [
+{
+"part": "I. Groundwork",
+"before": [
+57,
+30,
+201,
+267
+],
+"after": [
+69,
+62,
+74,
+74
+],
+"ok": 43,
+"n": 43
+},
+{
+"part": "II. Linear algebra",
+"before": [
+34,
+26,
+101,
+652
+],
+"after": [
+70,
+63,
+74,
+75
+],
+"ok": 65,
+"n": 66
+},
+{
+"part": "III. Derivatives",
+"before": [
+28,
+21,
+234,
+310
+],
+"after": [
+65,
+60,
+74,
+75
+],
+"ok": 64,
+"n": 64
+},
+{
+"part": "IV. Curvature and spectra",
+"before": [
+32,
+23,
+215,
+273
+],
+"after": [
+70,
+63,
+75,
+80
+],
+"ok": 31,
+"n": 32
+},
+{
+"part": "V. Optimization",
+"before": [
+29,
+20,
+170,
+250
+],
+"after": [
+65,
+61,
+72,
+75
+],
+"ok": 38,
+"n": 38
+},
+{
+"part": "VI. Through programs",
+"before": [
+25,
+17,
+180,
+285
+],
+"after": [
+68,
+65,
+73,
+74
+],
+"ok": 22,
+"n": 22
+},
+{
+"part": "VII. Measure and probability",
+"before": [
+30,
+16,
+155,
+214
+],
+"after": [
+65,
+61,
+73,
+87
+],
+"ok": 48,
+"n": 49
+},
+{
+"part": "VIII. Mathematical statistics",
+"before": [
+25,
+20,
+133,
+222
+],
+"after": [
+68,
+61,
+73,
+75
+],
+"ok": 87,
+"n": 87
+},
+{
+"part": "IX. High-dimensional probability",
+"before": [
+29,
+19,
+163,
+309
+],
+"after": [
+69,
+62,
+74,
+75
+],
+"ok": 50,
+"n": 51
+},
+{
+"part": "X. Learning theory",
+"before": [
+26,
+19,
+160,
+200
+],
+"after": [
+65,
+61,
+74,
+75
+],
+"ok": 51,
+"n": 51
+},
+{
+"part": "XI. Deep learning theory",
+"before": [
+25,
+20,
+111,
+222
+],
+"after": [
+70,
+60,
+74,
+75
+],
+"ok": 49,
+"n": 49
+},
+{
+"part": "XII. Effective theory",
+"before": [
+25,
+18,
+99,
+131
+],
+"after": [
+68,
+62,
+74,
+76
+],
+"ok": 39,
+"n": 40
+},
+{
+"part": "XIII. Stochastic calculus",
+"before": [
+28,
+21,
+121,
+202
+],
+"after": [
+67,
+61,
+74,
+80
+],
+"ok": 89,
+"n": 90
+},
+{
+"part": "XIV. Research frontiers",
+"before": [
+2,
+1,
+5,
+10
+],
+"after": [
+63,
+60,
+72,
+74
+],
+"ok": 38,
+"n": 39
+}
+],
+"text": "714 of 721 sessions are in the range. The exceptions: <a class=\"ref\" href=\"#lsp\">Module 1</a>, session 6 (53 minutes), <a class=\"ref\" href=\"#m14\">Module 16</a>, session 4 (80 minutes), <a class=\"ref\" href=\"#mp-limits\">Module M4</a>, session 4 (87 minutes), <a class=\"ref\" href=\"#lieb\">Module 38</a>, session 6 (58 minutes), <a class=\"ref\" href=\"#et-ntk\">Module 60</a>, session 1 (76 minutes), <a class=\"ref\" href=\"#sp-erg\">Module 68</a>, session 8 (80 minutes), <a class=\"ref\" href=\"#fr-gaps\">Module 74</a>, session 2 (59 minutes)."
+}

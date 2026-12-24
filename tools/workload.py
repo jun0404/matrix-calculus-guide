@@ -2,6 +2,7 @@
 """Estimated study time of the rebuilt modules, session by session.
 
     python3 tools/workload.py            writes course/reports/workload-rebuilt.md
+    python3 tools/workload.py --parts    writes course/reports/workload-parts.md and .json, before and after by part
     python3 tools/workload.py --sync tk-products tk-trace      writes the computed times into those lesson sources
                                          (plan line and practice heading of each session, plan table). Build, sync, build.
 
@@ -118,9 +119,53 @@ def core_table():
     return out + ['', '| Module | Title | Total minutes | Sessions |', '|---|---|---|---|'] + ['| %s | %s | **%.0f** | %.1f |' % (a, b, t, t / 68) for a, b, t in tot] + ['']
 
 
+def dist(xs):
+    """Median, 10th and 90th percentile, maximum (nearest rank)."""
+    xs = sorted(xs); q = lambda p: xs[min(len(xs) - 1, max(0, int(-(-p * len(xs) // 1)) - 1))]
+    return [round(q(0.5)), round(q(0.1)), round(q(0.9)), round(xs[-1])]
+
+
+def parts_report():
+    """Before and after by part: the sections of the course before the revision, and the sessions now. Same rules for both."""
+    import sessions, studycal
+    from course import BASE
+    order = json.load(open(os.path.join(C, 'order.json'), encoding='utf-8')); plans = json.load(open(os.path.join(C, 'plans.json'), encoding='utf-8'))
+    lab = dict((c['id'], c['l']) for c in json.loads(re.search(r'<script id="guide-data" type="application/json">(.*?)</script>', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S).group(1))['ch'])
+    out, rows, exc, B, A = [], [], [], [], []
+    md = ['# Workload before and after, by part', '', 'Editorial estimates with the rules of `tools/inventory.py` and `tools/sessions.py`, the same for both columns. They are not measurements of students.',
+          'Before: the sections of the modules at the base commit, with the exercises that stand in them. The exercise sections at the end of a module count as sections. After: the timed sessions.', '',
+          '| Part | Sections before | Median | P10 | P90 | Maximum | Sessions now | Median | P10 | P90 | Maximum | In range 60 to 75 | Core hours | Complete hours |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for p in order['parts']:
+        before = []
+        for m in p['modules']:
+            try:
+                obj = json.loads(inventory.git_show(BASE, 'ch/%s.json' % m))
+            except Exception:
+                continue
+            for i, b in enumerate(obj['blocks']):
+                if 'i' in b:
+                    t = sum(sessions.unit_minutes(u) for u in inventory.units_of_block(to_text(b['c']), m, i))
+                    if t >= 1: before.append(t)
+        ses = [(m, i, s['min']) for m in p['modules'] for i, s in enumerate(plans[m]['sessions'], 1)]
+        after = [x[2] for x in ses]; ok = sum(SES[0] <= t <= SES[1] for t in after); exc += [x for x in ses if not SES[0] <= x[2] <= SES[1]]
+        B += before; A += after
+        d0, d1 = dist(before) if before else None, dist(after); core = sum(plans[m]['core'] for m in p['modules']) / 60
+        rows.append({'part': '%s. %s' % (p['r'], p['s']), 'before': d0, 'after': d1, 'ok': ok, 'n': len(after)})
+        md.append('| %s. %s | %d | %s | %d | %s | %d%% | %.0f | %.0f |' % (p['r'], p['s'], len(before), ' | '.join(map(str, d0)) if d0 else 'new | | |', len(after), ' | '.join(map(str, d1)), round(100.0 * ok / len(after)), core, sum(after) / 60))
+    d0, d1, ok = dist(B), dist(A), sum(SES[0] <= t <= SES[1] for t in A)
+    md.append('| **All** | %d | %s | %d | %s | %.1f%% | %.0f | %.0f |' % (len(B), ' | '.join(map(str, d0)), len(A), ' | '.join(map(str, d1)), 100.0 * ok / len(A), sum(plans[m]['core'] for p in order['parts'] for m in p['modules']) / 60, sum(A) / 60))
+    md += ['', '## Sessions outside the range', ''] + ['- %s, session %d: %d minutes' % (lab[m], i, t) for m, i, t in exc] + ['']
+    text = '%d of %d sessions are in the range. The exceptions: %s.' % (ok, len(A), ', '.join('<a class="ref" href="#%s">%s</a>, session %d (%d minutes)' % (m, lab[m], i, t) for m, i, t in exc))
+    json.dump({'parts': rows, 'text': text}, open(os.path.join(C, 'reports', 'workload-parts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    open(os.path.join(C, 'reports', 'workload-parts.md'), 'w', encoding='utf-8').write('\n'.join(md))
+    print('\n'.join(md))
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == '--sync':
         sync(sys.argv[2:]); return 0
+    if sys.argv[1:] == ['--parts']:
+        parts_report(); return 0
     cfg = json.load(open(os.path.join(C, 'modules.json'), encoding='utf-8'))
     lines = ['# Estimated study time of the rebuilt modules', '',
              'Editorial estimates computed by `tools/workload.py` with the rules of the inventory. They are not measurements of students.',
