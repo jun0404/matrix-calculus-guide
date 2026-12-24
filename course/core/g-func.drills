@@ -1,0 +1,39 @@
+=== curve
+:drill d1 | A quantile in numbers
+$X_i\sim\operatorname{Exp}(1)$, $n=400$. Give the median and the approximate standard error of the sample median.
+:hint
+$f(q)=e^{-q}=\tfrac12$ at the median.
+:sol
+$q=\log2=0.693$. Standard error $\tfrac1{2f(q)\sqrt n}=\tfrac1{\sqrt{400}}=0.05$.
+:drill d2 | A direction
+$F$ is uniform on $[0,1]$, $h(x)=x(1-x)$, $u=\tfrac12$. Compute $\phi_F'(h)$ and compare with the exact quantile of $F+0.1h$.
+:hint
+Solve $x+0.1x(1-x)=0.5$.
+:sol
+$\phi'_F(h)=-\tfrac14$, so the prediction is $0.5-0.025=0.475$. Exact: $0.1x^2-1.1x+0.5=0$, $x=0.4751$.
+=== paths
+:drill d3 | Center it
+$T(P)=\E e^X$. Give the influence function and its variance for $X\sim N(0,1)$.
+:hint
+$\E e^{2X}=e^2$.
+:sol
+$\varphi=e^x-e^{1/2}$ with the variance $e^2-e=4.67$.
+:drill d4 | A ratio
+$T(P)=\tfrac{\E Y}{\E X}$ with $\E X=2$, $\E Y=6$. Give $\varphi(x,y)$.
+:hint
+Quotient rule.
+:sol
+$\varphi=\tfrac{y-6}2-\tfrac{3(x-2)}2=\tfrac{y-3x}2$.
+=== score
+:drill d5 | The exact perturbation
+$\theta_0=2$, $\delta m=0.1X$, $\delta\ell=-0.2X$, $\E X^2=1$. Compute $\E\psi$ at $\theta_0$.
+:hint
+Insert in the formula.
+:sol
+$-0.02-2\cdot0.01=-0.04$.
+:drill d6 | Shrinkage by row folds
+In [[.cluster]] let $\sigma_a^2=1$, $\sigma_e^2=4$ and $\theta_0=5$. Which value does the row-fold estimator approach?
+:hint
+The factor is $\tfrac{\sigma_e^2}{\sigma_a^2+\sigma_e^2}$.
+:sol
+$5\cdot0.8=4$.

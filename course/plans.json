@@ -1931,6 +1931,103 @@
 }
 ]
 },
+"g-func": {
+"minutes": 321,
+"core": 203,
+"sessions": [
+{
+"min": 68,
+"core": 68,
+"act": [
+31,
+8,
+18
+],
+"hard": [],
+"do": [
+"g-func-d1",
+"g-func-d2",
+"g-func-d3",
+"g-func-d4",
+"g-func-p-quant"
+],
+"read": [
+"g-func-curve",
+"g-func-paths"
+],
+"text": "Read <a class=\"ref\" href=\"#g-func-curve\">Differentiating a function of a function</a> and <a class=\"ref\" href=\"#g-func-paths\">Influence functions from paths</a>. Practice: <a class=\"ref\" href=\"#g-func-d1\">Drills G6.1</a> to <a class=\"ref\" href=\"#g-func-d4\">G6.4</a>. Then <a class=\"ref\" href=\"#g-func-p-quant\">Problem G6.1</a>."
+},
+{
+"min": 70,
+"core": 70,
+"act": [
+0,
+0,
+60
+],
+"hard": [],
+"do": [
+"g-func-p-ifvar",
+"g-func-p-square"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-quant\">Theorem G6.3</a> (The derivative of a quantile) from memory. Solve Problems <a class=\"ref\" href=\"#g-func-p-ifvar\">G6.2</a> and <a class=\"ref\" href=\"#g-func-p-square\">G6.5</a>."
+},
+{
+"min": 65,
+"core": 65,
+"act": [
+23,
+4,
+28
+],
+"hard": [],
+"do": [
+"g-func-d5",
+"g-func-d6",
+"g-func-p-naive"
+],
+"read": [
+"g-func-score"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-func-delta\">Theorem G6.2</a> (Functional delta method) from memory. Read <a class=\"ref\" href=\"#g-func-score\">A score that does not feel the nuisance functions</a>. Practice: <a class=\"ref\" href=\"#g-func-d5\">Drills G6.5</a> to <a class=\"ref\" href=\"#g-func-d6\">G6.6</a>. Then <a class=\"ref\" href=\"#g-func-p-naive\">Problem G6.3</a>."
+},
+{
+"min": 57,
+"core": 0,
+"act": [
+0,
+0,
+47
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-func-p-aipw\">Problem G6.4</a>"
+],
+"do": [
+"g-func-p-aipw"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-dml\">Theorem G6.10</a> (Normal limit with cross-fitting) from memory. Solve <a class=\"ref\" href=\"#g-func-p-aipw\">Problem G6.4</a>."
+},
+{
+"min": 61,
+"core": 0,
+"act": [
+0,
+0,
+51
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-func-p-assess\">Problem G6.6</a>"
+],
+"do": [
+"g-func-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-func-exact\">Theorem G6.9</a> (The partialled-out score and its exact perturbation) from memory. Solve <a class=\"ref\" href=\"#g-func-p-assess\">Problem G6.6</a>."
+}
+]
+},
 "g-hilb": {
 "minutes": 315,
 "core": 254,
@@ -2024,6 +2121,88 @@
 ],
 "read": [],
 "text": "Recall <a class=\"ref\" href=\"#g-hilb-rep\">Theorem G2.14</a> (Representer theorem, with existence) from memory. Solve <a class=\"ref\" href=\"#g-hilb-p-assess\">Problem G2.6</a>."
+}
+]
+},
+"g-lan": {
+"minutes": 295,
+"core": 244,
+"sessions": [
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+4,
+32
+],
+"hard": [],
+"do": [
+"g-lan-d1",
+"g-lan-d2",
+"g-lan-p-exp"
+],
+"read": [
+"g-lan-scale",
+"g-lan-smooth"
+],
+"text": "Read <a class=\"ref\" href=\"#g-lan-scale\">The scale at which two laws are hard to separate</a> and <a class=\"ref\" href=\"#g-lan-smooth\">Differentiability in quadratic mean and the main theorem</a> up to <a class=\"ref\" href=\"#g-lan-lap\">Example G5.7</a>. Practice: <a class=\"ref\" href=\"#g-lan-d1\">Drills G5.1</a> to <a class=\"ref\" href=\"#g-lan-d2\">G5.2</a>. Then <a class=\"ref\" href=\"#g-lan-p-exp\">Problem G5.4</a>."
+},
+{
+"min": 73,
+"core": 73,
+"act": [
+26,
+8,
+28
+],
+"hard": [],
+"do": [
+"g-lan-d3",
+"g-lan-d4",
+"g-lan-p-mix",
+"g-lan-d5",
+"g-lan-d6"
+],
+"read": [
+"g-lan-smooth",
+"g-lan-failure"
+],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-center\">Lemma G5.6</a> (The score has mean 0) from memory. Read <a class=\"ref\" href=\"#g-lan-smooth\">Differentiability in quadratic mean and the main theorem</a> from <a class=\"ref\" href=\"#g-lan-lan\">Theorem G5.8</a> on and <a class=\"ref\" href=\"#g-lan-failure\">Two models that are not regular</a>. Practice: <a class=\"ref\" href=\"#g-lan-d3\">Drills G5.3</a> to <a class=\"ref\" href=\"#g-lan-d6\">G5.6</a>. Then <a class=\"ref\" href=\"#g-lan-p-mix\">Problem G5.5</a>."
+},
+{
+"min": 74,
+"core": 74,
+"act": [
+0,
+0,
+64
+],
+"hard": [],
+"do": [
+"g-lan-p-hell",
+"g-lan-p-hodges"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-unif\">Theorem G5.10</a> (The end point of a uniform law) from memory. Solve Problems <a class=\"ref\" href=\"#g-lan-p-hell\">G5.2</a> and <a class=\"ref\" href=\"#g-lan-p-hodges\">G5.3</a>."
+},
+{
+"min": 75,
+"core": 24,
+"act": [
+0,
+0,
+65
+],
+"hard": [
+"<a class=\"ref\" href=\"#g-lan-p-assess\">Problem G5.6</a>"
+],
+"do": [
+"g-lan-p-cont",
+"g-lan-p-assess"
+],
+"read": [],
+"text": "Recall <a class=\"ref\" href=\"#g-lan-lan\">Theorem G5.8</a> (Local asymptotic normality) from memory. Solve Problems <a class=\"ref\" href=\"#g-lan-p-cont\">G5.1</a> and <a class=\"ref\" href=\"#g-lan-p-assess\">G5.6</a>."
 }
 ]
 },

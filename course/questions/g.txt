@@ -43,3 +43,23 @@ Two models have risks that differ by $0.001$. Do you need about $10^6$ observati
 === g-emp-near
 The class of all Lipschitz functions is large. Does the error of least squares depend on the size of the whole class?
 :a Only on the size of the class near the true function. The estimator will be close to it, so functions that are far away do not compete.
+# g-lan
+=== g-lan-scale
+How far must two normal means be apart so that 100 observations with variance 1 can tell them apart, but not with certainty?
+:a About $0.1$ to $0.4$, a few multiples of $1/\sqrt{100}$. On this scale the likelihood ratio stays random for every sample size. All of large-sample theory happens there.
+=== g-lan-smooth
+The density $\tfrac12e^{-|x-\theta|}$ has a kink and no derivative at $x=\theta$. Can the usual large-sample theory hold for $\theta$?
+:a Yes. What counts is the mean square of the error of the linear approximation, and one point does not contribute to an integral.
+=== g-lan-failure
+The largest of $n$ uniform observations on $(0,\theta)$ estimates $\theta$. Is its error of order $1/\sqrt n$ or $1/n$?
+:a Of order $1/n$: the gaps between neighboring observations have the length $\theta/n$. The mean of the sample, doubled, has an error of order $1/\sqrt n$. The information about an edge sits in the extreme observation.
+# g-func
+=== g-func-curve
+The mean of a sample has the variance $\sigma^2/n$ whatever the shape of the law is. Does the median have a variance formula that depends only on $\sigma^2$?
+:a No. It depends on the height of the density at the median. If few observations fall near the middle, the median moves a lot.
+=== g-func-paths
+You add a small amount $\eps$ of mass at the point $x$ to a law and rescale. How much do the mean and the variance change, per $\eps$?
+:a The mean by $x-\mu$, the variance by $(x-\mu)^2-\sigma^2$. These are the influence functions. They say which observations matter for the estimate.
+=== g-func-score
+You estimate a slope $\theta$ and need two regression functions first. Each has an error of 10 percent. Must the error in $\theta$ be of the size 10 percent?
+:a Not if the equation for $\theta$ contains the errors only as products. Then it is of the size 1 percent. The unit constructs such an equation.

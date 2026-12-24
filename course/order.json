@@ -153,7 +153,8 @@
     "st-int",
     "st-multi",
     "mm-lmm",
-    "mm-var"
+    "mm-var",
+    "g-lan"
    ],
    "alias": [
     "part-mixed"
@@ -195,7 +196,8 @@
     "lt-rd",
     "kern",
     "g-hilb",
-    "g-emp"
+    "g-emp",
+    "g-func"
    ]
   },
   {
